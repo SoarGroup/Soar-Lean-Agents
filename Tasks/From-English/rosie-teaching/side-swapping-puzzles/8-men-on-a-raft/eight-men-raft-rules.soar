@@ -19,15 +19,16 @@
 ##   - The goal (statement 15) is expanded over the blocks of the world file (A-S2). "The solution has twenty-four steps"
 ##     (statement 11) is checked against the plans, not used.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 18
-production optimize-attribute block 18
-production optimize-attribute task 18
+production optimize-attribute location 9
+production optimize-attribute block 8
+production optimize-attribute task 2
 production optimize-attribute object 18
 production optimize-attribute on 8
 production optimize-attribute below 8
 production optimize-attribute clear 9
 production optimize-attribute left-of 8
 production optimize-attribute right-of 8
+production optimize-attribute desired 26
 
 
 ## Propose initialize-eight-men-raft when its conditions below hold.
@@ -53,18 +54,32 @@ sp {eight-men-raft*apply*initialize-eight-men-raft
    (<o-location-7> ^object-handle location-7 ^anchored true ^type location ^color blue ^row 1 ^column 7 ^static true)
    (<o-location-8> ^object-handle location-8 ^anchored true ^type location ^color blue ^row 1 ^column 8 ^static true)
    (<o-location-9> ^object-handle location-9 ^anchored true ^type location ^color blue ^row 1 ^column 9 ^static true)
-   (<o-block-10> ^object-handle block-10 ^anchored true ^type block ^color blue ^static true)
-   (<o-block-11> ^object-handle block-11 ^anchored true ^type block ^color blue ^static true)
-   (<o-block-12> ^object-handle block-12 ^anchored true ^type block ^color blue ^static true)
-   (<o-block-13> ^object-handle block-13 ^anchored true ^type block ^color blue ^static true)
-   (<o-block-14> ^object-handle block-14 ^anchored true ^type block ^color red ^static true)
-   (<o-block-15> ^object-handle block-15 ^anchored true ^type block ^color red ^static true)
-   (<o-block-16> ^object-handle block-16 ^anchored true ^type block ^color red ^static true)
-   (<o-block-17> ^object-handle block-17 ^anchored true ^type block ^color red ^static true)
+   (<o-block-10> ^object-handle block-10 ^anchored true ^type block ^color blue)
+   (<o-block-11> ^object-handle block-11 ^anchored true ^type block ^color blue)
+   (<o-block-12> ^object-handle block-12 ^anchored true ^type block ^color blue)
+   (<o-block-13> ^object-handle block-13 ^anchored true ^type block ^color blue)
+   (<o-block-14> ^object-handle block-14 ^anchored true ^type block ^color red)
+   (<o-block-15> ^object-handle block-15 ^anchored true ^type block ^color red)
+   (<o-block-16> ^object-handle block-16 ^anchored true ^type block ^color red)
+   (<o-block-17> ^object-handle block-17 ^anchored true ^type block ^color red)
    (<o-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 8 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4> ^desired <d5> ^desired <d6> ^desired <d7> ^desired <d8>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle block-10 ^matched true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle block-11 ^matched true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle block-12 ^matched true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle block-13 ^matched true)
+   (<d5> ^object <d5-o>)
+   (<d5-o> ^object-handle block-14 ^matched true)
+   (<d6> ^object <d6-o>)
+   (<d6-o> ^object-handle block-15 ^matched true)
+   (<d7> ^object <d7-o>)
+   (<d7-o> ^object-handle block-16 ^matched true)
+   (<d8> ^object <d8-o>)
+   (<d8-o> ^object-handle block-17 ^matched true)
    (<w> ^on <on-0>)
    (<on-0> ^argument1 <o-block-10> ^argument2 <o-location-1>)
    (<w> ^on <on-1>)
@@ -155,7 +170,7 @@ sp {eight-men-raft*elaborate*problem-space
    (state <s> ^name eight-men-raft)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name eight-men-raft ^copy-relation below ^share-relation left-of ^share-relation right-of ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name eight-men-raft ^copy-relation below ^share-relation left-of ^share-relation right-of ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
 }
 
 sp {eight-men-raft*elaborate*problem-space*mea-substate
@@ -164,7 +179,7 @@ sp {eight-men-raft*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name eight-men-raft ^dont-copy-object-attribute goal-met)
+   (<p> ^name eight-men-raft ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -360,6 +375,102 @@ sp {eight-men-raft*elaborate*goal*colors-matched
    (<on-block-17> ^argument1 <b-block-17> ^argument2 <l-block-17>)
 -->
    (<t> ^goal-met true)
+}
+## Goal, one desired per block (L8-032): a block on a location of its own color is matched.
+sp {eight-men-raft*elaborate*block*matched*block-10
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-10)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-11
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-11)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-12
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-12)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-13
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-13)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-14
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-14)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-15
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-15)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-16
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-16)
+-->
+   (<b> ^matched true)
+}
+
+sp {eight-men-raft*elaborate*block*matched*block-17
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-17)
+-->
+   (<b> ^matched true)
 }
 
 ## Look-ahead depth limit from the stated solution length (World-Conventions L16-045): "The solution has 24 steps",

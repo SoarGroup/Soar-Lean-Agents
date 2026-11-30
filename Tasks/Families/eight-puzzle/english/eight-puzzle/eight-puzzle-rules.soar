@@ -11,12 +11,12 @@
 ##   A-EP2: The empty square is marked by a blank object that is at a square like a tile, so a slide swaps the squares of a tile and the blank. Tiles are named one ... eight.
 ##   A-EP3: "may not be lifted out": slide is the only operator.
 ##   A-EP4: The start and target arrangements are not in the English; they were read from the original agent's initialize rules (JL allowed this). The goal names the square of every tile and of the blank.
-##   A-EP5: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails; a situation is where each tile and the blank are.
+##   A-EP5: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire); a situation is where each tile and the blank are.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute square 19
-production optimize-attribute tile 19
-production optimize-attribute blank 19
-production optimize-attribute task 19
+production optimize-attribute square 9
+production optimize-attribute tile 8
+production optimize-attribute blank 2
+production optimize-attribute task 2
 production optimize-attribute object 19
 production optimize-attribute at 9
 production optimize-attribute next-to 24
@@ -300,7 +300,7 @@ sp {eight-puzzle*elaborate*goal
 }
 
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
-## its look-ahead path fails, and the library rejects it. Situation: where each tile / blank is (at).
+## its look-ahead path fails (L14-068). Situation: where each tile / blank is (at).
 sp {eight-puzzle*elaborate*ancestor-world*parent
    (state <s> ^name evaluate-operator ^superstate.superstate.world <aw>)
 -->
@@ -315,16 +315,81 @@ sp {eight-puzzle*elaborate*ancestor-world*inherited
 
 ## Elaborate failure repeated situation: adds ^failure.
 sp {eight-puzzle*elaborate*failure*repeated-situation
-   (state <s> ^name evaluate-operator ^look-ahead-operator <o> ^ancestor-world <aw> ^desireds <ds> ^world <w>)
-   (<w> ^anchored-world true ^versioned-operator <o>)
-  -{(<w> ^at <r>)
-    (<r> ^argument1 <x> ^argument2 <p>)
-    (<x> ^type << tile blank >> ^object-handle <h>)
-    (<p> ^object-handle <ph>)
-    (<aw> ^at <ar>)
-    (<ar> ^argument1 <ax> ^argument2 <ap>)
-    (<ax> ^object-handle <h>)
-    (<ap> ^object-handle <> <ph>)}
+   (state <s> ^name evaluate-operator ^look-ahead-operator ^ancestor-world <aw> ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^local-version ^objects <objs>)
+   (<aw> ^objects <aobjs>)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x1> ^argument2 <p1>)
+   (<x1> ^object-handle blank)
+   (<p1> ^object-handle <ph1>)
+   (<aw> ^at <ar1>)
+   (<ar1> ^argument1 <ax1> ^argument2 <ap1>)
+   (<ax1> ^object-handle blank)
+   (<ap1> ^object-handle <ph1>)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <x2> ^argument2 <p2>)
+   (<x2> ^object-handle eight)
+   (<p2> ^object-handle <ph2>)
+   (<aw> ^at <ar2>)
+   (<ar2> ^argument1 <ax2> ^argument2 <ap2>)
+   (<ax2> ^object-handle eight)
+   (<ap2> ^object-handle <ph2>)
+   (<w> ^at <r3>)
+   (<r3> ^argument1 <x3> ^argument2 <p3>)
+   (<x3> ^object-handle five)
+   (<p3> ^object-handle <ph3>)
+   (<aw> ^at <ar3>)
+   (<ar3> ^argument1 <ax3> ^argument2 <ap3>)
+   (<ax3> ^object-handle five)
+   (<ap3> ^object-handle <ph3>)
+   (<w> ^at <r4>)
+   (<r4> ^argument1 <x4> ^argument2 <p4>)
+   (<x4> ^object-handle four)
+   (<p4> ^object-handle <ph4>)
+   (<aw> ^at <ar4>)
+   (<ar4> ^argument1 <ax4> ^argument2 <ap4>)
+   (<ax4> ^object-handle four)
+   (<ap4> ^object-handle <ph4>)
+   (<w> ^at <r5>)
+   (<r5> ^argument1 <x5> ^argument2 <p5>)
+   (<x5> ^object-handle one)
+   (<p5> ^object-handle <ph5>)
+   (<aw> ^at <ar5>)
+   (<ar5> ^argument1 <ax5> ^argument2 <ap5>)
+   (<ax5> ^object-handle one)
+   (<ap5> ^object-handle <ph5>)
+   (<w> ^at <r6>)
+   (<r6> ^argument1 <x6> ^argument2 <p6>)
+   (<x6> ^object-handle seven)
+   (<p6> ^object-handle <ph6>)
+   (<aw> ^at <ar6>)
+   (<ar6> ^argument1 <ax6> ^argument2 <ap6>)
+   (<ax6> ^object-handle seven)
+   (<ap6> ^object-handle <ph6>)
+   (<w> ^at <r7>)
+   (<r7> ^argument1 <x7> ^argument2 <p7>)
+   (<x7> ^object-handle six)
+   (<p7> ^object-handle <ph7>)
+   (<aw> ^at <ar7>)
+   (<ar7> ^argument1 <ax7> ^argument2 <ap7>)
+   (<ax7> ^object-handle six)
+   (<ap7> ^object-handle <ph7>)
+   (<w> ^at <r8>)
+   (<r8> ^argument1 <x8> ^argument2 <p8>)
+   (<x8> ^object-handle three)
+   (<p8> ^object-handle <ph8>)
+   (<aw> ^at <ar8>)
+   (<ar8> ^argument1 <ax8> ^argument2 <ap8>)
+   (<ax8> ^object-handle three)
+   (<ap8> ^object-handle <ph8>)
+   (<w> ^at <r9>)
+   (<r9> ^argument1 <x9> ^argument2 <p9>)
+   (<x9> ^object-handle two)
+   (<p9> ^object-handle <ph9>)
+   (<aw> ^at <ar9>)
+   (<ar9> ^argument1 <ax9> ^argument2 <ap9>)
+   (<ax9> ^object-handle two)
+   (<ap9> ^object-handle <ph9>)
 -->
    (<s> ^failure <ds>)
 }

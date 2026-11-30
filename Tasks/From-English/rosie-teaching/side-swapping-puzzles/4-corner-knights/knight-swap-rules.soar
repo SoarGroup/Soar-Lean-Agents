@@ -5,7 +5,7 @@
 ##   5. If a location is not below an object then it is clear.
 ##   6. If an object that is alongside a block is diagonal with a location that is not next to the block then the location is jumpable by the block.
 ##  11. The goal is that all the red blocks are on the red locations and all the blue blocks are on the blue locations.
-## World: init-kswap2.world
+## World: third-kswap2.world
 ##
 ## Translation (tools/rosie-language.md gives the general reading; the assumption ledger is in README.md):
 ##   - Operator move (argument1 = the block, argument2 = the clear location it moves onto), statement 4.
@@ -15,14 +15,15 @@
 ##   - The goal (statement 11) is expanded over the blocks of the world file (A-S2). "The solution has four steps" (statement 7)
 ##     is checked against the plans, not used.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 14
-production optimize-attribute block 14
-production optimize-attribute task 14
+production optimize-attribute location 9
+production optimize-attribute block 4
+production optimize-attribute task 2
 production optimize-attribute object 14
 production optimize-attribute on 4
 production optimize-attribute below 4
 production optimize-attribute clear 9
 production optimize-attribute jumpable 16
+production optimize-attribute desired 20
 
 
 ## Propose initialize-knight-swap when its conditions below hold.
@@ -48,40 +49,46 @@ sp {knight-swap*apply*initialize-knight-swap
    (<o-location-7> ^object-handle location-7 ^anchored true ^type location ^color red ^row 3 ^column 1 ^static true)
    (<o-location-8> ^object-handle location-8 ^anchored true ^type location ^row 3 ^column 2 ^static true)
    (<o-location-9> ^object-handle location-9 ^anchored true ^type location ^color red ^row 3 ^column 3 ^static true)
-   (<o-block-10> ^object-handle block-10 ^anchored true ^type block ^color red ^static true)
-   (<o-block-11> ^object-handle block-11 ^anchored true ^type block ^color red ^static true)
-   (<o-block-12> ^object-handle block-12 ^anchored true ^type block ^color blue ^static true)
-   (<o-block-13> ^object-handle block-13 ^anchored true ^type block ^color blue ^static true)
+   (<o-block-10> ^object-handle block-10 ^anchored true ^type block ^color red)
+   (<o-block-11> ^object-handle block-11 ^anchored true ^type block ^color red)
+   (<o-block-12> ^object-handle block-12 ^anchored true ^type block ^color blue)
+   (<o-block-13> ^object-handle block-13 ^anchored true ^type block ^color blue)
    (<o-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 4 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle block-10 ^matched true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle block-11 ^matched true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle block-12 ^matched true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle block-13 ^matched true)
    (<w> ^on <on-0>)
-   (<on-0> ^argument1 <o-block-10> ^argument2 <o-location-1>)
+   (<on-0> ^argument1 <o-block-10> ^argument2 <o-location-2>)
    (<w> ^on <on-1>)
-   (<on-1> ^argument1 <o-block-11> ^argument2 <o-location-3>)
+   (<on-1> ^argument1 <o-block-11> ^argument2 <o-location-6>)
    (<w> ^on <on-2>)
-   (<on-2> ^argument1 <o-block-12> ^argument2 <o-location-7>)
+   (<on-2> ^argument1 <o-block-12> ^argument2 <o-location-4>)
    (<w> ^on <on-3>)
-   (<on-3> ^argument1 <o-block-13> ^argument2 <o-location-9>)
+   (<on-3> ^argument1 <o-block-13> ^argument2 <o-location-8>)
    (<w> ^below <below-0>)
-   (<below-0> ^argument1 <o-location-1> ^argument2 <o-block-10>)
+   (<below-0> ^argument1 <o-location-2> ^argument2 <o-block-10>)
    (<w> ^below <below-1>)
-   (<below-1> ^argument1 <o-location-3> ^argument2 <o-block-11>)
+   (<below-1> ^argument1 <o-location-6> ^argument2 <o-block-11>)
    (<w> ^below <below-2>)
-   (<below-2> ^argument1 <o-location-7> ^argument2 <o-block-12>)
+   (<below-2> ^argument1 <o-location-4> ^argument2 <o-block-12>)
    (<w> ^below <below-3>)
-   (<below-3> ^argument1 <o-location-9> ^argument2 <o-block-13>)
-   (<w> ^clear <clear-location-2>)
-   (<clear-location-2> ^argument1 <o-location-2>)
-   (<w> ^clear <clear-location-4>)
-   (<clear-location-4> ^argument1 <o-location-4>)
+   (<below-3> ^argument1 <o-location-8> ^argument2 <o-block-13>)
+   (<w> ^clear <clear-location-1>)
+   (<clear-location-1> ^argument1 <o-location-1>)
+   (<w> ^clear <clear-location-3>)
+   (<clear-location-3> ^argument1 <o-location-3>)
    (<w> ^clear <clear-location-5>)
    (<clear-location-5> ^argument1 <o-location-5>)
-   (<w> ^clear <clear-location-6>)
-   (<clear-location-6> ^argument1 <o-location-6>)
-   (<w> ^clear <clear-location-8>)
-   (<clear-location-8> ^argument1 <o-location-8>)
+   (<w> ^clear <clear-location-7>)
+   (<clear-location-7> ^argument1 <o-location-7>)
+   (<w> ^clear <clear-location-9>)
+   (<clear-location-9> ^argument1 <o-location-9>)
    (<w> ^clear <clear-block-10>)
    (<clear-block-10> ^argument1 <o-block-10>)
    (<w> ^clear <clear-block-11>)
@@ -130,7 +137,7 @@ sp {knight-swap*elaborate*problem-space
    (state <s> ^name knight-swap)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name knight-swap ^copy-relation below ^share-relation jumpable ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name knight-swap ^copy-relation below ^share-relation jumpable ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
 }
 
 sp {knight-swap*elaborate*problem-space*mea-substate
@@ -139,7 +146,7 @@ sp {knight-swap*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name knight-swap ^dont-copy-object-attribute goal-met)
+   (<p> ^name knight-swap ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -254,4 +261,52 @@ sp {knight-swap*elaborate*goal*colors-matched
    (<on-block-13> ^argument1 <b-block-13> ^argument2 <l-block-13>)
 -->
    (<t> ^goal-met true)
+}
+## Goal, one desired per block (L8-032): a block on a location of its own color is matched.
+sp {knight-swap*elaborate*block*matched*block-10
+   (state <s> ^problem-space.name knight-swap ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-10)
+-->
+   (<b> ^matched true)
+}
+
+sp {knight-swap*elaborate*block*matched*block-11
+   (state <s> ^problem-space.name knight-swap ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-11)
+-->
+   (<b> ^matched true)
+}
+
+sp {knight-swap*elaborate*block*matched*block-12
+   (state <s> ^problem-space.name knight-swap ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-12)
+-->
+   (<b> ^matched true)
+}
+
+sp {knight-swap*elaborate*block*matched*block-13
+   (state <s> ^problem-space.name knight-swap ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle block-13)
+-->
+   (<b> ^matched true)
 }

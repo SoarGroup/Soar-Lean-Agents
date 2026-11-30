@@ -14,14 +14,15 @@
 ##   A-V3: Suck is proposed only in a dirty square: sucking a clean square changes nothing, so it is never part of a shortest plan.
 ##   A-V4: "as few steps as possible": unit cost per action, read through the library's search settings, not through the rules.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute square 4
-production optimize-attribute agent 4
-production optimize-attribute task 4
+production optimize-attribute square 2
+production optimize-attribute agent 2
+production optimize-attribute task 2
 production optimize-attribute object 4
 production optimize-attribute at 2
 production optimize-attribute dirty 2
 production optimize-attribute next 2
 production optimize-attribute clean 2
+production optimize-attribute desired 6
 
 
 ## Propose initialize-vacuum-world when its conditions below hold.
@@ -38,13 +39,15 @@ sp {vacuum-world*apply*initialize-vacuum-world
 -->
    (<s> ^name vacuum-world ^desireds <ds>)
    (<objs> ^square <k-left> <k-right> ^agent <k-vacuum> ^task <k-task>)
-   (<k-left> ^object-handle left ^anchored true ^type square ^name left ^static true)
-   (<k-right> ^object-handle right ^anchored true ^type square ^name right ^static true)
+   (<k-left> ^object-handle left ^anchored true ^type square ^name left)
+   (<k-right> ^object-handle right ^anchored true ^type square ^name right)
    (<k-vacuum> ^object-handle vacuum ^anchored true ^type agent ^name vacuum ^static true)
    (<k-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 2 ^desired <d1> ^desired <d2>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle left ^goal-part true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle right ^goal-part true)
    (<w> ^at <rel-1>)
    (<rel-1> ^argument1 <k-vacuum> ^argument2 <k-left>)
    (<w> ^dirty <rel-2>)
@@ -58,12 +61,12 @@ sp {vacuum-world*apply*initialize-vacuum-world
    (log 1 (crlf) |Initialize vacuum-world.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space, ^share-relation.
+## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
 sp {vacuum-world*elaborate*problem-space
    (state <s> ^name vacuum-world)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name vacuum-world ^copy-relation at ^copy-relation dirty ^copy-relation clean ^share-relation next ^dont-copy-object-attribute goal-met)
+   (<p> ^name vacuum-world ^copy-relation at ^copy-relation dirty ^copy-relation next ^copy-relation clean ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 sp {vacuum-world*elaborate*problem-space*mea-substate
@@ -72,7 +75,7 @@ sp {vacuum-world*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name vacuum-world ^dont-copy-object-attribute goal-met)
+   (<p> ^name vacuum-world ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -218,4 +221,28 @@ sp {vacuum-world*elaborate*goal
    (<r2> ^argument1 <x-right>)
 -->
    (<task> ^goal-met true)
+}
+
+## Goal (statement 6), one desired per square (World-Conventions L8-032): ^goal-part true on left when it meets its part.
+sp {vacuum-world*elaborate*goal*part*left
+   (state <s> ^problem-space.name vacuum-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^square <x>)
+   (<x> ^object-handle left)
+   (<w> ^clean <r1>)
+   (<r1> ^argument1 <x>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 6), one desired per square (World-Conventions L8-032): ^goal-part true on right when it meets its part.
+sp {vacuum-world*elaborate*goal*part*right
+   (state <s> ^problem-space.name vacuum-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^square <x>)
+   (<x> ^object-handle right)
+   (<w> ^clean <r1>)
+   (<r1> ^argument1 <x>)
+-->
+   (<x> ^goal-part true)
 }

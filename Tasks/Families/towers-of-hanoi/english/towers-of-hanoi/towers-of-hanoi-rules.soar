@@ -11,13 +11,14 @@
 ##   A-TH2: "the top disk of a peg": the smallest disk on its peg (no smaller disk on the same peg), a derived relation top(disk, peg).
 ##   A-TH3: "an empty peg or a larger disk": the target peg has no disk smaller than the moved one (its top disk, if any, is larger), a derived relation can-take(peg, disk). Negations stay in derived relations, which the operators test positively (W-CHK-009).
 ##   A-TH4: "another peg": peg C, read from the original agent's initialize rules (the English does not name it; JL allowed reading initial states there).
-##   A-TH5: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails; a situation is where each disk is.
+##   A-TH5: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire); a situation is where each disk is.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute peg 7
-production optimize-attribute disk 7
-production optimize-attribute task 7
+production optimize-attribute peg 3
+production optimize-attribute disk 3
+production optimize-attribute task 2
 production optimize-attribute object 7
 production optimize-attribute on 3
+production optimize-attribute desired 10
 
 
 ## Propose initialize-towers-of-hanoi when its conditions below hold.
@@ -37,13 +38,17 @@ sp {towers-of-hanoi*apply*initialize-towers-of-hanoi
    (<k-a> ^object-handle a ^anchored true ^type peg ^name a ^static true)
    (<k-b> ^object-handle b ^anchored true ^type peg ^name b ^static true)
    (<k-c> ^object-handle c ^anchored true ^type peg ^name c ^static true)
-   (<k-small> ^object-handle small ^anchored true ^type disk ^name small ^size 1 ^static true)
-   (<k-medium> ^object-handle medium ^anchored true ^type disk ^name medium ^size 2 ^static true)
-   (<k-large> ^object-handle large ^anchored true ^type disk ^name large ^size 3 ^static true)
+   (<k-small> ^object-handle small ^anchored true ^type disk ^name small ^size 1)
+   (<k-medium> ^object-handle medium ^anchored true ^type disk ^name medium ^size 2)
+   (<k-large> ^object-handle large ^anchored true ^type disk ^name large ^size 3)
    (<k-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 3 ^desired <d1> ^desired <d2> ^desired <d3>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle small ^goal-part true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle medium ^goal-part true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle large ^goal-part true)
    (<w> ^on <rel-1>)
    (<rel-1> ^argument1 <k-small> ^argument2 <k-a>)
    (<w> ^on <rel-2>)
@@ -58,7 +63,7 @@ sp {towers-of-hanoi*elaborate*problem-space
    (state <s> ^name towers-of-hanoi)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name towers-of-hanoi ^dont-copy-object-attribute goal-met)
+   (<p> ^name towers-of-hanoi ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 sp {towers-of-hanoi*elaborate*problem-space*mea-substate
@@ -67,7 +72,7 @@ sp {towers-of-hanoi*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name towers-of-hanoi ^dont-copy-object-attribute goal-met)
+   (<p> ^name towers-of-hanoi ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -208,8 +213,50 @@ sp {towers-of-hanoi*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## Goal (statement 4), one desired per disk (World-Conventions L8-032): ^goal-part true on small when it meets its part.
+sp {towers-of-hanoi*elaborate*goal*part*small
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^disk <x>)
+   (<x> ^object-handle small)
+   (<objs> ^peg <k-c>)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-c>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 4), one desired per disk (World-Conventions L8-032): ^goal-part true on medium when it meets its part.
+sp {towers-of-hanoi*elaborate*goal*part*medium
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^disk <x>)
+   (<x> ^object-handle medium)
+   (<objs> ^peg <k-c>)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-c>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 4), one desired per disk (World-Conventions L8-032): ^goal-part true on large when it meets its part.
+sp {towers-of-hanoi*elaborate*goal*part*large
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^disk <x>)
+   (<x> ^object-handle large)
+   (<objs> ^peg <k-c>)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-c>)
+-->
+   (<x> ^goal-part true)
+}
+
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
-## its look-ahead path fails, and the library rejects it. Situation: where each disk is (on).
+## its look-ahead path fails (L14-068). Situation: where each disk is (on).
 sp {towers-of-hanoi*elaborate*ancestor-world*parent
    (state <s> ^name evaluate-operator ^superstate.superstate.world <aw>)
 -->
@@ -224,16 +271,33 @@ sp {towers-of-hanoi*elaborate*ancestor-world*inherited
 
 ## Elaborate failure repeated situation: adds ^failure.
 sp {towers-of-hanoi*elaborate*failure*repeated-situation
-   (state <s> ^name evaluate-operator ^look-ahead-operator <o> ^ancestor-world <aw> ^desireds <ds> ^world <w>)
-   (<w> ^anchored-world true ^versioned-operator <o>)
-  -{(<w> ^on <r>)
-    (<r> ^argument1 <x> ^argument2 <p>)
-    (<x> ^type << disk >> ^object-handle <h>)
-    (<p> ^object-handle <ph>)
-    (<aw> ^on <ar>)
-    (<ar> ^argument1 <ax> ^argument2 <ap>)
-    (<ax> ^object-handle <h>)
-    (<ap> ^object-handle <> <ph>)}
+   (state <s> ^name evaluate-operator ^look-ahead-operator ^ancestor-world <aw> ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^local-version ^objects <objs>)
+   (<aw> ^objects <aobjs>)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x1> ^argument2 <p1>)
+   (<x1> ^object-handle large)
+   (<p1> ^object-handle <ph1>)
+   (<aw> ^on <ar1>)
+   (<ar1> ^argument1 <ax1> ^argument2 <ap1>)
+   (<ax1> ^object-handle large)
+   (<ap1> ^object-handle <ph1>)
+   (<w> ^on <r2>)
+   (<r2> ^argument1 <x2> ^argument2 <p2>)
+   (<x2> ^object-handle medium)
+   (<p2> ^object-handle <ph2>)
+   (<aw> ^on <ar2>)
+   (<ar2> ^argument1 <ax2> ^argument2 <ap2>)
+   (<ax2> ^object-handle medium)
+   (<ap2> ^object-handle <ph2>)
+   (<w> ^on <r3>)
+   (<r3> ^argument1 <x3> ^argument2 <p3>)
+   (<x3> ^object-handle small)
+   (<p3> ^object-handle <ph3>)
+   (<aw> ^on <ar3>)
+   (<ar3> ^argument1 <ax3> ^argument2 <ap3>)
+   (<ax3> ^object-handle small)
+   (<ap3> ^object-handle <ph3>)
 -->
    (<s> ^failure <ds>)
 }

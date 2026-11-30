@@ -142,6 +142,19 @@ sp {{{name}*elaborate*goal*all-matched
    (<t> ^goal-met true)
 }}
 ''')
+    t.per_object_goal('matched', [h for h, _ in blocks], f'''
+## Goal, one desired per block (L8-032): a block on the location with its {attr} is matched.
+sp {{{name}*elaborate*block*matched
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <l>)
+   (<b> ^type block ^{attr} <v>)
+   (<l> ^type location ^{attr} <v>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+-->
+   (<b> ^matched true)
+}}
+''')
 
 
 def _task(name, world, title, nums, note, trans, default_world, extra_static=None):
@@ -321,6 +334,19 @@ sp {{{tn}*elaborate*goal*covered
 {conds}{green}
 -->
    (<t> ^goal-met true)
+}}
+''')
+    if not goal_green:   # with the added red-block condition the goal is not one part per location (L8-032)
+        t.per_object_goal('covered', locs, f'''
+## Goal, one desired per location (L8-032): a location below an object is covered.
+sp {{{tn}*elaborate*location*covered
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^below <bw>)
+   (<objs> ^object <l>)
+   (<l> ^type location)
+   (<bw> ^argument1 <l>)
+-->
+   (<l> ^covered true)
 }}
 ''')
     _finish(t, name, world, default_world)

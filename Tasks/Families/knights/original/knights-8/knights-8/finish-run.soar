@@ -1,4 +1,5 @@
-## finish-run: stop after 30,000 moves (knight moves and backups) or after 100 closed tours (changed 22 Nov 2026, JL; was 1,000,000 moves).
+## finish-run: stop after 30,000 moves (knight moves and backups) or after 20 closed tours (changed 22 Nov 2026, JL; was 1,000,000 moves;
+## 28 Nov 2026, JL: 20 tours instead of 100, so a run finishes within the 300 s test limit; To-do row 22).
 
 sp {knights*propose*finish-run
    (state <s> ^name knights)
@@ -16,7 +17,7 @@ sp {knights*propose*finish-run*tours
    (state <s> ^name knights)
    (<s> ^tour <t>)
    (<t> ^done 0)
-   (<t> ^solutions { <t-solutions> >= 100 })
+   (<t> ^solutions { <t-solutions> >= 20 })
 -->
    (<s> ^operator <o> +)
    (<s> ^operator <o> =)

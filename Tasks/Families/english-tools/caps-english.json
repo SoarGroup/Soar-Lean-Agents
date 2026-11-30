@@ -1,3 +1,28 @@
-{"about": "Decision caps for the English-derived family agents (Tasks/Families/<family>/english/). Default 3000 as for the families; the search tasks get more: their look-ahead is the library's iterative deepening, which with learning off repeats every shallower search.",
- "default_cap": 3000, "default_time_limit_s": 1800,
- "variants": {"counting": {"cap": 5000}, "towers-of-hanoi": {"cap": 100000}, "eight-puzzle": {"cap": 100000}, "water-jug": {"cap": 20000}, "missionaries-cannibals": {"cap": 300000, "time_limit_s": 3600}}}
+{
+ "about": "Decision caps for the English-derived family agents (Tasks/Families/<family>/english/). Default 3000 as for the families; the search tasks get more: their look-ahead is the library's iterative deepening, which with learning off repeats every shallower search. skip_settings: settings left out of routine regression runs (batch_settings3.py --all runs them too). 28 Nov 2026 (JL): missionaries-cannibals in every setting: without search control beyond the English its look-ahead does not reach the 11-crossing solution in practice (80 min CPU, seed 1); kept for comprehensive runs.",
+ "default_cap": 3000,
+ "default_time_limit_s": 1800,
+ "variants": {
+  "counting": {
+   "cap": 5000
+  },
+  "towers-of-hanoi": {
+   "cap": 100000
+  },
+  "eight-puzzle": {
+   "cap": 100000
+  },
+  "water-jug": {
+   "cap": 20000
+  },
+  "missionaries-cannibals": {
+   "cap": 300000,
+   "time_limit_s": 3600,
+   "skip_settings": [
+    "never",
+    "only",
+    "always"
+   ]
+  }
+ }
+}

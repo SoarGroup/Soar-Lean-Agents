@@ -174,6 +174,20 @@ sp {{goose-fox-beans*elaborate*failure*green-and-yellow-on-opposite-bank
 
 ''' + GOAL + '''
 ''')
+# Statement 18, one desired per block (World-Conventions L8-032): a block on the destination bank has crossed.
+t.per_object_goal('crossed', blocks, '''
+## Goal, one desired per block (L8-032): a block on the destination bank has crossed.
+sp {goose-fox-beans*elaborate*block*crossed
+   (state <s> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <dest>)
+   (<b> ^type block)
+   (<dest> ^type location ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+-->
+   (<b> ^crossed true)
+}
+''')
 
 out = 'goose-fox-beans-rules.soar' if WORLD == 'init-fox.world' else f'goose-fox-beans-rules-{WORLD[:-6]}.soar'
 t.write(out)

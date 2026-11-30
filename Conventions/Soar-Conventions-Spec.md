@@ -1,18 +1,18 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 23 November 2026, 15:52 by `gen_spec.py` from `Soar-Conventions.xlsx` (303 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 November 2026, 20:08 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
 | Level | Rows | Meaning |
 |---|---|---|
-| [L0 Definitional](#l0-definitional) | 113 | Describes what Soar is or does: definitions, syntax and architectural mechanisms. A program cannot violate it. |
+| [L0 Definitional](#l0-definitional) | 114 | Describes what Soar is or does: definitions, syntax and architectural mechanisms. A program cannot violate it. |
 | [L1 Architectural](#l1-architectural) | 24 | Tells the programmer what to do or avoid, where the architecture makes a violation fail. |
 | [L2 Universal practice](#l2-universal-practice) | 14 | Adopted in essentially every Soar program. |
-| [L3 Guidance](#l3-guidance) | 103 | Guidance from the Soar manual and tutorial that the library material supports. |
+| [L3 Guidance](#l3-guidance) | 111 | Guidance from the Soar manual and tutorial that the library material supports. |
 | [L3S Guidance (Soar only)](#l3s-guidance-soar-only) | 4 | L3 guidance for Soar programs in general that World-Conventions-v6 does not include, because a more specific world convention replaces it. The World-Conventions column gives the reason. |
 | [L4 Default rules](#l4-default-rules) | 9 | Provided or assumed by Soar's general default rules (e.g. an operator no-change substate gets ^name of the operator; ^top-state). |
-| [L5 Selection space (classic)](#l5-selection-space-classic) | 22 | Conventions of the default selection / look-ahead library (^desired, ^success, ^problem-space copy controls, evaluation values). |
+| [L5 Selection space (classic)](#l5-selection-space-classic) | 25 | Conventions of the default selection / look-ahead library (^desired, ^success, ^problem-space copy controls, evaluation values). |
 | [L6P Project (constrained)](#l6p-project-constrained) | 14 | This project's stricter conventions for generated agents (plan of 5 Nov 2026; Water Jug DSL v0). |
 
 ## L0 Definitional
@@ -1336,6 +1336,14 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 5.3.3 Eligibility Traces
 
+**L0-114** (Definition, Must, fact, shared with World-Conventions) — Soar makes the last reinforcement-learning update of an episode when the agent halts: the operator selected last is updated with the reward it received, with no next operator. A run stopped by (interrupt) or by the run limit makes no such update.
+
+*Rationale:* With an interrupt the operator that ends an episode is never credited with the terminal reward.
+
+*If violated:* RL agents do not learn the terminal reward (World-Conventions L8-031: mac-rl world version ended with interrupt, no learned value below -0.003 in 3,000 episodes).
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L8-031
+
 ### Input/output link
 
 **L0-109** (Definition, Must, fact, shared with World-Conventions, formerly IO-001) — Input functions add and remove WMEs at the start of each decision cycle, and output functions process the output-link commands at the end of each cycle. The environment may apply the action then or together with the next input (as in a gym step).
@@ -2280,6 +2288,20 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
+**L3-109** (Requirement, Should, convention, shared with World-Conventions) — Objects that nothing in the task tells apart are represented by counts. Objects are interchangeable when they have the same attributes, take part only in the same kinds of relations and only with objects that are not themselves interchangeable (on a bank, in a container), and no statement of the task refers to one of them alone. The state then keeps one count per kind on each place, and operators take a kind and change the counts.
+
+*Rationale:* Individuals that are always treated alike multiply the operators and the states (every permutation), and every learned rule tests each of them. World-Conventions L7-027: missionaries and cannibals, 5 crossings instead of 21 and 529-576 decisions instead of 1,680-2,081.
+
+*If violated:* Search over permutations of identical objects; large learned rules; slow or no solution.
+
+*Example:*
+
+```
+(<bank> ^missionary-count 3 ^cannibal-count 3)
+```
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L7-027
+
 ### Goal/desired representation
 
 **L3-024** (Requirement, Should, convention, shared with World-Conventions, formerly GOL-012) — The goal is a structure on the state, created at initialization, and success is recognized by comparing it with the current state; the goal is not hard-coded in a rule.
@@ -2316,6 +2338,20 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 *See:* parent L5-008
 
 *Source:* Tutorial Part 4, 1. Missionaries and Cannibals Definition; Tutorial Part 4, 9. Search Control: Undoing the Last Operator
+
+**L3-110** (Requirement, Should, convention, shared with World-Conventions) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one.
+
+*Rationale:* Progress can then be counted part by part, which search control and evaluation can use; a single goal test is 0 or 1. Positive tests keep their reasons in learned rules, where a negated test is dropped (L3-100).
+
+*If violated:* Uninformed search to the full solution depth; over-general learned rules from negated goal tests.
+
+*Example:*
+
+```
+(<d> ^object <o>) (<o> ^object-handle b4 ^sorted true)
+```
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L8-032, L8-020
 
 ### Operator WM representation
 
@@ -2546,6 +2582,38 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
+**L3-106** (Requirement, Should, convention, shared with World-Conventions) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value > <v1>, or a numeric index); <> alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
+
+*Rationale:* Each instantiation creates a new operator: k symmetric bindings give k! duplicates, every pairwise preference rule multiplies the cost, and in look-ahead this repeats in every evaluated state.
+
+*If violated:* Duplicate operators; preference rules fire combinatorially (World-Conventions L9-026: KenKen 6-2, about 10,000 firings of one rule).
+
+*Example:*
+
+```
+(<s> ^cand <x1> ^cand { <x2> <> <x1> }) (<x1> ^value <v1>) (<x2> ^value > <v1>)
+```
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L9-026
+
+**L3-107** (Requirement, Should, convention, shared with World-Conventions) — Two proposal rules do not propose the same operator with the same parameters in the same state: combine them into one proposal, or give such duplicates an indifferent preference.
+
+*Rationale:* Duplicates across rules inflate the operator set as duplicates within one rule do (L3-106).
+
+*If violated:* Duplicate operators; preference and look-ahead costs multiply.
+
+*See:* parent L3-106
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L9-027
+
+**L3-111** (Requirement, Should, convention, shared with World-Conventions) — When a task is a set of slots that are each filled once and whose fills commute (every order reaches the same states, each fill is legal when made, and no state on the way loses), the fill operators are proposed only for the first unfilled slot, in one fixed order.
+
+*Rationale:* Search over every order of k commuting fills repeats the same work up to k! times. A fixed order removes the duplicate orderings and loses no solution; it is not a preference among fills and changes no evaluation.
+
+*If violated:* World-Conventions L21-001: KenKen 459-473 decisions on seeds 1-3 without the order, 73-81 with it.
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L21-001
+
 ### Rule: operator elaboration
 
 **L3-043** (Requirement, Should, convention, formerly OEL-004) — Issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
@@ -2702,7 +2770,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: monitoring/output
 
-**L3-053** (Requirement, Should, convention, shared with World-Conventions, formerly MON-002) — (halt) is used only when the run must end for good; (interrupt) is used for debugging, to stop the run so that the program can be examined and resumed.
+**L3-053** (Requirement, Should, convention, shared with World-Conventions, formerly MON-002) — (halt) is used only when the run must end for good. (interrupt) stops the run so that it can be examined and resumed: for debugging, and when the program detects an error it cannot recover from. An episodic RL task ends its episodes with (halt) (L3-105).
 
 *Rationale:* Halt terminates the run irreversibly.
 
@@ -3086,6 +3154,32 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* blocks-world-look-ahead-state-eval (world-lean), 21 Nov 2026; Soar – To-do row 4
 
+**L3-108** (Requirement, Should, convention, shared with World-Conventions) — When a substate result stands for an unknown outcome because a semantic or episodic retrieval found nothing (for example a default evaluation), the rule that writes it tests ^quiescence t, so no chunk is learned from it (L0-094). Results computed from what a retrieval returned are learned as usual.
+
+*Rationale:* What such a result depends on is the absence of a matching memory, which is not in working memory and can change as memory grows; a chunk would turn a one-time guess into a permanent evaluation. Testing the cue does not make the chunk correct.
+
+*If violated:* World-Conventions L11-008: blocks-world-epmem with chunk always learns a default evaluation as a best preference and alternates two moves until the decision cap.
+
+*Example:*
+
+```
+sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-unknown) ... --> (<ev> ^symbolic-value partial-success)}
+```
+
+*See:* parent L3-064
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L11-008
+
+**L3-112** (Requirement, Should, convention, shared with World-Conventions) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong, each with a test case in Soar/bugs: (1) after init-soar, RL template instances bind one variable to two identifiers and never match (rl-template); (2) a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME (ebc-stale-support); (3) a rule learned through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against them before the program's rules are rewritten.
+
+*Rationale:* These are faults of the architecture, not of the program: rewriting the program does not remove them, and they can make correct rules look wrong.
+
+*If violated:* Time spent rewriting correct rules; tasks recorded as learning failures for the wrong reason.
+
+*See:* parent L0-087
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L11-010
+
 ### Learning: RL
 
 **L3-081** (Requirement, May, convention, formerly RL-015) — For table-based RL write one RL rule per state-operator pair; more generally RL rules act as binary features of a linear Q-function approximation (e.g. tile coding), with the update divided equally among contributing rules.
@@ -3191,6 +3285,22 @@ indifferent-selection --epsilon-greedy
 
 *Source:* Generalized from World-Conventions L11-007 (20 Nov 2026)
 
+**L3-105** (Requirement, Must, convention, shared with World-Conventions) — An episodic RL task ends each episode with (halt) in an operator application, not with (interrupt), so that the last operator of the episode receives the terminal reward (L0-114). Stops for errors may still interrupt (L3-053).
+
+*Rationale:* Only halt makes the final RL update.
+
+*If violated:* The move that ends the episode never learns the terminal reward.
+
+*Example:*
+
+```
+sp {task*apply*goal-reached (state <s> ^operator.name goal-reached) --> (halt)}
+```
+
+*See:* parent L0-114
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L8-031
+
 ### Input/output link
 
 **L3-089** (Requirement, Must, convention, shared with World-Conventions, formerly IO-009) — Copy environment reward from the input-link to the reward-link with rules; the reward-link is not part of io and is not written by the environment.
@@ -3259,7 +3369,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
-**L3-093** (Requirement, Must, convention, formerly IO-022) — An agent in an environment halts on the environment's input-link signal that the task instance has ended (for example ^game-over true), by an operator application; the agent's own goal is not the end of the task instance unless the environment says so.
+**L3-093** (Requirement, Must, convention, formerly IO-022) — An agent in an environment halts on the environment's input-link signal that the task instance has ended (for example ^game-over true), by an operator application; the agent's own goal is not the end of the task instance unless the environment says so. The halting operator is proposed only once the agent's state holds every effect it has been told of: each report from the environment, and the effect of each of its own commands that the environment has completed, since the environment may report the end in the same input as the completion of the last command.
 
 *Rationale:* The environment owns the task instance. In the task language Goal is terminal, so a goal reached before the environment's signal stops the agent too early.
 
@@ -3273,7 +3383,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *See:* parent L6P-013
 
-*Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
+*Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026); general form of the World-Conventions second condition (JL, 29 Nov 2026)
 
 ### Settings/commands
 
@@ -3289,15 +3399,15 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §5.3.3.1, p.138-139
 
-**L3-095** (Requirement, May, convention, shared with World-Conventions, formerly SET-011) — An attribute that usually has many values at once is declared with production optimize-attribute before the productions are loaded, to help condition ordering.
+**L3-095** (Requirement, Should, convention, shared with World-Conventions, formerly SET-011) — An attribute that usually has many values at once is declared with production optimize-attribute, sized by its usual number of values (at least 2), before the productions that test it are loaded and before any chunk is learned, to help condition ordering. The declaration orders the conditions of rules loaded after it, chunks included; it never changes what a rule matches.
 
-*Rationale:* Gives the reorderer hints about multi-attributes; has no effect if issued after rules are loaded.
+*Rationale:* Gives the reorderer hints about multi-attributes; has no effect on rules loaded before it. Chunks learned in look-ahead often test several values of one attribute at once; without a hint the reorderer assumes one value and can join those conditions before the tests that narrow them.
 
-*If violated:* Slower matching in problematic cases.
+*If violated:* Slower matching in problematic cases; with learning, the partial matches of one chunk can exhaust memory (World-Conventions L11-009: Instant Insanity past 5.5 GB without the declarations, about 225 MB with them).
 
 *Example:* production optimize-attribute thing 20
 
-*Source:* Manual §9.2.3.8, p.213
+*Source:* Manual §9.2.3.8, p.213; World-Conventions L11-009 (JL, 29 Nov 2026)
 
 **L3-096** (Requirement, Should, convention, shared with World-Conventions, formerly SET-012) — A max-elaborations warning is treated as a sign of a fire-and-retract loop. The limit is raised only for a program that really needs that many elaboration cycles.
 
@@ -3618,6 +3728,22 @@ popd
 
 *Source:* Tutorial Part 5, 1.4.1 Creating the Initial State; Tutorial Part 5, 2.1.2 Add problem space and state copying information; Default selection: evaluate-operator*elaborate*state*add-duplicate-to-state
 
+**L5-025** (Requirement, Should, convention, shared with World-Conventions) — In look-ahead, state structure that no operator changes is shared with the original state, not copied: it is declared with ^one-level-attributes, not ^two-level-attributes (L5-006), so the look-ahead state holds the same identifier.
+
+*Rationale:* Structure that is the same in every look-ahead state need not be copied; sharing saves the copy work in every evaluation (World-Conventions L7-028: Instant Insanity 384 to 134 s without learning, decisions unchanged).
+
+*If violated:* Copy work in every look-ahead state; if an operator does change shared structure, look-ahead changes the real state.
+
+*Example:*
+
+```
+(<p> ^one-level-attributes board-layout ^two-level-attributes tile)
+```
+
+*See:* parent L5-006
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L7-028
+
 ### Goal/desired representation
 
 **L5-007** (Requirement, Must, convention, formerly GOL-001) — A task that uses the selection space represents its goal as ^desired <d> on the task state; evaluations are tied to that desired (^evaluation.desired <d>) and success/failure are reported against it.
@@ -3786,6 +3912,20 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 *Source:* Default selection: selection*select*… and selection*compare*…; Tutorial Part 5, 1.4.4 Evaluating the result
 
+**L5-023** (Requirement, Should, convention, shared with World-Conventions) — In a task whose ties among operators go to look-ahead in the selection space, the program gives no best preference to operators that can tie with each other. It orders them with better/worse or indifferent preferences, or leaves the ordering to the look-ahead.
+
+*Rationale:* The selection space returns a success as a best preference, and a best preference cannot beat another best, so a best from the program hides the success the look-ahead finds.
+
+*If violated:* The look-ahead finds a success but the tie stays and search goes deeper (World-Conventions L15-028: blocks world, 573 decisions and 11 real moves instead of 3).
+
+*Example:*
+
+```
+(<s> ^operator <o1> > <o2>) for a move that puts a block in its goal place over one that does not, in place of (<s> ^operator <o1> >)
+```
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L15-028
+
 ### Rule: operator application
 
 **L5-017** (Requirement, Should, convention, shared with World-Conventions, formerly APP-011) — An operator whose real effect comes from an external environment also has an internal application rule that applies it in the evaluation state, so that look-ahead can predict its effect (L10-007).
@@ -3878,6 +4018,16 @@ chunk add-osk on
 *See:* parent L5-021
 
 *Source:* JL decision, 22 Nov 2026 (gen3 experiment: agents written from English task statements); library v2.46 candidate
+
+**L5-024** (Requirement, Should, convention, shared with World-Conventions) — In the selection space, a result that reflects a limit of the search and not the task, such as a depth cut-off or the exhaustion of the alternatives, is created by rules that test ^quiescence t, so no chunk is learned from it (L0-094).
+
+*Rationale:* Such a result depends on how far the search went, not on the task; a chunk would cache it as a real evaluation.
+
+*If violated:* Learned rules that encode a cut-off or an exhausted search as a real evaluation.
+
+*See:* parent L3-064
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L16-039, L14-045
 
 ## L6P Project (constrained)
 

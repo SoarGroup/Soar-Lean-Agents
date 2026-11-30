@@ -23,13 +23,14 @@
 ##   - The goal (statement 15) is expanded over the blocks of the world file. "The solution has nine steps" (statement 11)
 ##     is checked against the plans, not used.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute block 11
-production optimize-attribute location 11
-production optimize-attribute task 11
+production optimize-attribute block 9
+production optimize-attribute location 2
+production optimize-attribute task 2
 production optimize-attribute object 11
 production optimize-attribute on 6
 production optimize-attribute below 6
 production optimize-attribute clear 7
+production optimize-attribute desired 20
 
 
 ## Propose initialize-tri-peaks when its conditions below hold.
@@ -66,9 +67,25 @@ sp {tri-peaks*apply*initialize-tri-peaks
    (<o-block-9-fx> ^value 5 ^value-plus-1 6 ^value-minus-1 4)
    (<o-location-10> ^object-handle location-10 ^anchored true ^type location ^name garbage ^position 1 ^static true)
    (<o-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 9 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4> ^desired <d5> ^desired <d6> ^desired <d7> ^desired <d8> ^desired <d9>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle block-1 ^trashed true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle block-2 ^trashed true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle block-3 ^trashed true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle block-4 ^trashed true)
+   (<d5> ^object <d5-o>)
+   (<d5-o> ^object-handle block-5 ^trashed true)
+   (<d6> ^object <d6-o>)
+   (<d6-o> ^object-handle block-6 ^trashed true)
+   (<d7> ^object <d7-o>)
+   (<d7-o> ^object-handle block-7 ^trashed true)
+   (<d8> ^object <d8-o>)
+   (<d8-o> ^object-handle block-8 ^trashed true)
+   (<d9> ^object <d9-o>)
+   (<d9-o> ^object-handle block-9 ^trashed true)
    (<w> ^on <on-0>)
    (<on-0> ^argument1 <o-block-1> ^argument2 <o-block-3>)
    (<w> ^on <on-1>)
@@ -115,7 +132,7 @@ sp {tri-peaks*elaborate*problem-space
    (state <s> ^name tri-peaks)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tri-peaks ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name tri-peaks ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute trashed)
 }
 
 sp {tri-peaks*elaborate*problem-space*mea-substate
@@ -124,7 +141,7 @@ sp {tri-peaks*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tri-peaks ^dont-copy-object-attribute goal-met)
+   (<p> ^name tri-peaks ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute trashed)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -352,4 +369,94 @@ sp {tri-peaks*elaborate*goal*all-trashed
    (<b-block-9> ^object-handle block-9 ^position 1)
 -->
    (<t> ^goal-met true)
+}
+## Goal, one desired per block (L8-032): a block in position one is trashed.
+sp {tri-peaks*elaborate*block*trashed*block-1
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-1)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-2
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-2)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-3
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-3)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-4
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-4)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-5
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-5)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-6
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-6)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-7
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-7)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-8
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-8)
+-->
+   (<b> ^trashed true)
+}
+
+sp {tri-peaks*elaborate*block*trashed*block-9
+   (state <s> ^problem-space.name tri-peaks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^position 1)
+   (<b> ^object-handle block-9)
+-->
+   (<b> ^trashed true)
 }

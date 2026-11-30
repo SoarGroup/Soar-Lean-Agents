@@ -1,4 +1,4 @@
-## clean-up-topstate.soar -- agent-world: 1 proposal, 4 applications.
+## clean-up-topstate.soar -- agent-world: 1 proposal, 6 applications.
 
 ## ---- operator proposal ----
 
@@ -86,4 +86,29 @@ sp {agent-world*apply*goal-completed*clean-up-topstate*remove*action-event
    (<events> ^{ <event-type> << executed-action failed-action >> } <event>)
 -->
    (<events> ^<event-type> <event> -)
+}
+
+## Apply clean-up-topstate -> halt: the last step of goal-completed ends a single-task run (L8-031), and a run whose
+## desireds come from elaboration, which has no next task (L19-004). An ongoing agent with desireds from language goes on.
+sp {agent-world*apply*goal-completed*clean-up-topstate*halt*single-task
+   :default
+   (state <s> ^name goal-completed
+              ^operator.name clean-up-topstate
+              ^superstate <top-state>)
+   (<top-state> ^superstate nil
+               -^flags.run-mode ongoing)
+-->
+   (halt)
+}
+
+sp {agent-world*apply*goal-completed*clean-up-topstate*halt*desireds-elaboration
+   :default
+   (state <s> ^name goal-completed
+              ^operator.name clean-up-topstate
+              ^superstate <top-state>)
+   (<top-state> ^superstate nil
+                ^flags.run-mode ongoing
+                ^flags.desireds-source elaboration)
+-->
+   (halt)
 }

@@ -109,6 +109,19 @@ sp {{{name}*elaborate*goal*all-crossed
    (<t> ^goal-met true)
 }}
 ''')
+    t.per_object_goal('crossed', blocks, f'''
+## Goal, one desired per block (L8-032): a block on the destination bank has crossed.
+sp {{{name}*elaborate*block*crossed
+   (state <s> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <dest>)
+   (<b> ^type block)
+   (<dest> ^type location ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+-->
+   (<b> ^crossed true)
+}}
+''')
     tag = C.translate(t, name, control, control_table)
     _finish(t, name, world, default_world, tag)
 

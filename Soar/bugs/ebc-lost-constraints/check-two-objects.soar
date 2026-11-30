@@ -1,0 +1,110 @@
+# EBC lost-constraints test, part 2: the same task with only p and q at the bank (learning off).
+# Without rule 2 the evaluation finds no third object, so cross is NOT rejected (it stays tied with wait).
+# With rule 2 (copied verbatim from what ebc-lost-constraints.soar learns) cross is rejected at once.
+# To run: source check-two-objects.soar, run 3, preferences s1 operator --names.
+chunk never
+watch 0
+
+sp {top*init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^world <w>)
+   (<w> ^objects <os> ^at <r1> <r2>)
+   (<os> ^object <n> <p> <q>)
+   (<n> ^handle near)
+   (<p> ^handle p)
+   (<q> ^handle q)
+   (<r1> ^argument1 <p> ^argument2 <n>)
+   (<r2> ^argument1 <q> ^argument2 <n>)
+}
+
+sp {top*propose*cross
+   (state <s> ^superstate nil ^world.objects <os>)
+   (<os> ^object <p> ^object <q>)
+   (<p> ^handle p)
+   (<q> ^handle q)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name cross ^argument1 <p> ^argument2 <q>)}
+
+sp {top*propose*wait
+   (state <s> ^superstate nil)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name wait)}
+
+# tie between cross and wait -> selection-like substate S2 (tie impasse)
+sp {s2*propose*evaluate
+   (state <s> ^impasse tie ^item <i> -^evaluation)
+   (<i> ^name cross)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name evaluate ^super-operator <i>)}
+
+sp {s2*apply*evaluate
+   (state <s> ^operator <op>)
+   (<op> ^name evaluate ^super-operator <i>)
+-->
+   (<s> ^evaluation <e>)
+   (<e> ^super-operator <i>)}
+
+# evaluate has no further apply that completes -> operator no-change S3 below S2
+sp {s2*propose*evaluate2
+   (state <s> ^impasse tie ^evaluation <e> -^done)
+   (<e> -^value)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name evaluate2 ^evaluation <e>)}
+
+sp {s3*copy-at
+   (state <s> ^superstate <s2>)
+   (<s2> ^operator.name evaluate2 ^superstate.world <w>)
+   (<w> ^at <r>)
+   (<r> ^argument1 <a> ^argument2 <b>)
+-->
+   (<s> ^at <c>)
+   (<c> ^argument1 <a> ^argument2 <b>)}
+
+sp {s3*value
+   (state <s> ^superstate <s2>)
+   (<s2> ^operator <op2> ^superstate <s1>)
+   (<op2> ^name evaluate2 ^evaluation <e>)
+   (<e> ^super-operator <o>)
+   (<o> ^argument1 <a> ^argument2 <b>)
+   (<a> ^handle $ <ha>)
+   (<b> ^handle $ <hb>)
+   (<s1> ^world <w>)
+   (<w> ^objects <os>)
+   (<s> ^at <ra> ^at <rb> ^at <rc>)
+   (<os> ^object <x> ^object <y> ^object <z>)
+   (<x> ^handle <ha>)
+   (<y> ^handle <hb>)
+   (<ra> ^argument1 <x> ^argument2 <bank>)
+   (<rb> ^argument1 { <y> <> <x> } ^argument2 <bank>)
+   (<rc> ^argument1 { <z> <> <x> <> <y> } ^argument2 <bank>)
+-->
+   (<e> ^value failure)}
+
+sp {s2*reject
+   (state <s> ^impasse tie ^superstate <s1> ^evaluation <e>)
+   (<e> ^value failure ^super-operator <o>)
+-->
+   (<s1> ^operator <o> -)}
+
+# Rule 2 as learned (comment out to see the correct behaviour):
+sp {chunk*s2*reject*t4-2
+    :chunk
+    (state <s1> ^operator <o1> + ^world <w1>)
+    (<o1> ^name cross ^argument2 <a1> ^argument1 <a2>)
+    (<a1> ^handle q)
+    (<a2> ^handle p)
+    (<w1> ^at <a3> ^objects <o2> ^at <a5> ^at <a7>)
+    (<a3> ^argument1 <a4> ^argument2 <a6>)
+    (<a4> ^handle p)
+    (<o2> ^object <a4> ^object <o3> ^object <a8>)
+    (<o3> ^handle q)
+    (<a5> ^argument1 <o3> ^argument2 <a6>)
+    (<a7> ^argument2 <a6> ^argument1 <a8>)
+    -->
+    (<s1> ^operator <o1> -)
+}

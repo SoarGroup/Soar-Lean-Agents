@@ -20,3 +20,49 @@ sp {water-jug*halt*goal*success
    (write (crlf) |The problem has been solved.|)
    (halt)
 }
+
+## Rewards (28 Nov 2026, JL; Soar - To-do row 13): the program had none, so the RL values of the expected-value rules learned
+## in look-ahead only decayed toward 0 with use, and in later runs they favoured the operators chosen most often, not those
+## that lead to the goal (seeds 2 and 3: 309 -> 1,174 and 629 -> 1,449 decisions in run 2). Now +1 at the goal and -1 in
+## the two states the task evaluates at -1, with eligibility traces (_firstload.soar). 12 seeds x 15 runs: median decisions
+## 196 (run 1) -> 13 (run 10) -> 13 (run 15), mean 786 -> 261-296; seed 7 reaches the 3,000 cap from run 7 on.
+## +1 at the goal alone (with traces) changed nothing through run 4.
+sp {water-jug*reward*goal
+   (state <s> ^name water-jug)
+   (<s> ^reward-link <r>)
+   (<s> ^desired <d>)
+   (<s> ^success <d>)
+-->
+   (<r> ^reward <w>)
+   (<w> ^value 1)
+}
+
+## Reward -1 in the two states the task evaluates at -1 (both jugs full, both empty; state-evaluation.soar), so that the RL
+## values learned for operators leading there keep that value when the operator is used in the real state.
+sp {water-jug*reward*avoid*1
+   (state <s> ^name water-jug)
+   (<s> ^reward-link <r>)
+   (<s> ^jug <x0>)
+   (<s> ^jug { <x1> <> <x0> })
+   (<x0> ^volume 3)
+   (<x0> ^contents 3)
+   (<x1> ^volume 5)
+   (<x1> ^contents 5)
+-->
+   (<r> ^reward <w>)
+   (<w> ^value -1)
+}
+
+sp {water-jug*reward*avoid*2
+   (state <s> ^name water-jug)
+   (<s> ^reward-link <r>)
+   (<s> ^jug <x0>)
+   (<s> ^jug { <x1> <> <x0> })
+   (<x0> ^volume 3)
+   (<x0> ^contents 0)
+   (<x1> ^volume 5)
+   (<x1> ^contents 0)
+-->
+   (<r> ^reward <w>)
+   (<w> ^value -1)
+}

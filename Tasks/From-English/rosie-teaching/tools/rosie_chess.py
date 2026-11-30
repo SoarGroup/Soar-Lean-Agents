@@ -93,6 +93,19 @@ sp {{{t.name}*elaborate*goal*all-placed
    (<t> ^goal-met true)
 }}
 ''')
+    t.per_object_goal('placed', blocks, f'''
+## Goal, one desired per block (L8-032): a block on a location is placed.
+sp {{{t.name}*elaborate*block*placed
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <l>)
+   (<b> ^type block)
+   (<l> ^type location)
+   (<on> ^argument1 <b> ^argument2 <l>)
+-->
+   (<b> ^placed true)
+}}
+''')
 
 
 def cross_diagonal(objs):

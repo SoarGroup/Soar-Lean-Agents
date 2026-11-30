@@ -1,4 +1,4 @@
-## achieved-desireds.soar -- agent-world: 74 elaborations, 1 application.
+## achieved-desireds.soar -- agent-world: elaborations and 1 application.
 ## v2.47: the rules count both the state's ^desireds and its ^termination-desireds (L8-028).
 
 ## ---- elaborations ----
@@ -124,13 +124,218 @@ sp {agent-world*elaborate*state*unachieved-desired*executed-action*unachieved
    (<desireds> ^unachieved <desired>)
 }
 
+## v2.49 (29 Nov 2026): the counts are found in two steps. A chain rule marks ^achieved-at-least k (and
+## ^unachieved-at-least k) for every k up to the number of achieved (unachieved) desireds; a count rule then takes the k
+## with k + (desired-count - k) both present. Until v2.49 each count rule joined a chain of achieved desireds with a
+## chain of unachieved ones in one rule, so a state's partial matches grew with the product of the two chains: with
+## 9 desireds a look-ahead took about 0.4 s per decision (Rosie suko, chunk never; 7: 3 ms, 8: 27 ms). The counts
+## and the success are the same as before. The chains test positive structure only (^achieved, ^unachieved).
+
+## Elaborate desireds achieved-at-least 0 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-0
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired-count)
+-->
+   (<desireds> ^achieved-at-least 0)
+}
+
+## Elaborate desireds achieved-at-least 1 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-1
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1>)
+-->
+   (<desireds> ^achieved-at-least 1)
+}
+
+## Elaborate desireds achieved-at-least 2 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-2
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> })
+-->
+   (<desireds> ^achieved-at-least 2)
+}
+
+## Elaborate desireds achieved-at-least 3 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-3
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> })
+-->
+   (<desireds> ^achieved-at-least 3)
+}
+
+## Elaborate desireds achieved-at-least 4 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-4
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> })
+-->
+   (<desireds> ^achieved-at-least 4)
+}
+
+## Elaborate desireds achieved-at-least 5 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-5
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> })
+-->
+   (<desireds> ^achieved-at-least 5)
+}
+
+## Elaborate desireds achieved-at-least 6 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-6
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> })
+-->
+   (<desireds> ^achieved-at-least 6)
+}
+
+## Elaborate desireds achieved-at-least 7 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-7
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+-->
+   (<desireds> ^achieved-at-least 7)
+}
+
+## Elaborate desireds achieved-at-least 8 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-8
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+-->
+   (<desireds> ^achieved-at-least 8)
+}
+
+## Elaborate desireds achieved-at-least 9 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-9
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+-->
+   (<desireds> ^achieved-at-least 9)
+}
+
+## Elaborate desireds achieved-at-least 10 -> sets achieved-at-least.
+sp {agent-world*elaborate*desireds*achieved-at-least-10
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+-->
+   (<desireds> ^achieved-at-least 10)
+}
+
+## Elaborate desireds unachieved-at-least 0 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-0
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired-count)
+-->
+   (<desireds> ^unachieved-at-least 0)
+}
+
+## Elaborate desireds unachieved-at-least 1 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-1
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1>)
+-->
+   (<desireds> ^unachieved-at-least 1)
+}
+
+## Elaborate desireds unachieved-at-least 2 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-2
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> })
+-->
+   (<desireds> ^unachieved-at-least 2)
+}
+
+## Elaborate desireds unachieved-at-least 3 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-3
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> })
+-->
+   (<desireds> ^unachieved-at-least 3)
+}
+
+## Elaborate desireds unachieved-at-least 4 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-4
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> })
+-->
+   (<desireds> ^unachieved-at-least 4)
+}
+
+## Elaborate desireds unachieved-at-least 5 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-5
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> })
+-->
+   (<desireds> ^unachieved-at-least 5)
+}
+
+## Elaborate desireds unachieved-at-least 6 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-6
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> })
+-->
+   (<desireds> ^unachieved-at-least 6)
+}
+
+## Elaborate desireds unachieved-at-least 7 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-7
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+-->
+   (<desireds> ^unachieved-at-least 7)
+}
+
+## Elaborate desireds unachieved-at-least 8 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-8
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+-->
+   (<desireds> ^unachieved-at-least 8)
+}
+
+## Elaborate desireds unachieved-at-least 9 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-9
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+-->
+   (<desireds> ^unachieved-at-least 9)
+}
+
+## Elaborate desireds unachieved-at-least 10 -> sets unachieved-at-least.
+sp {agent-world*elaborate*desireds*unachieved-at-least-10
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+-->
+   (<desireds> ^unachieved-at-least 10)
+}
+
 ## Elaborate desired-count1 achieved-1 -> sets success, achieved-desireds-count, unachieved-desireds-count.
-## States
 sp {agent-world*elaborate*desired-count1*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 1
-               ^achieved <desired>)
+               ^achieved-at-least 1
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (1) : | <desireds>)
    (<s> ^success <desireds>)
@@ -138,27 +343,30 @@ sp {agent-world*elaborate*desired-count1*achieved-1
                ^unachieved-desireds-count 0)
 }
 
-## Elaborate desired-count1 achieved-0 -> sets unachieved-desireds-count, achieved-desireds-count.
+## Elaborate desired-count1 achieved-0 -> sets achieved-desireds-count, unachieved-desireds-count.
 sp {agent-world*elaborate*desired-count1*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 1
-               ^unachieved <desired>)
+               ^achieved-at-least 0
+               ^unachieved-at-least 1)
 -->
-   (<desireds> ^unachieved-desireds-count 1
-               ^achieved-desireds-count 0)
+   (<desireds> ^achieved-desireds-count 0
+               ^unachieved-desireds-count 1)
 }
 
-## Elaborate desired-count2 achieved-0 -> sets achieved-desireds-count, unachieved-desireds-count.
-sp {agent-world*elaborate*desired-count2*achieved-0
+## Elaborate desired-count2 achieved-2 -> sets success, achieved-desireds-count, unachieved-desireds-count.
+sp {agent-world*elaborate*desired-count2*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 2
-               ^unachieved <desired>
-                           < <desired>)
+               ^achieved-at-least 2
+               ^unachieved-at-least 0)
 -->
-   (<desireds> ^achieved-desireds-count 0
-               ^unachieved-desireds-count 2)
+   (log 1 (crlf) |Success (2) : | <desireds>)
+   (<s> ^success <desireds>)
+   (<desireds> ^achieved-desireds-count 2
+               ^unachieved-desireds-count 0)
 }
 
 ## Elaborate desired-count2 achieved-1 -> sets achieved-desireds-count, unachieved-desireds-count.
@@ -166,34 +374,32 @@ sp {agent-world*elaborate*desired-count2*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 2
-               ^achieved <desired>
-               ^unachieved <desired2>)
+               ^achieved-at-least 1
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 1)
 }
 
-## Elaborate desired-count2 achieved-2 -> sets success, unachieved-desireds-count, achieved-desireds-count.
-sp {agent-world*elaborate*desired-count2*achieved-2
+## Elaborate desired-count2 achieved-0 -> sets achieved-desireds-count, unachieved-desireds-count.
+sp {agent-world*elaborate*desired-count2*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 2
-               ^achieved <desired>
-                         < <desired>)
+               ^achieved-at-least 0
+               ^unachieved-at-least 2)
 -->
-   (log 1 (crlf) |Success (2) : | <desireds>)
-   (<s> ^success <desireds>)
-   (<desireds> ^unachieved-desireds-count 0
-               ^achieved-desireds-count 2)
+   (<desireds> ^achieved-desireds-count 0
+               ^unachieved-desireds-count 2)
 }
 
 ## Elaborate desired-count3 achieved-3 -> sets success, achieved-desireds-count, unachieved-desireds-count.
-## 3
 sp {agent-world*elaborate*desired-count3*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 3
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> < <desired1> <desired3> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (3) : | <desireds>)
    (<s> ^success <desireds>)
@@ -206,9 +412,8 @@ sp {agent-world*elaborate*desired-count3*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 3
-               ^achieved <desired> { < <desired> <desired2> }
-              -^achieved { <> <desired> <> <desired2> }
-               ^unachieved <desired3>)
+               ^achieved-at-least 2
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 1)
@@ -219,8 +424,8 @@ sp {agent-world*elaborate*desired-count3*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 3
-               ^achieved <desired>
-               ^unachieved <desired2> { < <desired2> <desired3> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 2)
@@ -231,19 +436,20 @@ sp {agent-world*elaborate*desired-count3*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 3
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired1>  < <desired2> <desired3> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 0
                ^unachieved-desireds-count 3)
 }
 
 ## Elaborate desired-count4 achieved-4 -> sets success, achieved-desireds-count, unachieved-desireds-count.
-## 4
 sp {agent-world*elaborate*desired-count4*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 4
-               ^achieved <desired> { < <desired> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (4) : | <desireds>)
    (<s> ^success <desireds>)
@@ -256,8 +462,8 @@ sp {agent-world*elaborate*desired-count4*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 4
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4>)
+               ^achieved-at-least 3
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 1)
@@ -268,8 +474,8 @@ sp {agent-world*elaborate*desired-count4*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 4
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 2)
@@ -280,11 +486,11 @@ sp {agent-world*elaborate*desired-count4*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 4
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 3)
 -->
-   (<desireds>  ^achieved-desireds-count 1
-                ^unachieved-desireds-count 3)
+   (<desireds> ^achieved-desireds-count 1
+               ^unachieved-desireds-count 3)
 }
 
 ## Elaborate desired-count4 achieved-0 -> sets achieved-desireds-count, unachieved-desireds-count.
@@ -292,19 +498,20 @@ sp {agent-world*elaborate*desired-count4*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 4
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 4)
 -->
-   (<desireds>  ^achieved-desireds-count 0
-                ^unachieved-desireds-count 4)
+   (<desireds> ^achieved-desireds-count 0
+               ^unachieved-desireds-count 4)
 }
 
 ## Elaborate desired-count5 achieved-5 -> sets success, achieved-desireds-count, unachieved-desireds-count.
-## 5
 sp {agent-world*elaborate*desired-count5*achieved-5
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 5
-               ^achieved <desired> { < <desired> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> })
+               ^achieved-at-least 5
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (5) : | <desireds>)
    (<s> ^success <desireds>)
@@ -317,8 +524,8 @@ sp {agent-world*elaborate*desired-count5*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 5
-               ^unachieved <desired5>
-               ^achieved <desired> { < <desired> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 4
                ^unachieved-desireds-count 1)
@@ -329,8 +536,8 @@ sp {agent-world*elaborate*desired-count5*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 5
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4> { < <desired4> <desired5> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 2)
@@ -341,8 +548,8 @@ sp {agent-world*elaborate*desired-count5*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 5
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> } { < <desired4> <desired5> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 3)
@@ -353,11 +560,11 @@ sp {agent-world*elaborate*desired-count5*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 5
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> }  { < <desired4> <desired5> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 4)
 -->
-   (<desireds>  ^achieved-desireds-count 1
-                ^unachieved-desireds-count 4)
+   (<desireds> ^achieved-desireds-count 1
+               ^unachieved-desireds-count 4)
 }
 
 ## Elaborate desired-count5 achieved-0 -> sets achieved-desireds-count, unachieved-desireds-count.
@@ -365,24 +572,25 @@ sp {agent-world*elaborate*desired-count5*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 5
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> }  { < <desired4> <desired5> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 5)
 -->
-   (<desireds>  ^achieved-desireds-count 0
-                ^unachieved-desireds-count 5)
+   (<desireds> ^achieved-desireds-count 0
+               ^unachieved-desireds-count 5)
 }
 
-## Elaborate achieved-all-desired6 -> sets success, achieved-desireds-count, unachieved-desireds-count.
-## 6
-sp {agent-world*elaborate*achieved-all-desired6
+## Elaborate desired-count6 achieved-6 -> sets success, achieved-desireds-count, unachieved-desireds-count.
+sp {agent-world*elaborate*desired-count6*achieved-6
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
-   (<desireds>  ^desired-count 6
-                ^achieved <desired> { < <desired> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> }{ < <desired5> <desired6> })
+   (<desireds> ^desired-count 6
+               ^achieved-at-least 6
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (6) : | <desireds>)
    (<s> ^success <desireds>)
-   (<desireds>  ^achieved-desireds-count 6
-                ^unachieved-desireds-count 0)
+   (<desireds> ^achieved-desireds-count 6
+               ^unachieved-desireds-count 0)
 }
 
 ## Elaborate desired-count6 achieved-5 -> sets achieved-desireds-count, unachieved-desireds-count.
@@ -390,8 +598,8 @@ sp {agent-world*elaborate*desired-count6*achieved-5
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 6
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> }
-               ^unachieved <desired6>)
+               ^achieved-at-least 5
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 5
                ^unachieved-desireds-count 1)
@@ -402,8 +610,8 @@ sp {agent-world*elaborate*desired-count6*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 6
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> }
-               ^unachieved <desired5> { < <desired5> <desired6> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 4
                ^unachieved-desireds-count 2)
@@ -414,8 +622,8 @@ sp {agent-world*elaborate*desired-count6*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 6
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4> { < <desired4> <desired5> } { < <desired5> <desired6> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 3)
@@ -426,8 +634,8 @@ sp {agent-world*elaborate*desired-count6*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 6
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 4)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 4)
@@ -438,8 +646,8 @@ sp {agent-world*elaborate*desired-count6*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 6
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 5)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 5)
@@ -450,20 +658,20 @@ sp {agent-world*elaborate*desired-count6*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 6
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 6)
 -->
    (<desireds> ^achieved-desireds-count 0
                ^unachieved-desireds-count 6)
 }
-
-## ---- desired counts 7 to 10 (v2.47, JL: count up to 10 desireds; more than 10 is an error) ----
 
 ## Elaborate desired-count7 achieved-7 -> sets success, achieved-desireds-count, unachieved-desireds-count.
 sp {agent-world*elaborate*desired-count7*achieved-7
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+               ^achieved-at-least 7
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (7) : | <desireds>)
    (<s> ^success <desireds>)
@@ -476,8 +684,8 @@ sp {agent-world*elaborate*desired-count7*achieved-6
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> }
-               ^unachieved <desired7>)
+               ^achieved-at-least 6
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 6
                ^unachieved-desireds-count 1)
@@ -488,8 +696,8 @@ sp {agent-world*elaborate*desired-count7*achieved-5
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> }
-               ^unachieved <desired6> { < <desired6> <desired7> })
+               ^achieved-at-least 5
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 5
                ^unachieved-desireds-count 2)
@@ -500,8 +708,8 @@ sp {agent-world*elaborate*desired-count7*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> }
-               ^unachieved <desired5> { < <desired5> <desired6> } { < <desired6> <desired7> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 4
                ^unachieved-desireds-count 3)
@@ -512,8 +720,8 @@ sp {agent-world*elaborate*desired-count7*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4> { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 4)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 4)
@@ -524,8 +732,8 @@ sp {agent-world*elaborate*desired-count7*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 5)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 5)
@@ -536,8 +744,8 @@ sp {agent-world*elaborate*desired-count7*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 6)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 6)
@@ -548,7 +756,8 @@ sp {agent-world*elaborate*desired-count7*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 7
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 7)
 -->
    (<desireds> ^achieved-desireds-count 0
                ^unachieved-desireds-count 7)
@@ -559,7 +768,8 @@ sp {agent-world*elaborate*desired-count8*achieved-8
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 8
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (8) : | <desireds>)
    (<s> ^success <desireds>)
@@ -572,8 +782,8 @@ sp {agent-world*elaborate*desired-count8*achieved-7
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> }
-               ^unachieved <desired8>)
+               ^achieved-at-least 7
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 7
                ^unachieved-desireds-count 1)
@@ -584,8 +794,8 @@ sp {agent-world*elaborate*desired-count8*achieved-6
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> }
-               ^unachieved <desired7> { < <desired7> <desired8> })
+               ^achieved-at-least 6
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 6
                ^unachieved-desireds-count 2)
@@ -596,8 +806,8 @@ sp {agent-world*elaborate*desired-count8*achieved-5
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> }
-               ^unachieved <desired6> { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 5
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 5
                ^unachieved-desireds-count 3)
@@ -608,8 +818,8 @@ sp {agent-world*elaborate*desired-count8*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> }
-               ^unachieved <desired5> { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 4)
 -->
    (<desireds> ^achieved-desireds-count 4
                ^unachieved-desireds-count 4)
@@ -620,8 +830,8 @@ sp {agent-world*elaborate*desired-count8*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4> { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 5)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 5)
@@ -632,8 +842,8 @@ sp {agent-world*elaborate*desired-count8*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 6)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 6)
@@ -644,8 +854,8 @@ sp {agent-world*elaborate*desired-count8*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 7)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 7)
@@ -656,7 +866,8 @@ sp {agent-world*elaborate*desired-count8*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 8
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 8)
 -->
    (<desireds> ^achieved-desireds-count 0
                ^unachieved-desireds-count 8)
@@ -667,7 +878,8 @@ sp {agent-world*elaborate*desired-count9*achieved-9
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 9
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (9) : | <desireds>)
    (<s> ^success <desireds>)
@@ -680,8 +892,8 @@ sp {agent-world*elaborate*desired-count9*achieved-8
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> }
-               ^unachieved <desired9>)
+               ^achieved-at-least 8
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 8
                ^unachieved-desireds-count 1)
@@ -692,8 +904,8 @@ sp {agent-world*elaborate*desired-count9*achieved-7
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> }
-               ^unachieved <desired8> { < <desired8> <desired9> })
+               ^achieved-at-least 7
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 7
                ^unachieved-desireds-count 2)
@@ -704,8 +916,8 @@ sp {agent-world*elaborate*desired-count9*achieved-6
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> }
-               ^unachieved <desired7> { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 6
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 6
                ^unachieved-desireds-count 3)
@@ -716,8 +928,8 @@ sp {agent-world*elaborate*desired-count9*achieved-5
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> }
-               ^unachieved <desired6> { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 5
+               ^unachieved-at-least 4)
 -->
    (<desireds> ^achieved-desireds-count 5
                ^unachieved-desireds-count 4)
@@ -728,8 +940,8 @@ sp {agent-world*elaborate*desired-count9*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> }
-               ^unachieved <desired5> { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 5)
 -->
    (<desireds> ^achieved-desireds-count 4
                ^unachieved-desireds-count 5)
@@ -740,8 +952,8 @@ sp {agent-world*elaborate*desired-count9*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4> { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 6)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 6)
@@ -752,8 +964,8 @@ sp {agent-world*elaborate*desired-count9*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 7)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 7)
@@ -764,8 +976,8 @@ sp {agent-world*elaborate*desired-count9*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 8)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 8)
@@ -776,7 +988,8 @@ sp {agent-world*elaborate*desired-count9*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 9
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 9)
 -->
    (<desireds> ^achieved-desireds-count 0
                ^unachieved-desireds-count 9)
@@ -787,7 +1000,8 @@ sp {agent-world*elaborate*desired-count10*achieved-10
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 10
+               ^unachieved-at-least 0)
 -->
    (log 1 (crlf) |Success (10) : | <desireds>)
    (<s> ^success <desireds>)
@@ -800,8 +1014,8 @@ sp {agent-world*elaborate*desired-count10*achieved-9
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> }
-               ^unachieved <desired10>)
+               ^achieved-at-least 9
+               ^unachieved-at-least 1)
 -->
    (<desireds> ^achieved-desireds-count 9
                ^unachieved-desireds-count 1)
@@ -812,8 +1026,8 @@ sp {agent-world*elaborate*desired-count10*achieved-8
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> }
-               ^unachieved <desired9> { < <desired9> <desired10> })
+               ^achieved-at-least 8
+               ^unachieved-at-least 2)
 -->
    (<desireds> ^achieved-desireds-count 8
                ^unachieved-desireds-count 2)
@@ -824,8 +1038,8 @@ sp {agent-world*elaborate*desired-count10*achieved-7
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> }
-               ^unachieved <desired8> { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 7
+               ^unachieved-at-least 3)
 -->
    (<desireds> ^achieved-desireds-count 7
                ^unachieved-desireds-count 3)
@@ -836,8 +1050,8 @@ sp {agent-world*elaborate*desired-count10*achieved-6
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> }
-               ^unachieved <desired7> { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 6
+               ^unachieved-at-least 4)
 -->
    (<desireds> ^achieved-desireds-count 6
                ^unachieved-desireds-count 4)
@@ -848,8 +1062,8 @@ sp {agent-world*elaborate*desired-count10*achieved-5
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> }
-               ^unachieved <desired6> { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 5
+               ^unachieved-at-least 5)
 -->
    (<desireds> ^achieved-desireds-count 5
                ^unachieved-desireds-count 5)
@@ -860,8 +1074,8 @@ sp {agent-world*elaborate*desired-count10*achieved-4
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> }
-               ^unachieved <desired5> { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 4
+               ^unachieved-at-least 6)
 -->
    (<desireds> ^achieved-desireds-count 4
                ^unachieved-desireds-count 6)
@@ -872,8 +1086,8 @@ sp {agent-world*elaborate*desired-count10*achieved-3
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> }
-               ^unachieved <desired4> { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 3
+               ^unachieved-at-least 7)
 -->
    (<desireds> ^achieved-desireds-count 3
                ^unachieved-desireds-count 7)
@@ -884,8 +1098,8 @@ sp {agent-world*elaborate*desired-count10*achieved-2
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1> { < <desired1> <desired2> }
-               ^unachieved <desired3> { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 2
+               ^unachieved-at-least 8)
 -->
    (<desireds> ^achieved-desireds-count 2
                ^unachieved-desireds-count 8)
@@ -896,8 +1110,8 @@ sp {agent-world*elaborate*desired-count10*achieved-1
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^achieved <desired1>
-               ^unachieved <desired2> { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 1
+               ^unachieved-at-least 9)
 -->
    (<desireds> ^achieved-desireds-count 1
                ^unachieved-desireds-count 9)
@@ -908,7 +1122,8 @@ sp {agent-world*elaborate*desired-count10*achieved-0
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count 10
-               ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
+               ^achieved-at-least 0
+               ^unachieved-at-least 10)
 -->
    (<desireds> ^achieved-desireds-count 0
                ^unachieved-desireds-count 10)

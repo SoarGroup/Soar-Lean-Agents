@@ -11,12 +11,13 @@
 ##   - The goal ("all the red blocks are on a red location and ...") is expanded over the blocks of the world file: each block
 ##     is on a location of its own color (A-S2). The test is positive.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 10
-production optimize-attribute block 10
-production optimize-attribute task 10
+production optimize-attribute location 3
+production optimize-attribute block 6
+production optimize-attribute task 2
 production optimize-attribute object 10
 production optimize-attribute on 6
 production optimize-attribute below 6
+production optimize-attribute desired 16
 
 
 ## Propose initialize-sorting-puzzle when its conditions below hold.
@@ -36,16 +37,26 @@ sp {sorting-puzzle*apply*initialize-sorting-puzzle
    (<o-red-location-1> ^object-handle red-location-1 ^anchored true ^type location ^color red ^static true)
    (<o-green-location-2> ^object-handle green-location-2 ^anchored true ^type location ^color green ^static true)
    (<o-blue-location-3> ^object-handle blue-location-3 ^anchored true ^type location ^color blue ^static true)
-   (<o-red-block-4> ^object-handle red-block-4 ^anchored true ^type block ^color red ^static true)
-   (<o-green-block-5> ^object-handle green-block-5 ^anchored true ^type block ^color green ^static true)
-   (<o-blue-block-6> ^object-handle blue-block-6 ^anchored true ^type block ^color blue ^static true)
-   (<o-red-block-7> ^object-handle red-block-7 ^anchored true ^type block ^color red ^static true)
-   (<o-green-block-8> ^object-handle green-block-8 ^anchored true ^type block ^color green ^static true)
-   (<o-blue-block-9> ^object-handle blue-block-9 ^anchored true ^type block ^color blue ^static true)
+   (<o-red-block-4> ^object-handle red-block-4 ^anchored true ^type block ^color red)
+   (<o-green-block-5> ^object-handle green-block-5 ^anchored true ^type block ^color green)
+   (<o-blue-block-6> ^object-handle blue-block-6 ^anchored true ^type block ^color blue)
+   (<o-red-block-7> ^object-handle red-block-7 ^anchored true ^type block ^color red)
+   (<o-green-block-8> ^object-handle green-block-8 ^anchored true ^type block ^color green)
+   (<o-blue-block-9> ^object-handle blue-block-9 ^anchored true ^type block ^color blue)
    (<o-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 6 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4> ^desired <d5> ^desired <d6>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle red-block-4 ^sorted true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle green-block-5 ^sorted true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle blue-block-6 ^sorted true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle red-block-7 ^sorted true)
+   (<d5> ^object <d5-o>)
+   (<d5-o> ^object-handle green-block-8 ^sorted true)
+   (<d6> ^object <d6-o>)
+   (<d6-o> ^object-handle blue-block-9 ^sorted true)
    (<w> ^on <on-0>)
    (<on-0> ^argument1 <o-red-block-4> ^argument2 <o-red-location-1>)
    (<w> ^on <on-1>)
@@ -78,7 +89,7 @@ sp {sorting-puzzle*elaborate*problem-space
    (state <s> ^name sorting-puzzle)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name sorting-puzzle ^copy-relation below ^dont-copy-object-attribute goal-met)
+   (<p> ^name sorting-puzzle ^copy-relation below ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sorted)
 }
 
 sp {sorting-puzzle*elaborate*problem-space*mea-substate
@@ -87,7 +98,7 @@ sp {sorting-puzzle*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name sorting-puzzle ^dont-copy-object-attribute goal-met)
+   (<p> ^name sorting-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sorted)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -200,4 +211,76 @@ sp {sorting-puzzle*elaborate*goal*sorted
    (<on-blue-block-9> ^argument1 <b-blue-block-9> ^argument2 <l-blue-block-9>)
 -->
    (<t> ^goal-met true)
+}
+## Goal, one desired per block (L8-032): a block on a location of its own color is sorted.
+sp {sorting-puzzle*elaborate*block*sorted*red-block-4
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle red-block-4)
+-->
+   (<b> ^sorted true)
+}
+
+sp {sorting-puzzle*elaborate*block*sorted*green-block-5
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle green-block-5)
+-->
+   (<b> ^sorted true)
+}
+
+sp {sorting-puzzle*elaborate*block*sorted*blue-block-6
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle blue-block-6)
+-->
+   (<b> ^sorted true)
+}
+
+sp {sorting-puzzle*elaborate*block*sorted*red-block-7
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle red-block-7)
+-->
+   (<b> ^sorted true)
+}
+
+sp {sorting-puzzle*elaborate*block*sorted*green-block-8
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle green-block-8)
+-->
+   (<b> ^sorted true)
+}
+
+sp {sorting-puzzle*elaborate*block*sorted*blue-block-9
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c>)
+   (<l> ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<b> ^object-handle blue-block-9)
+-->
+   (<b> ^sorted true)
 }

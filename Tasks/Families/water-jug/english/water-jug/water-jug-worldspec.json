@@ -57,7 +57,7 @@
     {
       "id": "A-WJ5",
       "kind": "intent",
-      "text": "No repeated-situation control: it compares relations, and the amounts are numbers on the jugs. The look-ahead's depth limit bounds the search.",
+      "text": "Search control, not from the English (JL, 28 Nov 2026, as for the river crossings): a look-ahead state whose jug amounts already occur on its look-ahead path fails (World-Conventions L14-068). The situation is the amount in each jug (the room follows from it), compared jug by jug by positive conditions (JL, 29 Nov 2026; 28-29 Nov 2026 it was compared as one signature string per world and ended as depth-exceeded). Until 28 Nov 2026 the task had no repeated-situation control, which then compared relations only.",
       "stmts": []
     }
   ],
@@ -528,5 +528,13 @@
   "goalStmts": [
     4
   ],
-  "failures": []
+  "failures": [],
+  "repeatControl": {
+    "props": [
+      [
+        "jug",
+        "amount"
+      ]
+    ]
+  }
 }

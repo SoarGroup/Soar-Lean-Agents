@@ -492,7 +492,8 @@ def to_lean(t):
     if t['flags']: L.append('  flags := [' + ', '.join(f'({ls(f)}, {ls(x)})' for f, x in t['flags']) + ']')
     if t.get('repeatControl'):
         rc = t['repeatControl']
-        L.append(f'  repeatControl := some {{ rel := {ls(rc["rel"])}, types := [' + ', '.join(ls(x) for x in rc['types']) + '] }')
+        L.append(f'  repeatControl := some {{ rel := {ls(rc.get("rel") or "")}, types := [' + ', '.join(ls(x) for x in rc.get('types') or []) + ']'
+                 + (', props := [' + ', '.join(f'({ls(ty)}, {ls(q)})' for ty, q in rc['props']) + ']' if rc.get('props') else '') + ' }')
     if t.get('output'):
         f = t['output']
         fields = ([f'command := some {ls(f["command"])}', f'nameAttribute := {ls(f.get("nameAttribute", "name"))}']

@@ -26,3 +26,6 @@ World vocabulary (extracted from the world files loaded above; not part of the d
 Other world files in this folder, not loaded in the dialog: third-kswap2.world
 
 Source: IJCAI 2019 teaching data for games and puzzles, teaching-data/side-swapping-puzzles/4-corner-knights/.
+
+Starting state (added 29 November 2026 by Claude, supervised by John E. Laird; JL: in the original Rosie problem the puzzle starts in the state where four steps is the shortest solution):
+The puzzle starts in third-kswap2.world, not in init-kswap2.world: red blocks on locations 2 and 6, blue blocks on locations 4 and 8 (the middles of the edges). From there each block makes one knight's move onto a location of its color, so the solution has four steps, as statement 7 says (red 2 to 9, red 6 to 7, blue 4 to 3, blue 8 to 1, in any order). From init-kswap2.world (blocks in the corners) the shortest solution is 16 moves (Guarini's problem), which the stated length and the default look-ahead depth of 12 do not allow for. gen.py generates the agent from third-kswap2.world.

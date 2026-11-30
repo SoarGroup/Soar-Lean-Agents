@@ -25,9 +25,9 @@
 ##   - group: locations with the same color; each must sum to ten when filled.
 ##   - Operator write (argument1 = the location, argument2 = number-k for k from 1 to 4).
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 25
-production optimize-attribute task 25
-production optimize-attribute group 25
+production optimize-attribute location 16
+production optimize-attribute task 2
+production optimize-attribute group 4
 production optimize-attribute object 25
 production optimize-attribute empty 4
 production optimize-attribute member 16

@@ -1,0 +1,69 @@
+# RL template variablization after init-soar: minimal test case.
+# Soar 9.6.5 (also present in current master). Run with:  soar -s template-bug.soar   (or: source template-bug.soar)
+rl --set learning on
+indifferent-selection --epsilon-greedy
+watch 0
+
+sp {test*propose*init
+   (state <s> ^superstate nil -^name)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name init)
+}
+
+sp {test*apply*init
+   (state <s> ^operator.name init)
+-->
+   (<s> ^name test ^item <i1> <i2>)
+   (<i1> ^value 1)
+   (<i2> ^value 2)
+}
+
+sp {test*propose*pick
+   (state <s> ^name test ^item <i>)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name pick ^item <i>)
+}
+
+sp {test*apply*pick
+   (state <s> ^operator.name pick)
+-->
+   (halt)
+}
+
+# The template: one RL rule per item value.
+sp {test*rl*pick
+   :template
+   (state <s> ^name test ^operator <o> +)
+   (<o> ^name pick ^item <i>)
+   (<i> ^value <v>)
+-->
+   (<s> ^operator <o> = 0)
+}
+
+# Episode 1: the template makes rl*test*rl*pick*1 and *2 (correct).
+run
+echo \n=== After episode 1 ===\n
+print --rl --full
+
+# Episode 2: new item values, so the template makes new rules after init-soar.
+init-soar
+sp {test*apply*init
+   (state <s> ^operator.name init)
+-->
+   (<s> ^name test ^item <i1> <i2>)
+   (<i1> ^value 3)
+   (<i2> ^value 4)
+}
+run
+echo \n=== After episode 2 (rules made after init-soar) ===\n
+print --rl --full
+
+# Episode 3: same values as episode 2. The malformed rules cannot match (the state has no ^value),
+# so they never contribute to selection and are never updated: their update count (second column) stays 0,
+# while rl*test*rl*pick*1 or *2 was updated once in episode 1.
+init-soar
+run
+echo \n=== RL rules after episode 3 (name, updates, value) ===\n
+print --rl

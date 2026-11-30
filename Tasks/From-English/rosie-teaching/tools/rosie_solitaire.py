@@ -195,6 +195,19 @@ sp {{{tn}*elaborate*goal*all-on-garbage
    (<t> ^goal-met true)
 }
 ''')
+    t.per_object_goal('on-garbage', blocks, f'''
+## Goal, one desired per block (L8-032): a block on a garbage.
+sp {{{tn}*elaborate*block*on-garbage
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <g>)
+   (<b> ^type block)
+   (<g> ^type location ^name garbage)
+   (<on> ^argument1 <b> ^argument2 <g>)
+-->
+   (<b> ^on-garbage true)
+}}
+''')
     _finish(t, name, world, default_world)
 
 
@@ -289,5 +302,16 @@ sp {{{tn}*elaborate*goal*all-trashed
 -->
    (<t> ^goal-met true)
 }
+''')
+    t.per_object_goal('trashed', blocks, f'''
+## Goal, one desired per block (L8-032): a block in position one is trashed.
+sp {{{tn}*elaborate*block*trashed
+   (state <s> ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^object <b>)
+   (<b> ^type block ^position 1)
+-->
+   (<b> ^trashed true)
+}}
 ''')
     _finish(t, name, world, default_world)

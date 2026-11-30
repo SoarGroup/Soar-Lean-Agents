@@ -18,13 +18,14 @@
 ##   A-F5: The second action has no name in the dialog; it is called cross.
 ##   A-F6: "on an opposite bank ... on the opposite bank": both blocks on the same bank.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 7
-production optimize-attribute block 7
-production optimize-attribute task 7
+production optimize-attribute location 2
+production optimize-attribute block 4
+production optimize-attribute task 2
 production optimize-attribute object 7
 production optimize-attribute on 4
 production optimize-attribute below 4
 production optimize-attribute opposite 2
+production optimize-attribute desired 11
 
 
 ## Propose initialize-goose-fox-beans when its conditions below hold.
@@ -43,14 +44,20 @@ sp {goose-fox-beans*apply*initialize-goose-fox-beans
    (<objs> ^location <k-bank-1> <k-bank-2> ^block <k-red-3> <k-yellow-4> <k-green-5> <k-boat-6> ^task <k-task>)
    (<k-bank-1> ^object-handle bank-1 ^anchored true ^type location ^shape bank ^static true)
    (<k-bank-2> ^object-handle bank-2 ^anchored true ^type location ^shape bank ^name destination ^static true)
-   (<k-red-3> ^object-handle red-3 ^anchored true ^type block ^color red ^static true)
-   (<k-yellow-4> ^object-handle yellow-4 ^anchored true ^type block ^color yellow ^static true)
-   (<k-green-5> ^object-handle green-5 ^anchored true ^type block ^color green ^static true)
-   (<k-boat-6> ^object-handle boat-6 ^anchored true ^type block ^shape boat ^static true)
+   (<k-red-3> ^object-handle red-3 ^anchored true ^type block ^color red)
+   (<k-yellow-4> ^object-handle yellow-4 ^anchored true ^type block ^color yellow)
+   (<k-green-5> ^object-handle green-5 ^anchored true ^type block ^color green)
+   (<k-boat-6> ^object-handle boat-6 ^anchored true ^type block ^shape boat)
    (<k-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 4 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle red-3 ^goal-part true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle yellow-4 ^goal-part true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle green-5 ^goal-part true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle boat-6 ^goal-part true)
    (<w> ^on <rel-1>)
    (<rel-1> ^argument1 <k-yellow-4> ^argument2 <k-bank-1>)
    (<w> ^on <rel-2>)
@@ -77,7 +84,7 @@ sp {goose-fox-beans*elaborate*problem-space
    (state <s> ^name goose-fox-beans)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name goose-fox-beans ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met)
+   (<p> ^name goose-fox-beans ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 sp {goose-fox-beans*elaborate*problem-space*mea-substate
@@ -86,7 +93,7 @@ sp {goose-fox-beans*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name goose-fox-beans ^dont-copy-object-attribute goal-met)
+   (<p> ^name goose-fox-beans ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -334,4 +341,60 @@ sp {goose-fox-beans*elaborate*goal
    (<r4> ^argument1 <x-boat-6> ^argument2 <dest>)
 -->
    (<task> ^goal-met true)
+}
+
+## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on red-3 when it meets its part.
+sp {goose-fox-beans*elaborate*goal*part*red-3
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest>)
+   (<dest> ^name destination)
+   (<objs> ^block <x>)
+   (<x> ^object-handle red-3)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <dest>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on yellow-4 when it meets its part.
+sp {goose-fox-beans*elaborate*goal*part*yellow-4
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest>)
+   (<dest> ^name destination)
+   (<objs> ^block <x>)
+   (<x> ^object-handle yellow-4)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <dest>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on green-5 when it meets its part.
+sp {goose-fox-beans*elaborate*goal*part*green-5
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest>)
+   (<dest> ^name destination)
+   (<objs> ^block <x>)
+   (<x> ^object-handle green-5)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <dest>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on boat-6 when it meets its part.
+sp {goose-fox-beans*elaborate*goal*part*boat-6
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest>)
+   (<dest> ^name destination)
+   (<objs> ^block <x>)
+   (<x> ^object-handle boat-6)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <dest>)
+-->
+   (<x> ^goal-part true)
 }

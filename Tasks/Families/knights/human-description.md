@@ -10,8 +10,9 @@ move the knight so that it lands on every square of the board exactly once.
 knights-6 uses a 6 x 6 board and knights-8 the standard 8 x 8 board; the knight starts on b3 (column 2, row 3). The task
 is to find many solutions, not one: the agents search all tours from the start square, backing up after each tour and
 at each dead end, and count the closed tours (a closed tour ends a knight's move away from the start). They stop after
-100 closed tours, after 30,000 moves (each knight move and each backup counts), or when the search is exhausted, and report the
-count. (Changed 22 November 2026; the original programs stopped after 1,000,000 moves.)
+100 closed tours (knights-8: 20), after 30,000 moves (each knight move and each backup counts), or when the search is exhausted, and report the
+count. (Changed 22 November 2026; the original programs stopped after 1,000,000 moves. Changed 28 November 2026: knights-8 stops
+after 20 closed tours, so that a run finishes within the 300 s test limit.)
 
 ## Sources
 

@@ -99,3 +99,33 @@ Runs, library v2.48, seeds 1-3, caps from caps.json, 300 s per variant and setti
 identical in results and decisions to the same variants on v2.48 before its row 12 fix. English-derived agents: eight
 of nine solve every seed in every setting; missionaries-cannibals does not finish in 300 s. Superseded:
 families-world-lean-2026-11-25c.zip.
+
+## 29 November 2026: families-world-lean-2026-11-29-candidate.zip (library v2.49 candidate)
+
+The matching hints in every `_firstload.soar` now size each type set by its own number of objects instead of by all the
+objects (World-Conventions L11-009, JL 29 Nov 2026; kenken-6-1: cell 36, cand 216, tuple 139, puzzle 2 instead of 392
+for each). Only the hint lines differ from the 28 November candidate. The English agents (`<family>/english/<task>/`)
+were updated the same way. Sweep r15, seeds 1-3, with the families' caps: no losses; knights-8 now solves;
+blocks-world-rl 4,460 to 2,424 decisions, water-jug-rl 925 to 576, water-jug-look-ahead-rl 30 of 30. English
+agents: towers-of-hanoi (chunk never) 125,624 to 28,930 decisions, eight-puzzle 13,817 to 6,438, blocks-world 1,356
+to 1,052, water-jug 2,695 to 1,816.
+
+
+## 30 November 2026: one desired per tile in the eight puzzles; ^desired hint (families-world-lean-2026-11-29-candidate.zip, updated)
+
+World-Conventions L8-032 (JL, 29-30 Nov 2026). eight-puzzle and eight-puzzle-expected-value now give the goal as one
+desired per tile, (tK ^at-home true), K = 1..8, in place of (board ^solved true); fifteen-puzzle keeps one desired
+(15 tiles, more than the library's 10). familygen declares ^desired above every other hint when a variant starts with more
+than one desired (as wg.py does): 23 files in 21 variants change. The knights-8 edit of 28 Nov (20 tours) is kept: only the
+23 changed files were replaced in the zip; Family/Families/Knights.lean still says 100 and would undo it if the zip were
+regenerated whole. Results (18 changed variants run; mac, mac-rl and blocks-world-hrl-3level are skipped in routine runs;
+seeds 1-3, chunk never 1 episode, chunk only 2 episodes, cap 3,000, mac-look-ahead 80,000): decisions identical in every run.
+
+## 30 November 2026: families-world-lean-2026-11-30.zip (library v2.49 release)
+The release zip is the 29 November candidate as updated on 30 November (one desired per tile in the eight puzzles, the
+^desired hint, the knights-8 hand edit kept) with no further change. Release evaluation (sweep r17, own settings never,
+only and always; caps.json of 29 Nov): 188 variant-settings run, 16 held out by `skip_settings` (blocks-world-epmem,
+blocks-world-hrl-3level, fifteen-puzzle, mac and mac-rl in every setting; blocks-world-hrl with chunk always); 1,014 of
+1,014 episodes succeed (r15 of 29 Nov: 1,014 of 1,029, the 15 failures being mac-rl, now held out). English families:
+24 family-settings run (missionaries-cannibals held out), 120 of 120 episodes. Results:
+`../Results on library v2.49 (30 Nov 2026).xlsx`.

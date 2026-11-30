@@ -344,7 +344,6 @@ sp {{artists*elaborate*top-state*done
    (<left> ^object-handle left ^empty true)
 -->
    (write |Everyone is across; no artist was ever left unprotected.| (crlf) |TASK-RESULT: success| (crlf))
-   (halt)
 }}
 """)
 # Learning setting from the English statement (World-Conventions L5-021): a line

@@ -92,6 +92,25 @@ class RosieTask:
 
     def add(s, text): s.t.add(text)
 
+    # Goals over every object of a kind (World-Conventions L8-032, JL 29 Nov 2026): "all the red blocks are on a red
+    # location" is given to the library as one desired per object, (<h> ^<attr> true), with an elaboration that sets
+    # ^<attr> on each object that meets its part of the goal. The library's counts of achieved and unachieved desireds
+    # then show progress (iterative deepening starts at the number unachieved; each move that achieves one is seen),
+    # where one ^goal-met desired on the task object showed none. The task's ^goal-met rule is kept for the state checks.
+    MAX_DESIREDS = 10   # the library counts at most 10 desireds (L8-004); more objects keep the single goal desired
+    def per_object_goal(s, attr, handles, rule, goal='goal-met'):
+        """Replace the desired (task ^<goal> true) by one desired (h ^<attr> true) per handle, when there are at most
+        MAX_DESIREDS; rule is the elaboration that sets ^<attr> true on an object. Returns the desired list (or None)."""
+        if not handles or len(handles) > s.MAX_DESIREDS: return None
+        des = [(h, {attr: 'true'}) for h in handles]
+        if goal == 'goal-met':
+            s.t.desired = [d for d in s.t.desired if d != ('task', {'goal-met': 'true'})] + des
+        s.t.goal_desireds = getattr(s.t, 'goal_desireds', {})
+        s.t.goal_desireds[goal] = des
+        if attr not in s.t.derived: s.t.derived.append(attr)
+        s.t.add(per_object_rules(rule, attr, handles))
+        return des
+
     def text(s): return s.t.text()
 
     def write(s, out):
@@ -108,6 +127,19 @@ class RosieTask:
             form = output_form.read('english-input.txt')
             if form: s.t.output = form
         open(out, 'w').write(s.text() + extra)
+
+def per_object_rules(rule, attr, handles):
+    """One copy of the per-object elaboration per handle, each testing its object's handle as a constant (World-Conventions
+    L8-032; as spec_backend.goal_part_rule). With one rule over a variable object, a rule learned from a success left each
+    desired's handle a variable, and several desireds could then match one object (29 Nov 2026: English towers-of-hanoi
+    learned 'small to c succeeds' with only the large disk on c)."""
+    import re
+    m = re.search(r'sp \{(\S+)\n', rule); x = re.search(r'\((<[^>]+>) \^' + re.escape(attr) + r' true\)', rule)
+    assert m and x, ('per-object rule not recognized', attr)
+    head, body = rule[:m.start()], rule[m.start():]
+    return head + '\n'.join(body.replace(m.group(0), f'sp {{{m.group(1)}*{h}\n', 1)
+                             .replace('\n-->', f'\n   ({x.group(1)} ^object-handle {h})\n-->', 1) for h in handles)
+
 
 def loader(task_file, rules_file, depth_to_repo):
     """The task's .soar loader: the shared library from the repository, then the task rules."""

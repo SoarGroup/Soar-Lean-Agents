@@ -24,7 +24,8 @@ sp {elaborate*init-thor-soar*flags
             ^explore-receptacles false        # Will open all closed receptacles and look to see what is inside
             ^hide-in-container-objects true  # If true, then cannot see into a container to see a contained object. If false, will see inside a container.
             ^scan-room true                 # Scans room when wakes up. Need for view-frustum true
-            ^view-frustum true)
+            ^view-frustum true
+            ^run-mode ongoing)                # Thor-Soar takes task after task: the library neither halts nor interrupts at the end of a task (L8-031); with desireds from elaboration it halts after goal-completed (L19-004).
 }
 
 ## Elaborate top-state flags agent-mode from input-link -> sets agent-mode.

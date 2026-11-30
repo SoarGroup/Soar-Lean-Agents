@@ -31,7 +31,7 @@
 #   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the
 #   project files with: python3 tools/datamaps.py <this-directory> --assemble
 #
-# Flags read: aspiration, aspiration-step, progress-score, progress-threshold, termination, cost-quantum, failure-grounding, init-evaluation-depth, iterative-step (operator | tie-impasse | cost), max-evaluation-depth, optimize
+# Flags read: run-mode, aspiration, aspiration-step, progress-score, progress-threshold, termination, cost-quantum, failure-grounding, init-evaluation-depth, iterative-step (operator | tie-impasse | cost), max-evaluation-depth, optimize
 # Flags written: (none recorded)
 # Hooks: not yet defined (see the refactoring proposal, Section 4); this file will list them.
 # Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.

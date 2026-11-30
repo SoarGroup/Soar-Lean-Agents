@@ -1,0 +1,23 @@
+--- a/Core/SoarKernel/src/explanation_based_chunking/ebc_backtrace.cpp
++++ b/Core/SoarKernel/src/explanation_based_chunking/ebc_backtrace.cpp
+@@ -279,9 +279,18 @@
+         }
+ 
+         bt_pref = NULL;
+-        if (cond->bt.trace)
++        preference* lTrace = cond->bt.trace;
++        /* The support recorded when the instantiation was created may have been retracted since (or in the same
++         * elaboration wave), while the WME stayed in working memory through another preference for the same value.
++         * Backtracing through the retracted preference explains the WME by conditions that no longer hold; use the
++         * WME's current support instead. */
++        if (lTrace && !lTrace->in_tm && cond->bt.wme_ && cond->bt.wme_->preference && cond->bt.wme_->preference->in_tm)
+         {
+-            bt_pref = (cond->bt.trace->level != m_results_match_goal_level) ? find_clone_for_level(cond->bt.trace, m_results_match_goal_level) : cond->bt.trace;
++            lTrace = cond->bt.wme_->preference;
++        }
++        if (lTrace)
++        {
++            bt_pref = (lTrace->level != m_results_match_goal_level) ? find_clone_for_level(lTrace, m_results_match_goal_level) : lTrace;
+         }
+         if (bt_pref)
+         {

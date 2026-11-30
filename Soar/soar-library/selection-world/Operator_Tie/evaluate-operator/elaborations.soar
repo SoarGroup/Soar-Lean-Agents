@@ -140,7 +140,7 @@ sp {selection-world*elaborate*evaluate-operator*default-state-copy-steps*zero
 -->
    (<new-world> ^parent-steps 0)}
 
-## Object sets (v2.49 candidate, World-Conventions L7-029): ^objects.object holds every object of a world, and a typed object is
+## Object sets (v2.49, World-Conventions L7-029): ^objects.object holds every object of a world, and a typed object is
 ## also in the set of its type, ^objects.T, with ^type T. Programs write the type sets; this rule adds each typed object to
 ## ^object, so every library rule reaches objects through the constant attribute ^object (indexed by Soar) as in v2.48, and a
 ## rule learned in a look-ahead tests (<objs> ^object <x>), never the unindexed (<objs> ^<T> <x>). Agents in the legacy layout
@@ -157,7 +157,7 @@ sp {selection-world*elaborate*world*objects*object
    (<objs> ^object <o>)}
 
 ## Elaborate evaluate-operator default-state-copy-object -> sets object, object-handle, duplicate-of.
-## The copy writes its own copy-map entry (v2.49 candidate; v2.45-v2.48: copy-map*copied).
+## The copy writes its own copy-map entry (v2.49; v2.45-v2.48: copy-map*copied).
 sp {selection-world*elaborate*evaluate-operator*default-state-copy-object
    :default
    (state <s> ^deep-copy-world true
@@ -173,7 +173,7 @@ sp {selection-world*elaborate*evaluate-operator*default-state-copy-object
                  ^duplicate-of <old-object>)
    (<map> ^<old-object> <new-object>)}
 
-## A typed copy joins the set of its type in the same elaboration as its attributes are copied (v2.49 candidate, L7-029), so a
+## A typed copy joins the set of its type in the same elaboration as its attributes are copied (v2.49, L7-029), so a
 ## rule that reaches objects through a type set (^objects.T) never sees a copy without its attributes. In v2.48 such rules
 ## tested ^type, which arrived with the other attributes. The type is read from the object's own ^type, not from the old
 ## world's type set: the copy then tests the old object only through ^objects.object, as default-state-copy-object does, so a
@@ -196,7 +196,7 @@ sp {selection-world*elaborate*evaluate-operator*default-state-copy-object*type-s
 ## Static objects (v2.48 candidate, World-Conventions L7-028): an object marked ^static true is one no operator changes, so the
 ## look-ahead world shares it instead of copying it: the new world's ^objects holds the same identifier (in ^object and, if
 ## typed, in the set of its type), and copy-map*static maps it to itself, so relations to it are copied with the object itself
-## as their argument (v2.49 candidate: relation-copy variants that took a static argument directly were tried and dropped: learned
+## as their argument (v2.49: relation-copy variants that took a static argument directly were tried and dropped: learned
 ## rules then lost the identity of that argument, English towers-of-hanoi with learning made one move and stopped).
 sp {selection-world*elaborate*evaluate-operator*default-state-share-static-object
    :default
@@ -233,7 +233,7 @@ sp {selection-world*elaborate*evaluate-operator*copy-map
 -->
    (<new-world> ^copy-map <map>)}
 
-## copy-map*copied (v2.45-v2.48) is folded into default-state-copy-object (v2.49 candidate): the copy writes its own map entry.
+## copy-map*copied (v2.45-v2.48) is folded into default-state-copy-object (v2.49): the copy writes its own map entry.
 
 ## Elaborate evaluate-operator default-state-copy-object-attributes.
 ## Careful on copying ones that are elaborations. So issues here

@@ -10,11 +10,11 @@
 ## Assumption ledger:
 ##   A-BW1: One on relation from each block to what it sits on, a block or the table (a single table object).
 ##   A-BW2: "nothing on top of it": no block is on it, a derived relation clear(block) tested positively (W-CHK-009). Two operators: move-to-table for a block that is on a block, and move-to-block onto a different clear block.
-##   A-BW3: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails; a situation is where each block is.
+##   A-BW3: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire); a situation is where each block is.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute table 5
-production optimize-attribute block 5
-production optimize-attribute task 5
+production optimize-attribute table 2
+production optimize-attribute block 3
+production optimize-attribute task 2
 production optimize-attribute object 5
 production optimize-attribute on 3
 
@@ -237,7 +237,7 @@ sp {blocks-world*elaborate*goal
 }
 
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
-## its look-ahead path fails, and the library rejects it. Situation: where each block is (on).
+## its look-ahead path fails (L14-068). Situation: where each block is (on).
 sp {blocks-world*elaborate*ancestor-world*parent
    (state <s> ^name evaluate-operator ^superstate.superstate.world <aw>)
 -->
@@ -252,16 +252,33 @@ sp {blocks-world*elaborate*ancestor-world*inherited
 
 ## Elaborate failure repeated situation: adds ^failure.
 sp {blocks-world*elaborate*failure*repeated-situation
-   (state <s> ^name evaluate-operator ^look-ahead-operator <o> ^ancestor-world <aw> ^desireds <ds> ^world <w>)
-   (<w> ^anchored-world true ^versioned-operator <o>)
-  -{(<w> ^on <r>)
-    (<r> ^argument1 <x> ^argument2 <p>)
-    (<x> ^type << block >> ^object-handle <h>)
-    (<p> ^object-handle <ph>)
-    (<aw> ^on <ar>)
-    (<ar> ^argument1 <ax> ^argument2 <ap>)
-    (<ax> ^object-handle <h>)
-    (<ap> ^object-handle <> <ph>)}
+   (state <s> ^name evaluate-operator ^look-ahead-operator ^ancestor-world <aw> ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^local-version ^objects <objs>)
+   (<aw> ^objects <aobjs>)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x1> ^argument2 <p1>)
+   (<x1> ^object-handle a)
+   (<p1> ^object-handle <ph1>)
+   (<aw> ^on <ar1>)
+   (<ar1> ^argument1 <ax1> ^argument2 <ap1>)
+   (<ax1> ^object-handle a)
+   (<ap1> ^object-handle <ph1>)
+   (<w> ^on <r2>)
+   (<r2> ^argument1 <x2> ^argument2 <p2>)
+   (<x2> ^object-handle b)
+   (<p2> ^object-handle <ph2>)
+   (<aw> ^on <ar2>)
+   (<ar2> ^argument1 <ax2> ^argument2 <ap2>)
+   (<ax2> ^object-handle b)
+   (<ap2> ^object-handle <ph2>)
+   (<w> ^on <r3>)
+   (<r3> ^argument1 <x3> ^argument2 <p3>)
+   (<x3> ^object-handle c)
+   (<p3> ^object-handle <ph3>)
+   (<aw> ^on <ar3>)
+   (<ar3> ^argument1 <ax3> ^argument2 <ap3>)
+   (<ax3> ^object-handle c)
+   (<ap3> ^object-handle <ph3>)
 -->
    (<s> ^failure <ds>)
 }

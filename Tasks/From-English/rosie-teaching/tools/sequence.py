@@ -66,10 +66,13 @@ def apply(task, seq):
     known = set(seq['goals']) | {seq['main']}
     for g in seq['phases'] + [x for x in (seq['loop_from'], seq['until']) if x]:
         if g not in known: raise ValueError(f'unknown goal {g} (declare it with a Goal line)')
-    task.phases = [[('task', {attr(seq, g): 'true'})] for g in seq['phases']]
+    # A goal the task's generator gave as one desired per object (rosie_gen.per_object_goal, L8-032) is used as such.
+    per = getattr(task, 'goal_desireds', {})
+    des = lambda g: per.get(attr(seq, g)) or [('task', {attr(seq, g): 'true'})]
+    task.phases = [des(g) for g in seq['phases']]
     if seq['loop_from'] is not None or seq['repeat'] is not None or seq['until'] is not None:
         task.loop_start = seq['phases'].index(seq['loop_from'] or seq['phases'][0])
-    if seq['until']: task.termination = [('task', {attr(seq, seq['until']): 'true'})]
+    if seq['until']: task.termination = des(seq['until'])
     if seq['repeat'] is not None: task.repeat_count = seq['repeat']
     for g in known:
         a = attr(seq, g)

@@ -24,9 +24,9 @@
 ##   - file (rank): the green locations of one column (row); the sum is over those green locations, and its target is the blue (yellow) location of that column (row): "atop" ("aside") (A-L3). A column or row with no green location is no file (rank) (A-L4).
 ##   - Operator write (argument1 = the location, argument2 = number-k for k from 1 to 9).
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 37
-production optimize-attribute task 37
-production optimize-attribute group 37
+production optimize-attribute location 20
+production optimize-attribute task 2
+production optimize-attribute group 7
 production optimize-attribute object 37
 production optimize-attribute empty 4
 production optimize-attribute member 20

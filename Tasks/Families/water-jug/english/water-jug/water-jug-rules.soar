@@ -11,10 +11,9 @@
 ##   A-WJ2: Pouring needs the amount that fits in the receiving jug, room = capacity - amount, in a condition, where arithmetic cannot be compiled; so each jug keeps room as a property beside its amount, and every operator updates both (with minus, added to WorldSpec 26 Nov 2026; the first version kept negated copies of the amounts, since WorldSpec then had only addition).
 ##   A-WJ3: "until the receiving jug is full or the pouring jug is empty": two operators. pour-all when the pouring jug's amount fits in the room of the other (the pouring jug ends empty); pour-until-full when it is more than the room (the receiving jug ends full and the rest stays behind).
 ##   A-WJ4: Filling a full jug or emptying an empty one changes nothing, so fill needs room in the jug and empty needs water in it.
-##   A-WJ5: No repeated-situation control: it compares relations, and the amounts are numbers on the jugs. The look-ahead's depth limit bounds the search.
+##   A-WJ5: Search control, not from the English (JL, 28 Nov 2026, as for the river crossings): a look-ahead state whose jug amounts already occur on its look-ahead path fails (World-Conventions L14-068). The situation is the amount in each jug (the room follows from it), compared jug by jug by positive conditions (JL, 29 Nov 2026; 28-29 Nov 2026 it was compared as one signature string per world and ended as depth-exceeded). Until 28 Nov 2026 the task had no repeated-situation control, which then compared relations only.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute jug 3
-production optimize-attribute task 3
+production optimize-attribute task 2
 production optimize-attribute object 3
 
 
@@ -313,4 +312,35 @@ sp {water-jug*elaborate*goal
    (<j> ^amount 1)
 -->
    (<task> ^goal-met true)
+}
+
+## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
+## its look-ahead path fails (L14-068). Situation: the values of five-gallon.amount, three-gallon.amount.
+sp {water-jug*elaborate*ancestor-world*parent
+   (state <s> ^name evaluate-operator ^superstate.superstate.world <aw>)
+-->
+   (<s> ^ancestor-world <aw>)
+}
+
+sp {water-jug*elaborate*ancestor-world*inherited
+   (state <s> ^name evaluate-operator ^superstate.superstate.ancestor-world <aw>)
+-->
+   (<s> ^ancestor-world <aw>)
+}
+
+## Elaborate failure repeated situation: adds ^failure.
+sp {water-jug*elaborate*failure*repeated-situation
+   (state <s> ^name evaluate-operator ^look-ahead-operator ^ancestor-world <aw> ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^local-version ^objects <objs>)
+   (<aw> ^objects <aobjs>)
+   (<objs> ^jug <o1>)
+   (<o1> ^object-handle five-gallon ^amount <v1>)
+   (<aobjs> ^jug <ao1>)
+   (<ao1> ^object-handle five-gallon ^amount <v1>)
+   (<objs> ^jug <o2>)
+   (<o2> ^object-handle three-gallon ^amount <v2>)
+   (<aobjs> ^jug <ao2>)
+   (<ao2> ^object-handle three-gallon ^amount <v2>)
+-->
+   (<s> ^failure <ds>)
 }

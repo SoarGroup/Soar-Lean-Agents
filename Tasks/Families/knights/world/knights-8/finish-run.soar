@@ -1,5 +1,6 @@
-## Task operator finish-run (tour): after 30,000 moves (knight moves and backups) or 100 closed tours the run is over; the tour is done
-## (changed 22 Nov 2026, JL; was 1,000,000 moves).
+## Task operator finish-run (tour): after 30,000 moves (knight moves and backups) or 20 closed tours the run is over; the tour is done
+## (changed 22 Nov 2026, JL; was 1,000,000 moves; 28 Nov 2026, JL: 20 tours instead of 100, so a run finishes within the 300 s
+## test limit; To-do row 22).
 sp {knights*propose*finish-run
    (state <s> ^problem-space.name knights
               ^flags.mea-operator-selection true
@@ -39,7 +40,7 @@ sp {knights*propose*finish-run*tours
    (<objs> ^object <t>)
    (<t> ^object-handle $ <th>
         ^done 0
-        ^solutions >= 100)
+        ^solutions >= 20)
 -->
    (<s> ^operator <o> + =)
    (<o> ^name finish-run

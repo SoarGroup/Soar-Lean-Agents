@@ -30,3 +30,7 @@ Rebuild: in this folder, `python3 <worldgen>/worldspec_py.py missionaries-cannib
 Learning settings as for the family comparison: chunk never (1 episode), chunk only and chunk always (2 episodes, init-soar between). Runner `../../english-tools/run3.py` (run2.py plus the world-convention end test).
 
 Not finished. Seed 1, chunk always and chunk never, ran 80 minutes of CPU each (cap 3,000,000 decisions) without reaching the goal; the batch was not run. The Python check of the description (worldspec_py.py explore) finds the 11-crossing plan over 25 states. The library's look-ahead is iterative deepening: it reached depth 8 at about 27,000 decisions (seed 1), about three times more decisions per added depth, and learning adds only about 35 chunks (from failures; depth-limited evaluations are not learned), so depth 11 is out of reach in practice.
+
+## Regression testing (28 Nov 2026, JL)
+
+Resolved as the nature of this task without search control beyond the English: each unsafe crossing is evaluated in look-ahead before it is rejected (learning then rejects it at once: 7 learned reject rules fired about 31,000 times by decision 44,000, seed 1, chunk only), but the safe part of the search is depth-limited, not learned, and repeated at every depth of iterative deepening. Not run in routine regression runs (`english-tools/caps-english.json` skip_settings); `batch_settings3.py --all` runs it in a comprehensive regression.

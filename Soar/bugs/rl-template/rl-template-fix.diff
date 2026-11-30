@@ -1,0 +1,10 @@
+--- a/Core/SoarKernel/src/reinforcement_learning/reinforcement_learning.cpp
++++ b/Core/SoarKernel/src/reinforcement_learning/reinforcement_learning.cpp
+@@ -628,6 +628,7 @@
+         }
+ 
+         thisAgent->explanationBasedChunker->clear_symbol_identity_map();
++        thisAgent->explanationBasedChunker->clear_sti_variablization_map();
+         thisAgent->explanationBasedChunker->set_rule_type(ebc_no_rule);
+         deallocate_condition_list(thisAgent, cond_top);
+ 

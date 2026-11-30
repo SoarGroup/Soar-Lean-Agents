@@ -17,11 +17,11 @@
 ##   A-WZ5: A turn records the asked wizard's answer in the actual world: if he knows, he states his colour (says(c, colour), the colour of his spot in the actual world, so it is correct). Every world where he would have answered differently is ruled out, since all hear the answer.
 ##   A-WZ6: The goal is that some wizard has stated his colour. With A black, B and C white, A and B do not know and C states white at the third turn.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute wizard 19
-production optimize-attribute colour 19
-production optimize-attribute turn 19
-production optimize-attribute stage 19
-production optimize-attribute task 19
+production optimize-attribute wizard 3
+production optimize-attribute colour 2
+production optimize-attribute turn 4
+production optimize-attribute stage 2
+production optimize-attribute task 2
 production optimize-attribute object 19
 production optimize-attribute spot 24
 production optimize-attribute view-mate 24

@@ -14,18 +14,19 @@
 ##   A-BT2: Elapsed minutes are a number on a clock object, starting at 0; each crossing adds its time with the new update effect.
 ##   A-BT3: "at the speed of the slower one": cross-two takes a faster person a and a slower person b (b.minutes > a.minutes) and adds b's minutes, so no maximum is needed and each pair is proposed once. All four times differ; equal times would need >= and would propose a pair twice.
 ##   A-BT4: "the other side": a static other relation between the two sides, both ways.
-##   A-BT6: "within 17 minutes" asks for a fast crossing, so a crossing's minutes are also its step cost, and the task searches by cost (flags iterative-step cost, which brings cost-metric unit): iterative deepening on a cost cap, the library's IDA*. The clock still decides the losing state.
-##   A-BT7: Search control, not from the English (as decided by JL on 16 Nov 2026 for the river crossings): a look-ahead state that returns to a situation already on its path fails. A situation is where each person and the torch are; the clock is not part of it, so going back and forth is cut off even though it changes the time.
+##   A-BT6: "within 17 minutes" is a limit, not a request for the fastest crossing: the over-17-minutes losing state (A-BT5) cuts off every slower plan, so the task keeps the library's default search (World-Conventions L14-049, L14-051). A crossing's minutes are still its step cost. Until 28 Nov 2026 the task searched by cost (iterative-step cost, the library's IDA*); each cost cap repeated the whole search and no seed reached the 17-minute cap within 20,000 decisions; with the default it solves seeds 1-3 in 8,669-14,658.
+##   A-BT7: Search control, not from the English (as decided by JL on 16 Nov 2026 for the river crossings): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire). A situation is where each person and the torch are; the clock is not part of it, so going back and forth is cut off even though it changes the time.
 ##   A-BT5: "within 17 minutes": more than 17 elapsed minutes is a losing state; the goal itself tests only where the people are.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute bank 9
-production optimize-attribute torch 9
-production optimize-attribute clock 9
-production optimize-attribute person 9
-production optimize-attribute task 9
+production optimize-attribute bank 2
+production optimize-attribute torch 2
+production optimize-attribute clock 2
+production optimize-attribute person 4
+production optimize-attribute task 2
 production optimize-attribute object 9
 production optimize-attribute at 5
 production optimize-attribute other 2
+production optimize-attribute desired 13
 
 
 ## Propose initialize-bridge-and-torch when its conditions below hold.
@@ -46,14 +47,20 @@ sp {bridge-and-torch*apply*initialize-bridge-and-torch
    (<k-far-side> ^object-handle far-side ^anchored true ^type bank ^name far-side ^static true)
    (<k-torch> ^object-handle torch ^anchored true ^type torch ^name torch ^static true)
    (<k-clock> ^object-handle clock ^anchored true ^type clock ^name clock ^elapsed 0)
-   (<k-ann> ^object-handle ann ^anchored true ^type person ^name ann ^minutes 1 ^static true)
-   (<k-bob> ^object-handle bob ^anchored true ^type person ^name bob ^minutes 2 ^static true)
-   (<k-cy> ^object-handle cy ^anchored true ^type person ^name cy ^minutes 5 ^static true)
-   (<k-di> ^object-handle di ^anchored true ^type person ^name di ^minutes 10 ^static true)
+   (<k-ann> ^object-handle ann ^anchored true ^type person ^name ann ^minutes 1)
+   (<k-bob> ^object-handle bob ^anchored true ^type person ^name bob ^minutes 2)
+   (<k-cy> ^object-handle cy ^anchored true ^type person ^name cy ^minutes 5)
+   (<k-di> ^object-handle di ^anchored true ^type person ^name di ^minutes 10)
    (<k-task> ^object-handle task ^anchored true ^type task)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 4 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle ann ^goal-part true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle bob ^goal-part true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle cy ^goal-part true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle di ^goal-part true)
    (<w> ^at <rel-1>)
    (<rel-1> ^argument1 <k-ann> ^argument2 <k-near-side>)
    (<w> ^at <rel-2>)
@@ -76,7 +83,7 @@ sp {bridge-and-torch*elaborate*problem-space
    (state <s> ^name bridge-and-torch)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name bridge-and-torch ^copy-relation at ^share-relation other ^dont-copy-object-attribute goal-met)
+   (<p> ^name bridge-and-torch ^copy-relation at ^share-relation other ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
 sp {bridge-and-torch*elaborate*problem-space*mea-substate
@@ -85,15 +92,15 @@ sp {bridge-and-torch*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name bridge-and-torch ^dont-copy-object-attribute goal-met)
+   (<p> ^name bridge-and-torch ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
 }
 
-## Elaborate flags: adds ^flag-override, ^iterative-step, ^mea-operator-selection.
+## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
 sp {bridge-and-torch*elaborate*flags
    (state <s> ^superstate nil ^name bridge-and-torch)
 -->
    (<s> ^flag-override <f>)
-   (<f> ^mea-operator-selection true ^iterative-step cost)
+   (<f> ^mea-operator-selection true)
 }
 
 ## Achievement of object-property desireds (supplied by the task).
@@ -311,8 +318,64 @@ sp {bridge-and-torch*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on ann when it meets its part.
+sp {bridge-and-torch*elaborate*goal*part*ann
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x>)
+   (<x> ^object-handle ann)
+   (<objs> ^bank <k-far-side>)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-far-side>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on bob when it meets its part.
+sp {bridge-and-torch*elaborate*goal*part*bob
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x>)
+   (<x> ^object-handle bob)
+   (<objs> ^bank <k-far-side>)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-far-side>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on cy when it meets its part.
+sp {bridge-and-torch*elaborate*goal*part*cy
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x>)
+   (<x> ^object-handle cy)
+   (<objs> ^bank <k-far-side>)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-far-side>)
+-->
+   (<x> ^goal-part true)
+}
+
+## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on di when it meets its part.
+sp {bridge-and-torch*elaborate*goal*part*di
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x>)
+   (<x> ^object-handle di)
+   (<objs> ^bank <k-far-side>)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <k-far-side>)
+-->
+   (<x> ^goal-part true)
+}
+
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
-## its look-ahead path fails, and the library rejects it. Situation: where each person / torch is (at).
+## its look-ahead path fails (L14-068). Situation: where each person / torch is (at).
 sp {bridge-and-torch*elaborate*ancestor-world*parent
    (state <s> ^name evaluate-operator ^superstate.superstate.world <aw>)
 -->
@@ -327,16 +390,49 @@ sp {bridge-and-torch*elaborate*ancestor-world*inherited
 
 ## Elaborate failure repeated situation: adds ^failure.
 sp {bridge-and-torch*elaborate*failure*repeated-situation
-   (state <s> ^name evaluate-operator ^look-ahead-operator <o> ^ancestor-world <aw> ^desireds <ds> ^world <w>)
-   (<w> ^anchored-world true ^versioned-operator <o>)
-  -{(<w> ^at <r>)
-    (<r> ^argument1 <x> ^argument2 <p>)
-    (<x> ^type << person torch >> ^object-handle <h>)
-    (<p> ^object-handle <ph>)
-    (<aw> ^at <ar>)
-    (<ar> ^argument1 <ax> ^argument2 <ap>)
-    (<ax> ^object-handle <h>)
-    (<ap> ^object-handle <> <ph>)}
+   (state <s> ^name evaluate-operator ^look-ahead-operator ^ancestor-world <aw> ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^local-version ^objects <objs>)
+   (<aw> ^objects <aobjs>)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x1> ^argument2 <p1>)
+   (<x1> ^object-handle ann)
+   (<p1> ^object-handle <ph1>)
+   (<aw> ^at <ar1>)
+   (<ar1> ^argument1 <ax1> ^argument2 <ap1>)
+   (<ax1> ^object-handle ann)
+   (<ap1> ^object-handle <ph1>)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <x2> ^argument2 <p2>)
+   (<x2> ^object-handle bob)
+   (<p2> ^object-handle <ph2>)
+   (<aw> ^at <ar2>)
+   (<ar2> ^argument1 <ax2> ^argument2 <ap2>)
+   (<ax2> ^object-handle bob)
+   (<ap2> ^object-handle <ph2>)
+   (<w> ^at <r3>)
+   (<r3> ^argument1 <x3> ^argument2 <p3>)
+   (<x3> ^object-handle cy)
+   (<p3> ^object-handle <ph3>)
+   (<aw> ^at <ar3>)
+   (<ar3> ^argument1 <ax3> ^argument2 <ap3>)
+   (<ax3> ^object-handle cy)
+   (<ap3> ^object-handle <ph3>)
+   (<w> ^at <r4>)
+   (<r4> ^argument1 <x4> ^argument2 <p4>)
+   (<x4> ^object-handle di)
+   (<p4> ^object-handle <ph4>)
+   (<aw> ^at <ar4>)
+   (<ar4> ^argument1 <ax4> ^argument2 <ap4>)
+   (<ax4> ^object-handle di)
+   (<ap4> ^object-handle <ph4>)
+   (<w> ^at <r5>)
+   (<r5> ^argument1 <x5> ^argument2 <p5>)
+   (<x5> ^object-handle torch)
+   (<p5> ^object-handle <ph5>)
+   (<aw> ^at <ar5>)
+   (<ar5> ^argument1 <ax5> ^argument2 <ap5>)
+   (<ax5> ^object-handle torch)
+   (<ap5> ^object-handle <ph5>)
 -->
    (<s> ^failure <ds>)
 }

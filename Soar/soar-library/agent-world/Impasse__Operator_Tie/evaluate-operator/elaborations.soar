@@ -89,7 +89,7 @@ sp {agent-world*elaborate*evaluate-operator*look-ahead-operator*copy*desireds*at
    (state <s> ^look-ahead-operator <copy>)
    (<copy> ^desireds-copy <copy-desireds>)
    (<copy-desireds> ^copied-from <desireds>)
-   (<desireds> ^{ <> copied-from <> next-desireds <> achieved-desireds-count <> unachieved-desireds-count <attribute> } <value>)
+   (<desireds> ^{ <> copied-from <> next-desireds <> achieved-desireds-count <> unachieved-desireds-count <> achieved-at-least <> unachieved-at-least <attribute> } <value>)
 -->
    (<copy-desireds> ^<attribute> <value>)
 }

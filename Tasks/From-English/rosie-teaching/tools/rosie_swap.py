@@ -74,6 +74,19 @@ sp {{{name}*elaborate*goal*colors-matched
    (<t> ^goal-met true)
 }}
 ''')
+    t.per_object_goal('matched', [h for h, _ in blocks], f'''
+## Goal, one desired per block (L8-032): a block on a location of its own color is matched.
+sp {{{name}*elaborate*block*matched
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <l>)
+   (<b> ^type block ^color <c>)
+   (<l> ^type location ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+-->
+   (<b> ^matched true)
+}}
+''')
 
 
 # ---------------------------------------------------------------- Frogs and toads

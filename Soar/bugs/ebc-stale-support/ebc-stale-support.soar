@@ -1,0 +1,72 @@
+# EBC stale-support test (29 Nov 2026, Soar 9.6.x): a learned rule explains an i-supported WME by an instantiation that has already retracted.
+# Top state: two objects a and b, both red; the copy of a is the one fixed (^fix a). An operator with no apply rule gives an operator no-change substate.
+# In the substate: local copies c-a and c-b are marked bad (one o-supported apply). The rule flag fires once per bad copy,
+# so ^flag true has two supporting instantiations. Then the copy of FIX is made good; ^flag true stays, now supported
+# only by the other copy. A later operator (finish) sees ^flag true and returns the result. The result therefore depends on the OTHER object, and the learned rule should test it.
+chunk always
+watch 0
+
+sp {top*init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^objs <a> <b> ^fix a)
+   (<a> ^name a ^color red)
+   (<b> ^name b ^color red)}
+
+sp {top*propose*go
+   (state <s> ^superstate nil -^done)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name go)}
+
+sp {sub*propose*make
+   (state <s> ^superstate.operator.name go -^c)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name make)}
+
+sp {sub*apply*make
+   (state <s> ^operator.name make ^superstate.objs <o>)
+   (<o> ^color red ^name <n>)
+-->
+   (<s> ^c <c>)
+   (<c> ^of <o> ^name <n> ^bad yes)}
+
+sp {sub*elaborate*flag
+   (state <s> ^c <c>)
+   (<c> ^bad yes)
+-->
+   (<s> ^flag true)}
+
+sp {sub*propose*fix
+   (state <s> ^superstate <ss> ^c <c> -^fixed)
+   (<ss> ^fix <f>)
+   (<c> ^name <f> ^bad yes)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name fix ^c <c>)}
+
+sp {sub*apply*fix
+   (state <s> ^operator <op>)
+   (<op> ^name fix ^c <c>)
+-->
+   (<c> ^bad yes -)
+   (<s> ^fixed true)}
+
+sp {sub*propose*finish
+   (state <s> ^fixed true ^flag true)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name finish)}
+
+sp {sub*apply*finish
+   (state <s> ^operator.name finish ^superstate <ss>)
+-->
+   (<ss> ^done true)}
+
+# To run:  source ebc-stale-support.soar   then   run 10   then   print --chunks   and print the chunk.
+# Expected learned rule: tests that a (the fixed object) AND another object (b) are red, since after the fix ^flag true
+#   is supported only by b's copy.
+# Learned instead: tests only that the object named by ^fix is red:
+#   (state <s1> ^objs <o1> ^fix <f1> ^operator <o2>) (<o1> ^color red ^name <f1>) (<o2> ^name go) --> (<s1> ^done true)
+# See check-one-object.soar for a world in which this rule gives the wrong result.

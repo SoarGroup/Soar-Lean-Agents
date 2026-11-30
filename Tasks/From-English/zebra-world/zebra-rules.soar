@@ -31,9 +31,9 @@
 
 ## Propose initialize-zebra when its conditions below hold.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute puzzle 50
-production optimize-attribute house 50
-production optimize-attribute clue 50
+production optimize-attribute puzzle 2
+production optimize-attribute house 5
+production optimize-attribute clue 14
 production optimize-attribute object 50
 
 sp {zebra*propose*initialize-zebra
@@ -1239,11 +1239,13 @@ sp {zebra*apply*print-matrix
 ## Done: print the solved matrix and the answers
 ########################################################################
 
-## Report once the puzzle is solved (an operator, so the matrix text has settled).
+## Report once the puzzle is solved (an operator, so the matrix text has settled), and only once: the report marks the
+## puzzle ^reported, so goal-completed can end the run (World-Conventions L8-031; the generator's own (halt) was removed
+## 29 Nov 2026, and without the mark the report stayed selected and the run went on to the decision cap).
 sp {zebra*propose*report-solution
    (state <s> ^superstate nil ^name zebra ^world <w>)
    (<w> ^anchored-world true ^objects.puzzle <pz>)
-   (<pz> ^solved true)
+   (<pz> ^solved true -^reported true)
 -->
    (<s> ^operator <op> + >)
    (<op> ^name report-solution ^task-operator false)
@@ -1271,7 +1273,7 @@ sp {zebra*apply*report-solution
           |2. Who owns the zebra? The | <lz> | (house | <pzz> |).| (crlf) (crlf)
           |Final answer: the | <lw> | drinks water; the | <lz> | owns the zebra.| (crlf)
           |TASK-RESULT: success| (crlf))
-   (halt)
+   (<pz> ^reported true)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

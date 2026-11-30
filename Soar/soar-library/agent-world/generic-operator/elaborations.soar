@@ -137,7 +137,7 @@ sp {agent-world*elaborate*operator-implementation-substate*super-operator-desire
    (state <s> ^desireds <desireds>
               ^superstate.operator.effect-desireds <effect-desireds>)
    (<desireds> ^copied-from <effect-desireds>)
-   (<effect-desireds> ^{ <> achieved <> unachieved <> achieved-desireds-count
+   (<effect-desireds> ^{ <> achieved <> unachieved <> achieved-desireds-count <> achieved-at-least <> unachieved-at-least
                          <> unachieved-desireds-count <> unachieved-desireds
                          <> better <attribute> } <value>)
 -->
@@ -165,7 +165,7 @@ sp {agent-world*elaborate*operator-implementation-substate*termination-desireds*
    (state <s> ^termination-desireds <termination>
               ^superstate.operator.termination-desireds <super-termination>)
    (<termination> ^copied-from <super-termination>)
-   (<super-termination> ^{ <> achieved <> unachieved <> achieved-desireds-count
+   (<super-termination> ^{ <> achieved <> unachieved <> achieved-desireds-count <> achieved-at-least <> unachieved-at-least
                            <> unachieved-desireds-count <> unachieved-desireds <attribute> } <value>)
 -->
    (<termination> ^<attribute> <value>)

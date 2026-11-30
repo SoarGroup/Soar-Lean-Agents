@@ -179,6 +179,17 @@ sp {{{name}*elaborate*goal*all-filled
    (<t> ^goal-met true)
 }
 ''')
+    t.per_object_goal('filled', locs, f'''
+## Goal, one desired per location (L8-032): a location with a value more than zero is filled.
+sp {{{name}*elaborate*location*filled
+   (state <s> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^object <l>)
+   (<l> ^type location ^value > 0)
+-->
+   (<l> ^filled true)
+}}
+''')
     _finish(t, name, world, default_world)
     return t
 

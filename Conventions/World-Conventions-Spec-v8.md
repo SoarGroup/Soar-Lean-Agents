@@ -1,20 +1,20 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 November 2026, 11:56 by `gen_spec.py` from `World-Conventions-v6.xlsx` (609 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 30 November 2026, 02:24 by `gen_spec.py` from `World-Conventions-v6.xlsx` (623 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
 | Level | Rows | Meaning |
 |---|---|---|
-| [L0 Definitional](#l0-definitional) | 113 | Describes what Soar is or does: definitions, syntax and architectural mechanisms. A program cannot violate it. |
+| [L0 Definitional](#l0-definitional) | 114 | Describes what Soar is or does: definitions, syntax and architectural mechanisms. A program cannot violate it. |
 | [L1 Architectural](#l1-architectural) | 24 | Tells the programmer what to do or avoid, where the architecture makes a violation fail. |
 | [L2 Universal practice](#l2-universal-practice) | 14 | Adopted in essentially every Soar program. |
-| [L3 Guidance](#l3-guidance) | 104 | Guidance from the Soar manual and tutorial that the library material supports. |
+| [L3 Guidance](#l3-guidance) | 112 | Guidance from the Soar manual and tutorial that the library material supports. |
 | [L4 Default rules](#l4-default-rules) | 9 | Conventions set by the default rules of soar-base (loaded with the shared library). |
-| [L5 Selection space (classic)](#l5-selection-space-classic) | 10 | Conventions of the classic selection space that selection-world keeps. |
+| [L5 Selection space (classic)](#l5-selection-space-classic) | 13 | Conventions of the classic selection space that selection-world keeps. |
 | [L6 Program organization](#l6-program-organization) | 10 | Library conventions for naming, files, flags and constants. |
 | [L7 World state](#l7-world-state) | 28 | The world representation every agent-world program shares: ^world, objects and relations. |
-| [L8 Desireds](#l8-desireds) | 29 | How goals are represented as desireds, and the library's bookkeeping for them. |
+| [L8 Desireds](#l8-desireds) | 31 | How goals are represented as desireds, and the library's bookkeeping for them. |
 | [L9 Operators](#l9-operators) | 27 | Task, composite and non-task operators. |
 | [L10 Application and output](#l10-application-and-output) | 12 | Internal and external operator application, output commands and events. |
 | [L11 Learning](#l11-learning) | 8 | Chunking conventions for agent-world programs. |
@@ -1232,6 +1232,16 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 5.3.3 Eligibility Traces
 
+**L0-114** (Definition) — Soar makes the last reinforcement-learning update of an episode when the agent halts: the operator selected last is updated with the reward it received, with no next operator. A run stopped by (interrupt) or by the run limit makes no such update.
+
+*Rationale:* With an interrupt the operator that ends an episode is never credited with the terminal reward.
+
+*If violated:* RL agents do not learn the terminal reward (World-Conventions L8-031: mac-rl world version ended with interrupt, no learned value below -0.003 in 3,000 episodes).
+
+*See:* related L8-031
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L8-031
+
 ### Input/output link
 
 **L0-109** (Definition, formerly IO-001) — Input functions add and remove WMEs at the start of each decision cycle, and output functions process the output-link commands at the end of each cycle. The environment may apply the action then or together with the next input (as in a gym step).
@@ -2069,6 +2079,22 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
+**L3-109** (Requirement) — Objects that nothing in the task tells apart are represented by counts. Objects are interchangeable when they have the same attributes, take part only in the same kinds of relations and only with objects that are not themselves interchangeable (on a bank, in a container), and no statement of the task refers to one of them alone. The state then keeps one count per kind on each place, and operators take a kind and change the counts.
+
+*Rationale:* Individuals that are always treated alike multiply the operators and the states (every permutation), and every learned rule tests each of them. World-Conventions L7-027: missionaries and cannibals, 5 crossings instead of 21 and 529-576 decisions instead of 1,680-2,081.
+
+*If violated:* Search over permutations of identical objects; large learned rules; slow or no solution.
+
+*Example:*
+
+```
+(<bank> ^missionary-count 3 ^cannibal-count 3)
+```
+
+*See:* related L7-027
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L7-027
+
 ### Goal/desired representation
 
 **L3-024** (Requirement, formerly GOL-012) — The goal is a structure on the state, created at initialization, and success is recognized by comparing it with the current state; the goal is not hard-coded in a rule.
@@ -2099,6 +2125,22 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 ```
 
 *Source:* Tutorial Part 4, 1. Missionaries and Cannibals Definition; Tutorial Part 4, 9. Search Control: Undoing the Last Operator
+
+**L3-110** (Requirement) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one.
+
+*Rationale:* Progress can then be counted part by part, which search control and evaluation can use; a single goal test is 0 or 1. Positive tests keep their reasons in learned rules, where a negated test is dropped (L3-100).
+
+*If violated:* Uninformed search to the full solution depth; over-general learned rules from negated goal tests.
+
+*Example:*
+
+```
+(<d> ^object <o>) (<o> ^object-handle b4 ^sorted true)
+```
+
+*See:* related L8-032; L8-020
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L8-032, L8-020
 
 ### Operator WM representation
 
@@ -2299,6 +2341,42 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
+**L3-106** (Requirement) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value > <v1>, or a numeric index); <> alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
+
+*Rationale:* Each instantiation creates a new operator: k symmetric bindings give k! duplicates, every pairwise preference rule multiplies the cost, and in look-ahead this repeats in every evaluated state.
+
+*If violated:* Duplicate operators; preference rules fire combinatorially (World-Conventions L9-026: KenKen 6-2, about 10,000 firings of one rule).
+
+*Example:*
+
+```
+(<s> ^cand <x1> ^cand { <x2> <> <x1> }) (<x1> ^value <v1>) (<x2> ^value > <v1>)
+```
+
+*See:* related L9-026
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L9-026
+
+**L3-107** (Requirement) — Two proposal rules do not propose the same operator with the same parameters in the same state: combine them into one proposal, or give such duplicates an indifferent preference.
+
+*Rationale:* Duplicates across rules inflate the operator set as duplicates within one rule do (L3-106).
+
+*If violated:* Duplicate operators; preference and look-ahead costs multiply.
+
+*See:* related L3-106; L9-027
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L9-027
+
+**L3-111** (Requirement) — When a task is a set of slots that are each filled once and whose fills commute (every order reaches the same states, each fill is legal when made, and no state on the way loses), the fill operators are proposed only for the first unfilled slot, in one fixed order.
+
+*Rationale:* Search over every order of k commuting fills repeats the same work up to k! times. A fixed order removes the duplicate orderings and loses no solution; it is not a preference among fills and changes no evaluation.
+
+*If violated:* World-Conventions L21-001: KenKen 459-473 decisions on seeds 1-3 without the order, 73-81 with it.
+
+*See:* related L21-001
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L21-001
+
 ### Rule: operator elaboration
 
 **L3-043** (Requirement, formerly OEL-004) — Issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
@@ -2435,7 +2513,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: monitoring/output
 
-**L3-053** (Requirement, formerly MON-002) — (halt) is used only when the run must end for good; (interrupt) is used for debugging, to stop the run so that the program can be examined and resumed.
+**L3-053** (Requirement, formerly MON-002) — (halt) is used only when the run must end for good. (interrupt) stops the run so that it can be examined and resumed: for debugging, and in the library when an error is detected (more than 10 desireds, L8-004; an operator-conflict impasse; an external action that reports an error, L10-016).
 
 *Rationale:* Halt terminates the run irreversibly.
 
@@ -2781,6 +2859,32 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* blocks-world-look-ahead-state-eval (world-lean), 21 Nov 2026; Soar – To-do row 4
 
+**L3-108** (Requirement) — When a substate result stands for an unknown outcome because a semantic or episodic retrieval found nothing (for example a default evaluation), the rule that writes it tests ^quiescence t, so no chunk is learned from it (L0-094). Results computed from what a retrieval returned are learned as usual.
+
+*Rationale:* What such a result depends on is the absence of a matching memory, which is not in working memory and can change as memory grows; a chunk would turn a one-time guess into a permanent evaluation. Testing the cue does not make the chunk correct.
+
+*If violated:* World-Conventions L11-008: blocks-world-epmem with chunk always learns a default evaluation as a best preference and alternates two moves until the decision cap.
+
+*Example:*
+
+```
+sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-unknown) ... --> (<ev> ^symbolic-value partial-success)}
+```
+
+*See:* related L3-064; L11-008
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L11-008
+
+**L3-112** (Requirement) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong, each with a test case in Soar/bugs: (1) after init-soar, RL template instances bind one variable to two identifiers and never match (rl-template); (2) a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME (ebc-stale-support); (3) a rule learned through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against them before the program's rules are rewritten.
+
+*Rationale:* These are faults of the architecture, not of the program: rewriting the program does not remove them, and they can make correct rules look wrong.
+
+*If violated:* Time spent rewriting correct rules; tasks recorded as learning failures for the wrong reason.
+
+*See:* related L0-087; L11-010
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L11-010
+
 ### Learning: RL
 
 **L3-081** (Requirement, formerly RL-015) — For table-based RL write one RL rule per state-operator pair; more generally RL rules act as binary features of a linear Q-function approximation (e.g. tile coding), with the update divided equally among contributing rules.
@@ -2874,6 +2978,22 @@ indifferent-selection --epsilon-greedy
 
 *Source:* Generalized from World-Conventions L11-007 (20 Nov 2026)
 
+**L3-105** (Requirement) — An episodic RL task ends each episode with (halt) in an operator application, not with (interrupt), so that the last operator of the episode receives the terminal reward (L0-114). Stops for errors may still interrupt (L3-053).
+
+*Rationale:* Only halt makes the final RL update.
+
+*If violated:* The move that ends the episode never learns the terminal reward.
+
+*Example:*
+
+```
+sp {task*apply*goal-reached (state <s> ^operator.name goal-reached) --> (halt)}
+```
+
+*See:* related L0-114; L8-031
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L8-031
+
 ### Input/output link
 
 **L3-089** (Requirement, formerly IO-009) — Copy environment reward from the input-link to the reward-link with rules; the reward-link is not part of io and is not written by the environment.
@@ -2960,17 +3080,17 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §5.3.3.1, p.138-139
 
-**L3-095** (Requirement, formerly SET-011) — An attribute that usually has many values at once is declared with production optimize-attribute before the productions are loaded, to help condition ordering.
+**L3-095** (Requirement, formerly SET-011) — An attribute that usually has many values at once is declared with production optimize-attribute, sized by its usual number of values (at least 2), before the productions that test it are loaded and before any chunk is learned, to help condition ordering. The declaration orders the conditions of rules loaded after it, chunks included; it never changes what a rule matches.
 
-*Rationale:* Gives the reorderer hints about multi-attributes; has no effect if issued after rules are loaded.
+*Rationale:* Gives the reorderer hints about multi-attributes; has no effect on rules loaded before it. Chunks learned in look-ahead often test several values of one attribute at once; without a hint the reorderer assumes one value and can join those conditions before the tests that narrow them.
 
-*If violated:* Slower matching in problematic cases.
+*If violated:* Slower matching in problematic cases; with learning, the partial matches of one chunk can exhaust memory (World-Conventions L11-009: Instant Insanity past 5.5 GB without the declarations, about 225 MB with them).
 
 *Example:* production optimize-attribute thing 20
 
 *See:* related L11-009 (generated declarations)
 
-*Source:* Manual §9.2.3.8, p.213
+*Source:* Manual §9.2.3.8, p.213; L11-009 (JL, 29 Nov 2026)
 
 **L3-096** (Requirement, formerly SET-012) — A max-elaborations warning is treated as a sign of a fire-and-retract loop. The limit is raised only for a program that really needs that many elaboration cycles.
 
@@ -3128,7 +3248,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 
 ### Selection space
 
-**L4-004** (Library definition, formerly EVA-011) — With the default rules (simple.soar), an operator whose tie substate reaches a state no-change with nothing proposed gets indifferent and worst preferences; one whose conflict substate does gets rejected. In the world library the tie rule applies in real states (^real true) and, in look-ahead states (^real false), only when the task has no cost metric and does not optimize (^flags.cost-metric none, ^flags.optimize false): there the look-ahead goes on past the depth limit with a random choice. With a cost metric or optimize true, a look-ahead tie that cannot be resolved returns depth-exhaustion instead (iterative deepening). A look-ahead state that continues at random is marked (^random-continuation true); a failure found in it afterwards (partial-failure, exhaustion-failure, failure, prohibit-failure, constraint-failure) is passed back as depth-exceeded, since it shows only that one random path failed; a success is passed back as usual. The mark is set before the tie is broken (v2.49: the look-ahead tie rule tests it), and a dead end reached after it (a state no-change with nothing proposed) is likewise depth-exceeded, not failure; such evaluations are marked ^random-failure true, which no rule uses (a preference against them was tried and dropped, 28 Nov 2026).
+**L4-004** (Library definition, formerly EVA-011) — With the default rules (simple.soar), an operator whose tie substate reaches a state no-change with nothing proposed gets indifferent and worst preferences; one whose conflict substate does gets rejected. In the world library the tie rule applies in real states (^real true) and, in look-ahead states (^real false), only when the task has no cost metric and does not optimize (^flags.cost-metric none, ^flags.optimize false): there the look-ahead goes on past the depth limit with a random choice. With a cost metric or optimize true, a look-ahead tie that cannot be resolved returns depth-exhaustion instead (iterative deepening). A look-ahead state that continues at random is marked (^random-continuation true); a failure found in it afterwards (partial-failure, exhaustion-failure, failure, prohibit-failure, constraint-failure) is passed back as depth-exceeded, since it shows only that one random path failed; a success is passed back as usual. The mark is kept on the look-ahead state itself (v2.49: the substate marks the tied operators as candidates, and the state records the random continuation when it applies one, with o-support; before, the mark was a justification and was lost), and a dead end reached after it (a state no-change with nothing proposed) is likewise depth-exceeded, not failure; such evaluations are marked ^random-failure true, which no rule uses (a preference against them was tried and dropped, 28 Nov 2026).
 
 *Rationale:* Breaks ties and conflicts the agent has no knowledge for. In look-ahead, random continuation finds some plan quickly where any plan is acceptable; where cost matters it would charge a random path to the evaluated operator.
 
@@ -3173,6 +3293,22 @@ Conventions of the classic selection space that selection-world keeps.
 *See:* related L3-031; L3-035; L3-062; L14-026
 
 *Source:* Water Jug originals; default selection copy rules
+
+**L5-025** (Requirement) — In look-ahead, state structure that no operator changes is shared with the original state, not copied: it is declared with ^one-level-attributes, not ^two-level-attributes (L5-006), so the look-ahead state holds the same identifier.
+
+*Rationale:* Structure that is the same in every look-ahead state need not be copied; sharing saves the copy work in every evaluation (World-Conventions L7-028: Instant Insanity 384 to 134 s without learning, decisions unchanged).
+
+*If violated:* Copy work in every look-ahead state; if an operator does change shared structure, look-ahead changes the real state.
+
+*Example:*
+
+```
+(<p> ^one-level-attributes board-layout ^two-level-attributes tile)
+```
+
+*See:* related L5-006; L7-028
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L7-028
 
 ### Goal/desired representation
 
@@ -3241,6 +3377,24 @@ Conventions of the classic selection space that selection-world keeps.
 *See:* related L14-020
 
 *Source:* Tutorial Part 5, 1.3 Selection Operator Proposal; selection-world/Operator_Tie/evaluate-operator.soar (selection*propose*evaluate-operator)
+
+### Rule: operator evaluation/selection
+
+**L5-023** (Requirement) — In a task whose ties among operators go to look-ahead in the selection space, the program gives no best preference to operators that can tie with each other. It orders them with better/worse or indifferent preferences, or leaves the ordering to the look-ahead.
+
+*Rationale:* The selection space returns a success as a best preference, and a best preference cannot beat another best, so a best from the program hides the success the look-ahead finds.
+
+*If violated:* The look-ahead finds a success but the tie stays and search goes deeper (World-Conventions L15-028: blocks world, 573 decisions and 11 real moves instead of 3).
+
+*Example:*
+
+```
+(<s> ^operator <o1> > <o2>) for a move that puts a block in its goal place over one that does not, in place of (<s> ^operator <o1> >)
+```
+
+*See:* related L15-028
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L15-028
 
 ### Rule: operator application
 
@@ -3317,6 +3471,16 @@ chunk add-osk on
 
 *Source:* JL decision, 22 Nov 2026 (gen3 experiment: agents written from English task statements); library v2.46 candidate
 
+**L5-024** (Requirement) — In the selection space, a result that reflects a limit of the search and not the task, such as a depth cut-off or the exhaustion of the alternatives, is created by rules that test ^quiescence t, so no chunk is learned from it (L0-094).
+
+*Rationale:* Such a result depends on how far the search went, not on the task; a chunk would cache it as a real evaluation.
+
+*If violated:* Learned rules that encode a cut-off or an exhausted search as a real evaluation.
+
+*See:* related L3-064; L16-039; L14-045
+
+*Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L16-039, L14-045
+
 ## L6 Program organization
 
 Library conventions for naming, files, flags and constants.
@@ -3389,7 +3553,7 @@ Library conventions for naming, files, flags and constants.
 
 ### Flags and constants
 
-**L6-007** (Choice, formerly W-FLG-001) — Flags read by agent-world: mea-operator-selection, cost-metric (none, unit, time), min-step-cost, cost-weight, heuristic-weight, rl, smem-store, explore, agent-mode (testing), desireds-source (language, elaboration).
+**L6-007** (Choice, formerly W-FLG-001) — Flags read by agent-world: cost-metric (none, unit, time), min-step-cost, cost-weight, heuristic-weight, rl, smem-store, explore, agent-mode (testing), desireds-source (language, elaboration), run-mode (single-task, ongoing; L8-031). ^flags.mea-operator-selection is not read by the library: the task sets it, through ^flag-override, and its own means-ends proposals test it (L9-009, L15-025).
 
 *Task supplies:* yes
 
@@ -3603,7 +3767,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object", clean-object proposal; agent-world/achieved-desireds.soar:agent-world*elaborate*state*unachieved-desired-origin
 
-**L7-015** (Requirement, formerly W-OBJ-004) — Every attribute of a world object has a constant value (a symbol or a number), never an identifier. A structured value is flattened into constant attributes or held as a separate world object referred to by handle. This does not apply to relation objects, ^holding-object, ^future-event or ^self, which the library copies and re-links by handle, or to ^static (L7-017), which every copy deliberately shares because nothing under it changes (L7-018).
+**L7-015** (Requirement, formerly W-OBJ-004) — Every attribute of a world object has a constant value (a symbol or a number), never an identifier. A structured value is flattened into constant attributes or held as a separate world object referred to by handle. This does not apply to relation objects, ^holding-object, ^future-event or ^self, which the library copies and re-links by handle, or to ^fixed (L7-017), which every copy deliberately shares because nothing under it changes (L7-018).
 
 *Rationale:* The look-ahead copy copies attribute values unchanged, so an identifier value in the copy points into the real world.
 
@@ -3742,7 +3906,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *If violated:* search over permutations of identical objects; large learned rules; slow or no solution
 
-*See:* related L14-068 (repeated states)
+*See:* related L14-068 (repeated states); L3-109 (general form)
 
 *Source:* JL, 24 Nov 2026; Soar – To-do row 48. Generators: Tasks/From-English/rosie-teaching/tools/aggregate.py (detection), rosie_gen.py (RosieTask aggregate=), rosie_river.py (river crossings over counts)
 
@@ -3763,7 +3927,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Library rules:* selection-world*elaborate*evaluate-operator*default-state-share-static-object, relation-copy variants *static1, *static2, *static12 (v2.49 candidate; *copy-map*static before), *default-state-share-relation*declared; default-state-copy-object skips ^static true
 
-*See:* related L7-017; L7-026; L14-026
+*See:* related L7-017; L7-026; L14-026; L5-025 (general form)
 
 *Source:* JEL, 26 Nov 2026; worldgen spec_backend.static_info, static_pass.mark_static; agentgen Compile.lean Task.staticInfo, Family/Task.lean markStatic
 
@@ -4062,6 +4226,47 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* JL, 24 Nov 2026
 
+**L8-031** (Choice, status: Accepted) — Run mode. ^flags.run-mode on the top state says how the agent's run ends: single-task (the default, also when the flag is absent) or ongoing. Every task ends through goal-completed, on success and on failure (with ^result failure), in both modes (L19-001): it writes the end message, reports in testing mode, stores in semantic memory and cleans up the top state (L19-002, L19-003). Its last step ends a single-task run with (halt), so Soar makes its final RL update; an ongoing agent goes on to its next task, except when its desireds come from elaboration (L19-004), which also halts. Error stops (L3-053) still interrupt in both modes.
+
+*Rationale:* Soar makes the last RL update of an episode only on halt; interrupt skips it, so with interrupt the move that ends a task is never credited with the terminal reward. An ongoing agent must not stop when one task ends.
+
+*If violated:* single-task run ended with interrupt: RL agents never learn the terminal reward (mac-rl world version: no learned value below -0.003 in 3,000 episodes); ongoing agent without the flag: it halts after its first task
+
+*Example:* single-task: no flag needed; ongoing: (<s> ^flags <f>) (<f> ^run-mode ongoing) on the top state, written by the task's initialization or copied from the input link
+
+*Task supplies:* yes (ongoing agents only)
+
+*Library rules:* agent-world*propose*goal-completed*failure; agent-world*compare*goal-completed*task-operator; agent-world*apply*goal-completed*write*success, *termination, *repeat-count, *failure; agent-world*apply*goal-completed*clean-up-topstate*halt*single-task, *halt*desireds-elaboration (v2.49; before: five halt rules in selection-world/elaborations/top-state.soar, removed)
+
+*See:* related L8-025, L8-028, L8-029, L14-005, L19-001, L3-053; L0-114 (general form); L3-105 (general form)
+
+*Source:* JL, 29 Nov 2026
+
+**L8-032** (Guidance, status: Accepted) — Goals over every object of a kind. A goal stated over all the objects of a kind ('all the red blocks are on a red location', 'all blocks are placed', 'all the blocks are on a destination bank') is given as one desired per object, (<d> ^object <o>) (<o> ^object-handle <h> ^<part> true), with task elaborations that set ^<part> true on each object that meets its part of the goal: one elaboration per object, testing the object's handle as a constant. ^<part> is a derived attribute, never copied into a look-ahead world, and objects of that kind are not static (L7-028). With more than one desired, ^desired is declared above the other matching hints (L11-009). A goal over more than 10 objects (L8-004), or over interchangeable objects kept as counts (L7-027), keeps a single desired (^goal-met true on the task object).
+
+*Rationale:*
+
+```
+The library's achieved and unachieved counts then show progress: iterative deepening starts at the number unachieved and the progress score sees each object that reaches its place. With one desired the count is 0 or 1, every move is chosen by uninformed look-ahead to the full solution depth, and the first two-step success can win over a one-step one (Rosie sorting: 6 moves where 3 do). Where it helps most (guidance, not a condition the generator tests): each operator advances at most one object's part and no operator undoes a satisfied object, so the achieved count tracks the distance to the goal (Rosie n-kings, n-rooks, n-queens, n-knights: 30 to 100 times fewer decisions; n-knights from failure to success). It helps less where moves cannot be undone but long stretches of moves achieve nothing (frogs-and-toads, 8-men-on-a-raft: modest gains), not at all where the solution is short or one move changes several objects' parts (sorting, king-stacking-frogs: unchanged), and not where every solution must undo achieved parts, as a boat that must return does (jealous-husbands, jealous-wives, 4-corner-knights: fail with and without it). In the measured tasks it never made a task worse.
+One elaboration per object (30 Nov 2026): with one rule over a variable object, a rule learned from a success left each desired's handle a variable, and several desireds could then match one object; the inequalities between desireds that the library's counting rules test are lost in the learned rule (the kernel defect ebc-lost-constraints, L11-010). English towers-of-hanoi learned 'small to c succeeds' with only the large disk on c and, with learning, made no move in 30,000 decisions; WorldSpec goose-fox-beans the same. With the handle as a constant both solve (Hanoi 6,154-9,165 decisions, fox 1,608-2,721). Static objects (30 Nov 2026): a look-ahead shares a static object with the real world, so the look-ahead wrote ^<part> onto the real objects (vacuum-world made no move).
+```
+
+*If violated:* slow search; longer plans than needed
+
+*Example:*
+
+```
+(<d1-o> ^object-handle red-block-4 ^sorted true) ... (<d6-o> ^object-handle blue-block-9 ^sorted true); sp {sorting*elaborate*block*sorted ... (<b> ^type block ^color <c>) (<l> ^type location ^color <c>) (<on> ^argument1 <b> ^argument2 <l>) --> (<b> ^sorted true)}
+```
+
+*Task supplies:* yes
+
+*Library rules:* None (object-property desireds, L8-022)
+
+*See:* related L8-004, L8-005, L8-022, L8-023, L7-027, L16-014; L3-110 (general form); L7-028, L11-009, L11-010
+
+*Source:* JL, 29 Nov 2026
+
 ### Desireds bookkeeping
 
 **L8-018** (Requirement, formerly W-DBK-002) — The library does not compute whether object-property and relation desireds of a state are achieved. The task supplies i-supported elaborations that add (<desireds> ^achieved <d>) and (<desireds> ^unachieved <d>); the library computes the counts and ^success from them (L8-023, L8-025).
@@ -4095,6 +4300,8 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 *If violated:* overgeneral chunks
 
 *Task supplies:* yes
+
+*See:* related L3-110 (general form)
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^unachieved
 
@@ -4152,7 +4359,7 @@ Task, composite and non-task operators.
 
 ### Task operators
 
-**L9-001** (Requirement, formerly W-TOP-001) — Every operator has ^task-operator true or ^task-operator false. Task operators (those that change the task situation and that look-ahead compares) have true; initialization and other internal operators have false. A few library operators carry neither (L13-002). Operators whose effect follows from the current state are task operators marked ^monotonic true (L15-027), not non-task operators.
+**L9-001** (Requirement, formerly W-TOP-001) — Every operator a task proposes has ^task-operator true or ^task-operator false. Task operators (those that change the task situation and that look-ahead compares) have true; initialization and other internal operators have false. Library operators have one or the other, except the five listed in L13-002, which carry neither. Operators whose effect follows from the current state are task operators marked ^monotonic true (L15-027), not non-task operators.
 
 *Rationale:* Library search control prefers non-task operators over task operators and look-ahead treats task operators specially.
 
@@ -4343,7 +4550,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 (<s> ^cand <x1> ^cand { <x2> <> <x1> }) (<x1> ^value <v1>) (<x2> ^value > <v1>)
 ```
 
-*See:* related L9-014
+*See:* related L9-014; L3-106 (general form)
 
 *Source:* KenKen world version, 20 Nov 2026 (Soar – To-do row 5)
 
@@ -4353,7 +4560,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *If violated:* Duplicate operators; preference and look-ahead costs multiply.
 
-*See:* related L9-014
+*See:* related L9-014; L3-107 (general form)
 
 *Source:* KenKen world version, 20 Nov 2026 (Soar – To-do row 5)
 
@@ -4703,18 +4910,6 @@ Chunking conventions for agent-world programs.
 
 *Source:* FINDING-chunking-overgeneral.md; World-Conventions-Spec-v5 section 3
 
-**L11-004** (Library definition, status: Partly resolved, formerly W-CHK-005) — Status of chunking in look-ahead (15 Nov 2026, library v2.30): with iterative-step tie-impasse, a cost metric and ^optimize true, and with L11-003 and L11-005 followed in the task rules, chunking gave optimal solutions on every tested water jug, Hanoi and blocks-world seed, also when chunks from an earlier run were reused. With the operator step some water jug seeds were longer than optimal. Open: chunks do not transfer between differently named objects.
-
-*Rationale:* Learning in look-ahead is wanted; the current default gives up its speed-up.
-
-*If violated:* n/a (records an open problem)
-
-*Example:* Hanoi with maintained clear: the chunk tests that the destination is clear and that the goal peg is clear, but not that they differ, so it also prefers moving the small disc onto the goal peg.
-
-*Library rules:* library v2.30 (lower-bound.soar; value writers test ^lower-bound $; success returned with its cost; failure-cutoff preference names the holder)
-
-*Source:* FINDING-chunking-overgeneral.md (update of 15 Nov 2026); World-Conventions-Spec-v6
-
 **L11-005** (Requirement, formerly W-CHK-006) — Task rules test object handles with $: ^object-handle $ <h> (and ^argument1.object-handle $ <h>), so that a chunk keeps the handle as a constant. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
 
 *Rationale:* Chunking turns handles into variables and adds no inequality between them, so a chunk learned for one object can fire for another. Cost: chunks transfer only to the same named objects.
@@ -4751,11 +4946,11 @@ sp {blocks-world*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^nam
 
 *Library rules:* None
 
-*See:* related L3-064; L3-065; L0-094; L11-003; L14-068
+*See:* related L3-064; L3-065; L0-094; L11-003; L14-068; L3-108 (general form)
 
 *Source:* JL decision, 25 Nov 2026; analysis of blocks-world-epmem with chunk always (families run on library v2.47)
 
-**L11-009** (Requirement, status: Accepted 25 Nov 2026 (afternoon): familygen too (JL: both, with L3-104). Families, chunk only, seeds 1-3: with the declarations alone the 6x6 KenKen variants became 15-70 times slower (the in-tuple declaration made the reorderer join ^objects.object <t> <x> first in drop-tuple); with L3-104 as well, 174 of 174 seeds solve (as before), kenken-6-1 4.0 s, knights-8 58 s CPU (75 s before), knights-6 22 s (10 s), kenken-6-2 more decisions (1,343 / 1,485 / 975 vs 735 / 862 / 1,096). Instant Insanity: the orient declaration alone solves seed 1 (5,219 decisions); the object declaration alone does not. wg.py held for a decision on how to choose the declarations. Evening 25 Nov 2026 (JL): released in wg.py as well, with L3-104, so every generator writes them.) — Generated task rules declare every many-valued attribute of the world before any chunk is learned: production optimize-attribute (alias multi-attributes) for ^object and for each type set ^T (L7-029), each sized by the number of objects (a type whose name is also used as another attribute gets none: the hint is per attribute name and would reorder those conditions too; zebra-world: ^value on its marks), and for every relation of the task (declared, maintained, or added by an operator), sized by its number of tuples in the initial world, at least 2. The WorldSpec generators write these lines after the header (WorldSpec/Compile.lean, matchHints; worldgen/spec_backend.py, match_hints); paths A and B write the same lines. familygen writes the same lines at the end of each variant's _firstload.soar (Variant.matchHints), together with L3-104. wg.py writes them too (match_hints, read from the generated rules), and wg.finish adds them to the English-world rules.
+**L11-009** (Requirement, status: Accepted 25 Nov 2026 (afternoon): familygen too (JL: both, with L3-104). Families, chunk only, seeds 1-3: with the declarations alone the 6x6 KenKen variants became 15-70 times slower (the in-tuple declaration made the reorderer join ^objects.object <t> <x> first in drop-tuple); with L3-104 as well, 174 of 174 seeds solve (as before), kenken-6-1 4.0 s, knights-8 58 s CPU (75 s before), knights-6 22 s (10 s), kenken-6-2 more decisions (1,343 / 1,485 / 975 vs 735 / 862 / 1,096). Instant Insanity: the orient declaration alone solves seed 1 (5,219 decisions); the object declaration alone does not. wg.py held for a decision on how to choose the declarations. Evening 25 Nov 2026 (JL): released in wg.py as well, with L3-104, so every generator writes them.) — Generated task rules declare every many-valued attribute of the world before any chunk is learned: production optimize-attribute (alias multi-attributes) for ^object, sized by the number of objects, and for each type set ^T (L7-029), sized by the number of objects of that type, at least 2 (JL, 29 Nov 2026) (a type whose name is also used as another attribute gets none: the hint is per attribute name and would reorder those conditions too; zebra-world: ^value on its marks), and for every relation of the task (declared, maintained, or added by an operator), sized by its number of tuples in the initial world, at least 2. The WorldSpec generators write these lines after the header (WorldSpec/Compile.lean, matchHints; worldgen/spec_backend.py, match_hints); paths A and B write the same lines. familygen writes the same lines at the end of each variant's _firstload.soar (Variant.matchHints), together with L3-104. wg.py writes them too (match_hints, read from the generated rules), and wg.finish adds them to the English-world rules. With more than one desired, ^desired is declared with a size above every other declaration (the largest other size plus the number of desireds), so a learned rule that tests several desireds joins them after the narrower tests.
 
 *Rationale:* Chunks learned in look-ahead test several values of one attribute at once (several relation tuples, many ^object links). Without a hint the reorderer assumes one value per attribute and can join those conditions before the constant tests that narrow them, so the partial matches of one chunk can exhaust memory. The declaration changes condition order only, never what matches; it applies to rules loaded after it, which includes every chunk, so it may follow the library.
 
@@ -4776,6 +4971,16 @@ production optimize-attribute placed 2
 *See:* related L3-095 (general form); L11-003; L21-001
 
 *Source:* JL decision, 25 Nov 2026 (To-do row 44); Soar Manual production optimize-attribute
+
+**L11-010** (Guidance, status: Accepted) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong; each has a test case in Soar/bugs. (1) RL templates: after init-soar, rl_build_template_instantiation reuses the EBC variablization map, so template instances bind one variable to two identifiers and never match (Soar/bugs/rl-template; RL tasks run over several episodes with init-soar between them). (2) Retracted support: a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME, so the rule tests the wrong reason (ebc-stale-support). (3) Lost constraints: a rule learned from a trace through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against these three before the task's rules are changed, and a task they affect runs without learning or is held out (bridge-and-torch, mac-rl).
+
+*Rationale:* These are faults of the architecture, not of the task's rules: rewriting the task (four goal forms were tried for bridge-and-torch) does not remove them, and they can make a correct task look wrong.
+
+*If violated:* Time spent rewriting correct task rules; tasks recorded as learning failures for the wrong reason.
+
+*See:* related L11-005; L3-099; L8-031; L3-112 (general form)
+
+*Source:* 29 Nov 2026 (JL): explain and minimal test cases, Soar/bugs/ebc-stale-support and Soar/bugs/ebc-lost-constraints; Soar/bugs/rl-template (write-up and fix of 28 Nov 2026).
 
 ### Learning: RL
 
@@ -5021,7 +5226,7 @@ Holds when the selection-world selection space is in use.
 
 ### World/state
 
-**L14-005** (Requirement, capacity: selection-world, formerly W-WLD-016) — The top state must have ^name: the library rules that interrupt on success or failure test it.
+**L14-005** (Requirement, capacity: selection-world, formerly W-WLD-016) — The top state must have ^name: goal-completed's end messages (L8-031) and the task's own rules test it.
 
 *Rationale:* The rules bind and print the name.
 
@@ -5495,7 +5700,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/_flags.soar; selection-world/strategies/iterative-deepening/_flags.soar; agent-world/_flags.soar
 
-**L14-049** (Choice, capacity: selection-world) — Set ^cost-metric unit (through ^flag-override) only when operators have different ^step-cost values or the task asks for the cheapest plan; set time when operators have durations (^action-time) and the goal is to finish earliest. Leave none when all operators cost the same.
+**L14-049** (Choice, capacity: selection-world) — Set ^cost-metric unit (through ^flag-override) only when operators have different ^step-cost values or the task asks for the cheapest plan; set time when operators have durations (^action-time) and the goal is to finish earliest. Leave none when all operators cost the same. A limit stated in the task ("within 17 minutes", "at most 9 moves") is not a request for the cheapest plan: write it as a losing condition and leave the cost flags at their defaults.
 
 *Rationale:* With uniform costs the shortest plan is the cheapest; in v2.34, unit with uniform costs changed no plan and only added decisions.
 
@@ -5505,25 +5710,25 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/_flags.soar; selection-world/strategies/iterative-deepening/_flags.soar; agent-world/_flags.soar
 
-**L14-050** (Choice, capacity: selection-world) — Set ^optimize true only with a cost metric, when the task needs the cheapest plan and the cheapest plan may be longer than the shortest (operator costs differ). Costs must be positive (^min-step-cost) and any ^estimated-remaining-cost must never overestimate the remaining cost. Otherwise leave it false.
+**L14-050** (Choice, capacity: selection-world) — Set ^optimize true only with a cost metric, when the task needs the cheapest plan and the cheapest plan may be longer than the shortest (operator costs differ). Costs must be positive (^min-step-cost) and any ^estimated-remaining-cost must never overestimate the remaining cost. Otherwise leave it false. ^cost-quantum q (no default) makes each new cost cap the old cap plus q, instead of the smallest cut-off bound above it (IDA*).
 
 *Rationale:* optimize false returns the cheapest path at the first successful depth, which is already optimal when costs are uniform; v2.34 found no better plans with optimize true on tasks without costs.
 
 *Task supplies:* Flag overrides (^flag-override) when a reason applies
 
-*See:* related L15-013; L15-023; L11-004
+*See:* related L15-013; L15-023
 
 *Source:* selection-world/_flags.soar; selection-world/strategies/iterative-deepening/_flags.soar; agent-world/_flags.soar
 
-**L14-051** (Choice, capacity: selection-world) — Keep ^iterative-step operator (the default), for means-ends tasks (^flags.mea-operator-selection true) as well as forward search. Use tie-impasse only for an agent whose look-ahead passes through long chains of forced steps (one candidate operator) between choices, and only after running both settings. Use cost when step costs vary widely: it deepens by a cost cap and sets cost-metric unit when no metric is given.
+**L14-051** (Choice, capacity: selection-world) — Keep ^iterative-step operator (the default), for means-ends tasks (^flags.mea-operator-selection true) as well as forward search. Use tie-impasse only for an agent whose look-ahead passes through long chains of forced steps (one candidate operator) between choices, and only after running both settings. Use cost only when the task asks for the cheapest plan (L14-049) and step costs vary widely: it deepens by a cost cap and sets cost-metric unit when no metric is given. Do not use it for a limit the task states ("within 17 minutes"): the losing condition that expresses the limit already cuts off every plan over it, and each cost cap repeats the whole search.
 
-*Rationale:* Counting only ties keeps the depth bound small, but a branch can then run a long string of forced steps before it reaches the bound, which usually costs more than the shallower iterations save. In runs on 22 Nov 2026 (24 agents, seeds 1-3, cap 20,000, library v2.45) tie-impasse helped one agent (kenken-4-5, written for it: 148/149/139 decisions, against fail/fail/341 with operator) and made five worse: two means-ends agents (gen3 conventions and examples-SC-1 Towers of Hanoi, from about 350 and 1,400 decisions to failure on 3 and 2 of 3 seeds) and three forward-search agents (mac-look-ahead, water-jug-look-ahead, water-jug-look-ahead-failure-states); the other 17 were unchanged. The chunking results of L11-004 (optimal solutions) were measured under tie-impasse.
+*Rationale:* Counting only ties keeps the depth bound small, but a branch can then run a long string of forced steps before it reaches the bound, which usually costs more than the shallower iterations save. In runs on 22 Nov 2026 (24 agents, seeds 1-3, cap 20,000, library v2.45) tie-impasse helped one agent (kenken-4-5, written for it: 148/149/139 decisions, against fail/fail/341 with operator) and made five worse: two means-ends agents (gen3 conventions and examples-SC-1 Towers of Hanoi, from about 350 and 1,400 decisions to failure on 3 and 2 of 3 seeds) and three forward-search agents (mac-look-ahead, water-jug-look-ahead, water-jug-look-ahead-failure-states); the other 17 were unchanged. The chunking results of 15 Nov 2026 (library v2.30: optimal solutions on water jug, Hanoi and blocks world) were measured under tie-impasse. Cost-cap deepening raises the cap to the next path cost found, so with costs 1, 2, 5 and 10 it searched again at caps 1, 2, 4, 5, 10, 11 and 12 and had not reached 17 after 20,000 decisions (WorldSpec bridge-and-torch, 28 Nov 2026, library v2.49 candidate); with the default and the over-17-minutes losing state it solves seeds 1-3 in 8,669-14,658 decisions with the 17-minute plan.
 
-*If violated:* Tie-impasse where most steps are choices or the forced chains are short: deeper branches per iteration and failures at the decision cap (gen3 Towers of Hanoi, water-jug-look-ahead).
+*If violated:* Tie-impasse where most steps are choices or the forced chains are short: deeper branches per iteration and failures at the decision cap (gen3 Towers of Hanoi, water-jug-look-ahead). Cost for a stated limit: every cost cap below the limit is searched in full before any plan is returned (bridge-and-torch: no move in 20,000 decisions).
 
 *Task supplies:* Flag overrides (^flag-override) when a reason applies
 
-*See:* related L16-003; L16-038; L11-004; L15-025; to-do: conventions for choosing MEA or forward search; to-do: family conversion sets ^mea-operator-selection on every agent
+*See:* related L16-003; L16-038; L15-025; to-do: conventions for choosing MEA or forward search; to-do: family conversion sets ^mea-operator-selection on every agent
 
 *Source:* selection-world/_flags.soar; selection-world/strategies/iterative-deepening/_flags.soar; agent-world/_flags.soar
 
@@ -5565,7 +5770,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/_flags.soar; selection-world/strategies/iterative-deepening/_flags.soar; agent-world/_flags.soar
 
-**L14-056** (Choice, capacity: selection-world, status: Planned) — Guidance for ^termination progress (with ^progress-threshold) and ^aspiration (with ^aspiration-step) awaits measurements on the families; until then a task should not set them.
+**L14-056** (Choice, capacity: selection-world, status: Planned) — Guidance for ^termination progress (with ^progress-threshold) and ^aspiration (with ^aspiration-step) awaits measurements on the families; until then a task should not set them. ^progress-score task makes the task supply the score (^progress-score on the task state and on the evaluate-operator state); without it the library uses minus the number of unachieved desireds.
 
 *Rationale:* No evidence yet on when they help.
 
@@ -5591,6 +5796,8 @@ Holds when the selection-world selection space is in use.
 
 *If violated:* overgeneral chunks
 
+*See:* related L5-024 (general form)
+
 *Source:* _firstload.soar 'Change made for Soar 9.0' (both); selection*select*exhaustion-failure-evaluation-becomes-*
 
 **L14-046** (Library definition, capacity: selection-world, formerly W-CHK-008) — Selection states (^name selection) and evaluate-operator substates call force-learn, so selection and evaluation results are chunked also when learning is restricted to flagged states (chunk only).
@@ -5607,9 +5814,14 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/_firstload.soar
 
-**L14-068** (Requirement, capacity: selection-world) — A task rule that detects a repeated state compares the look-ahead world with ^ancestor-world and does not test ^quiescence t. The library elaborates ^ancestor-world on every state below the task state, including selection states, so a chunk built over the comparison keeps the test on the ancestor world. The comparison leaves out the memory object of L3-021 (the record of the previous operator), so the same position reached by different last moves is recognized as a repeat. The comparison is positive: each object's position in the look-ahead world is matched to the same position in the ancestor world, one condition per object (generated from the object list). It is never a negated conjunction ('no relation here is missing from the ancestor'), which chunking drops (L0-091).
+**L14-068** (Requirement, capacity: selection-world) — A task rule that detects a repeated state compares the look-ahead world with ^ancestor-world and does not test ^quiescence t. The task supplies ^ancestor-world (the library has no rule for it): one rule gives each evaluate-operator state the world of the state the tie arose in, and a second passes the ancestor worlds of the evaluate-operator state above down to it, so a chunk built over the comparison keeps the test on the ancestor world (agentgen familygen and spec_backend/rosiegen write both rules). The comparison leaves out the memory object of L3-021 (the record of the previous operator), so the same position reached by different last moves is recognized as a repeat. The comparison is positive: each object's position, and each property the task names, in the look-ahead world is matched to the same value in the ancestor world, one condition per object and property (generated from the object list). It is never a negated conjunction ('no relation here is missing from the ancestor'), which chunking drops (L0-091), nor one combined signature value (concat), which lags the world by one elaboration wave. A repeated situation ends the evaluation as a failure (^failure on the evaluate-operator state, which becomes a reject preference and is learned), not as depth-exceeded, which is never learned. The water-jug family agents return partial-failure, which becomes a worst preference.
 
-*Rationale:* Testing ^quiescence t would block every chunk whose backtrace reaches the duplicate test (with add-osk on, also chunks whose selection depended on a rejected duplicate). In mac-look-ahead this made the first episode about ten times slower (726 to 7,000-9,900 decisions) and slowed transfer, with no over-general chunk to prevent. gen3 Tower of Hanoi (3 disks), 23 Nov 2026: the negated-conjunction comparison reached the cap under chunk only; with one positive condition per disk it solves in 213-224 decisions (333-374 without chunking), 105-119 in episode 2.
+*Rationale:*
+
+```
+Testing ^quiescence t would block every chunk whose backtrace reaches the duplicate test (with add-osk on, also chunks whose selection depended on a rejected duplicate). In mac-look-ahead this made the first episode about ten times slower (726 to 7,000-9,900 decisions) and slowed transfer, with no over-general chunk to prevent. gen3 Tower of Hanoi (3 disks), 23 Nov 2026: the negated-conjunction comparison reached the cap under chunk only; with one positive condition per disk it solves in 213-224 decisions (333-374 without chunking), 105-119 in episode 2.
+29 Nov 2026, per-object comparison with failure against the concat signature with depth-exceeded (seeds 1-3): bridge-and-torch with learning solved 0/3 before and 3/3 after (2,589-2,794 decisions); blocks-world, eight-puzzle and water-jug within noise; towers-of-hanoi took 1.6-2.2 times as many decisions, because L4-004's random continuation can no longer pick the rejected repeated move, which had ended the path at once (85 of 200 continuations before the first move, seed 3).
+```
 
 *If violated:* chunks that keep the ancestor test are lost; look-ahead repeats search
 
@@ -5623,9 +5835,9 @@ Holds when the selection-world selection space is in use.
 
 *Library rules:* None
 
-*See:* related L14-040; L14-045; L3-100; L5-008
+*See:* related L14-040; L14-045; L3-100; L5-008; L4-004
 
-*Source:* JEL, 21 Nov 2026 (to-do row 6); agentgen Family/Task.lean ancestorProds; mac-look-ahead and water-jug look-ahead variants
+*Source:* JEL, 21 Nov 2026 (to-do row 6); agentgen Family/Task.lean ancestorProds; mac-look-ahead and water-jug look-ahead variants; spec_backend.repeat_rules and WorldSpec/Compile.lean repeatRules (29 Nov 2026)
 
 ## L15 Substates, search and look-ahead
 
@@ -5750,7 +5962,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Library rules:* selection-world*compare*selection*select*success-evaluation-becomes-best-preference (the success it must not hide)
 
-*See:* related L14-028; L15-002; L15-026; L3-039
+*See:* related L14-028; L15-002; L15-026; L3-039; L5-023 (general form)
 
 *Source:* JL decision, 24 Nov 2026 (to-do row 50)
 
@@ -6414,6 +6626,8 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* chunks would encode depth-cutoff results as real evaluations
 
+*See:* related L5-024 (general form)
+
 *Source:* selection-world/strategies/iterative-deepening/Impasse__Operator_Tie/exceed-depth.soar:selection-world*propose*selection*exceed-depth*tie-impasse; selection-world/strategies/iterative-deepening/Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/initialize-failure-count.soar
 
 ## L17 MEA operator subgoaling
@@ -6598,17 +6812,17 @@ Holds when goal completion or semantic-memory storage is in use.
 
 ### Desireds bookkeeping
 
-**L19-001** (Library definition, capacity: goal completion, status: Accepted, formerly W-DBK-016) — goal-completed is proposed at the top state (worst, indifferent) when the world is real and anchored and either the state has ^success or ^required-success <desireds> and the desireds have no ^next-desireds (last phase), or the state's ^termination-desireds are achieved (L8-028), or its ^repeat-count is 0 (L8-029). The operator carries ^completed-desireds (the desireds or the termination desireds). In an operator-implementation substate the same three conditions (the last phase only after a phase change) propose implementation-completed, which marks the superstate ^completed-operator <op>; the superstate then rejects that operator.
+**L19-001** (Library definition, capacity: goal completion, status: Accepted, formerly W-DBK-016) — goal-completed is proposed at the top state (worst, indifferent, and better than every task operator) when the world is real and anchored and either the state has ^success or ^required-success <desireds>, the desireds have no ^next-desireds (last phase) and no ^failure, ^prohibit-failure or ^exhaustion-failure; or the state's ^termination-desireds are achieved (L8-028); or its ^repeat-count is 0 (L8-029); or the desireds have ^failure, ^prohibit-failure or ^exhaustion-failure (then with ^result failure). The operator carries ^completed-desireds (the desireds or the termination desireds), and ^ending termination or repeat-count for those two cases. In an operator-implementation substate the same success conditions (the last phase only after a phase change) propose implementation-completed, which marks the superstate ^completed-operator <op>; the superstate then rejects that operator.
 
 *Rationale:* Ends a task in the real world.
 
-*Library rules:* agent-world*propose*goal-completed, *goal-completed*termination, *goal-completed*repeat-count; agent-world/implementation-completed.soar; selection-world*apply*top-goal*halt*success*termination, *repeat-count
+*Library rules:* agent-world*propose*goal-completed, *goal-completed*termination, *goal-completed*repeat-count, *goal-completed*failure; agent-world*compare*goal-completed*task-operator; agent-world/implementation-completed.soar
 
 *See:* related L8-028, L8-029
 
 *Source:* agent-world/goal-completed.soar; agent-world/implementation-completed.soar
 
-**L19-002** (Library definition, capacity: goal completion, smem storage, formerly W-DBK-017) — When goal-completed is selected: with ^flags.agent-mode testing the library outputs ^report-test-result.result success; with ^flags.smem-store true it stores the scene and the smem-storage-structure in semantic memory.
+**L19-002** (Library definition, capacity: goal completion, smem storage, formerly W-DBK-017) — When goal-completed is selected: with ^flags.agent-mode testing the library outputs ^report-test-result.result success, or failure when the operator has ^result failure (an ongoing agent whose goal failed, L8-031, L19-001); with ^flags.smem-store true it stores the scene and the smem-storage-structure in semantic memory.
 
 *Source:* agent-world/goal-completed.soar:agent-world*apply*goal-completed*log*achievement, *report-test-result, *store-smem*
 
@@ -6618,7 +6832,9 @@ Holds when goal completion or semantic-memory storage is in use.
 
 *Source:* agent-world/goal-completed/clean-up-topstate.soar
 
-**L19-004** (Library definition, capacity: goal completion, formerly W-DBK-019) — With ^flags.desireds-source elaboration, a wait selected in a state whose super-superstate has goal-completed selected causes (interrupt).
+**L19-004** (Library definition, capacity: goal completion, formerly W-DBK-019) — With ^flags.desireds-source elaboration the agent has no next task, so goal-completed halts the run in both run modes (L8-031): the last step of clean-up-topstate halts when the run is single-task or the desireds come from elaboration.
+
+*Library rules:* agent-world*apply*goal-completed*clean-up-topstate*halt*desireds-elaboration (v2.49; before: agent-world*apply*goal-completed*interrupt, an interrupt on the wait under goal-completed)
 
 *Source:* agent-world/goal-completed.soar:agent-world*apply*goal-completed*interrupt
 
@@ -7042,6 +7258,6 @@ How a task description determines which problem-solving strategies an agent uses
 
 *Library rules:* None
 
-*See:* related L15-024; L15-027; L3-039; L11-003; L14-068
+*See:* related L15-024; L15-027; L3-039; L11-003; L14-068; L3-111 (general form)
 
 *Source:* JL decision, 24 Nov 2026 (Mastermind search-structure hand-off, proposal 2); Instant Insanity, KenKen

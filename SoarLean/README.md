@@ -1,6 +1,100 @@
 # SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 27 November 2026)
 
-## Candidate of 27 November 2026 on git branch type-attribute (for library v2.49 candidate; not released)
+## Release of 30 November 2026 (`SoarLean-2026-11-30-release.zip`, for library v2.49)
+
+This release is the 29 November candidate (the sections below, from 27 to 30 November, developed on git branch
+type-attribute) with no further source change. Release checks (RELEASE-CHECKLIST.md):
+- The 27 November release and the 28 and 29 November candidates are merged: every file the 28 November candidate changed
+  is in this release as changed there or changed further; nothing removed.
+- Lean 4.35.0: `lake build agentgen worldcheck rosiegen familygen` succeeds (138 jobs), no `sorry`; every WorldSpec
+  `wellFormed` theorem is proved.
+- `rosiegen json` equals the stored `*-worldspec.json` of all 12 WorldSpec tasks; path A (`rosiegen compile`, after
+  `convpass.py`) and path B (`spec_backend.py`) give identical rules for all 12; path B equals the stored rules of the
+  classic-AI tasks.
+- Shared copies byte-identical: `wg.py`, `convpass.py`, `check_derived.py`, `type_pass.py`, `static_pass.py`,
+  `world_backend.py` (worldgen/, Rosie tools, `Soar-library-dev/tools/worldgen-v26.zip`); `worldspec_py.py` (worldgen/,
+  `Tasks/webtasks/tools/`).
+- Not done: `rosiegen check` on every example state and `rosiegen replay` on every run (also not done for v2.48).
+
+## Changes of 30 November 2026 (for library v2.49)
+
+Goals over every object of a kind as one desired per object in every generator (World-Conventions L8-032; JL 29 Nov
+2026: "apply to all generators - if it isn't correct for them, we need to know").
+
+- WorldSpec and English (paths A and B: `Compile.lean` `perObjectGoal`, `perObjectBlock`, `goalPartRule`;
+  `spec_backend.py` `per_object_goal`, `per_object_block`, `goal_part_rule`): a goal "every x of type T: body(x)", without
+  phases or a filter, over 2 to 10 initial objects of T, is given as one desired per object, (h ^goal-part true). One
+  elaboration per object, with its handle as a constant, sets ^goal-part true on it when it meets its part; the ^goal-met
+  rule stays for the state checks. ^goal-part is not copied into look-ahead worlds, objects of type T are not static
+  (with static objects the look-ahead wrote ^goal-part onto the real objects: vacuum-world made no move), and ^desired is
+  declared above the other hints. Paths A and B give the same rules apart from the convention pass.
+- Why one rule per object: with one rule over a variable object, a rule learned from a success left each desired's
+  handle a variable, and several desireds could match one object (the inequalities between the desireds are lost, as in
+  the kernel defect ebc-lost-constraints). English towers-of-hanoi learned "small to c succeeds" with only the large disk
+  on c and, with learning, made no move in 30,000 decisions; goose-fox-beans the same.
+- familygen (`Family/Task.lean` `matchHints`): ^desired is declared above every other hint when the initial desireds
+  have more than one desired, as in wg.py. eight-puzzle and eight-puzzle-expected-value (`Family/Families/EightPuzzle.lean`)
+  have one desired per tile, (tK ^at-home true), in place of (board ^solved true); fifteen-puzzle keeps one (15 > 10).
+  Decisions unchanged in all 18 changed variants that were run (seeds 1-3, chunk only and never).
+- Results, seeds 1-3, cap 30,000, decisions (before -> after), library v2.49 candidate with the two-step desired counts:
+  - instant-insanity: chunk never 19-20k -> 493-777; chunk only 300 s -> 70-242.
+  - goose-fox-beans: chunk only 1,826-2,803 -> 1,608-2,721; chunk never 5,355-6,239 -> 5,483-7,394.
+  - English towers-of-hanoi: chunk only 6,909-10,291 -> 6,154-9,165; chunk never within noise.
+  - bridge-and-torch: chunk only 2,589-2,794 -> seed 1 cap, 2,076, 2,145 (its learned failure rules; the negated
+    unachieved test, Soar - To-do row 3); chunk never within noise.
+  - vacuum-world, muddy-children: unchanged.
+
+## Changes of 29 November 2026 (for library v2.49)
+
+Repeated-situation control, one convention for family and WorldSpec/English agents (World-Conventions L14-068; JL
+29 Nov 2026; Soar - To-do row 43): the generated rule `*elaborate*failure*repeated-situation` compares the look-ahead
+world with each ancestor world object by object, one positive condition per object of `types` (its `rel` tuple) and per
+listed property, and ends the evaluation as a failure, `(<s> ^failure <ds>)`, as the family agents do. It replaces the
+concat signature (`^repeat-signature`, with its `^steps` guard) and the depth-exceeded ending of 28 Nov. With every value
+in a positive condition, a learned rule keeps the ancestor test, so the failures no longer become reject rules that
+apply off the path (the reason for depth-exceeded on 28 Nov). Paths A (`Compile.lean` `repeatRules`) and B
+(`spec_backend.py` `repeat_rules`) give the same repeat rules (checked on bridge-and-torch). Seeds 1-3, against the
+28 Nov form: bridge-and-torch chunk only, first run, 0/3 to 3/3 solved (2,589-2,794 decisions), chunk never
+5,405-5,512; English blocks-world, eight-puzzle and water jug within noise; English towers-of-hanoi 1.6-2.2 times as
+many decisions (held out of routine runs), because L4-004's random continuation no longer picks the rejected repeated
+move, which had ended the path at once.
+
+Matching hints (World-Conventions L11-009, revised; JL 29 Nov 2026): every generator (`worldgen/wg.py`,
+`worldgen/spec_backend.py` `match_hints`, `agentgen/WorldSpec/Compile.lean` `matchHints`, `agentgen/Family/Task.lean`)
+now declares each type set `^T` with the number of objects of that type (at least 2) instead of the number of all
+objects; `^object` keeps the object count. In `wg.py` (worldgen, Rosie, English world), a task with more than one desired
+also declares `^desired` above every other hint (the largest other size plus the number of desireds), so a learned rule
+that tests several desireds follows each to its object first (one desired per object, L8-032: eight-men-raft exhausted
+memory in `add_chunk_to_rete` without it). Sweep r15, seeds 1-3: no losses in the test set (all halts unchanged),
+Families, worldgen (48/48), English families and English world agents; Rosie 232 to 239 successes; WorldSpec 64 to 63
+(bridge-and-torch chunk only seed 1, a row-44 effect).
+
+## Changes of 28 November 2026 (for library v2.49)
+
+Repeated-situation control (WorldSpec `Task.repeatControl`; Soar - To-do row 44; JL 28 Nov 2026):
+- The generated rule tested `^versioned-operator` on the look-ahead world, which library v2.47 replaced with
+  `^versioned-tag`, so from v2.47 the control never fired (bridge-and-torch and the English blocks-world,
+  missionaries-cannibals, towers-of-hanoi and eight-puzzle). It now tests `^local-version` (an operator has been applied
+  to the look-ahead world). Bridge-and-torch, chunk never, seeds 1-3: 13,663 / 8,669 / 14,658 decisions before,
+  6,169 / 7,362 / 7,241 with the rule firing (failure ending, below: 5,809 / 7,147 / 5,950); 5 crossings in all.
+- A repeated situation now ends the evaluation as depth-exceeded, not as a failure (rule
+  `*elaborate*depth-exceeded*repeated-situation`, `(<s> ^depth-exceeded <ds>)`). It fails only because of its path,
+  and with learning on, failures from it became reject and evaluation rules that applied off the path (bridge-and-torch
+  chunk only, seed 1: failure at decision 126 after crossing cy over and back). The library learns no rule from
+  depth-exceeded (as for L4-004).
+- `RepeatControl.props`, a list of (type, property): for each initial object of a listed type, in handle order, its
+  listed properties in name order are combined into one signature per world, `(<w> ^repeat-signature <rs>)`,
+  `(<rs> ^steps <n> ^value (concat ...))`, compared with each ancestor world in one equality test. The signature is
+  i-supported and lags the effects by one elaboration wave, so it records the look-ahead step it was built at and only a
+  signature of the current step is compared (without that check, water jug seed 1 took 202 actions). `rel` may now be
+  "" (properties only). spec_backend.well_formed refuses a repeat control with neither, or a listed property that an
+  object of the type lacks. Paths A (`Compile.lean` `repeatSignature`, `repeatRules`; `Types.lean`, `Json.lean`) and B
+  (`spec_backend.py` `repeat_signature`, `repeat_rules`; `worldspec_py.py` prints `props` in the Lean description) give
+  the same rules apart from the convention pass, checked on bridge-and-torch and on water jug compiled by rosiegen.
+- `WorldSpec/Tasks/BridgeAndTorch.lean` brought up to the current description (no cost search, A-BT6 of 28 Nov; A-BT7).
+- First use: the English water jug (`repeatControl={'props': [('jug', 'amount')]}`, A-WJ5).
+
+## Changes of 27 November 2026 on git branch type-attribute (for library v2.49)
 
 Typed objects also held under their type (World-Conventions L7-029, JL 27 Nov 2026; To-do row 15): the generators write a
 world's typed objects in the set of their type, (<objs> ^block <A> <B> ^table <T>), keep each object's ^type, and put an

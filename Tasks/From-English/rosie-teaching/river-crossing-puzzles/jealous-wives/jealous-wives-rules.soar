@@ -30,14 +30,15 @@
 ##     and the look-ahead application records both on the history object (^visited). Real moves (JL, 16 Nov 2026, as in
 ##     mc-world): a real move back to a situation already visited is worst (the top state records ^real-visited).
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute location 11
-production optimize-attribute block 11
-production optimize-attribute task 11
-production optimize-attribute history 11
+production optimize-attribute location 2
+production optimize-attribute block 7
+production optimize-attribute task 2
+production optimize-attribute history 2
 production optimize-attribute object 11
 production optimize-attribute on 7
 production optimize-attribute below 7
 production optimize-attribute opposite 2
+production optimize-attribute desired 18
 
 
 ## Propose initialize-jealous-wives when its conditions below hold.
@@ -56,18 +57,37 @@ sp {jealous-wives*apply*initialize-jealous-wives
    (<objs> ^location <o-bank-1> <o-bank-2> ^block <o-woman-smith-3> <o-woman-bale-4> <o-woman-rogers-5> <o-man-smith-6> <o-man-bale-7> <o-man-rogers-8> <o-boat-9> ^task <o-task> ^history <o-history>)
    (<o-bank-1> ^object-handle bank-1 ^anchored true ^type location ^shape bank ^static true)
    (<o-bank-2> ^object-handle bank-2 ^anchored true ^type location ^shape bank ^name destination ^static true)
-   (<o-woman-smith-3> ^object-handle woman-smith-3 ^anchored true ^type block ^shape woman ^last-name smith ^index 3 ^label-key pos-3 ^static true)
-   (<o-woman-bale-4> ^object-handle woman-bale-4 ^anchored true ^type block ^shape woman ^last-name bale ^index 4 ^label-key pos-4 ^static true)
-   (<o-woman-rogers-5> ^object-handle woman-rogers-5 ^anchored true ^type block ^shape woman ^last-name rogers ^index 5 ^label-key pos-5 ^static true)
-   (<o-man-smith-6> ^object-handle man-smith-6 ^anchored true ^type block ^shape man ^last-name smith ^index 6 ^label-key pos-6 ^static true)
-   (<o-man-bale-7> ^object-handle man-bale-7 ^anchored true ^type block ^shape man ^last-name bale ^index 7 ^label-key pos-7 ^static true)
-   (<o-man-rogers-8> ^object-handle man-rogers-8 ^anchored true ^type block ^shape man ^last-name rogers ^index 8 ^label-key pos-8 ^static true)
-   (<o-boat-9> ^object-handle boat-9 ^anchored true ^type block ^shape boat ^label-key pos-9 ^static true)
+   (<o-woman-smith-3> ^object-handle woman-smith-3 ^anchored true ^type block ^shape woman ^fixed <o-woman-smith-3-fx>)
+   (<o-woman-smith-3-fx> ^last-name smith ^index 3 ^label-key pos-3)
+   (<o-woman-bale-4> ^object-handle woman-bale-4 ^anchored true ^type block ^shape woman ^fixed <o-woman-bale-4-fx>)
+   (<o-woman-bale-4-fx> ^last-name bale ^index 4 ^label-key pos-4)
+   (<o-woman-rogers-5> ^object-handle woman-rogers-5 ^anchored true ^type block ^shape woman ^fixed <o-woman-rogers-5-fx>)
+   (<o-woman-rogers-5-fx> ^last-name rogers ^index 5 ^label-key pos-5)
+   (<o-man-smith-6> ^object-handle man-smith-6 ^anchored true ^type block ^shape man ^fixed <o-man-smith-6-fx>)
+   (<o-man-smith-6-fx> ^last-name smith ^index 6 ^label-key pos-6)
+   (<o-man-bale-7> ^object-handle man-bale-7 ^anchored true ^type block ^shape man ^fixed <o-man-bale-7-fx>)
+   (<o-man-bale-7-fx> ^last-name bale ^index 7 ^label-key pos-7)
+   (<o-man-rogers-8> ^object-handle man-rogers-8 ^anchored true ^type block ^shape man ^fixed <o-man-rogers-8-fx>)
+   (<o-man-rogers-8-fx> ^last-name rogers ^index 8 ^label-key pos-8)
+   (<o-boat-9> ^object-handle boat-9 ^anchored true ^type block ^shape boat ^fixed <o-boat-9-fx>)
+   (<o-boat-9-fx> ^label-key pos-9)
    (<o-task> ^object-handle task ^anchored true ^type task)
    (<o-history> ^object-handle history ^anchored true ^type history)
-   (<ds> ^desired-count 1 ^desired <d1>)
+   (<ds> ^desired-count 7 ^desired <d1> ^desired <d2> ^desired <d3> ^desired <d4> ^desired <d5> ^desired <d6> ^desired <d7>)
    (<d1> ^object <d1-o>)
-   (<d1-o> ^object-handle task ^goal-met true)
+   (<d1-o> ^object-handle woman-smith-3 ^crossed true)
+   (<d2> ^object <d2-o>)
+   (<d2-o> ^object-handle woman-bale-4 ^crossed true)
+   (<d3> ^object <d3-o>)
+   (<d3-o> ^object-handle woman-rogers-5 ^crossed true)
+   (<d4> ^object <d4-o>)
+   (<d4-o> ^object-handle man-smith-6 ^crossed true)
+   (<d5> ^object <d5-o>)
+   (<d5-o> ^object-handle man-bale-7 ^crossed true)
+   (<d6> ^object <d6-o>)
+   (<d6-o> ^object-handle man-rogers-8 ^crossed true)
+   (<d7> ^object <d7-o>)
+   (<d7-o> ^object-handle boat-9 ^crossed true)
    (<w> ^on <on-0>)
    (<on-0> ^argument1 <o-woman-smith-3> ^argument2 <o-bank-1>)
    (<w> ^on <on-1>)
@@ -106,7 +126,7 @@ sp {jealous-wives*elaborate*problem-space
    (state <s> ^name jealous-wives)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name jealous-wives ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation)
+   (<p> ^name jealous-wives ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^dont-copy-object-attribute crossed)
 }
 
 sp {jealous-wives*elaborate*problem-space*mea-substate
@@ -115,7 +135,7 @@ sp {jealous-wives*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name jealous-wives ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation)
+   (<p> ^name jealous-wives ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^dont-copy-object-attribute crossed)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -227,8 +247,8 @@ sp {jealous-wives*propose*ferry-two
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^block <boat> <x> <y> ^location <cur>)
    (<boat> ^shape boat)
-   (<x> ^index <xi> ^object-handle $ <xh>)
-   (<y> ^index > <xi> ^object-handle $ <yh>)
+   (<x> ^fixed.index <xi> ^object-handle $ <xh>)
+   (<y> ^fixed.index > <xi> ^object-handle $ <yh>)
    (<w> ^below <bb> ^on <xo> <yo> ^opposite <op-r>)
    (<op-r> ^argument1 <opp>)
    (<bb> ^argument1 <cur> ^argument2 <boat>)
@@ -312,8 +332,8 @@ sp {jealous-wives*elaborate*failure*man-without-wife
    (state <s> ^problem-space.name jealous-wives ^desireds <ds> ^world <w>)
    (<w> ^anchored-world true ^objects <objs> ^on <rm> <rw> <ro>)
    (<objs> ^block <ma> <wi> <wo> ^location <bank>)
-   (<ma> ^shape man ^last-name <ln>)
-   (<wi> ^shape woman ^last-name <ln>)
+   (<ma> ^shape man ^fixed.last-name <ln>)
+   (<wi> ^shape woman ^fixed.last-name <ln>)
    (<wo> ^shape woman)
    (<rm> ^argument1 <ma> ^argument2 <bank>)
    (<rw> ^argument1 <wi> ^argument2 { <> <bank> })
@@ -326,7 +346,7 @@ sp {jealous-wives*elaborate*failure*man-without-wife
 sp {jealous-wives*elaborate*operator*after*moved-block
    (state <s> ^problem-space.name jealous-wives ^operator <op> + ^world <w>)
    (<op> ^task-operator true ^<< argument1 argument2 >> <b> ^to <dest>)
-   (<b> ^type block ^label-key <k>)
+   (<b> ^type block ^fixed.label-key <k>)
    (<dest> ^object-handle $ <dh>)
 -->
    (<op> ^<k> <dh>)
@@ -336,7 +356,7 @@ sp {jealous-wives*elaborate*operator*after*boat
    (state <s> ^problem-space.name jealous-wives ^operator <op> + ^world <w>)
    (<w> ^objects.block <b>)
    (<op> ^task-operator true ^to <dest>)
-   (<b> ^shape boat ^label-key <k>)
+   (<b> ^shape boat ^fixed.label-key <k>)
    (<dest> ^object-handle $ <dh>)
 -->
    (<op> ^<k> <dh>)
@@ -348,7 +368,7 @@ sp {jealous-wives*elaborate*operator*after*unmoved-block
    (<op> ^task-operator true ^argument1 <a1> ^argument2 <a2> ^to <dest>)
    (<w> ^objects <objs> ^on <r>)
    (<objs> ^block { <> <a1> <> <a2> <b> })
-   (<b> ^shape { <> boat } ^label-key <k>)
+   (<b> ^shape { <> boat } ^fixed.label-key <k>)
    (<r> ^argument1 <b> ^argument2 <bank>)
    (<bank> ^object-handle $ <bh>)
 -->
@@ -368,25 +388,25 @@ sp {jealous-wives*elaborate*situation
    (state <s> ^problem-space.name jealous-wives ^world <w>)
    (<w> ^anchored-world true ^objects <objs> ^on <r3> <r4> <r5> <r6> <r7> <r8> <r9>)
    (<objs> ^task <t>)
-   (<b3> ^label-key pos-3)
+   (<b3> ^fixed.label-key pos-3)
    (<r3> ^argument1 <b3> ^argument2 <bank3>)
    (<bank3> ^object-handle $ <h3>)
-   (<b4> ^label-key pos-4)
+   (<b4> ^fixed.label-key pos-4)
    (<r4> ^argument1 <b4> ^argument2 <bank4>)
    (<bank4> ^object-handle $ <h4>)
-   (<b5> ^label-key pos-5)
+   (<b5> ^fixed.label-key pos-5)
    (<r5> ^argument1 <b5> ^argument2 <bank5>)
    (<bank5> ^object-handle $ <h5>)
-   (<b6> ^label-key pos-6)
+   (<b6> ^fixed.label-key pos-6)
    (<r6> ^argument1 <b6> ^argument2 <bank6>)
    (<bank6> ^object-handle $ <h6>)
-   (<b7> ^label-key pos-7)
+   (<b7> ^fixed.label-key pos-7)
    (<r7> ^argument1 <b7> ^argument2 <bank7>)
    (<bank7> ^object-handle $ <h7>)
-   (<b8> ^label-key pos-8)
+   (<b8> ^fixed.label-key pos-8)
    (<r8> ^argument1 <b8> ^argument2 <bank8>)
    (<bank8> ^object-handle $ <h8>)
-   (<b9> ^label-key pos-9)
+   (<b9> ^fixed.label-key pos-9)
    (<r9> ^argument1 <b9> ^argument2 <bank9>)
    (<bank9> ^object-handle $ <h9>)
 -->
@@ -464,6 +484,83 @@ sp {jealous-wives*elaborate*goal*all-crossed
    (<on-boat-9> ^argument1 <b-boat-9> ^argument2 <dest>)
 -->
    (<t> ^goal-met true)
+}
+## Goal, one desired per block (L8-032): a block on the destination bank has crossed.
+sp {jealous-wives*elaborate*block*crossed*woman-smith-3
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle woman-smith-3)
+-->
+   (<b> ^crossed true)
+}
+
+sp {jealous-wives*elaborate*block*crossed*woman-bale-4
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle woman-bale-4)
+-->
+   (<b> ^crossed true)
+}
+
+sp {jealous-wives*elaborate*block*crossed*woman-rogers-5
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle woman-rogers-5)
+-->
+   (<b> ^crossed true)
+}
+
+sp {jealous-wives*elaborate*block*crossed*man-smith-6
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle man-smith-6)
+-->
+   (<b> ^crossed true)
+}
+
+sp {jealous-wives*elaborate*block*crossed*man-bale-7
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle man-bale-7)
+-->
+   (<b> ^crossed true)
+}
+
+sp {jealous-wives*elaborate*block*crossed*man-rogers-8
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle man-rogers-8)
+-->
+   (<b> ^crossed true)
+}
+
+sp {jealous-wives*elaborate*block*crossed*boat-9
+   (state <s> ^problem-space.name jealous-wives ^world <w>)
+   (<w> ^anchored-world true ^objects <objs> ^on <on>)
+   (<objs> ^block <b> ^location <dest>)
+   (<dest> ^name destination)
+   (<on> ^argument1 <b> ^argument2 <dest>)
+   (<b> ^object-handle boat-9)
+-->
+   (<b> ^crossed true)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

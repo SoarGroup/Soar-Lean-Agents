@@ -130,6 +130,19 @@ sp {{{name}*elaborate*goal*sorted
    (<t> ^goal-met true)
 }}
 ''')
+    t.per_object_goal('sorted', [h for h, _ in blocks], f'''
+## Goal, one desired per block (L8-032): a block on a location of its own color is sorted.
+sp {{{name}*elaborate*block*sorted
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <l>)
+   (<b> ^type block ^color <c>)
+   (<l> ^type location ^color <c>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+-->
+   (<b> ^sorted true)
+}}
+''')
     _named_goals_all_on(t, name, blocks)
     _finish(t, name, world, default_world)
 
@@ -158,6 +171,19 @@ sp {{{name}*elaborate*goal*{g}
    (<t> ^{g}-met true)
 }}
 ''')
+        t.per_object_goal(g, [h for h, _ in blocks], f'''
+## Goal {g}, one desired per block (L8-032): a block on the {m.group(1)} location.
+sp {{{name}*elaborate*block*{g}
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <l>)
+   (<b> ^type block)
+   (<l> ^type location ^color {m.group(1)})
+   (<on> ^argument1 <b> ^argument2 <l>)
+-->
+   (<b> ^{g} true)
+}}
+''', goal=f'{g}-met')
 
 # ---------------------------------------------------------------- Stacking frogs (three variants)
 def _block_count(i, a, rels):
@@ -238,6 +264,19 @@ sp {{{name}*elaborate*goal*on-red-location
 {conds}
 -->
    (<t> ^goal-met true)
+}}
+''')
+        t.per_object_goal('on-red', blocks, f'''
+## Goal, one desired per block (L8-032): a block on a red location.
+sp {{{name}*elaborate*block*on-red
+   (state <s> ^world <w>)
+   (<w> ^objects <objs> ^on <on>)
+   (<objs> ^object <b> <l>)
+   (<b> ^type block)
+   (<l> ^type location ^color red)
+   (<on> ^argument1 <b> ^argument2 <l>)
+-->
+   (<b> ^on-red true)
 }}
 ''')
     _finish(t, name, world, default_world)

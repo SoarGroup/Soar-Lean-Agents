@@ -80,15 +80,11 @@ sp {soar-base*compare*default*select*indifferent-and-worst*tied
 ## look-ahead state is broken at random as in a real state, so the look-ahead goes on past the depth limit. Any plan is acceptable
 ## there, and this finds one much faster (artists-2: 82-283 instead of 4,028-4,408 decisions). With a cost metric or optimize true the
 ## search stays sound (row 29 repair): the tie rule above applies only in real states.
-## v2.49: the rule also tests (<s1> ^random-continuation true), so the o-supported marker below is set first. Without that test
-## the tie was broken in the propose phase, before the apply phase in which the marker can fire, and the marker never fired:
-## failures on random paths came back as real failures (Soar - To-do row 3: Rosie suko seed 1 lost its four correct first moves).
 sp {soar-base*compare*default*select*indifferent-and-worst*tied*look-ahead*no-cost
    "Indifferent an operator in a look-ahead state if it leads to a tie that can not be resolved (no cost metric, optimize false)."
    :default
    (state <s1> ^operator <o> +
                ^real false
-               ^random-continuation true
                ^flags <f>)
    (<f> ^cost-metric none
         ^optimize false)
@@ -103,12 +99,18 @@ sp {soar-base*compare*default*select*indifferent-and-worst*tied*look-ahead*no-co
    -->
    (<s1> ^operator <o> =, < )}
 
-## Mark random continuation (v2.47): the look-ahead state whose tie the rule above breaks at random records it, so that a
-## failure found in that state from then on is not passed back as the evaluation of the operator being evaluated (it shows
-## only that one random path failed; selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*random-continuation).
-sp {soar-base*elaborate*look-ahead*random-continuation
+## Mark random continuation (v2.47; repaired in v2.49): the look-ahead state whose tie the rule above breaks at random records it,
+## so that a failure or dead end found in that state from then on is not passed back as a failure of the operator being evaluated
+## (it shows only that one random path failed; selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure*
+## random-continuation, selection-world*apply*initialize-failure-evaluation*random-continuation).
+## v2.49 (28 Nov 2026; Soar - To-do rows 3 and 6): through v2.48 the marker was a single rule declared :o-support, but as a result
+## of the substates it became a justification with i-support: it never fired (the tie was broken in the propose phase, before an
+## apply phase), and when made to fire it was retracted as soon as the tied operator's proposal went away (peg-solitaire seed 3: the
+## look-ahead of the right first move dead-ended on a random path and returned failure). Now the substate marks each tied operator
+## as a candidate (i-supported, with the tie-break preferences), and the look-ahead state itself records the random continuation
+## when it applies a candidate (o-supported: the rule tests the state's selected operator).
+sp {soar-base*elaborate*look-ahead*random-tie-candidate
    :default
-   :o-support
    (state <s1> ^operator <o> +
                ^real false
                ^flags <f>)
@@ -122,6 +124,14 @@ sp {soar-base*elaborate*look-ahead*random-continuation
            ^choices none
            ^superstate <s2>
            ^quiescence t)
+   -->
+   (<s1> ^random-tie-candidate <o>)}
+
+sp {soar-base*apply*look-ahead*random-continuation
+   :default
+   (state <s1> ^operator <o>
+               ^random-tie-candidate <o>
+               ^real false)
    -->
    (<s1> ^random-continuation true)}
 

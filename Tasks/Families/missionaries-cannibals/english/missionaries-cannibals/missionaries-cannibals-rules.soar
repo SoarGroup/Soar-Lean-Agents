@@ -13,14 +13,14 @@
 ##   A-MC3: WorldSpec has no subtraction, so the counts are number objects linked by static one-less(n, n - 1) and two-less(n, n - 2) relations; a crossing is legal only when the starting group has enough people (the relation exists for its number).
 ##   A-MC4: "cannibals outnumber the missionaries", with no missionaries safe: a losing state is a bank whose missionaries number more than zero and fewer than its cannibals. "ever": wherever it arises, in the real world or in look-ahead.
 ##   A-MC5: The goal is three missionaries and three cannibals on the right bank.
-##   A-MC6: Search control, not from the English (as for the other WorldSpec river crossings): a look-ahead state that returns to a situation already on its path fails; a situation is the number in each group and where the boat is.
+##   A-MC6: Search control, not from the English (as for the other WorldSpec river crossings): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire); a situation is the number in each group and where the boat is.
 ##   A-MC7: Representation choice (25 Nov 2026): a first version with six person objects stated the losing states with negated conditions (exactly one or two missionaries on a bank); its learned rules dropped the negations and rejected every crossing at the start, and without learning its look-ahead did not finish in 100,000 decisions. Counting the groups needs no negation.
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
-production optimize-attribute bank 12
-production optimize-attribute boat 12
-production optimize-attribute number 12
-production optimize-attribute group 12
-production optimize-attribute task 12
+production optimize-attribute bank 2
+production optimize-attribute boat 2
+production optimize-attribute number 4
+production optimize-attribute group 4
+production optimize-attribute task 2
 production optimize-attribute object 12
 production optimize-attribute at 5
 production optimize-attribute other 2
@@ -738,7 +738,7 @@ sp {missionaries-cannibals*elaborate*goal
 }
 
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
-## its look-ahead path fails, and the library rejects it. Situation: where each group / boat is (at).
+## its look-ahead path fails (L14-068). Situation: where each group / boat is (at).
 sp {missionaries-cannibals*elaborate*ancestor-world*parent
    (state <s> ^name evaluate-operator ^superstate.superstate.world <aw>)
 -->
@@ -753,16 +753,49 @@ sp {missionaries-cannibals*elaborate*ancestor-world*inherited
 
 ## Elaborate failure repeated situation: adds ^failure.
 sp {missionaries-cannibals*elaborate*failure*repeated-situation
-   (state <s> ^name evaluate-operator ^look-ahead-operator <o> ^ancestor-world <aw> ^desireds <ds> ^world <w>)
-   (<w> ^anchored-world true ^versioned-operator <o>)
-  -{(<w> ^at <r>)
-    (<r> ^argument1 <x> ^argument2 <p>)
-    (<x> ^type << group boat >> ^object-handle <h>)
-    (<p> ^object-handle <ph>)
-    (<aw> ^at <ar>)
-    (<ar> ^argument1 <ax> ^argument2 <ap>)
-    (<ax> ^object-handle <h>)
-    (<ap> ^object-handle <> <ph>)}
+   (state <s> ^name evaluate-operator ^look-ahead-operator ^ancestor-world <aw> ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^local-version ^objects <objs>)
+   (<aw> ^objects <aobjs>)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x1> ^argument2 <p1>)
+   (<x1> ^object-handle boat)
+   (<p1> ^object-handle <ph1>)
+   (<aw> ^at <ar1>)
+   (<ar1> ^argument1 <ax1> ^argument2 <ap1>)
+   (<ax1> ^object-handle boat)
+   (<ap1> ^object-handle <ph1>)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <x2> ^argument2 <p2>)
+   (<x2> ^object-handle left-cannibals)
+   (<p2> ^object-handle <ph2>)
+   (<aw> ^at <ar2>)
+   (<ar2> ^argument1 <ax2> ^argument2 <ap2>)
+   (<ax2> ^object-handle left-cannibals)
+   (<ap2> ^object-handle <ph2>)
+   (<w> ^at <r3>)
+   (<r3> ^argument1 <x3> ^argument2 <p3>)
+   (<x3> ^object-handle left-missionaries)
+   (<p3> ^object-handle <ph3>)
+   (<aw> ^at <ar3>)
+   (<ar3> ^argument1 <ax3> ^argument2 <ap3>)
+   (<ax3> ^object-handle left-missionaries)
+   (<ap3> ^object-handle <ph3>)
+   (<w> ^at <r4>)
+   (<r4> ^argument1 <x4> ^argument2 <p4>)
+   (<x4> ^object-handle right-cannibals)
+   (<p4> ^object-handle <ph4>)
+   (<aw> ^at <ar4>)
+   (<ar4> ^argument1 <ax4> ^argument2 <ap4>)
+   (<ax4> ^object-handle right-cannibals)
+   (<ap4> ^object-handle <ph4>)
+   (<w> ^at <r5>)
+   (<r5> ^argument1 <x5> ^argument2 <p5>)
+   (<x5> ^object-handle right-missionaries)
+   (<p5> ^object-handle <ph5>)
+   (<aw> ^at <ar5>)
+   (<ar5> ^argument1 <ax5> ^argument2 <ap5>)
+   (<ax5> ^object-handle right-missionaries)
+   (<ap5> ^object-handle <ph5>)
 -->
    (<s> ^failure <ds>)
 }

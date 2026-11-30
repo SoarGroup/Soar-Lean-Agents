@@ -4,6 +4,7 @@ chunk add-osk on
 rl --set learning on
 rl --set learning-rate 0.100000
 rl --set discount-rate 0.500000
+rl --set eligibility-trace-decay-rate 0.9   # 28 Nov 2026 (JL; To-do row 13): carries the goal reward back along the path
 indifferent-selection --epsilon-greedy
 multi-attributes jug 3
 multi-attributes ancestor 20

@@ -12,13 +12,17 @@ Runs on library v2.45 (Soar 9.6.6, defaults; outcome, decisions / actions):
 
 The earlier sections below describe the generation of 16 November.
 
-**Not runnable yet.** The description is complete and checked by Lean, and the rules are generated and agree with it on every example state. The Soar agent does not solve the task: seed 1 makes no move within 400,000 decisions. The cause is in the library's cost search, not in the description (below).
+**Status, 29 November 2026 (library v2.49 candidate): runnable with and without learning.** Default search (no cost search since 28 Nov, A-BT6) with repeat control. The repeat control did not fire from library v2.47 until 28 Nov (the rule tested ^versioned-operator, which v2.47 replaced); it now tests ^local-version. A repeated situation fails, compared object by object by positive conditions (JL, 29 Nov 2026, World-Conventions L14-068; from 28 to 29 Nov it ended as depth-exceeded). Seeds 1-3: chunk never 5,405-5,512 decisions; chunk only, first run, 3/3 solved in 2,589-2,794 decisions (with depth-exceeded, 28 Nov: 0/3), 5 crossings (17 minutes).
+
+The sections below are the record of 21 November 2026.
+
+Then: **not runnable yet.** The description is complete and checked by Lean, and the rules are generated and agree with it on every example state. The Soar agent does not solve the task: seed 1 makes no move within 400,000 decisions. The cause is in the library's cost search, not in the description (below).
 
 ## What it needed from WorldSpec (extensions made for this task)
 
 - `update x p rhs` and `plus a b`: the clock's elapsed minutes grow by each crossing's time (A-BT2).
 - `stepCost` on operators: a crossing's minutes are also its look-ahead cost, so the task can use the library's cost search (`iterative-step cost`, A-BT6).
-- `repeatControl`: search control, not from the English, as decided by JL for the river crossings (16 Nov 2026). A look-ahead state that returns to where the people and the torch were earlier on its path fails (A-BT7).
+- `repeatControl`: search control, not from the English, as decided by JL for the river crossings (16 Nov 2026). A look-ahead state that returns to where the people and the torch were earlier on its path fails (A-BT7; per-object positive comparison from 29 Nov 2026; depth-exceeded 28-29 Nov 2026).
 - "The speed of the slower one" needs no maximum: `cross-two` takes a faster person `a` and a slower person `b` and adds `b`'s minutes (A-BT3).
 
 ## Checks

@@ -458,11 +458,13 @@ sp {zebra*apply*print-matrix
 ## Done: print the solved matrix and the answers
 ########################################################################
 
-## Report once the puzzle is solved (an operator, so the matrix text has settled).
+## Report once the puzzle is solved (an operator, so the matrix text has settled), and only once: the report marks the
+## puzzle ^reported, so goal-completed can end the run (World-Conventions L8-031; the generator's own (halt) was removed
+## 29 Nov 2026, and without the mark the report stayed selected and the run went on to the decision cap).
 sp {zebra*propose*report-solution
    (state <s> ^superstate nil ^name zebra ^world <w>)
    (<w> ^anchored-world true ^objects.object <pz>)
-   (<pz> ^type puzzle ^solved true)
+   (<pz> ^type puzzle ^solved true -^reported true)
 -->
    (<s> ^operator <op> + >)
    (<op> ^name report-solution ^task-operator false)
@@ -490,7 +492,7 @@ sp {zebra*apply*report-solution
           |2. Who owns the zebra? The | <lz> | (house | <pzz> |).| (crlf) (crlf)
           |Final answer: the | <lw> | drinks water; the | <lz> | owns the zebra.| (crlf)
           |TASK-RESULT: success| (crlf))
-   (halt)
+   (<pz> ^reported true)
 }
 """)
 # Learning setting from the English statement (World-Conventions L5-021): a line

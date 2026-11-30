@@ -1,14 +1,17 @@
-"""batch_settings.py ROOT KIND OUT.jsonl [--only fam,...]
+"""batch_settings.py ROOT KIND OUT.jsonl [--only fam,...] [--all]
 Every variant in ROOT/list.txt under three learning settings: chunk never (1 episode), chunk only and chunk always
 (2 episodes: run, init-soar, run again), seeds 1-3, through run2.py --chunk. KIND = original | world-lean | ...
-Caps and time limits from ROOT/caps.json; a 3 GB memory limit per run. Used for
+Caps and time limits from ROOT/caps.json; a 3 GB memory limit per run. Settings listed
+under a variant's skip_settings are reported as skipped, unless --all is given (comprehensive regression runs). Used for
 the English-derived agents (run3.py: run2.py plus the world-convention end test)."""
 import sys, os, json, subprocess, resource, concurrent.futures as cf
 root, kind, outp = sys.argv[1:4]
 only = sys.argv[sys.argv.index('--only')+1].split(',') if '--only' in sys.argv else None
+ALL = '--all' in sys.argv   # comprehensive runs: also the settings listed under skip_settings
 L = [l.split() for l in open(os.path.join(root, os.environ.get('LIST', 'list.txt'))) if l.strip()]
 if only: L = [x for x in L if x[0] in only or x[1] in only]
 C = json.load(open(os.path.join(root, os.environ.get('CAPS', 'caps.json'))))
+def skipped(v, ch): return not ALL and ch in C['variants'].get(v, {}).get('skip_settings', [])
 def caps(v):
     x = C['variants'].get(v, {})
     return x.get('cap', C['default_cap']), x.get('time_limit_s', C['default_time_limit_s'])
@@ -18,6 +21,7 @@ def lim(): resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
 def go(j):
     f, v, ch, ep = j; d = os.path.join(root, f, kind, v); cap, tl = caps(v)
     base = dict(family=f, variant=v, setting=ch, cap=cap)
+    if skipped(v, ch): return dict(base, skipped='skip_settings in caps.json')
     if not os.path.isdir(d): return dict(base, error='missing')
     try:
         r = subprocess.run([sys.executable, RUN2, d, v + '.soar', '--seeds', '1-3', '--episodes', str(ep), '--cap', str(cap), '--chunk', ch],

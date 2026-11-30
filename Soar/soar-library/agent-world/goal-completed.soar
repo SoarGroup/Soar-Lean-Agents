@@ -1,4 +1,9 @@
-## goal-completed.soar -- agent-world: 3 proposals, 10 applications.
+## goal-completed.soar -- agent-world: 4 proposals, 1 comparison, 15 applications.
+## v2.49 (JL, 29 Nov 2026; World-Conventions L8-031, L19-001 to L19-004): every task ends through goal-completed, on
+## success and on failure, in both run modes. It writes the end message, reports (agent-mode testing), stores in smem
+## (smem-store) and cleans up the top state; its last step (clean-up-topstate.soar) halts a single-task run and a run
+## whose desireds come from elaboration. The halt rules of selection-world/elaborations/top-state.soar and the
+## interrupt on the wait under goal-completed are removed.
 
 ## ---- operator proposal ----
 
@@ -8,6 +13,7 @@ sp {agent-world*propose*goal-completed
    (state <s> ^desireds <desireds>
               ^superstate nil
               ^<< required-success success >> <desireds>
+             -^<< prohibit-failure failure exhaustion-failure >> <desireds>
               ^world <world>)
    (<desireds> -^next-desireds)
    (<world> ^anchored-world true
@@ -24,12 +30,15 @@ sp {agent-world*propose*goal-completed*termination
    (state <s> ^termination-desireds <termination>
               ^superstate nil
               ^<< required-success success >> <termination>
+              ^desireds <desireds>
+             -^<< prohibit-failure failure exhaustion-failure >> <desireds>
               ^world <world>)
    (<world> ^anchored-world true
             ^real true)
 -->
    (<s> ^operator <op> + =, <)
    (<op> ^name goal-completed
+         ^ending termination
          ^completed-desireds <termination>)
 }
 
@@ -39,16 +48,82 @@ sp {agent-world*propose*goal-completed*repeat-count
    (state <s> ^repeat-count 0
               ^superstate nil
               ^desireds <desireds>
+             -^<< prohibit-failure failure exhaustion-failure >> <desireds>
               ^world <world>)
    (<world> ^anchored-world true
             ^real true)
 -->
    (<s> ^operator <op> + =, <)
    (<op> ^name goal-completed
+         ^ending repeat-count
          ^completed-desireds <desireds>)
 }
 
+## Propose goal-completed: a failed task ends too (L8-031, v2.49). The operator carries ^result failure; it reports
+## and cleans up as on success, then halts a single-task run or lets an ongoing agent take its next task.
+sp {agent-world*propose*goal-completed*failure
+   :default
+   (state <s> ^desireds <desireds>
+              ^superstate nil
+              ^<< prohibit-failure failure exhaustion-failure >> <desireds>
+              ^world <world>)
+   (<world> ^anchored-world true
+            ^real true)
+-->
+   (<s> ^operator <op> + =, <)
+   (<op> ^name goal-completed
+         ^result failure
+         ^completed-desireds <desireds>)
+}
+
+## goal-completed is better than every task operator, so a task operator still proposed after the task has ended (one a
+## look-ahead success made best, for example) is not chosen first. Other non-task operators still come first (worst).
+sp {agent-world*compare*goal-completed*task-operator
+   :default
+   (state <s> ^superstate nil
+              ^operator <g> +
+              ^operator <o> +)
+   (<g> ^name goal-completed)
+   (<o> ^task-operator true)
+-->
+   (<s> ^operator <g> > <o>)
+}
+
 ## ---- operator application ----
+
+## The end messages (until v2.49 written by the halt rules of selection-world/elaborations/top-state.soar; test harnesses
+## read them).
+sp {agent-world*apply*goal-completed*write*success
+   :default
+   (state <s> ^operator <op> ^name <name>)
+   (<op> ^name goal-completed -^result failure -^ending)
+-->
+   (write (crlf) <name> | achieved - success|)
+}
+
+sp {agent-world*apply*goal-completed*write*termination
+   :default
+   (state <s> ^operator <op> ^name <name>)
+   (<op> ^name goal-completed ^ending termination)
+-->
+   (write (crlf) <name> | achieved termination desireds - success|)
+}
+
+sp {agent-world*apply*goal-completed*write*repeat-count
+   :default
+   (state <s> ^operator <op> ^name <name>)
+   (<op> ^name goal-completed ^ending repeat-count)
+-->
+   (write (crlf) <name> | completed its repeat count - success|)
+}
+
+sp {agent-world*apply*goal-completed*write*failure
+   :default
+   (state <s> ^operator <op> ^name <name>)
+   (<op> ^name goal-completed ^result failure)
+-->
+   (write (crlf) <name> | failed|)
+}
 
 ## Apply goal-completed.
 ## Log: that the task was achieved
@@ -56,9 +131,21 @@ sp {agent-world*apply*goal-completed*log*achievement
    :default
    (state <s> ^operator <op>
               ^io.input-link.time.ms <time>)
-   (<op> ^name goal-completed)
+   (<op> ^name goal-completed
+        -^result failure)
 -->
    (log 1 (crlf)  |Task achieved. Time: | <time> |ms.|)
+}
+
+## Apply goal-completed after a failure (ongoing agent, L8-031).
+sp {agent-world*apply*goal-completed*log*failure
+   :default
+   (state <s> ^operator <op>
+              ^io.input-link.time.ms <time>)
+   (<op> ^name goal-completed
+         ^result failure)
+-->
+   (log 1 (crlf)  |Task failed. Time: | <time> |ms.|)
 }
 
 ## Apply goal-completed -> sets report-test-result.
@@ -68,20 +155,22 @@ sp {agent-world*apply*goal-completed*report-test-result
    (state <s> ^operator <op>
               ^flags.agent-mode testing
               ^io.output-link <output-link>)
-   (<op> ^name goal-completed)
+   (<op> ^name goal-completed
+        -^result failure)
 -->
    (<output-link> ^report-test-result.result success)
 }
 
-## Apply wait.
-## If desireds-source = elaboration, interrupt on a SNC wait
-sp {agent-world*apply*goal-completed*interrupt
+## Apply goal-completed after a failure -> report failure to the output link (agent-mode testing, L8-031).
+sp {agent-world*apply*goal-completed*report-test-result*failure
    :default
-   (state <s> ^superstate.superstate.operator.name goal-completed
-              ^superstate.flags.desireds-source elaboration
-              ^operator.name wait)
+   (state <s> ^operator <op>
+              ^flags.agent-mode testing
+              ^io.output-link <output-link>)
+   (<op> ^name goal-completed
+         ^result failure)
 -->
-   (interrupt)
+   (<output-link> ^report-test-result.result failure)
 }
 
 ## Apply goal-completed -> sets store.

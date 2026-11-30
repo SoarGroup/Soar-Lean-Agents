@@ -70,7 +70,7 @@ Search control
 | method | a decomposition ("work toward one block at a time") | operator and desired rules |
 | desired-order | the order in which desireds are pursued | (no translation yet) |
 
-The translation of an item is written per task family; an item with no translation stops generation with an error rather than being ignored. WorldSpec also accepts `repeatControl`: a look-ahead state whose situation already occurs on its path fails.
+The translation of an item is written per task family; an item with no translation stops generation with an error rather than being ignored. WorldSpec also accepts `repeatControl`: a look-ahead state whose situation already occurs on its path ends as depth-exceeded (not as a failure, so nothing is learned from it; JL, 28 Nov 2026). The situation is where each object of the listed types is (`rel`), the values of listed properties (`props`, a list of (type, property), combined into one signature per world), or both.
 
 ## 5. External environment
 
@@ -90,7 +90,7 @@ Settings that differ from the library defaults are written as `^flag-override` o
 | Flag | Default | Use |
 |---|---|---|
 | `max-evaluation-depth` | 12 | look-ahead depth; set by the solution-length statement |
-| `iterative-step` | operator | `tie-impasse`, or `cost` (deepens by cost; use with `cost-metric unit` and per-operator step cost) |
+| `iterative-step` | operator | `tie-impasse`, or `cost` (deepens by cost; use with `cost-metric unit` and per-operator step cost, and only when the task asks for the cheapest plan; a stated limit such as "within 17 minutes" is a losing condition with the default search, World-Conventions L14-049, L14-051) |
 | `cost-metric`, `optimize` | none, false | cost-aware selection of outcomes |
 | `max-look-ahead-steps` | 1000 | backstop on runaway look-ahead (L16-046); not used with `iterative-step operator` |
 | `rl`, `explore` | false | reinforcement learning, exploration |

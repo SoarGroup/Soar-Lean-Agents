@@ -164,13 +164,22 @@ def match_hints(text):
                 if b is init: count[a] = count.get(a, 0) + len(vs)
     if not n_obj and not names: return ''
     out = '## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.\n'
-    # each type set as large as all the objects (as ^object in v2.48); types used as other attributes get none
+    # each type set sized by its own number of objects (JL, 29 Nov 2026; until then as large as all the objects, as
+    # ^object in v2.48); types used as other attributes get none
     blocked = hint_blocked_attrs(text)
     for a in by_type:
-        if a != 'object' and a not in blocked: out += f'production optimize-attribute {a} {max(n_obj, 2)}\n'
+        if a != 'object' and a not in blocked: out += f'production optimize-attribute {a} {max(by_type[a], 2)}\n'
     # ^object holds every object (the library adds the typed ones; L7-029), sized as in v2.48
     if n_obj: out += f'production optimize-attribute object {max(n_obj, 2)}\n'
     for a in names: out += f'production optimize-attribute {a} {max(count.get(a, 0), 2)}\n'
+    # ^desired (L8-032, 29 Nov 2026): with several desireds the reorderer must follow each ^desired to its object (the
+    # desired's ^object link, which the ^object hint above also prices) before taking the next ^desired, or a learned
+    # rule's conditions expand every ^desired first: k desireds give k^k partial matches (8 in eight-men-raft: memory
+    # exhausted in add_chunk_to_rete). Pricing ^desired above every other hint keeps each desired's tests together.
+    k = max([int(x) for x in re.findall(r'\^desired-count (\d+)', init)] or [0])
+    if k > 1:
+        top = max([int(x) for x in re.findall(r' (\d+)\n', out)] or [2])
+        out += f'production optimize-attribute desired {top + k}\n'
     return out + '\n'
 
 def finish(text):

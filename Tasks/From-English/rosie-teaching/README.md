@@ -110,6 +110,13 @@ A task that should not learn says so in its English statement, on a line before 
 
 Learning is off for 16 tasks: knights-tour, n-kings, n-knights, n-queens, n-rooks, kakuro, survo, sujiko, suko, traveling-salesman, mahjong, jealous-husbands, jealous-wives, missionaries-and-cannibals and tic-tac-toe. For these, learned rules either slowed the agent or carried over-general results from look-ahead into later decisions. The regenerated rules files of these tasks differ from the previous ones only in the four added lines.
 
+Batch tests run every task with learning on and off, overriding this setting, with these exceptions (JL, 28 Nov 2026):
+
+- **Not run with learning; expected to fail with it:** knights-tour and traveling-salesman. The success rules knights-tour learns from look-ahead test the whole board (about 70 conditions, five interchangeable blue blocks and their relations), and adding one to the Rete exhausts memory within seconds (library v2.46 to v2.49 candidate). Traveling-salesman shows the same symptom: about 14,500 decisions in 19 s with two rules learned, then one decision that does not finish while memory grows. Without learning both solve. The knights family (`Tasks/Families/knights`, real-state search with a backup operator, no look-ahead) learns nothing and is unaffected.
+- **Not run with learning in routine batches until their learning is understood (Soar - To-do):** jealous-wives and jealous-husbands. With learning they learn too many rules (about 190 by decision 1,000, 1.5 GB by decision 2,000). In a 30-minute run on library v2.49 (30 Nov 2026), jealous-husbands seed 1 ran out of memory (5 GB cap) and seeds 2-3 reached the 20,000-decision cap in 22-29 min; jealous-wives was stopped during seed 1.
+- **Back in routine batches with learning (JL, 30 Nov 2026):** survo and kakuro. They learn many rules (570-710 in the first 200 decisions) but solve: in 30-minute runs on library v2.49, kakuro solved seeds 1-3 in 874-961 decisions (10-24 min) and survo in 638-713 decisions (5-10 min). Under the 300 s limit of routine runs they still time out.
+- **Decision cap 60,000 instead of 20,000:** tower-of-hanoi through the WorldSpec path (`tower-of-hanoi-lean-b-rules.soar`, no search control) without learning. It needs 34,062 and 47,186 decisions on seeds 1 and 2 (library v2.49 candidate, 28 Nov 2026); with learning seeds 1 and 3 solve within 20,000. The search-control variants (`-sc1` and others) keep 20,000.
+
 ## Lines added after the teaching script (library v2.47, 24 November 2026)
 
 Besides the Learning line, a task's English file may carry `Goal`, `Phases` and `Repeat` lines (goals in order and loops, `tools/sequence.py`, World-Conventions L8-026 to L8-030) and an `Output` line (the environment's command form, `tools/output_form.py`, L10-018). A statement "The solution has N steps." sets the look-ahead depth limit to max(12, N) (`tools/solution_length.py`, L16-045), and interchangeable objects are kept as counts (`tools/aggregate.py`, L7-027; river crossings). The forms are listed in `tools/rosie-language.md` section 8 and in the user's guide `../../ENGLISH-TASK-GUIDE.md`. Examples: `block-puzzles/sorting-phases` (phases and a loop) and `block-puzzles/sorting-output` (output form). Tasks without these lines are generated as before.
@@ -124,3 +131,38 @@ mini-sudoku, suko, survo, shuffle, killer-sudoku, jigsawdoku, golf-solitaire, tr
 operators without preconditions (L9-011). Library v2.48, seeds 1-3, cap 20,000, 300 s: 124 of 150 runs succeed (v2.47:
 121); gained 8-men-on-a-raft 3/3; lost none; every run that finished gives the same result with the regenerated rules
 as with the previous ones (`Tasks/Results on library v2.48 (27 Nov 2026).xlsx`).
+
+## 29 November 2026: per-object goal desireds and type-sized hints (library v2.49 candidate)
+
+All 57 rules files were regenerated with two generator changes; the loaders are unchanged.
+
+- **One desired per object (World-Conventions L8-032).** When a goal asks that every object of a kind satisfy a condition and there are at most 10 such objects (L8-004), and the task does not keep the objects as counts, the goal is written as one desired per object instead of one `goal-met` desired on the task object. An elaboration sets a derived attribute on each object that satisfies the condition: `sorted` (sorting, sorting-output, sorting-phases), `gathered` (sorting-phases), `placed` (n-kings, n-knights, n-queens, n-rooks), `matched` (4-corner-knights, 8-men-on-a-raft, frogs-and-toads), `on-red` (king-stacking-frogs) and `crossed` (jealous-husbands, jealous-wives). 13 tasks change. Tools: `rosie_gen.py` (`per_object_goal`, `MAX_DESIREDS`), `rosie_tasks.py`, `rosie_chess.py`, `rosie_swap.py`, `rosie_river.py` and `sequence.py` (phases and termination use the per-object desireds).
+- **Matching hints sized by each type's own count.** `production optimize-attribute <type> N` now gives each type set its own number of objects (at least 2) instead of the total object count (JL, 29 Nov 2026). When there are several desireds, `desired` gets a hint above all the others, which keeps learned rules with several desireds from building k^k partial matches in the Rete (the 8-men-on-a-raft memory blowup). Tool: `wg.py`.
+
+Results on seeds 1-3, cap 20,000 (sweep r15 against r11): 232 to 239 successes, no losses; n-knights now solves with and without learning. An ablation with the per-object desireds off and the same hints showed no task worse with L8-032: n-kings, n-rooks, n-queens and n-knights need 30 to 100 times fewer decisions, frogs-and-toads and 8-men-on-a-raft gain modestly, sorting, sorting-output and king-stacking-frogs are unchanged, and 4-corner-knights, jealous-husbands, jealous-wives and sorting-phases fail with and without it. See `Tasks/L8-032 per-object desireds analysis (29 Nov 2026).xlsx`.
+
+4-corner-knights: the English says "The solution has four steps", but from `init-kswap2.world` (blocks in the corners) the shortest solution is 16 moves (Guarini's problem), above the default look-ahead depth of 12. In the original Rosie problem the puzzle starts in the state where four steps is the shortest solution (JL): that is `third-kswap2.world` (red blocks on locations 2 and 6, blue on 4 and 8; breadth-first search: 4 moves, one knight's move per block). `gen.py` now generates the agent from `third-kswap2.world` (row and column added to it as in the other two world files), and `english-input.txt` says so in an added section. Seeds 1-3 with and without learning: all solve in 4 actions (577-6,342 decisions), checked with `tools/check_moves.py`.
+
+## 30 November 2026: one desired per object in every generator; one goal-part rule per object (library v2.49 candidate)
+
+World-Conventions L8-032 (JL, 29 Nov 2026: apply to all generators). Added to the generators that still gave a goal over
+every object of a kind as one ^goal-met desired: eight-puzzle and iso-eight-puzzle and five-puzzle (rosie_grid.py,
+^matched on each block), the logic puzzles whose goal is every location filled (rosie_logic.py, ^filled; four-map-coloring,
+sujiko and suko have 10 or fewer locations, the others keep one desired), golf-solitaire and tri-peaks (rosie_solitaire.py,
+^trashed), mahjong (^on-garbage) and fox-goose-beans (gen.py, ^crossed, the boat included). knights-tour, fifteen-puzzle,
+the larger logic puzzles and traveling-salesman (its goal adds a red-block condition) keep one desired.
+
+rosie_gen.per_object_goal now writes the elaboration once per object, with the object's handle as a constant
+(per_object_rules). With one rule over a variable object, a rule learned from a success left each desired's handle a
+variable, and several desireds could then match one object (English towers-of-hanoi learned "small to c succeeds" with only
+the large disk on c). In the Rosie tasks this changed no decision: 23 tasks, seeds 1-3, chunk only, identical decisions with
+the one-rule and the per-object form.
+
+Results of the newly converted tasks (seeds 1-3, cap 20,000, decisions, one ^goal-met desired -> one desired per object):
+eight-puzzle chunk never 366/275/375 -> 217/150/302, chunk only 333/247/299 -> 117/112/260 (iso-eight-puzzle the same);
+five-puzzle 85-250 -> 41-178; four-map-coloring about 270 -> 98-152 (chunk never), about 140 -> 43-70 (chunk only);
+golf and tri-peaks 4-7 times fewer; mahjong about 1,300 -> 105 (never), 1,130 -> 42 (only); fox-goose-beans chunk only
+1,826-2,803 -> 1,608-2,721, chunk never 5,355-6,239 -> 5,483-7,394; sujiko and suko chunk only 1.4-3k -> 82-744. Without
+learning sujiko and suko first reached 300 s: the library's desired counts grew with the product of the achieved and
+unachieved chains (9 desireds); with the two-step counts of the v2.49 candidate (30 Nov) sujiko solves in 367-8,161 and suko
+in 425-3,547 (one desired: 10-15k).
