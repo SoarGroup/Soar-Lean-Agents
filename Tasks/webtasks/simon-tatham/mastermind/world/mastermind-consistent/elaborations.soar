@@ -1,0 +1,87 @@
+## Problem space, flags, desireds, failure and input.
+
+# The problem space of the top state; the colour succession is a relation no rule changes (L7-028).
+sp {mastermind*elaborate*problem-space
+   (state <s> ^name mastermind)
+-->
+   (<s> ^problem-space <p>)
+   (<p> ^name mastermind ^share-relation colour-next)
+}
+
+# Flags: no means-ends operator selection.
+sp {mastermind*elaborate*flags
+   (state <s> ^superstate nil
+              ^name mastermind)
+-->
+   (<s> ^flag-override <f>)
+   (<f> ^mea-operator-selection false)
+}
+
+# Achievement of object-property desireds (supplied by the task, L8-018).
+sp {mastermind*elaborate*state*achieved*object-property
+   (state <s> ^problem-space.name mastermind
+              ^desireds <ds>
+              ^world <w>)
+   (<ds> ^desired <d>)
+   (<d> ^object <do>)
+   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
+   (<w> ^anchored-world true ^objects.object <ob>)
+   (<ob> ^object-handle <h> ^<a> <v>)
+-->
+   (<ds> ^achieved <d>)
+}
+
+sp {mastermind*elaborate*state*unachieved*object-property
+   (state <s> ^problem-space.name mastermind
+              ^desireds <ds>
+              ^world <w>)
+   (<ds> ^desired <d>)
+   (<d> ^object <do>)
+   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
+   (<w> ^anchored-world true)
+  -{(<w> ^objects.object <ob>)
+    (<ob> ^object-handle <h> ^<a> <v>)}
+-->
+   (<ds> ^unachieved <d>)
+}
+
+# Losing: the environment ended the game unsolved (game ^lost true).
+sp {mastermind*elaborate*failure*lost
+   (state <s> ^problem-space.name mastermind
+              ^desireds <ds>
+              ^world <w>)
+   (<w> ^anchored-world true ^objects.game.lost true)
+-->
+   (<s> ^failure <ds>)
+}
+
+# Input (L3-092): the environment's counters and how the game ended.
+sp {mastermind*elaborate*input*status
+   (state <s> ^problem-space.name mastermind
+              ^superstate nil
+              ^io.input-link <il>)
+   (<il> ^guesses <n>
+         ^game-over <over>
+         ^result <result>)
+-->
+   (<s> ^guesses-reported <n>
+        ^game-over <over>
+        ^game-result <result>)
+}
+
+# Input (L3-092): each scored guess, copied with a fresh identifier.
+sp {mastermind*elaborate*input*feedback
+   (state <s> ^problem-space.name mastermind
+              ^superstate nil
+              ^io.input-link.feedback <f>)
+   (<f> ^number <n>
+        ^peg1 <p1>
+        ^peg2 <p2>
+        ^peg3 <p3>
+        ^peg4 <p4>
+        ^black <b>
+        ^white <wh>)
+-->
+   (<s> ^feedback <c>)
+   (<c> ^number <n> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^white <wh>)
+}

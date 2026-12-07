@@ -1,8 +1,7 @@
 ## turn-90.soar -- thor-soar: 1 proposal.
 
 ## Propose turn-90.
-sp {scan-room*propose*turn-90
-    :default
+sp {thor-soar*propose*scan-room*turn-90
    (state <s> ^name scan-room
               ^scan-record.scanned-90 false)
 -->

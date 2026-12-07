@@ -1,0 +1,78 @@
+## Split scoring: once a guess has been scored, every consistent candidate g gets ^parts, the number of distinct
+## feedback results (black, white) it would get against the consistent candidates (the 'most parts' criterion); the
+## candidates with the most parts are the top candidates. The scoring is gated by ^scoring-round, which the operator
+## start-scoring sets once the latest record is in and the consistent candidates are known: an elaboration gate on the
+## record count alone would pair every candidate with every other while the new record's eliminations are still
+## being elaborated (1,296 x 1,296 pairs). The part flags are gated the same way by ^parts-round, which count-parts
+## sets once every pair is scored: flags made while parts are still arriving would change under the sum of 14 flags.
+
+# Pair each consistent candidate with each consistent candidate of the same or a higher index (the score is
+# symmetric, so each unordered pair is scored once and gives a part to both).
+sp {mastermind*elaborate*pair*split
+   (state <s> ^name mastermind
+              ^guesses-reported { <n> > 0 }
+              ^scoring-round <n>
+              ^consistent <g> <y>)
+   (<g> ^index <i>)
+   (<y> ^index >= <i>)
+-->
+   (<g> ^against <v>)
+   (<v> ^first <g> ^second <y>)
+}
+
+# The result of the pair, named b<black>w<white>, is a part of both candidates (one element per distinct result).
+sp {mastermind*elaborate*candidate*part
+   (state <s> ^name mastermind
+              ^consistent <g>)
+   (<g> ^against <v>)
+   (<v> ^second <y> ^black <b> ^common <c>)
+-->
+   (<g> ^part (concat |b| <b> |w| (- <c> <b>)))
+   (<y> ^part (concat |b| <b> |w| (- <c> <b>)))
+}
+
+# For each consistent candidate and each of the 14 possible results: 1 if it is a part, else 0, under the result's
+# flag attribute (^flag-b0w0 ...), so that the sum below binds each flag by a constant attribute.
+sp {mastermind*elaborate*candidate*part-flag*one
+   (state <s> ^name mastermind
+              ^guesses-reported { <n> > 0 }
+              ^parts-round <n>
+              ^consistent <g>
+              ^result-kind <k>)
+   (<k> ^name <kn> ^flag-attribute <fa>)
+   (<g> ^part <kn>)
+-->
+   (<g> ^<fa> 1)
+}
+
+sp {mastermind*elaborate*candidate*part-flag*zero
+   (state <s> ^name mastermind
+              ^guesses-reported { <n> > 0 }
+              ^parts-round <n>
+              ^consistent <g>
+              ^result-kind <k>)
+   (<k> ^name <kn> ^flag-attribute <fa>)
+   (<g> -^part <kn>)
+-->
+   (<g> ^<fa> 0)
+}
+
+# The number of parts: the sum of the 14 flags.
+sp {mastermind*elaborate*candidate*parts
+   (state <s> ^name mastermind
+              ^consistent <g>)
+   (<g> ^flag-b0w0 <v1> ^flag-b0w1 <v2> ^flag-b0w2 <v3> ^flag-b0w3 <v4> ^flag-b0w4 <v5> ^flag-b1w0 <v6> ^flag-b1w1 <v7> ^flag-b1w2 <v8> ^flag-b1w3 <v9> ^flag-b2w0 <v10> ^flag-b2w1 <v11> ^flag-b2w2 <v12> ^flag-b3w0 <v13> ^flag-b4w0 <v14>)
+-->
+   (<g> ^parts (+ <v1> <v2> <v3> <v4> <v5> <v6> <v7> <v8> <v9> <v10> <v11> <v12> <v13> <v14>))
+}
+
+# A top candidate: a consistent candidate with parts, and no consistent candidate with more.
+sp {mastermind*elaborate*candidate*top
+   (state <s> ^name mastermind
+              ^consistent <g>)
+   (<g> ^parts <p>)
+  -{(<s> ^consistent <y>)
+    (<y> ^parts > <p>)}
+-->
+   (<s> ^top-candidate <g>)
+}

@@ -2,7 +2,6 @@
 
 ## Propose explore-finished.
 sp {thor-soar*propose*explore-finished
-    :default
    (state <s> ^name thor-soar
               ^flags.explore true
               ^explore-structure <es>)
@@ -15,9 +14,9 @@ sp {thor-soar*propose*explore-finished
 }
 
 ## Apply explore-finished -> sets explore-receptacles, explore.
-sp {apply*explore-finished
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-finished
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^flags <flags>)
    (<op> ^name explore-finished)
    (<flags> ^explore true)

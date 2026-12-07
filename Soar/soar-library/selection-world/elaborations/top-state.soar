@@ -1,3 +1,63 @@
-## top-state.soar -- selection-world: no rules.
+## top-state.soar -- selection-world: 1 elaboration, 2 applications.
 ## v2.49 (JL, 29 Nov 2026): the five top-goal halt rules that were here are removed. A task now ends through goal-completed
 ## (agent-world/goal-completed.soar), which halts a single-task run as its last step (World-Conventions L8-031, L19-001).
+
+## ==== grounding (L16-048) ====
+
+## When the look-ahead state has no operator (state no-change) the evaluation of the operator that led to it is a failure (initialize-failure-evaluation).
+## A failure set directly has a justification that does not mention the world, so the worst preference built from it persists after the world changes
+## while the operator keeps its identifier. Here, before the failure is set, a chain of operators reads every wme of the world and the desireds of the
+## state that has no operator and counts them in ^ground-count; ^state-grounded is set after the last read. initialize-failure-evaluation waits for it.
+## Soar has no universal quantifier, so the chain (as in count-object, count-relation) is how "all of the state" is tested.
+## No failure, no grounding.
+
+## The count lives on the real world (^real true): ^applied-count, set to 0 by initialize-agent-world and incremented once
+## per operator applied with ^pre-conditions-satisfied true in the top state (v2.33; see below). A look-ahead world gets a copy of the count from the world
+## it was copied from (elaborations.soar) and never increments it, so a result in look-ahead depends on the real count.
+## v2.33: only the top state counts. A substate that shares the real world (an operator no-change substate) keeps no count
+## and never changes the world's count. A count kept on the substate is o-supported and tests the substate's operator, so the
+## operator's proposal (which tests the world) enters the substate's goal dependency set, and the substate is removed after every
+## world change (v2.32: hierarchical tasks took 20-50% more decisions). A count kept on the superstate's operator is a result and
+## is chunked. An operator implemented in a substate is counted once, when it is applied in the top state.
+## Caveat: the count changes when the operator is applied; with an external environment the world changes when the
+## action completes, later.
+sp {selection-world*apply*world*applied-count*first
+   :default
+   (state <s> ^operator <op>
+              ^superstate nil
+              ^world <w>)
+   (<op> ^pre-conditions-satisfied true)
+   (<w> ^real true
+        ^applied-count <n>
+       -^counted-operator)
+-->
+   (<w> ^applied-count <n> - (+ <n> 1)
+        ^counted-operator <op>)}
+
+sp {selection-world*apply*world*applied-count
+   :default
+   (state <s> ^operator <op>
+              ^superstate nil
+              ^world <w>)
+   (<op> ^pre-conditions-satisfied true)
+   (<w> ^real true
+        ^applied-count <n>
+        ^counted-operator { <> <op> <old> })
+-->
+   (<w> ^applied-count <n> - (+ <n> 1)
+        ^counted-operator <old> - <op>)}
+
+## Every world has one ^stamp that names its current version (i-supported). It is elaborated only by the state that owns the
+## world (the top state; the evaluate-operator state of a look-ahead copy), never by a substate that shares the world, where it
+## would be a result and be chunked (v2.29).
+##   the real world: its ^applied-count;
+##   a look-ahead world: a fresh symbol (^local-version, o-supported) made each time an operator is applied to it;
+##   before that, the stamp of the world it was copied from (^parent-stamp, copied in elaborations.soar).
+## The look-ahead stamps are unique, so a chunk that keeps one ($) never matches another world version.
+sp {selection-world*elaborate*world*stamp*real
+   :default
+   (state <s> ^superstate nil
+              ^world <w>)
+   (<w> ^real true ^applied-count <n>)
+-->
+   (<w> ^stamp <n>)}

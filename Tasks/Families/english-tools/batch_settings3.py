@@ -16,7 +16,7 @@ def caps(v):
     x = C['variants'].get(v, {})
     return x.get('cap', C['default_cap']), x.get('time_limit_s', C['default_time_limit_s'])
 RUN2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run3.py')
-jobs = [(f, v, ch, ep) for f, v in L for ch, ep in (('never', 1), ('only', 2), ('always', 2))]
+jobs = [(f, v, ch, C['variants'].get(v, {}).get('episodes', ep)) for f, v in L for ch, ep in (('never', 1), ('only', 2), ('always', 2))]   # episodes from caps (30 Nov 2026), as the families' batch_settings.py
 def lim(): resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
 def go(j):
     f, v, ch, ep = j; d = os.path.join(root, f, kind, v); cap, tl = caps(v)

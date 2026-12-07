@@ -1,8 +1,7 @@
 ## explore-test-action-complete.soar -- thor-soar: 1 elaboration, 1 proposal, 1 application.
 
 ## Elaborate explore untested-action -> sets untested-action.
-sp {explore*untested-action
-    :default
+sp {thor-soar*elaborate*explore*untested-action
    (state <s> ^name thor-soar
               ^explore-structure <es>)
    (<es> ^actions.action.action-handle <action-handle>
@@ -13,8 +12,7 @@ sp {explore*untested-action
 }
 
 ## Propose explore-test-action-complete.
-sp {explore*propose*class-test-action-complete
-    :default
+sp {thor-soar*propose*explore*class-test-action-complete
    (state <s> ^name thor-soar
               ^explore-structure.current-class <class>)
    (<class> -^untested-action true
@@ -26,9 +24,9 @@ sp {explore*propose*class-test-action-complete
 }
 
 ## Apply explore-test-action-complete -> sets complete, current-class.
-sp {apply*explore-test-action-complete
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-test-action-complete
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^explore-structure <es>)
    (<es> ^current-class <class>)
    (<op> ^name explore-test-action-complete)

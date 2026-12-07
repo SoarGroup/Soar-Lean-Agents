@@ -1,0 +1,9 @@
+# Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
+.epmem.result ^failure (SOAR_ID; thor-soar) <- thor-soar/anchor-epmem-retrieve.soar
+.epmem.result ^success (SOAR_ID; thor-soar) <- thor-soar/anchor-epmem-retrieve.soar
+<state> ^epmem-anchor-cue (SOAR_ID; thor-soar) <- thor-soar/anchor-epmem-retrieve.soar, thor-soar/anchor-smem-object-retrieve.soar
+<state> ^epmem-anchor-cue (SOAR_ID; thor-soar) <- thor-soar/anchor-epmem-retrieve.soar, thor-soar/anchor-smem-object-retrieve.soar
+<state> ^epmem-anchor-cue (SOAR_ID; thor-soar) <- thor-soar/anchor-epmem-retrieve.soar, thor-soar/anchor-smem-object-retrieve.soar
+<state> ^memory-query-issued (SOAR_ID; thor-soar) <- thor-soar/anchor-smem-object-retrieve.soar
+<state> ^memory-query-issued (SOAR_ID; thor-soar) <- thor-soar/anchor-smem-object-retrieve.soar
+<state> ^transformed-source-known (SOAR_ID; thor-soar) <- thor-soar/search-closed-receptacles.soar

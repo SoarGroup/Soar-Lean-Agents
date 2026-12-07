@@ -2,8 +2,8 @@
 
 ## Propose explore-clean-up-undo.
 sp {thor-soar*propose*explore-clean-up-undo
-    :default
-   (state <s> ^io.output-link.perform-action <pa>
+   (state <s> ^problem-space.name thor-world
+              ^io.output-link.perform-action <pa>
               ^scene.objects.object <object>
               ^explore-structure <es>)
    (<object> ^object-handle <object-handle>
@@ -24,9 +24,9 @@ sp {thor-soar*propose*explore-clean-up-undo
 }
 
 ## Apply explore-clean-up-undo -> sets need-undo-action.
-sp {apply*explore-clean-up-undo
-    :default
-   (state <s> ^operator <op>)
+sp {thor-soar*apply*explore-clean-up-undo
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>)
    (<op> ^name explore-clean-up-undo
          ^tested-action <tested-action>)
 -->

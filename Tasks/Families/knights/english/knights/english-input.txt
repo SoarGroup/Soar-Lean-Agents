@@ -1,0 +1,12 @@
+Knight's tour: English input (written 30 November 2026 by Claude, supervised by John E. Laird, from
+Tasks/Families/knights/human-description.md; no Soar rules of the family were read)
+
+Statements, numbered (the input to formalization):
+ 1. A chess knight moves in an L: two squares in one direction and one square at right angles.
+ 2. Starting from a given square, move the knight so that it lands on every square of the board exactly once.
+ 3. This instance uses a 6 x 6 board, and the knight starts on b3 (column 2, row 3).
+ 4. The task is to find many solutions, not one: search all tours from the start square, backing up after each tour and at each dead end, and count the closed tours (a closed tour ends a knight's move away from the start).
+ 5. Stop after 100 closed tours, after 30,000 moves (each knight move and each backup counts), or when the search is exhausted, and report the count.
+
+Source of the task: knight's tour (Soar knights agents, instance knights-6).
+Kind of agent: exhaustive search on the board, without look-ahead.

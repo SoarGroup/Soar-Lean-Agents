@@ -1,10 +1,10 @@
-## world-from-scene.soar -- object-world: 1 elaboration.
+## world-from-scene.soar -- object-world: 2 elaborations.
 
 ## Elaborate world-from-scene attended-object -> sets object.
 sp {object-world*elaborate*world-from-scene*attended-object
    :default
    :o-support
-   (state <s> ^top-state <s>
+   (state <s> ^superstate nil
               ^attends.attend <object-handle>
               ^scene.objects.object <object-s>
               ^world <world>)
@@ -15,4 +15,24 @@ sp {object-world*elaborate*world-from-scene*attended-object
 -->
    (log 1 (crlf)  |Attend | <object-handle>)
    (<world-objects> ^object <object-s>)
+}
+
+## Elaborate world-from-scene attended-relation -> sets the relation on the world.
+## A relation object on the scene (^argument1, optionally ^argument2 and ^argument3, each a scene object) is
+## on the anchored world, on the top state only, while every one of its arguments is itself a world object
+## (the same identifier, L12-003; L12-005),
+## so a world never holds a relation to an object outside it (L3-104). The relation object itself is shared,
+## not copied, and follows the scene (i-support).
+sp {object-world*elaborate*world-from-scene*attended-relation
+   :default
+   (state <s> ^superstate nil
+              ^scene.<relation> <r>
+              ^world <world>)
+   (<r> ^argument1 <argument1>)
+   (<world> ^anchored-world true
+            ^objects.object <argument1>)
+  -{(<r> ^<< argument1 argument2 argument3 >> <argument>)
+    -(<world> ^objects.object <argument>)}
+-->
+   (<world> ^<relation> <r>)
 }

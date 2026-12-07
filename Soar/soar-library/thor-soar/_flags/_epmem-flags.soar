@@ -3,16 +3,16 @@
 ## Created 2024/01/13
 #########################################
 
-epmem --set append on
 epmem -e
-epmem --set database file
+## v2.50 (6 Dec 2026, JL): episodic memory starts empty each run (database memory; was file, append on, path c:\temp,
+## which carried episodes from run to run).
+epmem --set database memory
 epmem -s learning on
 epmem --set trigger dc
 epmem --set timers three
 epmem --stats time
 epmem --set phase output
 epmem --set graph-match on
-epmem --set path c:\temp
 
 #Epmem structure - just for reference
 #print R150

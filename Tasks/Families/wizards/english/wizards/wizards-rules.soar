@@ -174,12 +174,12 @@ sp {wizards*apply*initialize-wizards
    (log 1 (crlf) |Initialize wizards.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space, ^share-relation.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {wizards*elaborate*problem-space
    (state <s> ^name wizards)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name wizards ^copy-relation out-at ^copy-relation says ^share-relation spot ^share-relation view-mate ^share-relation actual ^share-relation asks ^dont-copy-object-attribute goal-met)
+   (<p> ^name wizards ^copy-relation out-at ^copy-relation says ^share-relation spot ^share-relation view-mate ^share-relation actual ^share-relation asks ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {wizards*elaborate*problem-space*mea-substate
@@ -188,7 +188,7 @@ sp {wizards*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name wizards ^dont-copy-object-attribute goal-met)
+   (<p> ^name wizards ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -197,30 +197,6 @@ sp {wizards*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {wizards*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name wizards ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {wizards*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name wizards ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator tell (statement 3).

@@ -3,8 +3,7 @@
 ## Preference for selection prefer-lower-evaluation equal-numeric-value use-expected-distance.
 ## If equal from numeric-value then rely on expected distance to make a preference. Not sure if this will work.
 ## Depends on expected-value - use probabilities to avoid conflicts
-sp {selection*compare*prefer-lower-evaluation*equal-numeric-value*use-expected-distance
-   :default
+sp {thor-soar*compare*selection*prefer-lower-evaluation*equal-numeric-value*use-expected-distance
    (state <s> ^name selection
               ^superstate <superstate>
               ^evaluation <evaluation1>

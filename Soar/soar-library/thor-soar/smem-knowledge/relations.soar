@@ -1,0 +1,33 @@
+###############################################################
+# Relations
+# 
+# A relation is a predicate establishing some relationship between two objects
+# For example: a spatial-relationship such as in or right-of
+###############################################################
+
+smem --add {
+    (@relation-part-of ^relation-handle part-of ^type relation ^instance-of binary-relation)
+}
+
+smem --add {
+    (@relation-component-part ^relation-handle component-part ^type relation ^instance-of binary-relation)
+}
+
+smem --add {
+    (@relation-cookable-by ^relation-handle cookable-by ^type relation ^instance-of binary-relation)
+}
+
+smem --add {
+    (@relation-cooks ^relation-handle cooks ^type relation ^instance-of binary-relation)
+}
+
+
+smem --add {
+    (@relation-on ^relation-handle on ^type relation ^instance-of spatial-relation)
+}
+
+smem --add {
+    (@relation-in ^relation-handle in ^type relation ^instance-of spatial-relation)
+}
+
+

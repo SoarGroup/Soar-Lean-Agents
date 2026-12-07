@@ -3,7 +3,6 @@
 ## Propose empty-object.
 ## MEA Selection
 sp {thor-soar*propose*empty-object*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
@@ -36,10 +35,10 @@ sp {thor-soar*propose*empty-object*mea
 }
 
 ## Apply empty-object -> sets liquid-contents, fill-amount.
-sp {apply*empty-object*internal
+sp {thor-soar*apply*empty-object*internal
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name empty-object
                ^argument1 <object>
@@ -58,7 +57,6 @@ sp {apply*empty-object*internal
 ## Propose empty-object.
 ## Non MEA Selection
 sp {thor-soar*propose*empty-object
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <filled-object-liquid>)

@@ -3,8 +3,7 @@
 ## Elaborate extract reachable-objects -> sets extract, type, a ....
 ## reachable
 ## Created 2024/05/31
-sp {thor-soar*extract*reachable-objects
-    :default
+sp {thor-soar*elaborate*extract*reachable-objects
    (state <s> ^name thor-soar
               ^superstate nil
               ^svs.command <svs-command>)
@@ -27,9 +26,9 @@ sp {thor-soar*extract*reachable-objects
 }
 
 ## Elaborate state world reachable -> sets reachable.
-sp {elaborations*elaborate*state*world*reachable
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*state*world*reachable
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^scene.objects.object <object>
               ^io.input-link.objects.object <io-object>
               ^svs.command.extract <filter>)
@@ -45,8 +44,7 @@ sp {elaborations*elaborate*state*world*reachable
 }
 
 ## Elaborate state world reachable false -> sets reachable.
-sp {elaborations*elaborate*state*world*reachable*false
-    :default
+sp {thor-soar*elaborate*state*world*reachable*false
    (state <s> ^superstate nil
               ^scene.objects.object <object>)
    (<object> ^object-handle <object-handle>
@@ -63,9 +61,9 @@ sp {elaborations*elaborate*state*world*reachable*false
 }
 
 ## Elaborate state world reachable unknown -> sets reachable.
-sp {elaborations*elaborate*state*world*reachable*unknown
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*state*world*reachable*unknown
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^scene.objects.object <object>)
    (<object> ^object-handle <object-handle>
               ^memory-retrieved true)

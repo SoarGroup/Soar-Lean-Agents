@@ -1,0 +1,13 @@
+Multi-column arithmetic: English input (written 30 November 2026 by Claude, supervised by John E. Laird, from
+Tasks/Families/arithmetic/human-description.md; no Soar rules of the family were read)
+
+Statements, numbered (the input to formalization):
+ 1. Solve multi-digit addition and subtraction problems column by column, as taught in school.
+ 2. Write the numbers one above the other and work from the ones column leftwards.
+ 3. Carry 1 to the next column when a column's sum is 10 or more.
+ 4. Borrow from the next column when a digit to subtract is larger than the digit above it.
+ 5. The goal is to give the correct answer to each problem.
+ 6. This instance solves one addition and one subtraction problem: 456 + 789 and 503 - 278.
+
+Source of the task: school arithmetic (Soar arithmetic agent).
+Kind of agent: procedure (each step is determined; no search).

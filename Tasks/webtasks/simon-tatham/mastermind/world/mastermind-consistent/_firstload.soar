@@ -1,0 +1,18 @@
+## Settings. Nothing is learned: no task operator is ever tied (the draft is searched by non-task operators in the
+## top state) and no look-ahead is used.
+chunk never
+## Matching hints (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world (colours,
+## the game) and the largest number of records in a game (10 guesses).
+production optimize-attribute object 17
+production optimize-attribute colour 6
+production optimize-attribute record 10
+production optimize-attribute colour-next 5
+production optimize-attribute check 10
+production optimize-attribute slot 4
+production optimize-attribute peg-colour 24
+production optimize-attribute slot-colour 24
+production optimize-attribute colour-count 6
+production optimize-attribute draft-count 6
+production optimize-attribute common-part 6
+production optimize-attribute slot-match 4
+production optimize-attribute slot-free 4

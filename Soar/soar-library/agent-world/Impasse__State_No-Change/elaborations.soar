@@ -1,0 +1,89 @@
+## elaborations.soar -- agent-world: 4 elaborations.
+## Stuck detection (L19-007): a state no-change below a real state with unachieved desireds and nothing to do (from declare-stuck.soar, v2.50).
+## Stuck detection (World-Conventions L19-007; v2.50, JL 1 Dec 2026).
+## A real state is stuck when it has a state no-change impasse, unachieved ^desireds, no command on the output-link
+## (a command whose status is one of the output map's error statuses does not count: it is finished; 6 Dec 2026, JL),
+## no future event in its world, and this has lasted ^flags.stuck-wait-limit decisions. While those conditions hold,
+## the no-change substate selects stuck-wait in place of wait; each stuck-wait adds one to the substate's ^stuck-count
+## (wait cannot count: its proposal retracts as soon as it is selected, before an application rule can fire). At the
+## limit declare-stuck is selected:
+##   a stuck operator substate -> ^failure on that substate; fail-subgoal (generic-operator/fail-subgoal.soar) then makes a
+##     failed-operator record (failed-operators.soar, ^reason failure) for the operator it implements, so that
+##     operator, and only that operator, is rejected in the state above;
+##   a stuck top state -> ^stuck <desireds>; the top-state operator fail-task then marks ^failure <desireds>, and
+##     goal-completed ends the task with ^result failure.
+## Look-ahead states (^real false) are never declared stuck.
+
+## Elaborate state-no-change stuck-candidate: the state above is an operator substate with unachieved desireds
+## and nothing pending.
+sp {agent-world*elaborate*state-no-change*stuck-candidate*operator-substate
+   :default
+   (state <s> ^attribute state
+              ^impasse no-change
+              ^superstate <ss>)
+   (<ss> ^real true
+         ^impasse no-change
+         ^attribute operator
+         ^desireds <desireds>
+         ^io.output-link <ol>
+         ^superstate.operator <super-operator>)
+  -(<ss> ^<< success required-success >> <desireds>)
+  -(<ss> ^world.future-event)
+  -{(<ol> ^<command> <c>)
+    -{(<c> ^status <status>)
+      (<ss> ^external-top-state.output-map.error-status <status>)}}
+-->
+   (<s> ^stuck-candidate <super-operator>)
+}
+
+## Elaborate state-no-change stuck-candidate: the state above is an operator substate without ^desireds (an operator
+## that is not a task operator, e.g. Thor-Soar's anchor-smem-object-retrieve) and nothing pending (v2.50, 6 Dec 2026,
+## JL). Without this rule such a substate selected wait forever.
+sp {agent-world*elaborate*state-no-change*stuck-candidate*operator-substate*no-desireds
+   :default
+   (state <s> ^attribute state
+              ^impasse no-change
+              ^superstate <ss>)
+   (<ss> ^real true
+         ^impasse no-change
+         ^attribute operator
+        -^desireds
+         ^io.output-link <ol>
+         ^superstate.operator <super-operator>)
+  -(<ss> ^world.future-event)
+  -{(<ol> ^<command> <c>)
+    -{(<c> ^status <status>)
+      (<ss> ^external-top-state.output-map.error-status <status>)}}
+-->
+   (<s> ^stuck-candidate <super-operator>)
+}
+
+## Elaborate state-no-change stuck-candidate: the state above is the top state with unachieved desireds and
+## nothing pending.
+sp {agent-world*elaborate*state-no-change*stuck-candidate*top-state
+   :default
+   (state <s> ^attribute state
+              ^impasse no-change
+              ^superstate <ss>)
+   (<ss> ^superstate nil
+         ^real true
+         ^desireds <desireds>
+         ^io.output-link <ol>)
+  -(<ss> ^<< success required-success failure >> <desireds>)
+  -(<ss> ^world.future-event)
+  -{(<ol> ^<command> <c>)
+    -{(<c> ^status <status>)
+      (<ss> ^external-top-state.output-map.error-status <status>)}}
+-->
+   (<s> ^stuck-candidate <desireds>)
+}
+
+## Elaborate state-no-change stuck-count -> 0 when the substate first becomes a stuck candidate.
+sp {agent-world*elaborate*state-no-change*stuck-count
+   :default
+   :o-support
+   (state <s> ^stuck-candidate)
+  -(<s> ^stuck-count)
+-->
+   (<s> ^stuck-count 0)
+}

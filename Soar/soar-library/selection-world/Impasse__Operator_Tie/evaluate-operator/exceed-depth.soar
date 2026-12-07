@@ -1,0 +1,102 @@
+## exceed-depth.soar -- selection-world: 4 proposals, 2 compares, 1 application.
+
+## ==== depth ====
+
+## Propose evaluate-operator.
+sp {selection-world*propose*evaluate-operator*exceed-depth
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.iterative-step operator  # why needed
+              ^current-evaluation-depth.value <= 0)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name exceed-depth)
+}
+
+## Propose exceed-depth when the look-ahead path has applied ^flags.max-look-ahead-steps operators (v2.47): a backstop for
+## runaway subgoaling or search inside one evaluation. Not with iterative-step operator, where the depth limit already
+## counts every operator applied, so the defined limit is the bound.
+sp {selection-world*propose*evaluate-operator*exceed-depth*look-ahead-steps
+   :default
+   (state <s> ^name evaluate-operator
+              ^world <w>
+             -^flags.iterative-step operator
+              ^flags.max-look-ahead-steps <max>)
+   (<w> ^look-ahead-steps >= <max>)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name exceed-depth)
+   (log 1 (crlf) |Look-ahead steps reached the limit | <max> |: depth exceeded.|)
+}
+
+## Preference for evaluate-operator exceed-depth.
+sp {selection-world*compare*evaluate-operator*exceed-depth
+   :default
+   (state <s> ^operator <operator1> +
+                        { <> <operator1> <operator2> } +)
+   (<operator1> ^name exceed-depth)
+-->
+   (<s> ^operator <operator1> > <operator2>)
+}
+
+## Preference for evaluate-operator exceed-depth duplicate.
+sp {selection-world*compare*evaluate-operator*exceed-depth*duplicate
+   :default
+   (state <s> ^operator <operator1> +
+                        { <> <operator1> <operator2> } +
+              ^duplicate-look-ahead-operator <operator2>)
+   (<operator1> ^name exceed-depth)
+-->
+   (<s> ^operator <operator1> > <operator2>)
+}
+
+## Apply exceed-depth -> sets depth-excee.
+sp {selection-world*apply*exceed-depth
+   :default
+   (state <s> ^operator.name exceed-depth
+              ^desireds <desireds>)
+-->
+   (<s> ^depth-exceeded <desireds>)
+}
+
+## ==== cost cap (L16-050) ====
+
+## Iterative deepening on cost (^flags.iterative-step cost). The depth counter becomes an iteration index (it is no longer
+## decremented per operator); each iteration has a cost cap, ^cost-cap. A look-ahead branch whose cost bound exceeds the cap
+## is cut off (exceed-depth). The next cap is the smallest cut-off bound above the current cap (IDA*), or
+## cap + ^flags.cost-quantum when that flag is set.
+
+## Propose exceed-depth in evaluate-operator when the cost bound passes the cap.
+sp {selection-world*propose*evaluate-operator*exceed-depth*cost
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.iterative-step cost
+              ^cost-cap <cap>
+              ^cost-bound > <cap>)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name exceed-depth)}
+
+## ==== progress termination ====
+
+## Progress-bounded termination (^flags.termination progress). The task supplies ^progress-score on the task state (the root score R)
+## and on the evaluate-operator state (the score C of the branch). A branch is cut off (exceed-depth) when
+##     P = (C - R + 1) / (D + 1)  <  ^flags.progress-threshold      (default 0.15)
+## where D is the number of operators applied in the branch. The fixed depth cap still applies as a backstop.
+## Higher score = closer to the goal. Without ^progress-score nothing is cut.
+## Default score: minus the number of unachieved desireds (^desireds.unachieved-desireds-count), so the option works for any task with desireds.
+## A task supplies its own score with ^flags.progress-score task.
+
+## Propose exceed-depth in evaluate-operator when the progress rate is below the threshold.
+## Not when the depth or cost cap proposes it too: two exceed-depth operators would each be best and conflict.
+sp {selection-world*propose*evaluate-operator*exceed-depth*progress
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.termination progress
+              ^flags.progress-threshold <threshold>
+             -^current-evaluation-depth.value <= 0
+             -^cost-exceeded true
+              ^progress-rate { < <threshold> })
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name exceed-depth)}

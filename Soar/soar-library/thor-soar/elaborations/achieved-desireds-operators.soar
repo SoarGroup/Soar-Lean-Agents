@@ -1,27 +1,16 @@
-## achieved-desireds-operators.soar -- thor-soar: 19 applications.
+## achieved-desireds-operators.soar -- thor-soar: 14 elaborations.
+## i-supported elaborations of every proposed operator in thor-world (v2.50, JL 1 Dec 2026; L8-019): each mark holds
+## exactly while its condition holds. Until v2.50 the rules tested the selected operator and their marks were o-supported.
+## An object property of an operator desired is marked achieved by the library rule
+## agent-world*elaborate*operator*acheived-desired*handle; Thor's copy of it (...*handle2) was removed on 3 Dec 2026.
 
-## Apply operator acheived-desired handle2 -> sets achieved, unachieved.
-sp {thor-soar*elaborate*operator*acheived-desired*handle2
-    :default
-   (state <s> ^operator.desireds <desireds>
-              ^world.objects.object <object>)
-   (<object> ^{ <> object-handle <> anchored <> origin-object-handle <> duplicate-of <desired-attribute>} <desired-value>
-             ^<< origin-object-handle object-handle >> <handle>
-             ^anchored true)
-   (<desireds> ^desired <desired>)
-   (<desired> ^object <desired-object>)
-   (<desired-object> ^{ <> object-handle <> origin-object-handle <> duplicate-of <desired-attribute>} <desired-value>
-                     ^<< origin-object-handle object-handle >>  <handle>)
--->
-   (<desireds> ^achieved <desired>
-               ^unachieved <desired> -)
-}
-
-## Apply operator achieved-desired disjunction -> sets achieved; rejects unachieved.
+## Elaborate operator achieved-desired disjunction -> sets achieved; rejects unachieved.
 ## The other alternative is satisfied through its partner, so it is not unachieved (L8-012, L8-019).
 sp {thor-soar*elaborate*operator*achieved-desired*disjunction
-    :default
-   (state <s> ^operator.desireds <desireds>)
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired1> {<> <desired1> <desired2> }
                ^achieved <desired1>)
    (<desired1> ^disjunction <desired2>)
@@ -30,51 +19,35 @@ sp {thor-soar*elaborate*operator*achieved-desired*disjunction
                ^unachieved <desired2> -)
 }
 
-## Apply operator unacheived-desired -> sets unachieved, achieved.
+## Elaborate operator unacheived-desired -> sets unachieved, achieved.
 sp {thor-soar*elaborate*operator*unacheived-desired
-    :default
-   (state <s> ^operator.desireds <desireds>)
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^object <desired-object>)
    (<desired-object> ^{ <> object-handle <> duplicate-of <> anchored <> origin-object-handle <desired-attribute>} <desired-value>
                      ^object-handle <handle>)
   -{(<s> ^world.objects.object <object>)
     (<object> ^<desired-attribute> <desired-value>
-              ^<< object-handle origin-object-handle >> <handle>
-              ^anchored true)}
-  -{(<desireds> ^desired <desired>
-                ^achieved <desired2>)
-    (<desired> ^disjunction <desired2>)}
--->
-   (<desireds> ^unachieved <desired>
-               ^achieved <desired> -)
-}
-
-## Apply operator unacheived-desired-origin -> sets unachieved, achieved.
-sp {thor-soar*elaborate*operator*unacheived-desired-origin
-    :default
-   (state <s> ^operator.desireds <desireds>)
-   (<desireds> ^desired <desired>)
-   (<desired> ^object <desired-object>)
-   (<desired-object> ^{ <> object-handle <> duplicate-of <> anchored <> origin-object-handle <desired-attribute>} <desired-value>
-                     ^origin-object-handle <handle>)
-  -{(<s> ^world.objects.object <object>)
-    (<object> ^<desired-attribute> <desired-value>
               ^object-handle <handle>
               ^anchored true)}
-   -{(<desireds> ^desired <desired>
-                 ^achieved <desired2>)
-     (<desired> ^disjunction <desired2>)}
+  -{(<desireds> ^desired <desired>
+                ^achieved <desired2>)
+    (<desired> ^disjunction <desired2>)}
 -->
    (<desireds> ^unachieved <desired>
                ^achieved <desired> -)
 }
 
-## Apply operator acheived-desired holding -> sets achieved, unachieved.
+## Elaborate operator acheived-desired holding -> sets achieved, unachieved.
 sp {thor-soar*elaborate*operator*acheived-desired*holding
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.holding-object.object-handle <handle>)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^holding-object.object-handle <handle>)
   -{(<desireds> ^desired <desired>
@@ -85,28 +58,14 @@ sp {thor-soar*elaborate*operator*acheived-desired*holding
                ^unachieved <desired> -)
 }
 
-## Apply operator acheived-desired holding origin -> sets achieved, unachieved.
-sp {thor-soar*elaborate*operator*acheived-desired*holding*origin
-    :default
-   (state <s> ^operator.desireds <desireds>
-              ^world.holding-object.origin-object-handle <handle>)
-   (<desireds> ^desired <desired>)
-   (<desired> ^holding-object.object-handle <handle>)
-  -{(<desireds> ^desired <desired>
-                ^achieved <desired2>)
-    (<desired> ^disjunction <desired2>)}
--->
-   (<desireds> ^achieved <desired>
-               ^unachieved <desired> -)
-}
-
-## Apply operator unacheived-desired holding unachieved1 -> sets unachieved, achieved.
+## Elaborate operator unacheived-desired holding unachieved1 -> sets unachieved, achieved.
 sp {thor-soar*elaborate*operator*unacheived-desired*holding*unachieved1
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.holding-object <holding-object>)
-   (<holding-object> ^object-handle { <> <object-handle> }
-                    -^origin-object-handle)
+   (<ad-operator> ^desireds <desireds>)
+   (<holding-object> ^object-handle { <> <object-handle> })
    (<desireds> ^desired <desired>)
    (<desired> ^holding-object.object-handle <object-handle>)
   -{(<desireds> ^desired <desired>
@@ -117,28 +76,13 @@ sp {thor-soar*elaborate*operator*unacheived-desired*holding*unachieved1
                ^achieved <desired> -)
 }
 
-## Apply operator unacheived-desired holding unachieved2 -> sets unachieved, achieved.
-sp {thor-soar*elaborate*operator*unacheived-desired*holding*unachieved2
-    :default
-   (state <s> ^operator.desireds <desireds>
-              ^world.holding-object <holding-object>)
-   (<holding-object> ^object-handle { <> <object-handle> }
-                     ^origin-object-handle { <> <object-handle> })
-   (<desireds> ^desired <desired>)
-   (<desired> ^holding-object.object-handle <object-handle>)
-  -{(<desireds> ^desired <desired>
-                ^achieved <desired2>)
-    (<desired> ^disjunction <desired2>)}
--->
-   (<desireds> ^unachieved <desired>
-               ^achieved <desired> -)
-}
-
-## Apply operator acheived-desired self -> sets achieved, unachieved.
+## Elaborate operator acheived-desired self -> sets achieved, unachieved.
 sp {thor-soar*elaborate*operator*acheived-desired*self
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.self.<attribute> <value>)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^self.<attribute> <value>)
 -->
@@ -146,11 +90,13 @@ sp {thor-soar*elaborate*operator*acheived-desired*self
                ^unachieved <desired> -)
 }
 
-## Apply operator unacheived-desired self -> sets unachieved, achieved.
+## Elaborate operator unacheived-desired self -> sets unachieved, achieved.
 sp {thor-soar*elaborate*operator*unacheived-desired*self
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
              -^world.self.<attribute> <value>)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^self.<attribute> <value>)
   -{(<desireds> ^desired <desired>
@@ -161,12 +107,14 @@ sp {thor-soar*elaborate*operator*unacheived-desired*self
                ^achieved <desired> -)
 }
 
-## Apply operator achieved-desired container stored -> sets achieved, unachieved.
+## Elaborate operator achieved-desired container stored -> sets achieved, unachieved.
 sp {thor-soar*elaborate*operator*achieved-desired*container*stored
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.in <in-container-object>
               ^world.objects.object <object>)
+   (<ad-operator> ^desireds <desireds>)
    (<object> ^open false
              ^object-handle <container-handle>)
    (<desireds> ^desired <desired>)
@@ -184,11 +132,13 @@ sp {thor-soar*elaborate*operator*achieved-desired*container*stored
                ^unachieved <desired> -)
 }
 
-## Apply operator acheived-desired container -> sets achieved, unachieved.
+## Elaborate operator acheived-desired container -> sets achieved, unachieved.
 sp {thor-soar*elaborate*operator*acheived-desired*container
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.<relation> <in-container-object>)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^{ <relation> << on in >> } <d-in-container-object>)
    (<in-container-object> ^argument1 <argument1>
@@ -204,11 +154,13 @@ sp {thor-soar*elaborate*operator*acheived-desired*container
                ^unachieved <desired> -)
 }
 
-## Apply operator acheived-desired controlled-by -> sets achieved, unachieved.
+## Elaborate operator acheived-desired controlled-by -> sets achieved, unachieved.
 sp {thor-soar*elaborate*operator*acheived-desired*controlled-by
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.controlled-by <in-container-object>)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^controlled-by <d-in-container-object>)
    (<in-container-object> ^argument1 <argument1>
@@ -224,10 +176,12 @@ sp {thor-soar*elaborate*operator*acheived-desired*controlled-by
                ^unachieved <desired> -)
 }
 
-## Apply operator unachieved-desired container stored -> sets unachieved.
+## Elaborate operator unachieved-desired container stored -> sets unachieved.
 sp {thor-soar*elaborate*operator*unachieved-desired*container*stored
-    :default
-   (state <s> ^operator.desireds <desireds>)
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^stored <in-container-object>)
    (<in-container-object> ^argument1.object-handle <object-handle>
@@ -238,7 +192,7 @@ sp {thor-soar*elaborate*operator*unachieved-desired*container*stored
                          ^object-handle <container-handle>)
     (<in-container-object2> ^argument1 <argument1>
                             ^argument2 <argument2>)
-    (<argument1> ^<< origin-object-handle object-handle >> <object-handle>
+    (<argument1> ^object-handle <object-handle>
                  ^anchored true)
     (<argument2> ^object-handle <container-handle>
                  ^anchored true)}
@@ -250,10 +204,12 @@ sp {thor-soar*elaborate*operator*unachieved-desired*container*stored
    (<desireds> ^unachieved <desired>)
 }
 
-## Apply operator unacheived-desired container -> sets unachieved.
+## Elaborate operator unacheived-desired container -> sets unachieved.
 sp {thor-soar*elaborate*operator*unacheived-desired*container
-    :default
-   (state <s> ^operator.desireds <desireds>)
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^<< on in controlled-by >> <in-container-object>)
    (<in-container-object> ^argument1.object-handle <object-handle>
@@ -273,28 +229,14 @@ sp {thor-soar*elaborate*operator*unacheived-desired*container
                            )#  ^achieved <desired> -)
 }
 
-## Apply operator acheived-desired sliced -> sets achieved.
-sp {thor-soar*elaborate*operator*acheived-desired*sliced
-    :default
-   (state <s> ^operator.desireds <desireds>
-              ^world.objects.object <sliced-object>)
-   (<sliced-object> ^origin-object-handle <origin-handle>
-                    ^sliced true
-                    ^anchored true)
-   (<desireds> ^desired <desired>)
-   (<desired> ^object <sliced-d-object>)
-   (<sliced-d-object> ^origin-object-handle <origin-handle>
-                      ^sliced true)
--->
-   (<desireds> ^achieved <desired>)
-}
-
-## Apply operator unacheived-desired sliced unachieved2 -> sets unachieved.
+## Elaborate operator unacheived-desired sliced unachieved2 -> sets unachieved.
 sp {thor-soar*elaborate*operator*unacheived-desired*sliced*unachieved2
-    :default
-   (state <s> ^operator.desireds <desireds>)
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +)
+   (<ad-operator> ^desireds <desireds>)
   -{(<s> ^world.objects.object <sliced-object>)
-    (<sliced-object> ^origin-object-handle <origin-handle>
+    (<sliced-object> ^object-handle <origin-handle>
                      ^sliced true
                      ^anchored true)}
    (<desireds> ^desired <desired>)
@@ -308,11 +250,13 @@ sp {thor-soar*elaborate*operator*unacheived-desired*sliced*unachieved2
    (<desireds> ^unachieved <desired>)
 }
 
-## Apply operator achieved-desired handle object dishes-clean -> sets achieved, unachieved.
+## Elaborate operator achieved-desired handle object dishes-clean -> sets achieved, unachieved.
 sp {thor-soar*elaborate*operator*achieved-desired*handle*object*dishes-clean
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
              -^world.objects.object.dirty true)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^dishes-clean true)
 -->
@@ -320,11 +264,13 @@ sp {thor-soar*elaborate*operator*achieved-desired*handle*object*dishes-clean
                ^unachieved <desired> -)
 }
 
-## Apply operator achieved-desired handle object dishes-not-clean -> sets unachieved, achieved.
+## Elaborate operator achieved-desired handle object dishes-not-clean -> sets unachieved, achieved.
 sp {thor-soar*elaborate*operator*achieved-desired*handle*object*dishes-not-clean
-    :default
-   (state <s> ^operator.desireds <desireds>
+   :i-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <ad-operator> +
               ^world.objects.object.dirty true)
+   (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^dishes-clean true)
 -->

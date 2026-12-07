@@ -1,0 +1,101 @@
+## guess <code> (task-action operator, L9-004): send a candidate code to the environment, once every guess sent has
+## been scored and applied. The library writes it to the output-link in the default form (L10-002, L10-018):
+## (^perform-action <c>) (<c> ^name guess ^argument1 <code>). The code is one non-object argument, the four colour
+## handles joined by '-' (L10-004), because an operator has at most 3 arguments (L9-005, L9-010) and a guess has 4.
+## No internal application rule (L9-012): the effect, the feedback, depends on the hidden code, which only the
+## environment holds; no look-ahead is used, so none is needed. The effect is applied by environment.soar.
+
+# The opening guess is red red orange orange (Knuth's 1122; assumption A-MM3).
+sp {mastermind*propose*guess*opening
+   (state <s> ^name mastermind
+              ^codes enumerated
+              ^game-over false
+              ^guesses-sent 0
+              ^guesses-reported 0
+              ^candidate <x>)
+   (<x> ^peg1 red ^peg2 red ^peg3 orange ^peg4 orange
+        ^code <code>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name guess
+        ^task-operator true
+        ^action-handle guess
+        ^candidate <x>
+        ^argument1 <code>
+        ^argument-count 1
+        ^pre-conditions-satisfied true)
+}
+
+# The second guess: any candidate consistent with the first record (not scored: after the opening up to 256
+# candidates remain, and scoring them takes minutes; assumption A-MM5).
+sp {mastermind*propose*guess*second
+   (state <s> ^name mastermind
+              ^game-over false
+              ^guesses-sent 1
+              ^guesses-reported 1
+              ^world.objects.game.records 1
+              ^consistent <x>)
+   (<x> ^code <code>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name guess
+        ^task-operator true
+        ^action-handle guess
+        ^candidate <x>
+        ^argument1 <code>
+        ^argument-count 1
+        ^pre-conditions-satisfied true)
+}
+
+# Later guesses: any candidate consistent with every record, once its parts are counted.
+sp {mastermind*propose*guess*consistent
+   (state <s> ^name mastermind
+              ^game-over false
+              ^guesses-sent <n>
+              ^guesses-reported { <n> > 1 }
+              ^parts-round <n>
+              ^consistent <x>)
+   (<x> ^code <code>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name guess
+        ^task-operator true
+        ^action-handle guess
+        ^candidate <x>
+        ^argument1 <code>
+        ^argument-count 1
+        ^pre-conditions-satisfied true)
+}
+
+# Search control (L15-026): the consistent candidates are equally acceptable guesses ...
+sp {mastermind*select*guess*indifferent
+   (state <s> ^name mastermind
+              ^operator <o> +)
+   (<o> ^name guess)
+-->
+   (<s> ^operator <o> =)
+}
+
+# ... and a top candidate (most parts, split.soar) is best.
+sp {mastermind*select*guess*top-candidate
+   (state <s> ^name mastermind
+              ^operator <o> +
+              ^top-candidate <x>)
+   (<o> ^name guess
+        ^candidate <x>)
+-->
+   (<s> ^operator <o> >)
+}
+
+# Count the guess as sent (the agent's own bookkeeping on the state).
+sp {mastermind*apply*guess*count
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^guesses-sent <n>)
+   (<o> ^name guess
+        ^argument1 <code>)
+-->
+   (<s> ^guesses-sent <n> -
+        ^guesses-sent (+ <n> 1))
+   (write (crlf) |Guess | (+ <n> 1) |: | <code>)
+}

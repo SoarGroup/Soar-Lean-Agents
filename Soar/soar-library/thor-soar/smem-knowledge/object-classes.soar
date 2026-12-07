@@ -1,0 +1,615 @@
+
+# object category hierarchy
+smem --add {
+    (@class-food ^class-handle food ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-fruit ^class-handle fruit ^instance-of class ^super-class @class-food)
+}
+
+smem --add {
+    (@class-tomato ^class-handle tomato ^instance-of class ^super-class @class-fruit)
+}
+
+smem --add {
+    (@class-tomatosliced ^class-handle tomatosliced ^instance-of class ^super-class @class-fruit)
+}
+
+smem --add {
+    (@class-apple ^class-handle apple ^instance-of class ^super-class @class-fruit)
+}
+
+smem --add {
+    (@class-applesliced ^class-handle applesliced ^instance-of class ^super-class @class-fruit)
+}
+
+smem --add {
+    (@class-vegetable ^class-handle vegetable ^instance-of class ^super-class @class-food)
+}
+
+smem --add {
+    (@class-potato ^class-handle potato ^instance-of class ^super-class @class-vegetable)
+}
+
+smem --add {
+    (@class-potatosliced ^class-handle potatosliced ^instance-of class ^super-class @class-vegetable)
+}
+
+smem --add {
+    (@class-lettuce ^class-handle lettuce ^instance-of class ^super-class @class-vegetable)
+}
+
+smem --add {
+    (@class-lettucesliced ^class-handle lettucesliced ^instance-of class ^super-class @class-vegetable)
+}
+
+smem --add {
+    (@class-bread ^class-handle bread ^instance-of class ^super-class @class-food)
+}
+
+smem --add {
+    (@class-breadsliced ^class-handle breadsliced ^instance-of class ^super-class @class-food)
+}
+
+smem --add {
+    (@class-dairy ^class-handle dairy ^instance-of class ^super-class @class-food)
+}
+
+smem --add {
+    (@class-egg ^class-handle egg ^instance-of class ^super-class @class-dairy)
+}
+
+smem --add {
+    (@class-eggcracked ^class-handle eggcracked ^instance-of class ^super-class @class-dairy)
+}
+
+smem --add {
+    (@class-plant ^class-handle plant ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-houseplant ^class-handle houseplant ^instance-of class ^super-class @class-plant)
+}
+
+smem --add {
+    (@class-appliance ^class-handle appliance ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-coffeemachine ^class-handle coffeemachine ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-fridge ^class-handle fridge ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-microwave ^class-handle microwave ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-toaster ^class-handle toaster ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-stove ^class-handle stove ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-oven ^class-handle oven ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-vacuumcleaner ^class-handle vacuumcleaner ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-dishwasher ^class-handle dishwasher ^instance-of class ^super-class @class-appliance)
+}
+
+smem --add {
+    (@class-appliance-part ^class-handle appliance-part ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-stoveburner ^class-handle stoveburner ^instance-of class ^super-class @class-appliance-part)
+}
+
+smem --add {
+    (@class-stoveknob ^class-handle stoveknob ^instance-of class ^super-class @class-appliance-part)
+}
+
+smem --add {
+    (@class-kitchenware ^class-handle kitchenware ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-spatula ^class-handle spatula ^instance-of class ^super-class @class-kitchenware)
+}
+
+smem --add {
+    (@class-ladle ^class-handle ladle ^instance-of class ^super-class @class-kitchenware)
+}
+
+smem --add {
+    (@class-pot ^class-handle pot ^instance-of class ^super-class @class-kitchenware)
+}
+
+smem --add {
+    (@class-pan ^class-handle pan ^instance-of class ^super-class @class-kitchenware)
+}
+
+smem --add {
+    (@class-cleaning-product ^class-handle cleaning-product ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-papertowlroll ^class-handle papertowlroll ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-dishsponge ^class-handle dishsponge ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-cloth ^class-handle cloth ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-towel ^class-handle towel ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-handtowel ^class-handle handtowel ^instance-of class ^super-class @class-towel)
+}
+
+smem --add {
+    (@class-garbagebag ^class-handle garbagebag ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-plunger ^class-handle plunger ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-scrubbrush ^class-handle scrubbrush ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-soapbar ^class-handle soapbar ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-soapbottle ^class-handle soapbottle ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-spraybottle ^class-handle spraybottle ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-tissuebox ^class-handle tissuebox ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-toiletpaper ^class-handle toiletpaper ^instance-of class ^super-class @class-cleaning-product)
+}
+
+smem --add {
+    (@class-tableware ^class-handle tableware ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-bowl ^class-handle bowl ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-cup ^class-handle cup ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-mug ^class-handle mug ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-plate ^class-handle plate ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-peppershaker ^class-handle peppershaker ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-saltshaker ^class-handle saltshaker ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-knife ^class-handle knife ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-butterknife ^class-handle butterknife ^instance-of class ^super-class @class-knife)
+}
+
+smem --add {
+    (@class-fork ^class-handle fork ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-spoon ^class-handle spoon ^instance-of class ^super-class @class-tableware)
+}
+
+smem --add {
+    (@class-container ^class-handle container ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-can ^class-handle can ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-bottle ^class-handle bottle ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-winebottle ^class-handle winebottle ^instance-of class ^super-class @class-bottle)
+}
+
+smem --add {
+    (@class-kettle ^class-handle kettle ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-vase ^class-handle vase ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-garbagecan ^class-handle garbagecan ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-recyclingbin ^class-handle recyclingbin ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-wateringcan ^class-handle wateringcan ^instance-of class ^super-class @class-container)
+}
+
+smem --add {
+    (@class-decoration ^class-handle decoration ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-statue ^class-handle statue ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-painting ^class-handle painting ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-blinds ^class-handle blinds ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-curtains ^class-handle curtains ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-candle ^class-handle candle ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-mirror ^class-handle mirror ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-poster ^class-handle poster ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-roomdecor ^class-handle roomdecor ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-teddybear ^class-handle teddybear ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-tabletopdecor ^class-handle tabletopdecor ^instance-of class ^super-class @class-decoration)
+}
+
+smem --add {
+    (@class-furniture ^class-handle furniture ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-cabinet ^class-handle cabinet ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-countertop ^class-handle countertop ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-stool ^class-handle stool ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-shelvingunit ^class-handle shelvingunit ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-sink ^class-handle sink ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-table ^class-handle table ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-coffeetable ^class-handle coffeetable ^instance-of class ^super-class @class-table)
+}
+
+smem --add {
+    (@class-diningtable ^class-handle diningtable ^instance-of class ^super-class @class-table)
+}
+
+smem --add {
+    (@class-chair ^class-handle chair ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-armchair ^class-handle armchair ^instance-of class ^super-class @class-chair)
+}
+
+smem --add {
+    (@class-sidetable ^class-handle sidetable ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-sofa ^class-handle sofa ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-tvstand ^class-handle tvstand ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-footstool ^class-handle footstool ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-ottoman ^class-handle ottoman ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-bed ^class-handle bed ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-desk ^class-handle desk ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-dresser ^class-handle dresser ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-bathtub ^class-handle bathtub ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-toilet ^class-handle toilet ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-handtowelholder ^class-handle handtowelholder ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-toiletpaperhanger ^class-handle toiletpaperhanger ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-towelholder ^class-handle towelholder ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-laundryhamper ^class-handle laundryhamper ^instance-of class ^super-class @class-furniture)
+}
+
+smem --add {
+    (@class-furniture-part ^class-handle furniture-part ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-drawer ^class-handle drawer ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-shelf ^class-handle shelf ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-sinkbasin ^class-handle sinkbasin ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-faucet ^class-handle faucet ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-bathtubbasin ^class-handle bathtubbasin ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-desktop ^class-handle desktop ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-showercurtain ^class-handle showercurtain ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-showerdoor ^class-handle showerdoor ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-showerglass ^class-handle showerglass ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-showerhead ^class-handle showerhead ^instance-of class ^super-class @class-furniture-part)
+}
+
+smem --add {
+    (@class-room-part ^class-handle room-part ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-floor ^class-handle floor ^instance-of class ^super-class @class-room-part)
+}
+
+smem --add {
+    (@class-wall ^class-handle wall ^instance-of class ^super-class @class-room-part)
+}
+
+smem --add {
+    (@class-ceiling ^class-handle ceiling ^instance-of class ^super-class @class-room-part)
+}
+
+smem --add {
+    (@class-window ^class-handle window ^instance-of class ^super-class @class-room-part)
+}
+
+smem --add {
+    (@class-door ^class-handle door ^instance-of class ^super-class @class-room-part)
+}
+
+smem --add {
+    (@class-lightswitch ^class-handle lightswitch ^instance-of class ^super-class @class-room-part)
+}
+
+smem --add {
+    (@class-electronic-device ^class-handle electronic-device ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-alarmclock ^class-handle alarmclock ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-cellphone ^class-handle cellphone ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-desklamp ^class-handle desklamp ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-floorlamp ^class-handle floorlamp ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-laptop ^class-handle laptop ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-television ^class-handle television ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-remotecontrol ^class-handle remotecontrol ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-watch ^class-handle watch ^instance-of class ^super-class @class-electronic-device)
+}
+
+smem --add {
+    (@class-sports-equipment ^class-handle sports-equipment ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-baseballbat ^class-handle baseballbat ^instance-of class ^super-class @class-sports-equipment)
+}
+
+smem --add {
+    (@class-basketball ^class-handle basketball ^instance-of class ^super-class @class-sports-equipment)
+}
+
+smem --add {
+    (@class-dumbbell ^class-handle dumbbell ^instance-of class ^super-class @class-sports-equipment)
+}
+
+smem --add {
+    (@class-tennisracket ^class-handle tennisracket ^instance-of class ^super-class @class-sports-equipment)
+}
+
+smem --add {
+    (@class-clothing ^class-handle clothing ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-footware ^class-handle footware ^instance-of class ^super-class @class-clothing)
+}
+
+smem --add {
+    (@class-boots ^class-handle boots ^instance-of class ^super-class @class-footwear)
+}
+
+smem --add {
+    (@class-book ^class-handle book ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-creditcard ^class-handle creditcard ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-cd ^class-handle cd ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-aluminumfoil ^class-handle aluminumfoil ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-box ^class-handle box ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-dogbed ^class-handle dogbed ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-keychain ^class-handle keychain ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-newspaper ^class-handle newspaper ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-pen ^class-handle pen ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-pencil ^class-handle pencil ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-safe ^class-handle safe ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-targetcircle ^class-handle targetcircle ^instance-of class ^super-class @class-object)
+}
+
+smem --add {
+    (@class-pillow ^class-handle pillow ^instance-of class ^super-class @class-object)
+}
+
+

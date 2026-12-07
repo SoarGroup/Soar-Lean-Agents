@@ -2,7 +2,6 @@
 
 ## Propose put-on.
 sp {thor-soar*propose*put-on*mea1
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1> <world2>
@@ -11,7 +10,7 @@ sp {thor-soar*propose*put-on*mea1
              ^objects.object <container-object>)
    (<world2> ^anchored-world true
              ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>)
    (<container-object> ^object-handle <location-object-handle>
                        ^anchored <location-anchored>)
@@ -49,7 +48,6 @@ sp {thor-soar*propose*put-on*mea1
 ## MEA Selection When want to achieve Empty Hand - no known location
 ## Bug - would like to have reachable surfaces attended to.
 sp {thor-soar*propose*put-on*mea*empty-hand*no-surface-yet
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world.holding-object <hobject>
@@ -83,24 +81,22 @@ sp {thor-soar*propose*put-on*mea*empty-hand*no-surface-yet
 
 ## Preference for put-on reachable-indifferent.
 sp {thor-soar*compare*put-on*reachable-indifferent
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { > <op1> <op2> }  +
               ^flags.task-search-control true)
    (<op1> ^name << put-in put-on >>
           ^argument2.reachable true)
    (<op2> ^name  << put-in put-on >>
           ^argument2.reachable true)
-  -{(<op1> ^argument2.origin-object-handle <origin-object-handle>)   # covered by reject*twin
-    (<op2> ^argument2.origin-object-handle <origin-object-handle>)}
 -->
    (<s> ^operator <op1> = <op2>)
 }
 
 ## Preference for put-on reachable-indifferent3.
 sp {thor-soar*compare*put-on*reachable-indifferent3
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +
               ^flags.task-search-control true)
   -(<s> ^world.holding-object.object-handle <> none)
@@ -108,32 +104,28 @@ sp {thor-soar*compare*put-on*reachable-indifferent3
           ^argument2.reachable true)
    (<op2> ^name  << put-in put-on >> #<put>
           ^argument2.reachable false)
-  -{(<op1> ^argument2.origin-object-handle <origin-object-handle>)
-    (<op2> ^argument2.origin-object-handle <origin-object-handle>)}
 -->
    (<s> ^operator <op1> > <op2>)
 }
 
 ## Preference for put-on reachable-indifferent2.
 sp {thor-soar*compare*put-on*reachable-indifferent2
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +
               ^flags.task-search-control true)
    (<op1> ^name { <put> << put-in put-on >> }
          -^argument2.reachable true)
    (<op2> ^name  << put-in put-on >> # <put>
          -^argument2.reachable true)
-  -{(<op1> ^argument2.origin-object-handle <origin-object-handle>)
-    (<op2> ^argument2.origin-object-handle <origin-object-handle>)}
 -->
    (<s> ^operator <op1> = <op2>)
 }
 
 ## Preference for put-on reachable-distance.
 sp {thor-soar*compare*put-on*reachable-distance
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +
               ^flags.task-search-control true)
    (<op1> ^name { <put> << put-in put-on >> }
@@ -142,17 +134,15 @@ sp {thor-soar*compare*put-on*reachable-distance
    (<op2> ^name  << put-in put-on >> # <put>
          -^argument2.reachable true
           ^expected-distance > <expected-distance1>)
-  -{(<op1> ^argument2.origin-object-handle <origin-object-handle>)
-    (<op2> ^argument2.origin-object-handle <origin-object-handle>)}
 -->
    (<s> ^operator <op1> > <op2>)
 }
 
 ## Apply put-on -> sets holding-object, on, reachable ....
 ## Internal Application
-sp {apply*put-on*internal
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*put-on*internal
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^world <world>
               ^operator <operator>)
    (<world> ^holding-object <holding-object>
@@ -178,10 +168,10 @@ sp {apply*put-on*internal
 
 ## Elaborate put-on external x-y-x -> sets x, y, z.
 ## External Application
-sp {apply*put-on*external*x-y-x
+sp {thor-soar*elaborate*put-on*external*x-y-x
    :o-support
-    :default
-   (state <s> ^real true
+   (state <s> ^problem-space.name thor-world
+              ^real true
               ^io.output-link.perform-action <pa>
               ^external-top-state.scene.objects.object <holding-object>)
    (<pa> ^status success
@@ -200,7 +190,6 @@ sp {apply*put-on*external*x-y-x
 ## Propose put-on.
 ## Non MEA
 sp {thor-soar*propose*put-on
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.holding-object <holding-object>

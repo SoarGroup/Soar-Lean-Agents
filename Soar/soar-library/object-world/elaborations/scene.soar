@@ -1,0 +1,12 @@
+## scene.soar -- object-world: the scene in operator substates (moved from agent-world/generic-operator in v2.50).
+
+## Elaborate substate scene -> sets sce.
+sp {object-world*elaborate*substate*scene
+   "Elaborate substates with scene."
+   :default
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^superstate.scene <scene>)
+-->
+   (<s> ^scene <scene>)
+}

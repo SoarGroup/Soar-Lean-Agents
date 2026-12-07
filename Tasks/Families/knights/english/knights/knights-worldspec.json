@@ -1,0 +1,3756 @@
+{
+  "format": "worldspec-1",
+  "name": "knights",
+  "title": "Knight's tour, counting closed tours (families, from English)",
+  "statements": [
+    [
+      1,
+      "A chess knight moves in an L: two squares in one direction and one square at right angles."
+    ],
+    [
+      2,
+      "Starting from a given square, move the knight so that it lands on every square of the board exactly once."
+    ],
+    [
+      3,
+      "This instance uses a 6 x 6 board, and the knight starts on b3 (column 2, row 3)."
+    ],
+    [
+      4,
+      "The task is to find many solutions, not one: search all tours from the start square, backing up after each tour and at each dead end, and count the closed tours (a closed tour ends a knight's move away from the start)."
+    ],
+    [
+      5,
+      "Stop after 100 closed tours, after 30,000 moves (each knight move and each backup counts), or when the search is exhausted, and report the count."
+    ]
+  ],
+  "assumptions": [
+    {
+      "id": "A-KN1",
+      "kind": "intent",
+      "text": "36 square objects (column, row, visited, start) and a static knight-move relation between squares an L apart; a knight object with its counters: squares on the path (steps), moves, tours, closed tours, whether the current tour is recorded, finished, and the board size (36).",
+      "stmts": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "A-KN2",
+      "kind": "intent",
+      "text": "Depth-first search on the board itself, with no look-ahead (WorldSpec indifferent): the path is an at relation for the knight and prev relations back to the start; untried relations record the moves not yet tried from each square on the path, added when the knight arrives on a square and removed by each move from it or when the knight backs up.",
+      "stmts": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "A-KN3",
+      "kind": "intent",
+      "text": "A dead end (derived relation stuck): no untried move to an unvisited square. The knight backs up from it along prev, unmarking the square; after a full tour (steps = size) it records the tour and backs up. A closed tour ends a knight move from the start square (derived relation open-end for the others).",
+      "stmts": [
+        4
+      ]
+    },
+    {
+      "id": "A-KN4",
+      "kind": "intent",
+      "text": "Stopping: 100 closed tours, 30,000 moves (moves and backups), or a dead end at the start square (exhausted); finished is the goal, and the finishing action reports the counts.",
+      "stmts": [
+        5
+      ]
+    },
+    {
+      "id": "A-KN5",
+      "kind": "intent",
+      "text": "Order of actions (WorldSpec priority): finishing first, then recording a tour, then backing up, then moving; the moves from a square are tried in random order (no Warnsdorff ordering: the English gives none).",
+      "stmts": [
+        4
+      ]
+    }
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "handle": "square-11",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-11"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-21",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-21"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-31",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-31"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-41",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-41"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-51",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-51"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-61",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-61"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-12",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-12"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-22",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-22"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-32",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-32"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-42",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-42"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-52",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-52"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-62",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-62"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-13",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-13"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-23",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-23"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 1
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-33",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-33"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-43",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-43"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-53",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-53"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-63",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-63"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-14",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-14"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-24",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-24"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-34",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-34"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-44",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-44"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-54",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-54"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-64",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-64"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-15",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-15"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-25",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-25"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-35",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-35"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-45",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-45"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-55",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-55"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-65",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-65"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-16",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-16"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-26",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-26"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-36",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-36"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-46",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-46"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-56",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-56"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "square-66",
+      "type": "square",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "square-66"
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "visited",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "start",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "knight",
+      "type": "knight",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "knight"
+          }
+        ],
+        [
+          "steps",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "moves",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "tours",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "closed",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "recorded",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "finished",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 36
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "task",
+      "type": "task",
+      "props": []
+    }
+  ],
+  "relations": [
+    [
+      "knight-move",
+      [
+        "square-11",
+        "square-23"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-11",
+        "square-32"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-21",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-21",
+        "square-42"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-21",
+        "square-13"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-31",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-31",
+        "square-52"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-31",
+        "square-23"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-31",
+        "square-12"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-41",
+        "square-53"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-41",
+        "square-62"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-41",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-41",
+        "square-22"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-51",
+        "square-63"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-51",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-51",
+        "square-32"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-61",
+        "square-53"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-61",
+        "square-42"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-12",
+        "square-24"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-12",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-12",
+        "square-31"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-22",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-22",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-22",
+        "square-14"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-22",
+        "square-41"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-32",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-32",
+        "square-53"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-32",
+        "square-24"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-32",
+        "square-13"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-32",
+        "square-51"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-32",
+        "square-11"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-42",
+        "square-54"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-42",
+        "square-63"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-42",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-42",
+        "square-23"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-42",
+        "square-61"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-42",
+        "square-21"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-52",
+        "square-64"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-52",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-52",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-52",
+        "square-31"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-62",
+        "square-54"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-62",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-62",
+        "square-41"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-13",
+        "square-25"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-13",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-13",
+        "square-21"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-13",
+        "square-32"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-23",
+        "square-35"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-23",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-23",
+        "square-15"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-23",
+        "square-31"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-23",
+        "square-42"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-23",
+        "square-11"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-45"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-54"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-25"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-14"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-41"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-52"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-21"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-33",
+        "square-12"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-55"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-64"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-35"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-24"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-51"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-62"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-31"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-43",
+        "square-22"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-53",
+        "square-65"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-53",
+        "square-45"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-53",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-53",
+        "square-61"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-53",
+        "square-41"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-53",
+        "square-32"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-63",
+        "square-55"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-63",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-63",
+        "square-51"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-63",
+        "square-42"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-14",
+        "square-26"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-14",
+        "square-35"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-14",
+        "square-22"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-14",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-24",
+        "square-36"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-24",
+        "square-45"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-24",
+        "square-16"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-24",
+        "square-32"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-24",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-24",
+        "square-12"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-46"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-55"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-26"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-15"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-42"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-53"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-22"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-34",
+        "square-13"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-56"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-65"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-36"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-25"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-52"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-63"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-32"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-44",
+        "square-23"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-54",
+        "square-66"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-54",
+        "square-46"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-54",
+        "square-35"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-54",
+        "square-62"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-54",
+        "square-42"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-54",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-64",
+        "square-56"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-64",
+        "square-45"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-64",
+        "square-52"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-64",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-15",
+        "square-36"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-15",
+        "square-23"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-15",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-25",
+        "square-46"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-25",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-25",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-25",
+        "square-13"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-35",
+        "square-56"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-35",
+        "square-16"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-35",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-35",
+        "square-54"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-35",
+        "square-23"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-35",
+        "square-14"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-45",
+        "square-66"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-45",
+        "square-26"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-45",
+        "square-53"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-45",
+        "square-64"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-45",
+        "square-33"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-45",
+        "square-24"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-55",
+        "square-36"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-55",
+        "square-63"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-55",
+        "square-43"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-55",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-65",
+        "square-46"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-65",
+        "square-53"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-65",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-16",
+        "square-24"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-16",
+        "square-35"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-26",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-26",
+        "square-45"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-26",
+        "square-14"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-36",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-36",
+        "square-55"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-36",
+        "square-24"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-36",
+        "square-15"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-46",
+        "square-54"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-46",
+        "square-65"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-46",
+        "square-34"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-46",
+        "square-25"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-56",
+        "square-64"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-56",
+        "square-44"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-56",
+        "square-35"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-66",
+        "square-54"
+      ]
+    ],
+    [
+      "knight-move",
+      [
+        "square-66",
+        "square-45"
+      ]
+    ],
+    [
+      "at",
+      [
+        "knight",
+        "square-23"
+      ]
+    ],
+    [
+      "untried",
+      [
+        "square-23",
+        "square-35"
+      ]
+    ],
+    [
+      "untried",
+      [
+        "square-23",
+        "square-44"
+      ]
+    ],
+    [
+      "untried",
+      [
+        "square-23",
+        "square-15"
+      ]
+    ],
+    [
+      "untried",
+      [
+        "square-23",
+        "square-31"
+      ]
+    ],
+    [
+      "untried",
+      [
+        "square-23",
+        "square-42"
+      ]
+    ],
+    [
+      "untried",
+      [
+        "square-23",
+        "square-11"
+      ]
+    ]
+  ],
+  "maintained": [],
+  "sums": [],
+  "ops": [
+    {
+      "name": "move",
+      "params": [
+        [
+          "n",
+          "knight"
+        ],
+        [
+          "q",
+          "square"
+        ],
+        [
+          "t",
+          "square"
+        ]
+      ],
+      "stmts": [
+        1,
+        2,
+        4
+      ],
+      "pre": [
+        {
+          "rel": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "rel": "untried",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        },
+        {
+          "has": "t",
+          "prop": "visited",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "change": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ],
+          "pos": 2,
+          "to": {
+            "var": "t"
+          }
+        },
+        {
+          "del": "untried",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        },
+        {
+          "add": "prev",
+          "args": [
+            {
+              "var": "t"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "update": "t",
+          "prop": "visited",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "update": "n",
+          "prop": "steps",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "steps"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "moves",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "moves"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "each": [
+            {
+              "rel": "knight-move",
+              "args": [
+                {
+                  "var": "t"
+                },
+                {
+                  "var": "u"
+                }
+              ]
+            }
+          ],
+          "eff": {
+            "add": "untried",
+            "args": [
+              {
+                "var": "t"
+              },
+              {
+                "var": "u"
+              }
+            ]
+          }
+        }
+      ],
+      "report": []
+    },
+    {
+      "name": "back-up",
+      "params": [
+        [
+          "n",
+          "knight"
+        ],
+        [
+          "q",
+          "square"
+        ],
+        [
+          "b",
+          "square"
+        ]
+      ],
+      "stmts": [
+        4,
+        5
+      ],
+      "pre": [
+        {
+          "rel": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "rel": "prev",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "b"
+            }
+          ]
+        },
+        {
+          "rel": "stuck",
+          "args": [
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "steps",
+          "cmp": "lt",
+          "rhs": {
+            "prop": [
+              "n",
+              "size"
+            ]
+          }
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "change": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ],
+          "pos": 2,
+          "to": {
+            "var": "b"
+          }
+        },
+        {
+          "update": "q",
+          "prop": "visited",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "del": "prev",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "b"
+            }
+          ]
+        },
+        {
+          "each": [
+            {
+              "rel": "untried",
+              "args": [
+                {
+                  "var": "q"
+                },
+                {
+                  "var": "u"
+                }
+              ]
+            }
+          ],
+          "eff": {
+            "del": "untried",
+            "args": [
+              {
+                "var": "q"
+              },
+              {
+                "var": "u"
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "steps",
+          "rhs": {
+            "minus": [
+              {
+                "prop": [
+                  "n",
+                  "steps"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "moves",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "moves"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "report": []
+    },
+    {
+      "name": "back-up-after-tour",
+      "params": [
+        [
+          "n",
+          "knight"
+        ],
+        [
+          "q",
+          "square"
+        ],
+        [
+          "b",
+          "square"
+        ]
+      ],
+      "stmts": [
+        4,
+        5
+      ],
+      "pre": [
+        {
+          "rel": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "rel": "prev",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "b"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "recorded",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "change": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ],
+          "pos": 2,
+          "to": {
+            "var": "b"
+          }
+        },
+        {
+          "update": "q",
+          "prop": "visited",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "del": "prev",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "b"
+            }
+          ]
+        },
+        {
+          "each": [
+            {
+              "rel": "untried",
+              "args": [
+                {
+                  "var": "q"
+                },
+                {
+                  "var": "u"
+                }
+              ]
+            }
+          ],
+          "eff": {
+            "del": "untried",
+            "args": [
+              {
+                "var": "q"
+              },
+              {
+                "var": "u"
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "steps",
+          "rhs": {
+            "minus": [
+              {
+                "prop": [
+                  "n",
+                  "steps"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "moves",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "moves"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "recorded",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "report": []
+    },
+    {
+      "name": "record-closed-tour",
+      "params": [
+        [
+          "n",
+          "knight"
+        ],
+        [
+          "q",
+          "square"
+        ],
+        [
+          "z",
+          "square"
+        ]
+      ],
+      "stmts": [
+        2,
+        4
+      ],
+      "pre": [
+        {
+          "rel": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "steps",
+          "cmp": "eq",
+          "rhs": {
+            "prop": [
+              "n",
+              "size"
+            ]
+          }
+        },
+        {
+          "has": "n",
+          "prop": "recorded",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "has": "z",
+          "prop": "start",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "rel": "knight-move",
+          "args": [
+            {
+              "var": "q"
+            },
+            {
+              "var": "z"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "n",
+          "prop": "tours",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "tours"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "closed",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "closed"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "recorded",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": []
+    },
+    {
+      "name": "record-open-tour",
+      "params": [
+        [
+          "n",
+          "knight"
+        ],
+        [
+          "q",
+          "square"
+        ]
+      ],
+      "stmts": [
+        2,
+        4
+      ],
+      "pre": [
+        {
+          "rel": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "steps",
+          "cmp": "eq",
+          "rhs": {
+            "prop": [
+              "n",
+              "size"
+            ]
+          }
+        },
+        {
+          "has": "n",
+          "prop": "recorded",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "rel": "open-end",
+          "args": [
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "n",
+          "prop": "tours",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "n",
+                  "tours"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "n",
+          "prop": "recorded",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": []
+    },
+    {
+      "name": "finish-closed-tours",
+      "params": [
+        [
+          "n",
+          "knight"
+        ]
+      ],
+      "stmts": [
+        5
+      ],
+      "pre": [
+        {
+          "has": "n",
+          "prop": "closed",
+          "cmp": "ge",
+          "rhs": {
+            "val": {
+              "int": 100
+            }
+          }
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "n",
+          "prop": "finished",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Stopped after 100 closed tours: "
+        },
+        {
+          "prop": [
+            "n",
+            "tours"
+          ]
+        },
+        {
+          "text": " tours, "
+        },
+        {
+          "prop": [
+            "n",
+            "closed"
+          ]
+        },
+        {
+          "text": " closed, "
+        },
+        {
+          "prop": [
+            "n",
+            "moves"
+          ]
+        },
+        {
+          "text": " moves"
+        }
+      ]
+    },
+    {
+      "name": "finish-moves",
+      "params": [
+        [
+          "n",
+          "knight"
+        ]
+      ],
+      "stmts": [
+        5
+      ],
+      "pre": [
+        {
+          "has": "n",
+          "prop": "moves",
+          "cmp": "ge",
+          "rhs": {
+            "val": {
+              "int": 30000
+            }
+          }
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "n",
+          "prop": "finished",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Stopped after 30,000 moves: "
+        },
+        {
+          "prop": [
+            "n",
+            "tours"
+          ]
+        },
+        {
+          "text": " tours, "
+        },
+        {
+          "prop": [
+            "n",
+            "closed"
+          ]
+        },
+        {
+          "text": " closed"
+        }
+      ]
+    },
+    {
+      "name": "finish-exhausted",
+      "params": [
+        [
+          "n",
+          "knight"
+        ],
+        [
+          "q",
+          "square"
+        ]
+      ],
+      "stmts": [
+        5
+      ],
+      "pre": [
+        {
+          "rel": "at",
+          "args": [
+            {
+              "var": "n"
+            },
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "has": "q",
+          "prop": "start",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "rel": "stuck",
+          "args": [
+            {
+              "var": "q"
+            }
+          ]
+        },
+        {
+          "has": "n",
+          "prop": "finished",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "n",
+          "prop": "finished",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Search exhausted: "
+        },
+        {
+          "prop": [
+            "n",
+            "tours"
+          ]
+        },
+        {
+          "text": " tours, "
+        },
+        {
+          "prop": [
+            "n",
+            "closed"
+          ]
+        },
+        {
+          "text": " closed, "
+        },
+        {
+          "prop": [
+            "n",
+            "moves"
+          ]
+        },
+        {
+          "text": " moves"
+        }
+      ]
+    }
+  ],
+  "goal": {
+    "ex": [
+      {
+        "obj": "n",
+        "type": "knight"
+      },
+      {
+        "has": "n",
+        "prop": "finished",
+        "cmp": "eq",
+        "rhs": {
+          "val": {
+            "int": 1
+          }
+        }
+      }
+    ]
+  },
+  "goalStmts": [
+    5
+  ],
+  "failures": [],
+  "derived": [
+    {
+      "name": "stuck",
+      "vars": [
+        "q"
+      ],
+      "defn": [
+        {
+          "obj": "q",
+          "type": "square"
+        },
+        {
+          "none": [
+            {
+              "obj": "u",
+              "type": "square"
+            },
+            {
+              "rel": "untried",
+              "args": [
+                {
+                  "var": "q"
+                },
+                {
+                  "var": "u"
+                }
+              ]
+            },
+            {
+              "has": "u",
+              "prop": "visited",
+              "cmp": "eq",
+              "rhs": {
+                "val": {
+                  "int": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "stmts": [
+        4
+      ]
+    },
+    {
+      "name": "open-end",
+      "vars": [
+        "q"
+      ],
+      "defn": [
+        {
+          "obj": "q",
+          "type": "square"
+        },
+        {
+          "none": [
+            {
+              "obj": "z",
+              "type": "square"
+            },
+            {
+              "rel": "knight-move",
+              "args": [
+                {
+                  "var": "q"
+                },
+                {
+                  "var": "z"
+                }
+              ]
+            },
+            {
+              "has": "z",
+              "prop": "start",
+              "cmp": "eq",
+              "rhs": {
+                "val": {
+                  "int": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "stmts": [
+        4
+      ]
+    }
+  ],
+  "slotOrder": false,
+  "indifferent": true,
+  "priority": [
+    [
+      "finish-closed-tours",
+      "finish-moves",
+      "finish-exhausted"
+    ],
+    [
+      "record-closed-tour",
+      "record-open-tour"
+    ],
+    [
+      "back-up",
+      "back-up-after-tour"
+    ],
+    [
+      "move"
+    ]
+  ]
+}

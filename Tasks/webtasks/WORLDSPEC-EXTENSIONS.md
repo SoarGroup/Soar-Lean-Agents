@@ -55,3 +55,13 @@ No search can answer "no covering exists" in practice. Option: a Lean theorem by
 1. Knowledge and announcements (3): done.
 2. The colouring proof for mutilated-checkerboard (4).
 3. Hidden state (1, 2): skipped until an environment is in scope.
+
+## Added 30 November 2026 (Soar - To-do row 35, the task families from English)
+
+| Extension | Spec fields | Generated rules | First used by |
+|---|---|---|---|
+| Reinforcement learning | `rewards=[dict(name, cond, value, stmts)]`, `rl=True` | reward elaborations on the reward link; task operators indifferent; one RL rule per operator and argument choice (not a template); `rl --set learning on`, epsilon-greedy | Families/left-right/english |
+| Opponent | an operator with `player='opponent'` | input copy rules (`^turn`, `^opponent-moves`, `^opponent-move`); the opponent's effects applied when reported; the agent's proposals gated on its turn; task object `^opponent-moves-applied` | Families/tictactoe/english (run with `Families/english-tools/wsgame.py`) |
+| Choice without look-ahead | `indifferent=True`, `priority=[[names], ...]` | task operators indifferent; better preferences between priority groups | Families/knights/english |
+
+Both paths (worldgen/spec_backend.py and WorldSpec/Compile.lean) implement each extension; details in the SoarLean README (LeanBuild).

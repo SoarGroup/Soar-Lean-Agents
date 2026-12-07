@@ -1,29 +1,146 @@
-## remove-destroyed-object.soar -- thor-soar: 1 proposal, 1 compare, 3 applications.
+## remove-destroyed-object.soar -- thor-soar: 4 proposals, 2 compares, 7 applications.
 
 ## Propose remove-destroyed-object.
-## If an egg is broken or a potato is sliced for example
+## If an egg is broken or a potato is sliced for example. One operator for each object made from the destroyed one
+## (v2.50, 3 Dec 2026); it carries the new handle and class for the re-grounding rules below.
 sp {thor-soar*propose*remove-destroyed-object
-    :default
-   (state <s> ^superstate nil
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^io.input-link.objects <io-objects>
               ^scene.objects.object <object>)
    (<object> ^derived-from-input <dfi>
              ^object-handle <object-handle>)
   -(<io-objects> ^object <dfi>)
-   (<io-objects> ^object.origin-object-handle <object-handle>)
+   (<io-objects> ^object <new-io>)
+   (<new-io> ^origin-object-handle <object-handle>
+             ^object-handle <new-handle>
+             ^category <new-class>)
 -->
    (<s> ^operator <op> + =)
    (<op> ^name remove-destroyed-object
          ^task-operator false
-         ^argument1 <object>)
+         ^argument1 <object>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+}
+
+## Propose remove-destroyed-object for an object destroyed out of sight (v2.50, 6 Dec 2026, JL). The proposal above
+## needs the new object on the input-link; an egg broken in a closed microwave with the view frustum on never appears
+## there. finish-broken-egg puts the new object in the scene with ^origin-object-handle; once the destroyed object is
+## gone from the world, the desireds that still name it are re-grounded by the application rules below. argument1
+## carries only the destroyed object's handle (the object itself is already removed).
+sp {thor-soar*propose*remove-destroyed-object*out-of-sight*desired-object
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^scene.objects.object <new-object>
+              ^desireds.desireds-list.desired.<< object holding-object >>.object-handle <object-handle>)
+   (<new-object> ^origin-object-handle <object-handle>
+                 ^object-handle <new-handle>
+                 ^class <new-class>)
+  -(<s> ^world.objects.object.object-handle <object-handle>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name remove-destroyed-object
+         ^task-operator false
+         ^argument1 <destroyed>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+   (<destroyed> ^object-handle <object-handle>)
+}
+
+sp {thor-soar*propose*remove-destroyed-object*out-of-sight*desired-relation
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^scene.objects.object <new-object>
+              ^desireds.desireds-list.desired.<< in on >>.<< argument1 argument2 >>.object-handle <object-handle>)
+   (<new-object> ^origin-object-handle <object-handle>
+                 ^object-handle <new-handle>
+                 ^class <new-class>)
+  -(<s> ^world.objects.object.object-handle <object-handle>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name remove-destroyed-object
+         ^task-operator false
+         ^argument1 <destroyed>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+   (<destroyed> ^object-handle <object-handle>)
+}
+
+sp {thor-soar*propose*remove-destroyed-object*out-of-sight*world-context
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^scene.objects.object <new-object>
+              ^desireds.world-context.objects.object.object-handle <object-handle>)
+   (<new-object> ^origin-object-handle <object-handle>
+                 ^object-handle <new-handle>
+                 ^class <new-class>)
+  -(<s> ^world.objects.object.object-handle <object-handle>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name remove-destroyed-object
+         ^task-operator false
+         ^argument1 <destroyed>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+   (<destroyed> ^object-handle <object-handle>)
+}
+
+## Re-ground on destruction (v2.50, 3 Dec 2026). The desireds that named the destroyed object now name one of the
+## objects made from it (one remove-destroyed-object is proposed for each; they are indifferent).
+sp {thor-soar*apply*remove-destroyed-object*reground*desired-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^desireds.desireds-list.desired.<< object holding-object >> <d-object>)   # every phase
+   (<op> ^name remove-destroyed-object
+         ^argument1.object-handle <object-handle>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+   (<d-object> ^object-handle <object-handle>)
+-->
+   (<d-object> ^object-handle <object-handle> -
+                              <new-handle>)
+}
+
+## Apply remove-destroyed-object -> the arguments of desired in and on relations name the new object.
+sp {thor-soar*apply*remove-destroyed-object*reground*desired-relation
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^desireds.desireds-list.desired.<< in on >>.<< argument1 argument2 >> <d-object>)   # every phase
+   (<op> ^name remove-destroyed-object
+         ^argument1.object-handle <object-handle>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+   (<d-object> ^object-handle <object-handle>)
+-->
+   (<d-object> ^object-handle <object-handle> -
+                              <new-handle>)
+}
+
+## Apply remove-destroyed-object -> the world-context object takes the new handle and class.
+sp {thor-soar*apply*remove-destroyed-object*reground*world-context
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^desireds.world-context.objects.object <c-object>)
+   (<op> ^name remove-destroyed-object
+         ^argument1.object-handle <object-handle>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
+   (<c-object> ^object-handle <object-handle>
+               ^class <old-class>)
+-->
+   (<c-object> ^object-handle <object-handle> -
+                              <new-handle>
+               ^class <old-class> -
+                      <new-class>)
 }
 
 ## Preference for prefer remove-destroyed-object over task-operator.
 ## Operators
 ## Prefer remove-destroyed-object over task operators
-sp {thor-soar*prefer*remove-destroyed-object*over*task-operator
-    :default
-   (state <s> ^operator <operator1> +
+sp {thor-soar*compare*prefer*remove-destroyed-object*over*task-operator
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator1> +
               ^operator <operator2> +)
    (<operator1> ^name remove-destroyed-object)
    (<operator2> ^task-handle <task-handle>)
@@ -31,10 +148,23 @@ sp {thor-soar*prefer*remove-destroyed-object*over*task-operator
    (<s> ^operator <operator1> > <operator2>)
 }
 
+## Preference: remove-destroyed-object before any task operator and before find-object (object-world's find-object
+## has no ^task-operator) (v2.50, 6 Dec 2026, JL). Otherwise, with the egg destroyed out of sight, it tied with
+## find-object for the destroyed handle and the look-ahead chose find-object.
+sp {thor-soar*compare*prefer*remove-destroyed-object*over*task-operator*task
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator1> +
+              ^operator <operator2> +)
+   (<operator1> ^name remove-destroyed-object)
+   (<operator2> ^{ << task-operator name >> <a> } << true find-object >>)
+-->
+   (<s> ^operator <operator1> > <operator2>)
+}
+
 ## Apply remove-destroyed-object -> sets object.
-sp {apply*remove-destroyed-object*scene
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*remove-destroyed-object*scene
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^scene.objects <objects>)
    (<op> ^name remove-destroyed-object
          ^argument1 <object>)
@@ -44,9 +174,9 @@ sp {apply*remove-destroyed-object*scene
 }
 
 ## Apply remove-destroyed-object -> sets object.
-sp {apply*remove-destroyed-object*world
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*remove-destroyed-object*world
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^world.objects <objects>)
    (<op> ^name remove-destroyed-object
          ^argument1.object-handle <object-handle>)
@@ -57,10 +187,22 @@ sp {apply*remove-destroyed-object*world
 }
 
 ## Apply remove-destroyed-object -> sets failed-grounding.
-sp {apply*remove-destroyed-object*failed*find-object
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*remove-destroyed-object*failed*find-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^desireds.desired.object <object>)
+   (<op> ^name remove-destroyed-object
+         ^argument1.object-handle <object-handle>)
+   (<object> ^failed-grounding true)
+-->
+   (<object> ^failed-grounding true -)
+}
+
+## Apply remove-destroyed-object -> removes failed-grounding from a relation argument (v2.50, 4 Dec 2026, JL).
+sp {thor-soar*apply*remove-destroyed-object*failed*find-object*relation
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^desireds.desired.<< in on controlled-by stored discarded >>.<< argument1 argument2 >> <object>)
    (<op> ^name remove-destroyed-object
          ^argument1.object-handle <object-handle>)
    (<object> ^failed-grounding true)

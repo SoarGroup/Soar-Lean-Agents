@@ -55,6 +55,14 @@
       "toId": "dfb1c3d87270447f99f50164d270337a"
      },
      {
+      "name": "real",
+      "toId": "4f17d4f09e2043a2a8b088bb28a1c9f0"
+     },
+     {
+      "name": "smem",
+      "toId": "1b35f8af0b234c3fb806d6c6c29b49db"
+     },
+     {
       "name": "superstate",
       "toId": "43c9d9b3392f4713abd82e123945dde3"
      },
@@ -77,6 +85,26 @@
      {
       "name": "impasse",
       "toId": "09087cd33c325e988e956a3f71288c2b"
+     },
+     {
+      "name": "smem-query",
+      "toId": "454fc576c0e65bd6a5f22bc5eb112d98"
+     },
+     {
+      "name": "item",
+      "toId": "efb4f6748f1752e8b3b87bbe28bb3213"
+     },
+     {
+      "name": "item",
+      "toId": "8c8403bfaacf59798b359c17a141ace4"
+     },
+     {
+      "name": "smem-retrieve",
+      "toId": "f4d24c97cf8a50b9a98da80d2e95604c"
+     },
+     {
+      "name": "smem-store",
+      "toId": "cd4de09e389a57ce9574d46152bef4b2"
      }
     ]
    },
@@ -123,8 +151,36 @@
       "toId": "074e5e39711855388e0e09a83006b91b"
      },
      {
-      "name": "attribute",
-      "toId": "c554ca4c6dbb5e3f9a9b4cca563018de"
+      "name": "max-depth",
+      "toId": "085cc2fef12d53039c14ec4c7ced2192"
+     },
+     {
+      "name": "query-info",
+      "toId": "454fc576c0e65bd6a5f22bc5eb112d98"
+     },
+     {
+      "name": "recursive",
+      "toId": "aaf7377361c95b2688adc3709ce5ef23"
+     },
+     {
+      "name": "retrieval-info",
+      "toId": "2fc217af0d2357a588d548545ca67f52"
+     },
+     {
+      "name": "root-id",
+      "toId": "b025d2d73aff510ab76039d018716c92"
+     },
+     {
+      "name": "store-info",
+      "toId": "8eb0002ccf6d579789aea10f37d3f8bb"
+     },
+     {
+      "name": "store-new",
+      "toId": "c5e959e8a80e565186527dfeeb0361b7"
+     },
+     {
+      "name": "to-store",
+      "toId": "36fbcefbe6d7589b89f370e5a258c6ff"
      }
     ]
    },
@@ -136,7 +192,6 @@
      "anchor-info-existing-object",
      "anchor-info-no-existing-object-lookahead",
      "anchor-infor-existing-object-fail-internal",
-     "anchor-object-class",
      "anchor-relation-class",
      "anchor-smem-in-retrieve",
      "anchor-smem-look-at",
@@ -156,7 +211,6 @@
      "dirty-object",
      "discard",
      "drive",
-     "egg-cooked-microwave-plated",
      "empty-object",
      "evaluate-operator",
      "exceed-depth",
@@ -201,7 +255,6 @@
      "put-on",
      "remove-destroyed-object",
      "remove-object",
-     "remove-unanchored-object-visible",
      "report-task-complete",
      "scan-room",
      "scene-creation",
@@ -219,7 +272,6 @@
      "turn",
      "turn-off",
      "turn-on",
-     "turn-on-microwave",
      "update-scene-smem-object-visible",
      "visit-all-objects",
      "wait",
@@ -236,8 +288,232 @@
     ]
    },
    {
-    "id": "c554ca4c6dbb5e3f9a9b4cca563018de",
+    "id": "085cc2fef12d53039c14ec4c7ced2192",
+    "type": "ENUMERATION",
+    "choices": [
+     "nil"
+    ]
+   },
+   {
+    "id": "454fc576c0e65bd6a5f22bc5eb112d98",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "copy-destination",
+      "toId": "c09feb3b702b540c925afa2ff65f9505"
+     },
+     {
+      "name": "copy-name",
+      "toId": "7f27495faf435b95bccc1dba9e95e542"
+     },
+     {
+      "name": "cue",
+      "toId": "4d4a17d938645bbfac2d14a52f90a619"
+     },
+     {
+      "name": "depth",
+      "toId": "39c4c77a144157f5bccfdef0b59e3454"
+     },
+     {
+      "name": "result",
+      "toId": "157984e2172252298be27b0f34edf5b9"
+     },
+     {
+      "name": "retrieve-all-matches",
+      "toId": "2ca2c5962e2956a08afbf24bfb19c103"
+     },
+     {
+      "name": "retrieved",
+      "toId": "3af128b98edd51769057646af505c35f"
+     },
+     {
+      "name": "retrieved-count",
+      "toId": "5b11a3063a14598ca8811291d2b376c3"
+     },
+     {
+      "name": "neg-query",
+      "toId": "39c4c77a144157f5bccfdef0b59e3454"
+     },
+     {
+      "name": "prohibit",
+      "toId": "39c4c77a144157f5bccfdef0b59e3454"
+     }
+    ]
+   },
+   {
+    "id": "c09feb3b702b540c925afa2ff65f9505",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "7f27495faf435b95bccc1dba9e95e542",
     "type": "STRING"
+   },
+   {
+    "id": "4d4a17d938645bbfac2d14a52f90a619",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "39c4c77a144157f5bccfdef0b59e3454",
+    "type": "INTEGER"
+   },
+   {
+    "id": "157984e2172252298be27b0f34edf5b9",
+    "type": "ENUMERATION",
+    "choices": [
+     "failure",
+     "success"
+    ]
+   },
+   {
+    "id": "2ca2c5962e2956a08afbf24bfb19c103",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
+    "id": "3af128b98edd51769057646af505c35f",
+    "type": "STRING"
+   },
+   {
+    "id": "5b11a3063a14598ca8811291d2b376c3",
+    "type": "INTEGER"
+   },
+   {
+    "id": "aaf7377361c95b2688adc3709ce5ef23",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
+    "id": "2fc217af0d2357a588d548545ca67f52",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "copy-destination",
+      "toId": "c5a175f7c8645981a4338521379e847c"
+     },
+     {
+      "name": "copy-name",
+      "toId": "0b4a7bd2d2bb5701a80c17feda8b8546"
+     },
+     {
+      "name": "depth",
+      "toId": "4a2e6b1ddaed5875a6e2f6e076c40210"
+     },
+     {
+      "name": "identifier",
+      "toId": "89aa2f92269257ff98338c48a93628a9"
+     },
+     {
+      "name": "identifier",
+      "toId": "cca1a072420d5e809ee4c9c868d7806d"
+     },
+     {
+      "name": "result",
+      "toId": "4c50b7c19a4c5c828afded034c7d7053"
+     },
+     {
+      "name": "result",
+      "toId": "701cff814e3f593d80f9564cc6296791"
+     },
+     {
+      "name": "retrieved",
+      "toId": "73529101dea7513da6b7a77bcbf8b074"
+     }
+    ]
+   },
+   {
+    "id": "c5a175f7c8645981a4338521379e847c",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "0b4a7bd2d2bb5701a80c17feda8b8546",
+    "type": "STRING"
+   },
+   {
+    "id": "4a2e6b1ddaed5875a6e2f6e076c40210",
+    "type": "STRING"
+   },
+   {
+    "id": "89aa2f92269257ff98338c48a93628a9",
+    "type": "STRING"
+   },
+   {
+    "id": "cca1a072420d5e809ee4c9c868d7806d",
+    "type": "STRING"
+   },
+   {
+    "id": "4c50b7c19a4c5c828afded034c7d7053",
+    "type": "INTEGER"
+   },
+   {
+    "id": "701cff814e3f593d80f9564cc6296791",
+    "type": "ENUMERATION",
+    "choices": [
+     "failure",
+     "success"
+    ]
+   },
+   {
+    "id": "73529101dea7513da6b7a77bcbf8b074",
+    "type": "STRING"
+   },
+   {
+    "id": "b025d2d73aff510ab76039d018716c92",
+    "type": "STRING"
+   },
+   {
+    "id": "8eb0002ccf6d579789aea10f37d3f8bb",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "max-depth",
+      "toId": "085cc2fef12d53039c14ec4c7ced2192"
+     },
+     {
+      "name": "recursive",
+      "toId": "aaf7377361c95b2688adc3709ce5ef23"
+     },
+     {
+      "name": "result",
+      "toId": "970e228f0f9753e8b6dcd0c6bcd1899e"
+     },
+     {
+      "name": "store",
+      "toId": "b025d2d73aff510ab76039d018716c92"
+     },
+     {
+      "name": "store-new",
+      "toId": "c5e959e8a80e565186527dfeeb0361b7"
+     }
+    ]
+   },
+   {
+    "id": "970e228f0f9753e8b6dcd0c6bcd1899e",
+    "type": "ENUMERATION",
+    "choices": [
+     "success"
+    ]
+   },
+   {
+    "id": "c5e959e8a80e565186527dfeeb0361b7",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
+    "id": "36fbcefbe6d7589b89f370e5a258c6ff",
+    "type": "SOAR_ID",
+    "outEdges": []
    },
    {
     "id": "31f357dedaf74b4493bb69f39c1a40b6",
@@ -276,7 +552,16 @@
    {
     "id": "59e69c99d32d4542a7ccd60c2b877eb6",
     "type": "SOAR_ID",
-    "outEdges": []
+    "outEdges": [
+     {
+      "name": "name",
+      "toId": "08880d74b49e5cb1b91edb41114d40ee"
+     }
+    ]
+   },
+   {
+    "id": "08880d74b49e5cb1b91edb41114d40ee",
+    "type": "STRING"
    },
    {
     "id": "5fab42ae48b84ca2895e16368c5bca95",
@@ -354,6 +639,131 @@
     "type": "ENUMERATION"
    },
    {
+    "choices": [
+     "false",
+     "true"
+    ],
+    "id": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+    "type": "ENUMERATION"
+   },
+   {
+    "id": "1b35f8af0b234c3fb806d6c6c29b49db",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "command",
+      "toId": "8471b39c73a644e8b1d911b17a45e849"
+     },
+     {
+      "name": "result",
+      "toId": "8339f73cb49f457d98021869bff2398b"
+     }
+    ]
+   },
+   {
+    "id": "8471b39c73a644e8b1d911b17a45e849",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "query",
+      "toId": "6d53de88f5ee4fa3a8f5990d5daba19b"
+     },
+     {
+      "name": "retrieve",
+      "toId": "01d8326181514fada460e74e4829e818"
+     },
+     {
+      "name": "store",
+      "toId": "2b8b28e0527e428ab22de936f89a87b3"
+     },
+     {
+      "name": "prohibit",
+      "toId": "3f4464ea076f5d53a59616964e0b426e"
+     },
+     {
+      "name": "store-new",
+      "toId": "103a466c0c1957d48f0ced94ce652483"
+     }
+    ]
+   },
+   {
+    "id": "6d53de88f5ee4fa3a8f5990d5daba19b",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "01d8326181514fada460e74e4829e818",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "2b8b28e0527e428ab22de936f89a87b3",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "3f4464ea076f5d53a59616964e0b426e",
+    "type": "STRING"
+   },
+   {
+    "id": "103a466c0c1957d48f0ced94ce652483",
+    "type": "STRING"
+   },
+   {
+    "id": "8339f73cb49f457d98021869bff2398b",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "failure",
+      "toId": "dd5b16d940764751b251b0ab33aa1b94"
+     },
+     {
+      "name": "success",
+      "toId": "48d278f5288743b8ad297ec0a4ed6b03"
+     },
+     {
+      "name": "bad-cmd",
+      "toId": "6cf2455781685f7097fa0f26962f3fcd"
+     },
+     {
+      "name": "retrieved",
+      "toId": "73529101dea7513da6b7a77bcbf8b074"
+     }
+    ]
+   },
+   {
+    "id": "dd5b16d940764751b251b0ab33aa1b94",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "48d278f5288743b8ad297ec0a4ed6b03",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "6cf2455781685f7097fa0f26962f3fcd",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "query",
+      "toId": "f8a5cd294bd45b219fe23e2283a3b6e6"
+     },
+     {
+      "name": "retrieve",
+      "toId": "18965c4333bc53459cb717b62e9e4196"
+     }
+    ]
+   },
+   {
+    "id": "f8a5cd294bd45b219fe23e2283a3b6e6",
+    "type": "STRING"
+   },
+   {
+    "id": "18965c4333bc53459cb717b62e9e4196",
+    "type": "STRING"
+   },
+   {
     "id": "43c9d9b3392f4713abd82e123945dde3",
     "type": "SOAR_ID",
     "outEdges": [
@@ -396,6 +806,10 @@
      {
       "name": "top-state",
       "toId": "aeead0a5f3bc4045ad66c8786191635e"
+     },
+     {
+      "name": "item",
+      "toId": "8c8403bfaacf59798b359c17a141ace4"
      }
     ]
    },
@@ -417,8 +831,78 @@
     "id": "09087cd33c325e988e956a3f71288c2b",
     "type": "ENUMERATION",
     "choices": [
-     "no-change"
+     "constraint-failure",
+     "no-change",
+     "tie"
     ]
+   },
+   {
+    "id": "8c8403bfaacf59798b359c17a141ace4",
+    "type": "STRING"
+   },
+   {
+    "id": "efb4f6748f1752e8b3b87bbe28bb3213",
+    "type": "STRING"
+   },
+   {
+    "id": "f4d24c97cf8a50b9a98da80d2e95604c",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "identifier",
+      "toId": "882e3c87cc555aa2b79f8b4f2613b044"
+     },
+     {
+      "name": "identifier",
+      "toId": "89aa2f92269257ff98338c48a93628a9"
+     },
+     {
+      "name": "result",
+      "toId": "9beb7077d5b7577ca3d936657f80deb0"
+     },
+     {
+      "name": "result",
+      "toId": "4c50b7c19a4c5c828afded034c7d7053"
+     }
+    ]
+   },
+   {
+    "id": "882e3c87cc555aa2b79f8b4f2613b044",
+    "type": "STRING"
+   },
+   {
+    "id": "9beb7077d5b7577ca3d936657f80deb0",
+    "type": "INTEGER"
+   },
+   {
+    "id": "cd4de09e389a57ce9574d46152bef4b2",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "result",
+      "toId": "058f930a5e5d521babd5e9841f1df0f0"
+     },
+     {
+      "name": "result",
+      "toId": "970e228f0f9753e8b6dcd0c6bcd1899e"
+     },
+     {
+      "name": "store",
+      "toId": "9af0a76fa9105e9baeb476cb7e11db19"
+     },
+     {
+      "name": "store",
+      "toId": "b025d2d73aff510ab76039d018716c92"
+     }
+    ]
+   },
+   {
+    "id": "058f930a5e5d521babd5e9841f1df0f0",
+    "type": "INTEGER"
+   },
+   {
+    "id": "9af0a76fa9105e9baeb476cb7e11db19",
+    "type": "STRING"
    }
   ]
  },
@@ -429,30 +913,46 @@
   "type": "OPERATOR_ROOT",
   "children": [
    {
+    "file": "_optimize-attribute.soar",
+    "id": "05dd84b2c8085b8e9a7ad53b0916cac3",
+    "name": "_optimize-attribute",
+    "type": "FILE_OPERATOR"
+   },
+   {
     "file": "_readme.soar",
     "id": "5f2d335f50ec5f09bbe52ae3036381f9",
     "name": "_readme",
     "type": "FILE_OPERATOR"
    },
    {
-    "file": "simple.soar",
-    "id": "c6c8eaf2c7c857a09221540c2a339f18",
-    "name": "simple",
+    "file": "_settings.soar",
+    "id": "8af36514fcbf5cb38b18e53bc8e62d95",
+    "name": "_settings",
     "type": "FILE_OPERATOR"
    },
    {
-    "folder": "settings",
-    "id": "db9fe242e17d5c89af721ae420d97b78",
-    "name": "settings",
-    "type": "FOLDER",
-    "children": [
-     {
-      "file": "agent-world-settings.soar",
-      "id": "35e81a768087526a9fe13318e6e1095a",
-      "name": "agent-world-settings",
-      "type": "FILE_OPERATOR"
-     }
-    ]
+    "file": "simple.soar",
+    "id": "c6c8eaf2c7c857a09221540c2a339f18",
+    "name": "simple",
+    "type": "OPERATOR"
+   },
+   {
+    "file": "smem-query.soar",
+    "id": "c28f67562d3957b2bcc006b0ea8d7cdf",
+    "name": "smem-query",
+    "type": "OPERATOR"
+   },
+   {
+    "file": "smem-retrieve.soar",
+    "id": "704ea2b192a35e80909e9aedfb92c105",
+    "name": "smem-retrieve",
+    "type": "OPERATOR"
+   },
+   {
+    "file": "smem-store.soar",
+    "id": "ff9f58ee26105939a8ca7bba5f06cb22",
+    "name": "smem-store",
+    "type": "OPERATOR"
    }
   ]
  },

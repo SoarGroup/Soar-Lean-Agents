@@ -2,18 +2,16 @@
 
 ## Propose explore-test-action-success-undo.
 sp {thor-soar*propose*explore-test-action-success-undo*put-down
-    :default
-   (state <s> ^scene <scene>
+   (state <s> ^problem-space.name thor-world
+              ^scene <scene>
               ^explore-structure.current-class.tested-action <tested-action>)
-   (<scene> ^objects.object <container-object>
+   (<scene> ^objects.countertop <container-object>
             ^holding-object <holding-object>)
    (<container-object> ^surface true
-                       ^class countertop
                        ^distance <distance>
                                  )#  ^reachable true)
-  -{(<scene> ^objects.object <object2>)
+  -{(<scene> ^objects.countertop <object2>)
     (<object2> ^surface true
-                       ^class countertop
                ^distance < <distance>)}
    (<tested-action> ^action <action>
                     ^object <holding-object>
@@ -35,8 +33,8 @@ sp {thor-soar*propose*explore-test-action-success-undo*put-down
 
 ## Propose explore-test-action-success-undo.
 sp {thor-soar*propose*explore-test-action-success-undo*clean-close
-    :default
-   (state <s> ^scene <scene>
+   (state <s> ^problem-space.name thor-world
+              ^scene <scene>
               ^explore-structure.current-class.tested-action <tested-action>)
    (<tested-action> ^action <action>
                     ^object <object>
@@ -57,7 +55,6 @@ sp {thor-soar*propose*explore-test-action-success-undo*clean-close
 
 ## Preference for explore-test-action-success-undo.
 sp {thor-soar*compare*explore-test-action-success-undo
-    :default
    (state <s> ^name thor-soar
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -68,9 +65,9 @@ sp {thor-soar*compare*explore-test-action-success-undo
 }
 
 ## Apply explore-test-action-success-undo -> sets undo-initiated.
-sp {apply*explore-test-action-success-undo*undo-initiated
-    :default
-   (state <s>^operator <op>
+sp {thor-soar*apply*explore-test-action-success-undo*undo-initiated
+   (state <s> ^problem-space.name thor-world
+             ^operator <op>
              ^explore-structure <es>)
    (<es> ^current-class.tested-action <tested-action>)
    (<op> ^name explore-test-action-success-undo
@@ -81,9 +78,9 @@ sp {apply*explore-test-action-success-undo*undo-initiated
 }
 
 ## Apply explore-test-action-success-undo -> sets need-undo-action.
-sp {apply*explore-test-action-success-undo
-    :default
-   (state <s> ^io.output-link <output>
+sp {thor-soar*apply*explore-test-action-success-undo
+   (state <s> ^problem-space.name thor-world
+              ^io.output-link <output>
               ^operator <op>
               ^explore-structure <es>)
    (<es> ^actions.action <action>
@@ -105,10 +102,10 @@ sp {apply*explore-test-action-success-undo
 }
 
 ## Apply put-down (o-support) -> sets argument1, perform-action.
-sp {apply*action-put-down-failure
+sp {thor-soar*apply*action-put-down-failure
    :o-support
-    :default
-   (state <s> ^io.output-link <output>
+   (state <s> ^problem-space.name thor-world
+              ^io.output-link <output>
               ^scene.objects.object <new-place>
               ^operator <op>)
    (<new-place> ^object-handle {<new-place-handle> <>  <old-place-handle>}

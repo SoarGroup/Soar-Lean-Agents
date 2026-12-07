@@ -2,7 +2,6 @@
 
 ## Propose clean-counters.
 sp {thor-soar*propose*clean-counters
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^desireds <desireds>)
@@ -16,8 +15,8 @@ sp {thor-soar*propose*clean-counters
 
 ## Elaborate clean-counters achieved -> sets achieved.
 sp {thor-soar*elaborate*clean-counters*achieved
-    :default
-   (state <s> ^superstate nil
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^world <world>
               ^desireds <desireds>)
    (<desireds> ^desired <clean-desired>)
@@ -35,8 +34,8 @@ sp {thor-soar*elaborate*clean-counters*achieved
 
 ## Elaborate clean-counters unachieved -> sets unachieved.
 sp {thor-soar*elaborate*clean-counters*unachieved
-    :default
-   (state <s> ^superstate nil
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^world <world>
               ^desireds <desireds>)
    (<desireds> ^desired <clean-desired>)
@@ -54,8 +53,8 @@ sp {thor-soar*elaborate*clean-counters*unachieved
 
 ## Elaborate clean-counters attend -> sets attend.
 sp {thor-soar*elaborate*clean-counters*attend
-    :default
-   (state <s> ^superstate nil
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^desireds.desired.clean-counters true
               ^attends <attends>
               ^scene <scene>)

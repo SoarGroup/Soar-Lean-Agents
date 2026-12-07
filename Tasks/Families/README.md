@@ -121,11 +121,57 @@ than one desired (as wg.py does): 23 files in 21 variants change. The knights-8 
 regenerated whole. Results (18 changed variants run; mac, mac-rl and blocks-world-hrl-3level are skipped in routine runs;
 seeds 1-3, chunk never 1 episode, chunk only 2 episodes, cap 3,000, mac-look-ahead 80,000): decisions identical in every run.
 
-## 30 November 2026: families-world-lean-2026-11-30.zip (library v2.49 release)
-The release zip is the 29 November candidate as updated on 30 November (one desired per tile in the eight puzzles, the
-^desired hint, the knights-8 hand edit kept) with no further change. Release evaluation (sweep r17, own settings never,
-only and always; caps.json of 29 Nov): 188 variant-settings run, 16 held out by `skip_settings` (blocks-world-epmem,
-blocks-world-hrl-3level, fifteen-puzzle, mac and mac-rl in every setting; blocks-world-hrl with chunk always); 1,014 of
-1,014 episodes succeed (r15 of 29 Nov: 1,014 of 1,029, the 15 failures being mac-rl, now held out). English families:
-24 family-settings run (missionaries-cannibals held out), 120 of 120 episodes. Results:
-`../Results on library v2.49 (30 Nov 2026).xlsx`.
+## 30 November 2026: the remaining families from English (Soar - To-do row 35)
+
+Five more English agents under `<family>/english/<task>/`, written from `human-description.md` through WorldSpec (READMEs in each folder):
+arithmetic (one addition and one subtraction problem; solves every seed in every setting), left-right (WorldSpec rl; learns to go
+right), tictactoe (WorldSpec opponent; run with `english-tools/wsgame.py`), knights (WorldSpec indifferent and priority: depth-first
+search with backup on the board; runs to the 30,000-move stop with 0 tours, since the English gives no move order) and kenken (a test
+case that does not solve: To-do row 50, strategy conventions). `english-tools/list-english.txt` adds arithmetic, left-right and knights;
+`caps-english.json` gives knights 120,000 decisions and left-right 10 episodes. With these, all 14 families have an English agent;
+missionaries-cannibals (English) solves with chunk never (about 110 s) and not within 30 min with learning.
+
+## 4 December 2026: blocks-world-operator-subgoaling-relevant, clearing move (families-world-lean-2026-12-04.zip, library v2.50)
+
+On library v2.50 this variant failed with chunk always in 4 of 10 seeds (seeds 3-12; second episode at the 3,000 cap).
+The preconditions of move-block B to C are "B clear" and "C clear"; the clearing move put A on C, which clears B and
+covers C. Until v2.50 the achieved marks of operator desireds were o-supported, so "C clear" stayed achieved and B was
+put on C with A still on it (A and B both on C): the r17 success rested on an illegal state. On v2.50 the marks are
+i-supported, so the substate goes on moving A until both are clear, and with chunk always the undoing moves are learned
+as top-state apply chunks that fire alternately (A to B, A to C) without end. A goal interaction of the Sussman kind,
+between the two preconditions of one operator.
+
+Fix (JL, 4 Dec 2026): blocks-world*propose*move-block*clearing does not move a block onto an object that a desired of
+the state needs clear (Family/Families/BlocksWorld.lean, SoarLean candidate of 4 Dec 2026; familygen regenerates the
+other twelve blocks-world variants unchanged). Only move-block.soar of this variant differs from
+families-world-lean-2026-11-30.zip. Results on v2.50, seeds 1-12: chunk never 8 decisions, chunk only 8 and 8, chunk
+always 8 and 6 (2 chunks), every seed; the r17 figures.
+
+
+## 5 December 2026: families-world-lean-2026-12-05.zip (problem spaces of operator-implementation substates)
+
+Library v2.50 no longer creates the problem space of an operator-implementation substate
+(agent-world*elaborate*operator-implementation-substate*super-operator-problem-space removed; World-Conventions L7-008,
+L9-022): the task does. familygen (SoarLean candidate of 4 Dec 2026, `substateSpaces` in Family/Task.lean) writes a
+rule `<task>*elaborate*problem-space*<operator>` for each operator whose space the variant's rules test, under the
+conditions of the removed library rule. 17 variants get 41 rules, in their elaborations.soar: the 8 arithmetic
+variants, blocks-world-hierarchical, -hierarchical-lookahead, -hrl, -hrl-3level, count-add-smem, count-in-substate,
+pyramid-hierarchical, water-jug-hierarchy and -chunk; every other file equals families-world-lean-2026-12-04.zip.
+Families batch (204 jobs, chunk never, only and always, seeds 1-3) on the library without the rule: every run
+succeeds, with the results, decisions and chunks of the 4 Dec baseline (blocks-world-operator-subgoaling-relevant
+differs only by its own fix of 4 Dec); 31 seed runs fire 1 to 10 rules fewer. The variants of
+families-world-lean-2026-12-04.zip and earlier need the library rule: they do not halt on the new library where a
+substate's operators test its space.
+
+With library goal checking turned on (WS_LIBRARY_ACHIEVEMENT=1; off by default), blocks-world-hierarchical-lookahead
+now declares its goals on the move-block space and runs as with the option off. The remaining differences with the
+option on: water-jug-hierarchy and -chunk (episode 2 only; tie order, not behavior: over seeds 1-100 not significantly
+different, Mann-Whitney p = 0.36), mac-look-ahead and mac-look-ahead-numeric (also tie order: the same five tied
+moves are proposed in a different order; over 50 seeds, chunk only, every run succeeds with the same plan lengths,
+p = 0.50 and 0.91 for episode 1; mac-look-ahead without chunking, 12 seeds, p = 0.34).
+
+Later on 5 December (JL, 14:24): familygen's library goal checking is on by default, and
+families-world-lean-2026-12-05.zip is regenerated with it (WS_LIBRARY_ACHIEVEMENT=0 gives the variants without it).
+Each variant has two rules fewer (four where it had both state kinds); its problem-space rules declare the property and
+relation names its desireds use. These are the variants of the families batch run with the option on (204 jobs, every
+run succeeds; the differences from the option off are the tie-order cases above).

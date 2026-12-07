@@ -1,9 +1,8 @@
-## close-container.soar -- thor-soar: 4 proposals, 10 compares, 4 applications.
+## close-container.soar -- thor-soar: 5 proposals, 10 compares, 4 applications.
 
 ## Propose close-container.
 ## MEA Selection
 sp {thor-soar*propose*close-container*mea
-    :default
    (state <s> ^problem-space.name << thor-world store >>
               ^flags.mea-operator-selection true
               ^world <world1>
@@ -35,7 +34,6 @@ sp {thor-soar*propose*close-container*mea
 ## Propose close-container.
 ## MEA Selection for closing all doors
 sp {thor-soar*propose*close-container*mea*close-doors
-    :default
    (state <s> ^problem-space.name << thor-world store >>
               ^flags.mea-operator-selection true
               ^world <world1>
@@ -70,8 +68,8 @@ sp {thor-soar*propose*close-container*mea*close-doors
 ## Propose close-container.
 ## Try to close drawer/cabinet/fridge if going somewhere - drawers get in the way of movement!
 ## CHEATING _ BUG - need to reimplement as part of a total operator
+## 3 Dec 2026 (JL): closing needs an empty gripper here too (^holding-object none), as in the other close-container proposals.
 sp {thor-soar*propose*close-container*open-object-in-the-way
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world.objects.object <object>
@@ -103,17 +101,75 @@ sp {thor-soar*propose*close-container*open-object-in-the-way
                ^argument1 <object>
                ^argument-count 1
                ^desireds <desireds2>)
-   (<desireds2> ^desired-count 1
-                ^desired <desired1>)
+   (<desireds2> ^desired-count 2
+                ^desired <desired1>
+                ^desired.holding-object.object-handle none)
    (<desired1> ^object <objectdd>)
    (<objectdd> ^object-handle <object-handle>
                ^reachable true)
 }
 
+## Propose close-container when the open container is in the way and holds an object that is needed (3 Dec 2026, JL).
+## The plain proposal above is rejected in that case (thor-soar*compare*close-container-reject-desired-open*
+## desired-object-on-container-in-container: the container holds the object something has to be put on), which left the
+## agent with an open lower cabinet, not mobile, and no operator. This close-container has two more preconditions: the
+## needed object on a counter (an undefined surface, as in slice-object) and an empty gripper. Seen with the plate in a
+## lower cabinet: get the plate, look at the counter beside it, put the plate there, close the cabinet, get the potato,
+## put it on the plate.
+sp {thor-soar*propose*close-container*open-object-in-the-way*take-out-needed-object
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
+              ^world <world>
+              ^super-desireds.desired.on <on>
+              ^desireds <desireds>)
+   (<world> ^anchored-world true
+            ^objects.object <object>
+            ^in <in>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^self.mobile true)
+   (<object> ^object-handle <object-handle>
+             ^class << cabinet fridge drawer >>
+             ^reachable true
+             ^open true)
+   (<on> ^argument2.object-handle <needed-handle>)
+   (<in> ^argument1.object-handle <needed-handle>
+         ^argument2.object-handle <object-handle>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name close-container
+               ^task-operator true
+               ^special-case mobility
+               ^takes-out <needed-handle>
+               ^action-handle close
+               ^super-desired <desired>
+               ^argument1 <object>
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired-count 3
+                ^desired <desired1> <desired2> <desired3>
+                ^world-context <world-context1> <world-context2>)
+   (<desired1> ^object <objectdd>)
+   (<objectdd> ^object-handle <object-handle>
+               ^reachable true)
+   (<desired2> ^on <on2>)
+   (<on2> ^argument1 <oarg1>
+          ^argument2 <oarg2>)
+   (<oarg1> ^object-handle <needed-handle>)
+   (<oarg2> ^object-handle (concat |Undefined-Surface| <desired2>))
+   (<desired3> ^holding-object.object-handle none)
+   (<world-context1> ^objects.object <surface>)
+   (<surface> ^object-handle (concat |Undefined-Surface| <desired2>)
+              ^class countertop
+              ^anchored false)
+   (<world-context2> ^objects.object <needed>)
+   (<needed> ^object-handle <needed-handle>)
+}
+
 ## Preference for close-container get-object.
 sp {thor-soar*compare*close-container*get-object
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name close-container
@@ -127,11 +183,13 @@ sp {thor-soar*compare*close-container*get-object
 
 ## Preference for close-container goto.
 sp {thor-soar*compare*close-container*goto
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
-   (<op1> ^name close-container)
+   (<op1> ^name close-container
+         -^super-desired.close-doors true)   # 3 Dec 2026: a close for the close-doors desired does not interrupt the
+                                             # operator in progress (it closed the drawer the moment it was opened)
    (<op2> ^name << slice-object go-to put-on >>)  ## put-on ?? BUG??
   -{(<s> ^world.holding-object.object-handle <in-object-handle>
          ^desireds.desired <desired2>)
@@ -145,6 +203,12 @@ sp {thor-soar*compare*close-container*goto
     (<desired> ^<< in on >> <in-on>)
     (<in-on> ^argument1.object-handle <in-object-handle>
              ^argument2.object-handle <> <location-object-handle>)}
+  -{(<s> ^world.in <in9>                        # 3 Dec 2026: not when the container holds an object that a desired
+         ^super-desireds.desired.on <on9>)       # on relation needs: that close-container is rejected (the rule
+    (<on9> ^argument2.object-handle <needed9>)   # ...desired-object-on-container-in-container below), and with
+    (<in9> ^argument1.object-handle <needed9>    # put-on rejected here as well the state had no operator.
+           ^argument2.object-handle <container9>)
+    (<op1> ^argument1.object-handle <container9>)}
 -->
    # (log 1 (crlf) |**********{thor-soar*compare*close-container*goto|)
    (<s> ^operator <op2> -)
@@ -153,8 +217,8 @@ sp {thor-soar*compare*close-container*goto
 ## Preference for close-container.
 ## Search Control
 sp {thor-soar*compare*close-container
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name close-container
@@ -169,10 +233,10 @@ sp {thor-soar*compare*close-container
 }
 
 ## Apply close-container -> sets open.
-sp {apply*close-container*internal
+sp {thor-soar*apply*close-container*internal
   # :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name close-container
                ^argument1 <object>
@@ -186,10 +250,10 @@ sp {apply*close-container*internal
 }
 
 ## Apply close-container -> sets mobile.
-sp {apply*close-container*internal*mobile
+sp {thor-soar*apply*close-container*internal*mobile
   # :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true
               ^world.self <self>)
    (<self> ^mobile false)
@@ -205,10 +269,10 @@ sp {apply*close-container*internal*mobile
 }
 
 ## Apply close-container -> sets reachable, visible, accessible.
-sp {apply*close-container*internal*reachable*visible
+sp {thor-soar*apply*close-container*internal*reachable*visible
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^internal-actions true)
    (<world> ^in <in>)
@@ -233,9 +297,9 @@ sp {apply*close-container*internal*reachable*visible
 
 ## Apply close-container -> sets looked-at.
 ## Flush distances on first move
-sp {apply*close-container*internal*distance
-    :default
-   (state <s> ^world.objects.object <object>
+sp {thor-soar*apply*close-container*internal*distance
+   (state <s> ^problem-space.name thor-world
+              ^world.objects.object <object>
               ^operator <operator>)
    (<operator> ^name close-container
                ^argument1 <> <object>
@@ -248,7 +312,6 @@ sp {apply*close-container*internal*distance
 ## Propose close-container.
 ## Non MEA Selection
 sp {thor-soar*propose*close-container
-    :default
    (state <s> ^problem-space.name << move thor-world store >>
               ^flags.mea-operator-selection false
               ^world.objects.object <container-object>)
@@ -266,9 +329,9 @@ sp {thor-soar*propose*close-container
 }
 
 ## Preference for close-container-reject-desired-open super-desireds-open.
-sp {thor-soar*propose*close-container-reject-desired-open*super-desireds-open
-    :default
-   (state <s> ^operator <operator> +
+sp {thor-soar*compare*close-container-reject-desired-open*super-desireds-open
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +
               ^super-desireds.desired.object <objectd>)
    (<operator> ^name close-container
                ^argument1.object-handle <container-object-handle>)
@@ -279,9 +342,9 @@ sp {thor-soar*propose*close-container-reject-desired-open*super-desireds-open
 }
 
 ## Preference for close-container-reject-desired-open desired-object-holding.
-sp {thor-soar*propose*close-container-reject-desired-open*desired-object-holding
-    :default
-   (state <s> ^operator <operator> +
+sp {thor-soar*compare*close-container-reject-desired-open*desired-object-holding
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +
               ^world.in <in-world>
               ^super-desireds.desired <desired>)
    (<in-world> ^argument1.object-handle <in-object-handle>
@@ -295,11 +358,18 @@ sp {thor-soar*propose*close-container-reject-desired-open*desired-object-holding
 }
 
 ## Preference for close-container-reject-desired-open desired-object-in-container.
-sp {thor-soar*propose*close-container-reject-desired-open*desired-object-in-container
-    :default
-   (state <s> ^operator <operator> +
+## 3 Dec 2026 (JL): not for a task desired that is achieved, or whose disjunction partner is achieved (achievement is
+## recorded on the top state's ^desireds). With the apple in the
+## fridge for "apple in fridge or in microwave", the microwave alternative kept the fridge from being closed.
+sp {thor-soar*compare*close-container-reject-desired-open*desired-object-in-container
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +
               ^world.in <in-world>
-              ^super-desireds.desired <desired>)
+              ^super-desireds.desired <desired>
+              ^top-state.desireds <top-desireds>)
+  -(<top-desireds> ^achieved <desired>)
+  -{(<desired> ^disjunction <alternative>)
+    (<top-desireds> ^achieved <alternative>)}
    (<in-world> ^argument1.object-handle <in-object-handle>
                ^argument2.object-handle <container-object-handle>)
    (<desired> ^in <in-on>)
@@ -313,9 +383,9 @@ sp {thor-soar*propose*close-container-reject-desired-open*desired-object-in-cont
 }
 
 ## Preference for close-container-reject-desired-open desired-object-in-container2.
-sp {thor-soar*propose*close-container-reject-desired-open*desired-object-in-container2
-    :default
-   (state <s> ^operator <operator> +
+sp {thor-soar*compare*close-container-reject-desired-open*desired-object-in-container2
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +
              -^superstate.operator.name search-closed-receptacles
               ^world.objects.object.object-handle <argument1>
               ^super-desireds.desired.in <in>)
@@ -331,9 +401,9 @@ sp {thor-soar*propose*close-container-reject-desired-open*desired-object-in-cont
 }
 
 ## Preference for close-container-reject-desired-open desired-object-on-container-in-container.
-sp {thor-soar*propose*close-container-reject-desired-open*desired-object-on-container-in-container
-    :default
-   (state <s> ^operator <operator> +
+sp {thor-soar*compare*close-container-reject-desired-open*desired-object-on-container-in-container
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +
               ^world.objects.object.object-handle <argument1>
               ^world.in <in>
               ^super-desireds.desired.on <on>)
@@ -344,7 +414,11 @@ sp {thor-soar*propose*close-container-reject-desired-open*desired-object-on-cont
   -{(<s> ^world.in <in2>)
     (<in2> ^argument1.object-handle <argument1>
            ^argument2.object-handle  <container-object-handle1>)}
+  -{(<s> ^world.on <on2>)                       # 3 Dec 2026: the desired is an on relation; without this test the
+    (<on2> ^argument1.object-handle <argument1>  # container could never be closed after the object was on its target
+           ^argument2.object-handle  <container-object-handle1>)}
    (<operator> ^name close-container
+              -^takes-out                # not the close that first takes the needed object out (3 Dec 2026)
                ^argument1.object-handle <container-object-handle>)
 -->
    (<s> ^operator <operator> -)
@@ -352,8 +426,8 @@ sp {thor-soar*propose*close-container-reject-desired-open*desired-object-on-cont
 
 ## Preference for close-container6.
 sp {thor-soar*compare*close-container6
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { < <op1> <op2> }  +)
    (<op1> ^name close-container)
    (<op2> ^name close-container)
@@ -363,8 +437,8 @@ sp {thor-soar*compare*close-container6
 
 ## Preference for close-container2.
 sp {thor-soar*compare*close-container2
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +
               ^flags.task-search-control true)
    (<op1> ^name close-container)
@@ -374,6 +448,8 @@ sp {thor-soar*compare*close-container2
   -{(<s> ^world.in <in>)
     (<in> ^argument1.object-handle <object-handle>
           ^argument2 <container-object>)}
+  -(<s> ^operator <op2>)                 # 3 Dec 2026: not against the operator in progress (cook-microwave opened the
+                                          # microwave in its subgoal, and the close replaced it, again and again)
 -->
    # (log 1 (crlf) |**********{thor-soar*compare*close-container2|)
    (<s> ^operator <op1> > <op2>)

@@ -1,4 +1,160 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 27 November 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 7 December 2026)
+
+## Release of 7 December 2026 (`SoarLean-2026-12-07-release.zip`, for library v2.50)
+
+The candidate of 4 December (below, as last updated on 5 December) released for library v2.50, with no source change.
+Built with Lean 4.35.0 (146 jobs: agentgen, worldcheck, rosiegen, familygen). The shared copies (`wg.py`, `convpass.py`,
+`check_derived.py`, `world_backend.py`, `worldspec_py.py`) are byte-identical in every place the release checklist names,
+so `Soar-library-dev/tools/worldgen-v27.zip` stays current.
+
+Regenerated and compared with the stored outputs (6 Dec 2026):
+- familygen: 67 variants identical to `Tasks/Families/*/world-lean`.
+- Rosie `gen.py`: 108 rule files identical; 6 Lean-path files (Hanoi, fox-goose-bean, KenKen, paths A and B) and the
+  19 search-control variants (`gen.py --control`, Tower of Hanoi 3, 4 and 5 disks and missionaries-and-cannibals) were
+  stale and are committed regenerated. The search-control variants differ only in their `optimize-attribute` hint counts
+  (the stored files predate the current `wg.py`).
+- Paths A and B identical for all 12 WorldSpec tasks; worldgen 8 outputs identical; agentgen Water Jug 9 variants.
+- worldcheck on the generated task rules: 18 violations in 8 files, not fixed in this release (Soar – To-do):
+  W-TOP-021 (11 zebra proposals), W-APP-010 (Rosie record-path, 4), W-TOP-001 (artists raise-max-evaluation-depth,
+  tic-tac-toe game-over).
+- `rosiegen check` on all 34 example states: no maintained-relation error. `rosiegen replay` of every WorldSpec run:
+  as in the previous sweep; the bridge-and-torch plans are refused at their first action (`cross-two [ann, bob] is not
+  legal`) although Soar's runs succeed, as before this release (Soar – To-do).
+
+Results with library v2.50: `Tasks/Results on library v2.50 (2026-12-07).xlsx`.
+
+## Candidate of 4 December 2026 (`SoarLean-2026-12-04-candidate.zip`, for library v2.50; not a release)
+
+The 1 December release with the changes library v2.50 needs, and the WorldSpec extensions of the LeanBuild line merged in.
+Built with Lean 4.35.0 (146 jobs). Not released: it is for running the existing regression tests against v2.50.
+
+- **Many proposals, cutoff-search.** Library v2.50 moved the cutoff-search comparison from agent-world to
+  selection-world, so the replacement rules carry the library's new names in both paths
+  (`agentgen/WorldSpec/ManyProposals.lean`, `worldgen/spec_backend.py`):
+  - `selection-world*elaborate*cutoff-search-candidate` (was `agent-world*elaborate*cutoff-search-candidate`);
+  - `selection-world*compare*evaluate-operator*cutoff-search` (was `agent-world*compare*evaluate-operator*cutoff-search`).
+
+  Preferences unchanged. Of the stored generated agents, only instant-insanity and bridge-and-torch change (two lines each).
+- **worldcheck reserved operator names** (`agentgen/World/Check.lean`, `reservedOps`): the library v2.50 operator
+  names added (`stuck-wait`, `declare-stuck`, `fail-task`, `fail-subgoal`, `implementation-completed`, `smem-query`,
+  `smem-retrieve`, `smem-store`); the `count-*` operators, no longer in the library, removed (World-Conventions L6-005).
+- **WorldSpec extensions merged from the LeanBuild line** (base: the 30 November release): rewards and rl, an
+  opponent, indifferent and priority (`WorldSpec/Json.lean`, `Sem.lean`, `Types.lean`, `Compile.lean`, `WorldSpec.lean`,
+  `RosieGen.lean`, `worldgen/worldspec_py.py`, `worldgen/spec_backend.py`), with the tasks `LeftRightEnglish`,
+  `TictactoeEnglish` and `KnightsEnglish`. The release line had many proposals but not these extensions; the LeanBuild
+  line had these extensions but not many proposals. Consequence: the English family agents whose proposal bound is 20 or
+  more (arithmetic 120, eight-puzzle, kenken, knights) now gain the many-proposals block (4 comment lines and 8 `:default`
+  rules); their stored rules, generated on the LeanBuild line, lack it. The other 10 English agents regenerate identically.
+- **familygen, blocks-world-operator-subgoaling-relevant** (`Family/Families/BlocksWorld.lean`,
+  `blocks-world*propose*move-block*clearing`, JL 4 Dec 2026): the clearing move no longer puts a block onto an object
+  that a desired of the state needs clear. On library v2.50 the variant otherwise loops with chunk always (two
+  preconditions of one operator undo each other; see Tasks/Families/README.md, 4 December 2026). The other blocks-world
+  variants regenerate unchanged.
+- **familygen, knights-8** (`Family/Families/Knights.lean`, JL 4 Dec 2026): stops after 20 closed tours, as the stored
+  variant has since the hand edit of 28 Nov 2026 (To-do rows 22 and 47); knights-6 keeps 100. familygen now regenerates
+  both knights variants identical to the stored ones, so regenerating no longer undoes the edit.
+- **Library goal checking (5 Dec 2026, JL; World-Conventions L8-034), on by default.** The two rules that create the
+  problem space declare `^desired-property-achieved <a> ^desired-property-unachieved <a>` for each attribute the task's
+  desireds test (`goal-met`, `goal-part`, the phase and termination `-met` attributes), and the task's own pair of
+  achievement rules is left out; agent-world's general rules mark the desireds, as for Thor-Soar. Each agent has two
+  rules fewer. `WS_LIBRARY_ACHIEVEMENT=0` in the environment (rosiegen compile, `Task.libraryAchievement`; spec_backend,
+  `library_achievement`) gives the rules of before, byte for byte. Path A equals path B either way. Runs on library v2.50
+  with it on, against the same agents with it off: classic-AI WorldSpec 27 of 27 identical (outcome, decisions,
+  actions; chunk only), English families 99 of 99 seed runs identical (results, decisions, chunks), tic-tac-toe 60 of 60
+  games identical. The stored classic-AI and English family agents (23) are regenerated with it. familygen has the same
+  change as an option, off by default for now (below). The Rosie path (World/Compile.lean) is not changed.
+- **familygen, library goal checking (5 Dec 2026, JL; L8-034), on by default (JL, 14:24).** `Task.libraryAchievement`
+  (Family/Task.lean): the state achievement kinds `.objectState` and `.relationState` give no rules; `declareDesireds`
+  puts `^desired-property-achieved` / `^desired-property-unachieved` for each property and `^desired-relation` for each
+  relation that the variant's desireds use (read from the actions that make desireds) on every rule that creates one of
+  the task's problem spaces (its name or `achieveSpaces`). The operator kinds (`.objectOperator`, `.relationOperator`)
+  are kept. Each variant has two rules fewer, four where it had both state kinds. **On by default** since
+  14:24 (`WS_LIBRARY_ACHIEVEMENT=0` turns it off): with it off familygen writes the variants of before, byte for byte. With it
+  on, the families batch on library v2.50 (204 jobs) succeeds everywhere, and 520 of 564 seed runs are identical; the
+  others are in blocks-world-hierarchical-lookahead (fewer decisions), mac-look-ahead and mac-look-ahead-numeric (more
+  or fewer), and water-jug-hierarchy and -chunk (episode 2 longer in 2 of 3 seeds, e.g. 161 -> 1,684 decisions)
+  (blocks-world-operator-subgoaling-relevant differs only by its fix of 4 Dec). water-jug-hierarchy: tie order, not
+  behavior (episode 1 identical in 100 seeds; episode 2 over 100 seeds not significantly different, Mann-Whitney
+  p = 0.36). blocks-world-hierarchical-lookahead: its move-block substate space was the library's, so it got no
+  declarations; fixed by the next item (now identical to the option off). mac-look-ahead and -numeric: tie order too (the
+  same five tied moves are proposed in a different order from decision 3; over 50 seeds, chunk only, every run succeeds
+  with the same plan lengths and Mann-Whitney p = 0.50 and 0.91 for episode 1; mac-look-ahead without chunking, 12 seeds,
+  p = 0.34).
+- **familygen, problem spaces of operator-implementation substates (5 Dec 2026, JL; World-Conventions L7-008, L9-022;
+  library v2.50 no longer creates them).** `substateSpaces` (Family/Task.lean): for every name the variant's rules test
+  as `^problem-space.name` that no rule of the variant creates (a look-ahead state's space does not count) and that names
+  an operator the variant proposes, a rule `<task>*elaborate*problem-space*<operator>` gives the substate of that
+  operator the space of the same name, under the conditions the library rule had (`(state <s> ^name <op>
+  ^superstate.operator <so>) (<so> ^name <op> ^pre-conditions-satisfied true)`); it is written after the task's
+  problem-space rules and gets the declarations of `declareDesireds` when the space is in `achieveSpaces`. 17 variants
+  get 41 rules (arithmetic 8 variants, blocks-world-hierarchical, -hierarchical-lookahead, -hrl, -hrl-3level,
+  count-add-smem, count-in-substate, pyramid-hierarchical, water-jug-hierarchy and -chunk); the other variants are
+  unchanged. Substates that only wait for an external action, or whose space no task rule tests, get no space.
+  WorldSpec (both paths) and the Rosie path write no task rules for operator substates, so they need none. Families
+  batch (204 jobs) on the library without the agent-world rule: every run succeeds; decisions, results and chunks
+  identical to the 4 Dec baseline except blocks-world-operator-subgoaling-relevant (its own fix); 31 seed runs fire 1 to
+  10 rules fewer (the library rule's firings in substates that need no space).
+- **WorldSpec, limit dead ends (5 Dec 2026, evening, JL; on by default since 19:48, `WS_LIMIT_DEADEND=0` turns them off
+  and gives the rules of before; To-do rows 3 and 63).** Both paths (Compile.lean `limitDeadEndRules`, spec_backend.py `limit_dead_end_rules`). For a losing
+  condition "a quantity of one object > L" whose quantity only grows, by at least m per operator (every update adds
+  another object's positive integer property), and a per-object goal "every x of a type has rel(x, target)": one failure
+  rule per goal object, quantity > L - m and the object's rel is to something other than the target, tested
+  positively. Why: bridge-and-torch chunk only seed 1 learned, near decision 270, a rule rejecting "ann and bob cross"
+  at 15 minutes that omitted where cy was (the goal was unmet only because cy had not crossed, and nothing tested that
+  positively), and later rejected the finishing move. Of the 15 WorldSpec tasks and 14 English agents only
+  bridge-and-torch changes (4 rules); paths A and B agree with it on and off. bridge-and-torch, seeds 1-50, chunk only:
+  50 of 50 succeed (without: 48; seeds 1 and 27 fail), mean 2,206 decisions (without: 2,303 on the successes), plan
+  5 crossings; seeds 1-10 without learning: 10 of 10 both ways. Stored Tasks/webtasks/classic-ai/bridge-and-torch rules
+  regenerated with it (19:5x).
+- **Checks.** The 15 WorldSpec tasks: path A (rosiegen and convpass) equals path B (spec_backend) apart from the header
+  line; rosiegen's JSON equals the stored JSON; the 12 classic tasks' rules are unchanged by the merge. The 14 English
+  family descriptions regenerate with identical JSON and Lean. Regression runs on library v2.50: see the status of
+  4 December 2026 in the Soar project.
+
+## Release of 1 December 2026 (`SoarLean-2026-12-01-release.zip`, for library v2.49)
+
+The 30 November release plus one piece of generated search control, many proposals, in both WorldSpec paths.
+
+- **Why.** Four default-world comparison rules bind two acceptable operators on the state before testing either:
+  - `agent-world*compare*goal-completed*task-operator`
+  - `agent-world*compare*task-operator-smem-query`
+  - `agent-world*compare*task-operator-non-task-operator`
+  - `agent-world*compare*evaluate-operator*cutoff-search`
+
+  With n operators proposed together, each holds n(n-1) partial matches before its selective test removes them. On the
+  hand-written Mastermind split agent (96 to 256 guesses proposed together) they doubled the run time, and replacing
+  them restored it (`Tasks/webtasks/simon-tatham/mastermind/README.md`).
+- **What.** `agentgen/WorldSpec/ManyProposals.lean` (path A) and `worldgen/spec_backend.py` (`proposal_bound`,
+  `many_proposals`, `MANY_PROPOSALS_RULES`, path B) compute a bound from the description alone. For each task
+  operator they multiply its parameters' domain sizes in the initial world, then sum over the operators:
+  - an untyped parameter ranges over every object;
+  - the slot parameter of the slot order counts 1.
+
+  At 20 or more, the task rules gain:
+  - a comment after the assumption ledger stating the bound;
+  - at the end of the rules, before any learning block, eight `:default` rules: four that mark the compared operator
+    on the state, and four that replace the library rules of the same names and join the mark with one acceptable
+    operator.
+
+  Preferences are unchanged; matching grows with n instead of n squared. Below 20 nothing is emitted, since the
+  replacements save nothing there.
+- **`convpass.py`** (worldgen and agentgen/tools; the Rosie tools copy updated to match): a rule written with
+  `:default` is a library-style rule and is left as written. No stored generated rule uses `:default`, so no other
+  output changes.
+- **Checks** (Lean 4.35.0, library v2.49, Soar 9.6.50 kernel):
+  - `lake build agentgen worldcheck rosiegen familygen`: 140 jobs, warnings only.
+  - WorldSpec, 12 tasks: paths A (after convpass) and B give identical rules.
+  - Nine tasks' rules are unchanged; their bounds range from 3 to 18.
+  - Three gain the note and the eight rules: Tower of Hanoi (bound 21), bridge-and-torch (40) and Instant Insanity
+    (72). Their diffs are additions only.
+  - Old and new rules make the same actions and decisions on Instant Insanity seeds 1-3 (90, 70 and 242 decisions) and
+    on bridge-and-torch seed 1 (cap 20,000), in the same CPU time within noise.
+  - The bound overestimates: preconditions keep the actual proposals in these three tasks well below it, so they gain
+    nothing.
+  - Tower of Hanoi's stored rules come from the direct generator, not path B, so they are unchanged.
+- **Not done:**
+  - `rosiegen check` and `rosiegen replay` (descriptions unchanged).
+  - The copy of `convpass.py` in `Soar-library-dev/tools/worldgen-v26.zip`.
 
 ## Release of 30 November 2026 (`SoarLean-2026-11-30-release.zip`, for library v2.49)
 

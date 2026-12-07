@@ -2,14 +2,13 @@
 
 ## Elaborate state discarded -> sets discarded.
 sp {thor-soar*elaborate*state*discarded
-    :default
-   (state <s> ^desireds.desired.object.discarded true
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.object.discarded true
               ^world <world>)
    (<world> ^anchored-world true
             ^in <in-garbage-object>
-            ^objects.object <container-object>)
-   (<container-object> ^class garbagecan
-                       ^object-handle <container-handle>)
+            ^objects.garbagecan <container-object>)
+   (<container-object> ^object-handle <container-handle>)
    (<in-garbage-object> ^argument1 <discarded-object>
                         ^argument2.object-handle <container-handle>)
 -->
@@ -18,8 +17,8 @@ sp {thor-soar*elaborate*state*discarded
 
 ## Elaborate state discarded false -> sets discarded.
 sp {thor-soar*elaborate*state*discarded*false
-    :default
-   (state <s> ^desireds.desired.object.discarded true
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.object.discarded true
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)

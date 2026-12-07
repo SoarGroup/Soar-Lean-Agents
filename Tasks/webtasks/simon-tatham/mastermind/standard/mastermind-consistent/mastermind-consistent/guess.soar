@@ -1,0 +1,63 @@
+## guess: when the draft is complete and consistent with every record, and every guess sent has been scored, send the
+## draft to the environment as (<output-link> ^guess <g>) (<g> ^peg1 .. ^peg4 <colour name>) (Soar-Conventions L2-014,
+## L3-028: the command is on the operator under ^actions and the generic rule in elaborations/io.soar writes it).
+
+sp {mastermind*propose*guess
+   (state <s> ^name mastermind
+              ^game-over false
+              ^free 0
+              ^draft-consistent true
+              ^guesses-sent <n>
+              ^guesses-reported <n>
+              ^slot <s1> <s2> <s3> <s4>)
+   (<s1> ^position 1 ^colour.name <c1>)
+   (<s2> ^position 2 ^colour.name <c2>)
+   (<s3> ^position 3 ^colour.name <c3>)
+   (<s4> ^position 4 ^colour.name <c4>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name guess
+        ^peg1 <c1>
+        ^peg2 <c2>
+        ^peg3 <c3>
+        ^peg4 <c4>)
+}
+
+# Write the command to the output-link.
+sp {mastermind*apply*guess*output
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^io.output-link <ol>)
+   (<o> ^name guess
+        ^peg1 <c1>
+        ^peg2 <c2>
+        ^peg3 <c3>
+        ^peg4 <c4>)
+-->
+   (<ol> ^guess <g>)
+   (<g> ^peg1 <c1> ^peg2 <c2> ^peg3 <c3> ^peg4 <c4>)
+}
+
+# Count the guess as sent.
+sp {mastermind*apply*guess*count
+   (state <s> ^name mastermind
+              ^operator.name guess
+              ^guesses-sent <n>)
+-->
+   (<s> ^guesses-sent <n> -
+        ^guesses-sent (+ <n> 1))
+}
+
+# Monitoring: print the guess.
+sp {mastermind*monitor*guess
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^guesses-sent <n>)
+   (<o> ^name guess
+        ^peg1 <c1>
+        ^peg2 <c2>
+        ^peg3 <c3>
+        ^peg4 <c4>)
+-->
+   (write (crlf) |Guess | (+ <n> 1) |: | <c1> | | <c2> | | <c3> | | <c4>)
+}

@@ -1,40 +1,43 @@
-## find-object-direct.soar -- object-world: 2 proposals, 3 compares, 17 applications.
+## find-object-direct.soar -- object-world: 6 proposals, 3 compares, 17 applications.
 
 ## ---- operator proposal ----
 
-## Propose find-object-direct.
-## Ground both objects for controlled by so they are connected.
-sp {object-world*propose*find-object-direct*object-handle*controlled-by
+## Propose find-object-direct for both objects of a paired relation (v2.50, 4 Dec 2026, JL; was *controlled-by, which named
+## the classes stoveburner and stoveknob and the relation controlled-by). A desired relation the task declares as
+## ^grounding-relation (L7-032), whose world relation holds two anchored objects of classes the task declares as
+## ^grounding-paired-class (L13-015), grounds both desired arguments at once. The world objects are bound through the
+## relation's arguments, not through ^objects (L3-104), so there is no join over pairs of world objects.
+sp {object-world*propose*find-object-direct*object-handle*paired-relation
    :default
-   (state <s>
-              ^desireds <desireds>
+   (state <s> ^desireds <desireds>
+              ^problem-space.grounding-relation <relation>
               ^world <world>)
-   (<world> ^objects.object <anchored-object-burner> <anchored-object-knob>
-            ^controlled-by <controlled-by1>)
-  -(<world> ^controlled-by < <controlled-by1>)
-   (<anchored-object-burner> ^class stoveburner
-                             ^anchored true
-                             ^object-handle <anchored-object-burner-handle>)
-   (<anchored-object-knob> ^class stoveknob
-                           ^anchored true
-                           ^object-handle <anchored-object-knob-handle>)
-   (<controlled-by1> ^argument1.object-handle <anchored-object-burner-handle>
-                     ^argument2.object-handle <anchored-object-knob-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
-   (<desired> ^controlled-by <controlled-by2>)
-   (<controlled-by2> ^argument1 <desired-unanchored-object1>
-                     ^argument2 <desired-unanchored-object2>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument1 <desired-unanchored-object1>
+                       ^argument2 <desired-unanchored-object2>)
    (<desired-unanchored-object1> ^object-handle <unanchored-object-handle1>)
    (<desired-unanchored-object2> ^object-handle <unanchored-object-handle2>)
+   (<world> ^<relation> <world-relation>)
+  -(<world> ^<relation> < <world-relation>)
+   (<world-relation> ^argument1 <anchored-object1>
+                     ^argument2 <anchored-object2>)
+   (<anchored-object1> ^class <class1>
+                       ^anchored true)
+   (<anchored-object2> ^class <class2>
+                       ^anchored true)
+   (<s> ^external-top-state <ets>)
+   (<ets> ^grounding-paired-class <class1>
+          ^grounding-paired-class <class2>)
 -->
    (<s> ^operator <operator> +, >, =)  ## pick randomly if multiple available
    (<operator> ^name find-object-direct
                 ^pre-conditions-satisfied true
                 ^argument1 <desired-unanchored-object1>
-                ^argument2 <anchored-object-burner>
+                ^argument2 <anchored-object1>
                 ^argument3 <desired-unanchored-object2>
-                ^argument4 <anchored-object-knob>
+                ^argument4 <anchored-object2>
                 ^argument-count 4)
 }
 
@@ -45,7 +48,7 @@ sp {object-world*propose*find-object-direct*object-handle*in*on
               ^desireds <desireds>
               ^world <world>)
    (<world> ^objects.object <anchored-object-argument1> <anchored-object-argument2>
-            ^{ << in on >> <in-on> } <in-on-relation1>)
+            ^<in-on> <in-on-relation1>)
    (<in-on-relation1> ^argument1.object-handle <anchored-object-argument1-handle>
                      ^argument2.object-handle <anchored-object-argument2-handle>)
    (<anchored-object-argument1> ^class <argument1-class>
@@ -56,15 +59,16 @@ sp {object-world*propose*find-object-direct*object-handle*in*on
                                 ^object-handle <anchored-object-argument2-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
-   (<desired> ^{ << in on >> <in-on> } <in-on-relation-desired>)
+   (<desired> ^<in-on> <in-on-relation-desired>)
    (<in-on-relation-desired> ^argument1 <desired-unanchored-object1>
                             ^argument2 <desired-unanchored-object2>)
    (<desired-unanchored-object1> ^class <argument1-class>
                                  ^object-handle <unanchored-object-handle1>)
    (<desired-unanchored-object2> ^class <argument2-class>
                                  ^object-handle <unanchored-object-handle2>)
+   (<s> ^problem-space.grounding-relation <in-on>)
 -->
-   (write (crlf) |+++++++++ find-object-direct | <anchored-object-argument1-handle> |: | <argument1-class> | | <in-on>
+   (log 1 (crlf) |find-object-direct: | <anchored-object-argument1-handle> |: | <argument1-class> | | <in-on>
                                              | | <anchored-object-argument1-handle> |: | <argument1-class>)
    (<s> ^operator <operator> +, >, =)  ## pick randomly if multiple available
    (<operator> ^name find-object-direct
@@ -243,7 +247,7 @@ sp {object-world*apply*find-object-direct*super-operator*argument2
 sp {object-world*apply*find-object-direct*relation*argument1
    :default
    (state <s> ^operator <operator>
-              ^desireds.desired.<< in on controlled-by >>.argument1 <desired-unanchored-object>)
+              ^desireds.desired.<grounding-relation>.argument1 <desired-unanchored-object>)
    (<operator> ^name find-object-direct
                ^pre-conditions-satisfied true
                ^argument1.object-handle <unanchored-object-handle>
@@ -251,6 +255,7 @@ sp {object-world*apply*find-object-direct*relation*argument1
    (<anchored-object> ^object-handle $ <anchored-object-handle>
                       ^anchored true)
    (<desired-unanchored-object> ^object-handle { <> <anchored-object-handle> <unanchored-object-handle> })
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
 -->
  #  (log 1 (crlf) |Apply find-object-direct relation: | <anchored-object-handle> | anchors and replaces | <unanchored-object-handle>)
    (<desired-unanchored-object> ^object-handle <unanchored-object-handle> -
@@ -263,7 +268,7 @@ sp {object-world*apply*find-object-direct*relation*argument1
 sp {object-world*apply*find-object-direct*relation*argument2
    :default
    (state <s> ^operator <operator>
-              ^desireds.desired.<< in on controlled-by >>.argument2 <desired-unanchored-object>)
+              ^desireds.desired.<grounding-relation>.argument2 <desired-unanchored-object>)
    (<operator> ^name find-object-direct
                ^pre-conditions-satisfied true
                ^argument1.object-handle <unanchored-object-handle>
@@ -271,6 +276,7 @@ sp {object-world*apply*find-object-direct*relation*argument2
    (<anchored-object> ^object-handle $ <anchored-object-handle>
                       ^anchored true)
    (<desired-unanchored-object> ^object-handle { <> <anchored-object-handle> <unanchored-object-handle> })
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
 -->
  #  (log 1 (crlf) |Apply find-object-direct relation: | <anchored-object-handle> | anchors and replaces | <unanchored-object-handle>)
    (<desired-unanchored-object> ^object-handle <unanchored-object-handle> -
@@ -403,7 +409,7 @@ sp {object-world*apply*find-object-direct*super-operator*argument4
 sp {object-world*apply*find-object-direct*relation*argument3
    :default
    (state <s> ^operator <operator>
-              ^desireds.desired.<< in on controlled-by >>.argument1 <desired-unanchored-object>)
+              ^desireds.desired.<grounding-relation>.argument1 <desired-unanchored-object>)
    (<operator> ^name find-object-direct
                ^pre-conditions-satisfied true
                ^argument3.object-handle <unanchored-object-handle>
@@ -411,6 +417,7 @@ sp {object-world*apply*find-object-direct*relation*argument3
    (<anchored-object> ^object-handle $ <anchored-object-handle>
                       ^anchored true)
    (<desired-unanchored-object> ^object-handle { <> <anchored-object-handle> <unanchored-object-handle> })
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
 -->
  #  (log 1 (crlf) |Apply find-object-direct relation: | <anchored-object-handle> | anchors and replaces | <unanchored-object-handle>)
    (<desired-unanchored-object> ^object-handle <unanchored-object-handle> -
@@ -423,7 +430,7 @@ sp {object-world*apply*find-object-direct*relation*argument3
 sp {object-world*apply*find-object-direct*relation*argument4
    :default
    (state <s> ^operator <operator>
-              ^desireds.desired.<< in on controlled-by >>.argument2 <desired-unanchored-object>)
+              ^desireds.desired.<grounding-relation>.argument2 <desired-unanchored-object>)
    (<operator> ^name find-object-direct
                ^pre-conditions-satisfied true
                ^argument3.object-handle <unanchored-object-handle>
@@ -431,6 +438,7 @@ sp {object-world*apply*find-object-direct*relation*argument4
    (<anchored-object> ^object-handle $ <anchored-object-handle>
                       ^anchored true)
    (<desired-unanchored-object> ^object-handle { <> <anchored-object-handle> <unanchored-object-handle> })
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
 -->
 #   (log 1 (crlf) |Apply find-object-direct relation: | <anchored-object-handle> | anchors and replaces | <unanchored-object-handle>)
    (<desired-unanchored-object> ^object-handle <unanchored-object-handle> -
@@ -457,4 +465,134 @@ sp {object-world*apply*find-object-direct*effect-desired34
                                                <anchored-object-handle>
                                 ^anchored false -
                                           true)
+}
+
+## ---- moved from thor-soar (1 Dec 2026): class-only and class-plus-one grounding (L13-011, L13-012) ----
+
+## Propose find-object-direct.
+## Find-object where it is straightforward to find and existing object in the world
+## Does not require a subgoal and is immediately applied
+sp {object-world*propose*find-object-direct*object-handle*class-only-one
+   :default
+   (state <s>
+              ^desireds <desireds>
+              ^world.objects.object <anchored-object>)
+   (<anchored-object> ^class <class>
+                      ^anchored true
+                      ^object-handle <anchored-object-handle>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>
+               ^world-context.objects.object <world-object>)
+   (<world-object> ^class <class>
+                   ^object-handle <unanchored-object-handle>
+                   ^anchored false
+                  -^{ <> anchored <> class <> object-handle <> accessible <> duplicate-of }) # no other attributes to constrain grounding
+  -(<s> ^external-top-state.grounding-paired-class <class>)   # grounded only in pairs (L13-015)
+   (<desired> ^object <desired-unanchored-object>)
+   (<desired-unanchored-object> ^object-handle <unanchored-object-handle>)
+-->
+   (<s> ^operator <operator> +, >, =)  ## pick randomly if multiple available
+   (<operator> ^name find-object-direct
+               ^pre-conditions-satisfied true
+               ^argument1 <desired-unanchored-object>
+               ^argument2 <anchored-object>
+               ^argument-count 2)
+}
+
+## Propose find-object-direct.
+sp {object-world*propose*find-object-direct*object-handle*in*argument1
+   :default
+   (state <s>
+              ^desireds <desireds>
+              ^world.objects.object <anchored-object-argument1>)
+   (<anchored-object-argument1> ^class <argument1-class>
+                                ^anchored true
+                                ^object-handle <anchored-object-argument1-handle>)
+  -{(<s> ^world.objects.object { <> <anchored-object-argument1> <other-object> })
+    (<other-object> ^class <argument1-class>
+                    ^anchored true)}
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>
+               ^world-context.objects.object <world-object>)
+   (<world-object> ^class <argument1-class>
+                   ^object-handle <unanchored-object-handle>
+                   ^anchored false
+                  -^{ <> anchored <> class <> object-handle <> accessible <> duplicate-of }) # no other attributes to constrain grounding
+  -(<s> ^external-top-state.grounding-paired-class <argument1-class>)   # grounded only in pairs (L13-015)
+   (<desired> ^<in-on> <in-on-relation-desired>)
+   (<in-on-relation-desired> ^argument1 <desired-unanchored-object1>)
+   (<desired-unanchored-object1> ^object-handle <unanchored-object-handle>)
+   (<s> ^problem-space.grounding-relation <in-on>)
+-->
+   (log 1 (crlf) |find-object-direct: | <anchored-object-argument1-handle> | (| <argument1-class> |) for the | <in-on> | relation|)
+   (<s> ^operator <operator> +, >, =)  ## pick randomly if multiple available
+   (<operator> ^name find-object-direct
+                ^pre-conditions-satisfied true
+                ^argument1 <desired-unanchored-object1>
+                ^argument2 <anchored-object-argument1>
+                ^argument-count 2)
+}
+
+## Propose find-object-direct.
+sp {object-world*propose*find-object-direct*object-handle*in*argument2
+   :default
+   (state <s>
+              ^desireds <desireds>
+              ^world.objects.object <anchored-object-argument1>)
+   (<anchored-object-argument1> ^class <argument1-class>
+                                ^anchored true
+                                ^object-handle <anchored-object-argument1-handle>)
+  -{(<s> ^world.objects.object { <> <anchored-object-argument1> <other-object> })
+    (<other-object> ^class <argument1-class>
+                    ^anchored true)}
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>
+               ^world-context.objects.object <world-object>)
+   (<world-object> ^class <argument1-class>
+                   ^object-handle <unanchored-object-handle>
+                   ^anchored false
+                  -^{ <> anchored <> class <> object-handle <> accessible <> duplicate-of }) # no other attributes to constrain grounding
+  -(<s> ^external-top-state.grounding-paired-class <argument1-class>)   # grounded only in pairs (L13-015)
+   (<desired> ^<in-on> <in-on-relation-desired>)
+   (<in-on-relation-desired> ^argument2 <desired-unanchored-object1>)
+   (<desired-unanchored-object1> ^object-handle <unanchored-object-handle>)
+   (<s> ^problem-space.grounding-relation <in-on>)
+-->
+   (log 1 (crlf) |find-object-direct: | <anchored-object-argument1-handle> | (| <argument1-class> |) for the | <in-on> | relation|)
+   (<s> ^operator <operator> +, >, =)  ## pick randomly if multiple available
+   (<operator> ^name find-object-direct
+                ^pre-conditions-satisfied true
+                ^argument1 <desired-unanchored-object1>
+                ^argument2 <anchored-object-argument1>
+                ^argument-count 2)
+}
+
+## Propose find-object-direct.
+sp {object-world*propose*find-object-direct*object-handle*class-plus-one
+   :default
+   (state <s>
+              ^desireds <desireds>
+              ^world.objects.object <anchored-object>)
+   (<anchored-object> ^class <class>
+                      ^<feature> <value>
+                      ^anchored true
+                      ^object-handle <anchored-object-handle>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>
+               ^world-context.objects.object <world-object>)
+   (<world-object> ^class <class>
+                   ^{ <> anchored <> class <> object-handle <> accessible <> duplicate-of <feature>} <value>
+                   ^object-handle <unanchored-object-handle>
+                   ^anchored false
+                  -^{ <> anchored <> class <> object-handle <> accessible <> duplicate-of <> <feature> }) # no other attributes to constrain grounding
+  -(<s> ^external-top-state.grounding-paired-class <class>)   # grounded only in pairs (L13-015)
+   (<desired> ^object <desired-unanchored-object>)
+   (<desired-unanchored-object> ^object-handle <unanchored-object-handle>)
+-->
+   (<s> ^operator <operator> +, >, =)  ## pick randomly if multiple available
+   (<operator> ^name find-object-direct
+               ^pre-conditions-satisfied true
+               ^argument1 <desired-unanchored-object>
+               ^argument2 <anchored-object>
+               ^argument-count 2)
 }

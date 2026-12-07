@@ -1,0 +1,40 @@
+## backtrack <slot> (non-task operator, L9-023): empty the last filled slot when the draft fails a record, or when the
+## open slot has no colour left to try. The emptied slot keeps its next colour, so the search resumes where it stopped.
+
+sp {mastermind*propose*backtrack*inconsistent
+   (state <s> ^name mastermind
+              ^mode search
+              ^game-over false
+              ^draft-inconsistent true
+              ^last-filled <sl>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name backtrack
+        ^task-operator false
+        ^slot <sl>)
+}
+
+sp {mastermind*propose*backtrack*exhausted
+   (state <s> ^name mastermind
+              ^mode search
+              ^game-over false
+              ^draft-consistent true
+              ^open-slot.next exhausted
+              ^last-filled <sl>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name backtrack
+        ^task-operator false
+        ^slot <sl>)
+}
+
+sp {mastermind*apply*backtrack
+   (state <s> ^name mastermind
+              ^operator <o>)
+   (<o> ^name backtrack
+        ^slot <sl>)
+   (<sl> ^colour { <> none <c> })
+-->
+   (<sl> ^colour <c> -
+         ^colour none)
+}

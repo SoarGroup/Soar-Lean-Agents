@@ -1,4 +1,4 @@
-## goal-completed.soar -- agent-world: 4 proposals, 1 comparison, 15 applications.
+## goal-completed.soar -- agent-world: 4 proposals, 2 compares (one for RL), 8 applications (the semantic-memory storage is in object-world/goal-completed.soar, v2.50).
 ## v2.49 (JL, 29 Nov 2026; World-Conventions L8-031, L19-001 to L19-004): every task ends through goal-completed, on
 ## success and on failure, in both run modes. It writes the end message, reports (agent-mode testing), stores in smem
 ## (smem-store) and cleans up the top state; its last step (clean-up-topstate.soar) halts a single-task run and a run
@@ -8,12 +8,14 @@
 ## ---- operator proposal ----
 
 ## Propose goal-completed.
+## v2.50 (4 Dec 2026, JL; L19-001): only ^failure on the real top state ends a task as failed. The proposals also tested
+## ^prohibit-failure and ^exhaustion-failure, which are look-ahead outcomes that no rule puts on a real state.
 sp {agent-world*propose*goal-completed
    :default
    (state <s> ^desireds <desireds>
               ^superstate nil
               ^<< required-success success >> <desireds>
-             -^<< prohibit-failure failure exhaustion-failure >> <desireds>
+             -^failure <desireds>
               ^world <world>)
    (<desireds> -^next-desireds)
    (<world> ^anchored-world true
@@ -31,7 +33,7 @@ sp {agent-world*propose*goal-completed*termination
               ^superstate nil
               ^<< required-success success >> <termination>
               ^desireds <desireds>
-             -^<< prohibit-failure failure exhaustion-failure >> <desireds>
+             -^failure <desireds>
               ^world <world>)
    (<world> ^anchored-world true
             ^real true)
@@ -48,7 +50,7 @@ sp {agent-world*propose*goal-completed*repeat-count
    (state <s> ^repeat-count 0
               ^superstate nil
               ^desireds <desireds>
-             -^<< prohibit-failure failure exhaustion-failure >> <desireds>
+             -^failure <desireds>
               ^world <world>)
    (<world> ^anchored-world true
             ^real true)
@@ -65,7 +67,7 @@ sp {agent-world*propose*goal-completed*failure
    :default
    (state <s> ^desireds <desireds>
               ^superstate nil
-              ^<< prohibit-failure failure exhaustion-failure >> <desireds>
+              ^failure <desireds>
               ^world <world>)
    (<world> ^anchored-world true
             ^real true)
@@ -89,6 +91,20 @@ sp {agent-world*compare*goal-completed*task-operator
    (<s> ^operator <g> > <o>)
 }
 
+## goal-completed carries an RL value of 0 (30 Nov 2026; merged from the v2.50 candidate on 2 Dec 2026). Soar updates the RL
+## value of the last task operator of an episode when the next operator is selected, and only if that operator has RL
+## rules; goal-completed had none, so the update waited for the halt, which dropped the reward the last move earned
+## (left-right: values stayed 0 over every episode). With this rule the update happens when goal-completed is selected,
+## with the reward then on the reward link. Only a numeric preference: the choice of goal-completed does not change.
+sp {agent-world*compare*rl*goal-completed
+   :default
+   (state <s> ^superstate nil
+              ^operator <g> +)
+   (<g> ^name goal-completed)
+-->
+   (<s> ^operator <g> = 0)
+}
+
 ## ---- operator application ----
 
 ## The end messages (until v2.49 written by the halt rules of selection-world/elaborations/top-state.soar; test harnesses
@@ -98,7 +114,7 @@ sp {agent-world*apply*goal-completed*write*success
    (state <s> ^operator <op> ^name <name>)
    (<op> ^name goal-completed -^result failure -^ending)
 -->
-   (write (crlf) <name> | achieved - success|)
+   (log 1 (crlf) <name> | achieved - success|)
 }
 
 sp {agent-world*apply*goal-completed*write*termination
@@ -106,7 +122,7 @@ sp {agent-world*apply*goal-completed*write*termination
    (state <s> ^operator <op> ^name <name>)
    (<op> ^name goal-completed ^ending termination)
 -->
-   (write (crlf) <name> | achieved termination desireds - success|)
+   (log 1 (crlf) <name> | achieved termination desireds - success|)
 }
 
 sp {agent-world*apply*goal-completed*write*repeat-count
@@ -114,7 +130,7 @@ sp {agent-world*apply*goal-completed*write*repeat-count
    (state <s> ^operator <op> ^name <name>)
    (<op> ^name goal-completed ^ending repeat-count)
 -->
-   (write (crlf) <name> | completed its repeat count - success|)
+   (log 1 (crlf) <name> | completed its repeat count - success|)
 }
 
 sp {agent-world*apply*goal-completed*write*failure
@@ -122,7 +138,7 @@ sp {agent-world*apply*goal-completed*write*failure
    (state <s> ^operator <op> ^name <name>)
    (<op> ^name goal-completed ^result failure)
 -->
-   (write (crlf) <name> | failed|)
+   (log 1 (crlf) <name> | failed|)
 }
 
 ## Apply goal-completed.
@@ -173,86 +189,3 @@ sp {agent-world*apply*goal-completed*report-test-result*failure
    (<output-link> ^report-test-result.result failure)
 }
 
-## Apply goal-completed -> sets store.
-sp {agent-world*apply*goal-completed*store-smem*scene
-   :default
-   (state <s> ^operator.name goal-completed
-              ^flags.smem-store true
-              ^scene <scene>
-              ^smem.command <command>)
--->
-   (<command> ^store <scene>)
-}
-
-## Apply goal-completed -> sets in.
-sp {agent-world*apply*goal-completed*store-smem*in*scene
-   :default
-   (state <s> ^operator.name goal-completed
-              ^flags.smem-store true
-              ^flags.explore false
-              ^smem-storage-structure.initial-in-relations <store-in>
-              ^scene.in <in>)
--->
-   (<store-in> ^in <in>)
-}
-
-## Apply goal-completed -> sets store.
-## If want to store all the operators and relations in smem at the end of a run
-## initial-in-relations
-sp {agent-world*apply*goal-completed*store-smem
-   :default
-   (state <s> ^operator.name goal-completed
-              ^flags.smem-store true
-              ^smem-storage-structure <sss>
-              ^smem.command <command>)
--->
-   (<command> ^store <sss>)
-   (log 1 (crlf)  |Store Smem Storage Structures: | <sss>)}
-
-## Apply goal-completed -> sets store.
-sp {agent-world*apply*goal-completed*store-smem*initial-in-relations
-   :default
-   (state <s> ^operator <op>
-              ^flags.smem-store true
-              ^smem-storage-structure.initial-in-relations <store-in>
-              ^smem.command <command>)
-   (<op> ^name goal-completed)
--->
-   (<command> ^store <store-in>)
-   (log 1 (crlf)  |Stored In Relations to SMEM: | <store-in>)}
-
-## Apply goal-completed -> sets store.
-sp {agent-world*apply*goal-completed*store-smem*in
-   :default
-   (state <s> ^operator <op>
-              ^flags.smem-store true
-              ^smem-storage-structure.initial-in-relations.in { @- <in> }
-              ^smem.command <command>)
-   (<op> ^name goal-completed)
--->
-   (<command> ^store <in>)
-   (log 1 (crlf)  |Stored argument1 Relations to SMEM: | <in>)}
-
-## Apply goal-completed -> sets store.
-sp {agent-world*apply*goal-completed*store-smem*argument1
-   :default
-   (state <s> ^operator <op>
-              ^flags.smem-store true
-              ^smem-storage-structure.initial-in-relations.in.argument1 { @- <argument1> }
-              ^smem.command <command>)
-   (<op> ^name goal-completed)
--->
-   (<command> ^store <argument1>)
-   (log 1 (crlf) |Stored In Relations to SMEM: | <argument1>)}
-
-## Apply goal-completed -> sets store.
-sp {agent-world*apply*goal-completed*store-smem*argument2
-   :default
-   (state <s> ^operator <op>
-              ^flags.smem-store true
-              ^smem-storage-structure.initial-in-relations.in.argument2 { @- <argument2> }
-              ^smem.command <command>)
-   (<op> ^name goal-completed)
--->
-   (<command> ^store <argument2>)
-   (log 1 (crlf)  |Stored In Relations to SMEM: | <argument2>)}

@@ -1,13 +1,15 @@
 ## elaborations.soar -- thor-soar: 9 elaborations.
+## The eight duplicate rules mark a task proposal of the same action as the look-ahead operator. They do not mark the
+## look-ahead operator itself (2 Dec 2026, JL): the library's copy is proposed too and matched its own name and
+## arguments, so it was marked as a duplicate of itself.
 
 ## Elaborate evaluate-operator state look-adhead-operator duplicate close-open-go -> sets duplicate-look-ahead-operator.
 ## BUG!
 ## Close-container and open-container
-sp {evaluate-operator*elaborate*state*look-adhead-operator*duplicate*close-open-go
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-adhead-operator*duplicate*close-open-go
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name { << break-object clean-object close-container dirty-object  empty-object go-to get-object open-container slice-object turn-off turn-on toast >> <name> }
                ^argument1.object-handle <object-handle>)
@@ -17,11 +19,10 @@ sp {evaluate-operator*elaborate*state*look-adhead-operator*duplicate*close-open-
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-adhead-operator duplicate close-find1 -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-adhead-operator*duplicate*close-find1
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-adhead-operator*duplicate*close-find1
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name find-object
                ^argument1.object-handle <object-handle>)
@@ -32,11 +33,10 @@ sp {evaluate-operator*elaborate*state*look-adhead-operator*duplicate*close-find1
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-ahead-operator duplicate two-arguments -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-arguments
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*two-arguments
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name { << discard put-on put-in store cook cook-stove cook-microwave make-coffee >> <name> }
                ^argument2.object-handle <container-object-handle>
@@ -48,11 +48,10 @@ sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-argument
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-ahead-operator duplicate two-arguments find-object -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-arguments*find-object
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*two-arguments*find-object
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name find-object
                ^argument2.object-handle <container-object-handle>
@@ -71,11 +70,10 @@ sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-argument
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-ahead-operator duplicate two-arguments argument1-ungrounded -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-arguments*argument1-ungrounded
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*two-arguments*argument1-ungrounded
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name { << discard put-on put-in store cook cook-stove cook-microwave make-coffee >> <name> }
                ^desireds.world-context.objects.object <unbound-object>
@@ -93,11 +91,10 @@ sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-argument
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-ahead-operator duplicate two-arguments argument1-ungrounded2 -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-arguments*argument1-ungrounded2
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*two-arguments*argument1-ungrounded2
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name { << discard put-on put-in store cook cook-stove cook-microwave make-coffee >> <name> }
                ^argument1.anchored true
@@ -109,11 +106,10 @@ sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*two-argument
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-ahead-operator duplicate fill-object -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*fill-object
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*fill-object
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name fill-object
                ^argument1.object-handle <not-filled-object-handle>
@@ -125,11 +121,10 @@ sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*fill-object
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator state look-ahead-operator duplicate finish-future-event -> sets duplicate-look-ahead-operator.
-sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*finish-future-event
-   :default
+sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*finish-future-event
    (state <s> ^name evaluate-operator
              -^applied-lookahead true
-              ^operator <operator> +
+              ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
    (<operator> ^name finish-future-event
                ^future-event.duplicate-of <fe>)
@@ -139,9 +134,9 @@ sp {evaluate-operator*elaborate*state*look-ahead-operator*duplicate*finish-futur
    (<s> ^duplicate-look-ahead-operator <operator>)}
 
 ## Elaborate evaluate-operator world initialize-room -> sets room-name.
-sp {evaluate-operator*elaborate*world*initialize-room
-   :default
-   (state <s> ^deep-copy-world true
+sp {thor-soar*elaborate*evaluate-operator*world*initialize-room
+   (state <s> ^problem-space.name thor-world
+              ^deep-copy-world true
               ^world <new-world>)
    (<new-world> ^duplicate-of <world>)
    (<world> ^room-name <room>)

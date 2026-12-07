@@ -1,0 +1,22 @@
+## completed-operator.soar -- agent-world: 1 elaboration, 1 compare.
+## A state rejects an operator whose implementation substate completed it (^completed-operator, set by implementation-completed in
+## generic-operator/implementation-completed.soar; v2.50 file split).
+
+## Elaborate completed operator -> rejects it.
+sp {agent-world*compare*state*completed-operator*reject
+   :default
+   (state <s> ^operator <op> +
+              ^completed-operator <op>)
+-->
+   (<s> ^operator <op> -)
+}
+
+## Elaborate completed operator -> removes the mark once the operator is no longer proposed.
+sp {agent-world*elaborate*state*completed-operator*remove
+   :default
+   :o-support
+   (state <s> ^completed-operator <op>)
+  -(<s> ^operator <op> +)
+-->
+   (<s> ^completed-operator <op> -)
+}

@@ -12,6 +12,10 @@
 ##   A-EP3: "may not be lifted out": slide is the only operator.
 ##   A-EP4: The start and target arrangements are not in the English; they were read from the original agent's initialize rules (JL allowed this). The goal names the square of every tile and of the blank.
 ##   A-EP5: Search control, not from the English (as for the other WorldSpec search tasks): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire); a situation is where each tile and the blank are.
+##
+## Search control generated from the structure of the description (not stated in the English): up to 72 task-operator instantiations
+## can be proposed in one state (at least 20), so the rules end with replacements for four library comparison rules
+## whose matching grows with the square of the number of proposals (preferences unchanged).
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
 production optimize-attribute square 9
 production optimize-attribute tile 8
@@ -127,12 +131,12 @@ sp {eight-puzzle*apply*initialize-eight-puzzle
    (log 1 (crlf) |Initialize eight-puzzle.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space, ^share-relation.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {eight-puzzle*elaborate*problem-space
    (state <s> ^name eight-puzzle)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name eight-puzzle ^copy-relation at ^share-relation next-to ^dont-copy-object-attribute goal-met)
+   (<p> ^name eight-puzzle ^copy-relation at ^share-relation next-to ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {eight-puzzle*elaborate*problem-space*mea-substate
@@ -141,7 +145,7 @@ sp {eight-puzzle*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name eight-puzzle ^dont-copy-object-attribute goal-met)
+   (<p> ^name eight-puzzle ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -150,30 +154,6 @@ sp {eight-puzzle*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {eight-puzzle*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name eight-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {eight-puzzle*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name eight-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator slide (statements 2, 3).
@@ -392,4 +372,77 @@ sp {eight-puzzle*elaborate*failure*repeated-situation
    (<ap9> ^object-handle <ph9>)
 -->
    (<s> ^failure <ds>)
+}
+
+## Many proposals (generated search control): the library's four comparisons of two acceptable operators are replaced
+## by versions that first mark the operator compared, so their matching grows with the number of proposals, not its square.
+## Mark a proposed smem-query operator.
+sp {agent-world*elaborate*smem-query-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name smem-query)
+-->
+   (<s> ^smem-query-candidate <op1>)
+}
+## Prefer a marked smem-query operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*task-operator-smem-query
+   :default
+   (state <s> ^smem-query-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed non-task operator.
+sp {agent-world*elaborate*non-task-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^task-operator false)
+-->
+   (<s> ^non-task-candidate <op1>)
+}
+## Prefer a marked non-task operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*task-operator-non-task-operator
+   :default
+   (state <s> ^non-task-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed cutoff-search operator.
+sp {selection-world*elaborate*cutoff-search-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name cutoff-search)
+-->
+   (<s> ^cutoff-search-candidate <op1>)
+}
+## Prefer a marked cutoff-search operator to a task operator (replaces the library rule of this name).
+sp {selection-world*compare*evaluate-operator*cutoff-search
+   :default
+   (state <s> ^cutoff-search-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed goal-completed operator in the top state.
+sp {agent-world*elaborate*goal-completed-candidate
+   :default
+   (state <s> ^superstate nil
+              ^operator <g> +)
+   (<g> ^name goal-completed)
+-->
+   (<s> ^goal-completed-candidate <g>)
+}
+## Prefer a marked goal-completed operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*goal-completed*task-operator
+   :default
+   (state <s> ^superstate nil
+              ^goal-completed-candidate <g>
+              ^operator <o> +)
+   (<o> ^task-operator true)
+-->
+   (<s> ^operator <g> > <o>)
 }

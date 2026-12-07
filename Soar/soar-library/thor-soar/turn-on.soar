@@ -1,22 +1,21 @@
 ## turn-on.soar -- thor-soar: 3 proposals, 6 applications.
 
 ## Propose turn-on.
-## MEA Selection
-sp {propose*turn-on*mea*no*time
-    :default
-   (state <s> ^flags.mea-operator-selection true
+## MEA Selection. How long a machine runs is not part of the desired: it is found by the duration elaborations below
+## (JL, 30 Nov 2026).
+sp {thor-soar*propose*turn-on*mea
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
              ^objects.object <object>)
    (<object> ^object-handle <object-handle>
-            -^class microwave
              ^activated false)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-object>)
    (<desired-object> ^activated true
-                    -^event-time
                      ^object-handle <object-handle>)
 -->
    (<s> ^operator <operator> +)
@@ -35,49 +34,16 @@ sp {propose*turn-on*mea*no*time
    (<desired2> ^holding-object.object-handle none)
 }
 
-## Propose turn-on.
-sp {propose*turn-on*mea*on*time
-    :default
-   (state <s> ^flags.mea-operator-selection true
-              ^world <world1>
-              ^desireds <desireds>)
-   (<world1> ^anchored-world true
-             ^objects.object <object>)
-   (<object> ^object-handle <object-handle>
-             ^activated false)
-   (<desireds> ^desired <desired>
-               ^unachieved <desired>)
-   (<desired> ^object <desired-object>)
-   (<desired-object> ^activated true
-                     ^event-time <event-time>
-                     ^object-handle <object-handle>)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name turn-on
-               ^task-operator true
-               ^action-handle turn-on
-               ^super-desired <desired>
-               ^argument1 <object>
-               ^argument2 <event-time>
-               ^argument-count 2
-               ^desireds <desireds2>)
-   (<desireds2> ^desired-count 2
-                ^desired <desired1> <desired2>)
-   (<desired1> ^object <desired-object1>)
-   (<desired-object1> ^reachable true
-                      ^object-handle <object-handle>)
-   (<desired2> ^holding-object.object-handle none)
-}
 
 ## Apply turn-on -> sets future-event, type, argument1 ....
 sp {thor-soar*apply*turn-on*future-event*microwave*toaster
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
            #   ^superstate.operator.name <super-operator-name>
               ^operator <operator>)
    (<operator> ^name turn-on
                ^argument1 <machine-object>
-               ^argument2 <event-time>
+               ^duration <event-time>
                ^pre-conditions-satisfied true)
    (<world> ^time <time>
             ^anchored-world true
@@ -113,14 +79,14 @@ sp {thor-soar*apply*turn-on*future-event*microwave*toaster
 
 ## Apply turn-on -> sets future-event, type, argument1 ....
 sp {thor-soar*apply*turn-on*future-event*stove*direct
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
              # ^superstate.operator <super-operator>
               ^operator <operator>)
   # (<super-operator> ^name <super-operator-name>)
    (<operator> ^name turn-on
                ^argument1 <stoveknob-object>
-               ^argument2 <event-time>
+               ^duration <event-time>
                ^pre-conditions-satisfied true)
    (<stoveknob-object> ^object-handle <stoveknob-object-handle>
                        ^class stoveknob
@@ -161,14 +127,14 @@ sp {thor-soar*apply*turn-on*future-event*stove*direct
 
 ## Apply turn-on -> sets future-event, type, argument1 ....
 sp {thor-soar*apply*turn-on*future-event*stove*indirect
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
           #    ^superstate.operator <super-operator>
               ^operator <operator>)
 #   (<super-operator> ^name <super-operator-name>)
    (<operator> ^name turn-on
                ^argument1 <stoveknob-object>
-               ^argument2 <event-time>
+               ^duration <event-time>
                ^pre-conditions-satisfied true)
    (<world> ^objects <objects>
             ^time <time>
@@ -214,12 +180,12 @@ sp {thor-soar*apply*turn-on*future-event*stove*indirect
 
 ## Apply turn-on -> sets future-event, type, argument1 ....
 sp {thor-soar*apply*turn-on*future-event*coffee
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^operator <operator>)
    (<operator> ^name turn-on
                ^argument1 <coffee-machine>
-               ^argument2 <event-time>
+               ^duration <event-time>
                ^pre-conditions-satisfied true)
    (<world> ^time <time>
             ^anchored-world true
@@ -258,12 +224,12 @@ sp {thor-soar*apply*turn-on*future-event*coffee
 
 ## Apply turn-on -> sets future-event, type, argument1 ....
 sp {thor-soar*apply*turn-on*future-event*dishwasher
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^operator <operator>)
    (<operator> ^name turn-on
                ^argument1 <dishwasher-machine>
-               ^argument2 <event-time>
+               ^duration <event-time>
                ^pre-conditions-satisfied true)
    (<world> ^time <time>
             ^anchored-world true
@@ -276,7 +242,7 @@ sp {thor-soar*apply*turn-on*future-event*dishwasher
    (<world> ^future-event <future-event>)
    (<future-event> ^type dishwasher
                    ^argument1 <object>
-                   ^argument2 <dishwasher-time>
+                   ^argument2 <dishwasher-machine>
                    ^argument-count 2
                    ^completion-time (+ <time> <event-time>)
                    ^property-change <property-change1> <property-change2> <property-change3> <property-change4>
@@ -301,9 +267,9 @@ sp {thor-soar*apply*turn-on*future-event*dishwasher
 }
 
 ## Apply turn-on -> sets activated.
-sp {apply*turn-on*internal*activate*on
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*turn-on*internal*activate*on
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name turn-on
                ^argument1 <object>
@@ -319,7 +285,6 @@ sp {apply*turn-on*internal*activate*on
 ## Propose turn-on.
 ## Non MEA Selection
 sp {thor-soar*propose*turn-on
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <object>
@@ -335,4 +300,92 @@ sp {thor-soar*propose*turn-on
                ^argument1 <object>
                ^argument-count 1
                ^pre-conditions-satisfied true)
+}
+
+## Duration of a turn-on (JL, 30 Nov 2026). How long a machine runs is found from what it holds and the constants, not
+## carried in the desireds or the operator's arguments. The future-event application rules read ^duration. The constants
+## are read from the top state: a composite operator's substate (cook-microwave, toast ...) has no ^constants of its own.
+## Elaborate turn-on duration: a microwave or toaster runs for the cook time of the food in it.
+sp {thor-soar*elaborate*operator*turn-on*duration*cook
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^world <world>
+              ^top-state.constants.food-cook-time <fct>)
+   (<op> ^name turn-on
+         ^argument1 <machine-object>)
+   (<machine-object> ^class << microwave toaster >>)
+   (<world> ^in <in>)
+   (<in> ^argument1 <food-object>
+         ^argument2 <machine-object>)
+   (<food-object> ^cookable true
+                  ^class <food-class>)
+   (<fct> ^<food-class> <duration>)
+-->
+   (<op> ^duration <duration>)
+}
+
+## Elaborate turn-on duration: a stove knob runs its burner for the cook time of the food on the burner.
+sp {thor-soar*elaborate*operator*turn-on*duration*stove*direct
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^world <world>
+              ^top-state.constants.food-cook-time <fct>)
+   (<op> ^name turn-on
+         ^argument1 <stoveknob-object>)
+   (<stoveknob-object> ^class stoveknob
+                       ^controls-object-handle <stoveburner-object-handle>)
+   (<world> ^in <in>)
+   (<in> ^argument1 <food-object>
+         ^argument2 <stoveburner-object>)
+   (<stoveburner-object> ^object-handle <stoveburner-object-handle>)
+   (<food-object> ^cookable true
+                  ^class <food-class>)
+   (<fct> ^<food-class> <duration>)
+-->
+   (<op> ^duration <duration>)
+}
+
+## Elaborate turn-on duration: a stove knob runs its burner for the cook time of the food in the pan on the burner.
+sp {thor-soar*elaborate*operator*turn-on*duration*stove*indirect
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^world <world>
+              ^top-state.constants.food-cook-time <fct>)
+   (<op> ^name turn-on
+         ^argument1 <stoveknob-object>)
+   (<stoveknob-object> ^class stoveknob
+                       ^controls-object-handle <stoveburner-object-handle>)
+   (<world> ^in <in> { <in2> <> <in> })
+   (<in> ^argument1 <food-object>
+         ^argument2 <pan-object>)
+   (<in2> ^argument1 <pan-object>
+          ^argument2 <stoveburner-object>)
+   (<stoveburner-object> ^object-handle <stoveburner-object-handle>)
+   (<food-object> ^cookable true
+                  ^class <food-class>)
+   (<fct> ^<food-class> <duration>)
+-->
+   (<op> ^duration <duration>)
+}
+
+## Elaborate turn-on duration: a coffee machine runs for the brew time.
+sp {thor-soar*elaborate*operator*turn-on*duration*coffee
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^top-state.constants.brew-time <duration>)
+   (<op> ^name turn-on
+         ^argument1.class coffeemachine)
+-->
+   (<op> ^duration <duration>)
+}
+
+## Elaborate turn-on duration: a dishwasher runs for the dishwasher time.
+sp {thor-soar*elaborate*operator*turn-on*duration*dishwasher
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^top-state.constants.dishwasher-time <duration>)
+   (<op> ^name turn-on
+         ^argument1.class dishwasher)
+-->
+   (<op> ^duration <duration>)
 }

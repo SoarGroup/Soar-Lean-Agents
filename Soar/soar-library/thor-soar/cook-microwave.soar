@@ -2,7 +2,6 @@
 
 ## Propose cook-microwave.
 sp {thor-soar*propose*cook-microwave*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^constants.food-cook-time.<food-type> <food-cook-time>
@@ -11,7 +10,7 @@ sp {thor-soar*propose*cook-microwave*mea
    (<world1> ^anchored-world true
              ^objects <objects>)
    (<objects> ^object <food-object>)
-   (<food-object> ^<< origin-object-handle object-handle >> <o-food-object-handle>
+   (<food-object> ^object-handle <o-food-object-handle>
                   ^object-handle <food-object-handle>
                  -^class << bread breadsliced >>
                   ^class <food-type>
@@ -56,14 +55,13 @@ sp {thor-soar*propose*cook-microwave*mea
               ^cookable true)
    (<desired-ef1> ^object <ef-object>)
    (<ef-object> ^activated true
-                ^event-time <food-cook-time>
                 ^object-handle |Undefined-microwave|)
 }
 
 ## Preference for cook-microwave pref-cook-on-stove.
 sp {thor-soar*compare*cook-microwave*pref-cook-on-stove
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
              -^desireds.desired.object.cooked-by microwave)
    (<op1> ^name cook-microwave
           ^argument1.cooks-on-stove true)
@@ -74,8 +72,8 @@ sp {thor-soar*compare*cook-microwave*pref-cook-on-stove
 ## Preference for cook-microwave prefer one with in microwave.
 ## if object already in microwave - prefer cooking it (not sure why this is included)
 sp {thor-soar*compare*cook-microwave*prefer*one*with*in*microwave
-    :default
-   (state <s> ^world.in.argument1.object-handle <ooh>
+   (state <s> ^problem-space.name thor-world
+              ^world.in.argument1.object-handle <ooh>
               ^flags.task-search-control true
               ^operator <op1> +)
    (<op1> ^name cook-microwave
@@ -87,7 +85,6 @@ sp {thor-soar*compare*cook-microwave*prefer*one*with*in*microwave
 
 ## Propose cook-microwave.
 sp {thor-soar*propose*cook-microwave
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^constants.food-cook-time <food-cook-time>

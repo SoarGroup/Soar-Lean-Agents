@@ -1,14 +1,15 @@
 ## open-closed.soar -- thor-soar: 1 elaboration.
 
 ## Elaborate state receptacle -> sets open.
-sp {elaborations*elaborate*state*receptacle
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*state*receptacle
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^scene.objects.object <object-int>)
-   (<object-int> -^class floor
-                  ^receptacle true
+   (<object-int> ^receptacle true
                  -^openable true
                  -^derived-from-input.open)
+  -{(<object-int> ^class <background-class>)
+    (<s> ^constants.background-class <background-class>)}
 -->
    (<object-int> ^open true)     # so always open
 }

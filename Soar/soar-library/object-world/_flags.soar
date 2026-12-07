@@ -1,0 +1,24 @@
+## _flags.soar -- object-world: 2 elaborations: defaults of the flags object-world reads (moved from agent-world in v2.50).
+## agent-world creates ^flags and copies ^flag-override into it.
+
+## Elaborate flags default smem-store -> sets smem-store.
+## true: store class structures in smem when a desired is achieved.
+sp {object-world*elaborate*flags*default*smem-store
+   :default
+   (state <s> ^superstate nil
+              ^flags <f>
+             -^flag-override.smem-store <any>)
+-->
+   (<f> ^smem-store false)
+}
+
+## Elaborate flags default explore -> sets explore.
+## true: explore the room for objects.
+sp {object-world*elaborate*flags*default*explore
+   :default
+   (state <s> ^superstate nil
+              ^flags <f>
+             -^flag-override.explore <any>)
+-->
+   (<f> ^explore false)
+}

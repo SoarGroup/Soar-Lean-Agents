@@ -1,0 +1,53 @@
+## start-scoring (non-task operator, L9-023): from the second record on, once a new record is in (and the game goes on), mark the scoring round, which lets split.soar score
+## the consistent candidates. Operators are selected only at quiescence, so the consistent set is complete by then.
+
+sp {mastermind*propose*start-scoring
+   (state <s> ^name mastermind
+              ^game-over false
+              ^guesses-reported { <n> > 1 }
+              ^world.objects.game.records <n>
+              ^scoring-round <> <n>)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name start-scoring
+        ^task-operator false
+        ^round <n>)
+}
+
+sp {mastermind*apply*start-scoring
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^scoring-round <old>)
+   (<o> ^name start-scoring
+        ^round <n>)
+-->
+   (<s> ^scoring-round <old> -
+        ^scoring-round <n>)
+}
+
+## count-parts (non-task operator, L9-023): once the pairs of the scoring round are scored, mark the parts round, which lets split.soar count each
+## candidate's parts.
+
+sp {mastermind*propose*count-parts
+   (state <s> ^name mastermind
+              ^game-over false
+              ^guesses-reported { <n> > 0 }
+              ^scoring-round <n>
+              ^parts-round <> <n>)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name count-parts
+        ^task-operator false
+        ^round <n>)
+}
+
+sp {mastermind*apply*count-parts
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^parts-round <old>)
+   (<o> ^name count-parts
+        ^round <n>)
+-->
+   (<s> ^parts-round <old> -
+        ^parts-round <n>)
+}

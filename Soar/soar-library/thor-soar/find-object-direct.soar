@@ -1,0 +1,105 @@
+## find-object-direct.soar -- thor-soar: 1 elaboration (paired classes), 1 elaboration (distances), 4 compares: Thor search control for find-object-direct. The proposals are in object-world (moved 1 Dec 2026).
+
+## Preference for find-object-direct anchored-reachable.
+sp {thor-soar*compare*find-object-direct*anchored-reachable
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name find-object-direct
+          ^argument1 <argument1>
+          ^argument2.reachable true)
+   (<op2> ^name find-object-direct
+          ^argument1 <argument1>
+          ^argument2.reachable false)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Preference for find-object-direct accessible.
+sp {thor-soar*compare*find-object-direct*accessible
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name find-object-direct
+         -^argument2.accessible true
+          ^argument2.reachable <value>)
+   (<op2> ^name find-object-direct
+          ^argument2.accessible true
+          ^argument2.reachable <value>)
+-->
+   (<s> ^operator <op1> < <op2>)
+}
+
+## Elaborate compute-distances find-object-direct -> sets expected-distance.
+sp {thor-soar*elaborate*compute-distances*find-object-direct
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+              ^real true
+              ^external-top-state.scene.self.pose <pos>)
+   (<op1> ^name find-object-direct
+          ^argument2 <argument2>)
+   (<argument2> ^reachable false)
+   (<pos> ^x <x> ^y <y>)
+   (<argument2> ^x <x2> ^y <y2>)
+-->
+   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x2>) (* 100.0 <y2>)) 0))
+}
+
+## Preference for find-object-direct distance.
+sp {thor-soar*compare*find-object-direct*distance
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name find-object-direct
+          ^argument1 <argument1>
+          ^argument2 <argument2>
+          ^expected-distance <edistance>)
+   (<argument2> ^reachable <reachable>
+                ^accessible <accessible>)
+   (<op2> ^name find-object-direct
+          ^argument1 <argument1>
+          ^argument2 <argument22>
+          ^expected-distance > <edistance>)
+   (<argument22> ^reachable <reachable>
+                 ^accessible <accessible>)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Preference for find-object-direct surface-within-reach (3 Dec 2026, JL): when an undefined surface is grounded, a surface
+## outside the reach distance is rejected if an accessible surface within it is a candidate (the SVS result, in view or
+## not; thor-soar*propose*look-at*mea*within-reach then brings it into view). A reject, not a better-than preference,
+## because the distance preference above compares the centers of the surfaces and can point the other way for a long counter.
+sp {thor-soar*compare*find-object-direct*surface-within-reach
+   (state <s> ^problem-space.name thor-world
+              ^external-top-state.svs.command.extract <filter>
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<filter> ^name reachable-objects
+             ^result.record.value <handle1>)
+   (<op1> ^name find-object-direct
+          ^argument1 <argument1>
+          ^argument2 <a2>)
+   (<a2> ^surface true
+         ^accessible true
+         ^object-handle <handle1>)
+   (<op2> ^name find-object-direct
+          ^argument1 <argument1>
+          ^argument2 <b2>)
+   (<b2> ^surface true
+         ^reachable false
+         ^object-handle <handle2>)
+  -(<filter> ^result.record.value <handle2>)
+-->
+   (<s> ^operator <op2> -)
+}
+
+## Elaborate grounding paired-class -> sets grounding-paired-class.
+## Stove knobs and burners are grounded only in pairs, through a world ^controlled-by relation
+## (object-world*propose*find-object-direct*object-handle*paired-relation), never one at a time by class (L13-015, L20-026).
+sp {thor-soar*elaborate*grounding-paired-class
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil)
+-->
+   (<s> ^grounding-paired-class stoveknob stoveburner)
+}

@@ -1,0 +1,201 @@
+## increment-current-evaluation-depth.soar -- selection-world: 1 elaboration, 2 proposals, 9 applications.
+
+## ==== depth ====
+
+## Elaborate selection item-no-evaluation -> sets item-no-e.
+sp {selection-world*elaborate*selection*item-no-evaluation
+   :default
+   (state <s> ^name selection
+              ^item <item>)
+  -{(<s> ^evaluation <evaluation>)
+    (<evaluation> ^super-operator <item>
+                  ^value true)}
+-->
+   (<s> ^item-no-evaluation true)
+}
+
+## Propose increment-current-evaluation-depth.
+sp {selection-world*propose*selection*increment-current-evaluation-depth
+   :default
+   (state <s> ^name selection
+              ^top-selection true
+              ^remaining-operators 0
+              ^max-evaluation-depth <med>
+              ^current-evaluation-depth <current-evaluation-depth>)
+   (<current-evaluation-depth> ^value { < <med> <value> })
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name increment-current-evaluation-depth
+               ^current-evaluation-depth <current-evaluation-depth>)
+}
+
+## Propose increment-current-evaluation-depth.
+## Can arise from chunks applying without a decrement of remaining-operators
+sp {selection-world*propose*selection*increment-current-evaluation-depth*all-evals-have-values
+   :default
+   (state <s> ^name selection
+              ^top-selection true
+              ^max-evaluation-depth <med>
+              ^current-evaluation-depth <current-evaluation-depth>
+             -^item-no-evaluation true)
+   (<current-evaluation-depth> ^value { < <med> <value> })
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name increment-current-evaluation-depth
+               ^current-evaluation-depth <current-evaluation-depth>)
+}
+
+## Apply increment-current-evaluation-depth -> sets remaining-operators, value.
+sp {selection-world*apply*increment-current-evaluation-depth
+   :default
+   (state <s> ^operator <operator>
+              ^item-count <item-count>
+              ^remaining-operators <remaining-operators>
+              ^current-evaluation-depth <current-evaluation-depth>)
+   (<current-evaluation-depth> ^value <value>)
+   (<operator> ^name increment-current-evaluation-depth)
+-->
+   (log 1 (crlf) |New evaluation depth: | (+ 1 <value>))
+   (<s> ^remaining-operators  <remaining-operators> -
+                              <item-count>)
+   (<current-evaluation-depth> ^value <value> -
+                                      (+ 1 <value>))
+}
+
+## Apply increment-current-evaluation-depth -> sets evaluation.
+## v2.50 (4 Dec 2026, JL; L16-030): evaluations that are verdicts on the state the operator produces are kept, since a deeper
+## search cannot change them: also prohibit-failure, partial-failure, constraint-failure, required-success and indifferent.
+## Recomputed: depth-exceeded, depth-exhaustion, random-path-failure, partial-success, failed-grounding and failure-cutoff.
+sp {selection-world*apply*increment-current-evaluation*clean-up-evaluations
+   :default
+   (state <s> ^operator <operator>
+              ^evaluation <evaluation2>)
+   (<operator> ^name increment-current-evaluation-depth
+               ^current-evaluation-depth <current-evaluation-depth>)
+   (<evaluation2> ^value true
+                 -^symbolic-value << failure lose prohibit-failure partial-failure constraint-failure exhaustion-failure no-evaluation
+                                     required-success indifferent success >>
+                 -^numeric-value)
+-->
+   (<s> ^evaluation <evaluation2> -)
+}
+
+## ==== cost cap (L16-050) ====
+
+## Iterative deepening on cost (^flags.iterative-step cost). The depth counter becomes an iteration index (it is no longer
+## decremented per operator); each iteration has a cost cap, ^cost-cap. A look-ahead branch whose cost bound exceeds the cap
+## is cut off (exceed-depth). The next cap is the smallest cut-off bound above the current cap (IDA*), or
+## cap + ^flags.cost-quantum when that flag is set.
+
+## Apply increment-current-evaluation-depth (IDA*): the next cap is the smallest cut-off bound above the current cap.
+sp {selection-world*apply*increment-current-evaluation-depth*cost-cap*bound
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^flags.iterative-step cost
+             -^flags.cost-quantum
+              ^cost-cap <cap>
+              ^evaluation <evaluation>)
+   (<evaluation> ^symbolic-value depth-exceeded
+                 ^estimated-total-cost { <bound> > <cap> })
+  -{(<s> ^evaluation <other>)
+    (<other> ^symbolic-value depth-exceeded
+             ^estimated-total-cost { < <bound> > <cap> })}
+-->
+   (log 1 (crlf) |New cost cap: | <bound>)
+   (<s> ^cost-cap <bound> <cap> -)}
+
+## Apply increment-current-evaluation-depth (no cut-off bound known): the cap rises by one.
+sp {selection-world*apply*increment-current-evaluation-depth*cost-cap*fallback
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^flags.iterative-step cost
+             -^flags.cost-quantum
+              ^cost-cap <cap>)
+  -{(<s> ^evaluation <evaluation>)
+    (<evaluation> ^symbolic-value depth-exceeded
+                  ^estimated-total-cost > <cap>)}
+-->
+   (log 1 (crlf) |New cost cap (no bound): | (+ <cap> 1))
+   (<s> ^cost-cap (+ <cap> 1) <cap> -)}
+
+## Apply increment-current-evaluation-depth with ^flags.cost-quantum: the cap rises by the quantum.
+sp {selection-world*apply*increment-current-evaluation-depth*cost-cap*quantum
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^flags.iterative-step cost
+              ^flags.cost-quantum <quantum>
+              ^cost-cap <cap>)
+-->
+   (log 1 (crlf) |New cost cap: | (+ <cap> <quantum>))
+   (<s> ^cost-cap (+ <cap> <quantum>) <cap> -)}
+
+## Apply increment-current-evaluation-depth (cost cap) -> drops evaluations whose value lies above the cap just finished.
+## A success found beyond the cap came from a search that was cut at the cap, so a cheaper path in the same subtree may exist
+## (the last operator of a path can exceed the cap and still succeed). Such a value is re-evaluated at the next cap.
+sp {selection-world*apply*increment-current-evaluation-depth*cost-cap*drop-over-cap
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^flags.iterative-step cost
+              ^cost-cap <cap>
+              ^evaluation <evaluation>)
+   (<evaluation> ^numeric-value { > <cap> <> no-value })
+-->
+   (<s> ^evaluation <evaluation> -)}
+
+## ==== lower bounds (L16-049) ====
+
+## Lower bounds of evaluations (^flags.iterative-step tie-impasse or operator (operator from v2.40), ^flags.optimize true, cost metric).
+## With tie-impasse depth the depth counts nested ties, not operators: after a nested tie is decided the look-ahead goes on applying
+## operators, so the value of an operator is the result of one look-ahead path whose nested choices were made on partial information.
+## A success on that path is a real cost (an upper bound); a failure or failure-cutoff on it does not prove the operator worse.
+## Each evaluation holds one ^lower-bound: none while no branch below it has been cut off by the depth, otherwise the lowest cost bound
+## of such a branch. It starts as none and is replaced, never negated, so chunks built over it keep the test.
+## The top selection (^bound-check true) lets an evaluation lose only when it is closed (Impasse__Operator_Tie/elaborations.soar): its lower bound is
+## none or not below the best value found. Otherwise the top tie stays, the depth is incremented, and the evaluation is evaluated again.
+
+## Apply increment-current-evaluation-depth -> removes the evaluations that are not closed; they are evaluated again at the new depth.
+## The negated test is on the top selection's own evaluations and makes no result, so no chunk is built from it.
+sp {selection-world*apply*increment-current-evaluation-depth*remove-open-evaluations
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^bound-check true
+              ^evaluation <evaluation>)
+   (<evaluation> ^lower-bound <> none
+                -^closed true)
+-->
+   (<s> ^evaluation <evaluation> -)}
+
+## ==== aspiration ====
+
+## Adaptive aspiration (satisficing). Set ^flags.aspiration <level> (a cost) to accept the first success that costs no more than the level.
+## When an iteration ends without an acceptable success, the level rises by ^flags.aspiration-step (default 1) and the search continues.
+## Lower is better only (cost metric); not used when the task states ^better higher.
+
+## Apply increment-current-evaluation-depth (depth iteration) -> relaxes the aspiration level when no success is acceptable.
+sp {selection-world*apply*increment-current-evaluation-depth*aspiration*relax
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^flags.iterative-step operator
+              ^flags.aspiration-step <step>
+              ^aspiration-level <level>)
+  -{(<s> ^evaluation <evaluation>)
+    (<evaluation> ^symbolic-value success
+                  ^numeric-value { <= <level> <> no-value })}
+-->
+   (log 1 (crlf) |Aspiration level: | (+ <level> <step>))
+   (<s> ^aspiration-level (+ <level> <step>) <level> -)}
+
+## Apply increment-current-evaluation-depth (cost-cap iteration) -> relaxes the level once the cap has reached it.
+sp {selection-world*apply*increment-current-evaluation-depth*aspiration*relax*cost-cap
+   :default
+   (state <s> ^operator.name increment-current-evaluation-depth
+              ^flags.iterative-step cost
+              ^flags.aspiration-step <step>
+              ^aspiration-level <level>
+              ^cost-cap >= <level>)
+  -{(<s> ^evaluation <evaluation>)
+    (<evaluation> ^symbolic-value success
+                  ^numeric-value { <= <level> <> no-value })}
+-->
+   (log 1 (crlf) |Aspiration level: | (+ <level> <step>))
+   (<s> ^aspiration-level (+ <level> <step>) <level> -)}

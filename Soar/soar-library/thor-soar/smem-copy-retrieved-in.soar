@@ -2,7 +2,6 @@
 
 ## Propose smem-copy-retrieved-in.
 sp {thor-soar*propose*smem-copy-retrieved-in
-    :default
    (state <s> ^quiescence t
               ^problem-space.name thor-world
               ^superstate.operator.name find-object
@@ -20,8 +19,8 @@ sp {thor-soar*propose*smem-copy-retrieved-in
 ## Preference for smem-copy-retrieved-in.
 ## If can anchor to existing object directly, don't look in epmem.
 sp {thor-soar*compare*smem-copy-retrieved-in
-    :default
-   (state <s>^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+             ^operator <op1> +
                        { <> <op1> <op2> }  +)
    (<op1> ^name smem-copy-retrieved-in)
    (<op2> ^name << search-smem search-closed-receptacles scan-room >>)
@@ -30,9 +29,9 @@ sp {thor-soar*compare*smem-copy-retrieved-in
 }
 
 ## Apply smem-copy-retrieved-in -> sets in, argument1, argument2 ....
-sp {apply*smem-copy-retrieved-in*create-in
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-in*create-in
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene <scene>
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
@@ -45,8 +44,7 @@ sp {apply*smem-copy-retrieved-in*create-in
          ^argument3 <new-arg1>
          ^argument4 <new-arg2>)
   -{(<scene-objects> ^object <scene-object>)
-    (<scene-object> ^object-handle <smem-container-handle>
-                    ^derived-from-input)}
+    (<scene-object> ^object-handle <smem-container-handle>)}  # any scene object with this handle, not only one from input
 -->
    (<scene> ^in <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -61,9 +59,9 @@ sp {apply*smem-copy-retrieved-in*create-in
 }
 
 ## Apply smem-copy-retrieved-in -> sets on, argument1, argument2 ....
-sp {apply*smem-copy-retrieved-in*create-on
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-in*create-on
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene <scene>
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
@@ -76,8 +74,7 @@ sp {apply*smem-copy-retrieved-in*create-on
          ^argument3 <new-arg1>
          ^argument4 <new-arg2>)
   -{(<scene-objects> ^object <scene-object>)
-    (<scene-object> ^object-handle <smem-container-handle>
-                    ^derived-from-input)}
+    (<scene-object> ^object-handle <smem-container-handle>)}  # any scene object with this handle, not only one from input
 -->
    (<scene> ^on <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -93,15 +90,14 @@ sp {apply*smem-copy-retrieved-in*create-on
 
 ## Apply smem-copy-retrieved-in -> sets in, argument1, argument2 ....
 ## If already see the container - no need to create it.
-sp {apply*smem-copy-retrieved-in*create-in*argument2-exist
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-in*create-in*argument2-exist
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene <scene>
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
    (<scene-objects> ^object <scene-object>)
-   (<scene-object> ^object-handle <smem-container-handle>
-                   ^derived-from-input)
+   (<scene-object> ^object-handle <smem-container-handle>)  # any scene object with this handle, not only one from input
    (<op> ^name smem-copy-retrieved-in
          ^argument1 <in>
          ^argument2 <new-in>
@@ -121,15 +117,14 @@ sp {apply*smem-copy-retrieved-in*create-in*argument2-exist
 }
 
 ## Apply smem-copy-retrieved-in -> sets on, argument1, argument2 ....
-sp {apply*smem-copy-retrieved-in*create-on*argument2-exist
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-in*create-on*argument2-exist
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene <scene>
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
    (<scene-objects> ^object <scene-object>)
-   (<scene-object> ^object-handle <smem-container-handle>
-                   ^derived-from-input)
+   (<scene-object> ^object-handle <smem-container-handle>)  # any scene object with this handle, not only one from input
    (<op> ^name smem-copy-retrieved-in
          ^argument1 <in>
          ^argument2 <new-in>
@@ -149,9 +144,9 @@ sp {apply*smem-copy-retrieved-in*create-on*argument2-exist
 }
 
 ## Apply smem-copy-retrieved-in -> sets retrieved-in.
-sp {apply*smem-copy-retrieved-in*create-argument1
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-in*create-argument1
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene <scene>)
    (<scene> ^objects <scene-objects>)
    (<scene-objects> ^object <new-arg1>)
@@ -160,16 +155,16 @@ sp {apply*smem-copy-retrieved-in*create-argument1
          ^argument2 <new-in>
          ^argument3 <new-arg1>)
    (<in> ^argument1 <argument1>)
-   (<argument1> ^{ <> smem-stored <> derived-from-input <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
+   (<argument1> ^{ <> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
 -->
    (<s> ^retrieved-in <in> -)
    (<new-arg1> ^<attribute> <value>)
 }
 
 ## Apply smem-copy-retrieved-in.
-sp {apply*smem-copy-retrieved-in*create-argument2
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-in*create-argument2
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene <scene>)
    (<scene> ^objects <scene-objects>)
    (<scene-objects> ^object <new-arg2>)
@@ -180,7 +175,7 @@ sp {apply*smem-copy-retrieved-in*create-argument2
          ^argument2 <new-in>
          ^argument4 <new-arg2>)
    (<in> ^argument2 <argument2>)
-   (<argument2> ^{ <> smem-stored <> derived-from-input <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
+   (<argument2> ^{ <> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
 -->
    (<new-arg2> ^<attribute> <value>)
 }

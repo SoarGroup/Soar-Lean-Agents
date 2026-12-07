@@ -1,0 +1,18 @@
+## Goal and failure (Soar-Conventions L6P-004, L6P-006): the environment reports the game solved, or lost.
+
+sp {mastermind*elaborate*state*success
+   (state <s> ^name mastermind
+              ^desired <d>
+              ^game-result solved)
+   (<d> ^result solved)
+-->
+   (<s> ^success <d>)
+}
+
+sp {mastermind*elaborate*state*failure
+   (state <s> ^name mastermind
+              ^desired <d>
+              ^game-result lost)
+-->
+   (<s> ^failure <d>)
+}

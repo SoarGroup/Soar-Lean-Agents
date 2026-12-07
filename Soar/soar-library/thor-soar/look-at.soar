@@ -1,8 +1,7 @@
-## look-at.soar -- thor-soar: 2 proposals, 1 compare, 1 application.
+## look-at.soar -- thor-soar: 4 proposals, 2 compares, 3 applications.
 
 ## Propose look-at.
 sp {thor-soar*propose*look-at
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world>
@@ -29,7 +28,6 @@ sp {thor-soar*propose*look-at
 
 ## Propose look-at.
 sp {thor-soar*propose*look-at2
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world>
@@ -54,10 +52,140 @@ sp {thor-soar*propose*look-at2
                ^argument-count 1)
 }
 
+## Propose look-at for an object that has to be reachable and is already within reach, but not in view (3 Dec 2026, JL).
+## ^reachable needs the object in view (elaborations/reachable.soar); when SVS already has it within the reach distance,
+## turning to look at it is enough and no go-to is needed. Wanted where the agent cannot move: next to an open drawer or
+## lower cabinet with something in its hand, it looks at the counter beside it and puts the object down there.
+## The SVS result is read directly (^external-top-state.svs): an attribute added to a scene object would be removed by the
+## scene-update rules, which keep a fixed list of attributes. In look-ahead it is proposed until a go-to has been applied.
+sp {thor-soar*propose*look-at*mea*within-reach
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
+              ^external-top-state.svs.command.extract <filter>
+              ^world <world>
+              ^desireds <desireds>)
+   (<world> ^anchored-world true
+           -^moved-in-look-ahead true
+            ^objects.object <object>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^reachable true
+                     ^object-handle <object-handle>)
+   (<object> ^object-handle <object-handle>
+             ^in-view false
+            -^looked-at true)
+   (<filter> ^name reachable-objects
+             ^result.record.value <object-handle>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name look-at
+               ^within-reach true
+               ^pre-conditions-satisfied true
+               ^task-operator true
+               ^action-handle look-at
+               ^super-desired <desired>
+               ^argument1 <object>
+               ^argument-count 1)
+}
+
+## Propose look-at for an object that has to be reachable, is out of view, and is in an open container that is within reach
+## (v2.50, 6 Dec 2026, JL). The agent has just opened the container (open-container needs it reachable), but in AI2-THOR
+## the camera may not see into it, so the object is not on the input-link, SVS has no record of it, and ^reachable stays
+## false. go-to was then proposed for it; go-to wants the agent mobile, so its substate closed the container, the object
+## was no longer accessible, and open-container and go-to alternated to the decision limit (make-toast, get-object
+## Knife44 in Drawer29). Looking at the object brings it into view. ^within-reach true: in look-ahead the object becomes
+## in view and reachable (thor-soar*apply*look-at*internal*within-reach), and go-to for it is rejected while this look-at
+## is proposed (thor-soar*compare*look-at*within-reach*reject-go-to).
+sp {thor-soar*propose*look-at*mea*in-open-container
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
+              ^world <world>
+              ^desireds <desireds>)
+   (<world> ^anchored-world true
+           -^moved-in-look-ahead true
+            ^objects.object <object>
+            ^in <in>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^reachable true
+                     ^object-handle <object-handle>)
+   (<object> ^object-handle <object-handle>
+             ^in-view false
+            -^looked-at true)
+   (<in> ^argument1 <object>
+         ^argument2 <container>)
+   (<container> ^open true
+                ^reachable true)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name look-at
+               ^within-reach true
+               ^pre-conditions-satisfied true
+               ^task-operator true
+               ^action-handle look-at
+               ^super-desired <desired>
+               ^argument1 <object>
+               ^argument-count 1)
+}
+
+## Apply look-at within reach in look-ahead (3 Dec 2026, JL): the object comes into view and is reachable. Without an
+## internal model the look-at above was not available in look-ahead, and an evaluation with something in the gripper next
+## to an open container regressed without end (put-on, go-to, close-container, put-on ...).
+sp {thor-soar*apply*look-at*internal*within-reach
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
+              ^operator <operator>)
+   (<operator> ^name look-at
+               ^within-reach true
+               ^argument1 <object>)
+   (<object> ^object-handle <object-handle>
+             ^in-view <in-view>
+             ^reachable <reachable>)
+-->
+   (log 1 (crlf) |Apply look-at within reach: | <object-handle> | internal.|)
+   (<object> ^in-view <in-view> -
+                      true
+             ^reachable <reachable> -
+                        true
+             ^looked-at true)
+}
+
+## The SVS result describes where the robot really is. After a go-to in look-ahead it no longer applies, so the look-ahead
+## world is marked and the look-at above is not proposed there.
+sp {thor-soar*apply*go-to*internal*moved-in-look-ahead
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
+              ^operator <operator>
+              ^world <world>)
+   (<operator> ^name go-to
+               ^pre-conditions-satisfied true)
+   (<world> ^anchored-world true
+           -^moved-in-look-ahead true)
+-->
+   (<world> ^moved-in-look-ahead true)
+}
+
+## Preference: go-to for an object is rejected while the look-at above is proposed for it. (A better-than preference
+## would conflict with thor-soar*compare*look-at, which makes look-at worse than every other task operator.)
+sp {thor-soar*compare*look-at*within-reach*reject-go-to
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+              ^operator <op2> +)
+   (<op1> ^name look-at
+          ^within-reach true
+          ^argument1.object-handle <object-handle>)
+   (<op2> ^name go-to
+          ^argument1.object-handle <object-handle>)
+-->
+   (<s> ^operator <op2> -)
+}
+
 ## Preference for Thor-Soar-Agent2 look-at.
-sp {Thor-Soar-Agent2*compare*look-at
-    :default
-   (state <s> ^operator <op1> +
+sp {thor-soar*compare*look-at
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name look-at)
    (<op2> ^name <> look-at
@@ -67,10 +195,10 @@ sp {Thor-Soar-Agent2*compare*look-at
 }
 
 ## Apply look-at (o-support) -> sets looked-at.
-sp {apply*operator*external*argument1*look-at2x
+sp {thor-soar*apply*operator*external*argument1*look-at2x
    :o-support
-    :default
-   (state <s> ^internal-actions true
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>)
    (<operator> ^name look-at
                ^argument1 <object>

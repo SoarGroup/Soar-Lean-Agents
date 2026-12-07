@@ -2,7 +2,6 @@
 
 ## Propose initialize-thor-soar.
 sp {thor-soar*propose*initialize-thor-soar
-    :default
    (state <s> ^superstate nil
               ^world <world>
              -^name thor-soar)
@@ -13,8 +12,7 @@ sp {thor-soar*propose*initialize-thor-soar
 
 ## Apply thor-soar -> sets room-name, scene-name.
 ## Main apply rule
-sp {apply*initialize-thor-soar*thor-soar
-    :default
+sp {thor-soar*apply*initialize-thor-soar
    (state <s> ^operator.name initialize-thor-soar
               ^io.input-link <input>
               ^scene <scene>)
@@ -27,8 +25,7 @@ sp {apply*initialize-thor-soar*thor-soar
 }
 
 ## Apply initialize-thor-soar -> sets smem-query, cue, copy-destination ....
-sp {apply*initialize-thor-soar*smem-retrieve
-    :default
+sp {thor-soar*apply*initialize-thor-soar*smem-retrieve
    (state <s> ^operator.name initialize-thor-soar)
 -->
    (<s> ^smem-query <query1> <query2>)
@@ -43,8 +40,7 @@ sp {apply*initialize-thor-soar*smem-retrieve
 }
 
 ## Apply initialize-thor-soar -> sets smem-query, cue, copy-destination ....
-sp {apply*initialize-thor-soar*smem-retrieve2
-    :default
+sp {thor-soar*apply*initialize-thor-soar*smem-retrieve2
    (state <s> ^operator.name initialize-thor-soar
               ^flags.initialize-scene-with-smem true)
 -->
@@ -56,8 +52,7 @@ sp {apply*initialize-thor-soar*smem-retrieve2
 }
 
 ## Apply initialize-thor-soar -> sets explore-structure, classes, actions ....
-sp {apply*initialize-thor-soar*explore-stuff
-    :default
+sp {thor-soar*apply*initialize-thor-soar*explore-stuff
    (state <s> ^operator.name initialize-thor-soar
               ^flags.explore true)
 -->

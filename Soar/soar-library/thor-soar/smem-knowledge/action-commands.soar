@@ -1,0 +1,369 @@
+#####################################################
+# File: smem/src/action-commands.soar
+# This file contains smem definitions for the agent's
+#   action commands it can put on the output link
+#####################################################
+
+#turn
+#  arg1: degrees (float)
+smem --add {
+   (@operator-action-turn1 ^instance-of action-operator 
+          ^operator-handle action-turn1
+          ^output-command-name turn
+          ^argument-count 1
+          ^argument1 <argument1>
+          ^applicability <applicability>
+          ^preconditions <preconditions>
+          ^achieves-desireds <achieves>)
+
+     (<argument1> ^type value-argument
+                  ^value-slot <value-slot1>)
+       (<value-slot1> ^type value-slot
+                      ^value-type float
+                      ^from-concept-slot <concept-slot1>
+                      ^from-attribute yaw-degrees)
+
+     (<applicability> ^type predicate-set ^predicate-count 0)
+     (<preconditions> ^type predicate-set ^predicate-count 0)
+     (<achieves> ^type predicate-set ^predicate-count 1
+                 ^predicate <achieve1>)
+     (<achieve1> ^type task-predicate
+                 ^usage achieves-desired
+                 ^reference-task-handle turn
+                 ^argument-count 1
+                 ^argument1 <task-arg1>)
+       (<task-arg1> ^type concept-argument
+                    ^concept-slot <concept-slot1>)
+         (<concept-slot1> ^type concept-slot
+                          ^default @concept-right)
+}
+
+# drive
+#   arg1: direction (concept)
+#   arg1: meters (float)
+smem --add {
+   (@operator-action-drive1 ^instance-of action-operator 
+          ^operator-handle action-drive1
+          ^output-command-name drive
+          ^argument-count 1
+          ^argument1 <argument1>
+          ^applicability <applicability>
+          ^preconditions <preconditions>
+          ^achieves-desireds <achieves>)
+
+     (<argument1> ^type concept-argument
+                  ^concept-slot <concept-slot1>)
+       (<concept-slot1> ^type concept-slot
+                        ^default @concept-forward)
+
+     (<applicability> ^type predicate-set ^predicate-count 0)
+     (<preconditions> ^type predicate-set ^predicate-count 0)
+     (<achieves> ^type predicate-set ^predicate-count 1
+                 ^predicate <achieve1>)
+     (<achieve1> ^type task-predicate
+                 ^usage achieves-desired
+                 ^reference-task-handle drive
+                 ^argument-count 1
+                 ^argument1 <task-arg1>)
+       (<task-arg1> ^type concept-argument
+                    ^concept-slot <concept-slot1>)
+}
+
+# look
+#   arg1: degrees (float)
+smem --add {
+   (@operator-action-look1 ^instance-of action-operator 
+          ^operator-handle action-look1
+          ^output-command-name look
+          ^argument-count 1
+          ^argument1 <argument1>
+          ^applicability <applicability>
+          ^preconditions <preconditions>
+          ^achieves-desireds <achieves>)
+
+     (<argument1> ^type concept-argument
+                  ^concept-slot <concept-slot1>)
+       (<concept-slot1> ^type concept-slot
+                        ^default @concept-up)
+
+     (<applicability> ^type predicate-set ^predicate-count 0)
+     (<preconditions> ^type predicate-set ^predicate-count 0)
+     (<achieves> ^type predicate-set ^predicate-count 1
+                 ^predicate <achieve1>)
+     (<achieve1> ^type task-predicate
+                 ^usage achieves-desired
+                 ^reference-task-handle look
+                 ^argument-count 1
+                 ^argument1 <task-arg1>)
+       (<task-arg1> ^type concept-argument
+                    ^concept-slot <concept-slot1>)
+}
+
+## pick-up
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-pick-up ^action-handle pick-up ^type action ^instance-of action-command 
+#                    ^operator-name pick-up-command
+#                    ^argument-count 1
+#                    ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## put-down
+##   arg1: receptacle (object-handle)
+#smem --add {
+#   (@action-put-down ^action-handle put-down ^type action ^instance-of action-command 
+#                     ^operator-name put-down-command
+#                     ^argument-count 1
+#                     ^argument1 <argument1>)
+#      (<argument1> ^name receptacle ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## open
+##   arg1: object (object-handle)
+##   arg2: openness (float)
+#smem --add {
+#   (@action-open ^action-handle open ^type action ^instance-of action-command 
+#                  ^operator-name open-command
+#                  ^argument-count 2
+#                  ^argument1 <argument1>
+#                  ^argument2 <argument2>
+#                  ^preconditions <preconditions>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#      (<argument2> ^name openness ^type value-argument ^value <value-slot>)
+#        (<value-slot> ^type value-slot ^value-type float ^default-value 1.0)
+#      (<preconditions> ^type predicate-set
+#                       ^size 2
+#                       ^predicate <predicate1>
+#                       ^predicate <predicate2>)
+#        (<predicate1> ^type property-predicate
+#                      ^object <object-slot>
+#                      ^property-handle open
+#                      ^property-value false)
+#        (<predicate2> ^type property-predicate
+#                      ^object <object-slot>
+#                      ^property-handle reachable
+#                      ^property-value true)
+#}
+#
+## close
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-close ^action-handle close ^type action ^instance-of action-command 
+#                   ^operator-name close-command
+#                   ^argument-count 1
+#                   ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## toggle
+##   arg1: object (object-handle)
+##   arg2: state (concept)
+##   arg3: ms (integer)
+#smem --add {
+#   (@action-toggle ^action-handle toggle ^type action ^instance-of action-command 
+#                   ^operator-name toggle-command
+#                   ^argument-count 3
+#                   ^argument1 <argument1>
+#                   ^argument2 <argument2>
+#                   ^argument3 <argument3>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#      (<argument2> ^name state ^type concept-argument ^concept <concept-slot> ^optional true)
+#        (<concept-slot> ^type concept-slot)
+#      (<argument3> ^name ms ^type value-argument ^value <value-slot> ^optional true)
+#        (<value-slot> ^type value-slot ^value-type integer)
+#}
+#
+## turn-on
+##   arg1: object (object-handle)
+##   arg2: ms (integer)
+#smem --add {
+#   (@action-turn-on ^action-handle turn-on ^type action ^instance-of action-command 
+#                    ^operator-name turn-on-command
+#                    ^argument-count 2
+#                    ^argument1 <argument1>
+#                    ^argument2 <argument2>
+#                    ^preconditions <preconditions>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#      (<argument2> ^name ms ^type value-argument ^value <value-slot> ^optional true)
+#        (<value-slot> ^type value-slot ^value-type integer)
+#      (<preconditions> ^type predicate-set
+#                       ^size 1
+#                       ^predicate <predicate1>)
+#        (<predicate1> ^type property-predicate
+#                      ^object <object-slot>
+#                      ^property-handle reachable
+#                      ^property-value true)
+#}
+#
+## turn-off
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-turn-off ^action-handle turn-off ^type action ^instance-of action-command 
+#                    ^operator-name turn-off-command
+#                    ^argument-count 1
+#                    ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## slice
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-slice ^action-handle slice ^type action ^instance-of action-command 
+#                  ^operator-name slice-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^instance-of object-slot)
+#}
+#
+## cook
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-cook ^action-handle cook ^type action ^instance-of action-command 
+#                  ^operator-name cook-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## fill
+##   arg1: object (object-handle)
+##   arg2: liquid (concept)
+#smem --add {
+#   (@action-fill ^action-handle fill ^type action ^instance-of action-command 
+#                  ^operator-name fill-command
+#                  ^argument-count 2
+#                  ^argument1 <argument1>
+#                  ^argument2 <argument2>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#      (<argument2> ^name liquid ^type concept-argument ^concept <concept-slot>)
+#        (<concept-slot> ^type concept-slot)
+#}
+#
+## empty
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-empty ^action-handle empty ^type action ^instance-of action-command 
+#                  ^operator-name empty-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## use-up
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-use-up ^action-handle use-up ^type action ^instance-of action-command 
+#                  ^operator-name use-up-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## break
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-break ^action-handle break ^type action ^instance-of action-command 
+#                  ^operator-name break-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## dirty
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-dirty ^action-handle dirty ^type action ^instance-of action-command 
+#                  ^operator-name dirty-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## clean
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-clean ^action-handle clean ^type action ^instance-of action-command 
+#                  ^operator-name clean-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## approach
+##   arg1: object (object-handle)
+#smem --add {
+#   (@action-approach ^action-handle approach ^type action ^instance-of action-command 
+#                  ^operator-name approach-command
+#                  ^argument-count 1
+#                  ^argument1 <argument1>)
+#      (<argument1> ^name object ^type object-argument ^object <object-slot>)
+#         (<object-slot> ^type object-slot)
+#}
+#
+## approach-bbox
+##   arg1: x (float)
+##   arg2: y (float)
+##   arg3: z (float)
+##   arg4: size-x (float)
+##   arg5: size-y (float)
+##   arg6: size-z (float)
+#smem --add {
+#   (@action-approach-bbox ^action-handle approach-bbox ^type action ^instance-of action-command 
+#                  ^operator-name approach-bbox-command
+#                  ^argument-count 6
+#                  ^argument1 <argument1>
+#                  ^argument2 <argument2>
+#                  ^argument3 <argument3>
+#                  ^argument4 <argument4>
+#                  ^argument5 <argument5>
+#                  ^argument6 <argument6>)
+#      (<argument1> ^name x ^type value-argument ^value <value1>)
+#        (<value1> ^type value-slot ^value-type float)
+#      (<argument2> ^name y ^type value-argument ^value <value2>)
+#        (<value2> ^type value-slot ^value-type float)
+#      (<argument3> ^name z ^type value-argument ^value <value3>)
+#        (<value3> ^type value-slot ^value-type float)
+#      (<argument4> ^name size-x ^type value-argument ^value <value4>)
+#        (<value4> ^type value-slot ^value-type float)
+#      (<argument5> ^name size-y ^type value-argument ^value <value5>)
+#        (<value5> ^type value-slot ^value-type float)
+#      (<argument6> ^name size-z ^type value-argument ^value <value6>)
+#        (<value6> ^type value-slot ^value-type float)
+#}
+#
+## look-at
+##   arg1: x (float)
+##   arg2: y (float)
+##   arg3: z (float)
+#smem --add {
+#   (@action-look-at ^action-handle look-at ^type action ^instance-of action-command 
+#                  ^operator-name look-at-command
+#                  ^argument-count 3
+#                  ^argument1 <argument1>
+#                  ^argument2 <argument2>
+#                  ^argument3 <argument3>)
+#      (<argument1> ^name x ^type value-argument ^value <value1>)
+#        (<value1> ^type value-slot ^value-type float)
+#      (<argument2> ^name y ^type value-argument ^value <value2>)
+#        (<value2> ^type value-slot ^value-type float)
+#      (<argument3> ^name z ^type value-argument ^value <value3>)
+#        (<value3> ^type value-slot ^value-type float)
+#}
+#
+## 

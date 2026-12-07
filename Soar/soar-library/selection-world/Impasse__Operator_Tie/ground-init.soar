@@ -1,0 +1,30 @@
+## ground-init.soar -- selection-world: 1 proposal, 1 compare.
+
+## ==== grounding before depth-limit results (L16-048) ====
+
+## Ground the state before the depth-limit results are returned (see ground-state.soar in task-operator/Impasse__State_No-Change).
+## The results are worst/best preferences for operators whose search was cut at the depth limit; their justification does not mention the world.
+## Grounding starts only when the limit is reached and every evaluate-operator has run (ground-init is worse than evaluate-operator).
+sp {selection-world*propose*selection*ground-init*max-depth
+   :default
+   (state <s> ^name selection
+              ^top-selection true
+              ^flags.failure-grounding explicit
+              ^max-evaluation-depth <med>
+              ^current-evaluation-depth.value >= <med>
+             -^grounding
+              ^superstate <ss>)
+   (<ss> ^world <w> ^desireds <d>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name ground-init)}
+
+sp {selection-world*compare*selection*ground-init*evaluate-operator
+   :default
+   (state <s> ^name selection
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name ground-init)
+   (<op2> ^name evaluate-operator)
+-->
+   (<s> ^operator <op1> < <op2>)}

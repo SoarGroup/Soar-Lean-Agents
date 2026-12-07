@@ -1,0 +1,21 @@
+## stop: the environment reports the game over, and every guess sent has been scored (Soar-Conventions L3-093).
+
+sp {mastermind*propose*stop
+   (state <s> ^name mastermind
+              ^game-over true
+              ^guesses-sent <n>
+              ^guesses-reported <n>)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name stop)
+}
+
+sp {mastermind*apply*stop
+   (state <s> ^name mastermind
+              ^operator.name stop
+              ^game-result <result>
+              ^guesses-reported <n>)
+-->
+   (write (crlf) |Game over: | <result> | after | <n> | guesses.| (crlf))
+   (halt)
+}

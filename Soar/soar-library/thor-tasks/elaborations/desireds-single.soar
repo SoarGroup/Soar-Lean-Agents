@@ -2,8 +2,7 @@
 
 ## Elaborate desired break-mug-class -> sets desireds, desired, desired-count ....
 ## BREAK the mug
-sp {elaborate*thor-soar*desired*break-mug-class
-    :default
+sp {thor-tasks*elaborate*desired*break-mug-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection break-mug-class)
@@ -22,8 +21,7 @@ sp {elaborate*thor-soar*desired*break-mug-class
 ## Elaborate desired dirty-clean-mug-class -> sets desireds, desired, desired-count ....
 ## CLEAN
 ## Make the mug dirty and then clean it
-sp {elaborate*thor-soar*desired*dirty-clean-mug-class
-    :default
+sp {thor-tasks*elaborate*desired*dirty-clean-mug-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection dirty-clean-mug-class)
@@ -49,8 +47,7 @@ sp {elaborate*thor-soar*desired*dirty-clean-mug-class
 
 ## Elaborate desired open-close-fridge-class -> sets desireds, desired, desired-count ....
 ## CLOSE (after open)
-sp {elaborate*thor-soar*desired*open-close-fridge-class
-    :default
+sp {thor-tasks*elaborate*desired*open-close-fridge-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection open-close-fridge-class)
@@ -75,8 +72,7 @@ sp {elaborate*thor-soar*desired*open-close-fridge-class
 
 ## Elaborate desired cook-potato-stove-class -> sets desireds, desired, desired-count ....
 ## COOK the potato - stove
-sp {elaborate*thor-soar*desired*cook-potato-stove-class
-    :default
+sp {thor-tasks*elaborate*desired*cook-potato-stove-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection cook-potato-stove-class)
@@ -96,8 +92,7 @@ sp {elaborate*thor-soar*desired*cook-potato-stove-class
 ## Elaborate desired cook-potato-microwave -> sets desireds, desired, desired-count ....
 ## Cook the potato in the microwave
 ## Explicity states must be cooked by microwave
-sp {elaborate*thor-soar*desired*cook-potato-microwave
-    :default
+sp {thor-tasks*elaborate*desired*cook-potato-microwave
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection cook-potato-microwave)
@@ -111,7 +106,6 @@ sp {elaborate*thor-soar*desired*cook-potato-microwave
               ^object-handle |unanchored-object-handle|)
    (<desired2> ^object <object2>)
    (<object2> ^cooked-by microwave
-              ^event-time 15000
               ^object-handle |unanchored-object-handle|)
    (<object-potato> ^class potato
                     ^object-handle |unanchored-object-handle|
@@ -120,8 +114,7 @@ sp {elaborate*thor-soar*desired*cook-potato-microwave
 
 ## Elaborate desired dirty-mug-class -> sets desireds, desired, desired-count ....
 ## Dirty the mug
-sp {elaborate*thor-soar*desired*dirty-mug-class
-    :default
+sp {thor-tasks*elaborate*desired*dirty-mug-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection dirty-mug-class)
@@ -139,8 +132,7 @@ sp {elaborate*thor-soar*desired*dirty-mug-class
 
 ## Elaborate desired discard-mug-class -> sets desireds, desired, desired-count ....
 ## Discard the mug - defaults to garbage can
-sp {elaborate*thor-soar*desired*discard-mug-class
-    :default
+sp {thor-tasks*elaborate*desired*discard-mug-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection discard-mug-class)
@@ -158,8 +150,7 @@ sp {elaborate*thor-soar*desired*discard-mug-class
 
 ## Elaborate desired discard-cup-class -> sets desireds, desired, desired-count ....
 ## Discard the cup - defaults to garbage can
-sp {elaborate*thor-soar*desired*discard-cup-class
-    :default
+sp {thor-tasks*elaborate*desired*discard-cup-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection discard-cup-class)
@@ -177,8 +168,7 @@ sp {elaborate*thor-soar*desired*discard-cup-class
 
 ## Elaborate desired fill-mug-water-class -> sets desireds, desired, desired-count ....
 ## Fill the mug with water
-sp {elaborate*thor-soar*desired*fill-mug-water-class
-    :default
+sp {thor-tasks*elaborate*desired*fill-mug-water-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection fill-mug-water-class)
@@ -196,8 +186,7 @@ sp {elaborate*thor-soar*desired*fill-mug-water-class
 
 ## Elaborate desired get-mug-class -> sets desireds, desired, desired-count ....
 ## Get the mug -
-sp {elaborate*thor-soar*desired*get-mug-class
-    :default
+sp {thor-tasks*elaborate*desired*get-mug-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection get-mug-class)
@@ -213,8 +202,7 @@ sp {elaborate*thor-soar*desired*get-mug-class
 
 ## Elaborate desired get-apple-class -> sets desireds, desired, desired-count ....
 ## Get the apple
-sp {elaborate*thor-soar*desired*get-apple-class
-    :default
+sp {thor-tasks*elaborate*desired*get-apple-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection get-apple-class)
@@ -230,8 +218,7 @@ sp {elaborate*thor-soar*desired*get-apple-class
 
 ## Elaborate desired get-knife-class -> sets desireds, desired, desired-count ....
 ## Get the knife - requires opening the drawer
-sp {elaborate*thor-soar*desired*get-knife-class
-    :default
+sp {thor-tasks*elaborate*desired*get-knife-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection get-knife-class)
@@ -247,8 +234,7 @@ sp {elaborate*thor-soar*desired*get-knife-class
 
 ## Elaborate desired get-potato-class -> sets desireds, desired, desired-count ....
 ## Get a potato
-sp {elaborate*thor-soar*desired*get-potato-class
-    :default
+sp {thor-tasks*elaborate*desired*get-potato-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection get-potato-class)
@@ -264,8 +250,7 @@ sp {elaborate*thor-soar*desired*get-potato-class
 
 ## Elaborate desired get-plate-class -> sets desireds, desired, desired-count ....
 ## Get the plate
-sp {elaborate*thor-soar*desired*get-plate-class
-    :default
+sp {thor-tasks*elaborate*desired*get-plate-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection get-plate-class)
@@ -281,8 +266,7 @@ sp {elaborate*thor-soar*desired*get-plate-class
 
 ## Elaborate desired reachable-cabinet-class -> sets desireds, desired, desired-count ....
 ## Go to the cabinet
-sp {elaborate*thor-soar*desired*reachable-cabinet-class
-    :default
+sp {thor-tasks*elaborate*desired*reachable-cabinet-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection reachable-cabinet-class)
@@ -300,8 +284,7 @@ sp {elaborate*thor-soar*desired*reachable-cabinet-class
 
 ## Elaborate desired reachable-potato-class3 -> sets desireds, desired, desired-count ....
 ## Go to the potato
-sp {elaborate*thor-soar*desired*reachable-potato-class3
-    :default
+sp {thor-tasks*elaborate*desired*reachable-potato-class3
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection reachable-potato-class)
@@ -319,8 +302,7 @@ sp {elaborate*thor-soar*desired*reachable-potato-class3
 
 ## Elaborate desired make-coffee-class -> sets desireds, desired, desired-count ....
 ## make Coffee
-sp {elaborate*thor-soar*desired*make-coffee-class
-    :default
+sp {thor-tasks*elaborate*desired*make-coffee-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-coffee-class)
@@ -339,8 +321,7 @@ sp {elaborate*thor-soar*desired*make-coffee-class
 
 ## Elaborate desired open-cabinet-class -> sets desireds, desired, desired-count ....
 ## Open cabinet
-sp {elaborate*thor-soar*desired*open-cabinet-class
-    :default
+sp {thor-tasks*elaborate*desired*open-cabinet-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection open-cabinet-class)
@@ -358,8 +339,7 @@ sp {elaborate*thor-soar*desired*open-cabinet-class
 
 ## Elaborate desired open-drawer-class -> sets desireds, desired, desired-count ....
 ## Open drawer
-sp {elaborate*thor-soar*desired*open-drawer-class
-    :default
+sp {thor-tasks*elaborate*desired*open-drawer-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection open-drawer-class)
@@ -377,8 +357,7 @@ sp {elaborate*thor-soar*desired*open-drawer-class
 
 ## Elaborate desired open-dishwasher-class -> sets desireds, desired, desired-count ....
 ## Open dishwasher
-sp {elaborate*thor-soar*desired*open-dishwasher-class
-    :default
+sp {thor-tasks*elaborate*desired*open-dishwasher-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection open-dishwasher-class)
@@ -396,8 +375,7 @@ sp {elaborate*thor-soar*desired*open-dishwasher-class
 
 ## Elaborate desired open-microwave-class -> sets desireds, desired, desired-count ....
 ## Open microwave
-sp {elaborate*thor-soar*desired*open-microwave-class
-    :default
+sp {thor-tasks*elaborate*desired*open-microwave-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection open-microwave-class)
@@ -415,8 +393,7 @@ sp {elaborate*thor-soar*desired*open-microwave-class
 
 ## Elaborate desired turn-off-lightswitch-class2 -> sets desireds, desired, desired-count ....
 ## Turn off the lightswitch
-sp {elaborate*thor-soar*desired*turn-off-lightswitch-class2
-    :default
+sp {thor-tasks*elaborate*desired*turn-off-lightswitch-class2
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection turn-off-lightswitch-class)
@@ -434,8 +411,7 @@ sp {elaborate*thor-soar*desired*turn-off-lightswitch-class2
 
 ## Elaborate desired turn-on-faucet-class -> sets desireds, desired, desired-count ....
 ## Turn on the faucet
-sp {elaborate*thor-soar*desired*turn-on-faucet-class
-    :default
+sp {thor-tasks*elaborate*desired*turn-on-faucet-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection turn-on-faucet-class)
@@ -453,8 +429,7 @@ sp {elaborate*thor-soar*desired*turn-on-faucet-class
 
 ## Elaborate desired turn-on-dishwashere-class -> sets desireds, desired, desired-count ....
 ## Turn on the dishwasher
-sp {elaborate*thor-soar*desired*turn-on-dishwashere-class
-    :default
+sp {thor-tasks*elaborate*desired*turn-on-dishwashere-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection turn-on-dishwasher-class)
@@ -472,8 +447,7 @@ sp {elaborate*thor-soar*desired*turn-on-dishwashere-class
 
 ## Elaborate desired potato-in-sinkbasin-class -> sets desireds, desired, desired-count ....
 ## Put the potato in the sink
-sp {elaborate*thor-soar*desired*potato-in-sinkbasin-class
-    :default
+sp {thor-tasks*elaborate*desired*potato-in-sinkbasin-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection potato-in-sinkbasin-class)
@@ -498,8 +472,7 @@ sp {elaborate*thor-soar*desired*potato-in-sinkbasin-class
 ## Elaborate desired potato-in-microwave-class2 -> sets desireds, desired, desired-count ....
 ## Put the potato in the microwave
 ## must open microwave
-sp {elaborate*thor-soar*desired*potato-in-microwave-class2
-    :default
+sp {thor-tasks*elaborate*desired*potato-in-microwave-class2
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection potato-in-microwave-class)
@@ -524,8 +497,7 @@ sp {elaborate*thor-soar*desired*potato-in-microwave-class2
 ## Elaborate desired apple-in-sinkbasin-class -> sets desireds, desired, desired-count ....
 ## Put the apple in the sink
 ## must find apple
-sp {elaborate*thor-soar*desired*apple-in-sinkbasin-class
-    :default
+sp {thor-tasks*elaborate*desired*apple-in-sinkbasin-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection apple-in-sinkbasin-class)
@@ -550,8 +522,7 @@ sp {elaborate*thor-soar*desired*apple-in-sinkbasin-class
 ## Elaborate desired apple-in-microwave-class -> sets desireds, desired, desired-count ....
 ## Put the apple in the microwave
 ## must find apple and open microwave
-sp {elaborate*thor-soar*desired*apple-in-microwave-class
-    :default
+sp {thor-tasks*elaborate*desired*apple-in-microwave-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection apple-in-microwave-class)
@@ -576,8 +547,7 @@ sp {elaborate*thor-soar*desired*apple-in-microwave-class
 ## Elaborate desired plate-in-sinkbasin-class -> sets desireds, desired, desired-count ....
 ## Put the plate in the sink
 ## must find plate
-sp {elaborate*thor-soar*desired*plate-in-sinkbasin-class
-    :default
+sp {thor-tasks*elaborate*desired*plate-in-sinkbasin-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection plate-in-sinkbasin-class)
@@ -602,8 +572,7 @@ sp {elaborate*thor-soar*desired*plate-in-sinkbasin-class
 ## Elaborate desired plate-in-microwave-class -> sets desireds, desired, desired-count ....
 ## Put the plate in the microwave
 ## must find plate and open microwave
-sp {elaborate*thor-soar*desired*plate-in-microwave-class
-    :default
+sp {thor-tasks*elaborate*desired*plate-in-microwave-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection plate-in-microwave-class)
@@ -627,8 +596,7 @@ sp {elaborate*thor-soar*desired*plate-in-microwave-class
 
 ## Elaborate desired potato-on-plate-class -> sets desireds, desired, desired-count ....
 ## Put the potato on the plate
-sp {elaborate*thor-soar*desired*potato-on-plate-class
-    :default
+sp {thor-tasks*elaborate*desired*potato-on-plate-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection potato-on-plate-class)
@@ -652,8 +620,7 @@ sp {elaborate*thor-soar*desired*potato-on-plate-class
 
 ## Elaborate desired potato-on-counter-class -> sets desireds, desired, desired-count ....
 ## Put the potato on the counter
-sp {elaborate*thor-soar*desired*potato-on-counter-class
-    :default
+sp {thor-tasks*elaborate*desired*potato-on-counter-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection potato-on-counter-class)
@@ -678,8 +645,7 @@ sp {elaborate*thor-soar*desired*potato-on-counter-class
 ## Elaborate desired apple-on-plate-class -> sets desireds, desired, desired-count ....
 ## Put the apple on the plate
 ## must find apple
-sp {elaborate*thor-soar*desired*apple-on-plate-class
-    :default
+sp {thor-tasks*elaborate*desired*apple-on-plate-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection apple-on-plate-class)
@@ -704,8 +670,7 @@ sp {elaborate*thor-soar*desired*apple-on-plate-class
 ## Elaborate desired carrot-on-counter-class -> sets desireds, desired, desired-count ....
 ## Put the carrot on the counter
 ## must find carrot and open counter
-sp {elaborate*thor-soar*desired*carrot-on-counter-class
-    :default
+sp {thor-tasks*elaborate*desired*carrot-on-counter-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection carrot-on-counter-class)
@@ -728,8 +693,7 @@ sp {elaborate*thor-soar*desired*carrot-on-counter-class
 }
 
 ## Elaborate desired slice-potato-class -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*slice-potato-class
-    :default
+sp {thor-tasks*elaborate*desired*slice-potato-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-potato-class)
@@ -740,17 +704,15 @@ sp {elaborate*thor-soar*desired*slice-potato-class
                ^world-context.objects.object <object-potato>)
    (<object-potato> ^object-handle |unanchored-potato-handle|
                     ^anchored false
-                    ^class potatosliced)
+                    ^class potato)
    (<desired1> ^object <object1>)
    (<object1> ^sliced true
-              ^class potatosliced
               ^object-handle |unanchored-potato-handle|)
 }
 
 ## Elaborate desired slice-apple-class -> sets desireds, desired, desired-count ....
 ## Slice the apple
-sp {elaborate*thor-soar*desired*slice-apple-class
-    :default
+sp {thor-tasks*elaborate*desired*slice-apple-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-apple-class)
@@ -761,17 +723,15 @@ sp {elaborate*thor-soar*desired*slice-apple-class
                ^world-context.objects.object <object-apple>)
    (<object-apple> ^object-handle |unanchored-apple-handle|
                    ^anchored false
-                   ^class applesliced)
+                   ^class apple)
    (<desired1> ^object <object1>)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle|)
 }
 
 ## Elaborate desired slice-apple-know-fridge-class -> sets desireds, desired, desired-count ....
 ## Slice a apple that is in the fridge
-sp {elaborate*thor-soar*desired*slice-apple-know-fridge-class
-    :default
+sp {thor-tasks*elaborate*desired*slice-apple-know-fridge-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-apple-know-fridge-class)
@@ -785,22 +745,20 @@ sp {elaborate*thor-soar*desired*slice-apple-know-fridge-class
             ^in <in>)
    (<desired1> ^object <object1>)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle|)
    (<in> ^argument1 <object-apple>
          ^argument2 <object-fridge>)
    (<object-fridge> ^class fridge
                     ^object-handle |unanchored-object-fridge|
                     ^anchored false)
-   (<object-apple> ^class applesliced
+   (<object-apple> ^class apple
                    ^object-handle |unanchored-apple-handle|
                    ^anchored false)
 }
 
 ## Elaborate desired toast -> sets desireds, desired, desired-count ....
 ## Toast a slice of bread
-sp {elaborate*thor-soar*desired*toast
-    :default
+sp {thor-tasks*elaborate*desired*toast
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection toast)
@@ -811,7 +769,6 @@ sp {elaborate*thor-soar*desired*toast
                ^world-context.objects.object <object-bread>)
    (<desired> ^object <object>)
    (<object> ^cook-state cooked
-             ^class breadsliced
              ^object-handle |unanchored-bread-handle|)
    (<object-bread> ^class breadsliced
                    ^object-handle |unanchored-bread-handle|

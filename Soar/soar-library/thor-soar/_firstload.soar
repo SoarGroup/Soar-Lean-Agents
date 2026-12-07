@@ -6,9 +6,8 @@
 
 ## Load in data captured during exploration - includes all in relations so a frustum constrained agent knows where everything is.
 # Sourcing this file can cause problems because it has fixed LTIs.
-pushd ../../agent
-source thor-soar-semantic-memory.soar
-popd
+# The data file is smem-knowledge/_thor-soar-semantic-memory.soar, sourced first by smem-knowledge_source.soar
+# (its fixed LTIs must be loaded before the named LTIs of the other knowledge files).
 
 ## John's todo list
 # 2. Experiment with constants and flags as elaborations or copied pointers - impact on justifications/chunks/production firing/timing

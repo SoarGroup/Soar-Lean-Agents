@@ -1,9 +1,9 @@
 ## affordances.soar -- thor-soar: 3 elaborations.
 
 ## Elaborate state scene affordance.
-sp {elaborations*elaborate*state*scene*affordance
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*state*scene*affordance
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^thor-soar-classes <tsc>
               ^scene.objects.object <object-int>)
    (<object-int> ^class <class-handle>)
@@ -15,9 +15,9 @@ sp {elaborations*elaborate*state*scene*affordance
 }
 
 ## Elaborate copy explore-class-affordances thor-soar-classes -> sets affordance, type, property-handle.
-sp {elaborations*copy*explore-class-affordances*thor-soar-classes
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*copy*explore-class-affordances*thor-soar-classes
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^thor-soar-classes.class <class>
               ^explore-structure.classes.class <class2>)
    (<class> ^class-handle <class-handle>)
@@ -33,9 +33,9 @@ sp {elaborations*copy*explore-class-affordances*thor-soar-classes
 }
 
 ## Elaborate state scene storage-location -> sets storage-location.
-sp {elaborations*elaborate*state*scene*storage-location
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*state*scene*storage-location
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^thor-soar-classes <tsc>
               ^scene.objects.object <object-int>)
    (<object-int> ^class <class-handle>)

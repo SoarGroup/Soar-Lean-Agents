@@ -7,3 +7,6 @@
 - `caps-english.json`: decision caps (the search tasks need more than the families' 3,000), and `skip_settings` for settings left out of routine runs (`--all` includes them; missionaries-cannibals, 28 Nov 2026).
 
 Note on names: the world-file reader treats a trailing `1` on a value as a sense marker and drops it (`d1` becomes `d`), so object names here avoid a trailing 1 (small/medium/large, one ... eight, missionary-a).
+- `wsgame.py DIR LOAD SPEC WORLD`: plays a WorldSpec game agent (operators with `player='opponent'`, 30 Nov 2026) against an opponent the environment plays at random from the WorldSpec semantics; one JSON line per seed (wins, losses, draws). Used for tictactoe, which `batch_settings3.py` does not run.
+- `run3.py` (30 Nov 2026): an agent with RL rules runs on to its halt after the end test, since Soar makes the last RL update of an episode only then.
+- `caps-english.json` may give a variant `episodes` (30 Nov 2026: left-right 10); `batch_settings3.py` uses it in every setting.

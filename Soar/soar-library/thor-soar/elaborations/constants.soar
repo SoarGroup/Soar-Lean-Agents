@@ -1,8 +1,7 @@
 ## constants.soar -- thor-soar: 1 elaboration.
 
 ## Elaborate state constants problem-space -> sets constants, action-time, complex-action-time ....
-sp {elaborates*state*constants*thor-soar*problem-space
-    :default
+sp {thor-soar*elaborate*state*constants*problem-space
    (state <s> # ^superstate nil)
               ^problem-space.name thor-world)  # Create in each substate anew - more wme changes but fewer conditions in chunks.
 -->
@@ -13,9 +12,14 @@ sp {elaborates*state*constants*thor-soar*problem-space
                 # ^decision-time 50 not used
                 ^food-cook-time <fct>
                 ^brew-time 200  # was  2000 - but doesn't work with overlapping actions (cook)
+                ^dishwasher-time 0  # how long a dishwasher runs (was ^event-time 0 in clean-dishwasher's desired)
                 ^desired-orderings <desired-orderings>
                 ^desired-object-states <dos>
-                ^transformations <transformations>)
+                ^transformations <transformations>   # sliced class -> source class
+                ^break-transformations <break-transformations>   # broken class -> source class (6 Dec 2026, JL)
+                ^background-class floor          # not an object of the task: never attended, located, approached or a surface (4 Dec 2026, C1)
+                ^unexplored-class soapbottle houseplant floor   # classes exploration and visit-all-objects skip
+                ^surface-class countertop shelf stoveburner sink sinkbasin plate)   # classes that are surfaces
    (<desired-orderings> ^desired-ordering <d1> <d2> <d3> <d4> <d5> <d6> <d7> <d8>)
    (<fct> ^potato 15000
           ^potatosliced 1000
@@ -49,4 +53,15 @@ sp {elaborates*state*constants*thor-soar*problem-space
                       ^bananasliced banana
                       ^carrotsliced carrot
                       ^potatosliced potato)
+   (<break-transformations> ^eggcracked egg)
 }
+## Elaborate grounding task-placeholder-class -> sets grounding-task-placeholder-class.
+## Thor builds the placeholder for a slice itself (thor-soar*apply*assume-successful-grounding*sliced),
+## so the library does not (L13-016).
+sp {thor-soar*elaborate*grounding-task-placeholder-class
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^constants.transformations.<class>)
+-->
+   (<s> ^grounding-task-placeholder-class <class>)
+}

@@ -93,12 +93,12 @@ sp {missionaries-cannibals*apply*initialize-missionaries-cannibals
    (log 1 (crlf) |Initialize missionaries-cannibals.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space, ^share-relation.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {missionaries-cannibals*elaborate*problem-space
    (state <s> ^name missionaries-cannibals)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name missionaries-cannibals ^copy-relation at ^share-relation other ^share-relation side ^share-relation one-less ^share-relation two-less ^dont-copy-object-attribute goal-met)
+   (<p> ^name missionaries-cannibals ^copy-relation at ^share-relation other ^share-relation side ^share-relation one-less ^share-relation two-less ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {missionaries-cannibals*elaborate*problem-space*mea-substate
@@ -107,7 +107,7 @@ sp {missionaries-cannibals*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name missionaries-cannibals ^dont-copy-object-attribute goal-met)
+   (<p> ^name missionaries-cannibals ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -116,30 +116,6 @@ sp {missionaries-cannibals*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {missionaries-cannibals*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name missionaries-cannibals ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {missionaries-cannibals*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name missionaries-cannibals ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator cross-one-missionary (statement 2).

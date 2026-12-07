@@ -1,0 +1,16 @@
+## elaborations.soar -- object-world: 1 elaboration.
+
+## ==== failed grounding (from selection-world, v2.50) ====
+
+## Elaborate selection super-desired explore-closed-receptacles failed-grounding -> sets desired, preferred-desired.
+sp {object-world*elaborate*selection*failed-grounding*preferred-desired
+   :default
+   (state <s> ^name selection
+              ^evaluation <evaluation>)
+   (<evaluation> ^symbolic-value failed-grounding
+                 ^failed-grounding-info <info>
+                 ^desireds.duplicate-of <desireds>)
+-->
+   (<desireds> ^desired <desired>
+               ^preferred-desired <desired>)
+   (<desired> ^info <info>)}

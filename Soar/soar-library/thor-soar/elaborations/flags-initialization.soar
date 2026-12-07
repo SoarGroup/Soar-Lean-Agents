@@ -1,9 +1,8 @@
-## flags-initialization.soar -- thor-soar: 5 elaborations.
+## flags-initialization.soar -- thor-soar: 7 elaborations.
 
 ## Elaborate init-thor-soar flags -> sets flag-override ....
 ## additional flags in agent-world/elaborations/flag-initialization.soar
-sp {elaborate*init-thor-soar*flags
-    :default
+sp {thor-soar*elaborate*init-thor-soar*flags
    (state <s> ^type state
               ^superstate nil)
 -->
@@ -14,25 +13,47 @@ sp {elaborate*init-thor-soar*flags
             ^init-evaluation-depth unachieved-desireds #one - uses unacheived-desireds - 1 as initial evaluation depth
             ^smem-store false                 # stores class structures in smem
             ^initialize-scene-with-smem false #### If true, will initialize the scene from smem. Requires previously generating the smem structure (usually with hide-in-container-false) and saving it.
-            ^smem-retrieve true ###########  # retrieves objects from smem for grounding
+            ^smem-retrieve true               # retrieves objects from smem for grounding (true for the v2.50 release, 6 Dec 2026, JL)
             ^epmem-retrieve false             # retrieve class structures in epmem
             ^clean-up-on-success false        # If true, will clean up after a top-state successful desireds (close doors, turn off the faucet). Haven't tested recently.
+            ^close-doors-desired true         # (true for the v2.50 release, 6 Dec 2026, JL) If true, a ^close-doors true desired is added to the task's desireds before it is attempted (add-close-doors-desired.soar).
             ^above-computed false             # If true, will compute above relationships automatically
             ^mea-operator-selection true      # If true use means-ends analysis to propose operators instead of pure forward search (preconditions satisfied). Not kept up to date. Always true.
             ^cost-metric time                 # none/unit/time. time recommended: the cost of a look-ahead path is the elapsed time (action times), which makes iterative-step tie-impasse meaningful.
-            ^explore false                    # Will explore room looking for objects - only needed if view-frustum true
+            ^explore false                    # Will explore room looking for objects - only needed if view-frustum true (scan-room is proposed when view-frustum is true)
             ^explore-receptacles false        # Will open all closed receptacles and look to see what is inside
-            ^hide-in-container-objects true  # If true, then cannot see into a container to see a contained object. If false, will see inside a container.
-            ^scan-room true                 # Scans room when wakes up. Need for view-frustum true
-            ^view-frustum true
-            ^run-mode ongoing)                # Thor-Soar takes task after task: the library neither halts nor interrupts at the end of a task (L8-031); with desireds from elaboration it halts after goal-completed (L19-004).
+            # ^hide-in-container-objects and ^view-frustum: set from the input-link (rules below, 6 Dec 2026)
+            ^run-mode ongoing)       # ongoing / single-task         # Thor-Soar takes task after task: the library neither halts nor interrupts at the end of a task (L8-031); with desireds from elaboration it halts after goal-completed (L19-004).
+}
+
+## Elaborate flag-override view-frustum from input-link -> sets view-frustum, hide-in-container-objects (6 Dec 2026, JL).
+## The connector puts ^view-frustum true|false on the input-link from the configuration's use_frustum_culling.
+## With the frustum on the agent sees only objects in view and cannot see into closed containers.
+## hide-in-container-objects: if true, the agent cannot see into a container to see a contained object.
+sp {thor-soar*elaborate*init-thor-soar*flags*view-frustum*from*input-link
+   (state <s> ^superstate nil
+              ^flag-override <flags>
+              ^io.input-link.view-frustum { << true false >> <view-frustum> })
+-->
+   (<flags> ^view-frustum <view-frustum>
+            ^hide-in-container-objects <view-frustum>)
+}
+
+## Elaborate flag-override view-frustum default -> sets view-frustum, hide-in-container-objects false when the input-link
+## does not say (a connector without ^view-frustum); the values before 6 Dec 2026.
+sp {thor-soar*elaborate*init-thor-soar*flags*view-frustum*default
+   (state <s> ^superstate nil
+              ^flag-override <flags>
+             -^io.input-link.view-frustum << true false >>)
+-->
+   (<flags> ^view-frustum false
+            ^hide-in-container-objects false)
 }
 
 ## Elaborate top-state flags agent-mode from input-link -> sets agent-mode.
 ## Copy the 'agent-mode' wme from the input-link
 ## (Currently, this has the value 'testing' when running in the experiment runner)
-sp {top-state*elaborate*flags*agent-mode*from*input-link
-    :default
+sp {thor-soar*elaborate*top-state*flags*agent-mode*from*input-link
    (state <s> ^superstate nil
               ^io.input-link.agent-mode <agent-mode>
               ^flags <flags>)
@@ -43,8 +64,7 @@ sp {top-state*elaborate*flags*agent-mode*from*input-link
 ## Elaborate init-thor-soar flags desireds-source profile JEL -> sets desireds-source.
 ## Each profile should have there own rule that sets the profile flag in there personal load file, such as thor-soar-JEL.soar, which is shown below:
 ## pushd thor-soar
-sp {elaborate*init-thor-soar*flags*desireds-source*profile*JEL
-    :default
+sp {thor-soar*elaborate*init-thor-soar*flags*desireds-source*profile*jel
    (state <s> ^superstate nil
               ^top-state <s>
               ^flags <flags>)
@@ -55,8 +75,7 @@ sp {elaborate*init-thor-soar*flags*desireds-source*profile*JEL
 
 ## Elaborate init-thor-soar flags desired from-run-file -> sets desired-selection.
 ## Specified in run-file
-sp {elaborate*init-thor-soar*flags*desired*from-run-file
-    :default
+sp {thor-soar*elaborate*init-thor-soar*flags*desired*from-run-file
    (state <s> ^superstate nil
               ^io.input-link.task-name <task>
               ^external-top-state <s>
@@ -69,12 +88,15 @@ sp {elaborate*init-thor-soar*flags*desired*from-run-file
 }
 
 ## Elaborate init-thor-soar flags desired -> sets desired-selection.
-sp {elaborate*init-thor-soar*flags*desired
-    :default
+## 3 Dec 2026 (JL): the input link is bound first and its ^task-name tested on it. As -^io.input-link.task-name on a
+## state that refers to itself (^external-top-state <s>), Soar moved the negation ahead of the state condition; it matched
+## the same, because all states share the one input link, but it was not tested where it was written.
+sp {thor-soar*elaborate*init-thor-soar*flags*desired
    (state <s> ^superstate nil
-             -^io.input-link.task-name
+              ^io.input-link <input-link>
               ^external-top-state <s>
               ^flags <flags>)
+  -(<input-link> ^task-name)
    (<flags> ^desireds-source elaboration
            -^explore true
            -^explore-receptacles true)

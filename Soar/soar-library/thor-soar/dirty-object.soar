@@ -4,14 +4,13 @@
 ## dirty-object
 ## Created 2024/01/18
 sp {thor-soar*propose*dirty-object*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
              ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-dirty-handle>
+   (<object> ^object-handle <o-dirty-handle>
              ^object-handle <dirty-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
@@ -37,10 +36,10 @@ sp {thor-soar*propose*dirty-object*mea
 }
 
 ## Apply dirty-object -> sets dirty.
-sp {apply*dirty-object*internal
+sp {thor-soar*apply*dirty-object*internal
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name dirty-object
                ^argument1 <object>
@@ -55,7 +54,6 @@ sp {apply*dirty-object*internal
 
 ## Preference for dirty-object reachable.
 sp {thor-soar*compare*dirty-object*reachable
-    :default
    (state <s> ^name thor-soar
               ^flags.task-search-control true
               ^operator <op1> +
@@ -70,7 +68,6 @@ sp {thor-soar*compare*dirty-object*reachable
 
 ## Preference for dirty-object reachable2.
 sp {thor-soar*compare*dirty-object*reachable2
-    :default
    (state <s> ^name thor-soar
               ^flags.task-search-control true
               ^operator <op1> +
@@ -86,7 +83,6 @@ sp {thor-soar*compare*dirty-object*reachable2
 ## Propose dirty-object.
 ## Non MEA Selection
 sp {thor-soar*propose*dirty
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <object>)

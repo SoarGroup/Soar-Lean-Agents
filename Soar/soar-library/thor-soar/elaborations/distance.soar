@@ -3,7 +3,6 @@
 ## Elaborate objects distance -> sets distance.
 sp {thor-soar*elaborate*objects*distance
    :o-support
-    :default
    (state <s> ^name thor-soar
               ^svs.command.extract.result.record <record>
               ^scene.objects.object <object>)
@@ -19,7 +18,6 @@ sp {thor-soar*elaborate*objects*distance
 ## Elaborate objects distance remove-old -> sets distance.
 sp {thor-soar*elaborate*objects*distance*remove-old
    :o-support
-    :default
    (state <s> ^name thor-soar
               ^svs.command.extract.result.record <record>
               ^scene.objects.object <object>)

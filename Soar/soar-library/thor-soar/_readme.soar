@@ -8,19 +8,19 @@
 # Loaded by: thor.soar
 #
 # Contents (rules per file)
-#     65  Anchoring objects from memory and the scene (epmem/smem retrieval, existing objects, object and relation classes): anchor-epmem-retrieve, anchor-info-existing-object, anchor-object-class, anchor-relation-class, anchor-smem-in-retrieve, anchor-smem-object-retrieve
-#     46  Scene creation and update, scene semantic memory, svs extraction: init-scene-smem, scene-creation, scene-update, search-smem, smem-copy-retrieved-in, smem-copy-retrieved-object, svs-extract-distance, svs-extract, update-scene-smem-object-visible
-#     76  Exploration, room scanning and searching: explore-clean-up-lost-object, explore-clean-up-undo, explore-finished, explore-go-to-incomplete-category, explore-goto-untested-category, explore-in-receptacle-finished, explore-in-receptacle-object, explore-new-class, explore-receptacles, explore-test-action-complete, explore-test-action-success-undo, explore-test-action, scan-room, search-closed-receptacles, visit-all-objects
-#     44  Movement and perception operators: drive, go-to, look-at, look, turn, look-at, turn-180, turn-270, turn-360, turn-90
-#    140  Object manipulation operators (open/close, put in/on, cook, clean, slice, fill, break ...): break-object, clean-counters, clean-dishwasher, clean-object, close-container, cook-microwave, cook-stove, dirty-object, discard, egg-cooked-microwave-plated, empty-object, fill-object, finish-broken-egg, get-object, make-coffee, open-container, put-in, put-on, slice-object, store, toast, turn-off, turn-on-microwave, turn-on, clean-surface, clean-up-topstate
-#     44  Task and desired handling, initialization, cleanup: create-object-state-desired, find-object, initialize-thor-soar, next-desireds, remove-destroyed-object, remove-unanchored-object-visible, report-task-complete (next-desireds keeps only its Thor preference; the operator moved to agent-world in v2.47)
+#     61  Anchoring objects from memory and the scene (epmem/smem retrieval, existing objects, object and relation classes): anchor-epmem-retrieve, anchor-info-existing-object, anchor-relation-class, anchor-smem-in-retrieve, anchor-smem-object-retrieve
+#      0  smem-knowledge/: Thor-Soar's semantic memory (smem --add files; moved from THOR-Soar/agent 1 Dec 2026; regenerate with the tool in THOR-Soar/agent/smem-knowledge)
+#     45  Scene creation and update, scene semantic memory, svs extraction: init-scene-smem, scene-creation, scene-update, search-smem, smem-copy-retrieved-in, smem-copy-retrieved-object, svs-extract-distance, svs-extract, update-scene-smem-object-visible
+#     80  Exploration, room scanning and searching: explore-clean-up-lost-object, explore-clean-up-undo, explore-finished, explore-go-to-incomplete-category, explore-goto-untested-category, explore-in-receptacle-finished, explore-in-receptacle-object, explore-new-class, explore-receptacles, explore-test-action-complete, explore-test-action-success-undo, explore-test-action, scan-room, search-closed-receptacles, visit-all-objects
+#     46  Movement and perception operators: drive, go-to, look-at, look, turn, look-at, turn-180, turn-270, turn-360, turn-90
+#    140  Object manipulation operators (open/close, put in/on, cook, clean, slice, fill, break ...): break-object, clean-counters, clean-dishwasher, clean-object, close-container, cook-microwave, cook-stove, dirty-object, discard, empty-object, fill-object, finish-broken-egg, get-object, make-coffee, open-container, put-in, put-on, slice-object, store, toast, turn-off, turn-on, clean-surface, clean-up-topstate
+#     52  Task and desired handling, initialization, cleanup: create-object-state-desired, find-object, find-object-direct, initialize-thor-soar, next-desireds, remove-destroyed-object, report-task-complete (next-desireds keeps only its Thor preference; the operator moved to agent-world in v2.47)
 #      6  Thor external action application and action times: external-operator-application
-#    222  elaborations/: Thor state vocabulary (properties such as accessible, reachable, holding), achieved-desireds, search control, flags initialization, svs, world-from-scene
+#    152  elaborations/: Thor state vocabulary (properties such as accessible, reachable, holding), achieved-desireds, future events, search control, flags initialization, svs, world-from-scene
 #     11  Impasse__Operator_Tie/: Thor tie handling and constraint-failure detection
-#     22  from-agent-world/: rules moved out of agent-world because they mention Thor vocabulary (to be reviewed)
-#      7  other: clean-dishwasher/elaborations.soar, find-object/clear-searched-hidden.soar, find-object/clear-searched.soar
+#     11  other: clean-dishwasher/elaborations.soar, find-object/assume-successful-grounding.soar, find-object/clear-searched-hidden.soar, find-object/clear-searched.soar
 #
-# _firstload.soar sources ../../agent/thor-soar-semantic-memory.soar, which is not part of this tree (as before).
+# smem-knowledge/_thor-soar-semantic-memory.soar (fixed LTIs) is sourced first in smem-knowledge; the other knowledge files follow.
 # Thor-specific flags and architecture settings live in _flags/ (epmem, svs, rl, chunking, decay).
 #
 # Datamap
@@ -29,10 +29,10 @@
 #   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the
 #   project files with: python3 tools/datamaps.py <this-directory> --assemble
 #
-# Flags read: above-computed, clean-up-on-success, desireds-source, epmem-retrieve, explore, explore-receptacles, hide-in-container-objects, initialize-scene-with-smem, mea-operator-selection, profile, smem-retrieve, task-search-control, cost-metric, view-frustum
-# Flags written: above-computed, agent-mode, clean-up-on-success, desired-selection, desireds-source, epmem-retrieve, explore, explore-receptacles, hide-in-container-objects, init-evaluation-depth, initialize-scene-with-smem, iterative-step, mea-operator-selection, rl, scan-room, smem-retrieve, smem-store, task-search-control, cost-metric, view-frustum
+# Flags read: above-computed, clean-up-on-success, close-doors-desired, desireds-source, epmem-retrieve, explore, explore-receptacles, hide-in-container-objects, initialize-scene-with-smem, mea-operator-selection, profile, smem-retrieve, task-search-control, cost-metric, view-frustum, desired-preferences (agent-world default)
+# Flags written: above-computed, agent-mode, clean-up-on-success, close-doors-desired, desired-selection, desireds-source, epmem-retrieve, explore, explore-receptacles, hide-in-container-objects, init-evaluation-depth, initialize-scene-with-smem, iterative-step, mea-operator-selection, rl, smem-retrieve, smem-store, task-search-control, cost-metric, view-frustum (with hide-in-container-objects, from ^io.input-link.view-frustum since 6 Dec 2026)
 # Hooks: not yet defined (see the refactoring proposal, Section 4); this file will list them.
-# Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.
+# Conventions: rules are task rules, not :default (JL, 30 Nov 2026); no rule name is defined twice among the sourced files; do not excise rules to override them.
 # Notes: docs/ holds comment-only notes from the old projects (not sourced).
 
 # generated by build.py

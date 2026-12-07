@@ -1,0 +1,42 @@
+## elaborations.soar -- selection-world: 3 elaborations.
+
+## ==== grounding (L16-048) ====
+
+## When the look-ahead state has no operator (state no-change) the evaluation of the operator that led to it is a failure (initialize-failure-evaluation).
+## A failure set directly has a justification that does not mention the world, so the worst preference built from it persists after the world changes
+## while the operator keeps its identifier. Here, before the failure is set, a chain of operators reads every wme of the world and the desireds of the
+## state that has no operator and counts them in ^ground-count; ^state-grounded is set after the last read. initialize-failure-evaluation waits for it.
+## Soar has no universal quantifier, so the chain (as in count-object, count-relation) is how "all of the state" is tested.
+## No failure, no grounding.
+
+## A task can declare which world-object attributes determine its state, on its problem space:
+##   (<p> ^name artists ^ground-object-attribute side)
+## Grounding then reads, of each world object (an ^object of the world's ^objects), only ^object-handle and the declared
+## attributes. The world's other wmes and the desireds are read as before. The declaration is the task's claim that a
+## failure depends on nothing else, for example not on static properties, derived attributes or the look-ahead path.
+sp {selection-world*elaborate*failure-evaluation*ground-scope-declared
+   :default
+   (state <s> ^grounding true
+              ^superstate.problem-space.ground-object-attribute <any>)
+-->
+   (<s> ^ground-scope-declared true)}
+
+## counter: the failure substate and the selection state are grounded in the stamp of the world above them;
+## $ keeps the constant in a chunk, so the chunk never matches another world version.
+sp {selection-world*elaborate*failure-evaluation*state-grounded*counter
+   :default
+   (state <s> ^impasse no-change
+              ^attribute state
+              ^flags.failure-grounding counter
+              ^superstate.world.stamp $ <n>)
+-->
+   (<s> ^state-grounded true)}
+
+## none: no grounding.
+sp {selection-world*elaborate*failure-evaluation*state-grounded*none
+   :default
+   (state <s> ^impasse no-change
+              ^attribute state
+              ^flags.failure-grounding none)
+-->
+   (<s> ^state-grounded true)}

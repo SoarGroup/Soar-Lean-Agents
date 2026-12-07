@@ -1,0 +1,33 @@
+## enumerate-codes: create the 1,296 candidate codes (four pegs, six colours), each with its pegs, its name (^code,
+## the pegs joined by '-') and its index in lexicographic order (^index 0-1295, used to score each pair once).
+
+sp {mastermind*propose*enumerate-codes
+   (state <s> ^name mastermind
+              ^codes none)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name enumerate-codes)
+}
+
+sp {mastermind*apply*enumerate-codes*candidate
+   (state <s> ^name mastermind
+              ^operator.name enumerate-codes
+              ^colour <c1> <c2> <c3> <c4>)
+   (<c1> ^name <n1> ^order <o1>)
+   (<c2> ^name <n2> ^order <o2>)
+   (<c3> ^name <n3> ^order <o3>)
+   (<c4> ^name <n4> ^order <o4>)
+-->
+   (<s> ^candidate <x>)
+   (<x> ^peg1 <n1> ^peg2 <n2> ^peg3 <n3> ^peg4 <n4>
+        ^code (concat <n1> |-| <n2> |-| <n3> |-| <n4>)
+        ^index (+ (* 216 (- <o1> 1)) (* 36 (- <o2> 1)) (* 6 (- <o3> 1)) (- <o4> 1)))
+}
+
+sp {mastermind*apply*enumerate-codes*done
+   (state <s> ^name mastermind
+              ^operator.name enumerate-codes)
+-->
+   (<s> ^codes none -
+        ^codes enumerated)
+}

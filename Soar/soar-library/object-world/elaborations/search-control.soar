@@ -1,0 +1,52 @@
+## search-control.soar -- object-world: search control that names object-world's operators and markers (moved from
+## agent-world in v2.50), and the copy of the ^failed-grounding-desired marker into operator substates and look-ahead
+## (agent-world copies the other search-control markers).
+
+## Preference for avoid-desired search-control failed-grounding.
+sp {object-world*compare*avoid-desired*search-control*failed-grounding
+   :default
+   (state <s> ^operator <op1> +
+              ^flags.desired-preferences true
+                        { <op2> <> <op1> } +
+              ^desireds.failed-grounding-desired <super-desired>)
+   (<op1> ^super-desired <super-desired>
+          ^name find-object)
+   (<op2> #^super-desired <super-desired>
+          ^name <> find-object)
+-->
+   (<s> ^operator <op1> -)#< <op2>) Can get conflicts
+}
+
+## Preference for evaluate-operator cutoff-search2.
+sp {object-world*compare*evaluate-operator*cutoff-search2
+   :default
+   (state <s> ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name cutoff-search)
+   (<op2> ^name find-object)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Elaborate substate operator desireds failed-grounding-desired -> sets the marker on the substate's copy (v2.50).
+sp {object-world*elaborate*substate*operator*desireds*failed-grounding-desired
+   :default
+   (state <s> ^superstate.operator <super-operator>
+              ^desireds <desireds2>)
+   (<super-operator> -^name evaluate-operator
+                      ^desireds <desireds>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<desireds> ^failed-grounding-desired <desired>)
+-->
+   (<desireds2> ^failed-grounding-desired <desired>)
+}
+
+## Elaborate evaluate-operator copy failed-grounding-desired -> points to the copy of the desired (v2.50).
+sp {object-world*elaborate*evaluate-operator*copy-failed-grounding-desired
+   :default
+   (state <s> ^name evaluate-operator ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds> ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desireds> ^failed-grounding-desired <duplicate-desired>)
+-->
+   (<desireds> ^failed-grounding-desired <desired>)}

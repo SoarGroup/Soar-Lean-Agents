@@ -1,4 +1,4 @@
-## failed-grounding.soar -- object-world: 1 proposal, 4 applications.
+## failed-grounding.soar -- object-world: 1 proposal, 6 applications.
 
 ## ---- operator proposal ----
 
@@ -17,7 +17,8 @@ sp {object-world*propose*failed-grounding
   -{(<s> ^external-top-state.scene.objects.object <anchored-object>)  # real-object
     (<anchored-object> ^anchored true
                        ^class <class>)}
-  -(<world> ^<< in on >>.<< argument1 argument2 >> <unanchored-object>)
+  -{(<s> ^problem-space.grounding-relation <grounding-relation>)
+    (<world> ^<grounding-relation>.<< argument1 argument2 >> <unanchored-object>)}
   -(<world> ^info.unanchored-object <unanchored-object>)
 -->
    (<s> ^operator <op> + =, <)
@@ -85,7 +86,43 @@ sp {object-world*apply*failed-grounding*world*in-on
    (<operator> ^name find-object
                ^argument1 <object>)
    (<desireds> ^desired <desired>)
-   (<desired> ^<< in on controlled-by >>.argument1 <object>)
+   (<desired> ^<grounding-relation>.argument1 <object>)
+   (<ss> ^problem-space.grounding-relation <grounding-relation>)
 -->
    (<desireds> ^failed-grounding-desired <desired>)
+}
+
+## Apply failed-grounding -> sets failed-grounding on every desired object with the same handle (v2.50, 4 Dec 2026, JL).
+## Two desireds can name one handle with two identifiers (an object desired and an on/in argument), and each has its
+## own find-object proposal. Marking only the find-object's argument left the other proposal, which then failed again.
+sp {object-world*apply*failed-grounding*world*same-handle
+   :default
+   (state <s> ^operator <op>
+              ^superstate <ss>)
+   (<op> ^name failed-grounding)
+   (<ss> ^desireds.desired <desired>
+         ^operator <operator>)
+   (<operator> ^name find-object
+               ^argument1.object-handle <handle>)
+   (<desired> ^<< object holding-object >> <object>)
+   (<object> ^object-handle <handle>)
+-->
+   (<object> ^failed-grounding true)
+}
+
+## Apply failed-grounding -> sets failed-grounding on every relation argument with the same handle (v2.50, 4 Dec 2026, JL).
+sp {object-world*apply*failed-grounding*world*same-handle*relation
+   :default
+   (state <s> ^operator <op>
+              ^superstate <ss>)
+   (<op> ^name failed-grounding)
+   (<ss> ^desireds.desired <desired>
+         ^operator <operator>)
+   (<operator> ^name find-object
+               ^argument1.object-handle <handle>)
+   (<desired> ^<grounding-relation>.<< argument1 argument2 >> <object>)
+   (<object> ^object-handle <handle>)
+   (<ss> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<object> ^failed-grounding true)
 }

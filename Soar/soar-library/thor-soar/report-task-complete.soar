@@ -2,8 +2,8 @@
 
 ## Propose report-task-complete.
 sp {thor-soar*propose*report-task-complete
-    :default
-   (state <s> ^desireds <desireds>
+   (state <s> ^problem-space.name thor-world
+              ^desireds <desireds>
               ^success <desireds>
               ^superstate.operator <ss-operator>)
    (<ss-operator> ^effect-desireds <desireds>
@@ -17,8 +17,8 @@ sp {thor-soar*propose*report-task-complete
 ## Apply report-task-complete -> sets completed-task.
 ## This flag will cause the desired to be achieved
 sp {thor-soar*apply*report-task-complete
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^top-state.world <world>)
    (<operator> ^name report-task-complete
                ^task <task>)

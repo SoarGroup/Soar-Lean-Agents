@@ -3,7 +3,6 @@
 ## Propose clean-object.
 ## MEA Selection
 sp {thor-soar*propose*clean-object*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world>
@@ -12,7 +11,7 @@ sp {thor-soar*propose*clean-object*mea
             ^objects <objects>)
    (<objects> ^object <object-dirty>
                       <object-faucet>)
-   (<object-dirty> ^<< origin-object-handle object-handle >> <o-clean-handle>
+   (<object-dirty> ^object-handle <o-clean-handle>
                    ^object-handle <clean-handle>)
    (<object-faucet> ^object-handle <faucet-handle>
                     ^class faucet)
@@ -42,7 +41,6 @@ sp {thor-soar*propose*clean-object*mea
 
 ## Preference for get-object on.
 sp {thor-soar*compare*get-object*on
-    :default
    (state <s> ^name clean-object
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -54,9 +52,9 @@ sp {thor-soar*compare*get-object*on
 }
 
 ## Apply clean-object -> sets dirty, contaminated.
-sp {apply*clean-object*internal
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*clean-object*internal
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name clean-object
                ^argument1 <object>
@@ -74,7 +72,6 @@ sp {apply*clean-object*internal
 ## Propose clean-object.
 ## Non MEA Selection
 sp {thor-soar*propose*clean-object
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <object>)

@@ -1,11 +1,5 @@
-## class.soar -- thor-soar: 1 elaboration.
-
-## Elaborate state class -> sets class.
-sp {elaborations*state*class
-    :default
-   (state <s> ^superstate nil
-              ^io.input-link.objects.object <object>)
-   (<object> ^category <class>)
--->
-   (<object> ^class <class>)
-}
+## class.soar -- thor-soar: no rules.
+##
+## thor-soar*elaborate*state*class (removed 30 Nov 2026) added ^class to each input-link object from its
+## ^category, writing into the input-link. Scene creation now reads ^category from the input object and
+## gives the scene object its ^class (L3-092).

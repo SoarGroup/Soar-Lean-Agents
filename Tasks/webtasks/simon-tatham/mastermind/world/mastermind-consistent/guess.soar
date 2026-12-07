@@ -1,0 +1,43 @@
+## guess <code> (task-action operator, L9-004): when the draft is complete and consistent with every record, and every
+## guess sent has been scored and applied, send the draft as the action guess. The library writes it to the
+## output-link in the default form (L10-002, L10-018): (^perform-action <c>) (<c> ^name guess ^argument1 <code>).
+## The code is one non-object argument, the four colour handles joined by '-' (L10-004), because an operator has at
+## most 3 arguments (L9-005, L9-010) and a guess has 4 pegs.
+## No internal application rule (L9-012): the effect, the feedback, depends on the hidden code, which only the
+## environment holds; no look-ahead is used, so none is needed. The effect is applied by environment.soar.
+
+sp {mastermind*propose*guess
+   (state <s> ^name mastermind
+              ^game-over false
+              ^free 0
+              ^draft-consistent true
+              ^guesses-sent <n>
+              ^guesses-reported <n>
+              ^world.objects.game.records <n>
+              ^slot <s1> <s2> <s3> <s4>)
+   (<s1> ^position 1 ^colour.object-handle <c1>)
+   (<s2> ^position 2 ^colour.object-handle <c2>)
+   (<s3> ^position 3 ^colour.object-handle <c3>)
+   (<s4> ^position 4 ^colour.object-handle <c4>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name guess
+        ^task-operator true
+        ^action-handle guess
+        ^argument1 (concat <c1> |-| <c2> |-| <c3> |-| <c4>)
+        ^argument-count 1
+        ^pre-conditions-satisfied true)
+}
+
+# Count the guess as sent (the agent's own bookkeeping on the state).
+sp {mastermind*apply*guess*count
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^guesses-sent <n>)
+   (<o> ^name guess
+        ^argument1 <code>)
+-->
+   (<s> ^guesses-sent <n> -
+        ^guesses-sent (+ <n> 1))
+   (write (crlf) |Guess | (+ <n> 1) |: | <code>)
+}

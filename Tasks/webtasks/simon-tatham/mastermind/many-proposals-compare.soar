@@ -1,0 +1,73 @@
+## many-proposals-compare.soar: optional replacements for four default-world library comparison rules (v2.49),
+## for tasks that propose many operators at once (tens to hundreds), such as the Mastermind split agents' guesses or
+## large PDDL groundings. Not a library change: source this file after the library, in place of nothing else; each
+## sp below replaces the library rule of the same name (four rules), and four mark rules are added.
+##
+## Why: each library rule binds two acceptable operators on the state before testing either, so it holds every ordered
+## pair of proposals (n(n-1) tokens) before its selective test removes them. Here the selective operator is first
+## marked on the state, and the comparison joins the mark with one acceptable operator (n tokens).
+## Measured (world/mastermind-split, secrets 1-2): kernel time 24.3 s -> 11.05 s, identical guesses, 37 more firings.
+## With a few proposals the pairwise cost is negligible and this file only adds a mark and a firing per operator, so
+## tasks with few proposals should not load it.
+sp {agent-world*elaborate*smem-query-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name smem-query)
+-->
+   (<s> ^smem-query-candidate <op1>)
+}
+sp {agent-world*compare*task-operator-smem-query
+   :default
+   (state <s> ^smem-query-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+sp {agent-world*elaborate*non-task-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^task-operator false)
+-->
+   (<s> ^non-task-candidate <op1>)
+}
+sp {agent-world*compare*task-operator-non-task-operator
+   :default
+   (state <s> ^non-task-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+sp {agent-world*elaborate*cutoff-search-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name cutoff-search)
+-->
+   (<s> ^cutoff-search-candidate <op1>)
+}
+sp {agent-world*compare*evaluate-operator*cutoff-search
+   :default
+   (state <s> ^cutoff-search-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+sp {agent-world*elaborate*goal-completed-candidate
+   :default
+   (state <s> ^superstate nil
+              ^operator <g> +)
+   (<g> ^name goal-completed)
+-->
+   (<s> ^goal-completed-candidate <g>)
+}
+sp {agent-world*compare*goal-completed*task-operator
+   :default
+   (state <s> ^superstate nil
+              ^goal-completed-candidate <g>
+              ^operator <o> +)
+   (<o> ^task-operator true)
+-->
+   (<s> ^operator <g> > <o>)
+}

@@ -3,8 +3,7 @@
 ## Elaborate desired put-apple-in-fridge-or-on-microwave -> sets desireds, desired, desired-count ....
 ## Disjunction
 ## put the apple in the fridge or on the countertop
-sp {elaborate*thor-soar*desired*put-apple-in-fridge-or-on-microwave
-    :default
+sp {thor-tasks*elaborate*desired*put-apple-in-fridge-or-on-microwave
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection put-apple-in-fridge-or-on-microwave)
@@ -33,8 +32,7 @@ sp {elaborate*thor-soar*desired*put-apple-in-fridge-or-on-microwave
 }
 
 ## Elaborate desired fill-mug-or-put-apple-in-sink -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*fill-mug-or-put-apple-in-sink
-    :default
+sp {thor-tasks*elaborate*desired*fill-mug-or-put-apple-in-sink
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection fill-mug-or-put-apple-in-sink)
@@ -65,8 +63,7 @@ sp {elaborate*thor-soar*desired*fill-mug-or-put-apple-in-sink
 }
 
 ## Elaborate desired cook-potato-or-light-off -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*cook-potato-or-light-off
-    :default
+sp {thor-tasks*elaborate*desired*cook-potato-or-light-off
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection cook-potato-or-light-off)

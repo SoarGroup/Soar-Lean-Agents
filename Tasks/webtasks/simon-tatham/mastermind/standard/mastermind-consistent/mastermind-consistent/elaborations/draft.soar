@@ -1,0 +1,115 @@
+## The draft code: colour counts, free slots, the first open slot and the last filled slot.
+
+# For each slot and colour: 1 if the slot holds the colour, else 0 (an empty slot holds none).
+sp {mastermind*elaborate*draft*slot-colour*one
+   (state <s> ^name mastermind
+              ^slot <sl>
+              ^colour <c>)
+   (<sl> ^colour <c>)
+-->
+   (<s> ^slot-colour <i>)
+   (<i> ^slot <sl> ^colour <c> ^value 1)
+}
+
+sp {mastermind*elaborate*draft*slot-colour*zero
+   (state <s> ^name mastermind
+              ^slot <sl>
+              ^colour <c>)
+   (<sl> ^colour <> <c>)
+-->
+   (<s> ^slot-colour <i>)
+   (<i> ^slot <sl> ^colour <c> ^value 0)
+}
+
+# The draft's count of each colour is the sum over the four slots.
+sp {mastermind*elaborate*draft*draft-count
+   (state <s> ^name mastermind
+              ^colour <c>
+              ^slot <s1> <s2> <s3> <s4>
+              ^slot-colour <i1> <i2> <i3> <i4>)
+   (<s1> ^position 1)
+   (<s2> ^position 2)
+   (<s3> ^position 3)
+   (<s4> ^position 4)
+   (<i1> ^slot <s1> ^colour <c> ^value <v1>)
+   (<i2> ^slot <s2> ^colour <c> ^value <v2>)
+   (<i3> ^slot <s3> ^colour <c> ^value <v3>)
+   (<i4> ^slot <s4> ^colour <c> ^value <v4>)
+-->
+   (<s> ^draft-count <k>)
+   (<k> ^colour <c> ^value (+ <v1> <v2> <v3> <v4>))
+}
+
+# For each slot: 1 if it is empty, else 0; the number of free slots is their sum.
+sp {mastermind*elaborate*draft*slot-free*one
+   (state <s> ^name mastermind
+              ^slot <sl>)
+   (<sl> ^colour none)
+-->
+   (<s> ^slot-free <i>)
+   (<i> ^slot <sl> ^value 1)
+}
+
+sp {mastermind*elaborate*draft*slot-free*zero
+   (state <s> ^name mastermind
+              ^slot <sl>)
+   (<sl> ^colour <> none)
+-->
+   (<s> ^slot-free <i>)
+   (<i> ^slot <sl> ^value 0)
+}
+
+sp {mastermind*elaborate*draft*free
+   (state <s> ^name mastermind
+              ^slot <s1> <s2> <s3> <s4>
+              ^slot-free <i1> <i2> <i3> <i4>)
+   (<s1> ^position 1)
+   (<s2> ^position 2)
+   (<s3> ^position 3)
+   (<s4> ^position 4)
+   (<i1> ^slot <s1> ^value <v1>)
+   (<i2> ^slot <s2> ^value <v2>)
+   (<i3> ^slot <s3> ^value <v3>)
+   (<i4> ^slot <s4> ^value <v4>)
+-->
+   (<s> ^free (+ <v1> <v2> <v3> <v4>))
+}
+
+# The open slot is the first empty slot: an empty first slot, or an empty slot whose predecessor is filled. Slots
+# are filled in order and emptied from the end, so the filled slots are always a prefix.
+sp {mastermind*elaborate*draft*open-slot*first
+   (state <s> ^name mastermind
+              ^slot <sl>)
+   (<sl> ^colour none
+         ^predecessor none)
+-->
+   (<s> ^open-slot <sl>)
+}
+
+sp {mastermind*elaborate*draft*open-slot*after-filled
+   (state <s> ^name mastermind
+              ^slot <sl>)
+   (<sl> ^colour none
+         ^predecessor.colour <> none)
+-->
+   (<s> ^open-slot <sl>)
+}
+
+# The last filled slot: a filled slot that is the fourth, or whose successor is empty.
+sp {mastermind*elaborate*draft*last-filled*end
+   (state <s> ^name mastermind
+              ^slot <sl>)
+   (<sl> ^colour <> none
+         ^successor none)
+-->
+   (<s> ^last-filled <sl>)
+}
+
+sp {mastermind*elaborate*draft*last-filled*before-empty
+   (state <s> ^name mastermind
+              ^slot <sl>)
+   (<sl> ^colour <> none
+         ^successor.colour none)
+-->
+   (<s> ^last-filled <sl>)
+}

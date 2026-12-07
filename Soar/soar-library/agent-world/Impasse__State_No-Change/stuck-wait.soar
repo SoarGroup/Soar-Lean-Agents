@@ -1,0 +1,26 @@
+## stuck-wait.soar -- agent-world: 1 proposal, 1 application.
+## Stuck detection (L19-007): wait while counting decisions (from declare-stuck.soar, v2.50).
+
+## Propose stuck-wait: one decision of waiting that counts toward the limit.
+sp {agent-world*propose*stuck-wait
+   :default
+   (state <s> ^stuck-candidate
+              ^flags.stuck-wait-limit <limit>
+              ^stuck-count { < <limit> <n> })
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name stuck-wait
+         ^count <n>)
+}
+
+## Apply stuck-wait -> adds one to stuck-count (the proposal then makes a new stuck-wait, or declare-stuck).
+sp {agent-world*apply*stuck-wait
+   :default
+   (state <s> ^operator <op>
+              ^stuck-count <n>)
+   (<op> ^name stuck-wait
+         ^count <n>)
+-->
+   (<s> ^stuck-count <n> -
+                     (+ <n> 1))
+}

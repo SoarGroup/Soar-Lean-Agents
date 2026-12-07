@@ -1,4 +1,4 @@
-## achieved-desireds.soar -- agent-world: elaborations and 1 application.
+## achieved-desireds.soar -- agent-world: 101 elaborations.
 ## v2.47: the rules count both the state's ^desireds and its ^termination-desireds (L8-028).
 
 ## ---- elaborations ----
@@ -16,47 +16,116 @@ sp {agent-world*elaborate*state*achieved-desired*disjunction
                ^unachieved <desired2> -)
 }
 
-## Elaborate state unachieved-desired-origin -> sets unachieved.
-sp {agent-world*elaborate*state*unachieved-desired-origin
+## ---- general state forms (v2.50, 3 Dec 2026, JL; moved from thor-soar) ----
+## A task opts in on its problem space; without a declaration none of these rules matches, so a task that marks its
+## own desireds is not marked twice.
+##   (<problem-space> ^desired-property-achieved <name>)    object properties marked achieved by the rule below
+##   (<problem-space> ^desired-property-unachieved <name>)  object properties marked unachieved by the rule below
+##   (<problem-space> ^desired-relation <name>)             two-argument relations on the world (on, in, ...)
+##   (<problem-space> ^desired-holding-object true)         a desired ^holding-object
+## The two property lists are separate because a task can have its own rule for one direction of a property.
+## Learned rules that pass through these marks test the declaration and a variable property or relation name.
+
+## Elaborate state achieved-desired, object property -> sets achieved.
+sp {agent-world*elaborate*state*achieved-desired*object*property
    :default
-   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (state <s> ^problem-space.desired-property-achieved <property>
+              ^<< desireds termination-desireds >> <desireds>
+              ^world.objects.object <object>)
+   (<object> ^<property> <desired-value>
+             ^anchored true
+             ^object-handle <handle>)
    (<desireds> ^desired <desired>)
    (<desired> ^object <desired-object>)
-   (<desired-object> ^{ <> object-handle <> duplicate-of <> anchored <> origin-object-handle <desired-attribute>} <desired-value>
-                     ^origin-object-handle <handle>)
-  -{(<s> ^world.objects.object <object>)
-    (<object> ^<desired-attribute> <desired-value>
-              ^<< object-handle origin-object-handle >> <handle>
-              ^anchored true)}
-  -(<desireds> ^achieved <desired>)
--->
-   (<desireds> ^unachieved <desired>)
-}
-
-## Elaborate state achieved-desired info -> sets achieved.
-sp {agent-world*elaborate*state*achieved-desired*info
-   :default
-   (state <s> ^<< desireds termination-desireds >> <desireds>
-              ^world.info <info>)
-   (<info> ^unanchored-object.object-handle <object-handle>
-           ^anchored-object)
-   (<desireds> ^desired <desired>)
-   (<desired> ^info <info2>)
-   (<info2> ^unanchored-object.object-handle <object-handle>)
+   (<desired-object> ^<property> <desired-value>
+                     ^object-handle <handle>)
 -->
    (<desireds> ^achieved <desired>)
 }
 
-## Elaborate state unachieved-desired info -> sets unachieved.
-sp {agent-world*elaborate*state*unachieved-desired*info
+## Elaborate state unachieved-desired, object property -> sets unachieved.
+sp {agent-world*elaborate*state*unachieved-desired*object*property
    :default
-   (state <s> ^<< desireds termination-desireds >> <desireds>)
-  -{(<s> ^world.info <info>)
-    (<info> ^unanchored-object.object-handle <object-handle>
-            ^anchored-object <anchored-object>)}
+   (state <s> ^problem-space.desired-property-unachieved <property>
+              ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired <desired>)
-   (<desired> ^info <info>)
-   (<info> ^unanchored-object.object-handle <object-handle>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^<property> <desired-value>
+                     ^object-handle <handle>)
+  -{(<s> ^world.objects.object <object>)
+    (<object> ^<property> <desired-value>
+              ^object-handle <handle>
+              ^anchored true)}
+  -{(<desireds> ^achieved <desired>)}
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## Elaborate state achieved-desired, held object -> sets achieved.
+sp {agent-world*elaborate*state*achieved-desired*holding-object
+   :default
+   (state <s> ^problem-space.desired-holding-object true
+              ^<< desireds termination-desireds >> <desireds>
+              ^world.holding-object.object-handle <handle>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^holding-object.object-handle <handle>)
+-->
+   (<desireds> ^achieved <desired>)
+}
+
+## Elaborate state unachieved-desired, held object -> sets unachieved; rejects achieved.
+sp {agent-world*elaborate*state*unachieved-desired*holding-object
+   :default
+   (state <s> ^problem-space.desired-holding-object true
+              ^<< desireds termination-desireds >> <desireds>)
+  -{(<s> ^world.holding-object <holding-object>)
+    (<holding-object> ^object-handle <object-handle>  # not <>: the held object can be on another object, and both are held
+                      )}
+   (<desireds> ^desired <desired>)
+   (<desired> ^holding-object.object-handle <object-handle>)
+-->
+   (<desireds> ^unachieved <desired>
+               ^achieved <desired> -)
+}
+
+## Elaborate state achieved-desired, relation between two objects -> sets achieved.
+sp {agent-world*elaborate*state*achieved-desired*relation
+   :default
+   (state <s> ^problem-space.desired-relation <relation>
+              ^<< desireds termination-desireds >> <desireds>
+              ^world <world>)
+   (<world> ^<relation> <world-relation>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<world-relation> ^argument1 <argument1>
+                     ^argument2 <argument2>)
+   (<desired-relation> ^argument1.object-handle <handle1>
+                       ^argument2.object-handle <handle2>)
+   (<argument1> ^object-handle <handle1>
+                ^anchored true)
+   (<argument2> ^object-handle <handle2>
+                ^anchored true)
+-->
+   (<desireds> ^achieved <desired>)
+}
+
+## Elaborate state unachieved-desired, relation between two objects -> sets unachieved.
+sp {agent-world*elaborate*state*unachieved-desired*relation
+   :default
+   (state <s> ^problem-space.desired-relation <relation>
+              ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument1.object-handle <handle1>
+                       ^argument2.object-handle <handle2>)
+  -{(<s> ^world <world>)
+    (<world> ^<relation> <world-relation>)
+    (<world-relation> ^argument1 <argument1>
+                      ^argument2 <argument2>)
+    (<argument1> ^object-handle <handle1>
+                 ^anchored true)
+    (<argument2> ^object-handle <handle2>
+                 ^anchored true)}
   -{(<desireds> ^achieved <desired>)}
 -->
    (<desireds> ^unachieved <desired>)
@@ -327,6 +396,21 @@ sp {agent-world*elaborate*desireds*unachieved-at-least-10
    (<desireds> ^unachieved <desired1> { < <desired1> <desired2> } { < <desired2> <desired3> } { < <desired3> <desired4> } { < <desired4> <desired5> } { < <desired5> <desired6> } { < <desired6> <desired7> } { < <desired7> <desired8> } { < <desired8> <desired9> } { < <desired9> <desired10> })
 -->
    (<desireds> ^unachieved-at-least 10)
+}
+
+## Elaborate desired-count0 -> sets success, achieved-desireds-count, unachieved-desireds-count.
+## A desireds structure with no desired is achieved (L8-004, L8-025): operators have had this rule
+## (agent-world*elaborate*operator*desired-count0*achieved-0); states did not, so a state with ^desired-count 0
+## got no counts and no ^success (v2.50).
+sp {agent-world*elaborate*desired-count0*achieved-0
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired-count 0)
+-->
+   (log 1 (crlf) |Success (0) : | <desireds>)
+   (<s> ^success <desireds>)
+   (<desireds> ^achieved-desireds-count 0
+               ^unachieved-desireds-count 0)
 }
 
 ## Elaborate desired-count1 achieved-1 -> sets success, achieved-desireds-count, unachieved-desireds-count.
@@ -1142,11 +1226,11 @@ sp {agent-world*elaborate*unachieved-desireds-true
 
 ## Apply desired-count too-many.
 ## More than 10 desireds is an error (v2.47: the limit was 6)
-sp {agent-world*apply*desired-count*too-many
+sp {agent-world*elaborate*desired-count*too-many
    :default
    (state <s> ^<< desireds termination-desireds >> <desireds>)
    (<desireds> ^desired-count { > 10 <n> })
 -->
-   (write (crlf) |ERROR: desireds | <desireds> | has desired-count | <n> |; agent-world counts at most 10 desireds.|)
+   (log 1 (crlf) |ERROR: desireds | <desireds> | has desired-count | <n> |; agent-world counts at most 10 desireds.|)
    (interrupt)
 }

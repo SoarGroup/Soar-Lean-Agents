@@ -2,8 +2,7 @@
 
 ## Apply clean-up-topstate -> sets completed-task.
 ## Remove all completed-task wmes
-sp {goal-completed*apply*clean-up-topstate*remove*completed-task
-    :default
+sp {thor-soar*apply*goal-completed*clean-up-topstate*remove*completed-task
    (state <s> ^name goal-completed
               ^operator.name clean-up-topstate
               ^superstate <top-state>)

@@ -1,0 +1,220 @@
+## Whether the draft can still be completed to a code consistent with every record (bounds on partial codes).
+## The derived values are kept on a check object on the state, one per record (not on the world's record objects,
+## whose attributes are the task situation, World-Conventions L7-005, L7-015).
+## For each record r, with mb = pegs of the draft in the right place (black matches among filled slots),
+## mt = colours shared with r (sum over colours of the smaller count) and free = empty slots, the draft fails r when
+## mb > black, mb + free < black, mt > black + white, or mt + free < black + white. A complete draft (free 0) that
+## fails no record is consistent with every record.
+
+
+# One check per record of the world, holding a copy of the record's pegs and counts.
+sp {mastermind*elaborate*check
+   (state <s> ^name mastermind
+              ^world <w>)
+   (<w> ^anchored-world true ^objects.record <rec>)
+   (<rec> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^black-white <bw>)
+-->
+   (<s> ^check <r>)
+   (<r> ^record <rec> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^black-white <bw>)
+}
+
+
+# For each record, peg position and colour: 1 if the record's peg at that position has the colour, else 0.
+sp {mastermind*elaborate*record*peg-colour*one
+   (state <s> ^name mastermind
+              ^check <r>
+              ^slot.attribute <at>
+              ^world.objects.colour <c>)
+   (<c> ^object-handle <cn>)
+   (<r> ^<at> <cn>)
+-->
+   (<r> ^peg-colour <i>)
+   (<i> ^attribute <at> ^colour <c> ^value 1)
+}
+
+sp {mastermind*elaborate*record*peg-colour*zero
+   (state <s> ^name mastermind
+              ^check <r>
+              ^slot.attribute <at>
+              ^world.objects.colour <c>)
+   (<c> ^object-handle <cn>)
+   (<r> ^<at> { <> <cn> })
+-->
+   (<r> ^peg-colour <i>)
+   (<i> ^attribute <at> ^colour <c> ^value 0)
+}
+
+# The record's count of each colour is the sum over its four pegs.
+sp {mastermind*elaborate*record*colour-count
+   (state <s> ^name mastermind
+              ^check <r>
+              ^world.objects.colour <c>)
+   (<r> ^peg-colour <i1> <i2> <i3> <i4>)
+   (<i1> ^attribute peg1 ^colour <c> ^value <v1>)
+   (<i2> ^attribute peg2 ^colour <c> ^value <v2>)
+   (<i3> ^attribute peg3 ^colour <c> ^value <v3>)
+   (<i4> ^attribute peg4 ^colour <c> ^value <v4>)
+-->
+   (<r> ^colour-count <k>)
+   (<k> ^colour <c> ^value (+ <v1> <v2> <v3> <v4>))
+}
+
+# For each record and slot: 1 if the slot holds the record's colour at that position, else 0 (also when empty).
+sp {mastermind*elaborate*record*slot-match*one
+   (state <s> ^name mastermind
+              ^check <r>
+              ^slot <sl>)
+   (<sl> ^attribute <at>
+         ^colour.object-handle <cn>)
+   (<r> ^<at> <cn>)
+-->
+   (<r> ^slot-match <x>)
+   (<x> ^slot <sl> ^value 1)
+}
+
+sp {mastermind*elaborate*record*slot-match*zero*different
+   (state <s> ^name mastermind
+              ^check <r>
+              ^slot <sl>)
+   (<sl> ^attribute <at>
+         ^colour.object-handle <cn>)
+   (<r> ^<at> { <> <cn> })
+-->
+   (<r> ^slot-match <x>)
+   (<x> ^slot <sl> ^value 0)
+}
+
+sp {mastermind*elaborate*record*slot-match*zero*empty
+   (state <s> ^name mastermind
+              ^check <r>
+              ^slot <sl>)
+   (<sl> ^colour none)
+-->
+   (<r> ^slot-match <x>)
+   (<x> ^slot <sl> ^value 0)
+}
+
+# mb: the sum of the four slot matches.
+sp {mastermind*elaborate*record*matched
+   (state <s> ^name mastermind
+              ^check <r>
+              ^slot <s1> <s2> <s3> <s4>)
+   (<s1> ^position 1)
+   (<s2> ^position 2)
+   (<s3> ^position 3)
+   (<s4> ^position 4)
+   (<r> ^slot-match <x1> <x2> <x3> <x4>)
+   (<x1> ^slot <s1> ^value <v1>)
+   (<x2> ^slot <s2> ^value <v2>)
+   (<x3> ^slot <s3> ^value <v3>)
+   (<x4> ^slot <s4> ^value <v4>)
+-->
+   (<r> ^matched (+ <v1> <v2> <v3> <v4>))
+}
+
+# For each record and colour, the smaller of the draft's and the record's count of the colour.
+sp {mastermind*elaborate*record*common-part*draft
+   (state <s> ^name mastermind
+              ^check <r>
+              ^draft-count <dk>)
+   (<dk> ^colour <c> ^value <dv>)
+   (<r> ^colour-count <rk>)
+   (<rk> ^colour <c> ^value >= <dv>)
+-->
+   (<r> ^common-part <m>)
+   (<m> ^colour <c> ^value <dv>)
+}
+
+sp {mastermind*elaborate*record*common-part*record
+   (state <s> ^name mastermind
+              ^check <r>
+              ^draft-count <dk>)
+   (<dk> ^colour <c> ^value <dv>)
+   (<r> ^colour-count <rk>)
+   (<rk> ^colour <c> ^value { < <dv> <rv> })
+-->
+   (<r> ^common-part <m>)
+   (<m> ^colour <c> ^value <rv>)
+}
+
+# mt: the sum over the six colours.
+sp {mastermind*elaborate*record*common
+   (state <s> ^name mastermind
+              ^check <r>
+              ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^colour <c1> <c2> <c3> <c4> <c5> <c6>)
+   (<c1> ^order 1)
+   (<c2> ^order 2)
+   (<c3> ^order 3)
+   (<c4> ^order 4)
+   (<c5> ^order 5)
+   (<c6> ^order 6)
+   (<r> ^common-part <m1> <m2> <m3> <m4> <m5> <m6>)
+   (<m1> ^colour <c1> ^value <v1>)
+   (<m2> ^colour <c2> ^value <v2>)
+   (<m3> ^colour <c3> ^value <v3>)
+   (<m4> ^colour <c4> ^value <v4>)
+   (<m5> ^colour <c5> ^value <v5>)
+   (<m6> ^colour <c6> ^value <v6>)
+-->
+   (<r> ^common (+ <v1> <v2> <v3> <v4> <v5> <v6>))
+}
+
+# mb + free and mt + free.
+sp {mastermind*elaborate*record*with-free
+   (state <s> ^name mastermind
+              ^check <r>
+              ^free <f>)
+   (<r> ^matched <mb>
+        ^common <mt>)
+-->
+   (<r> ^matched-free (+ <mb> <f>)
+        ^common-free (+ <mt> <f>))
+}
+
+# The four ways a draft fails a record.
+sp {mastermind*elaborate*draft*inconsistent*too-many-black
+   (state <s> ^name mastermind
+              ^check <r>)
+   (<r> ^black <b>
+        ^matched > <b>)
+-->
+   (<s> ^draft-inconsistent true)
+}
+
+sp {mastermind*elaborate*draft*inconsistent*too-few-black
+   (state <s> ^name mastermind
+              ^check <r>)
+   (<r> ^black <b>
+        ^matched-free < <b>)
+-->
+   (<s> ^draft-inconsistent true)
+}
+
+sp {mastermind*elaborate*draft*inconsistent*too-many-shared
+   (state <s> ^name mastermind
+              ^check <r>)
+   (<r> ^black-white <bw>
+        ^common > <bw>)
+-->
+   (<s> ^draft-inconsistent true)
+}
+
+sp {mastermind*elaborate*draft*inconsistent*too-few-shared
+   (state <s> ^name mastermind
+              ^check <r>)
+   (<r> ^black-white <bw>
+        ^common-free < <bw>)
+-->
+   (<s> ^draft-inconsistent true)
+}
+
+# The draft is consistent when it fails no record (positive mark for the proposals).
+sp {mastermind*elaborate*draft*consistent
+   (state <s> ^name mastermind
+              ^free <f>
+             -^draft-inconsistent true)
+-->
+   (<s> ^draft-consistent true)
+}

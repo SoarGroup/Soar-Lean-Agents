@@ -2,7 +2,6 @@
 
 ## Propose init-scene-smem.
 sp {thor-soar*propose*init-scene-smem
-    :default
    (state <s> ^name thor-soar
               ^scene-smem <scene-smem>
               ^flags.initialize-scene-with-smem true)
@@ -13,7 +12,6 @@ sp {thor-soar*propose*init-scene-smem
 
 ## Preference for init-scene-smem.
 sp {thor-soar*compare*init-scene-smem
-    :default
    (state <s> ^name thor-soar
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -24,9 +22,9 @@ sp {thor-soar*compare*init-scene-smem
 }
 
 ## Apply init-scene-smem -> sets object, object-handle, anchored ....
-sp {apply*init-scene-smem*copy-object
-    :default
-   (state <s> ^operator.name init-scene-smem
+sp {thor-soar*apply*init-scene-smem*copy-object
+   (state <s> ^problem-space.name thor-world
+              ^operator.name init-scene-smem
               ^scene-smem <scene-smem>
               ^scene.objects <scene-objects>)
    (<scene-smem> ^objects.object <object>)
@@ -40,9 +38,9 @@ sp {apply*init-scene-smem*copy-object
 }
 
 ## Apply init-scene-smem.
-sp {apply*init-scene-smem*copy-object-features
-    :default
-   (state <s> ^operator.name init-scene-smem
+sp {thor-soar*apply*init-scene-smem*copy-object-features
+   (state <s> ^problem-space.name thor-world
+              ^operator.name init-scene-smem
               ^scene-smem <scene-smem>
               ^flags <flags>
               ^scene.objects <scene-objects>)
@@ -52,15 +50,15 @@ sp {apply*init-scene-smem*copy-object-features
    (<scene-object> ^object-handle <object-handle>
                   -^<attribute>)
    (<object> ^object-handle <object-handle>
-             ^{<> smem-stored <> derived-from-input <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
+             ^{<> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
 -->
    (<scene-object> ^<attribute> <value>)
 }
 
 ## Apply init-scene-smem -> sets argument1, argument2, initialize-scene-with-smem.
-sp {apply*init-scene-smem*copy-relations
-    :default
-   (state <s> ^operator.name init-scene-smem
+sp {thor-soar*apply*init-scene-smem*copy-relations
+   (state <s> ^problem-space.name thor-world
+              ^operator.name init-scene-smem
               ^flags <flags>
               ^scene-smem <scene-smem>
               ^scene <scene>)

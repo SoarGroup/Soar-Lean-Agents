@@ -2,9 +2,9 @@
 
 ## Apply top-state any-op remove monitor filters -> sets extract.
 ## Remove filters for monitoring new objects that have disappeared
-sp {top-state*apply*any-op*remove*monitor*filters
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*apply*top-state*any-op*remove*monitor*filters
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^operator <operator>
               ^svs <svs>)
    (<svs> ^command <command>
@@ -19,9 +19,9 @@ sp {top-state*apply*any-op*remove*monitor*filters
 
 ## Apply top-state any-op remove completed svs commands.
 ## Remove commands which are completed
-sp {top-state*apply*any-op*remove*completed*svs*commands
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*apply*top-state*any-op*remove*completed*svs*commands
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^operator <operator>
               ^svs.command <command>)
    (<command> ^{ <type> <> extract <> extract_once } <value>)
@@ -31,9 +31,9 @@ sp {top-state*apply*any-op*remove*completed*svs*commands
 }
 
 ## Elaborate svs svs objects type node -> sets type.
-sp {svs*elaborate*svs*objects*type*node
-    :default
-   (state <s> ^svs.spatial-scene <sc>)
+sp {thor-soar*elaborate*svs*svs*objects*type*node
+   (state <s> ^problem-space.name thor-world
+              ^svs.spatial-scene <sc>)
    (<sc> ^child <child>)
    (<child> ^object-source belief)
  -->
@@ -43,9 +43,9 @@ sp {svs*elaborate*svs*objects*type*node
 ## Apply svs any-op property-command object-source belief -> sets set_tag, id, tag_name ....
 ## Create property on belief objects that mark their source
 ## (Used to only grab the subset of svs objects that are belief objects)
-sp {svs*apply*any-op*property-command*object-source*belief
-    :default
-   (state <s> ^external-top-state.perception-monitor.object-monitor.object-info.belief-obj <bel-obj>
+sp {thor-soar*apply*svs*any-op*property-command*object-source*belief
+   (state <s> ^problem-space.name thor-world
+              ^external-top-state.perception-monitor.object-monitor.object-info.belief-obj <bel-obj>
               ^operator <o>
               ^svs.command <cmd>)
    (<bel-obj> ^id <bel-id>

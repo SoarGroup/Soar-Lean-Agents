@@ -1,8 +1,7 @@
 ## desireds-double-seq.soar -- thor-tasks: 6 elaborations.
 
 ## Elaborate desired hold-mug-lightswitch-off -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*hold-mug-lightswitch-off
-    :default
+sp {thor-tasks*elaborate*desired*hold-mug-lightswitch-off
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection hold-mug-lightswitch-off)
@@ -24,8 +23,7 @@ sp {elaborate*thor-soar*desired*hold-mug-lightswitch-off
 }
 
 ## Elaborate desired hold-mug-make-coffee -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*hold-mug-make-coffee
-    :default
+sp {thor-tasks*elaborate*desired*hold-mug-make-coffee
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection hold-mug-make-coffee)
@@ -44,8 +42,7 @@ sp {elaborate*thor-soar*desired*hold-mug-make-coffee
 }
 
 ## Elaborate desired mug-on-plate-make-coffee -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*mug-on-plate-make-coffee
-    :default
+sp {thor-tasks*elaborate*desired*mug-on-plate-make-coffee
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection mug-on-plate-make-coffee)
@@ -71,8 +68,7 @@ sp {elaborate*thor-soar*desired*mug-on-plate-make-coffee
 }
 
 ## Elaborate desired close-microwave-apple-in-microwave -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*close-microwave-apple-in-microwave
-    :default
+sp {thor-tasks*elaborate*desired*close-microwave-apple-in-microwave
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection close-microwave-apple-in-microwave)
@@ -98,8 +94,7 @@ sp {elaborate*thor-soar*desired*close-microwave-apple-in-microwave
 }
 
 ## Elaborate desired make-toast-on-plate -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-on-plate
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-on-plate
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-on-plate)
@@ -116,7 +111,6 @@ sp {elaborate*thor-soar*desired*make-toast-on-plate
                    ^object-handle |unanchored-plate-handle|
                    ^anchored false)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^object-handle |unanchored-bread-handle|)
    (<on> ^argument1 <argument1>
          ^argument2 <argument2>)
@@ -125,8 +119,7 @@ sp {elaborate*thor-soar*desired*make-toast-on-plate
 }
 
 ## Elaborate desired make-toast-on-plate-plate-on-countertop -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-on-plate-plate-on-countertop
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-on-plate-plate-on-countertop
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-on-plate-plate-on-countertop)
@@ -147,7 +140,6 @@ sp {elaborate*thor-soar*desired*make-toast-on-plate-plate-on-countertop
                      ^anchored false
                      ^class countertop)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^object-handle |unanchored-bread-handle|)
    (<on1> ^argument1 <argument1>
           ^argument2 <argument2>)

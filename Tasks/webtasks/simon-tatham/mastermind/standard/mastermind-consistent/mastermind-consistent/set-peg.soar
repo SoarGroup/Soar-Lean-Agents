@@ -1,0 +1,48 @@
+## set-peg <slot> <colour>: while the draft can still be completed consistently, fill the open (first empty) slot
+## with the next colour to try there. Slots are filled in a fixed order and colours tried in a fixed order, so the
+## search is depth first over codes in lexicographic order, and the first complete consistent draft is the
+## lexicographically first consistent code.
+
+sp {mastermind*propose*set-peg
+   (state <s> ^name mastermind
+              ^mode search
+              ^game-over false
+              ^draft-consistent true
+              ^open-slot <sl>)
+   (<sl> ^next { <c> <> exhausted })
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name set-peg
+        ^slot <sl>
+        ^colour <c>)
+}
+
+# Fill the slot and advance its next colour (exhausted after the last colour).
+sp {mastermind*apply*set-peg
+   (state <s> ^name mastermind
+              ^operator <o>)
+   (<o> ^name set-peg
+        ^slot <sl>
+        ^colour <c>)
+   (<c> ^next <following>)
+   (<sl> ^colour none
+         ^next <c>)
+-->
+   (<sl> ^colour none -
+         ^colour <c>
+         ^next <c> -
+         ^next <following>)
+}
+
+# The slot after it starts again from the first colour.
+sp {mastermind*apply*set-peg*reset-successor
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^first-colour <red>)
+   (<o> ^name set-peg
+        ^slot.successor <su>)
+   (<su> ^next { <n> <> <red> })
+-->
+   (<su> ^next <n> -
+         ^next <red>)
+}

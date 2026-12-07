@@ -3,7 +3,6 @@
 ## Propose make-coffee.
 ## MEA Selection
 sp {thor-soar*propose*make-coffee*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^constants.brew-time <brew-time>
@@ -13,7 +12,7 @@ sp {thor-soar*propose*make-coffee*mea
    (<world1> ^anchored-world true
              ^objects.object <fill-object>)
    (<world2> ^anchored-world true
-             ^objects.object <coffee-machine>)
+             ^objects.coffeemachine <coffee-machine>)
    (<desireds> ^desired <desired1> # <desired2>
                ^unachieved-desireds true
                ^unachieved <desired1>)# <desired2>)  #doesn't need to be full
@@ -25,8 +24,7 @@ sp {thor-soar*propose*make-coffee*mea
 #              ^object-handle <fill-object-handle>)
    (<fill-object> ^object-handle <fill-object-handle>
                   ^fillable true)
-   (<coffee-machine> ^class coffeemachine
-                     ^object-handle <coffee-machine-handle>)
+   (<coffee-machine> ^object-handle <coffee-machine-handle>)
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name make-coffee
@@ -51,6 +49,5 @@ sp {thor-soar*propose*make-coffee*mea
                ^desired-count 1)
    (<desired-ef1> ^object <ef-object>)
    (<ef-object> ^activated true
-                ^event-time <brew-time>
                 ^object-handle <coffee-machine-handle>)
 }

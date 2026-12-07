@@ -60,12 +60,12 @@ sp {guard-patrol*apply*initialize-guard-patrol
    (log 1 (crlf) |Initialize guard-patrol.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space, ^share-relation.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {guard-patrol*elaborate*problem-space
    (state <s> ^name guard-patrol)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name guard-patrol ^copy-relation at ^share-relation next ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute at-c-met ^dont-copy-object-attribute at-a-met)
+   (<p> ^name guard-patrol ^copy-relation at ^share-relation next ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute at-c-met ^dont-copy-object-attribute at-a-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met ^desired-property-achieved at-c-met ^desired-property-unachieved at-c-met ^desired-property-achieved at-a-met ^desired-property-unachieved at-a-met)
 }
 
 sp {guard-patrol*elaborate*problem-space*mea-substate
@@ -74,7 +74,7 @@ sp {guard-patrol*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name guard-patrol ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute at-c-met ^dont-copy-object-attribute at-a-met)
+   (<p> ^name guard-patrol ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute at-c-met ^dont-copy-object-attribute at-a-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met ^desired-property-achieved at-c-met ^desired-property-unachieved at-c-met ^desired-property-achieved at-a-met ^desired-property-unachieved at-a-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -83,30 +83,6 @@ sp {guard-patrol*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {guard-patrol*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name guard-patrol ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {guard-patrol*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name guard-patrol ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator move (statement 3).

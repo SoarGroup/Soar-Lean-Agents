@@ -2,28 +2,29 @@
 
 ## Propose visit-all-objects.
 ## MEA Selection
-sp {propose*visit-all-objects*object-handle*mea
-    :default
+sp {thor-soar*propose*visit-all-objects*object-handle*mea
    (state <s> ^problem-space.name thor-world
               ^real true
               ^flags.view-frustum false
               ^flags.mea-operator-selection true
               ^scene.objects.object <object>
               ^desireds <desireds>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>
-             ^class { <> soapbottle <> houseplant <> floor <class-handle> }
+             ^class <class-handle>
             -^visited true
             -^surface true
             -^receptacle true
              ^anchored true)
+  -(<s> ^constants.unexplored-class <class-handle>)
   -(<s> ^scene.in.argument1 <object>)
   -{(<s> ^scene.objects.object <object1>)
     (<object1> -^visited true
                -^surface true
                -^receptacle true
-                ^class { <> soapbottle <> houseplant <> floor }
+                ^class <class1>
                 ^object-handle < <object-handle>)
+   -(<s> ^constants.unexplored-class <class1>)
    -(<s> ^scene.in.argument1 <object1>)}
    (<desireds> ^desired <desired>
               -^achieved <desired>)
@@ -44,9 +45,9 @@ sp {propose*visit-all-objects*object-handle*mea
 }
 
 ## Apply approach -> sets perform-action, object.
-sp {apply*visit-all-objects*external*in-view
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*visit-all-objects*external*in-view
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^io.output-link <output>)
    (<operator> ^name visit-all-objects
@@ -61,9 +62,9 @@ sp {apply*visit-all-objects*external*in-view
 }
 
 ## Apply visit-all-objects -> sets visited.
-sp {apply*visit-all-objects*external*achieved
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*visit-all-objects*external*achieved
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false)
    (<operator> ^name visit-all-objects
                ^argument1 <argument1>
@@ -74,20 +75,20 @@ sp {apply*visit-all-objects*external*achieved
 }
 
 ## Elaborate visit-all-objects object-handle mea -> sets achieved.
-sp {elaborate*visit-all-objects*object-handle*mea
-    :default
+sp {thor-soar*elaborate*visit-all-objects*object-handle*mea
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>
               ^real true
               ^flags.view-frustum false)
   -{(<s> ^scene.objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
-             ^class { <> soapbottle <> houseplant <> floor <class-handle> }
+   (<object> ^object-handle <o-object-handle>
+             ^class <class-handle>
              ^object-handle <object-handle>
             -^visited true
             -^surface true
             -^receptacle true
              ^anchored true)
+  -(<s> ^constants.unexplored-class <class-handle>)
   -(<s> ^scene.in.argument1 <object>)}
    (<desireds> ^desired <desired>)
    (<desired> ^visited-all-objects true)

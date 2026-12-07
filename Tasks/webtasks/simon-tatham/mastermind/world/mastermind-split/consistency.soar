@@ -1,0 +1,68 @@
+## Which candidate codes are consistent with every record (scored guess).
+
+# One check per record of the world, holding a copy of the record's pegs and counts: the scoring rules add derived
+# values to it, which must not go on the world's record objects (L7-005, L7-015).
+sp {mastermind*elaborate*check
+   (state <s> ^name mastermind
+              ^world <w>)
+   (<w> ^anchored-world true ^objects.record <rec>)
+   (<rec> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^black-white <bw>)
+-->
+   (<s> ^check <r>)
+   (<r> ^record <rec> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^black-white <bw>)
+}
+
+# Checks and candidates are the code holders that the scoring rules (scoring.soar) count and compare.
+sp {mastermind*elaborate*code-holder*check
+   (state <s> ^name mastermind
+              ^check <r>)
+-->
+   (<s> ^code-holder <r>)
+}
+
+sp {mastermind*elaborate*code-holder*candidate
+   (state <s> ^name mastermind
+              ^candidate <x>)
+-->
+   (<s> ^code-holder <x>)
+}
+
+# Pair every candidate with every record (its check), so that scoring.soar scores the candidate as if it were the
+# secret.
+sp {mastermind*elaborate*pair*record
+   (state <s> ^name mastermind
+              ^candidate <x>
+              ^check <r>)
+-->
+   (<s> ^pair <v>)
+   (<v> ^kind record ^first <x> ^second <r>)
+}
+
+# A candidate is ruled out when, as the secret, it would have given a record a different black count, or a
+# different number of shared colours (black + white).
+sp {mastermind*elaborate*candidate*ruled-out*black
+   (state <s> ^name mastermind
+              ^pair <v>)
+   (<v> ^kind record ^first <x> ^second <r> ^black <b>)
+   (<r> ^black <> <b>)
+-->
+   (<x> ^ruled-out true)
+}
+
+sp {mastermind*elaborate*candidate*ruled-out*common
+   (state <s> ^name mastermind
+              ^pair <v>)
+   (<v> ^kind record ^first <x> ^second <r> ^common <c>)
+   (<r> ^black-white <> <c>)
+-->
+   (<x> ^ruled-out true)
+}
+
+# The consistent candidates: those not ruled out.
+sp {mastermind*elaborate*candidate*consistent
+   (state <s> ^name mastermind
+              ^candidate <x>)
+   (<x> -^ruled-out true)
+-->
+   (<s> ^consistent <x>)
+}

@@ -2,9 +2,9 @@
 
 ## Elaborate state accessible on -> sets accessible.
 ## if it is on something, then it is accessible
-sp {elaborations*state*accessible*on
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*on
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>
@@ -27,32 +27,25 @@ sp {elaborations*state*accessible*on
 }
 
 ## Elaborate state accessible on-no -> sets accessible.
-sp {elaborations*state*accessible*on-no
-    :default
-   (state <s> ^top-state <s>
+## 3 Dec 2026 (JL): two negations removed. The one on <world2> could not match (the condition above already excludes an
+## object that is in something); the one on <world3> tested <object2>, a variable used nowhere else, so any object in a
+## closed container anywhere blocked the rule.
+sp {thor-soar*elaborate*state*accessible*on-no
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
   -(<world> ^<< in on >>.argument1 <object>)
   -{(<s> ^world.future-event.argument1 <object>)}
-                                      -{(<s> ^world <world2>)
-                                        (<world2> ^anchored-world true
-                                                  ^in <in>)
-                                        (<in> ^argument1 <object>
-                                              ^argument2.open false)}
-                                                             -{(<s> ^world <world3>)
-                                                               (<world3> ^anchored-world true
-                                                                         ^in <in2>)
-                                                               (<in2> ^argument1 <object2>
-                                                                      ^argument2.open false)}
 -->
    (<object> ^accessible true)
 }
 
 ## Elaborate state accessible surface -> sets accessible.
-sp {elaborations*state*accessible*surface
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*surface
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>
@@ -64,9 +57,9 @@ sp {elaborations*state*accessible*surface
 
 ## Elaborate state accessible in -> sets accessible.
 ## if it is in something, that is open, it is accessible
-sp {elaborations*state*accessible*in
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*in
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^in <in>)
@@ -77,9 +70,9 @@ sp {elaborations*state*accessible*in
 }
 
 ## Elaborate state accessible in false -> sets accessible.
-sp {elaborations*state*accessible*in*false
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*in*false
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^in <in>)
@@ -90,9 +83,9 @@ sp {elaborations*state*accessible*in*false
 }
 
 ## Elaborate state accessible receptacle in-closed -> sets accessible.
-sp {elaborations*state*accessible*receptacle*in-closed
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*receptacle*in-closed
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>
@@ -105,9 +98,9 @@ sp {elaborations*state*accessible*receptacle*in-closed
 }
 
 ## Elaborate state accessible false -> sets accessible.
-sp {elaborations*elaborate*state*accessible*false
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*false
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>
@@ -122,9 +115,9 @@ sp {elaborations*elaborate*state*accessible*false
 }
 
 ## Elaborate state accessible cabinet -> sets accessible.
-sp {elaborations*state*accessible*cabinet
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*accessible*cabinet
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
@@ -135,10 +128,12 @@ sp {elaborations*state*accessible*cabinet
 
 ## Elaborate state accessible on imaginary -> sets accessible.
 ## For imaginary objects that aren't on anything
-sp {elaborations*state*accessible*on*imaginary
-    :default
+## 3 Dec 2026 (JL): ^name <> find-object, not -^name find-object. With (state <s> ^top-state <s> ...) Soar moves a
+## negated test on <s> ahead of the state condition, so any ^name find-object anywhere (a proposed find-object operator)
+## blocked the rule. A positive test stays in place.
+sp {thor-soar*elaborate*state*accessible*on*imaginary
    (state <s> ^top-state <s>
-             -^name find-object
+              ^name <> find-object
               ^world <world>)
    (<world> ^anchored-world false
             ^objects.object <object>)
@@ -151,10 +146,12 @@ sp {elaborations*state*accessible*on*imaginary
 }
 
 ## Elaborate state accessible not-on-in -> sets accessible.
-sp {elaborations*state*accessible*not-on-in
-    :default
+## 3 Dec 2026 (JL): ^name <> find-object, not -^name find-object. With (state <s> ^top-state <s> ...) Soar moves a
+## negated test on <s> ahead of the state condition, so any ^name find-object anywhere (a proposed find-object operator)
+## blocked the rule. A positive test stays in place.
+sp {thor-soar*elaborate*state*accessible*not-on-in
    (state <s> ^top-state <s>
-             -^name find-object
+              ^name <> find-object
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
@@ -173,10 +170,12 @@ sp {elaborations*state*accessible*not-on-in
 }
 
 ## Elaborate state accessible looked-at-from-memory -> sets accessible.
-sp {elaborations*state*accessible*looked-at-from-memory
-    :default
+## 3 Dec 2026 (JL): ^name <> find-object, not -^name find-object. With (state <s> ^top-state <s> ...) Soar moves a
+## negated test on <s> ahead of the state condition, so any ^name find-object anywhere (a proposed find-object operator)
+## blocked the rule. A positive test stays in place.
+sp {thor-soar*elaborate*state*accessible*looked-at-from-memory
    (state <s> ^top-state <s>
-             -^name find-object
+              ^name <> find-object
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)

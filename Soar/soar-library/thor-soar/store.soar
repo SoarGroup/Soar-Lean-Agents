@@ -3,13 +3,12 @@
 ## Propose store.
 ## MEA Proposal
 sp {thor-soar*propose*store*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world.objects.object <object>
               ^world.objects.object <container-object>
               ^desireds <desireds>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>)
+   (<object> ^object-handle <o-object-handle>)
    (<container-object> ^object-handle <container-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)

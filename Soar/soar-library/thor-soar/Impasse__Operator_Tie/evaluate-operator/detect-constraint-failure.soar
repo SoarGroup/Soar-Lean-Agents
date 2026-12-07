@@ -2,9 +2,9 @@
 
 ## Elaborate evaluate-operator state detect-constraint-failure metal microwave -> sets constraint-failure, failure-string.
 ## Metal in microwave failure
-sp {evaluate-operator*elaborate*state*detect-constraint-failure*metal*microwave
-   :default
-   (state <s> ^real false
+sp {thor-soar*elaborate*evaluate-operator*state*detect-constraint-failure*metal*microwave
+   (state <s> ^problem-space.name thor-world
+              ^real false
               ^desireds <desireds>
               ^world <world>)
    (<world> ^objects.object <object>

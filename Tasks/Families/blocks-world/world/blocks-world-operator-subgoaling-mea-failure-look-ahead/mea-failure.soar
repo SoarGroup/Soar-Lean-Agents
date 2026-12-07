@@ -1,0 +1,18 @@
+## Test of World-Conventions L17-003/L17-004 (library v2.50): a dead end in an MEA subgoal during look-ahead.
+## In look-ahead, the preconditions of any move-block onto C are declared unachievable: its MEA substate is marked
+## ^failure <its desireds>. The library rejects only that move in the look-ahead state above (^failed-subgoal-operator),
+## which goes on with other moves; through v2.49 the failure ended the whole evaluation.
+sp {blocks-world*elaborate*mea-substate*failure*look-ahead*move-onto-C
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^real false
+              ^desireds <d>
+              ^superstate.operator <o>)
+   (<d> ^duplicate-of <od>)
+   (<o> ^name move-block
+        ^desireds <od>
+        ^argument2.object-handle C
+       -^pre-conditions-satisfied true)
+-->
+   (<s> ^failure <d>)
+}

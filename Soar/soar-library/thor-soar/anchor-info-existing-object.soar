@@ -1,8 +1,7 @@
-## anchor-info-existing-object.soar -- thor-soar: 1 elaboration, 16 proposals, 14 compares, 3 applications.
+## anchor-info-existing-object.soar -- thor-soar: 1 elaboration, 14 proposals, 14 compares, 3 applications.
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object
-    :default
    (state <s> ^problem-space.name thor-world
               ^real true
               ^desireds.desired.info <dinfo>
@@ -26,7 +25,6 @@ sp {thor-soar*propose*anchor-info-existing-object
 ## Propose anchor-info-existing-object.
 ## Does not support it being part of a in or on relation
 sp {thor-soar*propose*anchor-info-existing-object*one-more-feature
-    :default
    (state <s> ^problem-space.name thor-world
               ^real true
               # ^quiescence t
@@ -52,7 +50,6 @@ sp {thor-soar*propose*anchor-info-existing-object*one-more-feature
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*one-more-feature*internalx
-    :default
    (state <s> ^problem-space.name thor-world
               ^real false
               # ^quiescence t
@@ -79,7 +76,6 @@ sp {thor-soar*propose*anchor-info-existing-object*one-more-feature*internalx
 ## Propose anchor-info-existing-object.
 ## class and in/on relation
 sp {thor-soar*propose*anchor-info-existing-object*on-in*argument1
-    :default
    (state <s> ^problem-space.name thor-world
               ^real true
               # ^quiescence t
@@ -107,7 +103,6 @@ sp {thor-soar*propose*anchor-info-existing-object*on-in*argument1
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*on-in*argument1*internal4
-    :default
    (state <s> ^problem-space.name thor-world
               ^real false
               # ^quiescence t
@@ -135,7 +130,6 @@ sp {thor-soar*propose*anchor-info-existing-object*on-in*argument1*internal4
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*on-in*argument2
-    :default
    (state <s> ^problem-space.name thor-world
           #    ^quiescence t
               ^real true
@@ -165,7 +159,6 @@ sp {thor-soar*propose*anchor-info-existing-object*on-in*argument2
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*on-in*argument2*internal5
-    :default
    (state <s> ^problem-space.name thor-world
               ^real false
           #    ^quiescence t
@@ -195,8 +188,8 @@ sp {thor-soar*propose*anchor-info-existing-object*on-in*argument2*internal5
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*controlled-by*argument1
-    :default
-   (state <s> ^real true
+   (state <s> ^problem-space.name thor-world
+              ^real true
               ^desireds.desired.info <dinfo>
               ^super-desired.controlled-by.argument1 <argument1>
              -^world.info.unanchored-object <unanchored-object>
@@ -205,7 +198,8 @@ sp {thor-soar*propose*anchor-info-existing-object*controlled-by*argument1
                 ^object-handle <object-handle>)
    (<controlled-by> ^argument1.object-handle <object-handle>
                     ^argument2 <anchored-object>)
-   (<anchored-object> ^class <class>)
+   (<anchored-object> ^class <class>
+                      ^anchored true)   # L13-008: the anchored object is a real, anchored object
    (<dinfo> ^unanchored-object <unanchored-object>)
    (<unanchored-object> ^class <class>)
 -->
@@ -220,8 +214,8 @@ sp {thor-soar*propose*anchor-info-existing-object*controlled-by*argument1
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*controlled-by*argument2
-    :default
-   (state <s> ^real true
+   (state <s> ^problem-space.name thor-world
+              ^real true
               ^desireds.desired.info <dinfo>
               ^super-desired.controlled-by.argument2 <argument1>
              -^world.info.unanchored-object <unanchored-object>
@@ -230,7 +224,8 @@ sp {thor-soar*propose*anchor-info-existing-object*controlled-by*argument2
                 ^object-handle <object-handle>)
    (<controlled-by> ^argument2.object-handle <object-handle>
                     ^argument1 <anchored-object>)
-   (<anchored-object> ^class <class>)
+   (<anchored-object> ^class <class>
+                      ^anchored true)   # L13-008: the anchored object is a real, anchored object
    (<dinfo> ^unanchored-object <unanchored-object>)
    (<unanchored-object> ^class <class>)
 -->
@@ -245,7 +240,6 @@ sp {thor-soar*propose*anchor-info-existing-object*controlled-by*argument2
 
 ## Preference for anchor-info-existing-object controlled-by.
 sp {thor-soar*compare*anchor-info-existing-object*controlled-by
-    :default
    (state <s> ^name thor-soar
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -257,58 +251,13 @@ sp {thor-soar*compare*anchor-info-existing-object*controlled-by
    (<s> ^operator <op1> > <op2>)
 }
 
-## Propose anchor-info-existing-object.
-## Origin real
-sp {thor-soar*propose*anchor-info-existing-object*internal*origin*real
-    :default
-   (state <s> ^real true
-              ^problem-space.name thor-world
-              ^desireds.desired.info.unanchored-object <unanchored-object>
-              ^world.objects.object <anchored-object>)  # real-object
-   (<unanchored-object> ^<< origin-object-handle object-handle >> <o-object-handle>)
-   (<anchored-object> ^anchored true
-                      ^origin-object-handle <o-object-handle>
-                     )# ^object-handle <object-handle>)
-  -(<s> ^world.info.unanchored-object <unanchored-object>)
--->
-   (<s> ^operator <op> + =)
-   (<op> ^name anchor-info-existing-object
-         ^anchored-from world
-         ^task-operator false
-         ^argument1 <anchored-object>           # world object that meets constraint
-         ^argument2 <unanchored-object>)        # used to create maches
-}
-
-## Propose anchor-info-existing-object.
-## Origina
-sp {thor-soar*propose*anchor-info-existing-object*internal*origin
-    :default
-   (state <s> ^internal-actions true
-              ^problem-space.name thor-world
-              ^desireds.desired.info.unanchored-object <unanchored-object>  # .unanchored or .anchored?
-              ^world.objects.object <anchored-object>)  # real-object
-   (<unanchored-object> ^<< origin-object-handle object-handle >> <o-object-handle>)
-   (<anchored-object> ^anchored true
-                      ^origin-object-handle <o-object-handle>)
-                   # ^object-handle <object-handle>)
-  -(<s> ^world.info.unanchored-object <unanchored-object>)
--->
-   (<s> ^operator <op> + =)
-   (<op> ^name anchor-info-existing-object
-         ^anchored-from world
-         ^task-operator false
-         ^argument1 <anchored-object>           # world object that meets constraint
-         ^argument2 <unanchored-object>)        # used to create maches
-}
-
 ## Apply find-object -> sets success.
 ## OK?
-sp {thor-soar*propose*anchor-info-existing-object*internal-class-only
-    :default
+sp {thor-soar*apply*anchor-info-existing-object*internal-class-only
    (state <s> ^problem-space.name thor-world
               ^superstate <superstate>
               ^real false
-              ^operator.name << anchor-object-class anchor-relation-class anchor-info-existing-object >>)  # real-object
+              ^operator.name << anchor-relation-class anchor-info-existing-object >>)  # real-object
    (<superstate> ^desireds <desireds>
                  ^duplicate-look-ahead-operator <look-ahead>
                  ^operator <look-ahead>)
@@ -319,7 +268,6 @@ sp {thor-soar*propose*anchor-info-existing-object*internal-class-only
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*one-more-feature*internal
-    :default
    (state <s> ^internal-actions true
               ^problem-space.name thor-world
               ^desireds.desired.info.unanchored-object <unanchored-object>
@@ -343,7 +291,6 @@ sp {thor-soar*propose*anchor-info-existing-object*one-more-feature*internal
 ## Propose anchor-info-existing-object.
 ## class and in/on relation
 sp {thor-soar*propose*anchor-info-existing-object*on-in*argument1*internal
-    :default
    (state <s> ^internal-actions true
               ^problem-space.name thor-world
               ^desireds.desired.info.unanchored-object <unanchored-object>
@@ -368,7 +315,6 @@ sp {thor-soar*propose*anchor-info-existing-object*on-in*argument1*internal
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*on-in*argument2*internal
-    :default
    (state <s> ^internal-actions true
               ^problem-space.name thor-world
               ^desireds.desired.info.unanchored-object <unanchored-object>
@@ -393,7 +339,6 @@ sp {thor-soar*propose*anchor-info-existing-object*on-in*argument2*internal
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*material
-    :default
    (state <s> ^problem-space.name thor-world
               ^real true
               ^desireds.desired.info <dinfo>
@@ -416,7 +361,6 @@ sp {thor-soar*propose*anchor-info-existing-object*material
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object*material*object
-    :default
    (state <s> ^problem-space.name thor-world
               ^real true
               ^desireds.desired.info <dinfo>
@@ -439,16 +383,14 @@ sp {thor-soar*propose*anchor-info-existing-object*material*object
 
 ## Elaborate anchor-info-existing-object distance-surface -> sets expected-distance.
 ## Prefer closer surfaces
-sp {thor-soar*compare*anchor-info-existing-object*distance-surface
-    :default
+sp {thor-soar*elaborate*anchor-info-existing-object*distance-surface
    (state <s> ^problem-space.name thor-world
-              ^scene.objects.object <object>
-              ^external-top-state.io.input-link.self.pose <pos>
+              ^scene.objects.surface <object>
+              ^external-top-state.scene.self.pose <pos>
               ^operator <op1> +)
    (<pos> ^x <x> ^y <y>)
    (<object> ^x <x1>
              ^y <y1>
-             ^class surface
              ^object-handle <object-handle>)
    (<op1> ^name anchor-info-existing-object
           ^argument1 <arg1>)
@@ -459,8 +401,8 @@ sp {thor-soar*compare*anchor-info-existing-object*distance-surface
 
 ## Preference for anchor-info-existing-object distance.
 sp {thor-soar*compare*anchor-info-existing-object*distance
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name anchor-info-existing-object
           ^argument1.visible <visable>
@@ -478,7 +420,6 @@ sp {thor-soar*compare*anchor-info-existing-object*distance
 ## Pick the one that is desired
 ## Better for chunking to have separate
 sp {thor-soar*compare*anchor-info-existing-object*super*on*scene
-    :default
    (state <s> ^problem-space.name thor-world
               ^external-top-state.scene.on <world-relation>
               ^superstate.desireds.desired.on <drelation>
@@ -496,7 +437,6 @@ sp {thor-soar*compare*anchor-info-existing-object*super*on*scene
 
 ## Preference for anchor-info-existing-object super in scene.
 sp {thor-soar*compare*anchor-info-existing-object*super*in*scene
-    :default
    (state <s> ^problem-space.name thor-world
               ^external-top-state.scene.in <world-relation>
               ^superstate.desireds.desired.in <drelation>
@@ -516,7 +456,6 @@ sp {thor-soar*compare*anchor-info-existing-object*super*in*scene
 ## Pick the one that is desired
 ## Better for chunking to have separate
 sp {thor-soar*compare*anchor-info-existing-object*super*on*world
-    :default
    (state <s> ^problem-space.name thor-world
               ^external-top-state.world.on <world-relation>
               ^superstate.desireds.desired.on <drelation>
@@ -534,7 +473,6 @@ sp {thor-soar*compare*anchor-info-existing-object*super*on*world
 
 ## Preference for anchor-info-existing-object super in world.
 sp {thor-soar*compare*anchor-info-existing-object*super*in*world
-    :default
    (state <s> ^problem-space.name thor-world
               ^external-top-state.world.in <world-relation>
               ^superstate.desireds.desired.in <drelation>
@@ -553,7 +491,6 @@ sp {thor-soar*compare*anchor-info-existing-object*super*in*world
 ## Preference for anchor-info-existing-object on.
 ## Pick the one that is desired
 sp {thor-soar*compare*anchor-info-existing-object*on
-    :default
    (state <s> ^problem-space.name thor-world
               ^external-top-state.scene.on <world-relation>
               ^desireds.desired.on <drelation>
@@ -571,7 +508,6 @@ sp {thor-soar*compare*anchor-info-existing-object*on
 
 ## Preference for anchor-info-existing-object in.
 sp {thor-soar*compare*anchor-info-existing-object*in
-    :default
    (state <s> ^problem-space.name thor-world
               ^external-top-state.scene.in <world-relation>
               ^desireds.desired.in <drelation>
@@ -589,8 +525,7 @@ sp {thor-soar*compare*anchor-info-existing-object*in
 }
 
 ## Preference for prefer anchor-info-controlled-by-to-desired controls-object-handle.
-sp {thor-soar*prefer*anchor-info-controlled-by-to-desired*controls-object-handle
-    :default
+sp {thor-soar*compare*prefer*anchor-info-controlled-by-to-desired*controls-object-handle
    (state <s> ^problem-space.name thor-world
               ^world <world>
               ^super-desireds.desired.in.argument2.object-handle <burner-object-handle>
@@ -608,9 +543,9 @@ sp {thor-soar*prefer*anchor-info-controlled-by-to-desired*controls-object-handle
 
 ## Preference for avoid anchor-info-existing-object not reachable.
 ## avoid onces that are not close
-sp {thor-soar*avoid*anchor-info-existing-object*not*reachable
-    :default
-   (state <s> ^operator <op1> +
+sp {thor-soar*compare*avoid*anchor-info-existing-object*not*reachable
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         <op2> +)
    (<op1> ^name anchor-info-existing-object
           ^argument1.reachable false
@@ -623,9 +558,9 @@ sp {thor-soar*avoid*anchor-info-existing-object*not*reachable
 }
 
 ## Preference for avoid anchor-info-existing-object not reachable visible.
-sp {thor-soar*avoid*anchor-info-existing-object*not*reachable*visible
-    :default
-   (state <s> ^operator <op1> +
+sp {thor-soar*compare*avoid*anchor-info-existing-object*not*reachable*visible
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         <op2> +)
    (<op1> ^name anchor-info-existing-object
           ^argument1 <argument1>
@@ -644,9 +579,9 @@ sp {thor-soar*avoid*anchor-info-existing-object*not*reachable*visible
 ## Preference for avoid anchor-info-existing-object higher handle.
 ## avoid higher name - breaks ties consistently - important in look-ahead
 ## BUG - should get a tie and search for best
-sp {thor-soar*avoid*anchor-info-existing-object*higher*handle
-    :default
-   (state <s> ^operator <op1> +
+sp {thor-soar*compare*avoid*anchor-info-existing-object*higher*handle
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> } +)
    (<op1> ^name anchor-info-existing-object
           ^argument1.object-handle < <object-handle>)
@@ -658,8 +593,8 @@ sp {thor-soar*avoid*anchor-info-existing-object*higher*handle
 
 ## Preference for anchor-info-smem.
 sp {thor-soar*compare*anchor-info-smem
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         {<> <op1> <op2> } +)
    (<op1> ^name anchor-info-existing-object)
    (<op2> ^name << finish-brewing finish-cooking search-smem >>)
@@ -669,8 +604,8 @@ sp {thor-soar*compare*anchor-info-smem
 
 ## Preference for anchor-world-better-scene.
 sp {thor-soar*compare*anchor-world-better-scene
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         {<> <op1> <op2> } +)
    (<op1> ^name anchor-info-existing-object
           ^anchored-from world)
@@ -681,9 +616,9 @@ sp {thor-soar*compare*anchor-world-better-scene
 }
 
 ## Apply anchor-info-existing-object -> sets info, unanchored-object, anchored-object.
-sp {apply*anchor-info-existing-object
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*anchor-info-existing-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^world <world>)
    (<world> ^objects.object <unanchored-object>
            -^anchored-world true)
@@ -704,9 +639,9 @@ sp {apply*anchor-info-existing-object
 }
 
 ## Apply anchor-info-existing-object -> sets info, unanchored-object, anchored-object.
-sp {apply*anchor-info-existing-object2
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*anchor-info-existing-object2
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^world <world>)
    (<world> ^anchored-world true
            -^objects.object <unanchored-object>)
@@ -725,4 +660,51 @@ sp {apply*anchor-info-existing-object2
    (<world> ^info <info>)
    (<info> ^unanchored-object <unanchored-object>
            ^anchored-object <anchored-object>)
+}
+
+## Propose anchor-info-existing-object for a slice (JL, 30 Nov 2026; L8-005). A task that wants an object of class X sliced
+## names X in its world-context and asks only for ^sliced true. A slice that already exists (class Xsliced in AI2-THOR, a new
+## object with ^origin-object-handle) counts as an X that is sliced, so the unanchored X may anchor to it, which achieves the
+## desired at once. ^constants.transformations maps each sliced class to its unsliced class.
+sp {thor-soar*propose*anchor-info-existing-object*sliced-form
+   (state <s> ^problem-space.name thor-world
+              ^real true
+              ^desireds.desired.info <dinfo>
+              ^top-state.desireds.desired.object <goal-object>
+              ^constants.transformations.<sliced> <class>
+              ^external-top-state.scene.objects.object <anchored-object>)   # not ^objects.<sliced>: no variable-attribute set test (L7-029)
+   (<anchored-object> ^anchored true
+                      ^class <sliced>)
+   (<dinfo> ^unanchored-object <unanchored-object>)
+   (<unanchored-object> ^class <class>
+                        ^object-handle <handle>
+                       -^<< cook-state dirty open broken temperature activated liquid-contents reachable sliced >>)
+   (<goal-object> ^object-handle <handle>
+                  ^sliced true)
+  -(<s> ^world.<< in on controlled-by >>.<< argument1 argument2 >> <unanchored-object>)
+  -(<s> ^world.info.unanchored-object <unanchored-object>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name anchor-info-existing-object
+         ^anchored-from scene
+         ^task-operator false
+         ^argument1 <anchored-object>
+         ^argument2 <unanchored-object>)
+}
+
+## Preference for anchor-info-existing-object: anchoring an unanchored X whose goal is ^sliced true to an existing slice
+## of X is better than anchoring it to a whole X, which would then have to be sliced.
+sp {thor-soar*compare*anchor-info-existing-object*sliced-form*better
+   (state <s> ^problem-space.name thor-world
+              ^constants.transformations.<sliced> <class>
+              ^operator <op1> +
+                        <op2> +)
+   (<op1> ^name anchor-info-existing-object
+          ^argument1.class <sliced>
+          ^argument2 <unanchored-object>)
+   (<op2> ^name anchor-info-existing-object
+          ^argument1.class <class>
+          ^argument2 <unanchored-object>)
+-->
+   (<s> ^operator <op1> > <op2>)
 }

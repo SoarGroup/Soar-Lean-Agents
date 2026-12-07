@@ -1,4 +1,4 @@
-## clean-up-topstate.soar -- agent-world: 1 proposal, 6 applications.
+## clean-up-topstate.soar -- agent-world: 1 proposal, 8 applications.
 
 ## ---- operator proposal ----
 
@@ -86,6 +86,36 @@ sp {agent-world*apply*goal-completed*clean-up-topstate*remove*action-event
    (<events> ^{ <event-type> << executed-action failed-action >> } <event>)
 -->
    (<events> ^<event-type> <event> -)
+}
+
+## Apply clean-up-topstate -> removes the failed-operator records of the task that has ended (L10-019).
+sp {agent-world*apply*goal-completed*clean-up-topstate*remove*failed-operator
+   :default
+   (state <s> ^name goal-completed
+              ^operator.name clean-up-topstate
+              ^superstate <top-state>)
+   (<top-state> ^superstate nil
+                ^failed-operators <fo>)
+   (<fo> ^failed-operator <f>)
+-->
+   (<fo> ^failed-operator <f> -)
+}
+
+## Apply clean-up-topstate -> removes the failure mark that declare-stuck or ^flags.output-error fail put on the top
+## state (o-supported), when the desireds are removed (desireds from language): the next task starts clean.
+sp {agent-world*apply*goal-completed*clean-up-topstate*remove*failure
+   :default
+   (state <s> ^name goal-completed
+              ^operator.name clean-up-topstate
+              ^superstate <top-state>)
+   (<top-state> ^superstate nil
+                ^flags.desireds-source language
+                ^failure <desireds>
+                ^operator <operator>)
+   (<operator> ^name goal-completed
+               ^completed-desireds <desireds>)
+-->
+   (<top-state> ^failure <desireds> -)
 }
 
 ## Apply clean-up-topstate -> halt: the last step of goal-completed ends a single-task run (L8-031), and a run whose

@@ -2,7 +2,6 @@
 
 ## Propose cook-stove.
 sp {thor-soar*propose*cook-stove*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^constants.food-cook-time.<food-type> <food-cook-time>
@@ -12,7 +11,7 @@ sp {thor-soar*propose*cook-stove*mea
    (<world> ^objects <objects>
             ^anchored-world true)
    (<objects> ^object <food-object>)
-   (<food-object> ^<< origin-object-handle object-handle >> <o-food-object-handle>
+   (<food-object> ^object-handle <o-food-object-handle>
                   ^object-handle <food-object-handle>
                   ^cooks-on-stove true
                   ^class <food-type>
@@ -73,14 +72,13 @@ sp {thor-soar*propose*cook-stove*mea
                       ^desired-count 1)
    (<desired-ef1> ^object <ef-object>)
    (<ef-object> ^activated true
-                ^event-time <food-cook-time>
                 ^object-handle |Undefined-stoveknob|) # StoveKnob75)#
 }
 
 ## Preference for cook-stove inview-reachable.
 sp {thor-soar*compare*cook-stove*inview-reachable
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<world> ^objects.object <object1> <object2>)
@@ -103,8 +101,8 @@ sp {thor-soar*compare*cook-stove*inview-reachable
 
 ## Preference for cook-stove.
 sp {thor-soar*compare*cook-stove
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
               ^desireds.desired.object <object>)
    (<object> ^object-handle <food-object-handle>
              ^cooked-by { <> stove <> stoveknob <> stoveburner })
@@ -117,8 +115,8 @@ sp {thor-soar*compare*cook-stove
 ## Preference for cook-stove indifferent.
 ## Don't care which burner
 sp {thor-soar*compare*cook-stove*indifferent
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { < <op1> <op2> }  +)
    (<op1> ^name cook-stove
           ^argument2 <ooh>)
@@ -130,8 +128,8 @@ sp {thor-soar*compare*cook-stove*indifferent
 
 ## Preference for cook-stove better-than-turn-off.
 sp {thor-soar*compare*cook-stove*better-than-turn-off
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name cook-stove)
@@ -143,8 +141,8 @@ sp {thor-soar*compare*cook-stove*better-than-turn-off
 
 ## Preference for cook-stove better-microwave.
 sp {thor-soar*compare*cook-stove*better-microwave
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name cook-stove
           ^argument1.cooks-on-stove true)

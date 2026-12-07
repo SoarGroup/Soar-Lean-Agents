@@ -3,9 +3,9 @@
 ## Elaborate object-activated-if-ms-remaining -> sets activated.
 ## Updated 2/19/2025 - added activated false
 ## Remove affordance calculations
-sp {elaborations*elaborate*object-activated-if-ms-remaining
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*object-activated-if-ms-remaining
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object-int>)
@@ -15,10 +15,10 @@ sp {elaborations*elaborate*object-activated-if-ms-remaining
 }
 
 ## Elaborate state scene property-activatable-false -> sets activated.
-sp {elaborations*elaborate*state*scene*property-activatable-false
+sp {thor-soar*elaborate*state*scene*property-activatable-false
    :o-support
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^superstate nil)  # added 4/26/2026
    (<world> ^anchored-world true
             ^objects.object <object-int>)
@@ -30,9 +30,9 @@ sp {elaborations*elaborate*state*scene*property-activatable-false
 }
 
 ## Elaborate state scene property-activatable-false2 -> sets activatable, activated.
-sp {elaborations*elaborate*state*scene*property-activatable-false2
-    :default
-   (state <s> ^world <world>
+sp {thor-soar*elaborate*state*scene*property-activatable-false2
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^superstate nil)  # added 4/26/2026
    (<world> ^anchored-world true
             ^objects.object <object-int>)
@@ -47,9 +47,9 @@ sp {elaborations*elaborate*state*scene*property-activatable-false2
 }
 
 ## Elaborate state scene property-activatable-false3 -> sets activatable, activated.
-sp {elaborations*elaborate*state*scene*property-activatable-false3
-    :default
-   (state <s> ^world <world>
+sp {thor-soar*elaborate*state*scene*property-activatable-false3
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^superstate nil)  # added 4/26/2026
    (<world> ^anchored-world true
             ^objects.object <object-int>)

@@ -1,0 +1,86 @@
+## goal-completed.soar -- object-world: 7 applications of agent-world's goal-completed: semantic-memory storage of the
+## scene when a task ends (World-Conventions L19-002; ^flags.smem-store true). Moved from agent-world in v2.50.
+
+## Apply goal-completed -> sets store.
+sp {object-world*apply*goal-completed*store-smem*scene
+   :default
+   (state <s> ^operator.name goal-completed
+              ^flags.smem-store true
+              ^scene <scene>
+              ^smem.command <command>)
+-->
+   (<command> ^store <scene>)
+}
+
+## Apply goal-completed -> sets in.
+sp {object-world*apply*goal-completed*store-smem*in*scene
+   :default
+   (state <s> ^operator.name goal-completed
+              ^flags.smem-store true
+              ^flags.explore false
+              ^smem-storage-structure.initial-in-relations <store-in>
+              ^scene.in <in>)
+-->
+   (<store-in> ^in <in>)
+}
+
+## Apply goal-completed -> sets store.
+## If want to store all the operators and relations in smem at the end of a run
+## initial-in-relations
+sp {object-world*apply*goal-completed*store-smem
+   :default
+   (state <s> ^operator.name goal-completed
+              ^flags.smem-store true
+              ^smem-storage-structure <sss>
+              ^smem.command <command>)
+-->
+   (<command> ^store <sss>)
+   (log 1 (crlf)  |Store Smem Storage Structures: | <sss>)}
+
+## Apply goal-completed -> sets store.
+sp {object-world*apply*goal-completed*store-smem*initial-in-relations
+   :default
+   (state <s> ^operator <op>
+              ^flags.smem-store true
+              ^smem-storage-structure.initial-in-relations <store-in>
+              ^smem.command <command>)
+   (<op> ^name goal-completed)
+-->
+   (<command> ^store <store-in>)
+   (log 1 (crlf)  |Stored In Relations to SMEM: | <store-in>)}
+
+## Apply goal-completed -> sets store.
+sp {object-world*apply*goal-completed*store-smem*in
+   :default
+   (state <s> ^operator <op>
+              ^flags.smem-store true
+              ^smem-storage-structure.initial-in-relations.in { @- <in> }
+              ^smem.command <command>)
+   (<op> ^name goal-completed)
+-->
+   (<command> ^store <in>)
+   (log 1 (crlf)  |Stored argument1 Relations to SMEM: | <in>)}
+
+## Apply goal-completed -> sets store.
+sp {object-world*apply*goal-completed*store-smem*argument1
+   :default
+   (state <s> ^operator <op>
+              ^flags.smem-store true
+              ^smem-storage-structure.initial-in-relations.in.argument1 { @- <argument1> }
+              ^smem.command <command>)
+   (<op> ^name goal-completed)
+-->
+   (<command> ^store <argument1>)
+   (log 1 (crlf) |Stored In Relations to SMEM: | <argument1>)}
+
+## Apply goal-completed -> sets store.
+sp {object-world*apply*goal-completed*store-smem*argument2
+   :default
+   (state <s> ^operator <op>
+              ^flags.smem-store true
+              ^smem-storage-structure.initial-in-relations.in.argument2 { @- <argument2> }
+              ^smem.command <command>)
+   (<op> ^name goal-completed)
+-->
+   (<command> ^store <argument2>)
+   (log 1 (crlf)  |Stored In Relations to SMEM: | <argument2>)}

@@ -1,0 +1,64 @@
+## fail-subgoal.soar -- selection-world: 1 proposal, 1 compare, 2 applications.
+## fail-subgoal in look-ahead (agent-world's operator, generic-operator/fail-subgoal.soar; World-Conventions L17-003, L6-016): a failed
+## means-ends substate below a look-ahead state rejects its operator in the state above, or fails the evaluation when the operator
+## is the one being evaluated. Moved from agent-world in v2.50 (4 Dec 2026): these rules read the look-ahead structure.
+
+## Propose fail-subgoal in look-ahead: the MEA substate has failed, and it is not on a random path (^random-path, L4-004).
+## The real-state proposal and applications are agent-world's (agent-world/generic-operator/fail-subgoal.soar); v2.50 split.
+sp {selection-world*propose*fail-subgoal*look-ahead
+   :default
+   (state <s> ^failed-subgoal <super-operator>
+              ^real false
+             -^random-path true)
+-->
+   (<s> ^operator <op> + >)
+   (<op> ^name fail-subgoal
+         ^task-operator false
+         ^failed-operator <super-operator>)
+}
+
+## Elaborate look-ahead state failed-subgoal-operator rejects: a look-ahead state rejects an operator whose MEA
+## subgoal failed (the mark is o-supported, made by fail-subgoal below).
+sp {selection-world*compare*failed-subgoal-operator*reject
+   :default
+   (state <s> ^operator <op> +
+              ^failed-subgoal-operator <op>)
+-->
+   (<s> ^operator <op> -)
+}
+
+## Apply fail-subgoal, look-ahead -> the state above rejects the operator while it exists.
+## The mark is o-supported: its justification tests the operator selected in the state above.
+sp {selection-world*apply*fail-subgoal*look-ahead
+   :default
+   (state <s> ^operator <op>
+              ^real false
+              ^quiescence t
+              ^superstate <ss>)
+   (<op> ^name fail-subgoal
+         ^failed-operator <super-operator>)
+   (<super-operator> ^name <name>)
+  -(<ss> ^look-ahead-operator <super-operator>)
+-->
+   (log 2 (crlf) |Look-ahead subgoal failed: | <name> | rejected.|)
+   (<ss> ^failed-subgoal-operator <super-operator>)
+}
+
+## Apply fail-subgoal, look-ahead, the operator being evaluated -> the look-ahead state fails, so the evaluation is a
+## failure (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure): the evaluated operator
+## cannot be made applicable. Rejecting it would conflict with the require preference that keeps it selected.
+sp {selection-world*apply*fail-subgoal*look-ahead*evaluated-operator
+   :default
+   (state <s> ^operator <op>
+              ^real false
+              ^quiescence t
+              ^superstate <ss>)
+   (<op> ^name fail-subgoal
+         ^failed-operator <super-operator>)
+   (<super-operator> ^name <name>)
+   (<ss> ^look-ahead-operator <super-operator>
+         ^desireds <desireds>)
+-->
+   (log 2 (crlf) |Look-ahead subgoal of the evaluated operator failed: | <name> |.|)
+   (<ss> ^failure <desireds>)
+}

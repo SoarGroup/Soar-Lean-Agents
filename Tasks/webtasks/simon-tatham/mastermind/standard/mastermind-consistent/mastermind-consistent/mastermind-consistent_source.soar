@@ -1,0 +1,10 @@
+source _firstload.soar
+pushd elaborations
+source elaborations_source.soar
+popd
+source initialize-mastermind.soar
+source start-search.soar
+source set-peg.soar
+source backtrack.soar
+source guess.soar
+source stop.soar

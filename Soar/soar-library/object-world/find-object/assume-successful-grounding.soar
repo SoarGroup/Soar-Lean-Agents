@@ -1,4 +1,4 @@
-## assume-successful-grounding.soar -- object-world: 2 compares, 1 application.
+## assume-successful-grounding.soar -- object-world: 2 proposals, 2 compares, 2 applications.
 
 ## ---- evaluate / compare ----
 
@@ -28,16 +28,122 @@ sp {object-world*compare*evaluate-operator*assume-successful-grounding*internal
 
 ## ---- operator application ----
 
-## Apply assume-successful-grounding -> sets failure.
+## Apply assume-successful-grounding -> sets no-evaluation.
+## v2.50 (4 Dec 2026, JL): the evaluated operator is the task's marked duplicate (^duplicate-look-ahead-operator, a task
+## supplies it: only the task can tell that its proposal duplicates the evaluated operator) or, for a task that marks
+## none, the library's own copy (^look-ahead-operator, L14-044). Same test in the placeholder rule below.
+## v2.50: no-evaluation (a worst preference, not chunked; L14-074), not failure and not exhaustion-failure: nothing was
+## exhausted. Look-ahead cannot evaluate find-object by
+## assuming that find-object succeeds; this is not a loss. A failure became a reject that stayed while the find-object
+## proposal existed (or a chunk), so when find-object was later the only operator the task was stuck
+## (Thor make-toast-on-plate-plate-on-countertop).
 sp {object-world*apply*assume-successful-grounding*failue-if-would-assume-ground
     :default
    (state <s> ^operator.name assume-successful-grounding
               ^superstate <superstate>)
    (<superstate> ^desireds <desireds>
-                 ^duplicate-look-ahead-operator <operator>
+                 ^<< duplicate-look-ahead-operator look-ahead-operator >> <operator>
                  ^operator <operator>
                  ^name evaluate-operator)
    (<operator> ^name find-object)
 -->
-   (<superstate> ^failure <desireds>)
+   (<superstate> ^no-evaluation <desireds>)
+}
+
+## ---- moved from thor-soar (1 Dec 2026): proposals ----
+
+## Propose assume-successful-grounding.
+sp {object-world*propose*evaluate-operator*assume-successful-grounding
+   :default
+   (state <s>
+              ^world <world>
+              ^desireds.desired <desired>)
+   (<world> ^anchored-world true
+            ^real false
+            ^duplicate-of)
+   (<desired> ^info.unanchored-object <unanchored-object>)
+   (<unanchored-object> ^class <class>)
+#  -{(<s> ^external-top-state.scene.objects.object <anchored-object>)  # real-object ?? Why is this tested? Should do direct in this case??
+#    (<anchored-object> ^anchored true
+#                       ^class <class>)}
+  -{(<s> ^problem-space.grounding-relation <grounding-relation>)
+    (<world> ^<grounding-relation>.<< argument1 argument2 >> <unanchored-object>)}
+  -(<world> ^info.unanchored-object <unanchored-object>)
+-->
+   (<s> ^operator <op> + =, >)
+   (<op> ^name assume-successful-grounding
+         ^task-operator true
+         ^action-time 2000  # about 4 actions to find it
+         ^argument1 <unanchored-object>
+         ^pre-conditions-satisfied true)
+}
+
+## Propose assume-successful-grounding.
+sp {object-world*propose*evaluate-operator*assume-successful-grounding*in-on
+   :default
+   (state <s>
+              ^world <world>
+              ^desireds.desired <desired>)
+   (<world> ^anchored-world true
+            ^real false
+            ^duplicate-of)
+   (<desired> ^info.unanchored-object <unanchored-object>)
+   (<unanchored-object> ^class <class>)
+#  -{(<s> ^external-top-state.scene.objects.object <anchored-object>)  # real-object ?? Why is this tested?
+#    (<anchored-object> ^anchored true
+#                       ^class <class>)}
+   (<world> ^<grounding-relation>.<< argument1 argument2 >> <unanchored-object>)
+  -(<world> ^info.unanchored-object <unanchored-object>)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <op> + =, >)
+   (<op> ^name assume-successful-grounding
+         ^task-operator true
+         ^action-time 2000  # about 4 actions to find it
+         ^argument1 <unanchored-object>
+         ^pre-conditions-satisfied true)
+}
+
+## Apply assume-successful-grounding placeholder -> sets info, object, unanchored-object, anchored-object.
+## In look-ahead, assume find-object succeeds: the unanchored world object is replaced (in both worlds) by an
+## anchored placeholder of its class, and the world's ^info pairs it with a new anchored object (L13-008, L13-016).
+## Both are marked ^fake true; the task adds the properties its operators test (Thor:
+## thor-soar*apply*assume-successful-grounding*placeholder-properties). Classes the task builds its own
+## placeholder for are listed as ^grounding-task-placeholder-class on the real top state (read through ^external-top-state). Not when the evaluation is of
+## find-object itself (object-world*apply*assume-successful-grounding*failue-if-would-assume-ground).
+sp {object-world*apply*assume-successful-grounding*placeholder
+   :default
+   (state <s> ^operator <op>
+              ^world <world1> <world2>)
+   (<world1> ^objects <objects>
+             ^anchored-world true)
+   (<world2> ^objects <objects2>)
+   (<objects2> ^object <unanchored-object>)
+   (<op> ^name assume-successful-grounding
+         ^argument1 <unanchored-object>)
+   (<unanchored-object> ^object-handle <faked-object-handle>
+                        ^class <class>)
+  -(<s> ^external-top-state.grounding-task-placeholder-class <class>)   # v2.50: the real top state; ^top-state is the look-ahead state here
+  -{(<s> ^superstate <superstate>)
+    (<superstate> ^desireds <desireds>
+                  ^<< duplicate-look-ahead-operator look-ahead-operator >> <operator>
+                  ^operator <operator>
+                  ^name evaluate-operator)
+    (<operator> ^name find-object)}
+-->
+   (<world1> ^info <info>)
+   (<objects2> ^object <unanchored-object> -
+                       <unanchored-object1>)
+   (<info> ^unanchored-object <unanchored-object1>
+           ^anchored-object <fake-anchored-object>)
+   (<objects> ^object <unanchored-object1>
+                      <unanchored-object> -)
+   (<unanchored-object1> ^fake true
+                         ^class <class>
+                         ^object-handle <faked-object-handle>
+                         ^anchored true)
+   (<fake-anchored-object> ^fake true
+                           ^class <class>
+                           ^object-handle (concat <faked-object-handle> |-fake|)
+                           ^anchored true)
 }

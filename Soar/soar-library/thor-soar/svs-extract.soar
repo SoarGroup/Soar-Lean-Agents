@@ -2,14 +2,12 @@
 
 ## Propose svs-extract-above.
 sp {thor-soar*propose*svs-extract-above*drawer
-    :default
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.above-computed true
-              ^scene.objects.object <object>
+              ^scene.objects.drawer <object>
              -^scene.above.argument2.object-handle <object-handle>)
-   (<object> ^class drawer
-             ^object-handle <object-handle>)
+   (<object> ^object-handle <object-handle>)
 -->
    (<s> ^operator <operator> + =, >)
    (<operator> ^name svs-extract-above
@@ -18,18 +16,17 @@ sp {thor-soar*propose*svs-extract-above*drawer
 }
 
 ## Apply svs-extract-above -> sets extract_once, type, axis ....
-sp {apply*svs-extract-above*above*drawer
-    :default
-   (state <s> ^svs <svs>
-              ^scene.objects.object <object>
+sp {thor-soar*apply*svs-extract-above*above*drawer
+   (state <s> ^problem-space.name thor-world
+              ^svs <svs>
+              ^scene.objects.drawer <object>
               ^operator <operator>)
    (<operator> ^name svs-extract-above
                ^argument1 <object-handle>)
    (<svs> ^command <cmd>
           ^spatial-scene.child <child>)
    (<child> ^id <object-handle>)
-   (<object> ^object-handle <object-handle>
-             ^class drawer)
+   (<object> ^object-handle <object-handle>)
 -->
    (<cmd> ^extract_once <xsel>)
    (<xsel> ^type axis_distance_select ^axis x
@@ -43,9 +40,9 @@ sp {apply*svs-extract-above*above*drawer
 }
 
 ## Apply svs-extract-above -> sets above, argument1, argument2.
-sp {apply*svs-extract-above*above2
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*apply*svs-extract-above*above2
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^svs.command.extract_once <extract>
               ^scene <scene>
               ^operator <operator>)
@@ -64,9 +61,9 @@ sp {apply*svs-extract-above*above2
 }
 
 ## Apply svs-extract-above remove -> sets extract_once.
-sp {apply*svs-extract-above*remove
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*apply*svs-extract-above*remove
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^svs.command <command>
               ^operator <operator>)
    (<command> ^extract_once <extract>)

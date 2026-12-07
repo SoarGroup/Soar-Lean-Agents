@@ -1,9 +1,9 @@
 ## clear-searched-hidden.soar -- thor-soar: 1 proposal, 1 application.
 
 ## Propose clear-searched-hidden.
-sp {find-object*propose*clear-searched-hidden
-    :default
-   (state <s> ^desireds.desired.info.anchored-object.object-handle <object-handle>
+sp {thor-soar*propose*find-object*clear-searched-hidden
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.info.anchored-object.object-handle <object-handle>
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
@@ -26,9 +26,9 @@ sp {find-object*propose*clear-searched-hidden
 }
 
 ## Apply clear-searched-hidden -> sets searched.
-sp {apply*clear-searched-hidden
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*clear-searched-hidden
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^external-top-state.scene.objects.object <object>)
    (<operator> ^name clear-searched-hidden
                ^argument1 <object>)

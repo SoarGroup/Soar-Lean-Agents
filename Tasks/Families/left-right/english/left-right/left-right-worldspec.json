@@ -1,0 +1,251 @@
+{
+  "format": "worldspec-1",
+  "name": "left-right",
+  "title": "Left or right (families, from English)",
+  "statements": [
+    [
+      1,
+      "You may move either left or right, once."
+    ],
+    [
+      2,
+      "Moving right earns a reward of +1 and moving left a reward of -1."
+    ],
+    [
+      3,
+      "You are not told this in advance: over repeated tries, learn to choose the better direction."
+    ]
+  ],
+  "assumptions": [
+    {
+      "id": "A-LR1",
+      "kind": "intent",
+      "text": "An agent object with a location (0 at the start) and whether it has moved; the directions are objects with an offset (left -1, right 1). One move sets the location to the offset; the task ends after it (goal: moved).",
+      "stmts": [
+        1
+      ]
+    },
+    {
+      "id": "A-LR2",
+      "kind": "intent",
+      "text": "The rewards are given while the agent is at the location a move leads to: +1 at 1 (right), -1 at -1 (left).",
+      "stmts": [
+        2
+      ]
+    },
+    {
+      "id": "A-LR3",
+      "kind": "intent",
+      "text": "\"not told in advance ... learn\": reinforcement learning (WorldSpec rl): the moves are indifferent, so no look-ahead compares them, and the choice is epsilon-greedy over the values RL learns for each direction from the rewards, over repeated episodes.",
+      "stmts": [
+        3
+      ]
+    }
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "handle": "mover",
+      "type": "agent",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "mover"
+          }
+        ],
+        [
+          "location",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "moved",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "left",
+      "type": "direction",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "left"
+          }
+        ],
+        [
+          "offset",
+          {
+            "int": -1
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "right",
+      "type": "direction",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "right"
+          }
+        ],
+        [
+          "offset",
+          {
+            "int": 1
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "task",
+      "type": "task",
+      "props": []
+    }
+  ],
+  "relations": [],
+  "maintained": [],
+  "sums": [],
+  "ops": [
+    {
+      "name": "move",
+      "params": [
+        [
+          "a",
+          "agent"
+        ],
+        [
+          "d",
+          "direction"
+        ]
+      ],
+      "stmts": [
+        1
+      ],
+      "pre": [
+        {
+          "has": "a",
+          "prop": "moved",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "a",
+          "prop": "location",
+          "rhs": {
+            "prop": [
+              "d",
+              "offset"
+            ]
+          }
+        },
+        {
+          "update": "a",
+          "prop": "moved",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Move "
+        },
+        {
+          "handle": "d"
+        }
+      ]
+    }
+  ],
+  "goal": {
+    "ex": [
+      {
+        "obj": "a",
+        "type": "agent"
+      },
+      {
+        "has": "a",
+        "prop": "moved",
+        "cmp": "eq",
+        "rhs": {
+          "val": {
+            "int": 1
+          }
+        }
+      }
+    ]
+  },
+  "goalStmts": [
+    1
+  ],
+  "failures": [],
+  "rewards": [
+    {
+      "name": "right",
+      "cond": {
+        "ex": [
+          {
+            "obj": "a",
+            "type": "agent"
+          },
+          {
+            "has": "a",
+            "prop": "location",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "int": 1
+              }
+            }
+          }
+        ]
+      },
+      "value": 1,
+      "stmts": [
+        2
+      ]
+    },
+    {
+      "name": "left",
+      "cond": {
+        "ex": [
+          {
+            "obj": "a",
+            "type": "agent"
+          },
+          {
+            "has": "a",
+            "prop": "location",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "int": -1
+              }
+            }
+          }
+        ]
+      },
+      "value": -1,
+      "stmts": [
+        2
+      ]
+    }
+  ],
+  "rl": true
+}

@@ -66,18 +66,6 @@ sp {agent-world*elaborate*substate*flags
    (<s> ^flags <flags>)
 }
 
-## Elaborate real -> sets r.
-## Copies down ^real but not in look-ahead.
-## Let's the agent know it is dealing with the real state and not a hypothetical
-sp {agent-world*elaborate*real
-   :default
-   (state <s> ^superstate.real <true>
-             -^name evaluate-operator
-             -^name selection)
--->
-   (<s> ^real <true>)
-}
-
 ## Elaborate substate operator desireds -> sets desireds, duplicate-of, desired-cou.
 ## Elaborate a substate with copy of desireds from superstate -
 ## need to do this to avoid o-supported structures returned to the operator
@@ -126,6 +114,7 @@ sp {agent-world*elaborate*substate*operator*desireds*world-context
 sp {agent-world*elaborate*substate*operator*desireds*preferred-desired
    :default
    (state <s> ^superstate.operator <super-operator>
+              ^flags.desired-preferences true
               ^desireds <desireds2>)
    (<super-operator> -^name evaluate-operator
                       ^desireds <desireds>)
@@ -140,6 +129,7 @@ sp {agent-world*elaborate*substate*operator*desireds*preferred-desired
 sp {agent-world*elaborate*substate*operator*desireds*avoid-desired
    :default
    (state <s> ^superstate.operator <super-operator>
+              ^flags.desired-preferences true
               ^desireds <desireds2>)
    (<super-operator> -^name evaluate-operator
                       ^desireds <desireds>)
@@ -149,3 +139,17 @@ sp {agent-world*elaborate*substate*operator*desireds*avoid-desired
    (<desireds2> ^avoid-desired <desired>)
 }
 
+## Elaborate substate operator desireds search-control markers -> sets the marker on the substate's copy.
+## The other markers the search-control rules read on a desireds structure (elaborations/search-control.soar) are
+## copied like ^preferred-desired and ^avoid-desired (v2.50).
+sp {agent-world*elaborate*substate*operator*desireds*search-control-markers
+   :default
+   (state <s> ^superstate.operator <super-operator>
+              ^desireds <desireds2>)
+   (<super-operator> -^name evaluate-operator
+                      ^desireds <desireds>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<desireds> ^{ << super-preferred-desired preferred-indifferent required-desired >> <marker> } <desired>)
+-->
+   (<desireds2> ^<marker> <desired>)
+}

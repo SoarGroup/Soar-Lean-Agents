@@ -1,8 +1,7 @@
 ## explore-goto-untested-category.soar -- thor-soar: 1 elaboration, 1 proposal, 1 application.
 
 ## Elaborate explore no-reachable-untested -> sets untested-unreachable-object.
-sp {explore*no-reachable-untested
-    :default
+sp {thor-soar*elaborate*explore*no-reachable-untested
    (state <s> ^name thor-soar
               ^scene.objects <objects>
              -^scene.in.argument1 <object>  #filled in by explore-receptacles
@@ -23,7 +22,6 @@ sp {explore*no-reachable-untested
 
 ## Propose go-to.
 sp {thor-soar*propose*explore-goto-untested-class
-    :default
    (state <s> ^name thor-soar
               ^flags.explore true
               ^explore-structure.classes <classes>)
@@ -45,9 +43,9 @@ sp {thor-soar*propose*explore-goto-untested-class
 }
 
 ## Apply go-to -> sets perform-action, failed-go-to.
-sp {apply*explore-goto-untested-class*error
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-goto-untested-class*error
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^io.output-link <output>
               ^explore-structure <es>)
    (<output> ^perform-action <pa>)

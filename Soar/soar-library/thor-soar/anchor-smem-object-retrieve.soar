@@ -1,18 +1,21 @@
-## anchor-smem-object-retrieve.soar -- thor-soar: 1 proposal, 2 compares, 2 applications.
+## anchor-smem-object-retrieve.soar -- thor-soar: 2 proposals, 2 compares, 7 applications.
 
 ## Propose anchor-smem-object-retrieve.
+## v2.50 (6 Dec 2026, JL): also proposed when only ^flags.epmem-retrieve is true; with ^flags.epmem-retrieve true it asks
+## episodic memory in the same application (below; results in anchor-epmem-retrieve.soar), and episodic results are
+## preferred. ^memory-query-issued ends it when no semantic query is made.
 sp {thor-soar*propose*anchor-smem-object-retrieve
-    :default
    (state <s> ^problem-space.name thor-world
-              ^flags.smem-retrieve true
+              ^flags.<< smem-retrieve epmem-retrieve >> true
               ^desireds.desired.info <dinfo>
              -^retrieved-object
               ^world <world>
-             -^smem-query.cue.class)
+             -^smem-query.cue.<< class object-handle >>)
    (<world> ^anchored-world true
            -^objects.object.object-handle <unanchored-object-handle>)
    (<dinfo> ^unanchored-object <unanchored-object>)
    (<unanchored-object> ^object-handle <unanchored-object-handle>)
+  -(<s> ^memory-query-issued <unanchored-object>)
 -->
    (<s> ^operator <op> + =, >)
    (<op> ^name anchor-smem-object-retrieve
@@ -22,10 +25,10 @@ sp {thor-soar*propose*anchor-smem-object-retrieve
 ## Preference for anchor-smem-object-retrieve.
 ## If can anchor to existing object directly, don't look in epmem.
 sp {thor-soar*compare*anchor-smem-object-retrieve
-    :default
-   (state <s>^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+             ^operator <op1> +
                        { <> <op1> <op2> }  +)
-   (<op1> ^name anchor-smem-object-retrieve)
+   (<op1> ^name << anchor-smem-object-retrieve anchor-smem-source-retrieve >>)
    (<op2> ^name << anchor-info-existing-object anchor-epmem-retrieve >>)
 -->
    (<s> ^operator <op1> < <op2>)
@@ -33,19 +36,20 @@ sp {thor-soar*compare*anchor-smem-object-retrieve
 
 ## Preference for anchor-smem-object-retrieve search.
 sp {thor-soar*compare*anchor-smem-object-retrieve*search
-    :default
-   (state <s>^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+             ^operator <op1> +
                        { <> <op1> <op2> }  +)
-   (<op1> ^name anchor-smem-object-retrieve)
+   (<op1> ^name << anchor-smem-object-retrieve anchor-smem-source-retrieve >>)
    (<op2> ^name << search-smem search-closed-receptacles >>)
 -->
    (<s> ^operator <op1> > <op2>)
 }
 
 ## Apply anchor-smem-object-retrieve -> sets smem-query, cue, copy-destination ....
-sp {apply*anchor-smem-object-retrieve*search
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*anchor-smem-object-retrieve*search
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^flags.smem-retrieve true
               ^world <world>)
    (<op> ^name anchor-smem-object-retrieve)
    (<world> ^anchored-world true)
@@ -58,14 +62,127 @@ sp {apply*anchor-smem-object-retrieve*search
             ^copy-name retrieved-object)
 }
 
+## Apply anchor-smem-object-retrieve, no semantic query -> the query is issued (ends the operator). With a semantic
+## query the cue's ^class or ^object-handle ends it, after the cue's features are copied (a mark here would end it before).
+sp {thor-soar*apply*anchor-smem-object-retrieve*issued
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+             -^flags.smem-retrieve true)
+   (<op> ^name anchor-smem-object-retrieve
+         ^argument1 <unanchored-object>)
+-->
+   (<s> ^memory-query-issued <unanchored-object>)
+}
+
+## Apply anchor-smem-object-retrieve, episodic memory on -> query episodic memory in the same decision (v2.50, 6 Dec 2026,
+## JL): the most recent episode whose world held an anchored object of the class (or with the handle, for an object
+## without a class). The result is taken by epmem-copy-retrieved (anchor-epmem-retrieve.soar), which is preferred to
+## the semantic path. ^epmem-anchor-cue keeps the cue object, to find it in the result's mapping.
+sp {thor-soar*apply*anchor-smem-object-retrieve*epmem-query*class
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^flags.epmem-retrieve true
+              ^epmem.command <command>)
+   (<op> ^name anchor-smem-object-retrieve
+         ^argument1.class <class>)
+-->
+   (log 1 (crlf) |Query EPMEM for an object of class | <class>)
+   (<command> ^query <query>)
+   (<query> ^world.objects.object <cue-object>)
+   (<cue-object> ^class <class>
+                 ^anchored true)
+   (<s> ^epmem-anchor-cue <cue-object>)
+}
+
+sp {thor-soar*apply*anchor-smem-object-retrieve*epmem-query*handle
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^flags.epmem-retrieve true
+              ^epmem.command <command>)
+   (<op> ^name anchor-smem-object-retrieve
+         ^argument1 <unanchored-object>)
+   (<unanchored-object> ^object-handle <handle>
+                       -^class)
+-->
+   (log 1 (crlf) |Query EPMEM for object | <handle>)
+   (<command> ^query <query>)
+   (<query> ^world.objects.object <cue-object>)
+   (<cue-object> ^object-handle <handle>
+                 ^anchored true)
+   (<s> ^epmem-anchor-cue <cue-object>)
+}
+
 ## Apply anchor-smem-object-retrieve.
-sp {apply*anchor-smem-object-retrieve*search*copy-features
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*anchor-smem-object-retrieve*search*copy-features
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^smem-query.cue <cue>)
    (<op> ^name anchor-smem-object-retrieve
          ^argument1 <unanchored-object>)
-   (<unanchored-object> ^{<> object-handle <> anchored <> accessible <attribute> } <value>)
+   (<unanchored-object> ^class
+                        ^{<> object-handle <> anchored <> accessible <attribute> } <value>)
 -->
    (<cue> ^<attribute> <value>)
+}
+
+## Apply anchor-smem-object-retrieve, object without ^class -> the cue is the object's handle (v2.50, 6 Dec 2026, JL).
+## A desired object can name a known object by handle with no class (^object-handle Microwave47 ^open true). Before,
+## the cue got only the desired values (^open true), had no ^class, so the proposal (terminated by the cue's ^class)
+## never retracted, smem-query was never selected, and the substate waited forever. Semantic memory holds stored
+## objects with their handles (thor-soar/smem-knowledge/_thor-soar-semantic-memory.soar), and the desired values are
+## not copied: they describe the goal, not the stored object.
+sp {thor-soar*apply*anchor-smem-object-retrieve*search*handle
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^smem-query.cue <cue>)
+   (<op> ^name anchor-smem-object-retrieve
+         ^argument1 <unanchored-object>)
+   (<unanchored-object> ^object-handle <handle>
+                       -^class)
+-->
+   (<cue> ^object-handle <handle>)
+}
+
+## ---- anchor-smem-source-retrieve (v2.50, 6 Dec 2026, JL) ----
+## An object of a transformed class (breadsliced, eggcracked) exists only once its source object has been transformed
+## (sliced, broken). When it is in neither the world nor semantic memory (the query for its class failed; the world and
+## episodic memory are tried first, see the compares above), semantic memory is asked for an object of its source class
+## (bread, egg), which can be transformed into it. The source classes come from ^constants.transformations (slicing) and
+## ^constants.break-transformations (breaking). Found in AI2-THOR (make-toast-cook-egg-lightswitch-off, view frustum
+## on): Bread5 was never seen, the query for breadsliced failed, and slice-object was declared stuck.
+
+## Propose anchor-smem-source-retrieve: the query for the transformed class failed.
+sp {thor-soar*propose*anchor-smem-source-retrieve
+   (state <s> ^problem-space.name thor-world
+              ^flags.smem-retrieve true
+              ^desireds.desired.info.unanchored-object <unanchored-object>
+             -^retrieved-object
+              ^smem-query <query>
+              ^external-top-state.constants.<< transformations break-transformations >>.<class> <source-class>)
+   (<unanchored-object> ^class <class>)
+   (<query> ^cue.class <class>
+            ^result failure)
+  -(<s> ^smem-query.cue.class <source-class>)
+-->
+   (<s> ^operator <op> + =, >)
+   (<op> ^name anchor-smem-source-retrieve
+         ^argument1 <unanchored-object>
+         ^source-class <source-class>)
+}
+
+## Apply anchor-smem-source-retrieve -> a query for an object of the source class.
+sp {thor-soar*apply*anchor-smem-source-retrieve
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>)
+   (<op> ^name anchor-smem-source-retrieve
+         ^argument1.class <class>
+         ^source-class <source-class>)
+-->
+   (log 1 (crlf) |Query SMEM for | <source-class> |, the source of | <class>)
+   (<s> ^smem-query <query>)
+   (<query> ^cue <cue>
+            ^copy-destination <s>
+            ^depth 2
+            ^copy-name retrieved-object)
+   (<cue> ^class <source-class>)
 }

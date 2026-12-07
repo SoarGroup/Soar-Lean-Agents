@@ -1,10 +1,10 @@
-## finish-broken-egg.soar -- thor-soar: 1 proposal, 5 applications.
+## finish-broken-egg.soar -- thor-soar: 1 proposal, 4 applications.
 
 ## Propose finish-broken-egg.
 sp {thor-soar*propose*finish-broken-egg
  #  :interrupt
-    :default
-   (state <s>  ^world <world>)
+   (state <s> ^problem-space.name thor-world
+               ^world <world>)
    (<world> ^future-event <broken-egg-event>
             ^time <time>
             ^real true)
@@ -17,9 +17,9 @@ sp {thor-soar*propose*finish-broken-egg
 }
 
 ## Apply finish-broken-egg -> sets future-event, object, anchored ....
-sp {apply*finish-broken-egg*microwave
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*finish-broken-egg*microwave
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^scene <scene>
               ^world <world>)
    (<operator> ^name finish-broken-egg
@@ -32,16 +32,14 @@ sp {apply*finish-broken-egg*microwave
                        ^argument2 <microwave-object>
                        ^argument3 <new-egg-object>)
    (<scene> ^objects <objects>)
-   (<objects> ^object <microwave-object>
-                      <egg-object2>)
+   (<objects> ^microwave <microwave-object>
+              ^object <egg-object2>)
    (<egg-object> ^object-handle <original-egg-object-handle>)
    (<egg-object2> ^object-handle <original-egg-object-handle>)
    (<microwave-object> ^object-handle <microwave-object-handle>
-                       ^class microwave
                        ^contains-object-handle <new-egg-object-handle>)
-  -{(<objects> ^object <object3>)
-    (<object3> ^object-handle <new-egg-object-handle>
-               ^class eggcracked)}
+  -{(<objects> ^eggcracked <object3>)
+    (<object3> ^object-handle <new-egg-object-handle>)}
 -->
    (log 1 (crlf) |Apply finish broken egg.|)
    (<world> ^future-event <broken-egg-event> -)
@@ -64,40 +62,9 @@ sp {apply*finish-broken-egg*microwave
 }
 
 ## Apply finish-broken-egg -> sets future-event, object.
-sp {apply*finish-broken-egg*microwave2
-    :default
-   (state <s> ^operator <operator>
-              ^scene <scene>
-              ^world <world>)
-   (<operator> ^name finish-broken-egg
-               ^future-event <broken-egg-event>)
-   (<world> ^future-event <broken-egg-event>
-            ^objects <world-objects>)
-   (<world-objects> ^object.object-handle <new-egg-object-handle>
-                    ^object <egg-object>)
-   (<broken-egg-event> ^type broken-egg
-                       ^argument1 <egg-object>
-                       ^argument2 <microwave-object>)
-   (<scene> ^objects <objects>)
-   (<objects> ^object <microwave-object>)
-   (<egg-object> ^object-handle <original-egg-object-handle>)
-   (<microwave-object> ^object-handle <microwave-object-handle>
-                       ^class microwave
-                       ^contains-object-handle <new-egg-object-handle>)
-   (<objects> ^object <object3>)
-   (<object3> ^object-handle <new-egg-object-handle>
-              ^origin-object-handle <original-egg-object-handle>
-              ^class eggcracked)
--->
-   (log 1 (crlf) |Apply finish broken egg.|)
-   (<world> ^future-event <broken-egg-event> -)
-   (<world-objects> ^object <egg-object> -)
-}
-
-## Apply finish-broken-egg -> sets future-event, object.
-sp {apply*finish-broken-egg*microwave3
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*finish-broken-egg*microwave3
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^scene <scene>
               ^world <world>)
    (<operator> ^name finish-broken-egg
@@ -109,15 +76,10 @@ sp {apply*finish-broken-egg*microwave3
                        ^argument1 <egg-object>
                        ^argument2 <microwave-object>)
    (<scene> ^objects <objects>)
-   (<objects> ^object <microwave-object>)
+   (<objects> ^microwave <microwave-object>)
    (<egg-object> ^object-handle <original-egg-object-handle>)
    (<microwave-object> ^object-handle <microwave-object-handle>
-                       ^class microwave
                        ^contains-object-handle <new-egg-object-handle>)
-  -{(<objects> ^object <object3>)
-    (<object3> ^object-handle <new-egg-object-handle>
-               ^origin-object-handle <original-egg-object-handle>
-               ^class eggcracked)}
 -->
    (log 1 (crlf) |Apply finish broken egg. Remove future event|)
    (<world> ^future-event <broken-egg-event> -)
@@ -126,9 +88,9 @@ sp {apply*finish-broken-egg*microwave3
 }
 
 ## Apply finish-broken-egg -> sets contains-object-handle.
-sp {apply*finish-broken-egg*remove-old
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*finish-broken-egg*remove-old
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^scene <scene>)
    (<operator> ^name finish-broken-egg
                ^future-event <broken-egg-event>)
@@ -141,9 +103,9 @@ sp {apply*finish-broken-egg*remove-old
 }
 
 ## Apply finish-broken-egg -> sets on, argument1, argument2.
-sp {apply*finish-broken-egg*on
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*finish-broken-egg*on
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^scene <scene>
               ^world <world>)
    (<operator> ^name finish-broken-egg
@@ -152,9 +114,8 @@ sp {apply*finish-broken-egg*on
    (<broken-egg-event> ^type broken-egg
                        ^argument3 <new-egg-object>)
    (<scene> ^objects <objects>)
-   (<objects> ^object <plate-object>)
+   (<objects> ^plate <plate-object>)
    (<plate-object> ^object-handle <plate-object-handle>
-                   ^class plate
                    ^contains-object-handle <new-egg-object-handle>)
   -(<objects> ^object.object-handle <new-egg-object-handle>)
 -->

@@ -42,6 +42,10 @@ def main():
         else: default_rules = None
         a.ExecuteCommandLine(f'srand {seed}')
         a.ExecuteCommandLine('trace 1')
+        # an agent with RL rules runs on to its halt after the end test (30 Nov 2026): Soar makes the last RL update of an
+        # episode only on halt (World-Conventions L8-031), so stopping at ^success left every value at 0
+        # (the task's own RL rules; the library's agent-world*rl*goal-completed, v2.50, does not count)
+        to_halt = bool(re.search(r'^(?!agent-world\*)\S+\s+-?[\d.]+\s+\d+\s*$', a.ExecuteCommandLine('print --rl'), re.M))
         eps = []
         for ep in range(o.episodes):
             if ep: a.ExecuteCommandLine('init-soar'); a.ExecuteCommandLine('trace 1')
@@ -73,6 +77,15 @@ def main():
                     if not re.search(r'\^next-desireds|\^repeat-count|\^termination-desireds', s1) or \
                        re.search(r'achieved - success|achieved all desireds|completed its repeat count|achieved termination desireds', ''.join(out)):
                         wres = 'success'; break
+            if to_halt and not halted:
+                for _ in range(100):
+                    a.RunSelf(1)
+                    n = a.GetNumberCommands()
+                    for i in range(n):
+                        c = a.GetCommand(i)
+                        if c.GetParameterValue('status') is None: c.AddStatusComplete()
+                    if n: a.Commit(); a.ClearOutputLinkChanges()
+                    if a.GetRunState() == S.sml_RUNSTATE_HALTED: halted = True; break
             wall = time.time() - t0
             txt = ''.join(out)
             # top-level operators from the decision trace (depth 0: 'N: O: Oxx (name)' directly after the cycle number)

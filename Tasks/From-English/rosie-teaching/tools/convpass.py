@@ -109,6 +109,8 @@ def exempt(r):
     if not st:
         return True
     c = st.group(2)
+    if ':default' in r.split('(state', 1)[0]:
+        return True   # a library-style rule a generator emits in place of a library rule (spec_backend MANY_PROPOSALS_RULES)
     if re.search(r'\^name\s', c) or '^problem-space.name' in c:
         return True
     if '*initialize-' in n or '^impasse' in c or ('*elaborate*problem-space' in n) or re.search(r'\^operator\.name\s+initialize-', c):

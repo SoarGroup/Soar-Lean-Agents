@@ -17,6 +17,10 @@
 ##   A-BT6: "within 17 minutes" is a limit, not a request for the fastest crossing: the over-17-minutes losing state (A-BT5) cuts off every slower plan, so the task keeps the library's default search (World-Conventions L14-049, L14-051). A crossing's minutes are still its step cost. Until 28 Nov 2026 the task searched by cost (iterative-step cost, the library's IDA*); each cost cap repeated the whole search and no seed reached the 17-minute cap within 20,000 decisions; with the default it solves seeds 1-3 in 8,669-14,658.
 ##   A-BT7: Search control, not from the English (as decided by JL on 16 Nov 2026 for the river crossings): a look-ahead state that returns to a situation already on its path fails, compared object by object by positive conditions, so a learned rule keeps the test on the ancestor world (JL, 29 Nov 2026, World-Conventions L14-068; 28-29 Nov 2026 it ended as depth-exceeded, compared partly by one signature; before 28 Nov 2026 it failed by a negated comparison, which learning turned into wrong rules, and from library v2.47 the rule did not fire). A situation is where each person and the torch are; the clock is not part of it, so going back and forth is cut off even though it changes the time.
 ##   A-BT5: "within 17 minutes": more than 17 elapsed minutes is a losing state; the goal itself tests only where the people are.
+##
+## Search control generated from the structure of the description (not stated in the English): up to 40 task-operator instantiations
+## can be proposed in one state (at least 20), so the rules end with replacements for four library comparison rules
+## whose matching grows with the square of the number of proposals (preferences unchanged).
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
 production optimize-attribute bank 2
 production optimize-attribute torch 2
@@ -78,12 +82,12 @@ sp {bridge-and-torch*apply*initialize-bridge-and-torch
    (log 1 (crlf) |Initialize bridge-and-torch.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space, ^share-relation.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {bridge-and-torch*elaborate*problem-space
    (state <s> ^name bridge-and-torch)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name bridge-and-torch ^copy-relation at ^share-relation other ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
+   (<p> ^name bridge-and-torch ^copy-relation at ^share-relation other ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part ^desired-property-achieved goal-met ^desired-property-unachieved goal-met ^desired-property-achieved goal-part ^desired-property-unachieved goal-part)
 }
 
 sp {bridge-and-torch*elaborate*problem-space*mea-substate
@@ -92,7 +96,7 @@ sp {bridge-and-torch*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name bridge-and-torch ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part)
+   (<p> ^name bridge-and-torch ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part ^desired-property-achieved goal-met ^desired-property-unachieved goal-met ^desired-property-achieved goal-part ^desired-property-unachieved goal-part)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -101,30 +105,6 @@ sp {bridge-and-torch*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {bridge-and-torch*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name bridge-and-torch ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {bridge-and-torch*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name bridge-and-torch ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator cross-one (statements 2, 4, 6).
@@ -291,6 +271,66 @@ sp {bridge-and-torch*elaborate*failure*over-17-minutes
    (<s> ^failure <ds>)
 }
 
+## Losing condition over-17-minutes (statement 7), reached in effect: elapsed is over 16 (every operator adds at least 1) and ann is not at far-side (5 Dec 2026: a positive test, so that learning keeps it).
+sp {bridge-and-torch*elaborate*failure*over-17-minutes*dead-end*ann
+   (state <s> ^problem-space.name bridge-and-torch ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^clock <ck>)
+   (<ck> ^elapsed > 16)
+   (<objs> ^person <x>)
+   (<x> ^object-handle ann)
+   (<w> ^at <r>)
+   (<r> ^argument1 <x> ^argument2 <t>)
+   (<t> ^object-handle <> far-side)
+-->
+   (<s> ^failure <ds>)
+}
+
+## Losing condition over-17-minutes (statement 7), reached in effect: elapsed is over 16 (every operator adds at least 1) and bob is not at far-side (5 Dec 2026: a positive test, so that learning keeps it).
+sp {bridge-and-torch*elaborate*failure*over-17-minutes*dead-end*bob
+   (state <s> ^problem-space.name bridge-and-torch ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^clock <ck>)
+   (<ck> ^elapsed > 16)
+   (<objs> ^person <x>)
+   (<x> ^object-handle bob)
+   (<w> ^at <r>)
+   (<r> ^argument1 <x> ^argument2 <t>)
+   (<t> ^object-handle <> far-side)
+-->
+   (<s> ^failure <ds>)
+}
+
+## Losing condition over-17-minutes (statement 7), reached in effect: elapsed is over 16 (every operator adds at least 1) and cy is not at far-side (5 Dec 2026: a positive test, so that learning keeps it).
+sp {bridge-and-torch*elaborate*failure*over-17-minutes*dead-end*cy
+   (state <s> ^problem-space.name bridge-and-torch ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^clock <ck>)
+   (<ck> ^elapsed > 16)
+   (<objs> ^person <x>)
+   (<x> ^object-handle cy)
+   (<w> ^at <r>)
+   (<r> ^argument1 <x> ^argument2 <t>)
+   (<t> ^object-handle <> far-side)
+-->
+   (<s> ^failure <ds>)
+}
+
+## Losing condition over-17-minutes (statement 7), reached in effect: elapsed is over 16 (every operator adds at least 1) and di is not at far-side (5 Dec 2026: a positive test, so that learning keeps it).
+sp {bridge-and-torch*elaborate*failure*over-17-minutes*dead-end*di
+   (state <s> ^problem-space.name bridge-and-torch ^desireds <ds> ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^clock <ck>)
+   (<ck> ^elapsed > 16)
+   (<objs> ^person <x>)
+   (<x> ^object-handle di)
+   (<w> ^at <r>)
+   (<r> ^argument1 <x> ^argument2 <t>)
+   (<t> ^object-handle <> far-side)
+-->
+   (<s> ^failure <ds>)
+}
+
 ## Goal (statement 7): ^goal-met true on the task object.
 sp {bridge-and-torch*elaborate*goal
    (state <s> ^problem-space.name bridge-and-torch ^world <w>)
@@ -435,4 +475,77 @@ sp {bridge-and-torch*elaborate*failure*repeated-situation
    (<ap5> ^object-handle <ph5>)
 -->
    (<s> ^failure <ds>)
+}
+
+## Many proposals (generated search control): the library's four comparisons of two acceptable operators are replaced
+## by versions that first mark the operator compared, so their matching grows with the number of proposals, not its square.
+## Mark a proposed smem-query operator.
+sp {agent-world*elaborate*smem-query-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name smem-query)
+-->
+   (<s> ^smem-query-candidate <op1>)
+}
+## Prefer a marked smem-query operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*task-operator-smem-query
+   :default
+   (state <s> ^smem-query-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed non-task operator.
+sp {agent-world*elaborate*non-task-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^task-operator false)
+-->
+   (<s> ^non-task-candidate <op1>)
+}
+## Prefer a marked non-task operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*task-operator-non-task-operator
+   :default
+   (state <s> ^non-task-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed cutoff-search operator.
+sp {selection-world*elaborate*cutoff-search-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name cutoff-search)
+-->
+   (<s> ^cutoff-search-candidate <op1>)
+}
+## Prefer a marked cutoff-search operator to a task operator (replaces the library rule of this name).
+sp {selection-world*compare*evaluate-operator*cutoff-search
+   :default
+   (state <s> ^cutoff-search-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed goal-completed operator in the top state.
+sp {agent-world*elaborate*goal-completed-candidate
+   :default
+   (state <s> ^superstate nil
+              ^operator <g> +)
+   (<g> ^name goal-completed)
+-->
+   (<s> ^goal-completed-candidate <g>)
+}
+## Prefer a marked goal-completed operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*goal-completed*task-operator
+   :default
+   (state <s> ^superstate nil
+              ^goal-completed-candidate <g>
+              ^operator <o> +)
+   (<o> ^task-operator true)
+-->
+   (<s> ^operator <g> > <o>)
 }

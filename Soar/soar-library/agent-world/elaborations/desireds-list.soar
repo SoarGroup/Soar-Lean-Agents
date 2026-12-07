@@ -1,0 +1,86 @@
+## desireds-list.soar -- agent-world: 2 elaborations, 2 handle records, 1 propagation (v2.50, 3 Dec 2026, JL).
+## The phases of a task's desireds are chained through ^next-desireds (next-desireds.soar). ^desireds-list on the
+## current top-state ^desireds collects the current phase and every later one, so that a rule can reach the desireds of
+## all phases, for example to correct an object handle in all of them.
+## For desired objects named by ^object-handle, one handle means one object in every phase: when a desired object is
+## grounded (its handle changes from the one the task gave it), every desired object of any phase that still has that
+## task handle gets the same handle. A task that wants a different object in a later phase uses a different handle.
+## Moved from thor-soar on the day it was written.
+
+## ---- elaborations ----
+
+## Elaborate desireds-list: the current phase.
+sp {agent-world*elaborate*desireds-list*current
+   :default
+   (state <s> ^superstate nil
+              ^desireds <d>)
+-->
+   (<d> ^desireds-list <d>)
+}
+
+## Elaborate desireds-list: the phase after one on the list.
+sp {agent-world*elaborate*desireds-list*next
+   :default
+   (state <s> ^superstate nil
+              ^desireds <d>)
+   (<d> ^desireds-list <phase>)
+   (<phase> ^next-desireds <next>)
+-->
+   (<d> ^desireds-list <next>)
+}
+
+## ---- handle records (o-support) ----
+
+## Record the handle a desired object or held object has in the task. The record is kept on the top state
+## (^desired-handle with ^object and ^original), not on the object: the achievement rules treat every attribute of a
+## desired object as a desired property.
+sp {agent-world*elaborate*desired-handle*record*object
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^desireds.desireds-list.desired.<< object holding-object >> <x>)
+   (<x> ^object-handle <handle>)
+  -{(<s> ^desired-handle <m>)
+    (<m> ^object <x>)}
+-->
+   (<s> ^desired-handle <new>)
+   (<new> ^object <x>
+          ^original <handle>)
+}
+
+## Record the handle an argument of a desired relation has in the task.
+sp {agent-world*elaborate*desired-handle*record*relation
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^desireds.desireds-list.desired.<relation>.<< argument1 argument2 argument3 argument4 >> <x>)
+   (<x> ^object-handle <handle>)
+  -{(<s> ^desired-handle <m>)
+    (<m> ^object <x>)}
+-->
+   (<s> ^desired-handle <new>)
+   (<new> ^object <x>
+          ^original <handle>)
+}
+
+## ---- propagation (o-support) ----
+
+## When a desired object no longer has its task handle, every desired object of any phase that still has that task
+## handle gets the same new handle.
+sp {agent-world*elaborate*desired-handle*propagate
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^desired-handle <m1>
+              ^desired-handle { <> <m1> <m2> })
+   (<m1> ^object <x>
+         ^original <task-handle>)
+   (<m2> ^object <y>
+         ^original <task-handle>)
+   (<x> ^object-handle { <> <task-handle> <new-handle> })
+   (<y> ^object-handle <task-handle>)
+-->
+   (<y> ^object-handle <task-handle> -
+                       <new-handle>)
+   (log 1 (crlf) |Desireds-list: | <task-handle> | is | <new-handle> | in another desired.|)
+}

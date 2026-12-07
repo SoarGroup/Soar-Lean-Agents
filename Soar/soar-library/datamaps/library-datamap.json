@@ -58,17 +58,17 @@
 {
 "name": "agent-mode",
 "toId": "088e2c4bc9e94a5cb16ce2e61ac8c975",
-"layer": 2
+"layer": 1
 },
 {
 "name": "aspiration",
 "toId": "6b610597981c5822adaed0d4fc007e41",
-"layer": 1
+"layer": 2
 },
 {
 "name": "aspiration-step",
 "toId": "fa80c6872534564b95230ab022e82fa7",
-"layer": 1
+"layer": 2
 },
 {
 "name": "clean-up-on-success",
@@ -83,17 +83,17 @@
 {
 "name": "cost-quantum",
 "toId": "5f49d12e9b51529eb7047839f4bf8d64",
-"layer": 1
+"layer": 2
 },
 {
 "name": "cost-weight",
 "toId": "807d8b2ec4e15a2c9f046abedc2ea768",
-"layer": 2
+"layer": 1
 },
 {
 "name": "desired-preferences",
 "toId": "d1b668caad574a80a2158bdae0155320",
-"layer": 2
+"layer": 1
 },
 {
 "name": "desired-selection",
@@ -103,7 +103,7 @@
 {
 "name": "desireds-source",
 "toId": "e6467a0959a14011877041e9e43b6541",
-"layer": 2
+"layer": 1
 },
 {
 "name": "epmem-retrieve",
@@ -113,7 +113,7 @@
 {
 "name": "explore",
 "toId": "d4381f2c401441b1af538b2cb2dac028",
-"layer": 2
+"layer": 3
 },
 {
 "name": "explore-receptacles",
@@ -123,7 +123,7 @@
 {
 "name": "gps-desired-ordering",
 "toId": "d1b668caad574a80a2158bdae0155320",
-"layer": 2
+"layer": 1
 },
 {
 "name": "heuristic-weight",
@@ -138,7 +138,7 @@
 {
 "name": "init-evaluation-depth",
 "toId": "0cf45c1c42015d44806ca7c7271d875c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "initialize-scene-with-smem",
@@ -158,12 +158,12 @@
 {
 "name": "iterative-step",
 "toId": "bc65d102e60a5f97b4601bdd111a2027",
-"layer": 1
+"layer": 2
 },
 {
 "name": "max-evaluation-depth",
 "toId": "85445abc08155d03c1f7f06001504496",
-"layer": 1
+"layer": 2
 },
 {
 "name": "mea-operator-selection",
@@ -173,12 +173,12 @@
 {
 "name": "min-step-cost",
 "toId": "8ebd2baf6850559eb7bed5a360cc6dd0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "optimize",
 "toId": "a20d45b670645cd9b1fd5d27abf7ee5e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "profile",
@@ -188,22 +188,17 @@
 {
 "name": "progress-score",
 "toId": "c4b1f87a49da5395ad6156f05aeb8afd",
-"layer": 1
+"layer": 2
 },
 {
 "name": "progress-threshold",
 "toId": "55ac186e1aca55ad86d978a9d212f314",
-"layer": 1
+"layer": 2
 },
 {
 "name": "rl",
 "toId": "d1b668caad574a80a2158bdae0155320",
-"layer": 2
-},
-{
-"name": "scan-room",
-"toId": "320bb9fcfc6f5332a10bc8d643e02efb",
-"layer": 4
+"layer": 1
 },
 {
 "name": "smem-retrieve",
@@ -213,7 +208,7 @@
 {
 "name": "smem-store",
 "toId": "512406950a4a4c20828f24528251fdc1",
-"layer": 2
+"layer": 3
 },
 {
 "name": "task-search-control",
@@ -223,11 +218,46 @@
 {
 "name": "termination",
 "toId": "59bca268fbce5699995c15806fd7c95a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "view-frustum",
 "toId": "d12cc0f416e35e84ba6d7ac7c0637c5a",
+"layer": 4
+},
+{
+"name": "failure-grounding",
+"toId": "fa4677a4a178577ea78a01edb1faf1f1",
+"layer": 2
+},
+{
+"name": "max-look-ahead-steps",
+"toId": "7bf6fdfe026c5ab0a4d2b77cbf738c5c",
+"layer": 2
+},
+{
+"name": "run-mode",
+"toId": "d79c6e274bba5a3793609d5cb06eac70",
+"layer": 1
+},
+{
+"name": "failed-operator-retries",
+"toId": "dfcca507ff55549cb33905e1d6966ee6",
+"layer": 1
+},
+{
+"name": "output-error",
+"toId": "7228d3a481205b61b06e6a76813348b8",
+"layer": 1
+},
+{
+"name": "stuck-wait-limit",
+"toId": "08b2196bb26259d6a6cc5deb2cda8ff8",
+"layer": 1
+},
+{
+"name": "close-doors-desired",
+"toId": "d799a60794a6523ab77a3c3aebb6d085",
 "layer": 4
 }
 ],
@@ -254,12 +284,12 @@
 {
 "name": "anchored-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 3
 },
 {
 "name": "unanchored-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 3
 },
 {
 "name": "epmem-retrieval",
@@ -269,12 +299,12 @@
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "world-context",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -300,12 +330,12 @@
 {
 "name": "task",
 "toId": "a8a639afa66b5ba5aff18c3ec8a54990",
-"layer": 2
+"layer": 4
 },
 {
 "name": "argument3",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 1
 },
 {
 "name": "anchored-from",
@@ -320,12 +350,12 @@
 {
 "name": "controlled-by",
 "toId": "854acc018d645389b66f7dee3bc3c7b4",
-"layer": 1
+"layer": 4
 },
 {
 "name": "action-handle",
 "toId": "9f96bf0af58e5fec8ed96d68c7f33c5a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument1",
@@ -340,7 +370,7 @@
 {
 "name": "world",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument4",
@@ -365,7 +395,7 @@
 {
 "name": "super-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 2
+"layer": 1
 },
 {
 "name": "superstate",
@@ -385,7 +415,7 @@
 {
 "name": "action",
 "toId": "55a4c7b8a9fd50c0b112a920c508ced3",
-"layer": 2
+"layer": 4
 },
 {
 "name": "pre-conditions-satisfied",
@@ -395,17 +425,17 @@
 {
 "name": "attribute",
 "toId": "c554ca4c6dbb5e3f9a9b4cca563018de",
-"layer": 0
+"layer": 4
 },
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "value",
 "toId": "70f390dbff6456b4971ad13983f778de",
-"layer": 1
+"layer": 4
 },
 {
 "name": "sub-name",
@@ -415,7 +445,7 @@
 {
 "name": "current-evaluation-depth",
 "toId": "df9bbfcdeb9a50a6a32e979399e78921",
-"layer": 1
+"layer": 2
 },
 {
 "name": "approach-failure",
@@ -425,7 +455,7 @@
 {
 "name": "object-handle",
 "toId": "05a68520180d50b5ae5464a780b1d671",
-"layer": 1
+"layer": 2
 },
 {
 "name": "scan-record",
@@ -435,7 +465,7 @@
 {
 "name": "future-event-disruption",
 "toId": "09d712603d6f5c6ba07fdf43338931b8",
-"layer": 2
+"layer": 1
 },
 {
 "name": "actions",
@@ -450,7 +480,7 @@
 {
 "name": "effect-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "instance-of",
@@ -470,7 +500,7 @@
 {
 "name": "completed-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "desired-object",
@@ -480,17 +510,17 @@
 {
 "name": "duplicate-of",
 "toId": "8437677ae92b4f069ac0ac82c5821213",
-"layer": 1
+"layer": 2
 },
 {
 "name": "in",
 "toId": "bee237ebc546516cb777d1fe9a683409",
-"layer": 1
+"layer": 4
 },
 {
 "name": "on",
 "toId": "40d2ba25e860511097141b61ccf8bba4",
-"layer": 1
+"layer": 2
 },
 {
 "name": "world-object",
@@ -525,12 +555,282 @@
 {
 "name": "step-cost",
 "toId": "afba20771d3f5537b1dc8db61b8bc112",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cost-applied",
 "toId": "2f364fd596935de9a6f5ba19bbb134fc",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "current-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "duration",
+"toId": "571a8396d89f573e8e917a715ab815ca",
+"layer": 4
+},
+{
+"name": "effective-step-cost",
+"toId": "afba20771d3f5537b1dc8db61b8bc112",
+"layer": 1
+},
+{
+"name": "ending",
+"toId": "ce0c0a913b565441ba591f789492871d",
+"layer": 1
+},
+{
+"name": "max-depth",
+"toId": "085cc2fef12d53039c14ec4c7ced2192",
+"layer": 0
+},
+{
+"name": "monotonic",
+"toId": "6c5147c9555d5a13b729e775bae2101f",
+"layer": 1
+},
+{
+"name": "next-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "output-argument1",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 1
+},
+{
+"name": "output-argument1",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "output-argument2",
+"toId": "8244e15d972c5079a04fb809d215a226",
+"layer": 1
+},
+{
+"name": "output-argument2",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "output-argument3",
+"toId": "c09feb3b702b540c925afa2ff65f9505",
+"layer": 1
+},
+{
+"name": "output-argument3",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "output-form",
+"toId": "976434e994855408b8dc5581ab9a994c",
+"layer": 1
+},
+{
+"name": "query-info",
+"toId": "454fc576c0e65bd6a5f22bc5eb112d98",
+"layer": 0
+},
+{
+"name": "recursive",
+"toId": "aaf7377361c95b2688adc3709ce5ef23",
+"layer": 0
+},
+{
+"name": "repeat-count",
+"toId": "7ad11fca13d353de9010fb51f266215a",
+"layer": 1
+},
+{
+"name": "result",
+"toId": "bd011ee6f28d50bca853cefeb8abb17d",
+"layer": 1
+},
+{
+"name": "retrieval-info",
+"toId": "2fc217af0d2357a588d548545ca67f52",
+"layer": 0
+},
+{
+"name": "root-id",
+"toId": "b025d2d73aff510ab76039d018716c92",
+"layer": 0
+},
+{
+"name": "store-info",
+"toId": "8eb0002ccf6d579789aea10f37d3f8bb",
+"layer": 0
+},
+{
+"name": "store-new",
+"toId": "c5e959e8a80e565186527dfeeb0361b7",
+"layer": 0
+},
+{
+"name": "termination-desireds",
+"toId": "96439f9d7fd45708a835401a8ba82505",
+"layer": 1
+},
+{
+"name": "to-store",
+"toId": "36fbcefbe6d7589b89f370e5a258c6ff",
+"layer": 0
+},
+{
+"name": "count",
+"toId": "8c6046c970995a8883d0c7876377ede8",
+"layer": 1
+},
+{
+"name": "failed-desireds",
+"toId": "ac2e83d05f125bd48a000b8b9306a657",
+"layer": 1
+},
+{
+"name": "handles-output-error",
+"toId": "4634409244ea5194a15afd49957c05bf",
+"layer": 1
+},
+{
+"name": "stuck-desireds",
+"toId": "79dd80fcee9b5241a49448afcc832913",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "stuck-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "version-tag",
+"toId": "e797aedc9eab5a83b7b51b4e15b0b22f",
+"layer": 4
+},
+{
+"name": "takes-out",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "takes-out",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "within-reach",
+"toId": "0cdab67c75f851e7b3175e52444b81c0",
+"layer": 4
+},
+{
+"name": "unanchored-argument",
+"toId": "28e92931912c5c0ba31a26c41809c63f",
+"layer": 4
+},
+{
+"name": "replacement-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "replacement-class",
+"toId": "b0899d4b4c185fcc92745aba601838b1",
+"layer": 4
+},
+{
+"name": "replacement-handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "replacement-handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "copied-from",
+"toId": "7b4ad2e45c504371bef6827cb83f64e1",
 "layer": 2
+},
+{
+"name": "desireds-copy",
+"toId": "6500f76e1976567b92674a53c45d0793",
+"layer": 2
+},
+{
+"name": "source-class",
+"toId": "507cb11b785c5ba38ef67fafc35ee972",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -585,7 +885,7 @@
 {
 "name": "top-segment-satisfied",
 "toId": "955be0f9764f41b89126262b27e46114",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -638,7 +938,7 @@
 {
 "name": "class",
 "toId": "4f842caf4b734775876d197f5df486dd",
-"layer": 2
+"layer": 3
 },
 {
 "name": "cook-state",
@@ -658,12 +958,12 @@
 {
 "name": "discarded",
 "toId": "944f30c7738c4f459dc6dce2ebd0e58c",
-"layer": 4
+"layer": 3
 },
 {
 "name": "duplicate-of",
 "toId": "27bdcb0f591a4778af474ef42a169c0c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "failed-grounding",
@@ -698,12 +998,12 @@
 {
 "name": "origin-object-handle",
 "toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
-"layer": 2
+"layer": 4
 },
 {
 "name": "problem-space",
 "toId": "b85c758d99fd415faef4d8b3c55ea115",
-"layer": 1
+"layer": 2
 },
 {
 "name": "reachable",
@@ -748,7 +1048,7 @@
 {
 "name": "x",
 "toId": "24536343743640fdbda25a7d09539ac1",
-"layer": 4
+"layer": 3
 },
 {
 "name": "y",
@@ -768,7 +1068,7 @@
 {
 "name": "mass",
 "toId": "3dc81f5b896b5a5bad6052f14e9c256f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "z",
@@ -990,6 +1290,166 @@
 "name": "visited",
 "toId": "f7784940c9025c3585af30019c62d8cb",
 "layer": 4
+},
+{
+"name": "static",
+"toId": "1d2e4e43bf905861b0181076004b9347",
+"layer": 2
+},
+{
+"name": "static",
+"toId": "5fd957c2100058d99ac1b7ca0cec23e6",
+"layer": 2
+},
+{
+"name": "type",
+"toId": "54d419e2faad5e349ded1e48f64de99c",
+"layer": 2
+},
+{
+"name": "above",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "action",
+"toId": "7b63b1b015714b279f263e71b9a1cfcc",
+"layer": 1
+},
+{
+"name": "action-handle",
+"toId": "e2ff7dddeb4741b9a3ae3d97105cbebc",
+"layer": 4
+},
+{
+"name": "controlled-by",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "disjunction",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "executed-action",
+"toId": "bc66bebcf825425f87d95fe651bc9eb4",
+"layer": 1
+},
+{
+"name": "holding-object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "in",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "info",
+"toId": "06641e7d976447f4b7b0ef860ca5b118",
+"layer": 3
+},
+{
+"name": "learn",
+"toId": "d0fa6fa9080546419decf9c9d9dd2a90",
+"layer": 1
+},
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "on",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "selection-value",
+"toId": "08dde600757c49789b3fd0da8b1d9249",
+"layer": 1
+},
+{
+"name": "self",
+"toId": "34d6768d4b82467a99fecc85d4277b64",
+"layer": 1
+},
+{
+"name": "stored",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 4
+},
+{
+"name": "task",
+"toId": "99ffc8da74e7499c9397be096bc217bd",
+"layer": 1
+},
+{
+"name": "achieved",
+"toId": "1f7559c655695ad9bb3b32cf9a3d848b",
+"layer": 1
+},
+{
+"name": "better",
+"toId": "99cf2efcc5075c208f06107a831f6e1b",
+"layer": 1
+},
+{
+"name": "equal",
+"toId": "9a6bf44c95a250eb865f66b85685d72f",
+"layer": 1
+},
+{
+"name": "under",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 1
+},
+{
+"name": "clean-counters",
+"toId": "418f2f9ac79c5caea1a52f51be584cbe",
+"layer": 4
+},
+{
+"name": "close-doors",
+"toId": "085ffaf7adb252c3bc0e9db03f4a2ddd",
+"layer": 4
+},
+{
+"name": "completed-task",
+"toId": "a8a639afa66b5ba5aff18c3ec8a54990",
+"layer": 4
+},
+{
+"name": "dirty-dishes-in-dishwasher",
+"toId": "c54ec79272285e65a654c257f962e34c",
+"layer": 4
+},
+{
+"name": "dishes-clean",
+"toId": "c4b2ee8188a354df9bf160fb41ce52bc",
+"layer": 4
+},
+{
+"name": "explore-in-receptacle-handle",
+"toId": "faa5105f481e58e88b26e2d8756bb7f2",
+"layer": 4
+},
+{
+"name": "explore-receptacles",
+"toId": "c38aa98736af56f8b7e59dc1ce8390ea",
+"layer": 4
+},
+{
+"name": "imagined",
+"toId": "6639c4d329ec57b49a069123b58386bc",
+"layer": 4
+},
+{
+"name": "visited-all-objects",
+"toId": "9ee668c93e49571e820d6e1017f38c37",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -1044,7 +1504,7 @@
 {
 "name": "satisfaction",
 "toId": "78a5f225896d4f08804f6e5256855eff",
-"layer": 2
+"layer": 1
 },
 {
 "name": "parameters",
@@ -1072,6 +1532,86 @@
 {
 "name": "name",
 "toId": "6614ca5537d84be98bda15be0cd67d23",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "4002d51844d8545c98c4ab02b42e487b",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": null
+},
+{
+"name": "task-operator",
+"toId": "4b61015f4756543181907157c0797c1b",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
 "layer": null
 }
 ],
@@ -1176,12 +1716,12 @@
 {
 "name": "command",
 "toId": "8471b39c73a644e8b1d911b17a45e849",
-"layer": 2
+"layer": 0
 },
 {
 "name": "result",
 "toId": "8339f73cb49f457d98021869bff2398b",
-"layer": 2
+"layer": 0
 }
 ],
 "type": "SOAR_ID"
@@ -1238,6 +1778,11 @@
 {
 "name": "value",
 "toId": "e8cbff42a07341ec867b53b196ec4e72",
+"layer": null
+},
+{
+"name": "lower-bound",
+"toId": "2087a3f77ca95fd6881802fb840e085e",
 "layer": null
 }
 ],
@@ -1300,17 +1845,17 @@
 {
 "name": "argument-count",
 "toId": "9a02a2b4a3725224adff0e76c530b999",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "1cc7efe9b19847ea880a30e8f83b3c52",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change-count",
 "toId": "8c207930b36c578db71bae7d4d8baea8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument1-class",
@@ -1331,6 +1876,11 @@
 "name": "smem-stored",
 "toId": "090e09cef7b05142b6119876bf5db4b2",
 "layer": 3
+},
+{
+"name": "completed-by-task",
+"toId": "ace1d35888ab5cce86ae4839677a53bb",
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -1371,7 +1921,7 @@
 {
 "name": "above",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 1
 },
 {
 "name": "accessible",
@@ -1381,17 +1931,17 @@
 {
 "name": "action",
 "toId": "7b63b1b015714b279f263e71b9a1cfcc",
-"layer": 2
+"layer": 1
 },
 {
 "name": "action-handle",
 "toId": "e2ff7dddeb4741b9a3ae3d97105cbebc",
-"layer": 2
+"layer": 1
 },
 {
 "name": "controlled-by",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 4
 },
 {
 "name": "discarded",
@@ -1401,7 +1951,7 @@
 {
 "name": "disjunction",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "duplicate-of",
@@ -1411,42 +1961,42 @@
 {
 "name": "executed-action",
 "toId": "bc66bebcf825425f87d95fe651bc9eb4",
-"layer": 2
+"layer": 1
 },
 {
 "name": "holding-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 1
 },
 {
 "name": "in",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 4
 },
 {
 "name": "info",
 "toId": "06641e7d976447f4b7b0ef860ca5b118",
-"layer": 2
+"layer": 3
 },
 {
 "name": "learn",
 "toId": "d0fa6fa9080546419decf9c9d9dd2a90",
-"layer": 2
+"layer": 1
 },
 {
 "name": "object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 1
 },
 {
 "name": "on",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 4
 },
 {
 "name": "selection-value",
 "toId": "08dde600757c49789b3fd0da8b1d9249",
-"layer": 2
+"layer": 1
 },
 {
 "name": "self",
@@ -1461,17 +2011,17 @@
 {
 "name": "task",
 "toId": "99ffc8da74e7499c9397be096bc217bd",
-"layer": 2
+"layer": 1
 },
 {
 "name": "achieved",
 "toId": "1f7559c655695ad9bb3b32cf9a3d848b",
-"layer": 2
+"layer": 1
 },
 {
 "name": "better",
 "toId": "99cf2efcc5075c208f06107a831f6e1b",
-"layer": 2
+"layer": 1
 },
 {
 "name": "equal",
@@ -1481,7 +2031,7 @@
 {
 "name": "under",
 "toId": "d0de8ea9636955839218162dc1397bd9",
-"layer": 2
+"layer": 1
 },
 {
 "name": "clean-counters",
@@ -1496,7 +2046,7 @@
 {
 "name": "completed-task",
 "toId": "a8a639afa66b5ba5aff18c3ec8a54990",
-"layer": 4
+"layer": 3
 },
 {
 "name": "dirty-dishes-in-dishwasher",
@@ -1567,7 +2117,7 @@
 {
 "name": "action-handle",
 "toId": "89800b3f00b442209594dad8ec229f00",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -1600,7 +2150,7 @@
 {
 "name": "anchored",
 "toId": "e478ef7c81c855389486974852c1581f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "category",
@@ -1610,7 +2160,7 @@
 {
 "name": "duplicate-of",
 "toId": "e3e49702fbdd5cfa925a29bd81d53120",
-"layer": 1
+"layer": 2
 },
 {
 "name": "instance-of",
@@ -1620,12 +2170,12 @@
 {
 "name": "mass",
 "toId": "3dc81f5b896b5a5bad6052f14e9c256f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "object-handle",
 "toId": "d931d4f3720c5c0d8eb9aa36d17b6120",
-"layer": 1
+"layer": 2
 },
 {
 "name": "x",
@@ -1665,7 +2215,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cleaned-by",
@@ -1856,7 +2406,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -1943,6 +2493,156 @@
 "name": "visited",
 "toId": "f7784940c9025c3585af30019c62d8cb",
 "layer": 4
+},
+{
+"name": "static",
+"toId": "5fd957c2100058d99ac1b7ca0cec23e6",
+"layer": 2
+},
+{
+"name": "above",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "action",
+"toId": "7b63b1b015714b279f263e71b9a1cfcc",
+"layer": 1
+},
+{
+"name": "action-handle",
+"toId": "e2ff7dddeb4741b9a3ae3d97105cbebc",
+"layer": 1
+},
+{
+"name": "controlled-by",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "disjunction",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "executed-action",
+"toId": "bc66bebcf825425f87d95fe651bc9eb4",
+"layer": 1
+},
+{
+"name": "holding-object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "in",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "info",
+"toId": "06641e7d976447f4b7b0ef860ca5b118",
+"layer": 1
+},
+{
+"name": "learn",
+"toId": "d0fa6fa9080546419decf9c9d9dd2a90",
+"layer": 1
+},
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "on",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "selection-value",
+"toId": "08dde600757c49789b3fd0da8b1d9249",
+"layer": 1
+},
+{
+"name": "self",
+"toId": "34d6768d4b82467a99fecc85d4277b64",
+"layer": 1
+},
+{
+"name": "stored",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 4
+},
+{
+"name": "task",
+"toId": "99ffc8da74e7499c9397be096bc217bd",
+"layer": 1
+},
+{
+"name": "achieved",
+"toId": "1f7559c655695ad9bb3b32cf9a3d848b",
+"layer": 1
+},
+{
+"name": "better",
+"toId": "99cf2efcc5075c208f06107a831f6e1b",
+"layer": 1
+},
+{
+"name": "equal",
+"toId": "9a6bf44c95a250eb865f66b85685d72f",
+"layer": 1
+},
+{
+"name": "under",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 1
+},
+{
+"name": "clean-counters",
+"toId": "418f2f9ac79c5caea1a52f51be584cbe",
+"layer": 4
+},
+{
+"name": "close-doors",
+"toId": "085ffaf7adb252c3bc0e9db03f4a2ddd",
+"layer": 4
+},
+{
+"name": "completed-task",
+"toId": "a8a639afa66b5ba5aff18c3ec8a54990",
+"layer": 4
+},
+{
+"name": "dirty-dishes-in-dishwasher",
+"toId": "c54ec79272285e65a654c257f962e34c",
+"layer": 4
+},
+{
+"name": "dishes-clean",
+"toId": "c4b2ee8188a354df9bf160fb41ce52bc",
+"layer": 4
+},
+{
+"name": "explore-in-receptacle-handle",
+"toId": "faa5105f481e58e88b26e2d8756bb7f2",
+"layer": 4
+},
+{
+"name": "explore-receptacles",
+"toId": "c38aa98736af56f8b7e59dc1ce8390ea",
+"layer": 4
+},
+{
+"name": "imagined",
+"toId": "6639c4d329ec57b49a069123b58386bc",
+"layer": 4
+},
+{
+"name": "visited-all-objects",
+"toId": "9ee668c93e49571e820d6e1017f38c37",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -1997,17 +2697,17 @@
 {
 "name": "duplicate-of",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 1
 },
 {
 "name": "future-event",
 "toId": "c61155ef891245b4a8e5db8b859ce7c1",
-"layer": 2
+"layer": 1
 },
 {
 "name": "info",
 "toId": "97dd6f968bd2450aba6a8ff9a3666ae3",
-"layer": 2
+"layer": 1
 },
 {
 "name": "accessible",
@@ -2027,7 +2727,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 2
+"layer": 1
 },
 {
 "name": "breakable",
@@ -2047,7 +2747,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cleaned-by",
@@ -2228,7 +2928,7 @@
 {
 "name": "object-handle",
 "toId": "41604c7f97a257f08bf81ce561d086c9",
-"layer": 2
+"layer": 1
 },
 {
 "name": "object-handle-undefined",
@@ -2248,7 +2948,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -2354,27 +3054,32 @@
 {
 "name": "above",
 "toId": "83faf83b89df59d388f05eeb8e4a203f",
-"layer": 2
+"layer": 1
 },
 {
 "name": "holding-object",
 "toId": "2c67ba89d7f658809333d53923752717",
-"layer": 2
+"layer": 1
 },
 {
 "name": "in",
 "toId": "cdfd46fec7475fb28da33cb3b040c7a3",
-"layer": 2
+"layer": 1
 },
 {
 "name": "objects",
 "toId": "8e8f040216005f619f40e9e9bf9c47aa",
-"layer": 2
+"layer": 1
 },
 {
 "name": "on",
 "toId": "8a13abb94d2d5a329a6fd0fa6017a623",
-"layer": 2
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "e48ba3fc4a9b5aebaea93c56ddce97c4",
+"layer": 3
 }
 ],
 "type": "SOAR_ID"
@@ -2428,7 +3133,7 @@
 {
 "name": "argument-count",
 "toId": "7a3794e5b96857c5b6679c4aef9a670f",
-"layer": 2
+"layer": 1
 },
 {
 "name": "grounded",
@@ -2453,12 +3158,12 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
 "toId": "3cbc105d560a5438a24709a47cc04283",
-"layer": 2
+"layer": 1
 },
 {
 "name": "held",
@@ -2468,27 +3173,27 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 2
+"layer": 1
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 2
+"layer": 1
 },
 {
 "name": "property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 2
+"layer": 1
 },
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "type",
 "toId": "f0512e1b050e5feea23bf3324000383b",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -2525,7 +3230,7 @@
 {
 "name": "completed-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "name",
@@ -2569,7 +3274,7 @@
 {
 "name": "name",
 "toId": "843b1d502c4d47dc9b8ede7aafcd003f",
-"layer": 2
+"layer": 1
 },
 {
 "name": "mobile",
@@ -2579,7 +3284,7 @@
 {
 "name": "pose",
 "toId": "f3b875b42a165d378e7f0fefb8931784",
-"layer": 2
+"layer": 1
 },
 {
 "name": "arm",
@@ -2656,7 +3361,6 @@
 "anchor-info-existing-object",
 "anchor-info-no-existing-object-lookahead",
 "anchor-infor-existing-object-fail-internal",
-"anchor-object-class",
 "anchor-relation-class",
 "anchor-smem-in-retrieve",
 "anchor-smem-look-at",
@@ -2676,7 +3380,6 @@
 "dirty-object",
 "discard",
 "drive",
-"egg-cooked-microwave-plated",
 "empty-object",
 "evaluate-operator",
 "exceed-depth",
@@ -2721,7 +3424,6 @@
 "put-on",
 "remove-destroyed-object",
 "remove-object",
-"remove-unanchored-object-visible",
 "report-task-complete",
 "scan-room",
 "scene-creation",
@@ -2739,7 +3441,6 @@
 "turn",
 "turn-off",
 "turn-on",
-"turn-on-microwave",
 "update-scene-smem-object-visible",
 "visit-all-objects",
 "wait",
@@ -2759,12 +3460,12 @@
 {
 "name": "controlled-by",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "c6670b66a0a0463788645c11a6589e8f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "future-event",
@@ -2779,12 +3480,12 @@
 {
 "name": "in",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 1
+"layer": 2
 },
 {
 "name": "info",
 "toId": "06641e7d976447f4b7b0ef860ca5b118",
-"layer": 1
+"layer": 3
 },
 {
 "name": "objects",
@@ -2794,7 +3495,7 @@
 {
 "name": "on",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 1
+"layer": 2
 },
 {
 "name": "processed",
@@ -2814,32 +3515,32 @@
 {
 "name": "time",
 "toId": "ac61403665184365ad4591935c629cd9",
-"layer": 2
+"layer": 1
 },
 {
 "name": "above",
 "toId": "253eef9e5f7d5ca19a338969baaa79d3",
-"layer": 1
+"layer": 2
 },
 {
 "name": "room-name",
 "toId": "6c0964cd246f52bcb1e347e4fe3d20ea",
-"layer": 1
+"layer": 4
 },
 {
 "name": "task-attributes",
 "toId": "87338d0627035803ad6b5a7b28472e76",
-"layer": 1
+"layer": 2
 },
 {
 "name": "estimated-total-time",
 "toId": "e637622e846c571c820552af61b99953",
-"layer": 1
+"layer": 2
 },
 {
 "name": "class",
 "toId": "08e524dfcb2f58d58084b8886f306b41",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completed-task",
@@ -2869,7 +3570,92 @@
 {
 "name": "estimated-remaining-cost",
 "toId": "cc676a1e3f175712894e1d8bf68ababd",
+"layer": 2
+},
+{
+"name": "applied-count",
+"toId": "e609b6597d5953bb972c3f2b62616b50",
 "layer": 1
+},
+{
+"name": "copy-map",
+"toId": "b20c06f3f9715631af4a783ad013c74b",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 2
+},
+{
+"name": "counted-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 2
+},
+{
+"name": "look-ahead-steps",
+"toId": "7c26b3e3b75a576984ca4c82c2972d49",
+"layer": 2
+},
+{
+"name": "parent-stamp",
+"toId": "81f9b3d004a959c58c11417a584bca4e",
+"layer": 2
+},
+{
+"name": "parent-steps",
+"toId": "2ac37f1a1ecc5843b3a678bf4cf60d7d",
+"layer": 2
+},
+{
+"name": "stamp",
+"toId": "a32bd277f4ff5e089f60a16decae8f3f",
+"layer": 2
+},
+{
+"name": "timed-tag",
+"toId": "5025b94e111255fea3c91ef741df7692",
+"layer": 4
+},
+{
+"name": "moved-in-look-ahead",
+"toId": "d0143d1906fc5c0eba80f8867ec434be",
+"layer": 4
+},
+{
+"name": "local-version",
+"toId": "a32bd277f4ff5e089f60a16decae8f3f",
+"layer": 2
+},
+{
+"name": "versioned-tag",
+"toId": "7dd289bff89c50f2b76bd4bb6cf72ef1",
+"layer": 2
 }
 ],
 "type": "SOAR_ID"
@@ -2935,7 +3721,7 @@
 {
 "name": "current-evaluation-depth",
 "toId": "d1cee4637131570aabbd45b5fb69bfa1",
-"layer": 1
+"layer": 2
 },
 {
 "name": "name",
@@ -2945,7 +3731,7 @@
 {
 "name": "attends",
 "toId": "6bc65dff6f044cc18ddc1fee37a3c72d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "attribute",
@@ -2960,7 +3746,7 @@
 {
 "name": "constants",
 "toId": "73ef9013b2c14b2aa7a6e8ece0297051",
-"layer": 1
+"layer": 2
 },
 {
 "name": "copy-destination",
@@ -2985,12 +3771,12 @@
 {
 "name": "duplicate-look-ahead-operator",
 "toId": "8437677ae92b4f069ac0ac82c5821213",
-"layer": 1
+"layer": 2
 },
 {
 "name": "effect-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "epmem",
@@ -3000,7 +3786,7 @@
 {
 "name": "events",
 "toId": "5a1a7a24b18b41b9855b02333629c13c",
-"layer": 2
+"layer": 1
 },
 {
 "name": "explore-structure",
@@ -3010,12 +3796,12 @@
 {
 "name": "external-top-state",
 "toId": "aeead0a5f3bc4045ad66c8786191635e",
-"layer": 2
+"layer": 1
 },
 {
 "name": "failure",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "flags",
@@ -3030,12 +3816,12 @@
 {
 "name": "initial-in-relations",
 "toId": "24dba4e9d2575d0ab6f60ed5fd83aa77",
-"layer": 2
+"layer": 1
 },
 {
 "name": "interaction-stack",
 "toId": "7544093db9bb4a8a91457efc454a09c8",
-"layer": 2
+"layer": 1
 },
 {
 "name": "internal-actions",
@@ -3050,12 +3836,12 @@
 {
 "name": "look-ahead-operator",
 "toId": "8437677ae92b4f069ac0ac82c5821213",
-"layer": 1
+"layer": 2
 },
 {
 "name": "numeric-value",
 "toId": "a7c0a890a4c955188da6a34ccc68598f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "operator",
@@ -3070,7 +3856,7 @@
 {
 "name": "problem-space",
 "toId": "b85c758d99fd415faef4d8b3c55ea115",
-"layer": 1
+"layer": 2
 },
 {
 "name": "quiescence",
@@ -3080,12 +3866,12 @@
 {
 "name": "real",
 "toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
-"layer": 1
+"layer": 2
 },
 {
 "name": "required-success",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 4
+"layer": 1
 },
 {
 "name": "retrieved-in",
@@ -3101,7 +3887,7 @@
 {
 "name": "reward-link",
 "toId": "f52ac73d976b4350b1e32339cfe7b64a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "scan-record",
@@ -3111,7 +3897,7 @@
 {
 "name": "scene",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 3
 },
 {
 "name": "scene-copy",
@@ -3131,12 +3917,12 @@
 {
 "name": "selection-superstate",
 "toId": "aeead0a5f3bc4045ad66c8786191635e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "smem",
 "toId": "1b35f8af0b234c3fb806d6c6c29b49db",
-"layer": 2
+"layer": 1
 },
 {
 "name": "smem-query",
@@ -3146,7 +3932,7 @@
 {
 "name": "smem-storage-structure",
 "toId": "c4472f25ba0845b7ae58d79997fd07cf",
-"layer": 2
+"layer": 1
 },
 {
 "name": "success",
@@ -3156,12 +3942,12 @@
 {
 "name": "super-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 2
+"layer": 1
 },
 {
 "name": "super-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "superstate",
@@ -3191,12 +3977,57 @@
 {
 "name": "type",
 "toId": "0a30a2deb3074818bb2644d9552acbee",
-"layer": 1
+"layer": 2
 },
 {
 "name": "world",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
 "layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "290665eb75385412aa7ce1eda6dc1a17",
+"layer": 1
+},
+{
+"name": "item",
+"toId": "8c8403bfaacf59798b359c17a141ace4",
+"layer": 0
+},
+{
+"name": "operator-progress",
+"toId": "184aa3733ec556908a2440dc1694bf10",
+"layer": 1
+},
+{
+"name": "random-tie-candidate",
+"toId": "213ca7567f085c9aa92053910f918d17",
+"layer": 2
+},
+{
+"name": "top-selection",
+"toId": "ac0962ef17115115a9a092fd9cf5793a",
+"layer": 1
+},
+{
+"name": "failed-check",
+"toId": "28bf45f5abc85acea0918bf8d6af1e46",
+"layer": 1
+},
+{
+"name": "failed-operators",
+"toId": "e52c2d2aa08d5a458cf64888d0229fbb",
+"layer": 1
+},
+{
+"name": "stuck",
+"toId": "e4600f0b2a8652eba0862b2c5a1bc728",
+"layer": 1
+},
+{
+"name": "random-path",
+"toId": "cae00584b86e52239952323ac2f9872c",
+"layer": 2
 }
 ]
 },
@@ -3306,6 +4137,11 @@
 "name": "world",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
 "layer": null
+},
+{
+"name": "external-top-state",
+"toId": "aeead0a5f3bc4045ad66c8786191635e",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -3367,6 +4203,46 @@
 {
 "name": "name",
 "toId": "b89a2a39cefa423484eb740935854dac",
+"layer": null
+},
+{
+"name": "count",
+"toId": "6a7a789b3b525ca2ac6d7c73046afb41",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": null
+},
+{
+"name": "stuck-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
 "layer": null
 }
 ],
@@ -3574,6 +4450,11 @@
 "name": "type",
 "toId": "db8179c1c2054b6eaf01d1b5da0580fc",
 "layer": null
+},
+{
+"name": "problem-space",
+"toId": "b85c758d99fd415faef4d8b3c55ea115",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -3706,7 +4587,22 @@
 {
 "name": "copied-from",
 "toId": "7b4ad2e45c504371bef6827cb83f64e1",
-"layer": 2
+"layer": 1
+},
+{
+"name": "desireds",
+"toId": "f109d07ddb4b580a9885c431c73915a4",
+"layer": 1
+},
+{
+"name": "desireds-copy",
+"toId": "6500f76e1976567b92674a53c45d0793",
+"layer": 1
+},
+{
+"name": "name",
+"toId": "08880d74b49e5cb1b91edb41114d40ee",
+"layer": 0
 }
 ],
 "type": "SOAR_ID"
@@ -3717,17 +4613,17 @@
 {
 "name": "executed-action",
 "toId": "26552f0cfc3a445b82e63d1203d9d4ba",
-"layer": 2
+"layer": 1
 },
 {
 "name": "failed-action",
 "toId": "26552f0cfc3a445b82e63d1203d9d4ba",
-"layer": 2
+"layer": 1
 },
 {
 "name": "learning-event",
 "toId": "bc66bebcf825425f87d95fe651bc9eb4",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -3802,32 +4698,32 @@
 {
 "name": "in",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 3
 },
 {
 "name": "objects",
 "toId": "89edf2f26c2f4b67b41c0ba34f3ee152",
-"layer": 2
+"layer": 3
 },
 {
 "name": "on",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 4
 },
 {
 "name": "above",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "anchored-world",
 "toId": "43861019cb3c54929fc400f6fe509668",
-"layer": 2
+"layer": 4
 },
 {
 "name": "class",
 "toId": "08e524dfcb2f58d58084b8886f306b41",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completed-task",
@@ -3837,12 +4733,12 @@
 {
 "name": "controlled-by",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "duplicate-of",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 1
 },
 {
 "name": "estimated-total-time",
@@ -3852,17 +4748,17 @@
 {
 "name": "future-event",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "holding-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 4
 },
 {
 "name": "info",
 "toId": "8244e15d972c5079a04fb809d215a226",
-"layer": 2
+"layer": 1
 },
 {
 "name": "past-operators",
@@ -3877,7 +4773,7 @@
 {
 "name": "real",
 "toId": "60fddee83061582fa592f028deccd1c4",
-"layer": 2
+"layer": 1
 },
 {
 "name": "room",
@@ -3887,7 +4783,7 @@
 {
 "name": "room-name",
 "toId": "3f535a89decd57f4b9f913211850bda3",
-"layer": 2
+"layer": 4
 },
 {
 "name": "scene-name",
@@ -3897,12 +4793,12 @@
 {
 "name": "self",
 "toId": "b42e5b5e4bf25b0abe812a238967d30d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "time",
 "toId": "2ed10852cb355460a12a4dc1bc43d921",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -3944,7 +4840,7 @@
 {
 "name": "action-handle",
 "toId": "de139df208794a1cac35b3d436601459",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument-count",
@@ -3964,7 +4860,7 @@
 {
 "name": "argument3",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument4",
@@ -3974,7 +4870,7 @@
 {
 "name": "current-evaluation-depth",
 "toId": "f0864b92e52941a1a2057bc2294be9b5",
-"layer": 1
+"layer": 2
 },
 {
 "name": "desireds",
@@ -3984,12 +4880,12 @@
 {
 "name": "effect-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "future-event-disruption",
 "toId": "99806a5c05cc429ea5f7d8b658d3434b",
-"layer": 2
+"layer": 1
 },
 {
 "name": "name",
@@ -4009,7 +4905,7 @@
 {
 "name": "super-desired",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "superstate",
@@ -4056,22 +4952,22 @@
 {
 "name": "agent-event",
 "toId": "8efcd5db0da74ddd987ddcaa6f2fb444",
-"layer": 2
+"layer": 1
 },
 {
 "name": "manipulate-time",
 "toId": "ce622319f5f641a6b524fce99a144d82",
-"layer": 2
+"layer": 1
 },
 {
 "name": "perform-action",
 "toId": "b09180aedaa741aead515b340765ef9e",
-"layer": 2
+"layer": 4
 },
 {
 "name": "report-test-result",
 "toId": "8f95f918f58646bda22219b7e9dfce9e",
-"layer": 2
+"layer": 1
 },
 {
 "name": "send-message",
@@ -4093,6 +4989,16 @@
 "name": "failed-grounding",
 "toId": "103fb50908b9472599e5c26db11533be",
 "layer": null
+},
+{
+"name": "object-handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": null
+},
+{
+"name": "object-handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -4103,12 +5009,12 @@
 {
 "name": "achieved",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "achieved-desireds",
 "toId": "7915777e500941e8be3adc69c1c5cbc8",
-"layer": 2
+"layer": 1
 },
 {
 "name": "achieved-desireds-count",
@@ -4118,7 +5024,7 @@
 {
 "name": "avoid-desired",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "better",
@@ -4128,7 +5034,7 @@
 {
 "name": "copied-from",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "desired",
@@ -4148,7 +5054,7 @@
 {
 "name": "failed-grounding-desired",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 3
 },
 {
 "name": "next-desireds",
@@ -4158,7 +5064,7 @@
 {
 "name": "object-state-desireds",
 "toId": "25b254d201ba4668a24d352166c10aca",
-"layer": 2
+"layer": 4
 },
 {
 "name": "preferred-desired",
@@ -4168,27 +5074,27 @@
 {
 "name": "preferred-indifferent",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "required-desired",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "super-preferred-desired",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "unachieved",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "unachieved-desireds",
 "toId": "b3e8c99c77444110951ea52ec8c32972",
-"layer": 2
+"layer": 1
 },
 {
 "name": "unachieved-desireds-count",
@@ -4198,67 +5104,67 @@
 {
 "name": "achieved-at-least",
 "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "unachieved-at-least",
 "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "world-context",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
-"layer": 2
+"layer": 1
 },
 {
 "name": "equal",
 "toId": "9a6bf44c95a250eb865f66b85685d72f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "info",
 "toId": "fc797e7d923950959249e79736e5f566",
-"layer": 1
+"layer": 3
 },
 {
 "name": "object",
 "toId": "e3e49702fbdd5cfa925a29bd81d53120",
-"layer": 1
+"layer": 2
 },
 {
 "name": "best",
 "toId": "acb058e65de3588ea3fa91764eb82201",
-"layer": 1
+"layer": 2
 },
 {
 "name": "count",
 "toId": "1f2c500130515719a195499965c1ed49",
-"layer": 1
+"layer": 2
 },
 {
 "name": "above",
 "toId": "d0de8ea9636955839218162dc1397bd9",
-"layer": 1
+"layer": 2
 },
 {
 "name": "in",
 "toId": "d0de8ea9636955839218162dc1397bd9",
-"layer": 1
+"layer": 4
 },
 {
 "name": "on",
 "toId": "d0de8ea9636955839218162dc1397bd9",
-"layer": 1
+"layer": 4
 },
 {
 "name": "under",
 "toId": "d0de8ea9636955839218162dc1397bd9",
-"layer": 1
+"layer": 2
 },
 {
 "name": "desireds-list",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 4
+"layer": 1
 },
 {
 "name": "illegal-desired",
@@ -4273,7 +5179,7 @@
 {
 "name": "action-handle",
 "toId": "1aa0099bd4105a5c9ce29edee35659df",
-"layer": 2
+"layer": 1
 },
 {
 "name": "clean-counters",
@@ -4293,7 +5199,7 @@
 {
 "name": "controlled-by",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "dirty-dishes-in-dishwasher",
@@ -4313,12 +5219,12 @@
 {
 "name": "disjunction",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "executed-action",
 "toId": "85e90471d0d85c4aaa15e6a3112e14c3",
-"layer": 2
+"layer": 1
 },
 {
 "name": "explore-in-receptacle-handle",
@@ -4343,7 +5249,7 @@
 {
 "name": "holding-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 1
+"layer": 2
 },
 {
 "name": "imagined",
@@ -4353,7 +5259,7 @@
 {
 "name": "learn",
 "toId": "1810f43aae37507684059a373f922833",
-"layer": 2
+"layer": 1
 },
 {
 "name": "run-time-grounding",
@@ -4363,12 +5269,12 @@
 {
 "name": "selection-value",
 "toId": "e640ac5bd47a5331b637266071980a3a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "self",
 "toId": "b42e5b5e4bf25b0abe812a238967d30d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "stored",
@@ -4378,11 +5284,31 @@
 {
 "name": "task",
 "toId": "3080914bf03c5880ba7e9c3e4da6ba91",
-"layer": 2
+"layer": 1
 },
 {
 "name": "visited-all-objects",
 "toId": "9ee668c93e49571e820d6e1017f38c37",
+"layer": 4
+},
+{
+"name": "loop-start",
+"toId": "e2a05141ebe95f5d8665efc497545a8f",
+"layer": 1
+},
+{
+"name": "pass",
+"toId": "b9400cc21ddd58acabe7e5980f5df7b3",
+"layer": 1
+},
+{
+"name": "phase-copy",
+"toId": "c2089395cc7a58e69ef8e85f4097f6ef",
+"layer": 1
+},
+{
+"name": "close-doors-desired-added",
+"toId": "2bbdeaead36953fb83c793ca41dae4c7",
 "layer": 4
 }
 ],
@@ -4499,6 +5425,86 @@
 "name": "name",
 "toId": "7ff2209f318e4cdfb9d8746f9325a3b2",
 "layer": null
+},
+{
+"name": "failed-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "4002d51844d8545c98c4ab02b42e487b",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": null
+},
+{
+"name": "task-operator",
+"toId": "4b61015f4756543181907157c0797c1b",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": null
+},
+{
+"name": "completed-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -4518,7 +5524,7 @@
 {
 "name": "output-link",
 "toId": "604b83d46dda4f61b33df25b1352cb9a",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -4554,6 +5560,8 @@
 },
 {
 "choices": [
+"fail-subgoal",
+"implementation-completed",
 "x"
 ],
 "id": "6614ca5537d84be98bda15be0cd67d23",
@@ -4835,6 +5843,26 @@
 "name": "world",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
 "layer": null
+},
+{
+"name": "cost-exceeded",
+"toId": "0ba7c5f5c7d958dc83c6b359adb557fc",
+"layer": null
+},
+{
+"name": "cost-within-cap",
+"toId": "db9dfa0ef5e958ac95459561e206aaf0",
+"layer": null
+},
+{
+"name": "internal-actions",
+"toId": "65481373e66d41528eaa296ad7d7c82a",
+"layer": null
+},
+{
+"name": "state-value",
+"toId": "142d320b6ce951d7ac1df1d1b44e6071",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -4845,7 +5873,7 @@
 {
 "name": "desired-orderings",
 "toId": "c784fb279f50475e94951b17fa66ec07",
-"layer": 2
+"layer": 1
 },
 {
 "name": "transformations",
@@ -4891,13 +5919,74 @@
 "name": "move-time",
 "toId": "a67fc66fba615956a0f4f64430a65a79",
 "layer": 4
+},
+{
+"name": "dishwasher-time",
+"toId": "09df2e3a06dc54769211f440249e0ed8",
+"layer": 4
+},
+{
+"name": "background-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "background-class",
+"toId": "b007ced8b2cd50aa9376513a02b6d9ac",
+"layer": 4
+},
+{
+"name": "background-class",
+"toId": "4fd40f3dcf5e5e7d9c19e5b605a74659",
+"layer": 4
+},
+{
+"name": "surface-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "unexplored-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "unexplored-class",
+"toId": "b007ced8b2cd50aa9376513a02b6d9ac",
+"layer": 4
+},
+{
+"name": "unexplored-class",
+"toId": "554c0b7e70cf5bf399b7cc4ddc85d6d6",
+"layer": 4
+},
+{
+"name": "unexplored-class",
+"toId": "4fd40f3dcf5e5e7d9c19e5b605a74659",
+"layer": 4
+},
+{
+"name": "break-transformations",
+"toId": "edd34ba28f7757d996f40718ed825313",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
 },
 {
 "id": "74960f2e9b5c434b8dbfaa0f43762ca1",
-"outEdges": [],
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": null
+},
+{
+"name": "object-handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": null
+}
+],
 "type": "SOAR_ID"
 },
 {
@@ -4919,17 +6008,17 @@
 {
 "name": "pending-changes",
 "toId": "0922bb99edef40e0ad625771a8ae7c8a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "top-segment",
 "toId": "122a72eee4654993914336d6f327dff3",
-"layer": 2
+"layer": 1
 },
 {
 "name": "top-segment",
 "toId": "074e5e39711855388e0e09a83006b91b",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -4953,7 +6042,7 @@
 {
 "name": "action-event",
 "toId": "fd324de4568a475ba027af2c5c44004a",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -4998,16 +6087,21 @@
 {
 "name": "copied-from",
 "toId": "172307a77df241dbbffd7e680fd1cbd0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "evaluation",
 "toId": "18bc0c9b690c4ad5b4838ed528bb4ef6",
-"layer": 2
+"layer": 1
 },
 {
 "name": "super-operator",
 "toId": "4b2273dc8b114a9dbadc80bf4a160213",
+"layer": 1
+},
+{
+"name": "desireds",
+"toId": "2fc23d9cde3d58ebb5237e51389cdb78",
 "layer": 2
 }
 ],
@@ -5020,6 +6114,7 @@
 {
 "choices": [
 "false",
+"find-object",
 "true"
 ],
 "id": "7cae77c15b57415795c633a9b549ff88",
@@ -5053,7 +6148,9 @@
 },
 {
 "choices": [
-"failure"
+"fail-subgoal",
+"failure",
+"implementation-completed"
 ],
 "id": "7ff2209f318e4cdfb9d8746f9325a3b2",
 "type": "ENUMERATION"
@@ -5064,7 +6161,7 @@
 {
 "name": "ms",
 "toId": "2c838b002ace414b9f2f45f4fb38f78c",
-"layer": 2
+"layer": 1
 },
 {
 "comment": "External time",
@@ -5226,6 +6323,21 @@
 "name": "world",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
 "layer": null
+},
+{
+"name": "flags",
+"toId": "043849fd211c4ad7b436d77243f8edb1",
+"layer": null
+},
+{
+"name": "stuck-candidate",
+"toId": "e597d2ceac69518b85f25ee75f38ffcd",
+"layer": null
+},
+{
+"name": "stuck-count",
+"toId": "9028408bbf59567f835474f2b5bebc19",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -5244,12 +6356,22 @@
 {
 "name": "failure",
 "toId": "dd5b16d940764751b251b0ab33aa1b94",
-"layer": 2
+"layer": 0
 },
 {
 "name": "success",
 "toId": "48d278f5288743b8ad297ec0a4ed6b03",
-"layer": 2
+"layer": 0
+},
+{
+"name": "bad-cmd",
+"toId": "6cf2455781685f7097fa0f26962f3fcd",
+"layer": 0
+},
+{
+"name": "retrieved",
+"toId": "73529101dea7513da6b7a77bcbf8b074",
+"layer": 0
 }
 ],
 "type": "SOAR_ID"
@@ -5260,42 +6382,42 @@
 {
 "name": "action-time",
 "toId": "aff0821322f24180bc42cd7414b81d2e",
-"layer": 4
+"layer": 3
 },
 {
 "name": "argument1",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 1
+"layer": 3
 },
 {
 "name": "name",
 "toId": "65bd58481a044c4f968a4382ebe223e6",
-"layer": 1
+"layer": 3
 },
 {
 "name": "name",
 "toId": "fa99409b16ed4b5b8f9fe04e76dc25ce",
-"layer": 1
+"layer": 3
 },
 {
 "name": "pre-conditions-satisfied",
 "toId": "d005c774b59c48b0858620b4223003d0",
-"layer": 1
+"layer": 3
 },
 {
 "name": "task-operator",
 "toId": "7cae77c15b57415795c633a9b549ff88",
-"layer": 1
+"layer": 3
 },
 {
 "name": "action-handle",
 "toId": "9f96bf0af58e5fec8ed96d68c7f33c5a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument2",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "desired-object",
@@ -5305,12 +6427,12 @@
 {
 "name": "desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 1
+"layer": 4
 },
 {
 "name": "duplicate-of",
 "toId": "8437677ae92b4f069ac0ac82c5821213",
-"layer": 1
+"layer": 2
 },
 {
 "name": "expected-distance",
@@ -5320,17 +6442,17 @@
 {
 "name": "future-event",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "in",
 "toId": "bee237ebc546516cb777d1fe9a683409",
-"layer": 1
+"layer": 2
 },
 {
 "name": "on",
 "toId": "40d2ba25e860511097141b61ccf8bba4",
-"layer": 1
+"layer": 2
 },
 {
 "name": "world-object",
@@ -5350,22 +6472,32 @@
 {
 "name": "query",
 "toId": "6d53de88f5ee4fa3a8f5990d5daba19b",
-"layer": 3
+"layer": 0
 },
 {
 "name": "retrieve",
 "toId": "01d8326181514fada460e74e4829e818",
-"layer": 3
+"layer": 0
 },
 {
 "name": "store",
 "toId": "2b8b28e0527e428ab22de936f89a87b3",
-"layer": 2
+"layer": 0
 },
 {
 "name": "neg-query",
 "toId": "6cbdb5acb0be573694abed2aa00d5731",
 "layer": 4
+},
+{
+"name": "prohibit",
+"toId": "3f4464ea076f5d53a59616964e0b426e",
+"layer": 0
+},
+{
+"name": "store-new",
+"toId": "103a466c0c1957d48f0ced94ce652483",
+"layer": 0
 }
 ],
 "type": "SOAR_ID"
@@ -5407,6 +6539,91 @@
 "name": "object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
 "layer": 1
+},
+{
+"name": "bread",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "cabinet",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "coffeemachine",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "countertop",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "dishwasher",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "drawer",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "egg",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "eggcracked",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "faucet",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "garbagecan",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "knife",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "microwave",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "pan",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "plate",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "sinkbasin",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "surface",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "toaster",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -5454,12 +6671,12 @@
 {
 "name": "name",
 "toId": "fd75b4225b0c460581266a25605050f7",
-"layer": 2
+"layer": 1
 },
 {
 "name": "status",
 "toId": "d35ead04b86d419791a7d0fc6f314410",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -5489,7 +6706,7 @@
 {
 "name": "result",
 "toId": "d901e00f30ca46328ce31ae326f04590",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -5543,7 +6760,7 @@
 {
 "name": "sentence",
 "toId": "e8206038d71a46f2bc3b01da57d35010",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -5794,7 +7011,7 @@
 {
 "name": "attends",
 "toId": "6bc65dff6f044cc18ddc1fee37a3c72d",
-"layer": 2
+"layer": 3
 },
 {
 "name": "attribute",
@@ -5819,12 +7036,12 @@
 {
 "name": "duplicate-look-ahead-operator",
 "toId": "8437677ae92b4f069ac0ac82c5821213",
-"layer": 1
+"layer": 3
 },
 {
 "name": "environment",
 "toId": "457705a254504e47b981bf299d5e5e5f",
-"layer": 2
+"layer": 1
 },
 {
 "name": "epmem",
@@ -5834,17 +7051,17 @@
 {
 "name": "events",
 "toId": "5a1a7a24b18b41b9855b02333629c13c",
-"layer": 2
+"layer": 1
 },
 {
 "name": "external-top-state",
 "toId": "aeead0a5f3bc4045ad66c8786191635e",
-"layer": 2
+"layer": 1
 },
 {
 "name": "failure",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "flags",
@@ -5854,7 +7071,7 @@
 {
 "name": "interaction-stack",
 "toId": "7544093db9bb4a8a91457efc454a09c8",
-"layer": 2
+"layer": 1
 },
 {
 "name": "internal-actions",
@@ -5919,7 +7136,7 @@
 {
 "name": "real",
 "toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
-"layer": 1
+"layer": 0
 },
 {
 "name": "required-success",
@@ -5929,22 +7146,22 @@
 {
 "name": "reward-link",
 "toId": "f52ac73d976b4350b1e32339cfe7b64a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "scene",
 "toId": "5d147752c9364d9b88cfe26021f46afa",
-"layer": 2
+"layer": 3
 },
 {
 "name": "smem",
 "toId": "1b35f8af0b234c3fb806d6c6c29b49db",
-"layer": 2
+"layer": 0
 },
 {
 "name": "smem-storage-structure",
 "toId": "c4472f25ba0845b7ae58d79997fd07cf",
-"layer": 2
+"layer": 3
 },
 {
 "name": "success",
@@ -5959,7 +7176,7 @@
 {
 "name": "super-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "superstate",
@@ -5999,17 +7216,17 @@
 {
 "name": "duplicate-of",
 "toId": "aeead0a5f3bc4045ad66c8786191635e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "evaluation",
 "toId": "4be28fb0a8615d99b1ed48b4d8d45f00",
-"layer": 1
+"layer": 2
 },
 {
 "name": "exhaustion-failure",
 "toId": "047c3a2ed5a1535cb07eeb48a4241637",
-"layer": 1
+"layer": 2
 },
 {
 "name": "impasse",
@@ -6019,37 +7236,37 @@
 {
 "name": "look-ahead-operator",
 "toId": "4002d51844d8545c98c4ab02b42e487b",
-"layer": 1
+"layer": 3
 },
 {
 "name": "minimum-numeric-value",
 "toId": "9da9b1798dfe53b48f76566d124af15e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "prohibit-failure",
 "toId": "047c3a2ed5a1535cb07eeb48a4241637",
-"layer": 1
+"layer": 2
 },
 {
 "name": "selection-superstate",
 "toId": "aeead0a5f3bc4045ad66c8786191635e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "tried-tied-operator",
 "toId": "c66b869dce9c5c87842bd2db2956df2d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "verbose",
 "toId": "2e9714c8d4535781aa65b7d6449a986f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "current-evaluation-depth",
 "toId": "357d21e765b75d598dcf4229c82b283f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "copy-destination",
@@ -6069,7 +7286,7 @@
 {
 "name": "effect-desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 3
 },
 {
 "name": "explore-structure",
@@ -6079,12 +7296,12 @@
 {
 "name": "initial-in-relations",
 "toId": "24dba4e9d2575d0ab6f60ed5fd83aa77",
-"layer": 2
+"layer": 4
 },
 {
 "name": "numeric-value",
 "toId": "a7c0a890a4c955188da6a34ccc68598f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "perception-monitor",
@@ -6120,12 +7337,12 @@
 {
 "name": "smem-query",
 "toId": "454fc576c0e65bd6a5f22bc5eb112d98",
-"layer": 4
+"layer": 0
 },
 {
 "name": "super-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 2
+"layer": 4
 },
 {
 "name": "svs",
@@ -6140,47 +7357,252 @@
 {
 "name": "cost-cap",
 "toId": "06c93cfb6e625f5db8e48d2d05df9f8a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "aspiration-level",
 "toId": "c031bde928025c24823d136126a12a38",
-"layer": 1
+"layer": 2
 },
 {
 "name": "progress-score",
 "toId": "63f52ae80d815f06962c4b0c01843f4d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "root-progress-score",
 "toId": "e45f02ed4fbc55ff9608d353c2a3f517",
-"layer": 1
+"layer": 2
 },
 {
 "name": "cost-exceeded",
 "toId": "0ba7c5f5c7d958dc83c6b359adb557fc",
-"layer": 1
+"layer": 2
 },
 {
 "name": "cost-within-cap",
 "toId": "db9dfa0ef5e958ac95459561e206aaf0",
-"layer": 1
+"layer": 2
 },
 {
 "name": "cost-bound-path",
 "toId": "08b28fe50e0a53a89455cdf84c3cdac9",
-"layer": 1
+"layer": 2
 },
 {
 "name": "start-depth",
 "toId": "6445592ed6b55c9781e0c66d62aea976",
-"layer": 1
+"layer": 2
 },
 {
 "name": "flag-override",
 "toId": "80318bbb4e2654458bb18520a764b655",
 "layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "290665eb75385412aa7ce1eda6dc1a17",
+"layer": 1
+},
+{
+"name": "completed-operator",
+"toId": "d080044b25ff514cbdb4adc5e8fb81e4",
+"layer": 1
+},
+{
+"name": "deep-copy-world",
+"toId": "10e4a32d4a465f11ab60b5d15738d0ae",
+"layer": 1
+},
+{
+"name": "depth-exceeded",
+"toId": "b25760fe02de50119b08a6329ba8df7f",
+"layer": 1
+},
+{
+"name": "environment-output-map",
+"toId": "553d247ff9fe5b199af90e23122c428e",
+"layer": 1
+},
+{
+"name": "grounding-paired-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 3
+},
+{
+"name": "grounding-paired-class",
+"toId": "b007ced8b2cd50aa9376513a02b6d9ac",
+"layer": 3
+},
+{
+"name": "grounding-task-placeholder-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 3
+},
+{
+"name": "item",
+"toId": "efb4f6748f1752e8b3b87bbe28bb3213",
+"layer": 0
+},
+{
+"name": "item",
+"toId": "8c8403bfaacf59798b359c17a141ace4",
+"layer": 0
+},
+{
+"name": "monotonic-candidate",
+"toId": "84f812a9d93e51e9b7ec9f250de65945",
+"layer": 1
+},
+{
+"name": "operator-progress",
+"toId": "184aa3733ec556908a2440dc1694bf10",
+"layer": 1
+},
+{
+"name": "operator-progress",
+"toId": "535860d5abcf5cda86621e164e117213",
+"layer": 1
+},
+{
+"name": "output-map",
+"toId": "0e87e177083659c483c6167d8daf0ec8",
+"layer": 1
+},
+{
+"name": "random-continuation",
+"toId": "f7507d5abc0057edbb04944ffebf18fc",
+"layer": 2
+},
+{
+"name": "random-tie-candidate",
+"toId": "213ca7567f085c9aa92053910f918d17",
+"layer": 2
+},
+{
+"name": "random-tie-candidate",
+"toId": "1110ec443379511797d8faa52a1a5a4d",
+"layer": 2
+},
+{
+"name": "repeat-count",
+"toId": "e85d4de93b665f3684f2628e86aad37d",
+"layer": 1
+},
+{
+"name": "smem-retrieve",
+"toId": "f4d24c97cf8a50b9a98da80d2e95604c",
+"layer": 0
+},
+{
+"name": "smem-store",
+"toId": "cd4de09e389a57ce9574d46152bef4b2",
+"layer": 0
+},
+{
+"name": "termination-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "top-selection",
+"toId": "ac0962ef17115115a9a092fd9cf5793a",
+"layer": 1
+},
+{
+"name": "failed-check",
+"toId": "28bf45f5abc85acea0918bf8d6af1e46",
+"layer": 1
+},
+{
+"name": "failed-check",
+"toId": "d6e840a5cad55916ac72e3880d27ba4f",
+"layer": 1
+},
+{
+"name": "failed-operators",
+"toId": "f8efc4102e105de5b6798862d910d59e",
+"layer": 1
+},
+{
+"name": "failed-operators",
+"toId": "e52c2d2aa08d5a458cf64888d0229fbb",
+"layer": 1
+},
+{
+"name": "stuck",
+"toId": "e4600f0b2a8652eba0862b2c5a1bc728",
+"layer": 1
+},
+{
+"name": "stuck",
+"toId": "4a1f7ad9aa3157eb927783679568541a",
+"layer": 1
+},
+{
+"name": "stuck-candidate",
+"toId": "e597d2ceac69518b85f25ee75f38ffcd",
+"layer": 1
+},
+{
+"name": "stuck-count",
+"toId": "9028408bbf59567f835474f2b5bebc19",
+"layer": 1
+},
+{
+"name": "failed-subgoal-operator",
+"toId": "4002d51844d8545c98c4ab02b42e487b",
+"layer": 2
+},
+{
+"name": "random-path",
+"toId": "4eb156344beb51b98bde65939e02859c",
+"layer": 2
+},
+{
+"name": "random-path",
+"toId": "cae00584b86e52239952323ac2f9872c",
+"layer": 2
+},
+{
+"name": "desired-handle",
+"toId": "f37ed45bd4c056c0bca8de990c2f7c70",
+"layer": 1
+},
+{
+"name": "no-evaluation",
+"toId": "ae3f63cf9e11500eb1ff349b5d821f62",
+"layer": 3
+},
+{
+"name": "epmem-anchor-cue",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "epmem-anchor-cue",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 4
+},
+{
+"name": "epmem-anchor-cue",
+"toId": "c09feb3b702b540c925afa2ff65f9505",
+"layer": 4
+},
+{
+"name": "memory-query-issued",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "memory-query-issued",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 4
+},
+{
+"name": "transformed-source-known",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -6203,27 +7625,27 @@
 {
 "name": "argument1",
 "toId": "fbe6368b826e45219ca414422c4a9d84",
-"layer": 2
+"layer": 4
 },
 {
 "name": "argument2",
 "toId": "fbe6368b826e45219ca414422c4a9d84",
-"layer": 2
+"layer": 4
 },
 {
 "name": "error-info",
 "toId": "409f3b880c214d40aaf6cc8843c12139",
-"layer": 2
+"layer": 4
 },
 {
 "name": "name",
 "toId": "731fc20a6f1a40c9a3acc30933301b20",
-"layer": 2
+"layer": 4
 },
 {
 "name": "status",
 "toId": "d815eb58bf21445bac2a71e53ac0bbdf",
-"layer": 2
+"layer": 4
 },
 {
 "name": "approach",
@@ -6259,12 +7681,12 @@
 {
 "name": "ms",
 "toId": "44b1b2a915c05bfdaadf20240df76027",
-"layer": 2
+"layer": 1
 },
 {
 "name": "object",
 "toId": "0750f1980a005feeaba20589e0ed2636",
-"layer": 2
+"layer": 4
 },
 {
 "name": "openness",
@@ -6371,12 +7793,12 @@
 {
 "name": "agent-world",
 "toId": "71880bbb69ae4b4b8c4969f9a29dfe24",
-"layer": 2
+"layer": 1
 },
 {
 "name": "internal-actions",
 "toId": "65481373e66d41528eaa296ad7d7c82a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "name",
@@ -6386,12 +7808,12 @@
 {
 "name": "dont-copy-object-atttribute",
 "toId": "54e8bae3fc25504ab8b53310f0084849",
-"layer": 1
+"layer": 2
 },
 {
 "name": "default-desired-copy",
 "toId": "914e8eeaf9bd5b599fda052ad4d28092",
-"layer": 1
+"layer": 4
 },
 {
 "name": "default-operator-copy",
@@ -6401,7 +7823,7 @@
 {
 "name": "default-state-copy",
 "toId": "2c1a46efc1a3587cb3c67d62a7660153",
-"layer": 1
+"layer": 4
 },
 {
 "name": "dont-copy",
@@ -6411,12 +7833,12 @@
 {
 "name": "dont-copy-object-attribute",
 "toId": "359d109301a85f899a2a59b4d2a3ce92",
-"layer": 1
+"layer": 4
 },
 {
 "name": "no-local-negations",
 "toId": "a4b4eae3bda458fc80914243cc9fa6ef",
-"layer": 1
+"layer": 2
 },
 {
 "name": "one-level-attributes",
@@ -6426,12 +7848,37 @@
 {
 "name": "store",
 "toId": "47f41b1aa4ab5610a0f1d7d4ed3dcc03",
-"layer": 2
+"layer": 1
 },
 {
 "name": "two-level-attributes",
 "toId": "9add4e42b3a651748a284ed36d90798f",
 "layer": 4
+},
+{
+"name": "desired-holding-object",
+"toId": "be9a0d0bc4885ece9885ff5d129f25a7",
+"layer": 1
+},
+{
+"name": "desired-property-achieved",
+"toId": "96a34b3e265d5fd5ae92d035d88f380c",
+"layer": 1
+},
+{
+"name": "desired-property-unachieved",
+"toId": "5bb6ef06dbaf5737a7e9c937d8855939",
+"layer": 1
+},
+{
+"name": "desired-relation",
+"toId": "27141ff79e015381bed6307dc425d7b3",
+"layer": 1
+},
+{
+"name": "grounding-relation",
+"toId": "3dab05e44f845e1c9be38d2c1def35a0",
+"layer": 3
 }
 ],
 "type": "SOAR_ID"
@@ -6457,32 +7904,32 @@
 {
 "name": "action-handle",
 "toId": "89800b3f00b442209594dad8ec229f00",
-"layer": 2
+"layer": 1
 },
 {
 "name": "task",
 "toId": "078ea1aeb372414ea34504bfba70c4e9",
-"layer": 2
+"layer": 1
 },
 {
 "name": "type",
 "toId": "10693b850558466887f65e7a37386061",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument-count",
 "toId": "c2c1b73af06858b7adad16c9d64e5285",
-"layer": 2
+"layer": 4
 },
 {
 "name": "argument1",
 "toId": "348bfaa8af9e5b3db87542e54330642d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "argument2",
 "toId": "21bfe37518705e47b51e57c67f8cd829",
-"layer": 2
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -6584,6 +8031,91 @@
 "name": "type",
 "toId": "92b86549d4de4785b2ea728f27a40142",
 "layer": null
+},
+{
+"name": "repeat-count",
+"toId": "e85d4de93b665f3684f2628e86aad37d",
+"layer": null
+},
+{
+"name": "termination-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "external-top-state",
+"toId": "aeead0a5f3bc4045ad66c8786191635e",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": null
+},
+{
+"name": "failed-subgoal-operator",
+"toId": "4002d51844d8545c98c4ab02b42e487b",
+"layer": null
+},
+{
+"name": "random-continuation",
+"toId": "f7507d5abc0057edbb04944ffebf18fc",
+"layer": null
+},
+{
+"name": "real",
+"toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "4eb156344beb51b98bde65939e02859c",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "cae00584b86e52239952323ac2f9872c",
+"layer": null
+},
+{
+"name": "required-success",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "success",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
 }
 ],
 "type": "SOAR_ID"
@@ -6605,17 +8137,17 @@
 {
 "name": "object-property",
 "toId": "30b172726e7b429685280ed43f91f159",
-"layer": 2
+"layer": 1
 },
 {
 "name": "relation",
 "toId": "e5b2e27f8115460581099e2bf4e9d12a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "value",
 "toId": "26fb9e33d6e044eba36f2a89443f1be4",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -6650,12 +8182,12 @@
 {
 "name": "pose",
 "toId": "f4f0a7b343544aef9a337fcf77e5cf98",
-"layer": 1
+"layer": 4
 },
 {
 "name": "mobile",
 "toId": "f8670aa1d92656c599842932da01152a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "arm",
@@ -6670,7 +8202,7 @@
 {
 "name": "name",
 "toId": "4c04c2fe9db453189424052bd2874341",
-"layer": 1
+"layer": 2
 },
 {
 "name": "stopped",
@@ -6715,7 +8247,7 @@
 {
 "name": "value",
 "toId": "02dc0fe5791a46f4a324f5ebb00fe8b8",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -6757,7 +8289,7 @@
 {
 "name": "initial-in-relations",
 "toId": "ebf5ce92d1ee496eac6c3d08b6f763b7",
-"layer": 2
+"layer": 3
 },
 {
 "name": "thor-soar-classes",
@@ -6849,67 +8381,67 @@
 {
 "name": "above",
 "toId": "253eef9e5f7d5ca19a338969baaa79d3",
-"layer": 1
+"layer": 2
 },
 {
 "name": "anchored-world",
 "toId": "8f001c7ec8d844fb82c815d536674ebf",
-"layer": 1
+"layer": 2
 },
 {
 "name": "controlled-by",
 "toId": "253eef9e5f7d5ca19a338969baaa79d3",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
-"layer": 1
+"layer": 2
 },
 {
 "name": "future-event",
 "toId": "1cc7efe9b19847ea880a30e8f83b3c52",
-"layer": 1
+"layer": 2
 },
 {
 "name": "holding-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 1
+"layer": 2
 },
 {
 "name": "in",
 "toId": "253eef9e5f7d5ca19a338969baaa79d3",
-"layer": 1
+"layer": 2
 },
 {
 "name": "objects",
 "toId": "89edf2f26c2f4b67b41c0ba34f3ee152",
-"layer": 1
+"layer": 2
 },
 {
 "name": "on",
 "toId": "253eef9e5f7d5ca19a338969baaa79d3",
-"layer": 1
+"layer": 2
 },
 {
 "name": "room-name",
 "toId": "6c0964cd246f52bcb1e347e4fe3d20ea",
-"layer": 1
+"layer": 2
 },
 {
 "name": "self",
 "toId": "34d6768d4b82467a99fecc85d4277b64",
-"layer": 1
+"layer": 2
 },
 {
 "name": "task-attributes",
 "toId": "87338d0627035803ad6b5a7b28472e76",
-"layer": 1
+"layer": 2
 },
 {
 "name": "class",
 "toId": "08e524dfcb2f58d58084b8886f306b41",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completed-task",
@@ -6924,7 +8456,7 @@
 {
 "name": "info",
 "toId": "8244e15d972c5079a04fb809d215a226",
-"layer": 1
+"layer": 2
 },
 {
 "name": "past-operators",
@@ -6939,7 +8471,7 @@
 {
 "name": "real",
 "toId": "60fddee83061582fa592f028deccd1c4",
-"layer": 1
+"layer": 2
 },
 {
 "name": "room",
@@ -6954,6 +8486,16 @@
 {
 "name": "time",
 "toId": "2ed10852cb355460a12a4dc1bc43d921",
+"layer": 2
+},
+{
+"name": "look-ahead-steps",
+"toId": "c68c314b73f45a978bb338064598415f",
+"layer": 2
+},
+{
+"name": "stamp",
+"toId": "637e3db74ddd5b64b8157a9496571c45",
 "layer": 2
 }
 ],
@@ -6972,7 +8514,7 @@
 {
 "name": "desired-ordering",
 "toId": "bcf293de5e164ef981b95a0748aaf135",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -7364,12 +8906,12 @@
 {
 "name": "command",
 "toId": "1981ea09ea68455682acb7f1bbfd9adc",
-"layer": 2
+"layer": 1
 },
 {
 "name": "ms",
 "toId": "01ff3313b10f4261ae165385791ff741",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -7665,32 +9207,32 @@
 {
 "name": "language",
 "toId": "94aec36206bc49378c1ba98b27dec8af",
-"layer": 2
+"layer": 1
 },
 {
 "name": "objects",
 "toId": "89edf2f26c2f4b67b41c0ba34f3ee152",
-"layer": 1
+"layer": 4
 },
 {
 "name": "self",
 "toId": "c023fb23cb7e4376a8e59fd0ed6d27a9",
-"layer": 1
+"layer": 4
 },
 {
 "name": "time",
 "toId": "805a728ddc9d42a29df2b403c8eaf377",
-"layer": 2
+"layer": 1
 },
 {
 "name": "agent-mode",
 "toId": "2308a365857e5e6684dabd09573e273b",
-"layer": 2
+"layer": 4
 },
 {
 "name": "room-name",
 "toId": "aa331dde6b7e573db306dc4dab91b5b5",
-"layer": 1
+"layer": 4
 },
 {
 "name": "scene-name",
@@ -7700,6 +9242,16 @@
 {
 "name": "task-name",
 "toId": "33c1b81f716e53a09a36d924ee1fbb47",
+"layer": 4
+},
+{
+"name": "view-frustum",
+"toId": "82af3ba57c49439d90775b736ca901a7",
+"layer": 4
+},
+{
+"name": "view-frustum",
+"toId": "d12cc0f416e35e84ba6d7ac7c0637c5a",
 "layer": 4
 }
 ],
@@ -7782,7 +9334,7 @@
 {
 "name": "complete-sentence",
 "toId": "24a9ffcbd45a473aab7849d7111d6acb",
-"layer": 2
+"layer": 1
 },
 {
 "name": "next",
@@ -7887,7 +9439,7 @@
 {
 "name": "in",
 "toId": "2edc859a532c46bb8153c84964d607da",
-"layer": 2
+"layer": 3
 }
 ],
 "type": "SOAR_ID"
@@ -8078,7 +9630,7 @@
 {
 "name": "reward",
 "toId": "c27ecf1499b34b40a4b30fc6885149e3",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -8236,12 +9788,12 @@
 {
 "name": "class",
 "toId": "74f8da41be874a8e94362bafed9d3d91",
-"layer": 2
+"layer": 1
 },
 {
 "name": "object-handle",
 "toId": "5c0e0431580c4c63b9c72bd77d3e8b7a",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -8278,12 +9830,12 @@
 {
 "name": "desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "type",
 "toId": "72aa8c2133b545aaac20e4a836791dbc",
-"layer": 2
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -8326,6 +9878,16 @@
 "name": "retrieved",
 "toId": "aeead0a5f3bc4045ad66c8786191635e",
 "layer": 4
+},
+{
+"name": "failure",
+"toId": "42680d5999f95823865bd6b19ad19e83",
+"layer": 4
+},
+{
+"name": "success",
+"toId": "42680d5999f95823865bd6b19ad19e83",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -8341,7 +9903,12 @@
 {
 "name": "symbolic-value",
 "toId": "045f365db8a056818729384a635cf0df",
-"layer": 1
+"layer": 2
+},
+{
+"name": "lower-bound",
+"toId": "9a04e9028a2b54e0811459114491793a",
+"layer": 2
 }
 ]
 },
@@ -8361,32 +9928,307 @@
 {
 "name": "achieved",
 "toId": "1f7559c655695ad9bb3b32cf9a3d848b",
-"layer": 2
+"layer": 1
 },
 {
 "name": "better",
 "toId": "99cf2efcc5075c208f06107a831f6e1b",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "047c3a2ed5a1535cb07eeb48a4241637",
-"layer": 1
+"layer": 2
 },
 {
 "name": "equal",
 "toId": "9a6bf44c95a250eb865f66b85685d72f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "info",
 "toId": "fc797e7d923950959249e79736e5f566",
-"layer": 1
+"layer": 2
 },
 {
 "name": "object",
 "toId": "e3e49702fbdd5cfa925a29bd81d53120",
+"layer": 2
+},
+{
+"name": "achieved-desireds",
+"toId": "7915777e500941e8be3adc69c1c5cbc8",
 "layer": 1
+},
+{
+"name": "achieved-desireds-count",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 2
+},
+{
+"name": "avoid-desired",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "copied-from",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 2
+},
+{
+"name": "desired-count",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 2
+},
+{
+"name": "failed-grounding-desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "next-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 2
+},
+{
+"name": "object-state-desireds",
+"toId": "25b254d201ba4668a24d352166c10aca",
+"layer": 1
+},
+{
+"name": "preferred-desired",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 2
+},
+{
+"name": "preferred-indifferent",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "required-desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "super-preferred-desired",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "unachieved",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "unachieved-desireds",
+"toId": "b3e8c99c77444110951ea52ec8c32972",
+"layer": 1
+},
+{
+"name": "unachieved-desireds-count",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 2
+},
+{
+"name": "achieved-at-least",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 1
+},
+{
+"name": "unachieved-at-least",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 1
+},
+{
+"name": "world-context",
+"toId": "38eff57613884d79a4ab341f3ee4cd12",
+"layer": 1
+},
+{
+"name": "best",
+"toId": "acb058e65de3588ea3fa91764eb82201",
+"layer": 2
+},
+{
+"name": "count",
+"toId": "1f2c500130515719a195499965c1ed49",
+"layer": 2
+},
+{
+"name": "above",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "in",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "on",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "under",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "desireds-list",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 4
+},
+{
+"name": "illegal-desired",
+"toId": "044918e5195157afbb71ad8c7753105c",
+"layer": 4
+},
+{
+"name": "updated-time",
+"toId": "3a81f59f90585b00b205f51ad773e3e3",
+"layer": 4
+},
+{
+"name": "action-handle",
+"toId": "1aa0099bd4105a5c9ce29edee35659df",
+"layer": 1
+},
+{
+"name": "clean-counters",
+"toId": "418f2f9ac79c5caea1a52f51be584cbe",
+"layer": 4
+},
+{
+"name": "close-doors",
+"toId": "085ffaf7adb252c3bc0e9db03f4a2ddd",
+"layer": 4
+},
+{
+"name": "completed-task",
+"toId": "a8a639afa66b5ba5aff18c3ec8a54990",
+"layer": 4
+},
+{
+"name": "controlled-by",
+"toId": "a20be020139c5fa8bade26420ca3ac0d",
+"layer": 2
+},
+{
+"name": "dirty-dishes-in-dishwasher",
+"toId": "c54ec79272285e65a654c257f962e34c",
+"layer": 4
+},
+{
+"name": "discarded",
+"toId": "a20be020139c5fa8bade26420ca3ac0d",
+"layer": 4
+},
+{
+"name": "dishes-clean",
+"toId": "c4b2ee8188a354df9bf160fb41ce52bc",
+"layer": 4
+},
+{
+"name": "disjunction",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "executed-action",
+"toId": "85e90471d0d85c4aaa15e6a3112e14c3",
+"layer": 1
+},
+{
+"name": "explore-in-receptacle-handle",
+"toId": "faa5105f481e58e88b26e2d8756bb7f2",
+"layer": 4
+},
+{
+"name": "explore-receptacles",
+"toId": "c38aa98736af56f8b7e59dc1ce8390ea",
+"layer": 4
+},
+{
+"name": "failed-grounding",
+"toId": "afcb3c3e8c765dbdba1600305860a74e",
+"layer": 3
+},
+{
+"name": "grounded-object-handle",
+"toId": "b15214bd3a5458279ab82d5ec1296ae1",
+"layer": 4
+},
+{
+"name": "holding-object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 2
+},
+{
+"name": "imagined",
+"toId": "6639c4d329ec57b49a069123b58386bc",
+"layer": 4
+},
+{
+"name": "learn",
+"toId": "1810f43aae37507684059a373f922833",
+"layer": 1
+},
+{
+"name": "run-time-grounding",
+"toId": "ff754f8de3a25cb391f3c66bc08ca25e",
+"layer": 4
+},
+{
+"name": "selection-value",
+"toId": "e640ac5bd47a5331b637266071980a3a",
+"layer": 1
+},
+{
+"name": "self",
+"toId": "b42e5b5e4bf25b0abe812a238967d30d",
+"layer": 2
+},
+{
+"name": "stored",
+"toId": "a20be020139c5fa8bade26420ca3ac0d",
+"layer": 4
+},
+{
+"name": "task",
+"toId": "3080914bf03c5880ba7e9c3e4da6ba91",
+"layer": 1
+},
+{
+"name": "visited-all-objects",
+"toId": "9ee668c93e49571e820d6e1017f38c37",
+"layer": 4
+},
+{
+"name": "loop-start",
+"toId": "e2a05141ebe95f5d8665efc497545a8f",
+"layer": 1
+},
+{
+"name": "pass",
+"toId": "b9400cc21ddd58acabe7e5980f5df7b3",
+"layer": 1
+},
+{
+"name": "phase-copy",
+"toId": "c2089395cc7a58e69ef8e85f4097f6ef",
+"layer": 1
+},
+{
+"name": "close-doors-desired-added",
+"toId": "2bbdeaead36953fb83c793ca41dae4c7",
+"layer": 4
 }
 ]
 },
@@ -8417,7 +10259,7 @@
 {
 "name": "anchored-object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "epmem-retrieval",
@@ -8427,17 +10269,17 @@
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "unanchored-object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "world-context",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 1
 }
 ]
 },
@@ -8453,7 +10295,7 @@
 {
 "name": "anchored",
 "toId": "e478ef7c81c855389486974852c1581f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "category",
@@ -8463,7 +10305,7 @@
 {
 "name": "duplicate-of",
 "toId": "e3e49702fbdd5cfa925a29bd81d53120",
-"layer": 1
+"layer": 2
 },
 {
 "name": "instance-of",
@@ -8473,12 +10315,12 @@
 {
 "name": "mass",
 "toId": "3dc81f5b896b5a5bad6052f14e9c256f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "object-handle",
 "toId": "d931d4f3720c5c0d8eb9aa36d17b6120",
-"layer": 1
+"layer": 4
 },
 {
 "name": "x",
@@ -8518,7 +10360,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cleaned-by",
@@ -8709,7 +10551,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -8796,6 +10638,151 @@
 "name": "visited",
 "toId": "f7784940c9025c3585af30019c62d8cb",
 "layer": 4
+},
+{
+"name": "above",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "action",
+"toId": "7b63b1b015714b279f263e71b9a1cfcc",
+"layer": 1
+},
+{
+"name": "action-handle",
+"toId": "e2ff7dddeb4741b9a3ae3d97105cbebc",
+"layer": 1
+},
+{
+"name": "controlled-by",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "disjunction",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "executed-action",
+"toId": "bc66bebcf825425f87d95fe651bc9eb4",
+"layer": 1
+},
+{
+"name": "holding-object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "in",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "info",
+"toId": "06641e7d976447f4b7b0ef860ca5b118",
+"layer": 1
+},
+{
+"name": "learn",
+"toId": "d0fa6fa9080546419decf9c9d9dd2a90",
+"layer": 1
+},
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "on",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 1
+},
+{
+"name": "selection-value",
+"toId": "08dde600757c49789b3fd0da8b1d9249",
+"layer": 1
+},
+{
+"name": "self",
+"toId": "34d6768d4b82467a99fecc85d4277b64",
+"layer": 1
+},
+{
+"name": "stored",
+"toId": "2edc859a532c46bb8153c84964d607da",
+"layer": 4
+},
+{
+"name": "task",
+"toId": "99ffc8da74e7499c9397be096bc217bd",
+"layer": 1
+},
+{
+"name": "achieved",
+"toId": "1f7559c655695ad9bb3b32cf9a3d848b",
+"layer": 1
+},
+{
+"name": "better",
+"toId": "99cf2efcc5075c208f06107a831f6e1b",
+"layer": 1
+},
+{
+"name": "equal",
+"toId": "9a6bf44c95a250eb865f66b85685d72f",
+"layer": 1
+},
+{
+"name": "under",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 1
+},
+{
+"name": "clean-counters",
+"toId": "418f2f9ac79c5caea1a52f51be584cbe",
+"layer": 4
+},
+{
+"name": "close-doors",
+"toId": "085ffaf7adb252c3bc0e9db03f4a2ddd",
+"layer": 4
+},
+{
+"name": "completed-task",
+"toId": "a8a639afa66b5ba5aff18c3ec8a54990",
+"layer": 4
+},
+{
+"name": "dirty-dishes-in-dishwasher",
+"toId": "c54ec79272285e65a654c257f962e34c",
+"layer": 4
+},
+{
+"name": "dishes-clean",
+"toId": "c4b2ee8188a354df9bf160fb41ce52bc",
+"layer": 4
+},
+{
+"name": "explore-in-receptacle-handle",
+"toId": "faa5105f481e58e88b26e2d8756bb7f2",
+"layer": 4
+},
+{
+"name": "explore-receptacles",
+"toId": "c38aa98736af56f8b7e59dc1ce8390ea",
+"layer": 4
+},
+{
+"name": "imagined",
+"toId": "6639c4d329ec57b49a069123b58386bc",
+"layer": 4
+},
+{
+"name": "visited-all-objects",
+"toId": "9ee668c93e49571e820d6e1017f38c37",
+"layer": 4
 }
 ]
 },
@@ -8865,7 +10852,9 @@
 "id": "09087cd33c325e988e956a3f71288c2b",
 "type": "ENUMERATION",
 "choices": [
-"no-change"
+"constraint-failure",
+"no-change",
+"tie"
 ]
 },
 {
@@ -8875,17 +10864,17 @@
 {
 "name": "action-handle",
 "toId": "9f96bf0af58e5fec8ed96d68c7f33c5a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument1",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument2",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "desired-object",
@@ -8895,12 +10884,12 @@
 {
 "name": "desireds",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "8437677ae92b4f069ac0ac82c5821213",
-"layer": 1
+"layer": 2
 },
 {
 "name": "expected-distance",
@@ -8910,27 +10899,27 @@
 {
 "name": "future-event",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "in",
 "toId": "bee237ebc546516cb777d1fe9a683409",
-"layer": 1
+"layer": 2
 },
 {
 "name": "name",
 "toId": "38a3fa31e44640c8b67eb93d8dd11f0c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "on",
 "toId": "40d2ba25e860511097141b61ccf8bba4",
-"layer": 1
+"layer": 2
 },
 {
 "name": "task-operator",
 "toId": "7212798c9cef51ceaeebb90efc23f3a4",
-"layer": 1
+"layer": 2
 },
 {
 "name": "world-object",
@@ -8963,22 +10952,22 @@
 {
 "name": "argument1",
 "toId": "e3e49702fbdd5cfa925a29bd81d53120",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument2",
 "toId": "e3e49702fbdd5cfa925a29bd81d53120",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "253eef9e5f7d5ca19a338969baaa79d3",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument-count",
 "toId": "7a3794e5b96857c5b6679c4aef9a670f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "grounded",
@@ -9003,12 +10992,12 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
 "toId": "3cbc105d560a5438a24709a47cc04283",
-"layer": 1
+"layer": 2
 },
 {
 "name": "held",
@@ -9018,22 +11007,22 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "smem-stored",
@@ -9043,7 +11032,7 @@
 {
 "name": "type",
 "toId": "f0512e1b050e5feea23bf3324000383b",
-"layer": 1
+"layer": 2
 }
 ]
 },
@@ -9131,6 +11120,7 @@
 "type": "ENUMERATION",
 "choices": [
 "false",
+"find-object",
 "true"
 ]
 },
@@ -9145,7 +11135,7 @@
 {
 "name": "value",
 "toId": "c275e66ec5025f6cbf4cc9027be42725",
-"layer": 1
+"layer": 2
 }
 ]
 },
@@ -9199,22 +11189,22 @@
 {
 "name": "argument1",
 "toId": "45afb06274db52b394871948311ef171",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument2",
 "toId": "45afb06274db52b394871948311ef171",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument-count",
 "toId": "7a3794e5b96857c5b6679c4aef9a670f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "8eb81d5e31d551388ded1fbc3f34bf73",
-"layer": 1
+"layer": 2
 },
 {
 "name": "grounded",
@@ -9239,12 +11229,12 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
 "toId": "3cbc105d560a5438a24709a47cc04283",
-"layer": 1
+"layer": 2
 },
 {
 "name": "held",
@@ -9254,22 +11244,22 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "smem-stored",
@@ -9279,7 +11269,7 @@
 {
 "name": "type",
 "toId": "f0512e1b050e5feea23bf3324000383b",
-"layer": 1
+"layer": 2
 }
 ]
 },
@@ -9290,7 +11280,7 @@
 {
 "name": "object-handle",
 "toId": "9252b988e8a95f9882ffb9b90a1c950d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "accessible",
@@ -9310,7 +11300,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "breakable",
@@ -9330,7 +11320,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cleaned-by",
@@ -9416,7 +11406,7 @@
 {
 "name": "duplicate-of",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "event-time",
@@ -9536,7 +11526,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -9870,7 +11860,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 1
+"layer": 4
 },
 {
 "name": "breakable",
@@ -9890,12 +11880,12 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 3
 },
 {
 "name": "class",
 "toId": "4fd40f3dcf5e5e7d9c19e5b605a74659",
-"layer": 2
+"layer": 3
 },
 {
 "name": "cleaned-by",
@@ -9986,7 +11976,7 @@
 {
 "name": "duplicate-of",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "event-time",
@@ -10011,7 +12001,7 @@
 {
 "name": "fake",
 "toId": "f6f17f7e7de05daf8b1c4f7ecb4fad9c",
-"layer": 3
+"layer": 4
 },
 {
 "name": "fill-amount",
@@ -10116,7 +12106,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -10222,12 +12212,12 @@
 {
 "name": "argument-count",
 "toId": "cb0833f79c1853558be320b7ca7a00af",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument1",
 "toId": "2dc011af943e579eb001dfbbd341a187",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument1-class",
@@ -10237,7 +12227,7 @@
 {
 "name": "argument2",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument2-class",
@@ -10247,12 +12237,12 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
 "toId": "3cbc105d560a5438a24709a47cc04283",
-"layer": 1
+"layer": 2
 },
 {
 "name": "held",
@@ -10262,32 +12252,32 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "type",
 "toId": "f0512e1b050e5feea23bf3324000383b",
-"layer": 1
+"layer": 2
 },
 {
 "name": "anchored-object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "epmem-retrieval",
@@ -10297,16 +12287,36 @@
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "unanchored-object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "world-context",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
+"layer": 1
+},
+{
+"name": "achieved",
+"toId": "1f7559c655695ad9bb3b32cf9a3d848b",
+"layer": 1
+},
+{
+"name": "better",
+"toId": "99cf2efcc5075c208f06107a831f6e1b",
+"layer": 2
+},
+{
+"name": "equal",
+"toId": "9a6bf44c95a250eb865f66b85685d72f",
+"layer": 2
+},
+{
+"name": "info",
+"toId": "fc797e7d923950959249e79736e5f566",
 "layer": 2
 }
 ]
@@ -10803,7 +12813,7 @@
 {
 "name": "in",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 4
 }
 ]
 },
@@ -10814,17 +12824,17 @@
 {
 "name": "argument-count",
 "toId": "cb0833f79c1853558be320b7ca7a00af",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument1",
 "toId": "2dc011af943e579eb001dfbbd341a187",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument1",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument1-class",
@@ -10834,7 +12844,7 @@
 {
 "name": "argument2",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument2-class",
@@ -10844,7 +12854,7 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
@@ -10854,7 +12864,7 @@
 {
 "name": "duplicate-of",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "held",
@@ -10864,12 +12874,12 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change",
@@ -10879,7 +12889,7 @@
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "smem-stored",
@@ -10909,7 +12919,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "breakable",
@@ -10929,7 +12939,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cleaned-by",
@@ -11115,7 +13125,7 @@
 {
 "name": "object-handle",
 "toId": "41604c7f97a257f08bf81ce561d086c9",
-"layer": 1
+"layer": 2
 },
 {
 "name": "object-handle-undefined",
@@ -11135,7 +13145,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -11261,7 +13271,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "breakable",
@@ -11281,7 +13291,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 1
 },
 {
 "name": "cleaned-by",
@@ -11367,7 +13377,7 @@
 {
 "name": "duplicate-of",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "event-time",
@@ -11472,7 +13482,7 @@
 {
 "name": "object-handle",
 "toId": "41604c7f97a257f08bf81ce561d086c9",
-"layer": 1
+"layer": 4
 },
 {
 "name": "object-handle-undefined",
@@ -11492,7 +13502,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -11623,7 +13633,7 @@
 {
 "name": "action-handle",
 "toId": "1aa0099bd4105a5c9ce29edee35659df",
-"layer": 2
+"layer": 1
 },
 {
 "name": "clean-counters",
@@ -11638,12 +13648,12 @@
 {
 "name": "completed-task",
 "toId": "a8a639afa66b5ba5aff18c3ec8a54990",
-"layer": 4
+"layer": 3
 },
 {
 "name": "controlled-by",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "dirty-dishes-in-dishwasher",
@@ -11663,17 +13673,17 @@
 {
 "name": "disjunction",
 "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "equal",
 "toId": "6e8b62ecb4065df7942b9d39cc84f508",
-"layer": 1
+"layer": 2
 },
 {
 "name": "executed-action",
 "toId": "85e90471d0d85c4aaa15e6a3112e14c3",
-"layer": 2
+"layer": 1
 },
 {
 "name": "explore-in-receptacle-handle",
@@ -11698,7 +13708,7 @@
 {
 "name": "holding-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 1
+"layer": 2
 },
 {
 "name": "imagined",
@@ -11708,27 +13718,27 @@
 {
 "name": "in",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "info",
 "toId": "8244e15d972c5079a04fb809d215a226",
-"layer": 1
+"layer": 2
 },
 {
 "name": "learn",
 "toId": "1810f43aae37507684059a373f922833",
-"layer": 2
+"layer": 1
 },
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "on",
 "toId": "8eb81d5e31d551388ded1fbc3f34bf73",
-"layer": 1
+"layer": 4
 },
 {
 "name": "run-time-grounding",
@@ -11738,12 +13748,12 @@
 {
 "name": "selection-value",
 "toId": "e640ac5bd47a5331b637266071980a3a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "self",
 "toId": "b42e5b5e4bf25b0abe812a238967d30d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "stored",
@@ -11753,7 +13763,7 @@
 {
 "name": "task",
 "toId": "3080914bf03c5880ba7e9c3e4da6ba91",
-"layer": 2
+"layer": 1
 },
 {
 "name": "visited-all-objects",
@@ -11851,27 +13861,27 @@
 {
 "name": "action-handle",
 "toId": "38690758215350c39854bfee12e0dde7",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument-count",
 "toId": "c2c1b73af06858b7adad16c9d64e5285",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument1",
 "toId": "348bfaa8af9e5b3db87542e54330642d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument1",
 "toId": "dea2da342fed5f26a7740dbe67f33548",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument2",
 "toId": "21bfe37518705e47b51e57c67f8cd829",
-"layer": 2
+"layer": 1
 }
 ]
 },
@@ -11952,7 +13962,7 @@
 {
 "name": "anchored-object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "epmem-retrieval",
@@ -11962,27 +13972,27 @@
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "unanchored-object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "world-context",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 1
 },
 {
 "name": "argument-count",
 "toId": "cb0833f79c1853558be320b7ca7a00af",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument1",
 "toId": "2dc011af943e579eb001dfbbd341a187",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument1-class",
@@ -11992,7 +14002,7 @@
 {
 "name": "argument2",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument2-class",
@@ -12002,17 +14012,17 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
 "toId": "3cbc105d560a5438a24709a47cc04283",
-"layer": 1
+"layer": 2
 },
 {
 "name": "duplicate-of",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 1
+"layer": 2
 },
 {
 "name": "held",
@@ -12022,22 +14032,22 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "smem-stored",
@@ -12047,7 +14057,7 @@
 {
 "name": "type",
 "toId": "f0512e1b050e5feea23bf3324000383b",
-"layer": 1
+"layer": 2
 },
 {
 "name": "contains",
@@ -12102,7 +14112,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "breakable",
@@ -12122,7 +14132,7 @@
 {
 "name": "class",
 "toId": "b007ced8b2cd50aa9376513a02b6d9ac",
-"layer": 2
+"layer": 3
 },
 {
 "name": "cleaned-by",
@@ -12198,7 +14208,7 @@
 {
 "name": "discarded",
 "toId": "c20a347ddc2f5028a773a3c6879e0644",
-"layer": 4
+"layer": 3
 },
 {
 "name": "distance",
@@ -12323,7 +14333,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -12435,17 +14445,17 @@
 {
 "name": "above",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "anchored-world",
 "toId": "43861019cb3c54929fc400f6fe509668",
-"layer": 2
+"layer": 4
 },
 {
 "name": "class",
 "toId": "08e524dfcb2f58d58084b8886f306b41",
-"layer": 2
+"layer": 3
 },
 {
 "name": "completed-task",
@@ -12455,12 +14465,12 @@
 {
 "name": "controlled-by",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "duplicate-of",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 2
+"layer": 4
 },
 {
 "name": "estimated-total-time",
@@ -12470,32 +14480,32 @@
 {
 "name": "future-event",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "holding-object",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
-"layer": 2
+"layer": 1
 },
 {
 "name": "in",
 "toId": "a20be020139c5fa8bade26420ca3ac0d",
-"layer": 2
+"layer": 4
 },
 {
 "name": "info",
 "toId": "8244e15d972c5079a04fb809d215a226",
-"layer": 2
+"layer": 4
 },
 {
 "name": "objects",
 "toId": "495986e1418851d4a397b3878477dfa2",
-"layer": 2
+"layer": 4
 },
 {
 "name": "on",
 "toId": "8eb81d5e31d551388ded1fbc3f34bf73",
-"layer": 2
+"layer": 4
 },
 {
 "name": "past-operators",
@@ -12510,7 +14520,7 @@
 {
 "name": "real",
 "toId": "60fddee83061582fa592f028deccd1c4",
-"layer": 2
+"layer": 4
 },
 {
 "name": "room",
@@ -12520,7 +14530,7 @@
 {
 "name": "room-name",
 "toId": "3f535a89decd57f4b9f913211850bda3",
-"layer": 2
+"layer": 4
 },
 {
 "name": "scene-name",
@@ -12530,12 +14540,12 @@
 {
 "name": "self",
 "toId": "b42e5b5e4bf25b0abe812a238967d30d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "time",
 "toId": "2ed10852cb355460a12a4dc1bc43d921",
-"layer": 2
+"layer": 1
 },
 {
 "name": "accessible",
@@ -12555,7 +14565,7 @@
 {
 "name": "anchored",
 "toId": "aa7399ac8d9f5714bf5e97b8a1071f7e",
-"layer": 2
+"layer": 1
 },
 {
 "name": "breakable",
@@ -12756,7 +14766,7 @@
 {
 "name": "object-handle",
 "toId": "41604c7f97a257f08bf81ce561d086c9",
-"layer": 2
+"layer": 1
 },
 {
 "name": "object-handle-undefined",
@@ -12776,7 +14786,7 @@
 {
 "name": "origin-object-handle",
 "toId": "afc4e7afffe25c508cb6b120028f9da0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "reachable",
@@ -12930,7 +14940,7 @@
 {
 "name": "object",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 4
 }
 ]
 },
@@ -12941,22 +14951,22 @@
 {
 "name": "argument-count",
 "toId": "7a3794e5b96857c5b6679c4aef9a670f",
-"layer": 1
+"layer": 2
 },
 {
 "name": "argument1",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "argument2",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 1
+"layer": 4
 },
 {
 "name": "duplicate-of",
 "toId": "8eb81d5e31d551388ded1fbc3f34bf73",
-"layer": 1
+"layer": 2
 },
 {
 "name": "grounded",
@@ -12981,12 +14991,12 @@
 {
 "name": "argument3",
 "toId": "a6c80c1259795252aadb63d0dbadbf3d",
-"layer": 2
+"layer": 1
 },
 {
 "name": "completion-time",
 "toId": "3cbc105d560a5438a24709a47cc04283",
-"layer": 1
+"layer": 2
 },
 {
 "name": "held",
@@ -12996,22 +15006,22 @@
 {
 "name": "new-desired",
 "toId": "044918e5195157afbb71ad8c7753105c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "primary-property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change",
 "toId": "f1e129d6efee5e74858b200dc3aec7a8",
-"layer": 1
+"layer": 2
 },
 {
 "name": "property-change-count",
 "toId": "3d3174ff3fd95f44bf7061881e13608a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "smem-stored",
@@ -13021,7 +15031,7 @@
 {
 "name": "type",
 "toId": "f0512e1b050e5feea23bf3324000383b",
-"layer": 1
+"layer": 2
 }
 ]
 },
@@ -13110,7 +15120,7 @@
 {
 "name": "mobile",
 "toId": "f8670aa1d92656c599842932da01152a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "moving-status",
@@ -13120,12 +15130,12 @@
 {
 "name": "name",
 "toId": "4c04c2fe9db453189424052bd2874341",
-"layer": 1
+"layer": 2
 },
 {
 "name": "pose",
 "toId": "848f779d88c555fe9f077029d3f14bb7",
-"layer": 1
+"layer": 4
 },
 {
 "name": "stopped",
@@ -13612,22 +15622,57 @@
 {
 "name": "copy-destination",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
-"layer": 4
+"layer": 0
 },
 {
 "name": "copy-name",
 "toId": "7f27495faf435b95bccc1dba9e95e542",
-"layer": 4
+"layer": 0
 },
 {
 "name": "cue",
 "toId": "4d4a17d938645bbfac2d14a52f90a619",
-"layer": 4
+"layer": 0
 },
 {
 "name": "depth",
 "toId": "39c4c77a144157f5bccfdef0b59e3454",
-"layer": 4
+"layer": 0
+},
+{
+"name": "result",
+"toId": "157984e2172252298be27b0f34edf5b9",
+"layer": 0
+},
+{
+"name": "retrieve-all-matches",
+"toId": "2ca2c5962e2956a08afbf24bfb19c103",
+"layer": 0
+},
+{
+"name": "retrieved",
+"toId": "3af128b98edd51769057646af505c35f",
+"layer": 0
+},
+{
+"name": "retrieved-count",
+"toId": "5b11a3063a14598ca8811291d2b376c3",
+"layer": 0
+},
+{
+"name": "math-query",
+"toId": "39c4c77a144157f5bccfdef0b59e3454",
+"layer": 0
+},
+{
+"name": "neg-query",
+"toId": "39c4c77a144157f5bccfdef0b59e3454",
+"layer": 0
+},
+{
+"name": "prohibit",
+"toId": "39c4c77a144157f5bccfdef0b59e3454",
+"layer": 0
 }
 ]
 },
@@ -13692,6 +15737,26 @@
 {
 "name": "type",
 "toId": "1ea0d6002a1156138b7330ba1869023c",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
 "layer": 4
 }
 ]
@@ -14398,7 +16463,7 @@
 {
 "name": "action-handle",
 "toId": "c5ce3edb446556e69de1997b78c9a24b",
-"layer": 2
+"layer": 4
 }
 ]
 },
@@ -15147,14 +17212,6 @@
 ]
 },
 {
-"id": "320bb9fcfc6f5332a10bc8d643e02efb",
-"type": "ENUMERATION",
-"choices": [
-"false",
-"true"
-]
-},
-{
 "id": "58ef6bd400e2588bb7e577130646d683",
 "type": "ENUMERATION",
 "choices": [
@@ -15598,17 +17655,17 @@
 {
 "name": "agent-mode",
 "toId": "088e2c4bc9e94a5cb16ce2e61ac8c975",
-"layer": 2
+"layer": 1
 },
 {
 "name": "aspiration",
 "toId": "6b610597981c5822adaed0d4fc007e41",
-"layer": 1
+"layer": 2
 },
 {
 "name": "aspiration-step",
 "toId": "fa80c6872534564b95230ab022e82fa7",
-"layer": 1
+"layer": 2
 },
 {
 "name": "clean-up-on-success",
@@ -15623,17 +17680,17 @@
 {
 "name": "cost-quantum",
 "toId": "5f49d12e9b51529eb7047839f4bf8d64",
-"layer": 1
+"layer": 2
 },
 {
 "name": "cost-weight",
 "toId": "807d8b2ec4e15a2c9f046abedc2ea768",
-"layer": 2
+"layer": 1
 },
 {
 "name": "desired-preferences",
 "toId": "d1b668caad574a80a2158bdae0155320",
-"layer": 2
+"layer": 1
 },
 {
 "name": "desired-selection",
@@ -15643,7 +17700,7 @@
 {
 "name": "desireds-source",
 "toId": "e6467a0959a14011877041e9e43b6541",
-"layer": 2
+"layer": 1
 },
 {
 "name": "epmem-retrieve",
@@ -15653,7 +17710,7 @@
 {
 "name": "explore",
 "toId": "d4381f2c401441b1af538b2cb2dac028",
-"layer": 2
+"layer": 3
 },
 {
 "name": "explore-receptacles",
@@ -15663,7 +17720,7 @@
 {
 "name": "gps-desired-ordering",
 "toId": "d1b668caad574a80a2158bdae0155320",
-"layer": 2
+"layer": 1
 },
 {
 "name": "heuristic-weight",
@@ -15678,7 +17735,7 @@
 {
 "name": "init-evaluation-depth",
 "toId": "0cf45c1c42015d44806ca7c7271d875c",
-"layer": 1
+"layer": 2
 },
 {
 "name": "initialize-scene-with-smem",
@@ -15688,12 +17745,12 @@
 {
 "name": "initialized-internal-simulation",
 "toId": "035cb2641bfe520489ac2838749353d5",
-"layer": 2
+"layer": 1
 },
 {
 "name": "internal-simulation",
 "toId": "65481373e66d41528eaa296ad7d7c82a",
-"layer": 2
+"layer": 1
 },
 {
 "name": "iterative-step",
@@ -15703,7 +17760,7 @@
 {
 "name": "max-evaluation-depth",
 "toId": "1f13666f779f61fa4c1b7ccb16856789",
-"layer": 1
+"layer": 2
 },
 {
 "name": "mea-operator-selection",
@@ -15713,12 +17770,12 @@
 {
 "name": "min-step-cost",
 "toId": "8ebd2baf6850559eb7bed5a360cc6dd0",
-"layer": 2
+"layer": 1
 },
 {
 "name": "optimize",
 "toId": "a20d45b670645cd9b1fd5d27abf7ee5e",
-"layer": 1
+"layer": 2
 },
 {
 "name": "profile",
@@ -15728,22 +17785,17 @@
 {
 "name": "progress-score",
 "toId": "c4b1f87a49da5395ad6156f05aeb8afd",
-"layer": 1
+"layer": 2
 },
 {
 "name": "progress-threshold",
 "toId": "55ac186e1aca55ad86d978a9d212f314",
-"layer": 1
+"layer": 2
 },
 {
 "name": "rl",
 "toId": "d1b668caad574a80a2158bdae0155320",
-"layer": 2
-},
-{
-"name": "scan-room",
-"toId": "320bb9fcfc6f5332a10bc8d643e02efb",
-"layer": 4
+"layer": 1
 },
 {
 "name": "smem-retrieve",
@@ -15753,7 +17805,7 @@
 {
 "name": "smem-store",
 "toId": "512406950a4a4c20828f24528251fdc1",
-"layer": 2
+"layer": 3
 },
 {
 "name": "task-search-control",
@@ -15763,11 +17815,46 @@
 {
 "name": "termination",
 "toId": "59bca268fbce5699995c15806fd7c95a",
-"layer": 1
+"layer": 2
 },
 {
 "name": "view-frustum",
 "toId": "d12cc0f416e35e84ba6d7ac7c0637c5a",
+"layer": 4
+},
+{
+"name": "failure-grounding",
+"toId": "f81c532da34355e8b176ff28316d9eb6",
+"layer": 2
+},
+{
+"name": "max-look-ahead-steps",
+"toId": "3db678c34f65577b96a7b8693abddc73",
+"layer": 2
+},
+{
+"name": "run-mode",
+"toId": "92ad285bbdcf5dd0b15c48165797ccfb",
+"layer": 4
+},
+{
+"name": "failed-operator-retries",
+"toId": "49b3a938f7e05099b3edb262d0319a97",
+"layer": 1
+},
+{
+"name": "output-error",
+"toId": "624ea8a4847d56378203b6f0b370d2dc",
+"layer": 1
+},
+{
+"name": "stuck-wait-limit",
+"toId": "25352e3d49725f3790dcf89bed168b27",
+"layer": 1
+},
+{
+"name": "close-doors-desired",
+"toId": "a4b0fae5cf425e91a8aab53711624604",
 "layer": 4
 }
 ]
@@ -15915,6 +18002,161 @@
 "name": "untried-evaluation-operator-count",
 "toId": "206c69b6205b5549804749ab2f5b1300",
 "layer": null
+},
+{
+"name": "aspiration-level",
+"toId": "c031bde928025c24823d136126a12a38",
+"layer": null
+},
+{
+"name": "bound-check",
+"toId": "94cc784004a659359799c004f92c5560",
+"layer": null
+},
+{
+"name": "cost-bound",
+"toId": "3f933d7221e3549f97f441b611e4c2fc",
+"layer": null
+},
+{
+"name": "cost-bound-path",
+"toId": "08b28fe50e0a53a89455cdf84c3cdac9",
+"layer": null
+},
+{
+"name": "cost-cap",
+"toId": "06c93cfb6e625f5db8e48d2d05df9f8a",
+"layer": null
+},
+{
+"name": "cost-exceeded",
+"toId": "0ba7c5f5c7d958dc83c6b359adb557fc",
+"layer": null
+},
+{
+"name": "cost-within-cap",
+"toId": "db9dfa0ef5e958ac95459561e206aaf0",
+"layer": null
+},
+{
+"name": "desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "grounding",
+"toId": "c067741347ef5a6bae0bf2116900e66d",
+"layer": null
+},
+{
+"name": "passed-down-minimum",
+"toId": "9b58fecd417e5a6f90b377c559b8fd71",
+"layer": null
+},
+{
+"name": "progress-cut",
+"toId": "e4c38aa90a835d5b9933a63d6aa332a9",
+"layer": null
+},
+{
+"name": "progress-rate",
+"toId": "8085af8d3cf655f49741040e7ccacd20",
+"layer": null
+},
+{
+"name": "progress-score",
+"toId": "63f52ae80d815f06962c4b0c01843f4d",
+"layer": null
+},
+{
+"name": "root-progress-score",
+"toId": "e45f02ed4fbc55ff9608d353c2a3f517",
+"layer": null
+},
+{
+"name": "start-depth",
+"toId": "6445592ed6b55c9781e0c66d62aea976",
+"layer": null
+},
+{
+"name": "state-grounded",
+"toId": "740809a1dc455cc1b3ec7869c5d1a01f",
+"layer": null
+},
+{
+"name": "world",
+"toId": "38eff57613884d79a4ab341f3ee4cd12",
+"layer": null
+},
+{
+"name": "constants",
+"toId": "73ef9013b2c14b2aa7a6e8ece0297051",
+"layer": null
+},
+{
+"name": "found-value",
+"toId": "82772b1d19dc5455ab168581a3509d5d",
+"layer": null
+},
+{
+"name": "not-all-operators-evaluated",
+"toId": "91c4ef02ca805fcdae7862293a84651a",
+"layer": null
+},
+{
+"name": "operator-selection",
+"toId": "bdd9b6446181599c92a43281ea0d92e8",
+"layer": null
+},
+{
+"name": "unary-success-best",
+"toId": "563c96f18d9b515bbe1f20860d5c8f4b",
+"layer": null
+},
+{
+"name": "duplicate-look-ahead-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": null
+},
+{
+"name": "epmem",
+"toId": "4ee97961fac848f59ffef7b7f4334026",
+"layer": null
+},
+{
+"name": "reward-link",
+"toId": "1b9af996d3b04c788dc6003940166269",
+"layer": null
+},
+{
+"name": "smem",
+"toId": "fb5c753ebac049ef827413bb39945826",
+"layer": null
+},
+{
+"name": "problem-space",
+"toId": "b85c758d99fd415faef4d8b3c55ea115",
+"layer": null
+},
+{
+"name": "random-tie-candidate",
+"toId": "1110ec443379511797d8faa52a1a5a4d",
+"layer": null
+},
+{
+"name": "random-tie-candidate",
+"toId": "213ca7567f085c9aa92053910f918d17",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "4eb156344beb51b98bde65939e02859c",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "cae00584b86e52239952323ac2f9872c",
+"layer": null
 }
 ]
 },
@@ -15922,7 +18164,10 @@
 "id": "d67da2407d1750c1b55c737e742385ff",
 "type": "ENUMERATION",
 "choices": [
-"multiple"
+"multiple",
+"conflict",
+"constraint-failure",
+"none"
 ]
 },
 {
@@ -15978,6 +18223,36 @@
 "name": "value",
 "toId": "ca3c648c33a8591191f8c87bd9957bcc",
 "layer": null
+},
+{
+"name": "closed",
+"toId": "8c99ea1af181545f920838e2a88cff77",
+"layer": null
+},
+{
+"name": "failure-cutoff",
+"toId": "811be0573c285ae0a20b2758e186c808",
+"layer": null
+},
+{
+"name": "lower-bound",
+"toId": "ed7d263b82ea5e50837f728e930c8240",
+"layer": null
+},
+{
+"name": "random-failure",
+"toId": "0fc7ea3d911b5bd897aece1490b7e859",
+"layer": null
+},
+{
+"name": "expected-value",
+"toId": "0f47e42f586e51cf923ea862ccbed1ec",
+"layer": null
+},
+{
+"name": "failure-string",
+"toId": "ba68dc6be7f351f8a75c661779fdcc89",
+"layer": null
 }
 ]
 },
@@ -15988,7 +18263,13 @@
 {
 "id": "f14993b83e3250ef86e6b13b835d2b66",
 "type": "SOAR_ID",
-"outEdges": []
+"outEdges": [
+{
+"name": "info",
+"toId": "06641e7d976447f4b7b0ef860ca5b118",
+"layer": null
+}
+]
 },
 {
 "id": "5ad593418fa55490bb7f9e97163d1647",
@@ -16019,6 +18300,31 @@
 "name": "task-operator",
 "toId": "fed7327831535f19991e4accea7bfca0",
 "layer": null
+},
+{
+"name": "desired-object",
+"toId": "047c3a2ed5a1535cb07eeb48a4241637",
+"layer": null
+},
+{
+"name": "duplicate-of",
+"toId": "5ef2ef9b70d5512780d6f41ae8ac8c00",
+"layer": null
+},
+{
+"name": "copied-from",
+"toId": "7b4ad2e45c504371bef6827cb83f64e1",
+"layer": 1
+},
+{
+"name": "desireds",
+"toId": "f109d07ddb4b580a9885c431c73915a4",
+"layer": 1
+},
+{
+"name": "desireds-copy",
+"toId": "6500f76e1976567b92674a53c45d0793",
+"layer": 1
 }
 ]
 },
@@ -16030,7 +18336,8 @@
 "id": "fed7327831535f19991e4accea7bfca0",
 "type": "ENUMERATION",
 "choices": [
-"true"
+"true",
+"false"
 ]
 },
 {
@@ -16043,11 +18350,18 @@
 "failed-grounding",
 "failure",
 "lose",
+"no-evaluation",
 "partial-failure",
 "partial-success",
+"random-path-failure",
 "required-success",
 "success",
-"win"
+"win",
+"constraint-failure",
+"indifferent",
+"no-value",
+"novalue",
+"prohibit-failure"
 ]
 },
 {
@@ -16061,7 +18375,10 @@
 "id": "fdba1597a28a5aaf828b2760228791a1",
 "type": "ENUMERATION",
 "choices": [
-"tie"
+"tie",
+"conflict",
+"constraint-failure",
+"no-change"
 ]
 },
 {
@@ -16093,6 +18410,7 @@
 "id": "ae133216f1095db89993040f8cdfca01",
 "type": "ENUMERATION",
 "choices": [
+"evaluate-operator",
 "selection"
 ]
 },
@@ -16104,6 +18422,51 @@
 "name": "name",
 "toId": "f793a5d6a37353678a927cb9265c976c",
 "layer": null
+},
+{
+"name": "default-desired-copy",
+"toId": "978aa3b353605d758451e8358af59909",
+"layer": null
+},
+{
+"name": "evaluation",
+"toId": "b843b26317e550e1a19c23bdbf43f268",
+"layer": null
+},
+{
+"name": "operator",
+"toId": "877741078b3e51c8b1078482306ace5b",
+"layer": null
+},
+{
+"name": "super-operator",
+"toId": "5ef2ef9b70d5512780d6f41ae8ac8c00",
+"layer": null
+},
+{
+"name": "super-problem-space",
+"toId": "c6ae5e193cbe5824af248227ba48aaee",
+"layer": null
+},
+{
+"name": "superstate",
+"toId": "aeead0a5f3bc4045ad66c8786191635e",
+"layer": null
+},
+{
+"name": "argument1",
+"toId": "60d91e86847a4b058f793d1e3fb4defa",
+"layer": null
+},
+{
+"name": "expected-distance",
+"toId": "57b28f60bbc742af878596714802ca21",
+"layer": 4
+},
+{
+"name": "mode",
+"toId": "5b781d5bfe6e433993672f38d07e10e0",
+"layer": 3
 }
 ]
 },
@@ -16111,7 +18474,12 @@
 "id": "f793a5d6a37353678a927cb9265c976c",
 "type": "ENUMERATION",
 "choices": [
-"decrement-remaining-operators"
+"decrement-remaining-operators",
+"ground-init",
+"evaluate-operator",
+"exceed-depth",
+"find-object",
+"find-object-direct"
 ]
 },
 {
@@ -16129,7 +18497,8 @@
 "id": "fbc6ec76901e5ea396bbd24d6e266ae6",
 "type": "ENUMERATION",
 "choices": [
-"achieved-max-depth"
+"achieved-max-depth",
+"ground-init"
 ]
 },
 {
@@ -16147,6 +18516,7 @@
 "id": "094d2e2cf376582e824790253d79c59f",
 "type": "ENUMERATION",
 "choices": [
+"ground-init",
 "increment-current-evaluation-depth"
 ]
 },
@@ -16170,6 +18540,7 @@
 "id": "18b5a9d39aa05deb96477199ccbcbc05",
 "type": "ENUMERATION",
 "choices": [
+"ground-init",
 "init-current-evaluation-depth"
 ]
 },
@@ -16193,7 +18564,8 @@
 "id": "800974a89f0e57e383ca201d60daeea5",
 "type": "ENUMERATION",
 "choices": [
-"exceed-depth"
+"exceed-depth",
+"ground-init"
 ]
 },
 {
@@ -16211,6 +18583,7 @@
 "id": "2b1b16cd17635bb5a0a76e7ccc56392f",
 "type": "ENUMERATION",
 "choices": [
+"ground-init",
 "remove-evaluation"
 ]
 },
@@ -16229,6 +18602,7 @@
 "id": "21a9c42977d85224a0d0263c91002ff6",
 "type": "ENUMERATION",
 "choices": [
+"ground-init",
 "init-remaining-operators"
 ]
 },
@@ -16265,6 +18639,21 @@
 "name": "super-operator",
 "toId": "7886f8025ea05244abde7fd89245dcbe",
 "layer": null
+},
+{
+"name": "cost-cap",
+"toId": "06c93cfb6e625f5db8e48d2d05df9f8a",
+"layer": null
+},
+{
+"name": "root-progress-score",
+"toId": "e45f02ed4fbc55ff9608d353c2a3f517",
+"layer": null
+},
+{
+"name": "start-depth",
+"toId": "6445592ed6b55c9781e0c66d62aea976",
+"layer": null
 }
 ]
 },
@@ -16280,7 +18669,8 @@
 "id": "be66e5243dfa5b5b875636c167b74792",
 "type": "ENUMERATION",
 "choices": [
-"evaluate-operator"
+"evaluate-operator",
+"ground-init"
 ]
 },
 {
@@ -16467,6 +18857,226 @@
 "name": "world",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
 "layer": null
+},
+{
+"name": "progress-cut",
+"toId": "b8fcf9baf09f54058d44518afbad1e8d",
+"layer": null
+},
+{
+"name": "real",
+"toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+"layer": null
+},
+{
+"name": "look-ahead-selected",
+"toId": "47a14293e0c9586da294526b5dc83bee",
+"layer": null
+},
+{
+"name": "all-attributes-at-level",
+"toId": "afd3e515815b568fab6f17cf008dca3e",
+"layer": null
+},
+{
+"name": "choices",
+"toId": "312f587f38a15f84b7032ebbd124f960",
+"layer": null
+},
+{
+"name": "constants",
+"toId": "73ef9013b2c14b2aa7a6e8ece0297051",
+"layer": null
+},
+{
+"name": "constraint-failure",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "deep-copy-world",
+"toId": "0dec11c64f8d591091701e8b93c4a6d4",
+"layer": null
+},
+{
+"name": "default-operator-copy",
+"toId": "100929110d625e61a0dfc9fa44b30e2e",
+"layer": null
+},
+{
+"name": "default-state-copy",
+"toId": "75f1022fe8e353319839f1f0f7c3d40e",
+"layer": null
+},
+{
+"name": "duplicate-of",
+"toId": "aeead0a5f3bc4045ad66c8786191635e",
+"layer": null
+},
+{
+"name": "duplicates",
+"toId": "9900885adab95e0eadb421c9ede4133e",
+"layer": null
+},
+{
+"name": "exhaustion-failure",
+"toId": "047c3a2ed5a1535cb07eeb48a4241637",
+"layer": null
+},
+{
+"name": "expected-value",
+"toId": "7537d41bdb705b5c9293f00fc043a087",
+"layer": null
+},
+{
+"name": "failure-string",
+"toId": "589436c04a7d5c7191b3a00df2ce4c68",
+"layer": null
+},
+{
+"name": "internal-actions",
+"toId": "c65ce3c18dc95e07ac9770aaaa2fc889",
+"layer": null
+},
+{
+"name": "io",
+"toId": "64605765a6a244dd9ce4cbfd29dbe480",
+"layer": null
+},
+{
+"name": "numeric-value",
+"toId": "7537d41bdb705b5c9293f00fc043a087",
+"layer": null
+},
+{
+"name": "untried-tied-operator",
+"toId": "5ef2ef9b70d5512780d6f41ae8ac8c00",
+"layer": null
+},
+{
+"name": "verbose",
+"toId": "12e082f1187e5108983fb2acea5ba5fc",
+"layer": null
+},
+{
+"name": "cost-exceeded",
+"toId": "0ba7c5f5c7d958dc83c6b359adb557fc",
+"layer": null
+},
+{
+"name": "cost-within-cap",
+"toId": "db9dfa0ef5e958ac95459561e206aaf0",
+"layer": null
+},
+{
+"name": "random-continuation",
+"toId": "f7507d5abc0057edbb04944ffebf18fc",
+"layer": null
+},
+{
+"name": "state-value",
+"toId": "4474e887d33a54b1ba4cc0096d1c23ea",
+"layer": null
+},
+{
+"name": "no-evaluation",
+"toId": "047c3a2ed5a1535cb07eeb48a4241637",
+"layer": null
+},
+{
+"name": "lose",
+"toId": "047c3a2ed5a1535cb07eeb48a4241637",
+"layer": null
+},
+{
+"name": "desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": null
+},
+{
+"name": "epmem",
+"toId": "5dce439da82f499d89c302da1cafeee8",
+"layer": null
+},
+{
+"name": "external-top-state",
+"toId": "aeead0a5f3bc4045ad66c8786191635e",
+"layer": null
+},
+{
+"name": "reward-link",
+"toId": "9f67e565546b4250ae2e87aeb87edf4a",
+"layer": null
+},
+{
+"name": "smem",
+"toId": "4fffaaedb2a44d769e07d9b18a6a85b8",
+"layer": null
+},
+{
+"name": "cost-bound",
+"toId": "3b3d5991b7bb5f93891dfbdb969e38b1",
+"layer": null
+},
+{
+"name": "cost-bound-path",
+"toId": "08b28fe50e0a53a89455cdf84c3cdac9",
+"layer": null
+},
+{
+"name": "cost-cap",
+"toId": "06c93cfb6e625f5db8e48d2d05df9f8a",
+"layer": null
+},
+{
+"name": "item",
+"toId": "8c8403bfaacf59798b359c17a141ace4",
+"layer": null
+},
+{
+"name": "item",
+"toId": "efb4f6748f1752e8b3b87bbe28bb3213",
+"layer": null
+},
+{
+"name": "progress-rate",
+"toId": "803614d4fa0f55ef9b35ed3557084a4d",
+"layer": null
+},
+{
+"name": "progress-score",
+"toId": "63f52ae80d815f06962c4b0c01843f4d",
+"layer": null
+},
+{
+"name": "random-tie-candidate",
+"toId": "1110ec443379511797d8faa52a1a5a4d",
+"layer": null
+},
+{
+"name": "random-tie-candidate",
+"toId": "213ca7567f085c9aa92053910f918d17",
+"layer": null
+},
+{
+"name": "root-progress-score",
+"toId": "e45f02ed4fbc55ff9608d353c2a3f517",
+"layer": null
+},
+{
+"name": "start-depth",
+"toId": "6445592ed6b55c9781e0c66d62aea976",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "4eb156344beb51b98bde65939e02859c",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "cae00584b86e52239952323ac2f9872c",
+"layer": null
 }
 ]
 },
@@ -16481,7 +19091,8 @@
 "id": "9ae5e3cc6547544c8e4c83fd55776847",
 "type": "ENUMERATION",
 "choices": [
-"operator"
+"operator",
+"state"
 ]
 },
 {
@@ -16492,6 +19103,306 @@
 "name": "duplicate-of",
 "toId": "617ad6fadc334e18bed5d22196da76b0",
 "layer": null
+},
+{
+"name": "achieved",
+"toId": "1f7559c655695ad9bb3b32cf9a3d848b",
+"layer": 1
+},
+{
+"name": "better",
+"toId": "99cf2efcc5075c208f06107a831f6e1b",
+"layer": 2
+},
+{
+"name": "equal",
+"toId": "9a6bf44c95a250eb865f66b85685d72f",
+"layer": 2
+},
+{
+"name": "info",
+"toId": "fc797e7d923950959249e79736e5f566",
+"layer": 2
+},
+{
+"name": "object",
+"toId": "e3e49702fbdd5cfa925a29bd81d53120",
+"layer": 2
+},
+{
+"name": "achieved-desireds",
+"toId": "7915777e500941e8be3adc69c1c5cbc8",
+"layer": 1
+},
+{
+"name": "achieved-desireds-count",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 2
+},
+{
+"name": "avoid-desired",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "copied-from",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 2
+},
+{
+"name": "desired-count",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 2
+},
+{
+"name": "failed-grounding-desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "next-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 2
+},
+{
+"name": "object-state-desireds",
+"toId": "25b254d201ba4668a24d352166c10aca",
+"layer": 1
+},
+{
+"name": "preferred-desired",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 2
+},
+{
+"name": "preferred-indifferent",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "required-desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "super-preferred-desired",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "unachieved",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "unachieved-desireds",
+"toId": "b3e8c99c77444110951ea52ec8c32972",
+"layer": 1
+},
+{
+"name": "unachieved-desireds-count",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 2
+},
+{
+"name": "achieved-at-least",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 1
+},
+{
+"name": "unachieved-at-least",
+"toId": "dd5e88b0b20748cfb0cbcf2b74fe875d",
+"layer": 1
+},
+{
+"name": "world-context",
+"toId": "38eff57613884d79a4ab341f3ee4cd12",
+"layer": 1
+},
+{
+"name": "best",
+"toId": "acb058e65de3588ea3fa91764eb82201",
+"layer": 2
+},
+{
+"name": "count",
+"toId": "1f2c500130515719a195499965c1ed49",
+"layer": 2
+},
+{
+"name": "above",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "in",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "on",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "under",
+"toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": 2
+},
+{
+"name": "desireds-list",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 4
+},
+{
+"name": "illegal-desired",
+"toId": "044918e5195157afbb71ad8c7753105c",
+"layer": 4
+},
+{
+"name": "updated-time",
+"toId": "3a81f59f90585b00b205f51ad773e3e3",
+"layer": 4
+},
+{
+"name": "action-handle",
+"toId": "1aa0099bd4105a5c9ce29edee35659df",
+"layer": 1
+},
+{
+"name": "clean-counters",
+"toId": "418f2f9ac79c5caea1a52f51be584cbe",
+"layer": 4
+},
+{
+"name": "close-doors",
+"toId": "085ffaf7adb252c3bc0e9db03f4a2ddd",
+"layer": 4
+},
+{
+"name": "completed-task",
+"toId": "a8a639afa66b5ba5aff18c3ec8a54990",
+"layer": 4
+},
+{
+"name": "controlled-by",
+"toId": "a20be020139c5fa8bade26420ca3ac0d",
+"layer": 2
+},
+{
+"name": "dirty-dishes-in-dishwasher",
+"toId": "c54ec79272285e65a654c257f962e34c",
+"layer": 4
+},
+{
+"name": "discarded",
+"toId": "a20be020139c5fa8bade26420ca3ac0d",
+"layer": 4
+},
+{
+"name": "dishes-clean",
+"toId": "c4b2ee8188a354df9bf160fb41ce52bc",
+"layer": 4
+},
+{
+"name": "disjunction",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "executed-action",
+"toId": "85e90471d0d85c4aaa15e6a3112e14c3",
+"layer": 1
+},
+{
+"name": "explore-in-receptacle-handle",
+"toId": "faa5105f481e58e88b26e2d8756bb7f2",
+"layer": 4
+},
+{
+"name": "explore-receptacles",
+"toId": "c38aa98736af56f8b7e59dc1ce8390ea",
+"layer": 4
+},
+{
+"name": "failed-grounding",
+"toId": "afcb3c3e8c765dbdba1600305860a74e",
+"layer": 3
+},
+{
+"name": "grounded-object-handle",
+"toId": "b15214bd3a5458279ab82d5ec1296ae1",
+"layer": 4
+},
+{
+"name": "holding-object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 2
+},
+{
+"name": "imagined",
+"toId": "6639c4d329ec57b49a069123b58386bc",
+"layer": 4
+},
+{
+"name": "learn",
+"toId": "1810f43aae37507684059a373f922833",
+"layer": 1
+},
+{
+"name": "run-time-grounding",
+"toId": "ff754f8de3a25cb391f3c66bc08ca25e",
+"layer": 4
+},
+{
+"name": "selection-value",
+"toId": "e640ac5bd47a5331b637266071980a3a",
+"layer": 1
+},
+{
+"name": "self",
+"toId": "b42e5b5e4bf25b0abe812a238967d30d",
+"layer": 2
+},
+{
+"name": "stored",
+"toId": "a20be020139c5fa8bade26420ca3ac0d",
+"layer": 4
+},
+{
+"name": "task",
+"toId": "3080914bf03c5880ba7e9c3e4da6ba91",
+"layer": 1
+},
+{
+"name": "visited-all-objects",
+"toId": "9ee668c93e49571e820d6e1017f38c37",
+"layer": 4
+},
+{
+"name": "loop-start",
+"toId": "e2a05141ebe95f5d8665efc497545a8f",
+"layer": 1
+},
+{
+"name": "pass",
+"toId": "b9400cc21ddd58acabe7e5980f5df7b3",
+"layer": 1
+},
+{
+"name": "phase-copy",
+"toId": "c2089395cc7a58e69ef8e85f4097f6ef",
+"layer": 1
+},
+{
+"name": "close-doors-desired-added",
+"toId": "2bbdeaead36953fb83c793ca41dae4c7",
+"layer": 4
 }
 ]
 },
@@ -16499,7 +19410,10 @@
 "id": "5013f2b00b1e50a8a9fc1b01461d168e",
 "type": "ENUMERATION",
 "choices": [
-"no-change"
+"no-change",
+"conflict",
+"constraint-failure",
+"tie"
 ]
 },
 {
@@ -16517,6 +19431,101 @@
 "name": "name",
 "toId": "1aefd688cd2059a09b96550638b4472c",
 "layer": null
+},
+{
+"name": "evaluation",
+"toId": "1c2440c1fa734e26966eef784c4c2e23",
+"layer": null
+},
+{
+"name": "future-event",
+"toId": "9774af141a7747798500409b893f4519",
+"layer": null
+},
+{
+"name": "past-completion",
+"toId": "4c17ee7c5c894c39abe6722049a31817",
+"layer": null
+},
+{
+"name": "action-handle",
+"toId": "de139df208794a1cac35b3d436601459",
+"layer": 1
+},
+{
+"name": "argument-count",
+"toId": "ccafaa0503b44ebc9148f1744e0a4ff4",
+"layer": 2
+},
+{
+"name": "argument1",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 2
+},
+{
+"name": "argument2",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 2
+},
+{
+"name": "argument3",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "argument4",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 3
+},
+{
+"name": "current-evaluation-depth",
+"toId": "f0864b92e52941a1a2057bc2294be9b5",
+"layer": 2
+},
+{
+"name": "desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 2
+},
+{
+"name": "effect-desireds",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "future-event-disruption",
+"toId": "99806a5c05cc429ea5f7d8b658d3434b",
+"layer": 1
+},
+{
+"name": "pre-conditions-satisfied",
+"toId": "d005c774b59c48b0858620b4223003d0",
+"layer": 2
+},
+{
+"name": "super-desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": 1
+},
+{
+"name": "superstate",
+"toId": "aeead0a5f3bc4045ad66c8786191635e",
+"layer": 0
+},
+{
+"name": "task-operator",
+"toId": "7cae77c15b57415795c633a9b549ff88",
+"layer": 2
+},
+{
+"name": "action-time",
+"toId": "b2586e649c064af6a5a84f244a55d86f",
+"layer": null
+},
+{
+"name": "version-tag",
+"toId": "5f870ab44f4f5cb7aa99cc1f4aef0279",
+"layer": null
 }
 ]
 },
@@ -16524,7 +19533,14 @@
 "id": "1aefd688cd2059a09b96550638b4472c",
 "type": "ENUMERATION",
 "choices": [
-"exceed-depth"
+"exceed-depth",
+"task-operator",
+"cutoff-search",
+"finish-future-event",
+"fail-find-object-if-assume-grounding",
+"generic-operator",
+"assume-successful-grounding",
+"failed-grounding"
 ]
 },
 {
@@ -16606,6 +19622,111 @@
 "name": "no-local-negations",
 "toId": "4dfa7cb260c256139f1b2a183af2b4a1",
 "layer": null
+},
+{
+"name": "ground-object-attribute",
+"toId": "8e5c5712e20c5d3b9788f56528e8bcb5",
+"layer": null
+},
+{
+"name": "all-attributes-at-level",
+"toId": "60b0f85421ca5b98b8170b680841e712",
+"layer": null
+},
+{
+"name": "default-operator-copy",
+"toId": "5165aa976dd45d8e9a0b96ce4c698a83",
+"layer": null
+},
+{
+"name": "default-state-copy",
+"toId": "c0c1807e6ee3558eafcaadc62ab5bae0",
+"layer": null
+},
+{
+"name": "dont-copy",
+"toId": "c4ca2e501739579da0fc3cb2ef880f0d",
+"layer": null
+},
+{
+"name": "dont-copy-anything",
+"toId": "589eecb6ccb653b1999341ac9c68aff0",
+"layer": null
+},
+{
+"name": "dont-copy-object-attribute",
+"toId": "06111dd3398155229f76fc6dc0533b9e",
+"layer": null
+},
+{
+"name": "one-level-attributes",
+"toId": "eb6d6e2e08f657b08bb59fa0a193677d",
+"layer": null
+},
+{
+"name": "two-level-attributes",
+"toId": "0f5779d9c8f85a2d96af16cf2c7108ca",
+"layer": null
+},
+{
+"name": "copy-relation",
+"toId": "4f4c388038f758679a0a9b19902da933",
+"layer": null
+},
+{
+"name": "share-relation",
+"toId": "bcf9157b1f025a90a71e39dfd0c61208",
+"layer": null
+},
+{
+"name": "agent-world",
+"toId": "71880bbb69ae4b4b8c4969f9a29dfe24",
+"layer": 1
+},
+{
+"name": "internal-actions",
+"toId": "65481373e66d41528eaa296ad7d7c82a",
+"layer": 2
+},
+{
+"name": "dont-copy-object-atttribute",
+"toId": "54e8bae3fc25504ab8b53310f0084849",
+"layer": 2
+},
+{
+"name": "default-desired-copy",
+"toId": "914e8eeaf9bd5b599fda052ad4d28092",
+"layer": 2
+},
+{
+"name": "store",
+"toId": "47f41b1aa4ab5610a0f1d7d4ed3dcc03",
+"layer": 1
+},
+{
+"name": "desired-holding-object",
+"toId": "be9a0d0bc4885ece9885ff5d129f25a7",
+"layer": 1
+},
+{
+"name": "desired-property-achieved",
+"toId": "96a34b3e265d5fd5ae92d035d88f380c",
+"layer": 1
+},
+{
+"name": "desired-property-unachieved",
+"toId": "5bb6ef06dbaf5737a7e9c937d8855939",
+"layer": 1
+},
+{
+"name": "desired-relation",
+"toId": "27141ff79e015381bed6307dc425d7b3",
+"layer": 1
+},
+{
+"name": "grounding-relation",
+"toId": "3dab05e44f845e1c9be38d2c1def35a0",
+"layer": 3
 }
 ]
 },
@@ -16713,6 +19834,31 @@
 {
 "name": "type",
 "toId": "132e4e2dd26c5fc7b2e7c823daf779c2",
+"layer": null
+},
+{
+"name": "item",
+"toId": "8c8403bfaacf59798b359c17a141ace4",
+"layer": null
+},
+{
+"name": "item",
+"toId": "efb4f6748f1752e8b3b87bbe28bb3213",
+"layer": null
+},
+{
+"name": "choices",
+"toId": "f50e3413f051542c9382a3cf4ba4d9d6",
+"layer": null
+},
+{
+"name": "found-value",
+"toId": "6fb1a86cdf9257c0a020d1601f8baaa1",
+"layer": null
+},
+{
+"name": "not-all-operators-evaluated",
+"toId": "181809b854c9593aa1d0a6f45ba159d4",
 "layer": null
 }
 ]
@@ -16879,6 +20025,36 @@
 "name": "world",
 "toId": "8d74880b537d5789a432368619a28ea7",
 "layer": null
+},
+{
+"name": "random-continuation",
+"toId": "f7507d5abc0057edbb04944ffebf18fc",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "4eb156344beb51b98bde65939e02859c",
+"layer": null
+},
+{
+"name": "random-path",
+"toId": "cae00584b86e52239952323ac2f9872c",
+"layer": null
+},
+{
+"name": "failed-subgoal",
+"toId": "263da12b3f0a509fa336abd24a68070e",
+"layer": null
+},
+{
+"name": "failed-subgoal-operator",
+"toId": "b32c958f7c2d555f9e5ae7f5e7a156e9",
+"layer": null
+},
+{
+"name": "real",
+"toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+"layer": null
 }
 ]
 },
@@ -16940,6 +20116,7 @@
 "id": "52b66cbfe0305d458e32a5483070eae4",
 "type": "ENUMERATION",
 "choices": [
+"selection",
 "task-operator"
 ]
 },
@@ -16951,6 +20128,21 @@
 "name": "name",
 "toId": "02f43ec2e0be5b6c96082369d7f14de6",
 "layer": null
+},
+{
+"name": "failed-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": null
+},
+{
+"name": "failed-operator",
+"toId": "4002d51844d8545c98c4ab02b42e487b",
+"layer": null
+},
+{
+"name": "task-operator",
+"toId": "c9c462f423df5d319e3435a41cbbe3e0",
+"layer": null
 }
 ]
 },
@@ -16958,6 +20150,7 @@
 "id": "02f43ec2e0be5b6c96082369d7f14de6",
 "type": "ENUMERATION",
 "choices": [
+"fail-subgoal",
 "task-operator"
 ]
 },
@@ -17052,6 +20245,46 @@
 {
 "name": "under",
 "toId": "d0de8ea9636955839218162dc1397bd9",
+"layer": null
+},
+{
+"name": "local-version",
+"toId": "b7aa86678bb057bd956983c6c0528cac",
+"layer": null
+},
+{
+"name": "look-ahead-steps",
+"toId": "15de8981a41655829a5ccc9d72d08fd7",
+"layer": null
+},
+{
+"name": "parent-stamp",
+"toId": "db542d352a13549c8719dfedcb51acda",
+"layer": null
+},
+{
+"name": "parent-steps",
+"toId": "599bf55eaff2588d8014d1d5dfb9c973",
+"layer": null
+},
+{
+"name": "real",
+"toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+"layer": null
+},
+{
+"name": "stamp",
+"toId": "9ca93fc309a95729bed1f26e4666db15",
+"layer": null
+},
+{
+"name": "versioned-tag",
+"toId": "20ee29cd823954449e087daa4b99f5c1",
+"layer": null
+},
+{
+"name": "object-handle",
+"toId": "fea670fa59fa5e39b6f3c1539bd6ac21",
 "layer": null
 }
 ]
@@ -17208,6 +20441,71 @@
 "name": "world",
 "toId": "8d74880b537d5789a432368619a28ea7",
 "layer": null
+},
+{
+"name": "counted",
+"toId": "5386dd20b6ea5c83bd1c9276122272de",
+"layer": null
+},
+{
+"name": "counted-id",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "counted-id",
+"toId": "8d74880b537d5789a432368619a28ea7",
+"layer": null
+},
+{
+"name": "deep-copy-world",
+"toId": "164b28e931e95f5aadc858b249fa1234",
+"layer": null
+},
+{
+"name": "flags",
+"toId": "043849fd211c4ad7b436d77243f8edb1",
+"layer": null
+},
+{
+"name": "ground-count",
+"toId": "74d8ea9a8bdc5b4593b5a25be5ff3021",
+"layer": null
+},
+{
+"name": "ground-scope-declared",
+"toId": "49aecbc950c55d08863a672fc10a7b87",
+"layer": null
+},
+{
+"name": "ground-world-object",
+"toId": "15acbe50ca9b5138ba609236f038c0dd",
+"layer": null
+},
+{
+"name": "ground-world-objects",
+"toId": "53374d037d1e56e8b9804cef91cbe820",
+"layer": null
+},
+{
+"name": "grounding",
+"toId": "dce18c90e2795f878bd047bece2d2687",
+"layer": null
+},
+{
+"name": "internal-actions",
+"toId": "65481373e66d41528eaa296ad7d7c82a",
+"layer": null
+},
+{
+"name": "state-grounded",
+"toId": "f9a657ae611d514f80240bfd49629219",
+"layer": null
+},
+{
+"name": "real",
+"toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+"layer": null
 }
 ]
 },
@@ -17298,7 +20596,8 @@
 "id": "891a1483cb2a53039e3c5b205ba57cb8",
 "type": "ENUMERATION",
 "choices": [
-"failure-evaluation"
+"failure-evaluation",
+"selection"
 ]
 },
 {
@@ -17321,7 +20620,10 @@
 "id": "823c712a2fd358f49e0889da55e68a18",
 "type": "ENUMERATION",
 "choices": [
-"count-object"
+"count-object",
+"ground-finish",
+"ground-init",
+"ground-wme"
 ]
 },
 {
@@ -17339,7 +20641,10 @@
 "id": "3cb4c00c06995f63b8ea3089c4e26143",
 "type": "ENUMERATION",
 "choices": [
-"count-name-finish"
+"count-name-finish",
+"ground-finish",
+"ground-init",
+"ground-wme"
 ]
 },
 {
@@ -17357,7 +20662,10 @@
 "id": "5122fc07f2f5569c8948ba1e5b6a6bc9",
 "type": "ENUMERATION",
 "choices": [
-"count-desired-relation"
+"count-desired-relation",
+"ground-finish",
+"ground-init",
+"ground-wme"
 ]
 },
 {
@@ -17375,6 +20683,9 @@
 "id": "3b0d54e8aefd53baa5f73054e786c622",
 "type": "ENUMERATION",
 "choices": [
+"ground-finish",
+"ground-init",
+"ground-wme",
 "initialize-failure-evaluation"
 ]
 },
@@ -17393,7 +20704,10 @@
 "id": "21bd581cd3cf5fa4acae0eea17292962",
 "type": "ENUMERATION",
 "choices": [
-"count-desired-object"
+"count-desired-object",
+"ground-finish",
+"ground-init",
+"ground-wme"
 ]
 },
 {
@@ -17414,6 +20728,31 @@
 "name": "relation",
 "toId": "d0de8ea9636955839218162dc1397bd9",
 "layer": null
+},
+{
+"name": "att",
+"toId": "98f6f9b4703b5addb301d89697ca11c0",
+"layer": null
+},
+{
+"name": "id",
+"toId": "8d74880b537d5789a432368619a28ea7",
+"layer": null
+},
+{
+"name": "pre-conditions-satisfied",
+"toId": "fd5d5c13692b585e86a1c9abd43f39ce",
+"layer": null
+},
+{
+"name": "val",
+"toId": "fea670fa59fa5e39b6f3c1539bd6ac21",
+"layer": null
+},
+{
+"name": "version-tag",
+"toId": "39fe24ba034055eab5b49b9b46233f07",
+"layer": null
 }
 ]
 },
@@ -17421,7 +20760,10 @@
 "id": "8c06728fc6c25c94a073547b8450cdab",
 "type": "ENUMERATION",
 "choices": [
-"count-relation"
+"count-relation",
+"ground-finish",
+"ground-init",
+"ground-wme"
 ]
 },
 {
@@ -17588,6 +20930,31 @@
 "name": "type",
 "toId": "e1c14fd572a75ce9aacecc139ac972c6",
 "layer": null
+},
+{
+"name": "bound-check",
+"toId": "d56b7bc3455c52019815ac772eb5eda5",
+"layer": null
+},
+{
+"name": "minimum-numeric-value",
+"toId": "9da9b1798dfe53b48f76566d124af15e",
+"layer": null
+},
+{
+"name": "passed-down-minimum",
+"toId": "4b760fd8847350598876992e623dcaf1",
+"layer": null
+},
+{
+"name": "unary-success-best",
+"toId": "563c96f18d9b515bbe1f20860d5c8f4b",
+"layer": null
+},
+{
+"name": "world",
+"toId": "38eff57613884d79a4ab341f3ee4cd12",
+"layer": null
 }
 ]
 },
@@ -17657,6 +21024,21 @@
 "name": "value",
 "toId": "138f3369b46251d08fed21a14082acaa",
 "layer": null
+},
+{
+"name": "closed",
+"toId": "85842bc3c463583c886f3b8996705ec2",
+"layer": null
+},
+{
+"name": "lower-bound",
+"toId": "58a68d12d18c514c9258ccc9502cc9e2",
+"layer": null
+},
+{
+"name": "random-failure",
+"toId": "35eeb6fa9c465ab98bde982c056c3eb2",
+"layer": null
 }
 ]
 },
@@ -17674,7 +21056,13 @@
 {
 "id": "b18c05576c9f5a1e9c8a2bcf8f627979",
 "type": "SOAR_ID",
-"outEdges": []
+"outEdges": [
+{
+"name": "info",
+"toId": "06641e7d976447f4b7b0ef860ca5b118",
+"layer": null
+}
+]
 },
 {
 "id": "1d8d45ab1b285245a937c2f258a24472",
@@ -17721,6 +21109,21 @@
 "name": "task-operator",
 "toId": "7212798c9cef51ceaeebb90efc23f3a4",
 "layer": null
+},
+{
+"name": "copied-from",
+"toId": "7b4ad2e45c504371bef6827cb83f64e1",
+"layer": 1
+},
+{
+"name": "desireds",
+"toId": "f109d07ddb4b580a9885c431c73915a4",
+"layer": 1
+},
+{
+"name": "desireds-copy",
+"toId": "6500f76e1976567b92674a53c45d0793",
+"layer": 1
 }
 ]
 },
@@ -17740,11 +21143,13 @@
 "failure",
 "indifferent",
 "lose",
+"no-evaluation",
 "no-value",
 "novalue",
 "partial-failure",
 "partial-success",
 "prohibit-failure",
+"random-path-failure",
 "required-success",
 "success"
 ]
@@ -17903,6 +21308,66 @@
 "name": "two-level-attributes",
 "toId": "0f5779d9c8f85a2d96af16cf2c7108ca",
 "layer": null
+},
+{
+"name": "copy-relation",
+"toId": "4f4c388038f758679a0a9b19902da933",
+"layer": null
+},
+{
+"name": "share-relation",
+"toId": "bcf9157b1f025a90a71e39dfd0c61208",
+"layer": null
+},
+{
+"name": "agent-world",
+"toId": "71880bbb69ae4b4b8c4969f9a29dfe24",
+"layer": 1
+},
+{
+"name": "internal-actions",
+"toId": "65481373e66d41528eaa296ad7d7c82a",
+"layer": 2
+},
+{
+"name": "dont-copy-object-atttribute",
+"toId": "54e8bae3fc25504ab8b53310f0084849",
+"layer": 2
+},
+{
+"name": "default-desired-copy",
+"toId": "914e8eeaf9bd5b599fda052ad4d28092",
+"layer": 2
+},
+{
+"name": "store",
+"toId": "47f41b1aa4ab5610a0f1d7d4ed3dcc03",
+"layer": 1
+},
+{
+"name": "desired-holding-object",
+"toId": "be9a0d0bc4885ece9885ff5d129f25a7",
+"layer": 1
+},
+{
+"name": "desired-property-achieved",
+"toId": "96a34b3e265d5fd5ae92d035d88f380c",
+"layer": 1
+},
+{
+"name": "desired-property-unachieved",
+"toId": "5bb6ef06dbaf5737a7e9c937d8855939",
+"layer": 1
+},
+{
+"name": "desired-relation",
+"toId": "27141ff79e015381bed6307dc425d7b3",
+"layer": 1
+},
+{
+"name": "grounding-relation",
+"toId": "3dab05e44f845e1c9be38d2c1def35a0",
+"layer": 3
 }
 ]
 },
@@ -18213,6 +21678,51 @@
 "name": "world",
 "toId": "38eff57613884d79a4ab341f3ee4cd12",
 "layer": null
+},
+{
+"name": "cost-exceeded",
+"toId": "0ba7c5f5c7d958dc83c6b359adb557fc",
+"layer": null
+},
+{
+"name": "cost-within-cap",
+"toId": "db9dfa0ef5e958ac95459561e206aaf0",
+"layer": null
+},
+{
+"name": "random-continuation",
+"toId": "f7507d5abc0057edbb04944ffebf18fc",
+"layer": null
+},
+{
+"name": "state-value",
+"toId": "4474e887d33a54b1ba4cc0096d1c23ea",
+"layer": null
+},
+{
+"name": "duplicate-look-ahead-operator",
+"toId": "ed79f2f287535b13b492c9d92f3badae",
+"layer": null
+},
+{
+"name": "no-evaluation",
+"toId": "047c3a2ed5a1535cb07eeb48a4241637",
+"layer": null
+},
+{
+"name": "no-evaluation",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "lose",
+"toId": "047c3a2ed5a1535cb07eeb48a4241637",
+"layer": null
+},
+{
+"name": "lose",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
 }
 ]
 },
@@ -18235,7 +21745,9 @@
 "id": "312f587f38a15f84b7032ebbd124f960",
 "type": "ENUMERATION",
 "choices": [
-"none"
+"none",
+"constraint-failure",
+"multiple"
 ]
 },
 {
@@ -18336,7 +21848,8 @@
 "id": "c65ce3c18dc95e07ac9770aaaa2fc889",
 "type": "ENUMERATION",
 "choices": [
-"true"
+"true",
+"false"
 ]
 },
 {
@@ -18718,6 +22231,16 @@
 {
 "name": "type",
 "toId": "f3a29337f06e5970816c9dbe6b342f20",
+"layer": null
+},
+{
+"name": "flags",
+"toId": "043849fd211c4ad7b436d77243f8edb1",
+"layer": null
+},
+{
+"name": "state-grounded",
+"toId": "50c566b583ea557b80ea28256e1eb189",
 "layer": null
 }
 ]
@@ -19996,8 +23519,7 @@
 "toast",
 "turn-off",
 "turn-off-microwave",
-"turn-on",
-"turn-on-microwave"
+"turn-on"
 ]
 },
 {
@@ -20183,6 +23705,16 @@
 "name": "world",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
 "layer": null
+},
+{
+"name": "constants",
+"toId": "73ef9013b2c14b2aa7a6e8ece0297051",
+"layer": null
+},
+{
+"name": "problem-space",
+"toId": "b85c758d99fd415faef4d8b3c55ea115",
+"layer": null
 }
 ]
 },
@@ -20262,6 +23794,7 @@
 "id": "374805e3d77b5bffb666600ed73346aa",
 "type": "ENUMERATION",
 "choices": [
+"assume-successful-grounding",
 "clear-searched-hidden"
 ]
 },
@@ -20285,6 +23818,7 @@
 "id": "40ddb325759e5f429b8666ba75133376",
 "type": "ENUMERATION",
 "choices": [
+"assume-successful-grounding",
 "clear-searched",
 "clear-searched-hidden"
 ]
@@ -22036,34 +25570,2125 @@
 {
 "id": "1f13666f779f61fa4c1b7ccb16856789",
 "type": "INTEGER"
+},
+{
+"id": "e609b6597d5953bb972c3f2b62616b50",
+"type": "INTEGER"
+},
+{
+"id": "98f6f9b4703b5addb301d89697ca11c0",
+"type": "ENUMERATION",
+"choices": [
+"object",
+"object-handle",
+"objects"
+]
+},
+{
+"id": "6cf2455781685f7097fa0f26962f3fcd",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "query",
+"toId": "f8a5cd294bd45b219fe23e2283a3b6e6",
+"layer": 0
+},
+{
+"name": "retrieve",
+"toId": "18965c4333bc53459cb717b62e9e4196",
+"layer": 0
+}
+]
+},
+{
+"id": "94cc784004a659359799c004f92c5560",
+"type": "ENUMERATION",
+"choices": [
+"true",
+"false"
+]
+},
+{
+"id": "d56b7bc3455c52019815ac772eb5eda5",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "8c99ea1af181545f920838e2a88cff77",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "85842bc3c463583c886f3b8996705ec2",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "290665eb75385412aa7ce1eda6dc1a17",
+"type": "STRING"
+},
+{
+"id": "d080044b25ff514cbdb4adc5e8fb81e4",
+"type": "STRING"
+},
+{
+"id": "b20c06f3f9715631af4a783ad013c74b",
+"type": "SOAR_ID",
+"outEdges": []
+},
+{
+"id": "4f4c388038f758679a0a9b19902da933",
+"type": "STRING"
+},
+{
+"id": "3f933d7221e3549f97f441b611e4c2fc",
+"type": "STRING"
+},
+{
+"id": "5386dd20b6ea5c83bd1c9276122272de",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "att",
+"toId": "8e5c5712e20c5d3b9788f56528e8bcb5",
+"layer": null
+},
+{
+"name": "att",
+"toId": "98f6f9b4703b5addb301d89697ca11c0",
+"layer": null
+},
+{
+"name": "id",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": null
+},
+{
+"name": "id",
+"toId": "15acbe50ca9b5138ba609236f038c0dd",
+"layer": null
+},
+{
+"name": "id",
+"toId": "8d74880b537d5789a432368619a28ea7",
+"layer": null
+},
+{
+"name": "val",
+"toId": "fea670fa59fa5e39b6f3c1539bd6ac21",
+"layer": null
+}
+]
+},
+{
+"id": "164b28e931e95f5aadc858b249fa1234",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "10e4a32d4a465f11ab60b5d15738d0ae",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "b25760fe02de50119b08a6329ba8df7f",
+"type": "STRING"
+},
+{
+"id": "2fc23d9cde3d58ebb5237e51389cdb78",
+"type": "STRING"
+},
+{
+"id": "f109d07ddb4b580a9885c431c73915a4",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "copied-from",
+"toId": "2fc23d9cde3d58ebb5237e51389cdb78",
+"layer": 1
+}
+]
+},
+{
+"id": "6500f76e1976567b92674a53c45d0793",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "copied-from",
+"toId": "2fc23d9cde3d58ebb5237e51389cdb78",
+"layer": 2
+},
+{
+"name": "copied-from",
+"toId": "c7852203af9a5945adb51101edb1fe10",
+"layer": 2
+},
+{
+"name": "next-desireds",
+"toId": "6500f76e1976567b92674a53c45d0793",
+"layer": 2
+},
+{
+"name": "loop-start",
+"toId": "61019c3030cc5809936b80d4732aee4f",
+"layer": 2
+}
+]
+},
+{
+"id": "09df2e3a06dc54769211f440249e0ed8",
+"type": "INTEGER"
+},
+{
+"id": "ce0c0a913b565441ba591f789492871d",
+"type": "ENUMERATION",
+"choices": [
+"repeat-count",
+"termination"
+]
+},
+{
+"id": "553d247ff9fe5b199af90e23122c428e",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "argument1",
+"toId": "5a14856c2e1a5e65a926b1cdf3ee89be",
+"layer": 4
+},
+{
+"name": "argument2",
+"toId": "dce4b25a62fe56468a1549fc1ec3bed6",
+"layer": 4
+},
+{
+"name": "argument3",
+"toId": "b24613b351d35306b7e103fb3438bb12",
+"layer": 4
+},
+{
+"name": "command",
+"toId": "83de1635e08353dc96feaf6dacac882e",
+"layer": 4
+},
+{
+"name": "done-status",
+"toId": "76ebd90211c05bd99568e84f5024f89e",
+"layer": 4
+},
+{
+"name": "error-status",
+"toId": "b5f7449fdeb75283bd1fbfc00ca2fd28",
+"layer": 4
+},
+{
+"name": "name-attribute",
+"toId": "9938700aab5e52edb5468ab0032b0006",
+"layer": 4
+},
+{
+"name": "rules",
+"toId": "3cfb906dfd545f3383a248200b421ada",
+"layer": 4
+},
+{
+"name": "success-status",
+"toId": "2b0e7f77fb7953cca062488416fb7e72",
+"layer": 4
+}
+]
+},
+{
+"id": "811be0573c285ae0a20b2758e186c808",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "f81c532da34355e8b176ff28316d9eb6",
+"type": "STRING"
+},
+{
+"id": "fa4677a4a178577ea78a01edb1faf1f1",
+"type": "ENUMERATION",
+"choices": [
+"counter",
+"explicit",
+"none"
+]
+},
+{
+"id": "74d8ea9a8bdc5b4593b5a25be5ff3021",
+"type": "INTEGER"
+},
+{
+"id": "8e5c5712e20c5d3b9788f56528e8bcb5",
+"type": "STRING"
+},
+{
+"id": "49aecbc950c55d08863a672fc10a7b87",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "15acbe50ca9b5138ba609236f038c0dd",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "d1f7947fc8ba5c24bd361176eef90aa9",
+"layer": null
+},
+{
+"name": "object-handle",
+"toId": "fea670fa59fa5e39b6f3c1539bd6ac21",
+"layer": null
+}
+]
+},
+{
+"id": "53374d037d1e56e8b9804cef91cbe820",
+"type": "STRING"
+},
+{
+"id": "c067741347ef5a6bae0bf2116900e66d",
+"type": "INTEGER"
+},
+{
+"id": "dce18c90e2795f878bd047bece2d2687",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "efb4f6748f1752e8b3b87bbe28bb3213",
+"type": "STRING"
+},
+{
+"id": "8c8403bfaacf59798b359c17a141ace4",
+"type": "STRING"
+},
+{
+"id": "b7aa86678bb057bd956983c6c0528cac",
+"type": "STRING"
+},
+{
+"id": "7c26b3e3b75a576984ca4c82c2972d49",
+"type": "INTEGER"
+},
+{
+"id": "15de8981a41655829a5ccc9d72d08fd7",
+"type": "STRING"
+},
+{
+"id": "c68c314b73f45a978bb338064598415f",
+"type": "STRING"
+},
+{
+"id": "e2a05141ebe95f5d8665efc497545a8f",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "9a04e9028a2b54e0811459114491793a",
+"type": "ENUMERATION",
+"choices": [
+"none"
+]
+},
+{
+"id": "58a68d12d18c514c9258ccc9502cc9e2",
+"type": "ENUMERATION",
+"choices": [
+"none"
+]
+},
+{
+"id": "2087a3f77ca95fd6881802fb840e085e",
+"type": "STRING"
+},
+{
+"id": "085cc2fef12d53039c14ec4c7ced2192",
+"type": "ENUMERATION",
+"choices": [
+"nil"
+]
+},
+{
+"id": "3db678c34f65577b96a7b8693abddc73",
+"type": "STRING"
+},
+{
+"id": "7bf6fdfe026c5ab0a4d2b77cbf738c5c",
+"type": "INTEGER"
+},
+{
+"id": "6c5147c9555d5a13b729e775bae2101f",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "84f812a9d93e51e9b7ec9f250de65945",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "08880d74b49e5cb1b91edb41114d40ee",
+"type": "STRING"
+},
+{
+"id": "184aa3733ec556908a2440dc1694bf10",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "pass",
+"toId": "b9400cc21ddd58acabe7e5980f5df7b3",
+"layer": 1
+},
+{
+"name": "phase",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "repeat-count",
+"toId": "e85d4de93b665f3684f2628e86aad37d",
+"layer": 1
+}
+]
+},
+{
+"id": "535860d5abcf5cda86621e164e117213",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "pass",
+"toId": "b9400cc21ddd58acabe7e5980f5df7b3",
+"layer": 1
+},
+{
+"name": "phase",
+"toId": "617ad6fadc334e18bed5d22196da76b0",
+"layer": 1
+},
+{
+"name": "repeat-count",
+"toId": "e85d4de93b665f3684f2628e86aad37d",
+"layer": 1
+}
+]
+},
+{
+"id": "976434e994855408b8dc5581ab9a994c",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "action",
+"toId": "76274858f93a519595f6f299f92da5ff",
+"layer": 1
+},
+{
+"name": "action-handle",
+"toId": "9f96bf0af58e5fec8ed96d68c7f33c5a",
+"layer": 1
+},
+{
+"name": "action-handle",
+"toId": "de139df208794a1cac35b3d436601459",
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "9adacb4d272c56a284dba33ec16eb37d",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "a8c93fe450b654028490031ff64466d8",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "fed8f4198f0f533ba9151e1bdd6bb63e",
+"layer": 1
+},
+{
+"name": "command",
+"toId": "3fbab01edb6d5b65b4c8efcd2f505e0a",
+"layer": 1
+},
+{
+"name": "command-is-action-handle",
+"toId": "6f530de2cdd350dab980a850307817fe",
+"layer": 1
+},
+{
+"name": "name-attribute",
+"toId": "cdb0bd97dbf15d6ab7e7292132ba830e",
+"layer": 1
+},
+{
+"name": "rules",
+"toId": "b19c9d7575eb5b2b902f96aca360c06b",
+"layer": 1
+}
+]
+},
+{
+"id": "0e87e177083659c483c6167d8daf0ec8",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "action",
+"toId": "976434e994855408b8dc5581ab9a994c",
+"layer": 1
+},
+{
+"name": "action",
+"toId": "76274858f93a519595f6f299f92da5ff",
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "ce9db2ce313a53f88febcc08c20dd2ee",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "20a6358ce34155b292fc096b940242d7",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "2b14e5f214b05551b061492723a0bf43",
+"layer": 1
+},
+{
+"name": "command",
+"toId": "d5474988168e567398553cca0bb26406",
+"layer": 1
+},
+{
+"name": "done-status",
+"toId": "5ca74e074efe55489bb95168bd57869d",
+"layer": 1
+},
+{
+"name": "error-status",
+"toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61",
+"layer": 1
+},
+{
+"name": "name-attribute",
+"toId": "b5d1e43448c35e4fb1c9c670d8d4d21c",
+"layer": 1
+},
+{
+"name": "rules",
+"toId": "b1179c9d9eb45b07a9637d7128d027d2",
+"layer": 1
+},
+{
+"name": "rules",
+"toId": "b19c9d7575eb5b2b902f96aca360c06b",
+"layer": 1
+},
+{
+"name": "success-status",
+"toId": "98f6954bbb89555f92ea763afcfb81f5",
+"layer": 1
+}
+]
+},
+{
+"id": "db542d352a13549c8719dfedcb51acda",
+"type": "STRING"
+},
+{
+"id": "81f9b3d004a959c58c11417a584bca4e",
+"type": "STRING"
+},
+{
+"id": "599bf55eaff2588d8014d1d5dfb9c973",
+"type": "STRING"
+},
+{
+"id": "2ac37f1a1ecc5843b3a678bf4cf60d7d",
+"type": "INTEGER"
+},
+{
+"id": "b9400cc21ddd58acabe7e5980f5df7b3",
+"type": "STRING"
+},
+{
+"id": "4b760fd8847350598876992e623dcaf1",
+"type": "STRING"
+},
+{
+"id": "c2089395cc7a58e69ef8e85f4097f6ef",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "fd5d5c13692b585e86a1c9abd43f39ce",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "e4c38aa90a835d5b9933a63d6aa332a9",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "b8fcf9baf09f54058d44518afbad1e8d",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "8085af8d3cf655f49741040e7ccacd20",
+"type": "INTEGER"
+},
+{
+"id": "3f4464ea076f5d53a59616964e0b426e",
+"type": "STRING"
+},
+{
+"id": "f7507d5abc0057edbb04944ffebf18fc",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "0fc7ea3d911b5bd897aece1490b7e859",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "35eeb6fa9c465ab98bde982c056c3eb2",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "213ca7567f085c9aa92053910f918d17",
+"type": "STRING"
+},
+{
+"id": "1110ec443379511797d8faa52a1a5a4d",
+"type": "STRING"
+},
+{
+"id": "aaf7377361c95b2688adc3709ce5ef23",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "e85d4de93b665f3684f2628e86aad37d",
+"type": "INTEGER"
+},
+{
+"id": "7ad11fca13d353de9010fb51f266215a",
+"type": "STRING"
+},
+{
+"id": "157984e2172252298be27b0f34edf5b9",
+"type": "ENUMERATION",
+"choices": [
+"failure",
+"success"
+]
+},
+{
+"id": "bd011ee6f28d50bca853cefeb8abb17d",
+"type": "ENUMERATION",
+"choices": [
+"failure"
+]
+},
+{
+"id": "2fc217af0d2357a588d548545ca67f52",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "copy-destination",
+"toId": "c5a175f7c8645981a4338521379e847c",
+"layer": 0
+},
+{
+"name": "copy-name",
+"toId": "0b4a7bd2d2bb5701a80c17feda8b8546",
+"layer": 0
+},
+{
+"name": "depth",
+"toId": "4a2e6b1ddaed5875a6e2f6e076c40210",
+"layer": 0
+},
+{
+"name": "identifier",
+"toId": "89aa2f92269257ff98338c48a93628a9",
+"layer": 0
+},
+{
+"name": "identifier",
+"toId": "cca1a072420d5e809ee4c9c868d7806d",
+"layer": 0
+},
+{
+"name": "result",
+"toId": "4c50b7c19a4c5c828afded034c7d7053",
+"layer": 0
+},
+{
+"name": "result",
+"toId": "701cff814e3f593d80f9564cc6296791",
+"layer": 0
+},
+{
+"name": "retrieved",
+"toId": "73529101dea7513da6b7a77bcbf8b074",
+"layer": 0
+}
+]
+},
+{
+"id": "2ca2c5962e2956a08afbf24bfb19c103",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "73529101dea7513da6b7a77bcbf8b074",
+"type": "STRING"
+},
+{
+"id": "3af128b98edd51769057646af505c35f",
+"type": "STRING"
+},
+{
+"id": "5b11a3063a14598ca8811291d2b376c3",
+"type": "INTEGER"
+},
+{
+"id": "b025d2d73aff510ab76039d018716c92",
+"type": "STRING"
+},
+{
+"id": "d79c6e274bba5a3793609d5cb06eac70",
+"type": "ENUMERATION",
+"choices": [
+"ongoing"
+]
+},
+{
+"id": "92ad285bbdcf5dd0b15c48165797ccfb",
+"type": "ENUMERATION",
+"choices": [
+"ongoing"
+]
+},
+{
+"id": "bcf9157b1f025a90a71e39dfd0c61208",
+"type": "STRING"
+},
+{
+"id": "f4d24c97cf8a50b9a98da80d2e95604c",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "identifier",
+"toId": "882e3c87cc555aa2b79f8b4f2613b044",
+"layer": 0
+},
+{
+"name": "identifier",
+"toId": "89aa2f92269257ff98338c48a93628a9",
+"layer": 0
+},
+{
+"name": "result",
+"toId": "9beb7077d5b7577ca3d936657f80deb0",
+"layer": 0
+},
+{
+"name": "result",
+"toId": "4c50b7c19a4c5c828afded034c7d7053",
+"layer": 0
+}
+]
+},
+{
+"id": "cd4de09e389a57ce9574d46152bef4b2",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "result",
+"toId": "058f930a5e5d521babd5e9841f1df0f0",
+"layer": 0
+},
+{
+"name": "result",
+"toId": "970e228f0f9753e8b6dcd0c6bcd1899e",
+"layer": 0
+},
+{
+"name": "store",
+"toId": "9af0a76fa9105e9baeb476cb7e11db19",
+"layer": 0
+},
+{
+"name": "store",
+"toId": "b025d2d73aff510ab76039d018716c92",
+"layer": 0
+}
+]
+},
+{
+"id": "a32bd277f4ff5e089f60a16decae8f3f",
+"type": "STRING"
+},
+{
+"id": "9ca93fc309a95729bed1f26e4666db15",
+"type": "STRING"
+},
+{
+"id": "637e3db74ddd5b64b8157a9496571c45",
+"type": "STRING"
+},
+{
+"id": "740809a1dc455cc1b3ec7869c5d1a01f",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "f9a657ae611d514f80240bfd49629219",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "4474e887d33a54b1ba4cc0096d1c23ea",
+"type": "STRING"
+},
+{
+"id": "142d320b6ce951d7ac1df1d1b44e6071",
+"type": "STRING"
+},
+{
+"id": "1d2e4e43bf905861b0181076004b9347",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "5fd957c2100058d99ac1b7ca0cec23e6",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "8eb0002ccf6d579789aea10f37d3f8bb",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "max-depth",
+"toId": "085cc2fef12d53039c14ec4c7ced2192",
+"layer": 0
+},
+{
+"name": "recursive",
+"toId": "aaf7377361c95b2688adc3709ce5ef23",
+"layer": 0
+},
+{
+"name": "result",
+"toId": "970e228f0f9753e8b6dcd0c6bcd1899e",
+"layer": 0
+},
+{
+"name": "store",
+"toId": "b025d2d73aff510ab76039d018716c92",
+"layer": 0
+},
+{
+"name": "store-new",
+"toId": "c5e959e8a80e565186527dfeeb0361b7",
+"layer": 0
+}
+]
+},
+{
+"id": "c5e959e8a80e565186527dfeeb0361b7",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "103a466c0c1957d48f0ced94ce652483",
+"type": "STRING"
+},
+{
+"id": "96439f9d7fd45708a835401a8ba82505",
+"type": "SOAR_ID",
+"outEdges": []
+},
+{
+"id": "36fbcefbe6d7589b89f370e5a258c6ff",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "0",
+"toId": "b025d2d73aff510ab76039d018716c92",
+"layer": 0
+}
+]
+},
+{
+"id": "ac0962ef17115115a9a092fd9cf5793a",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "54d419e2faad5e349ded1e48f64de99c",
+"type": "STRING"
+},
+{
+"id": "563c96f18d9b515bbe1f20860d5c8f4b",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "fea670fa59fa5e39b6f3c1539bd6ac21",
+"type": "STRING"
+},
+{
+"id": "39fe24ba034055eab5b49b9b46233f07",
+"type": "STRING"
+},
+{
+"id": "20ee29cd823954449e087daa4b99f5c1",
+"type": "STRING"
+},
+{
+"id": "76274858f93a519595f6f299f92da5ff",
+"type": "SOAR_ID",
+"outEdges": []
+},
+{
+"id": "9adacb4d272c56a284dba33ec16eb37d",
+"type": "STRING"
+},
+{
+"id": "ce9db2ce313a53f88febcc08c20dd2ee",
+"type": "ENUMERATION",
+"choices": [
+"argument1"
+]
+},
+{
+"id": "5a14856c2e1a5e65a926b1cdf3ee89be",
+"type": "ENUMERATION",
+"choices": [
+"argument1"
+]
+},
+{
+"id": "a8c93fe450b654028490031ff64466d8",
+"type": "STRING"
+},
+{
+"id": "20a6358ce34155b292fc096b940242d7",
+"type": "ENUMERATION",
+"choices": [
+"argument2"
+]
+},
+{
+"id": "dce4b25a62fe56468a1549fc1ec3bed6",
+"type": "ENUMERATION",
+"choices": [
+"argument2"
+]
+},
+{
+"id": "fed8f4198f0f533ba9151e1bdd6bb63e",
+"type": "STRING"
+},
+{
+"id": "2b14e5f214b05551b061492723a0bf43",
+"type": "ENUMERATION",
+"choices": [
+"argument3"
+]
+},
+{
+"id": "b24613b351d35306b7e103fb3438bb12",
+"type": "ENUMERATION",
+"choices": [
+"argument3"
+]
+},
+{
+"id": "3fbab01edb6d5b65b4c8efcd2f505e0a",
+"type": "STRING"
+},
+{
+"id": "d5474988168e567398553cca0bb26406",
+"type": "ENUMERATION",
+"choices": [
+"perform-action"
+]
+},
+{
+"id": "83de1635e08353dc96feaf6dacac882e",
+"type": "ENUMERATION",
+"choices": [
+"perform-action"
+]
+},
+{
+"id": "6f530de2cdd350dab980a850307817fe",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "c7852203af9a5945adb51101edb1fe10",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "loop-start",
+"toId": "a7125979259e53948de61864ad0b5526",
+"layer": 2
+},
+{
+"name": "next-desireds",
+"toId": "6500f76e1976567b92674a53c45d0793",
+"layer": 2
+},
+{
+"name": "next-desireds",
+"toId": "c7852203af9a5945adb51101edb1fe10",
+"layer": 2
+}
+]
+},
+{
+"id": "c5a175f7c8645981a4338521379e847c",
+"type": "SOAR_ID",
+"outEdges": []
+},
+{
+"id": "0b4a7bd2d2bb5701a80c17feda8b8546",
+"type": "STRING"
+},
+{
+"id": "4a2e6b1ddaed5875a6e2f6e076c40210",
+"type": "STRING"
+},
+{
+"id": "5ca74e074efe55489bb95168bd57869d",
+"type": "ENUMERATION",
+"choices": [
+"complete",
+"interrupted",
+"success"
+]
+},
+{
+"id": "76ebd90211c05bd99568e84f5024f89e",
+"type": "ENUMERATION",
+"choices": [
+"complete",
+"interrupted",
+"success"
+]
+},
+{
+"id": "1d8e5a48ddcf5a74b6a8a0313ea6ff61",
+"type": "ENUMERATION",
+"choices": [
+"error",
+"failure"
+]
+},
+{
+"id": "b5f7449fdeb75283bd1fbfc00ca2fd28",
+"type": "ENUMERATION",
+"choices": [
+"error",
+"failure"
+]
+},
+{
+"id": "882e3c87cc555aa2b79f8b4f2613b044",
+"type": "STRING"
+},
+{
+"id": "89aa2f92269257ff98338c48a93628a9",
+"type": "STRING"
+},
+{
+"id": "cca1a072420d5e809ee4c9c868d7806d",
+"type": "STRING"
+},
+{
+"id": "cdb0bd97dbf15d6ab7e7292132ba830e",
+"type": "STRING"
+},
+{
+"id": "b5d1e43448c35e4fb1c9c670d8d4d21c",
+"type": "ENUMERATION",
+"choices": [
+"name"
+]
+},
+{
+"id": "9938700aab5e52edb5468ab0032b0006",
+"type": "ENUMERATION",
+"choices": [
+"name"
+]
+},
+{
+"id": "d1f7947fc8ba5c24bd361176eef90aa9",
+"type": "STRING"
+},
+{
+"id": "f8a5cd294bd45b219fe23e2283a3b6e6",
+"type": "STRING"
+},
+{
+"id": "9beb7077d5b7577ca3d936657f80deb0",
+"type": "INTEGER"
+},
+{
+"id": "4c50b7c19a4c5c828afded034c7d7053",
+"type": "INTEGER"
+},
+{
+"id": "701cff814e3f593d80f9564cc6296791",
+"type": "ENUMERATION",
+"choices": [
+"failure",
+"success"
+]
+},
+{
+"id": "058f930a5e5d521babd5e9841f1df0f0",
+"type": "INTEGER"
+},
+{
+"id": "970e228f0f9753e8b6dcd0c6bcd1899e",
+"type": "ENUMERATION",
+"choices": [
+"success"
+]
+},
+{
+"id": "18965c4333bc53459cb717b62e9e4196",
+"type": "STRING"
+},
+{
+"id": "b1179c9d9eb45b07a9637d7128d027d2",
+"type": "ENUMERATION",
+"choices": [
+"environment"
+]
+},
+{
+"id": "b19c9d7575eb5b2b902f96aca360c06b",
+"type": "ENUMERATION",
+"choices": [
+"environment"
+]
+},
+{
+"id": "3cfb906dfd545f3383a248200b421ada",
+"type": "ENUMERATION",
+"choices": [
+"environment"
+]
+},
+{
+"id": "9af0a76fa9105e9baeb476cb7e11db19",
+"type": "STRING"
+},
+{
+"id": "98f6954bbb89555f92ea763afcfb81f5",
+"type": "ENUMERATION",
+"choices": [
+"success"
+]
+},
+{
+"id": "2b0e7f77fb7953cca062488416fb7e72",
+"type": "ENUMERATION",
+"choices": [
+"success"
+]
+},
+{
+"id": "a7125979259e53948de61864ad0b5526",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "61019c3030cc5809936b80d4732aee4f",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "8c6046c970995a8883d0c7876377ede8",
+"type": "STRING"
+},
+{
+"id": "28bf45f5abc85acea0918bf8d6af1e46",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "match",
+"toId": "08204731d59356899aafbbc2100765d7",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "record",
+"toId": "ac3c949b8be953d58dabe9b3257f6f9d",
+"layer": 1
+},
+{
+"name": "argument-ok",
+"toId": "5547fa68936053a1aebe62280cc2b45a",
+"layer": 1
+},
+{
+"name": "slot",
+"toId": "672296502c335580b811290885bec38f",
+"layer": 1
+}
+]
+},
+{
+"id": "d6e840a5cad55916ac72e3880d27ba4f",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "match",
+"toId": "08204731d59356899aafbbc2100765d7",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "record",
+"toId": "ac3c949b8be953d58dabe9b3257f6f9d",
+"layer": 1
+},
+{
+"name": "argument-ok",
+"toId": "5547fa68936053a1aebe62280cc2b45a",
+"layer": 1
+},
+{
+"name": "slot",
+"toId": "672296502c335580b811290885bec38f",
+"layer": 1
+}
+]
+},
+{
+"id": "ac2e83d05f125bd48a000b8b9306a657",
+"type": "STRING"
+},
+{
+"id": "49b3a938f7e05099b3edb262d0319a97",
+"type": "STRING"
+},
+{
+"id": "dfcca507ff55549cb33905e1d6966ee6",
+"type": "INTEGER"
+},
+{
+"id": "f8efc4102e105de5b6798862d910d59e",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "failed-operator",
+"toId": "4d7eafafac2a5812ba1e3c59778c658a",
+"layer": 1
+}
+]
+},
+{
+"id": "e52c2d2aa08d5a458cf64888d0229fbb",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "failed-operator",
+"toId": "4d7eafafac2a5812ba1e3c59778c658a",
+"layer": 1
+}
+]
+},
+{
+"id": "4634409244ea5194a15afd49957c05bf",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "624ea8a4847d56378203b6f0b370d2dc",
+"type": "STRING"
+},
+{
+"id": "7228d3a481205b61b06e6a76813348b8",
+"type": "ENUMERATION",
+"choices": [
+"fail",
+"interrupt",
+"reject"
+]
+},
+{
+"id": "e4600f0b2a8652eba0862b2c5a1bc728",
+"type": "STRING"
+},
+{
+"id": "4a1f7ad9aa3157eb927783679568541a",
+"type": "STRING"
+},
+{
+"id": "e597d2ceac69518b85f25ee75f38ffcd",
+"type": "STRING"
+},
+{
+"id": "9028408bbf59567f835474f2b5bebc19",
+"type": "INTEGER"
+},
+{
+"id": "79dd80fcee9b5241a49448afcc832913",
+"type": "STRING"
+},
+{
+"id": "25352e3d49725f3790dcf89bed168b27",
+"type": "STRING"
+},
+{
+"id": "08b2196bb26259d6a6cc5deb2cda8ff8",
+"type": "INTEGER"
+},
+{
+"id": "4d7eafafac2a5812ba1e3c59778c658a",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "argument1",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "8244e15d972c5079a04fb809d215a226",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "c09feb3b702b540c925afa2ff65f9505",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "command",
+"toId": "48907f8045535f219c3f6c9b623e3bb3",
+"layer": 1
+},
+{
+"name": "error-info",
+"toId": "ec73533cef445c0589a64f932c80e285",
+"layer": 1
+},
+{
+"name": "failure-count",
+"toId": "127d0acb72e0558ca80d97819a548cdd",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "08880d74b49e5cb1b91edb41114d40ee",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "71810cab8fef4214a40e5800a05bdff0",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "ec8cb25f6551493da1874c5a07adb0fe",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "187bf25683f0401d95ede0de49a50dcf",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "680bad3e6d9d422286bf9986e8c4421e",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "a64a5f1334be4f50a3d2654548b22a10",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "61a92388b06c4a4bae2224ff443d374b",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "38a3fa31e44640c8b67eb93d8dd11f0c",
+"layer": 1
+},
+{
+"name": "permanent",
+"toId": "ffa5aa32fa025fd6a06d6c5c762512dd",
+"layer": 1
+},
+{
+"name": "reason",
+"toId": "9d111ae6f09258a7a84bed59e7bfbc90",
+"layer": 1
+},
+{
+"name": "rejecting",
+"toId": "b303d23b06c05d14a6072a2e9d021707",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "source-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+}
+]
+},
+{
+"id": "08204731d59356899aafbbc2100765d7",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "ac3c949b8be953d58dabe9b3257f6f9d",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "argument1",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 1
+},
+{
+"name": "argument1",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "c71b2665c7875843a80a00e71ac1f56c",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 1
+},
+{
+"name": "argument2",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 1
+},
+{
+"name": "argument3",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 1
+},
+{
+"name": "command",
+"toId": "dd51a2afe5395a14a4a45149e076504f",
+"layer": 1
+},
+{
+"name": "failure-count",
+"toId": "56da2e6eed1453ec91ba40d63993d87a",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "08880d74b49e5cb1b91edb41114d40ee",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "71810cab8fef4214a40e5800a05bdff0",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "ec8cb25f6551493da1874c5a07adb0fe",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "187bf25683f0401d95ede0de49a50dcf",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "680bad3e6d9d422286bf9986e8c4421e",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "a64a5f1334be4f50a3d2654548b22a10",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "61a92388b06c4a4bae2224ff443d374b",
+"layer": 1
+},
+{
+"name": "operator-name",
+"toId": "38a3fa31e44640c8b67eb93d8dd11f0c",
+"layer": 1
+},
+{
+"name": "permanent",
+"toId": "fe513fc83f735a40a20456482a68da14",
+"layer": 1
+},
+{
+"name": "rejecting",
+"toId": "62f1482b894a58bfbacd7aabaab6fb1e",
+"layer": 1
+}
+]
+},
+{
+"id": "48907f8045535f219c3f6c9b623e3bb3",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "error-info",
+"toId": "ec73533cef445c0589a64f932c80e285",
+"layer": 1
+},
+{
+"name": "status",
+"toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61",
+"layer": 1
+}
+]
+},
+{
+"id": "dd51a2afe5395a14a4a45149e076504f",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "status",
+"toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61",
+"layer": 1
+}
+]
+},
+{
+"id": "ec73533cef445c0589a64f932c80e285",
+"type": "STRING"
+},
+{
+"id": "127d0acb72e0558ca80d97819a548cdd",
+"type": "INTEGER"
+},
+{
+"id": "56da2e6eed1453ec91ba40d63993d87a",
+"type": "STRING"
+},
+{
+"id": "ffa5aa32fa025fd6a06d6c5c762512dd",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "fe513fc83f735a40a20456482a68da14",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "9d111ae6f09258a7a84bed59e7bfbc90",
+"type": "ENUMERATION",
+"choices": [
+"failure",
+"output-error",
+"stuck"
+]
+},
+{
+"id": "b303d23b06c05d14a6072a2e9d021707",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "62f1482b894a58bfbacd7aabaab6fb1e",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "4b61015f4756543181907157c0797c1b",
+"type": "ENUMERATION",
+"choices": [
+"false"
+]
+},
+{
+"id": "4eb156344beb51b98bde65939e02859c",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "cae00584b86e52239952323ac2f9872c",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "5547fa68936053a1aebe62280cc2b45a",
+"type": "ENUMERATION",
+"choices": [
+"argument1",
+"argument2",
+"argument3"
+]
+},
+{
+"id": "672296502c335580b811290885bec38f",
+"type": "ENUMERATION",
+"choices": [
+"argument1",
+"argument2",
+"argument3"
+]
+},
+{
+"id": "ed79f2f287535b13b492c9d92f3badae",
+"type": "STRING"
+},
+{
+"id": "5025b94e111255fea3c91ef741df7692",
+"type": "STRING"
+},
+{
+"id": "e797aedc9eab5a83b7b51b4e15b0b22f",
+"type": "STRING"
+},
+{
+"id": "47a14293e0c9586da294526b5dc83bee",
+"type": "STRING"
+},
+{
+"id": "0cdab67c75f851e7b3175e52444b81c0",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "d0143d1906fc5c0eba80f8867ec434be",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "d799a60794a6523ab77a3c3aebb6d085",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "a4b0fae5cf425e91a8aab53711624604",
+"type": "ENUMERATION",
+"choices": [
+"false"
+]
+},
+{
+"id": "2bbdeaead36953fb83c793ca41dae4c7",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "28e92931912c5c0ba31a26c41809c63f",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "f37ed45bd4c056c0bca8de990c2f7c70",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "original",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 1
+},
+{
+"name": "original",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 1
+}
+]
+},
+{
+"id": "be9a0d0bc4885ece9885ff5d129f25a7",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "96a34b3e265d5fd5ae92d035d88f380c",
+"type": "ENUMERATION",
+"choices": [
+"accessible",
+"activated",
+"broken",
+"cleaned-by",
+"confirmed",
+"cook-state",
+"cookable",
+"cooked-by",
+"dirty",
+"discarded",
+"fill-amount",
+"in-view",
+"liquid-contents",
+"open",
+"reachable",
+"sliced",
+"visible"
+]
+},
+{
+"id": "5bb6ef06dbaf5737a7e9c937d8855939",
+"type": "ENUMERATION",
+"choices": [
+"broken",
+"class",
+"confirmed",
+"cook-state",
+"cookable",
+"dirty",
+"discarded",
+"fill-amount",
+"liquid-contents",
+"looked-at",
+"reachable",
+"sliced",
+"visible"
+]
+},
+{
+"id": "27141ff79e015381bed6307dc425d7b3",
+"type": "ENUMERATION",
+"choices": [
+"in",
+"on"
+]
+},
+{
+"id": "3dab05e44f845e1c9be38d2c1def35a0",
+"type": "ENUMERATION",
+"choices": [
+"above",
+"below",
+"controlled-by",
+"discarded",
+"in",
+"next-to",
+"on",
+"stored"
+]
+},
+{
+"id": "e48ba3fc4a9b5aebaea93c56ddce97c4",
+"type": "STRING"
+},
+{
+"id": "ace1d35888ab5cce86ae4839677a53bb",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "ae3f63cf9e11500eb1ff349b5d821f62",
+"type": "STRING"
+},
+{
+"id": "803614d4fa0f55ef9b35ed3557084a4d",
+"type": "INTEGER"
+},
+{
+"id": "50c566b583ea557b80ea28256e1eb189",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "5f870ab44f4f5cb7aa99cc1f4aef0279",
+"type": "STRING"
+},
+{
+"id": "7dd289bff89c50f2b76bd4bb6cf72ef1",
+"type": "STRING"
+},
+{
+"id": "263da12b3f0a509fa336abd24a68070e",
+"type": "STRING"
+},
+{
+"id": "b32c958f7c2d555f9e5ae7f5e7a156e9",
+"type": "STRING"
+},
+{
+"id": "c9c462f423df5d319e3435a41cbbe3e0",
+"type": "ENUMERATION",
+"choices": [
+"false"
+]
+},
+{
+"id": "6a7a789b3b525ca2ac6d7c73046afb41",
+"type": "STRING"
+},
+{
+"id": "edd34ba28f7757d996f40718ed825313",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "eggcracked",
+"toId": "e63637d9b0f250edad0dbe18151c5bfd",
+"layer": 4
+}
+]
+},
+{
+"id": "e63637d9b0f250edad0dbe18151c5bfd",
+"type": "ENUMERATION",
+"choices": [
+"egg"
+]
 }
 ],
 "substates": {
 "soar-base": {},
 "selection-world": {
-"strategies/iterative-deepening/Impasse__Operator_Tie": "47d71431d9625fe19ae1896d504688a2",
-"strategies/iterative-deepening/Impasse__Operator_Tie/evaluate-operator": "33d440f59f4f55aa857af8a71793ef1e",
-"strategies/iterative-deepening/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie": "d0727c46b45c580cbfc9b6d29ad43d0d",
-"strategies/iterative-deepening/Impasse__Operator_Tie/evaluate-operator/task-operator": "a8e1948503c95caab3825829563e996a",
-"strategies/iterative-deepening/Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change": "2a15b759310a54b8820e79da93a2fbc4",
-"strategies/first-success/Operator_Tie": "99c7614894285ce1a842fa1ca7401888",
-"Operator_Tie": "99c7614894285ce1a842fa1ca7401888",
-"Operator_Tie/evaluate-operator": "a3140e90c61b5c4f9ed9d45ee5b8b323",
-"Operator_Tie/evaluate-operator/Operator_Constraint-Failure": "3432ff6d5e08581dacbc3b662b0e86ec",
-"Operator_Tie/evaluate-operator/Operator_Tie": "bf42c85b9ae45508a2bbf1ce8854e749",
-"Operator_Tie/evaluate-operator/State_No-Change": "2e9f5a4e3774596191881aba7026976f",
-"Operator_Tie/evaluate-operator/State_No-Change/State_No-Change": "a88e1018f59d5f7bac98166dc5621b0f",
-"Operator_Tie/Impasse__State_No-Change": "e14a6b6a02fd5de2b7744aff032feceb"
+"Impasse__Operator_Tie": "47d71431d9625fe19ae1896d504688a2",
+"Impasse__Operator_Tie/evaluate-operator": "33d440f59f4f55aa857af8a71793ef1e",
+"Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie": "d0727c46b45c580cbfc9b6d29ad43d0d",
+"Impasse__Operator_Tie/evaluate-operator/task-operator": "a8e1948503c95caab3825829563e996a",
+"Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change": "2a15b759310a54b8820e79da93a2fbc4",
+"Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Constraint-Failure": "3432ff6d5e08581dacbc3b662b0e86ec",
+"Impasse__Operator_Tie/evaluate-operator/Impasse__State_No-Change": "2e9f5a4e3774596191881aba7026976f",
+"Impasse__Operator_Tie/evaluate-operator/Impasse__State_No-Change/Impasse__State_No-Change": "a88e1018f59d5f7bac98166dc5621b0f",
+"Impasse__Operator_Tie/Impasse__State_No-Change": "e14a6b6a02fd5de2b7744aff032feceb"
 },
 "agent-world": {
-"Impasse__Operator_Tie": "50f50c229eef42b8815fcf15ec7bedf8",
-"Impasse__Operator_Tie/evaluate-operator": "73c1396f108145e28b7a95e294f4f9cf",
 "goal-completed": "c47fafe304264ed9962edc28a7c97d1e",
-"events/Impasse__Operator_Tie": "50f50c229eef42b8815fcf15ec7bedf8",
-"events/Impasse__Operator_Tie/evaluate-operator": "73c1396f108145e28b7a95e294f4f9cf",
-"events/Impasse__State_No-Change": "824cbfd5607548d59d67c915b8b082e9",
 "Impasse__Operator_Conflict": "fa01362a0a0b48648ea031430d6bad41",
-"generic-operator": "bc9f1b27c2a0470c942172ecb51bd500"
+"generic-operator": "bc9f1b27c2a0470c942172ecb51bd500",
+"Impasse__State_No-Change": "824cbfd5607548d59d67c915b8b082e9"
 },
 "object-world": {
 "Impasse__Operator_Tie": "50f50c229eef42b8815fcf15ec7bedf8",
@@ -22085,8 +27710,8 @@
 },
 "layers": [
 "soar-base",
-"selection-world",
 "agent-world",
+"selection-world",
 "object-world",
 "thor-soar",
 "thor-tasks"

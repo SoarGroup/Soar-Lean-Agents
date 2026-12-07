@@ -1,29 +1,49 @@
 # selection-world
 #
-# Operator selection by look-ahead. When operators tie, an evaluation substate applies each candidate (in a copy 
-# of the state) and compares the outcomes; the project supplies the evaluation machinery and the strategies that 
-# decide how deep and how to prefer outcomes. Task independent: it only needs ^desireds on the state and task 
-# operators marked ^task-operator.
+# Operator selection by look-ahead for agent-world programs. When operators tie, an evaluation substate applies each
+# candidate (in a copy of the state and its world) and compares the outcomes; the project holds the evaluation machinery,
+# iterative deepening (depth, cost cap, lower bounds, grounding) and first-success. Since v2.50 it is loaded after
+# agent-world and holds every look-ahead rule, including the copy of the evaluated operator and its desireds, path cost,
+# cutoff-search, random continuation and fail-subgoal in look-ahead (moved from agent-world and soar-base). Organized
+# as a standard Visual Soar project: folders only for operators and impasses (L6-018).
 #
-# Requires: soar-base.
+# Requires: soar-base, agent-world.
 # Loaded by: soar-library.soar
 #
-# Contents (rules per file)
-#      4  _flags.soar: Defaults for the flags the selection rules read (optimize, aspiration-step, progress-threshold, failure-grounding).
-#     44  Operator_Tie/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
-#      7  Operator_Tie/evaluate-operator.soar: The evaluate-operator operator: proposed per tied operator, creates the evaluation when selected.
-#      1  Operator_Tie/Impasse__State_No-Change/elaborations.soar: Conflict rejection in the selection space (default*select*reject*conflict).
-#     38  Operator_Tie/evaluate-operator/elaborations.soar: Evaluation substate: copies the state, desireds and world into the substate, applies the evaluated operator, detects success/failure and reports it.
-#      1  Operator_Tie/evaluate-operator/task-operator.soar: Applying the task operator being evaluated inside the evaluation substate.
-#      1  Operator_Tie/evaluate-operator/Operator_Constraint-Failure/elaborations.soar
-#      2  Operator_Tie/evaluate-operator/Operator_Tie/elaborations.soar
-#      1  Operator_Tie/evaluate-operator/State_No-Change/elaborations.soar
-#      1  Operator_Tie/evaluate-operator/State_No-Change/State_No-Change/elaborations.soar
-#      5  elaborations/top-state.soar: Halting the top-level goal with success or failure (top-goal*halt*...), including the desireds-count test, termination desireds and a repeat count of 0.
-#   162  strategies/: Strategies for how look-ahead proceeds and how outcomes are preferred (see below).
+# Contents (324 rules; rules per file)
+#      8  _flags.soar: Defaults for the flags the selection rules read (optimize, aspiration-step, progress-threshold, failure-grounding).
+#      1  elaborations/_all.soar: ==== progress termination ====
+#      3  elaborations/top-state.soar: empty since v2.49 (the halt rules were replaced by agent-world's goal-completed messages).
+#      5  Impasse__Operator_Tie/achieved-max-depth.soar: Propose achi.
+#      4  Impasse__Operator_Tie/decrement-remaining-operators.soar: Propose decrement-remai.
+#     85  Impasse__Operator_Tie/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#     12  Impasse__Operator_Tie/evaluate-operator.soar: The evaluate-operator operator: proposed per tied operator, creates the evaluation when selected.
+#      5  Impasse__Operator_Tie/exceed-depth.soar: Propose selection exceed-depth tie-impasse.
+#      2  Impasse__Operator_Tie/ground-init.soar: Grounding (L16-048, explicit method): ground-init starts the read of the world and desireds.
+#     12  Impasse__Operator_Tie/increment-current-evaluation-depth.soar: ==== depth ====
+#      8  Impasse__Operator_Tie/init-current-evaluation-depth.soar: ==== depth ====
+#      2  Impasse__Operator_Tie/init-remaining-operators.soar: Propose init-remaining-operators.
+#      3  Impasse__Operator_Tie/remove-evaluation.soar: Propose remove-evaluation: the evaluated operator is no longer proposed in the superstate (v2.30).
+#      2  Impasse__Operator_Tie/Impasse__State_No-Change/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      3  Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar: Cuts off a look-ahead branch whose path cost exceeds the best value found (cost metric only; from agent-world, v2.50).
+#    110  Impasse__Operator_Tie/evaluate-operator/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      7  Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar: ==== depth ====
+#      8  Impasse__Operator_Tie/evaluate-operator/task-operator.soar: Applying the task operator being evaluated inside the evaluation substate.
+#      1  Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Constraint-Failure/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#     11  Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/all-evaluations-failed.soar: Elaborate selection all-evaluations-failed too-many.
+#      2  Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      1  Impasse__Operator_Tie/evaluate-operator/Impasse__State_No-Change/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      1  Impasse__Operator_Tie/evaluate-operator/Impasse__State_No-Change/Impasse__State_No-Change/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      1  Impasse__Operator_Tie/evaluate-operator/task-operator/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      4  Impasse__Operator_Tie/evaluate-operator/task-operator/fail-subgoal.soar: fail-subgoal in look-ahead (agent-world's operator, generic-operator/fail-subgoal.soar; World-Conventions L17-003, L6-016): a failed
+#      3  Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#      2  Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/ground-finish.soar: Grounding (explicit): ends the read and sets ^state-grounded.
+#      2  Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/ground-init.soar: Grounding (L16-048, explicit method): ground-init starts the read of the world and desireds.
+#      7  Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/ground-wme.soar: Grounding (explicit): reads one working-memory element at a time.
+#      9  Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/initialize-failure-evaluation.soar: A dead end in look-ahead becomes an evaluation: failure, depth-exhaustion or random-path-failure (L16-019).
 #
-# Strategies: strategies/strategies_source.soar sources iterative-deepening and first-success. strategies/optimal was retired in v2.15;
-# cost-aware selection uses the agent-world flags cost-metric (none|unit|time) and the selection-world flag optimize (false|true).
+# Strategies: iterative deepening and first-success are always loaded; their rules are in the Impasse__Operator_Tie tree, in
+# sections. Cost-aware selection uses the agent-world flags cost-metric (none|unit|time) and the selection-world flag optimize.
 #
 # Datamap
 #   selection-world.vsa.json holds this project's state attributes plus those of the projects it requires.

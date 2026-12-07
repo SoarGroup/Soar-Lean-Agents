@@ -4,24 +4,25 @@
 ## Assume only one thing that toasts and it is known.
 ## MEA Selection
 sp {thor-soar*propose*toast*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^constants.food-cook-time.breadsliced <food-cook-time>
               ^world <world1>
+              ^world <world2>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
             -^future-event.argument2.class toaster
-             ^objects.object <toaster-object>)
-   (<toaster-object> ^class toaster
-                     ^object-handle <toaster-object-handle>)
+             ^objects.toaster <toaster-object>)
+   (<toaster-object> ^object-handle <toaster-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>
                ^unachieved-desireds true)
    (<desired> ^object <desired-toast-object>)
    (<desired-toast-object> ^cook-state cooked
-                           ^class breadsliced
                            ^object-handle <toast-object-handle>)
+   (<world2> ^objects.object <bread-slice>)     # the object to toast is a bread slice (in the real world or the world-context)
+   (<bread-slice> ^object-handle <toast-object-handle>
+                  ^class breadsliced)
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name toast
@@ -51,13 +52,11 @@ sp {thor-soar*propose*toast*mea
                       ^desired-count 1)
    (<desired-ef1> ^object <ef-object>)
    (<ef-object> ^activated true
-                ^event-time <food-cook-time>
                 ^object-handle <toaster-object-handle>)
 }
 
 ## Propose toast.
 sp {thor-soar*propose*toast*mea*preslice
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^constants.food-cook-time.breadsliced <food-cook-time>
@@ -65,12 +64,11 @@ sp {thor-soar*propose*toast*mea*preslice
               ^desireds <desireds>)
    (<world1> ^anchored-world true
             -^future-event.argument2.class toaster
-             ^objects.object <cooking-toaster-object>
-                             <bread-object>)
-   (<bread-object> ^object-handle <bread-object-handle>
-                   ^class bread)
-   (<cooking-toaster-object> ^class toaster
-                             ^object-handle <cooking-toaster-object-handle>)
+             ^objects <objects>)
+   (<objects> ^toaster <cooking-toaster-object>
+              ^bread <bread-object>)
+   (<bread-object> ^object-handle <bread-object-handle>)
+   (<cooking-toaster-object> ^object-handle <cooking-toaster-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>
                ^unachieved-desireds true)
@@ -113,14 +111,13 @@ sp {thor-soar*propose*toast*mea*preslice
                       ^desired-count 1)
    (<desired-ef1> ^object <ef-object>)
    (<ef-object> ^activated true
-                ^event-time <food-cook-time>
                 ^object-handle <cooking-toaster-object-handle>)
 }
 
 ## Preference for toast2.
 sp {thor-soar*compare*toast2
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name toast
@@ -133,8 +130,9 @@ sp {thor-soar*compare*toast2
 }
 
 ## Propose toast.
+## 5 Dec 2026 (JL): the class test read breadslice, which is not a Thor class (breadsliced), so this proposal could never
+## fire. It is the forward-search proposal (^flags.mea-operator-selection false), which Thor-Soar does not use.
 sp {thor-soar*propose*toast
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^constants.food-cook-time <fct>
@@ -146,7 +144,7 @@ sp {thor-soar*propose*toast
                              ^reachable true
                              ^open false)
    (<toast-object> ^cookable true
-                   ^class breadslice
+                   ^class breadsliced
                    ^cook-state raw)
    (<fct> ^breadsliced <food-cook-time>)
 -->

@@ -1,0 +1,165 @@
+## initialize-failure-evaluation.soar -- selection-world: 2 proposals, 7 applications.
+
+## initialize-failure-evaluation: a dead end (a state with no operator) in look-ahead becomes an evaluation of the operator
+## being evaluated. v2.50 (JL, 2 Dec 2026): the random-continuation tests read ^random-path (soar-base/simple.soar), set in the
+## look-ahead state that continued at random and every no-change substate below it, not only in the dead-end state (a dead end
+## in a means-ends substate below a random choice is the end of one random path, L4-004).
+
+## Propose initialize-fail.
+sp {selection-world*propose*failure-evaluation*initialize-failure-evaluation
+   :default
+   (state <s> ^impasse no-change
+              ^quiescence t  ### TEST
+              ^attribute state
+             -^feature-count
+              ^state-grounded true
+             -^world.future-event
+             -^superstate.selection-superstate
+              ^superstate.superstate.selection-superstate <ss>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name initialize-failure-evaluation)
+}
+
+## Propose initialize-fail.
+sp {selection-world*propose*failure-evaluation*initialize-failure-evaluation2
+   :default
+   (state <s> ^impasse no-change
+              ^quiescence t  ### TEST
+              ^attribute state
+             -^feature-count
+              ^state-grounded true
+             -^world.future-event
+              ^superstate.selection-superstate <ss>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name initialize-failure-evaluation)
+}
+
+## Apply initialize-failure-evaluation -> sets symbolic-.
+sp {selection-world*apply*initialize-failure-evaluation
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+              ^superstate <la>
+              ^selection-superstate <sss>)
+   (<la> -^random-path true)
+   (<sss> ^operator.evaluation <evaluation>
+         -^evaluation.symbolic-value << depth-exhaustion depth-exceeded random-path-failure >>
+         -^evaluation.failure-cutoff true)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) |Dead end: failure. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value failure)
+}
+
+## v2.49 (JL 28 Nov 2026; World-Conventions L4-004; Soar - To-do row 3): a dead end in a look-ahead state that has continued at
+## random (^random-continuation true, soar-base/simple.soar) shows only that one random path ends there, so the evaluation is
+## random-path-failure (v2.50; it was depth-exceeded marked ^random-failure true), as for
+## a failure found in such a state (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure*random-continuation).
+sp {selection-world*apply*initialize-failure-evaluation*random-continuation
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+              ^superstate <la>
+              ^selection-superstate <sss>)
+   (<la> ^random-path true)
+   (<sss> ^operator.evaluation <evaluation>
+         -^evaluation.symbolic-value << depth-exhaustion depth-exceeded random-path-failure >>
+         -^evaluation.failure-cutoff true)
+   (<evaluation> ^lower-bound $ <lower-bound>)
+-->
+   (log 1 (crlf) |Dead end after a random continuation: random-path-failure. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value random-path-failure)
+}
+
+## Apply initialize-failure-evaluation -> sets symbolic-value.
+sp {selection-world*apply*initialize-failure-evaluation1
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+              ^selection-superstate <sss>)
+   (<sss> ^operator.evaluation <evaluation>
+          ^evaluation.symbolic-value << depth-exhaustion depth-exceeded random-path-failure >>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) |Dead end beside a depth-limited sibling: depth-exhaustion. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value depth-exhaustion)
+}
+
+## Apply initialize-failure-evaluation -> sets symbolic-value (on the evaluation of the tie above the nearest tie).
+## There is no depth-exhaustion or depth-exceeded so this is a true failure.
+## v2.25: fires only when every other operator of the nearest tie already has a failure evaluation. Through v2.24 it
+## fired at the first dead end, before the sibling operators were evaluated, and failed the operator above them
+## (FINDING-early-failure-propagation.md). The old condition -^selection-superstate.operator.evaluation <evaluation>
+## was always true (the two ties never share an evaluation) and is removed.
+sp {selection-world*apply*initialize-failure-evaluation2
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+              ^superstate <la>
+              ^selection-superstate <sss>)
+   (<la> -^random-path true)   # v2.49: not after a random continuation (L4-004), here or in the state above
+   (<sss> -^superstate.random-continuation true
+          -^evaluation.symbolic-value << depth-exhaustion depth-exceeded random-path-failure >>
+         -^evaluation.failure-cutoff true
+           ^operator.evaluation <current>
+           ^selection-superstate <ssss>)
+   (<current> ^super-operator <current-item>)
+  -{(<sss> ^item { <> <current-item> <other-item> })
+   -{(<sss> ^evaluation <other-evaluation>)
+     (<other-evaluation> ^super-operator <other-item>
+                         ^symbolic-value failure)}}
+   (<ssss> ^operator.evaluation <evaluation>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) |Dead end, every sibling failed: failure of the operator above. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value failure)
+}
+
+## Apply initialize-failure-evaluation -> sets symbolic-value.
+## Just need to search deeper
+sp {selection-world*apply*initialize-failure-evaluation3
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+             -^selection-superstate.operator.evaluation <evaluation>
+              ^selection-superstate <sss>)
+   (<sss> ^evaluation.symbolic-value << depth-exhaustion depth-exceeded random-path-failure >>
+          ^selection-superstate <ssss>)
+   (<ssss> ^operator.evaluation <evaluation>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) |Dead end below a depth-limited selection: depth-exhaustion of the operator above. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value depth-exhaustion)
+}
+
+## A branch cut off by the cost bound (^failure-cutoff true, cutoff-search) is depth-limited like depth-exceeded (v2.45):
+## a higher cost cap may change its outcome, so a selection whose evaluations include one gives depth-exhaustion, not failure.
+sp {selection-world*apply*initialize-failure-evaluation1*cutoff
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+              ^selection-superstate <sss>)
+   (<sss> ^operator.evaluation <evaluation>
+          ^evaluation.failure-cutoff true)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) |Dead end beside a cost cut-off sibling: depth-exhaustion. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value depth-exhaustion)
+}
+
+sp {selection-world*apply*initialize-failure-evaluation3*cutoff
+   :default
+   (state <s> ^operator.name initialize-failure-evaluation
+              ^quiescence t
+             -^selection-superstate.operator.evaluation <evaluation>
+              ^selection-superstate <sss>)
+   (<sss> ^evaluation.failure-cutoff true
+          ^selection-superstate <ssss>)
+   (<ssss> ^operator.evaluation <evaluation>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) |Dead end below a selection with a cost cut-off: depth-exhaustion of the operator above. Evaluation: | <evaluation>)
+   (<evaluation> ^symbolic-value depth-exhaustion)
+}

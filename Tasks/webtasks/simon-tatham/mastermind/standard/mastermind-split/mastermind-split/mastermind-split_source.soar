@@ -1,0 +1,9 @@
+source _firstload.soar
+pushd elaborations
+source elaborations_source.soar
+popd
+source initialize-mastermind.soar
+source enumerate-codes.soar
+source start-scoring.soar
+source guess.soar
+source stop.soar

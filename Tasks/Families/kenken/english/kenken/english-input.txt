@@ -1,0 +1,14 @@
+KenKen: English input (written 30 November 2026 by Claude, supervised by John E. Laird, from
+Tasks/Families/kenken/human-description.md; no Soar rules of the family were read except the cages of kenken-4-1,
+read from its initialize rules (JL allowed reading initial states there))
+
+Statements, numbered (the input to formalization):
+ 1. Fill an n x n grid with the numbers 1 to n so that no number repeats in any row or column.
+ 2. The grid is divided into outlined groups of cells called cages; each cage shows a target number and an operation (+, -, x or /).
+ 3. The numbers in a cage, combined with that operation in any order, must give the target.
+ 4. A single-cell cage simply contains its target.
+ 5. A number may repeat within a cage if the repeats are in different rows and columns.
+ 6. This instance is the 4 x 4 puzzle kenken-4-1 with eight cages: 1- (r1c1, r1c2), 1- (r2c1, r2c2), 8x (r3c1, r4c1, r4c2), 2- (r3c2, r3c3), 2/ (r1c3, r1c4), 5+ (r2c3, r2c4), 1- (r4c3, r4c4) and 2 (r3c4).
+
+Source of the task: KenKen puzzles (Soar KenKen agent, instance kenken-4-1).
+Kind of agent: state-space search with look-ahead.

@@ -1,0 +1,31 @@
+## wait.soar -- agent-world: 2 compares (wait itself is proposed by soar-base).
+
+## ---- operator proposal ----
+
+## No wait in the first state no-change directly below an evaluate-operator state (v2.50, 4 Dec 2026, JL): there the
+## evaluation has nothing left to do, and waiting only delays its failure. soar-base*propose*top-ps*wait proposes wait in
+## every other state no-change, including a second state no-change below that one, which stops a series of substates.
+## (Until 4 Dec 2026 agent-world*propose*state-no-change*wait proposed it there too.)
+
+## ---- evaluate / compare ----
+
+## Preference for prefer other over wait.
+## Make sure wait is never selected over another operator
+sp {agent-world*compare*prefer*other*over*wait
+   :default
+   (state <s> ^operator <operator1> +
+              ^operator <operator2> +)
+   (<operator1> ^name <> wait)
+   (<operator2> ^name wait)
+-->
+   (<s> ^operator <operator1> > <operator2>)
+}
+
+## Preference for state-no-change wait indifferent.
+sp {agent-world*compare*state-no-change*wait*indifferent
+      :default
+      (state <s> ^operator <op1> + ^operator { < <op1> <op2> } +)
+      (<op1> ^name wait)
+      (<op2> ^name wait)
+   -->
+      (<s> ^operator <op1> = <op2>)}

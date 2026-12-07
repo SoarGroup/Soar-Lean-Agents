@@ -1,0 +1,33 @@
+## ground-init.soar -- selection-world: 1 proposal, 1 application.
+
+## ==== grounding (L16-048) ====
+
+## When the look-ahead state has no operator (state no-change) the evaluation of the operator that led to it is a failure (initialize-failure-evaluation).
+## A failure set directly has a justification that does not mention the world, so the worst preference built from it persists after the world changes
+## while the operator keeps its identifier. Here, before the failure is set, a chain of operators reads every wme of the world and the desireds of the
+## state that has no operator and counts them in ^ground-count; ^state-grounded is set after the last read. initialize-failure-evaluation waits for it.
+## Soar has no universal quantifier, so the chain (as in count-object, count-relation) is how "all of the state" is tested.
+## No failure, no grounding.
+
+## Propose ground-init once, in the substate of a state with no operator.
+sp {selection-world*propose*failure-evaluation*ground-init
+   :default
+   (state <s> ^impasse no-change
+              ^attribute state
+              ^flags.failure-grounding explicit
+             -^grounding
+             -^world.future-event
+              ^superstate <ss>)
+   (<ss> ^selection-superstate <sss> ^world <w> ^desireds <d>)
+-->
+   (<s> ^operator <op> + >)
+   (<op> ^name ground-init)}
+
+## Apply ground-init: the world and the desireds are the roots of the count.
+sp {selection-world*apply*failure-evaluation*ground-init
+   :default
+   (state <s> ^operator.name ground-init
+              ^superstate <ss>)
+   (<ss> ^world <w> ^desireds <d>)
+-->
+   (<s> ^grounding true ^ground-count 0 ^counted-id <w> <d>)}

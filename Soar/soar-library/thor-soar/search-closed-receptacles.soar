@@ -1,9 +1,9 @@
-## search-closed-receptacles.soar -- thor-soar: 4 proposals, 3 compares, 5 applications.
+## search-closed-receptacles.soar -- thor-soar: 1 elaboration, 4 proposals, 4 compares, 6 applications.
 
 ## Propose search-closed-receptacles.
 sp {thor-soar*propose*search-closed-receptacles*info
-    :default
-   (state <s> ^desireds.desired <desired>
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
@@ -48,8 +48,8 @@ sp {thor-soar*propose*search-closed-receptacles*info
 
 ## Propose search-closed-receptacles.
 sp {thor-soar*propose*search-closed-receptacles*info*storage-location
-    :default
-   (state <s> ^desireds.desired <desired>
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
@@ -95,8 +95,8 @@ sp {thor-soar*propose*search-closed-receptacles*info*storage-location
 
 ## Propose search-closed-receptacles.
 sp {thor-soar*propose*search-closed-receptacles*info*object-handle
-    :default
-   (state <s> ^desireds.desired.info.<< unanchored-object anchored-object >> <anchored-object>
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.info.<< unanchored-object anchored-object >> <anchored-object>
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
@@ -140,8 +140,8 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle
 
 ## Propose search-closed-receptacles.
 sp {thor-soar*propose*search-closed-receptacles*info*object-handle*storage-known
-    :default
-   (state <s> ^desireds.desired.info.anchored-object <anchored-object>
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.info.anchored-object <anchored-object>
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
@@ -184,8 +184,8 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle*storage-known
 
 ## Preference for search-closed-receptacles.
 sp {thor-soar*compare*search-closed-receptacles
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                        )# { <> <op1> <op2> }  +)
 #   (<op1> ^name search-closed-receptacles
 #          ^argument1.reachable true)
@@ -197,8 +197,8 @@ sp {thor-soar*compare*search-closed-receptacles
 
 ## Preference for search-closed-receptacles2.
 sp {thor-soar*compare*search-closed-receptacles2
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name search-closed-receptacles
           ^argument1.reachable true)
@@ -209,21 +209,55 @@ sp {thor-soar*compare*search-closed-receptacles2
 
 ## Preference for search-closed-receptacles prefer-fridge cheat.
 sp {thor-soar*compare*search-closed-receptacles*prefer-fridge*cheat
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name search-closed-receptacles
           ^argument1.class fridge)
    (<op2> ^name << failed-grounding search-closed-receptacles >>
          -^argument1.class fridge)
+  -(<s> ^transformed-source-known)   # the fridge search is rejected then too (below), so failed-grounding must stay
 -->
    (<s> ^operator <op2> -)
 }
 
+## ---- No physical search for a transformed object whose source object is known (v2.50, 6 Dec 2026, JL) ----
+## An object of a transformed class (breadsliced, eggcracked: ^constants.transformations, ^constants.break-transformations)
+## exists only once its source object has been transformed, so searching closed receptacles or scanning the room for it
+## finds something only if earlier work left one there. When an object of the source class is already known (anchored
+## in the scene), the agent does not search; grounding fails at once and the task transforms the known object (slice-
+## object for Bread5). Memory is still asked (anchor-smem-object-retrieve). Found in AI2-THOR (toast, view frustum on,
+## smem-retrieve false): Bread5 had been in view since decision 34, and the agent searched the fridge and every closed
+## drawer and cabinet for breadsliced from decision 114 to 456 before slicing it.
+
+## Elaborate transformed-source-known: the object to find is of a transformed class and an object of its source class is
+## known.
+sp {thor-soar*elaborate*transformed-source-known
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.info.unanchored-object <unanchored-object>
+              ^external-top-state.constants.<< transformations break-transformations >>.<class> <source-class>
+              ^external-top-state.scene.objects.object <source-object>)
+   (<unanchored-object> ^class <class>)
+   (<source-object> ^class <source-class>
+                    ^anchored true)
+-->
+   (<s> ^transformed-source-known <unanchored-object>)
+}
+
+## Preference: no closed-receptacle search or room scan for it.
+sp {thor-soar*compare*transformed-source-known*reject-search
+   (state <s> ^problem-space.name thor-world
+              ^transformed-source-known
+              ^operator <op> +)
+   (<op> ^name << search-closed-receptacles scan-room >>)
+-->
+   (<s> ^operator <op> -)
+}
+
 ## Apply search-closed-receptacles -> sets searched.
-sp {apply*search-closed-receptacles
-    :default
-   (state <s> ^operator <operator>)
+sp {thor-soar*apply*search-closed-receptacles
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>)
    (<operator> ^name << close-container search-closed-receptacles >>
                ^pre-conditions-satisfied true
                ^argument1 <object>)
@@ -235,10 +269,14 @@ sp {apply*search-closed-receptacles
 }
 
 ## Apply search-closed-receptacles1 -> sets searched.
-sp {apply*search-closed-receptacles1
-    :default
-   (state <s> ^operator <operator>)
-   (<operator> ^name << close-container search-closed-receptacles >>
+## close-container only (6 Dec 2026, JL): with search-closed-receptacles too, the receptacle was marked searched as soon
+## as it was open, the proposal (-^searched true) retracted, and the operator ended before its looked-at and open false
+## phases, so every searched receptacle was left open. search-closed-receptacles is marked searched by
+## thor-soar*apply*search-closed-receptacles when all three phases are done.
+sp {thor-soar*apply*search-closed-receptacles1
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>)
+   (<operator> ^name << close-container >>
                ^argument1 <object>)
    (<object> ^object-handle <receptable-handle>
              ^open true)
@@ -248,10 +286,43 @@ sp {apply*search-closed-receptacles1
                        true)
 }
 
+## Apply search-closed-receptacles, receptacle holds the target of an on desired -> sets searched (v2.50, 6 Dec 2026, JL).
+## Once the receptacle is open and looked at, the last phase (open false) cannot be done when the receptacle holds the
+## object that a desired puts something on: thor-soar*compare*close-container-reject-desired-open*desired-object-on-
+## container-in-container rejects close-container there, with the same conditions as below. Before, the substate had no
+## operator and was declared stuck (make-toast-on-plate: Cabinet9 holds Plate52; in AI2-THOR, with an earlier failed
+## approach-bbox command on the output-link, it waited for ever). The receptacle stays open, as that rule intends.
+sp {thor-soar*apply*search-closed-receptacles*holds-desired-target
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^world.objects.object.object-handle <argument1>
+              ^world.in <in>
+              ^super-desireds.desired.on <on>)
+   (<on> ^argument1.object-handle <argument1>
+         ^argument2.object-handle <container-object-handle1>)
+   (<in> ^argument1.object-handle <container-object-handle1>
+         ^argument2.object-handle <container-object-handle>)
+  -{(<s> ^world.in <in2>)
+    (<in2> ^argument1.object-handle <argument1>
+           ^argument2.object-handle <container-object-handle1>)}
+  -{(<s> ^world.on <on2>)
+    (<on2> ^argument1.object-handle <argument1>
+           ^argument2.object-handle <container-object-handle1>)}
+   (<operator> ^name search-closed-receptacles
+               ^argument1 <object>)
+   (<object> ^object-handle <container-object-handle>
+             ^open true
+             ^looked-at true)
+-->
+   (log 1 (crlf) |Searched: | <container-object-handle> | (left open: it holds | <container-object-handle1> |).|)
+   (<object> ^searched false -
+                       true)
+}
+
 ## Apply put-in -> sets searched.
-sp {apply*search-closed-receptacles2
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*search-closed-receptacles2
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world.real true
               ^flags.hide-in-container-objects true)
    (<operator> ^name put-in
@@ -265,9 +336,9 @@ sp {apply*search-closed-receptacles2
 }
 
 ## Apply search-closed-receptacles -> sets searched.
-sp {apply*search-closed-receptacles*reject-closed
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*search-closed-receptacles*reject-closed
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world.in <in-world>
               ^super-desireds.desired <desired>)
    (<in-world> ^argument1.object-handle <in-object-handle>
@@ -285,9 +356,9 @@ sp {apply*search-closed-receptacles*reject-closed
 }
 
 ## Apply search-closed-receptacles -> sets searched.
-sp {apply*search-closed-receptacles*reject-closed2
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*search-closed-receptacles*reject-closed2
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world.in <in-world>
               ^super-desireds.desired <desired>)
    (<in-world> ^argument1.object-handle <in-object-handle>

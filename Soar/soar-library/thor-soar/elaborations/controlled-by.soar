@@ -1,9 +1,9 @@
 ## controlled-by.soar -- thor-soar: 1 elaboration.
 
 ## Elaborate controlled-by -> sets controlled-by, argument1, argument2.
-sp {elaborate*controlled-by
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*controlled-by
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^scene <scene>)
    (<scene> ^objects.object <controller-object>
                             <controlled-object>)

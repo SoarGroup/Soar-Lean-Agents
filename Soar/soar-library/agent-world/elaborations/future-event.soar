@@ -1,0 +1,200 @@
+## future-event.soar -- agent-world: 8 elaborations, 2 compares.
+
+## ---- elaborations ----
+
+## Elaborate future-event unexpected-completion -> sets completion-time.
+## Change time to now if primary-property-change has been achieved in some other way
+sp {agent-world*elaborate*future-event*unexpected-completion
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^top-state <s>)
+   (<world> ^future-event <event>
+            ^time <current-time>
+            ^objects.object <object>)
+   (<object> ^<property-handle> <new-property-value>)
+   (<event> ^completion-time { <> <current-time> <time> }
+            ^primary-property-change <primary-property-change>)
+   (<primary-property-change> ^object <object>
+                              ^property-handle <property-handle>
+                              ^new-property-value <new-property-value>)
+-->
+  # (log (1) |Unexpected completion of event: | <event> |, time: | <time> |, object property: | <property-handle> )
+   (<event> ^completion-time <time> -
+                             <current-time>)
+}
+
+## Elaborate complete future-event change-property look-ahead.
+sp {agent-world*elaborate*complete*future-event*change-property*look-ahead
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^internal-actions true)
+   (<world> ^future-event <future-event>
+           -^time < <time>
+            ^anchored-world true)
+   (<future-event> ^completion-time <time>
+                   ^property-change <property-change>)
+   (<property-change> ^object <object>
+                      ^property-handle <property-handle>
+                      ^original-property-value  <original-property-value>
+                      ^new-property-value <new-property-value>)
+   (<object> ^<property-handle> <original-property-value>)
+-->
+   (<object> ^<property-handle> <original-property-value> -
+                                <new-property-value>)
+}
+
+## Elaborate complete future-event change-property look-ahead no-value.
+## When just adding a value - no prior value (such as with cooked-by or cleaned-by)
+## Could be a problem if cleaned twice.
+sp {agent-world*elaborate*complete*future-event*change-property*look-ahead*no-value
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^internal-actions true)
+   (<world> ^future-event <future-event>
+           -^time < <time>
+            ^anchored-world true)
+   (<future-event> ^completion-time <time>
+                   ^property-change <property-change>)
+   (<property-change> ^object <object>
+                      ^property-handle <property-handle>
+                      ^original-property-value no-value
+                      ^new-property-value <new-property-value>)
+-->
+   (<object> ^<property-handle> <new-property-value>)
+}
+
+## ---- real-world completion (v2.50, 4 Dec 2026, JL; moved from thor-soar, where they tested ^problem-space.name thor-world) ----
+## World-Conventions L18-001, L18-008, L18-009. In an external environment the task's operators create future events; when
+## the world's ^time reaches an event's ^completion-time, these rules apply the event to the anchored world. No library test
+## program has future events, so the move changes no library program.
+
+## Elaborate clear future-event -> removes an event that is due.
+## On a state that is its own ^top-state: the real top state and the top of a look-ahead (as in thor-soar before the move;
+## not ^superstate nil, L6-015). An event the task finishes with its own operator carries ^completed-by-task true and is
+## left for that operator (Thor: broken-egg, finish-broken-egg).
+sp {agent-world*elaborate*clear*future-event
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^top-state <s>)
+   (<world> ^future-event <event>
+           -^time < <time>)
+   (<event> ^completion-time <time>
+           -^completed-by-task true)
+-->
+   (<world> ^future-event <event> -)
+}
+
+## Elaborate complete future-event change-property real -> replaces the property value.
+## Every object of the anchored real world (until 30 Nov 2026 only objects not in view; the test never held in Thor).
+sp {agent-world*elaborate*complete*future-event*change-property*real
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^superstate nil)
+   (<world> ^future-event <future-event>
+           -^time < <time>
+            ^anchored-world true)
+   (<future-event> ^completion-time <time>
+                   ^property-change <property-change>)
+   (<property-change> ^object <object>
+                      ^property-handle <property-handle>
+                      ^original-property-value { <> no-value <original-property-value> }
+                      ^new-property-value <new-property-value>)
+   (<object> ^<property-handle> <original-property-value>)
+-->
+   (<object> ^<property-handle> <original-property-value> -
+                                <new-property-value>)
+}
+
+## Elaborate complete future-event change-property real property-not-exist -> adds the value when the object lacks the attribute.
+sp {agent-world*elaborate*complete*future-event*change-property*real*property-not-exist
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^superstate nil)
+   (<world> ^future-event <future-event>
+           -^time < <time>
+            ^anchored-world true)
+   (<future-event> ^completion-time <time>
+                   ^property-change <property-change>)
+   (<property-change> ^object <object>
+                      ^property-handle <property-handle>
+                      ^original-property-value <x>
+                      ^new-property-value <new-property-value>)
+   (<object> -^<property-handle>)
+-->
+   (<object> ^<property-handle> <new-property-value>)
+}
+
+## Elaborate complete future-event change-property real no-value -> adds the value (the event says there was none).
+sp {agent-world*elaborate*complete*future-event*change-property*real*no-value
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^superstate nil)
+   (<world> ^future-event <future-event>
+           -^time < <time>
+            ^anchored-world true)
+   (<future-event> ^completion-time <time>
+                   ^property-change <property-change>)
+   (<property-change> ^object <object>
+                      ^property-handle <property-handle>
+                      ^original-property-value no-value
+                      ^new-property-value <new-property-value>)
+-->
+   (<object> ^<property-handle> <new-property-value>)
+}
+
+## Elaborate complete future-event add-desired real -> sets desired, required-desired, desired-count.
+## One event per decision: two events completing in the same decision would both read the same count (L18-001).
+sp {agent-world*elaborate*complete*future-event*add-desired*real
+   :default
+   :o-support
+   (state <s> ^world <world>
+              ^desireds <desireds>
+              ^superstate nil)
+   (<world> ^future-event <future-event>
+           -^time < <time>
+            ^anchored-world true)
+   (<future-event> ^completion-time <time>
+                   ^new-desired <new-desired>)
+   (<desireds> ^desired-count $ <d-count>
+              -^desired <new-desired>)
+-->
+   (<desireds> ^desired <new-desired>
+               ^required-desired <new-desired>
+               ^desired-count <d-count> -
+                              (+ 1 <d-count>))
+}
+
+## ---- evaluate / compare ----
+
+## Preference for reject operators disturbing future-event2.
+sp {agent-world*compare*reject*operators*disturbing*future-event2
+   :default
+   (state <s>
+              ^operator <op1> +
+              ^world.future-event.<< argument1 argument2 >> <argument>)
+   (<op1> ^<< argument1 argument2 argument3 >> <argument>
+          ^task-operator true)
+-->
+   (<s> ^operator <op1> -)
+}
+
+## Preference for future-event.
+sp {agent-world*compare*future-event
+   :default
+   (state <s> ^operator # <op1> +
+                         <op2> +)
+                    #    { <> <op1> <op2> }  +)
+ #  (<op1> ^name
+ #        -^future-event-disruption true)
+   (<op2> ^name
+          ^future-event-disruption true)# ^pre-conditions-satisfied true)
+-->
+   (<s> ^operator <op2> <)
+}

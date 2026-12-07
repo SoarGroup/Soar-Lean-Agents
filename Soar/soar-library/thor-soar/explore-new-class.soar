@@ -1,14 +1,14 @@
 ## explore-new-class.soar -- thor-soar: 1 proposal, 2 compares, 2 applications.
 
 ## Propose explore-new-class.
-sp {explore*propose*explore-new-class
-    :default
+sp {thor-soar*propose*explore*explore-new-class
    (state <s> ^name thor-soar
               ^flags.explore true
               ^explore-structure <es>
               ^scene.objects.object <object>)
    (<object> ^reachable true
-             ^class { <> soapbottle <> houseplant <> floor <class-handle> })
+             ^class <class-handle>)
+  -(<s> ^constants.unexplored-class <class-handle>)
    (<es> ^classes <classes>
         -^current-class)
   -{(<classes> ^class <class>)
@@ -36,7 +36,6 @@ sp {explore*propose*explore-new-class
 
 ## Preference for explore-new-class.
 sp {thor-soar*compare*explore-new-class
-    :default
    (state <s> ^name
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -50,7 +49,6 @@ sp {thor-soar*compare*explore-new-class
 
 ## Preference for explore-new-class2.
 sp {thor-soar*compare*explore-new-class2
-    :default
    (state <s> ^name
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -62,9 +60,9 @@ sp {thor-soar*compare*explore-new-class2
 }
 
 ## Apply explore-new-class -> sets class, class-handle, complete.
-sp {apply*explore-new-class*add-class
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-new-class*add-class
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^explore-structure <es>)
    (<es> ^classes <classes>)
   -(<classes> ^class.class-handle <class-handle>)
@@ -77,9 +75,9 @@ sp {apply*explore-new-class*add-class
 }
 
 ## Apply explore-new-class -> sets current-class.
-sp {apply*explore-new-class
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-new-class
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^explore-structure <es>)
    (<es> ^classes.class <class>)
    (<class> ^class-handle <class-handle>

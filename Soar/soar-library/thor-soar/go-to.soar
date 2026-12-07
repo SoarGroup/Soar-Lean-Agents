@@ -2,8 +2,7 @@
 
 ## Propose go-to.
 ## MEA Selection
-sp {propose*go-to*object-handle*mea
-    :default
+sp {thor-soar*propose*go-to*object-handle*mea
    (state <s> ^problem-space.name thor-world
               ^real true
               ^flags.view-frustum false
@@ -12,7 +11,7 @@ sp {propose*go-to*object-handle*mea
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>
              ^anchored true)
    (<desireds> ^desired <desired>
@@ -37,8 +36,7 @@ sp {propose*go-to*object-handle*mea
 
 ## Propose go-to.
 ## Viewing Frustum
-sp {propose*go-to*object-handle*mea*frustum
-    :default
+sp {thor-soar*propose*go-to*object-handle*mea*frustum
    (state <s> ^problem-space.name thor-world
               ^real true
               ^flags.mea-operator-selection true
@@ -47,7 +45,7 @@ sp {propose*go-to*object-handle*mea*frustum
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>
             -^memory-retrieved true
                                )#   ^anchored true)
@@ -79,8 +77,7 @@ sp {propose*go-to*object-handle*mea*frustum
 
 ## Propose go-to.
 ## From memory - look atfirst
-sp {propose*go-to*object-handle*mea*frustum*memory
-    :default
+sp {thor-soar*propose*go-to*object-handle*mea*frustum*memory
    (state <s> ^problem-space.name thor-world
               ^real true
               ^flags.mea-operator-selection true
@@ -89,7 +86,7 @@ sp {propose*go-to*object-handle*mea*frustum*memory
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^memory-retrieved true
              ^object-handle <object-handle>
                             )#   ^anchored true)
@@ -123,8 +120,7 @@ sp {propose*go-to*object-handle*mea*frustum*memory
 }
 
 ## Propose go-to.
-sp {propose*go-to*object-handle*mea*look-ahead
-    :default
+sp {thor-soar*propose*go-to*object-handle*mea*look-ahead
    (state <s> ^problem-space.name thor-world
               ^internal-actions true
               ^flags.mea-operator-selection true
@@ -132,7 +128,7 @@ sp {propose*go-to*object-handle*mea*look-ahead
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
@@ -156,8 +152,8 @@ sp {propose*go-to*object-handle*mea*look-ahead
 
 ## Preference for go-to find-object.
 sp {thor-soar*compare*go-to*find-object
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name go-to
           ^argument1.anchored false)
@@ -168,14 +164,16 @@ sp {thor-soar*compare*go-to*find-object
 
 ## Apply approach -> sets perform-action, object.
 ## External Action Application
-sp {apply*go-to*external*in-view
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*go-to*external*in-view
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^io.output-link <output>)
   -{(<s> ^world.in <in>)
-    (<in> ^argument1.<< origin-object-handle object-handle >> <object-handle>
-         -^argument2.class floor)}
+    (<in> ^argument1.object-handle <object-handle>
+          ^argument2 <container>)
+   -{(<container> ^class <background-class>)
+     (<s> ^constants.background-class <background-class>)}}
    (<operator> ^name go-to
                ^argument1 <object>
                ^pre-conditions-satisfied true)
@@ -189,14 +187,16 @@ sp {apply*go-to*external*in-view
 }
 
 ## Apply approach-bbox -> sets perform-action, x, y ....
-sp {apply*go-to*external*in-view*false
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*go-to*external*in-view*false
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^io.output-link <output>)
   -{(<s> ^world.in <in>)
-    (<in> ^argument1.<< origin-object-handle object-handle >> <object-handle>
-         -^argument2.class floor)}
+    (<in> ^argument1.object-handle <object-handle>
+          ^argument2 <container>)
+   -{(<container> ^class <background-class>)
+     (<s> ^constants.background-class <background-class>)}}
    (<operator> ^name go-to
                ^argument1 <object>
                ^pre-conditions-satisfied true)
@@ -221,17 +221,18 @@ sp {apply*go-to*external*in-view*false
 }
 
 ## Apply approach -> sets perform-action, object.
-sp {apply*go-to*external*in-container
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*go-to*external*in-container
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^io.output-link <output>
               ^world.in <in>
               ^world.objects.object <container-object>)
    (<in> ^argument1.object-handle <object-handle>
          ^argument2 <argument2>)
-   (<argument2> -^class floor
-                 ^object-handle <container-object-handle>)
+   (<argument2> ^object-handle <container-object-handle>)
+  -{(<argument2> ^class <background-class>)
+    (<s> ^constants.background-class <background-class>)}
    (<operator> ^name go-to
                ^argument1 <object>
                ^pre-conditions-satisfied true)
@@ -245,9 +246,9 @@ sp {apply*go-to*external*in-container
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-not-in-container1
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-not-in-container1
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
              -^world.in.argument2.object-handle <object-handle>
              -^world.in.argument1.object-handle <object-handle>
@@ -267,9 +268,9 @@ sp {apply*go-to*internal*object-not-in-container1
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*burner-controlled-by
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*burner-controlled-by
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^world <world>
               ^operator <operator>)
    (<world> ^objects.object <stoveknob-object>
@@ -290,9 +291,9 @@ sp {apply*go-to*internal*burner-controlled-by
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*stoveknob-burner-controlled-by
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*stoveknob-burner-controlled-by
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^world <world>
               ^operator <operator>)
    (<world> ^objects.object <stoveknob-object>
@@ -313,9 +314,9 @@ sp {apply*go-to*internal*stoveknob-burner-controlled-by
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-on-container*goto-container
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-on-container*goto-container
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.on <on>)
    (<on> ^argument2 <container-object>
@@ -333,9 +334,9 @@ sp {apply*go-to*internal*object-on-container*goto-container
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-in-container*goto-container
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-in-container*goto-container
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.in <in>)
    (<in> ^argument2 <container-object>
@@ -353,9 +354,9 @@ sp {apply*go-to*internal*object-in-container*goto-container
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-above-container*goto-container
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-above-container*goto-container
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.above <above>)
    (<above> ^argument2 <container-object>
@@ -374,9 +375,9 @@ sp {apply*go-to*internal*object-above-container*goto-container
 
 ## Apply go-to -> sets reachable.
 ## Container of an object being approached becomes reachable
-sp {apply*go-to*internal*object-on-container2*goto-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-on-container2*goto-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.on <on>)
    (<on> ^argument1 <object>
@@ -396,9 +397,9 @@ sp {apply*go-to*internal*object-on-container2*goto-object
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-in-container2*goto-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-in-container2*goto-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.in <in>)
    (<in> ^argument1 <object>
@@ -418,9 +419,9 @@ sp {apply*go-to*internal*object-in-container2*goto-object
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-above-container2*goto-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-above-container2*goto-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.above <above>)
    (<above> ^argument1 <object>
@@ -439,9 +440,9 @@ sp {apply*go-to*internal*object-above-container2*goto-object
 
 ## Apply go-to -> sets reachable.
 ## Object inside an object on an object being approached is reachable
-sp {apply*go-to*internal*object-on-location-in-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-on-location-in-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.on <on>
               ^world.in <in>)
@@ -465,9 +466,9 @@ sp {apply*go-to*internal*object-on-location-in-object
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-on-location-in-object2
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-on-location-in-object2
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.on <on>
               ^world.in <in>)
@@ -491,9 +492,9 @@ sp {apply*go-to*internal*object-on-location-in-object2
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*object-on-location-in-object3
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-on-location-in-object3
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.on <on>
               ^world.in <in>)
@@ -518,9 +519,9 @@ sp {apply*go-to*internal*object-on-location-in-object3
 
 ## Apply go-to -> sets reachable.
 ## Object inside an object under an object being approached is reachable
-sp {apply*go-to*internal*object-under-location-in-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-under-location-in-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.on <on>
               ^world.in <in>)
@@ -545,9 +546,9 @@ sp {apply*go-to*internal*object-under-location-in-object
 
 ## Apply go-to -> sets reachable.
 ## Object inside an object above an object being approached is reachable
-sp {apply*go-to*internal*object-above-location-in-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-above-location-in-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.above <above>
               ^world.in <in>)
@@ -572,9 +573,9 @@ sp {apply*go-to*internal*object-above-location-in-object
 
 ## Apply go-to -> sets reachable.
 ## Object inside an object below an object being approached is reachable
-sp {apply*go-to*internal*object-below-location-in-object
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*object-below-location-in-object
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.above <above>
               ^world.in <in>)
@@ -598,9 +599,9 @@ sp {apply*go-to*internal*object-below-location-in-object
 }
 
 ## Apply go-to -> sets reachable.
-sp {apply*go-to*internal*remove-other-reachable-object # includes containers and locations - depends on first wave so don't get second wave on new reachable  BUG?
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*remove-other-reachable-object # includes containers and locations - depends on first wave so don't get second wave on new reachable  BUG?
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>
               ^world.objects.object <object2>)
    (<operator> ^name go-to
@@ -640,9 +641,9 @@ sp {apply*go-to*internal*remove-other-reachable-object # includes containers and
 
 ## Apply go-to -> sets distance.
 ## Flush distances on first move
-sp {apply*go-to*internal*distance
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*distance
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>)
    (<operator> ^name go-to
                ^argument1 <object>
@@ -655,9 +656,9 @@ sp {apply*go-to*internal*distance
 
 ## Apply go-to -> sets looked-at.
 ## Flush looked-at
-sp {apply*go-to*internal*looked-at
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*go-to*internal*looked-at
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^operator <operator>)
    (<operator> ^name go-to
                ^argument1 <object>
@@ -669,9 +670,9 @@ sp {apply*go-to*internal*looked-at
 
 ## Apply go-to -> sets looked-at.
 ## Flush looked-at
-sp {apply*go-to*flush*looked-at
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*go-to*flush*looked-at
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world.objects.object <object>)
    (<operator> ^name go-to
                ^argument1 <> <object>
@@ -683,8 +684,7 @@ sp {apply*go-to*flush*looked-at
 
 ## Propose go-to.
 ## Non MEA Selection
-sp {propose*go-reachable-object
-    :default
+sp {thor-soar*propose*go-reachable-object
    (state <s> ^problem-space.name << move thor-world >>
               ^flags.mea-operator-selection false
               ^world.objects.object <object>
@@ -698,4 +698,16 @@ sp {propose*go-reachable-object
                ^argument1 <object>
                ^argument-count 1
                ^pre-conditions-satisfied true)
+}
+
+## Moved from from-agent-world (30 Nov 2026).
+## Preference for go-to finish-future.
+sp {thor-soar*compare*go-to*finish-future
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name go-to)
+   (<op2> ^name finish-future-event)
+-->
+   (<s> ^operator <op1> > <op2>)
 }

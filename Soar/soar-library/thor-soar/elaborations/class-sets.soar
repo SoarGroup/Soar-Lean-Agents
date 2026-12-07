@@ -1,0 +1,28 @@
+## class-sets.soar -- thor-soar: 2 elaborations.
+## Thor-Soar's type is its class (JL, 30 Nov 2026; World-Conventions L7-029). Every world object with a class is also
+## held in the set of its class, ^objects.<class>, beside ^objects.object, so a rule that needs an object of a known
+## class finds it through the class set and leaves out the ^class test: (<w> ^objects.egg <egg>).
+## The sets are elaborated from ^objects.object (Thor objects enter and leave the world through ^object: scene copies,
+## slicing, cracking, removal), so an object is in its class set exactly while it is in the world. Like
+## selection-world*elaborate*world*objects*object, the rule fires only in the state that holds the world, not again in
+## substates that share their superstate's world. The class "object" (a wildcard class of unanchored objects) has no set.
+sp {thor-soar*elaborate*world*objects*class-set
+   (state <s> ^problem-space.name thor-world
+              ^world <w>
+             -^superstate.world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^object <o>)
+   (<o> ^class { <class> <> object })
+-->
+   (<objs> ^<class> <o>)}
+
+## The scene (the objects perceived or recalled, on the top state) has class sets too (JL, 30 Nov 2026): every scene object
+## with a class is also held in ^scene.objects.<class>, beside ^scene.objects.object. The scene is not a world, so this
+## extends L7-029 to Thor's scene. Elaborated from ^object, as for worlds; the class "object" has no set.
+sp {thor-soar*elaborate*scene*objects*class-set
+   (state <s> ^superstate nil
+              ^scene.objects <objs>)
+   (<objs> ^object <o>)
+   (<o> ^class { <class> <> object })
+-->
+   (<objs> ^<class> <o>)}

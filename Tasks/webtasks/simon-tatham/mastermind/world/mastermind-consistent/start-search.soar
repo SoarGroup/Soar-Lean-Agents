@@ -1,0 +1,37 @@
+## start-search (non-task operator, L9-023): after the opening guess is scored and the game goes on, empty the draft
+## and set every slot to try red first, so that the search starts from the first code (red red red red).
+
+sp {mastermind*propose*start-search
+   (state <s> ^name mastermind
+              ^mode first
+              ^game-over false
+              ^guesses-sent 1
+              ^guesses-reported 1
+              ^world.objects.game.records 1)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name start-search
+        ^task-operator false)
+}
+
+sp {mastermind*apply*start-search*mode
+   (state <s> ^name mastermind
+              ^operator.name start-search)
+-->
+   (<s> ^mode first -
+        ^mode search)
+}
+
+sp {mastermind*apply*start-search*slot
+   (state <s> ^name mastermind
+              ^operator.name start-search
+              ^first-colour <red>
+              ^slot <sl>)
+   (<sl> ^colour <c>
+         ^next <n>)
+-->
+   (<sl> ^colour <c> -
+         ^colour none
+         ^next <n> -
+         ^next <red>)
+}

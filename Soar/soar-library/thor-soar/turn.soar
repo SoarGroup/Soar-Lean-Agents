@@ -3,8 +3,7 @@
 ## Propose turn.
 ## Propose turning with given direction
 ## (The current desired is to execute this action)
-sp {propose*turn*direction*mea
-    :default
+sp {thor-soar*propose*turn*direction*mea
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^desireds <desireds>)
@@ -29,8 +28,7 @@ sp {propose*turn*direction*mea
 ## Propose turn.
 ## Propose turning with given direction
 ## (The current desired is to execute this action)
-sp {propose*turn*direction*mea*backward
-    :default
+sp {thor-soar*propose*turn*direction*mea*backward
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^desireds <desireds>)
@@ -55,8 +53,7 @@ sp {propose*turn*direction*mea*backward
 ## Propose turn.
 ## Propose turn with given direction and degrees
 ## (The current desired is to execute this action)
-sp {propose*turn*direction*degrees*mea
-    :default
+sp {thor-soar*propose*turn*direction*degrees*mea
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^desireds <desireds>)

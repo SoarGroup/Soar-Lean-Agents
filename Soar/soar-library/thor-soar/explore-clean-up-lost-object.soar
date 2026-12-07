@@ -2,7 +2,6 @@
 
 ## Propose explore-clean-up-lost-object.
 sp {thor-soar*propose*explore-clean-up-lost-object
-    :default
    (state <s> ^name thor-soar
               ^io.output-link <output>
               ^scene.objects.object <object>
@@ -24,9 +23,9 @@ sp {thor-soar*propose*explore-clean-up-lost-object
 }
 
 ## Apply explore-clean-up-lost-object -> sets perform-action, tested-action, action ....
-sp {apply*explore-clean-up-lost-object
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-clean-up-lost-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^io.output-link <output>
               ^explore-structure <es>)
    (<output> ^perform-action <pa>)

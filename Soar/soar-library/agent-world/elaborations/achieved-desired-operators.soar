@@ -1,4 +1,4 @@
-## achieved-desired-operators.soar -- agent-world: 68 elaborations, 4 applications.
+## achieved-desired-operators.soar -- agent-world: 71 elaborations.
 
 ## ---- elaborations ----
 
@@ -952,13 +952,18 @@ sp {agent-world*elaborate*operator*desired-count10*achieved-0
                ^unachieved-desireds-count 10)
 }
 
-## ---- operator application ----
+## ---- achieved marks of operator desireds ----
+## i-supported elaborations of every proposed operator (v2.50, JL 1 Dec 2026; L8-019, L8-021, L8-022). Until v2.50 these
+## rules tested the selected operator, so their marks were o-supported: they appeared only after selection and stayed
+## when the condition no longer held.
 
-## Apply operator acheived-desired handle anchored-only -> sets achieved, unachieved.
-sp {agent-world*apply*operator*acheived-desired*handle*anchored-only
+## Elaborate operator acheived-desired handle anchored-only -> sets achieved, unachieved.
+sp {agent-world*elaborate*operator*acheived-desired*handle*anchored-only
+   :i-support
    :default
-   (state <s> ^operator.desireds <desireds>
+   (state <s> ^operator <ad-operator> +
               ^world.objects.object <object>)
+   (<ad-operator> ^desireds <desireds>)
    (<object> ^anchored true
              ^object-handle <handle>)
    (<desireds> ^desired <desired>)
@@ -971,11 +976,13 @@ sp {agent-world*apply*operator*acheived-desired*handle*anchored-only
                ^unachieved <desired> -)
 }
 
-## Apply operator acheived-desired handle -> sets achieved, unachieved.
-sp {agent-world*apply*operator*acheived-desired*handle
+## Elaborate operator acheived-desired handle -> sets achieved, unachieved.
+sp {agent-world*elaborate*operator*acheived-desired*handle
+   :i-support
    :default
-   (state <s> ^operator.desireds <desireds>
+   (state <s> ^operator <ad-operator> +
               ^world.objects.object <object>)
+   (<ad-operator> ^desireds <desireds>)
    (<object> ^{ <> object-handle <> anchored  <> duplicate-of <desired-attribute>} <desired-value>
              ^anchored true
              ^object-handle <handle>)
@@ -988,30 +995,14 @@ sp {agent-world*apply*operator*acheived-desired*handle
                ^unachieved <desired> -)
 }
 
-## Apply operator acheived-desired info -> sets achieved, unachieved, anchored-object.
-sp {agent-world*apply*operator*acheived-desired*info
-   :default
-   (state <s> ^operator.desireds <desireds>
-              ^world.info <info>)
-   (<info> ^unanchored-object.object-handle <object-handle>
-           ^anchored-object <anchored-object>)
-   (<desireds> ^desired <desired>)
-   (<desired> ^info <info2>)
-   (<info2> ^unanchored-object.object-handle <object-handle>)
--->
-   (<desireds> ^achieved <desired>
-               ^unachieved <desired> -)
-   (<info2> ^anchored-object <anchored-object>)
-}
-
 ## Apply operator desired-count too-many.
 ## More than 10 desireds is an error (v2.47: the limit was 6)
-sp {agent-world*apply*operator*desired-count*too-many
+sp {agent-world*elaborate*operator*desired-count*too-many
    :default
    (state <s> ^operator <operator> +)
    (<operator> ^desireds <desireds>)
    (<desireds> ^desired-count { > 10 <n> })
 -->
-   (write (crlf) |ERROR: operator desireds | <desireds> | has desired-count | <n> |; agent-world counts at most 10 desireds.|)
+   (log 1 (crlf) |ERROR: operator desireds | <desireds> | has desired-count | <n> |; agent-world counts at most 10 desireds.|)
    (interrupt)
 }

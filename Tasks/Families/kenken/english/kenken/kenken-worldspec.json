@@ -1,0 +1,2673 @@
+{
+  "format": "worldspec-1",
+  "name": "kenken",
+  "title": "KenKen (families, from English)",
+  "statements": [
+    [
+      1,
+      "Fill an n x n grid with the numbers 1 to n so that no number repeats in any row or column."
+    ],
+    [
+      2,
+      "The grid is divided into outlined groups of cells called cages; each cage shows a target number and an operation (+, -, x or /)."
+    ],
+    [
+      3,
+      "The numbers in a cage, combined with that operation in any order, must give the target."
+    ],
+    [
+      4,
+      "A single-cell cage simply contains its target."
+    ],
+    [
+      5,
+      "A number may repeat within a cage if the repeats are in different rows and columns."
+    ],
+    [
+      6,
+      "This instance is the 4 x 4 puzzle kenken-4-1 with eight cages: 1- (r1c1, r1c2), 1- (r2c1, r2c2), 8x (r3c1, r4c1, r4c2), 2- (r3c2, r3c3), 2/ (r1c3, r1c4), 5+ (r2c3, r2c4), 1- (r4c3, r4c4) and 2 (r3c4)."
+    ]
+  ],
+  "assumptions": [
+    {
+      "id": "A-KK1",
+      "kind": "intent",
+      "text": "Each cell is an object with its row, column and value (0 while empty, with an empty relation); the numbers 1 to 4 are number objects; each cage is an object with its operation (kind add, mul, sub or div), size and target, and an in-cage relation from each of its cells. A single-cell cage is an add cage of size 1.",
+      "stmts": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "A-KK2",
+      "kind": "intent",
+      "text": "Arithmetic cannot be compiled in a condition, so each cage keeps running values that the write action updates: the number of filled cells, the sum and the product of its values, and for two-cell cages two checks that need no order: difference = (a + b)^2 - 4ab = (a - b)^2, compared with the square of the target (kept on the cage as square), and ratio = ab(1 + q)^2 - q(a + b)^2, which is 0 exactly when a = qb or b = qa for the target q.",
+      "stmts": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "A-KK3",
+      "kind": "intent",
+      "text": "A repeated number in a row or column is a losing state (failure), whatever the cages; within a cage the same rule applies, which is statement 5.",
+      "stmts": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "A-KK4",
+      "kind": "intent",
+      "text": "A full cage whose sum, product, difference or quotient is not its target is a losing state; an add cage whose sum already exceeds its target loses at once (values are positive).",
+      "stmts": [
+        3
+      ]
+    },
+    {
+      "id": "A-KK6",
+      "kind": "intent",
+      "text": "Search order, not from the English: the cells are filled in reading order (row by row, left to right), each cell taking its turn once the one before it is written, so the look-ahead chooses only the number for the next cell (4 choices) instead of a cell and a number (up to 64). The writes commute, so any order reaches the same full grids; without an order no action was chosen within 20,000 decisions.",
+      "stmts": [
+        1
+      ]
+    },
+    {
+      "id": "A-KK7",
+      "kind": "intent",
+      "text": "Search depth, not from the English: a full grid takes 16 writes, beyond the library's default look-ahead depth limit of 12, so the task sets ^max-evaluation-depth 16; with 12 no action was chosen within 100,000 decisions.",
+      "stmts": [
+        1
+      ]
+    },
+    {
+      "id": "A-KK5",
+      "kind": "intent",
+      "text": "The instance: the cages of kenken-4-1, read from the original initialize rules (its allowed value tuples; the operations and targets were inferred from them).",
+      "stmts": [
+        6
+      ]
+    }
+  ],
+  "flags": [
+    [
+      "max-evaluation-depth",
+      "16"
+    ]
+  ],
+  "objects": [
+    {
+      "handle": "cell-1-1",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-1-1"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 1
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-1-2",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-1-2"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-1-3",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-1-3"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-1-4",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-1-4"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-2-1",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-2-1"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-2-2",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-2-2"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-2-3",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-2-3"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-2-4",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-2-4"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-3-1",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-3-1"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-3-2",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-3-2"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-3-3",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-3-3"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-3-4",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-3-4"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-4-1",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-4-1"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-4-2",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-4-2"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-4-3",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-4-3"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cell-4-4",
+      "type": "cell",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cell-4-4"
+          }
+        ],
+        [
+          "row",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "column",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "value",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "turn",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "one",
+      "type": "number",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "one"
+          }
+        ],
+        [
+          "number",
+          {
+            "int": 1
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "two",
+      "type": "number",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "two"
+          }
+        ],
+        [
+          "number",
+          {
+            "int": 2
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "three",
+      "type": "number",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "three"
+          }
+        ],
+        [
+          "number",
+          {
+            "int": 3
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "four",
+      "type": "number",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "four"
+          }
+        ],
+        [
+          "number",
+          {
+            "int": 4
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-one",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-one"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-two",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-two"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-three",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-three"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "mul"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 8
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 64
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-four",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-four"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-five",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-five"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "div"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-six",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-six"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "add"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 25
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-seven",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-seven"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "cage-eight",
+      "type": "cage",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "cage-eight"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "add"
+          }
+        ],
+        [
+          "size",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "target",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "square",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "filled",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "sum",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "product",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "difference",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "ratio",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "task",
+      "type": "task",
+      "props": []
+    }
+  ],
+  "relations": [
+    [
+      "in-cage",
+      [
+        "cell-1-1",
+        "cage-one"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-1-2",
+        "cage-one"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-2-1",
+        "cage-two"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-2-2",
+        "cage-two"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-3-1",
+        "cage-three"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-4-1",
+        "cage-three"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-4-2",
+        "cage-three"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-3-2",
+        "cage-four"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-3-3",
+        "cage-four"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-1-3",
+        "cage-five"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-1-4",
+        "cage-five"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-2-3",
+        "cage-six"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-2-4",
+        "cage-six"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-4-3",
+        "cage-seven"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-4-4",
+        "cage-seven"
+      ]
+    ],
+    [
+      "in-cage",
+      [
+        "cell-3-4",
+        "cage-eight"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-1-1"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-1-2"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-1-3"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-1-4"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-2-1"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-2-2"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-2-3"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-2-4"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-3-1"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-3-2"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-3-3"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-3-4"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-4-1"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-4-2"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-4-3"
+      ]
+    ],
+    [
+      "empty",
+      [
+        "cell-4-4"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-1-1",
+        "cell-1-2"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-1-2",
+        "cell-1-3"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-1-3",
+        "cell-1-4"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-1-4",
+        "cell-2-1"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-2-1",
+        "cell-2-2"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-2-2",
+        "cell-2-3"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-2-3",
+        "cell-2-4"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-2-4",
+        "cell-3-1"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-3-1",
+        "cell-3-2"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-3-2",
+        "cell-3-3"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-3-3",
+        "cell-3-4"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-3-4",
+        "cell-4-1"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-4-1",
+        "cell-4-2"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-4-2",
+        "cell-4-3"
+      ]
+    ],
+    [
+      "next",
+      [
+        "cell-4-3",
+        "cell-4-4"
+      ]
+    ]
+  ],
+  "maintained": [],
+  "sums": [],
+  "ops": [
+    {
+      "name": "write",
+      "params": [
+        [
+          "l",
+          "cell"
+        ],
+        [
+          "n",
+          "number"
+        ],
+        [
+          "g",
+          "cage"
+        ],
+        [
+          "m",
+          "cell"
+        ]
+      ],
+      "stmts": [
+        1,
+        2
+      ],
+      "pre": [
+        {
+          "rel": "empty",
+          "args": [
+            {
+              "var": "l"
+            }
+          ]
+        },
+        {
+          "has": "l",
+          "prop": "turn",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "rel": "in-cage",
+          "args": [
+            {
+              "var": "l"
+            },
+            {
+              "var": "g"
+            }
+          ]
+        },
+        {
+          "rel": "next",
+          "args": [
+            {
+              "var": "l"
+            },
+            {
+              "var": "m"
+            }
+          ]
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "l",
+          "prop": "value",
+          "rhs": {
+            "prop": [
+              "n",
+              "number"
+            ]
+          }
+        },
+        {
+          "del": "empty",
+          "args": [
+            {
+              "var": "l"
+            }
+          ]
+        },
+        {
+          "update": "l",
+          "prop": "turn",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "update": "m",
+          "prop": "turn",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "update": "g",
+          "prop": "filled",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "g",
+                  "filled"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "sum",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "g",
+                  "sum"
+                ]
+              },
+              {
+                "prop": [
+                  "n",
+                  "number"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "product",
+          "rhs": {
+            "times": [
+              {
+                "prop": [
+                  "g",
+                  "product"
+                ]
+              },
+              {
+                "prop": [
+                  "n",
+                  "number"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "difference",
+          "rhs": {
+            "minus": [
+              {
+                "times": [
+                  {
+                    "plus": [
+                      {
+                        "prop": [
+                          "g",
+                          "sum"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "plus": [
+                      {
+                        "prop": [
+                          "g",
+                          "sum"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "times": [
+                  {
+                    "val": {
+                      "int": 4
+                    }
+                  },
+                  {
+                    "times": [
+                      {
+                        "prop": [
+                          "g",
+                          "product"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "ratio",
+          "rhs": {
+            "minus": [
+              {
+                "times": [
+                  {
+                    "times": [
+                      {
+                        "prop": [
+                          "g",
+                          "product"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "times": [
+                      {
+                        "plus": [
+                          {
+                            "val": {
+                              "int": 1
+                            }
+                          },
+                          {
+                            "prop": [
+                              "g",
+                              "target"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "plus": [
+                          {
+                            "val": {
+                              "int": 1
+                            }
+                          },
+                          {
+                            "prop": [
+                              "g",
+                              "target"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "times": [
+                  {
+                    "prop": [
+                      "g",
+                      "target"
+                    ]
+                  },
+                  {
+                    "times": [
+                      {
+                        "plus": [
+                          {
+                            "prop": [
+                              "g",
+                              "sum"
+                            ]
+                          },
+                          {
+                            "prop": [
+                              "n",
+                              "number"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "plus": [
+                          {
+                            "prop": [
+                              "g",
+                              "sum"
+                            ]
+                          },
+                          {
+                            "prop": [
+                              "n",
+                              "number"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Write "
+        },
+        {
+          "prop": [
+            "n",
+            "number"
+          ]
+        },
+        {
+          "text": " in "
+        },
+        {
+          "handle": "l"
+        }
+      ]
+    },
+    {
+      "name": "write-last",
+      "params": [
+        [
+          "l",
+          "cell"
+        ],
+        [
+          "n",
+          "number"
+        ],
+        [
+          "g",
+          "cage"
+        ]
+      ],
+      "stmts": [
+        1,
+        2
+      ],
+      "pre": [
+        {
+          "rel": "empty",
+          "args": [
+            {
+              "var": "l"
+            }
+          ]
+        },
+        {
+          "has": "l",
+          "prop": "turn",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "l",
+          "prop": "row",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 4
+            }
+          }
+        },
+        {
+          "has": "l",
+          "prop": "column",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 4
+            }
+          }
+        },
+        {
+          "rel": "in-cage",
+          "args": [
+            {
+              "var": "l"
+            },
+            {
+              "var": "g"
+            }
+          ]
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "l",
+          "prop": "value",
+          "rhs": {
+            "prop": [
+              "n",
+              "number"
+            ]
+          }
+        },
+        {
+          "del": "empty",
+          "args": [
+            {
+              "var": "l"
+            }
+          ]
+        },
+        {
+          "update": "l",
+          "prop": "turn",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "update": "g",
+          "prop": "filled",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "g",
+                  "filled"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "sum",
+          "rhs": {
+            "plus": [
+              {
+                "prop": [
+                  "g",
+                  "sum"
+                ]
+              },
+              {
+                "prop": [
+                  "n",
+                  "number"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "product",
+          "rhs": {
+            "times": [
+              {
+                "prop": [
+                  "g",
+                  "product"
+                ]
+              },
+              {
+                "prop": [
+                  "n",
+                  "number"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "difference",
+          "rhs": {
+            "minus": [
+              {
+                "times": [
+                  {
+                    "plus": [
+                      {
+                        "prop": [
+                          "g",
+                          "sum"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "plus": [
+                      {
+                        "prop": [
+                          "g",
+                          "sum"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "times": [
+                  {
+                    "val": {
+                      "int": 4
+                    }
+                  },
+                  {
+                    "times": [
+                      {
+                        "prop": [
+                          "g",
+                          "product"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "g",
+          "prop": "ratio",
+          "rhs": {
+            "minus": [
+              {
+                "times": [
+                  {
+                    "times": [
+                      {
+                        "prop": [
+                          "g",
+                          "product"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "n",
+                          "number"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "times": [
+                      {
+                        "plus": [
+                          {
+                            "val": {
+                              "int": 1
+                            }
+                          },
+                          {
+                            "prop": [
+                              "g",
+                              "target"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "plus": [
+                          {
+                            "val": {
+                              "int": 1
+                            }
+                          },
+                          {
+                            "prop": [
+                              "g",
+                              "target"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "times": [
+                  {
+                    "prop": [
+                      "g",
+                      "target"
+                    ]
+                  },
+                  {
+                    "times": [
+                      {
+                        "plus": [
+                          {
+                            "prop": [
+                              "g",
+                              "sum"
+                            ]
+                          },
+                          {
+                            "prop": [
+                              "n",
+                              "number"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "plus": [
+                          {
+                            "prop": [
+                              "g",
+                              "sum"
+                            ]
+                          },
+                          {
+                            "prop": [
+                              "n",
+                              "number"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Write "
+        },
+        {
+          "prop": [
+            "n",
+            "number"
+          ]
+        },
+        {
+          "text": " in "
+        },
+        {
+          "handle": "l"
+        }
+      ]
+    }
+  ],
+  "goal": {
+    "all": {
+      "outer": [],
+      "var": "x",
+      "type": "cell",
+      "filter": [],
+      "body": [
+        {
+          "has": "x",
+          "prop": "value",
+          "cmp": "gt",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "goalStmts": [
+    1
+  ],
+  "failures": [
+    {
+      "name": "same-row",
+      "stmts": [
+        1,
+        5
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "a",
+            "type": "cell"
+          },
+          {
+            "obj": "b",
+            "type": "cell"
+          },
+          {
+            "distinct": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "has": "a",
+            "prop": "value",
+            "cmp": "gt",
+            "rhs": {
+              "val": {
+                "int": 0
+              }
+            }
+          },
+          {
+            "has": "a",
+            "prop": "row",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "b",
+                "row"
+              ]
+            }
+          },
+          {
+            "has": "a",
+            "prop": "value",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "b",
+                "value"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "same-column",
+      "stmts": [
+        1,
+        5
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "a",
+            "type": "cell"
+          },
+          {
+            "obj": "b",
+            "type": "cell"
+          },
+          {
+            "distinct": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "has": "a",
+            "prop": "value",
+            "cmp": "gt",
+            "rhs": {
+              "val": {
+                "int": 0
+              }
+            }
+          },
+          {
+            "has": "a",
+            "prop": "column",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "b",
+                "column"
+              ]
+            }
+          },
+          {
+            "has": "a",
+            "prop": "value",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "b",
+                "value"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sum-too-large",
+      "stmts": [
+        3,
+        4
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "g",
+            "type": "cage"
+          },
+          {
+            "has": "g",
+            "prop": "kind",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "sym": "add"
+              }
+            }
+          },
+          {
+            "has": "g",
+            "prop": "sum",
+            "cmp": "gt",
+            "rhs": {
+              "prop": [
+                "g",
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong-sum",
+      "stmts": [
+        3,
+        4
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "g",
+            "type": "cage"
+          },
+          {
+            "has": "g",
+            "prop": "filled",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "g",
+                "size"
+              ]
+            }
+          },
+          {
+            "has": "g",
+            "prop": "kind",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "sym": "add"
+              }
+            }
+          },
+          {
+            "has": "g",
+            "prop": "sum",
+            "cmp": "ne",
+            "rhs": {
+              "prop": [
+                "g",
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong-product",
+      "stmts": [
+        3
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "g",
+            "type": "cage"
+          },
+          {
+            "has": "g",
+            "prop": "filled",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "g",
+                "size"
+              ]
+            }
+          },
+          {
+            "has": "g",
+            "prop": "kind",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "sym": "mul"
+              }
+            }
+          },
+          {
+            "has": "g",
+            "prop": "product",
+            "cmp": "ne",
+            "rhs": {
+              "prop": [
+                "g",
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong-difference",
+      "stmts": [
+        3
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "g",
+            "type": "cage"
+          },
+          {
+            "has": "g",
+            "prop": "filled",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "g",
+                "size"
+              ]
+            }
+          },
+          {
+            "has": "g",
+            "prop": "kind",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "sym": "sub"
+              }
+            }
+          },
+          {
+            "has": "g",
+            "prop": "difference",
+            "cmp": "ne",
+            "rhs": {
+              "prop": [
+                "g",
+                "square"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong-quotient",
+      "stmts": [
+        3
+      ],
+      "cond": {
+        "ex": [
+          {
+            "obj": "g",
+            "type": "cage"
+          },
+          {
+            "has": "g",
+            "prop": "filled",
+            "cmp": "eq",
+            "rhs": {
+              "prop": [
+                "g",
+                "size"
+              ]
+            }
+          },
+          {
+            "has": "g",
+            "prop": "kind",
+            "cmp": "eq",
+            "rhs": {
+              "val": {
+                "sym": "div"
+              }
+            }
+          },
+          {
+            "has": "g",
+            "prop": "ratio",
+            "cmp": "ne",
+            "rhs": {
+              "val": {
+                "int": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

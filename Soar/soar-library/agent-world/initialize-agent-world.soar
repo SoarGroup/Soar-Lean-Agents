@@ -15,7 +15,8 @@ sp {agent-world*propose*initialize-agent-world
 
 ## ---- operator application ----
 
-## Apply initialize-agent-world -> sets quiescence, top-state, external-top-state ....
+## Apply initialize-agent-world -> sets quiescence, top-state, external-top-state .... (object-world adds the scene,
+## the attended objects and the smem storage structure: object-world/initialize-agent-world.soar, v2.50)
 sp {agent-world*apply*init-agent-world
    :default
    (state <s> ^operator.name initialize-agent-world)
@@ -24,11 +25,8 @@ sp {agent-world*apply*init-agent-world
         ^top-state <s>
         ^external-top-state <s>
         ^world <world>
-        ^scene.objects <scene-objects>
-        ^attends <attends>
-        ^real true
         ^super-desireds <super-desireds>
-        ^smem-storage-structure.initial-in-relations <iir>)
+        ^failed-operators <failed-operators>)
    (<world> ^objects <world-objects>
             ^applied-count 0
             ^real true

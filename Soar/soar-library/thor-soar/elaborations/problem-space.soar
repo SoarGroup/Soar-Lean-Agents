@@ -1,16 +1,41 @@
-## problem-space.soar -- thor-soar: 3 elaborations, 1 application.
+## problem-space.soar -- thor-soar: 3 elaborations.
+## 5 Dec 2026 (JL; World-Conventions L6-012): the copy settings (^default-state-copy, ^default-operator-copy, ^dont-copy,
+## ^default-desired-copy, ^dont-copy-object-attribute accessible) are made in the action that creates each space; the
+## separate rule thor-soar*elaborate*problem-space, which added them one elaboration cycle later to every space named
+## cook, thor-world or move, is removed (every Thor space is named thor-world).
+## v2.50 (4 Dec 2026, JL): every rule that makes a problem space thor-world also declares the desired properties and
+## relations that the general agent-world achievement rules (agent-world/elaborations/achieved-desireds.soar) mark, in the
+## same action, so the marks appear in the same elaboration cycle as the per-property Thor rules they replace did. The lists
+## are the property names of those rules. accessible, activated and open have their own unachieved rules, and class and
+## looked-at their own achieved rules (achieved-desireds.soar); in-view, cooked-by and cleaned-by keep the Thor unachieved
+## rule that binds ^world.objects first. ^grounding-relation (4 Dec 2026, JL): the relations whose arguments object-world
+## grounds (L7-032); above, below and next-to are declared although no Thor desired uses them yet.
+## 6 Dec 2026 (JL): ^dont-copy-object-attribute also lists derived-from-input, mass, origin-object-handle, temperature,
+## grabbed, ms-remaining and size-x/y/z, which no rule tests in a look-ahead state, so look-ahead copies of objects omit them.
 
 ## Elaborate problem-space thor-world -> sets problem-space.
-sp {elaborate*problem-space*thor-world
-    :default
+sp {thor-soar*elaborate*problem-space*thor-world
    (state <s> ^name thor-soar)
 -->
    (<s> ^problem-space <problem-space>)
-   (<problem-space> ^name thor-world)}
+   (<problem-space> ^name thor-world
+                    ^desired-property-achieved cookable in-view accessible activated broken confirmed cook-state dirty
+                                               discarded fill-amount liquid-contents open reachable sliced visible
+                                               cooked-by cleaned-by
+                    ^desired-property-unachieved cookable broken class confirmed cook-state dirty discarded fill-amount
+                                                 liquid-contents looked-at reachable sliced visible
+                    ^desired-relation on in
+                    ^desired-holding-object true
+                    ^default-state-copy no
+                    ^default-operator-copy no
+                    ^dont-copy top-state
+                    ^default-desired-copy no
+                    ^dont-copy-object-attribute accessible derived-from-input mass origin-object-handle temperature grabbed ms-remaining
+                                                size-x size-y size-z
+                    ^grounding-relation in on controlled-by stored discarded above below next-to)}
 
 ## Apply thor-world -> sets problem-space.
-sp {elaborate*problem-space*operator-subgoal
-    :default
+sp {thor-soar*elaborate*problem-space*operator-subgoal
    (state <s> ^superstate <superstate>
              -^name thor-soar
               ^impasse no-change
@@ -19,31 +44,50 @@ sp {elaborate*problem-space*operator-subgoal
   -(<operator> ^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <problem-space>)
-   (<problem-space> ^name thor-world)
-}
-
-## Elaborate problem-space -> sets default-state-copy, default-operator-copy, dont-copy ....
-sp {elaborate*problem-space
-    :default
-   (state <s> ^name <> selection
-              ^problem-space <problem-space>)
-   (<problem-space> ^name << cook thor-world move >>)
--->
-   (<problem-space> ^default-state-copy no
+   (<problem-space> ^name thor-world
+                    ^desired-property-achieved cookable in-view accessible activated broken confirmed cook-state dirty
+                                               discarded fill-amount liquid-contents open reachable sliced visible
+                                               cooked-by cleaned-by
+                    ^desired-property-unachieved cookable broken class confirmed cook-state dirty discarded fill-amount
+                                                 liquid-contents looked-at reachable sliced visible
+                    ^desired-relation on in
+                    ^desired-holding-object true
+                    ^default-state-copy no
                     ^default-operator-copy no
                     ^dont-copy top-state
                     ^default-desired-copy no
-                    ^dont-copy-object-attribute accessible)
+                    ^dont-copy-object-attribute accessible derived-from-input mass origin-object-handle temperature grabbed ms-remaining
+                                                size-x size-y size-z
+                    ^grounding-relation in on controlled-by stored discarded above below next-to)
 }
 
-## Elaborate problem-space name.
-sp {thor-soar*elaborate*problem-space*name
-   :i-support
-    :default
-   (state <s> ^superstate.operator.task-handle <task-handle>
-              ^effect-desireds <desireds>
-              ^desireds <desireds>
-              ^problem-space <problem-space>)
+## Elaborate problem-space operator-implementation substate -> sets problem-space.
+## 5 Dec 2026 (JL; World-Conventions L7-008, L6-012): the library no longer gives an operator-implementation substate its
+## problem space; this rule does, under the conditions the library rule had (the substate's ^name, copied from the
+## operator, and the operator's ^pre-conditions-satisfied true). The space has the operator's name and thor-world, so
+## the Thor task rules (which test ^problem-space.name thor-world) apply there as in MEA substates, and it carries the
+## declarations in the same action. It replaces thor-soar*elaborate*problem-space*name, which added thor-world and the
+## declarations to the library's space one elaboration cycle later.
+sp {thor-soar*elaborate*problem-space*operator-implementation
+   (state <s> ^name <name>
+              ^superstate.operator <operator>)
+   (<operator> ^name <name>
+               ^pre-conditions-satisfied true)
 -->
-   (<problem-space> ^name thor-world)
+   (<s> ^problem-space <problem-space>)
+   (<problem-space> ^name <name> thor-world
+                    ^desired-property-achieved cookable in-view accessible activated broken confirmed cook-state dirty
+                                               discarded fill-amount liquid-contents open reachable sliced visible
+                                               cooked-by cleaned-by
+                    ^desired-property-unachieved cookable broken class confirmed cook-state dirty discarded fill-amount
+                                                 liquid-contents looked-at reachable sliced visible
+                    ^desired-relation on in
+                    ^desired-holding-object true
+                    ^default-state-copy no
+                    ^default-operator-copy no
+                    ^dont-copy top-state
+                    ^default-desired-copy no
+                    ^dont-copy-object-attribute accessible derived-from-input mass origin-object-handle temperature grabbed ms-remaining
+                                                size-x size-y size-z
+                    ^grounding-relation in on controlled-by stored discarded above below next-to)
 }

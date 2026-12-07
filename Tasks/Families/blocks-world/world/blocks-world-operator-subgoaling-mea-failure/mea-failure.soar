@@ -1,0 +1,33 @@
+## Test of World-Conventions L17-003/L17-004 (library v2.50): a dead end in an MEA subgoal.
+## The task declares that the preconditions of move-block B -> A cannot be achieved: its MEA substate is marked
+## ^failure <its desireds>. The library then rejects only move-block B -> A (a failed-operator record, ^reason failure)
+## and the top state reaches its goal with the other moves (B -> A is tried first: rule below).
+sp {blocks-world*elaborate*mea-substate*failure*move-B-onto-A
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^desireds <d>
+              ^superstate.operator <o>)
+   (<d> ^duplicate-of <od>)
+   (<o> ^name move-block
+        ^desireds <od>
+        ^argument1.object-handle B
+        ^argument2.object-handle A)
+-->
+   (<s> ^failure <d>)
+}
+
+## Search control for the test: move-block B -> A is tried before move-block B -> C, so the failing subgoal is met
+## first.
+sp {blocks-world*compare*move-B-onto-A*before*move-B-onto-C
+   (state <s> ^superstate nil
+              ^operator <o1> +
+              ^operator <o2> +)
+   (<o1> ^name move-block
+         ^argument1.object-handle B
+         ^argument2.object-handle A)
+   (<o2> ^name move-block
+         ^argument1.object-handle B
+         ^argument2.object-handle C)
+-->
+   (<s> ^operator <o1> > <o2>)
+}

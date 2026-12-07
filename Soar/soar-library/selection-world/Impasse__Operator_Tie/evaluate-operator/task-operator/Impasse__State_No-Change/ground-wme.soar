@@ -1,0 +1,93 @@
+## ground-wme.soar -- selection-world: 3 proposals, 1 compare, 3 applications.
+
+## ==== grounding (L16-048) ====
+
+## When the look-ahead state has no operator (state no-change) the evaluation of the operator that led to it is a failure (initialize-failure-evaluation).
+## A failure set directly has a justification that does not mention the world, so the worst preference built from it persists after the world changes
+## while the operator keeps its identifier. Here, before the failure is set, a chain of operators reads every wme of the world and the desireds of the
+## state that has no operator and counts them in ^ground-count; ^state-grounded is set after the last read. initialize-failure-evaluation waits for it.
+## Soar has no universal quantifier, so the chain (as in count-object, count-relation) is how "all of the state" is tested.
+## No failure, no grounding.
+
+## Propose ground-wme for every wme of a reached identifier that has not been read yet.
+## v2.26: ^duplicate-of is never followed. v2.28: nor the failure-grounding counter and stamps (^applied-count, ^counted-operator, ^stamp, ^parent-stamp, ^local-version, ^versioned-tag, ^look-ahead-steps, ^parent-steps). It links a look-ahead world (and its objects and desireds) to the copy it was made
+## from; following it read every ancestor world back to the real one, about 90 more wmes per look-ahead level. The copy's wmes
+## are derived from the parent's, so the failure still depends on the parent world through them.
+## This rule serves every grounding: the state no-change failure and the depth-limit results (achieved-max-depth.soar).
+sp {selection-world*propose*failure-evaluation*ground-wme
+   :default
+   (state <s> ^grounding true
+              ^counted-id <id>)
+   (<id> ^{ <> duplicate-of <> applied-count <> counted-operator <> stamp <> parent-stamp <> local-version <> versioned-tag <> look-ahead-steps <> parent-steps <att> } <val>)
+  -{ (<s> ^counted <c>)
+     (<c> ^id <id> ^att <att> ^val <val>) }
+  -{ (<s> ^ground-scope-declared true)
+     (<s> ^ground-world-object <id>) }
+-->
+   (<s> ^operator <op> + > =)
+   (<op> ^name ground-wme ^id <id> ^att <att> ^val <val>)}
+
+## Apply ground-wme: read the wme, count it, reach its value.
+sp {selection-world*apply*failure-evaluation*ground-wme
+   :default
+   (state <s> ^operator <op>
+              ^ground-count <n>)
+   (<op> ^name ground-wme ^id <id> ^att <att> ^val <val>)
+   (<id> ^<att> <val>)
+-->
+   (<s> ^ground-count (+ <n> 1) <n> -
+        ^counted <c> ^counted-id <val>)
+   (<c> ^id <id> ^att <att> ^val <val>)}
+
+sp {selection-world*compare*failure-evaluation*ground-wme-before-ground-finish
+   :default
+   (state <s> ^operator <w> +
+              ^operator <f> +)
+   (<w> ^name ground-wme)
+   (<f> ^name ground-finish)
+-->
+   (<s> ^operator <w> > <f>)}
+
+## The world's ^objects and its ^object values are marked as they are read.
+sp {selection-world*apply*failure-evaluation*ground-wme*objects
+   :default
+   (state <s> ^operator <op>
+              ^superstate.world <w>)
+   (<op> ^name ground-wme ^id <w> ^att objects ^val <objs>)
+-->
+   (<s> ^ground-world-objects <objs>)}
+
+sp {selection-world*apply*failure-evaluation*ground-wme*object
+   :default
+   (state <s> ^operator <op>
+              ^ground-world-objects <objs>)
+   (<op> ^name ground-wme ^id <objs> ^att object ^val <obj>)
+-->
+   (<s> ^ground-world-object <obj>)}
+
+## Of a world object, read only its handle and the declared attributes.
+sp {selection-world*propose*failure-evaluation*ground-wme*declared
+   :default
+   (state <s> ^grounding true
+              ^ground-scope-declared true
+              ^ground-world-object <id>
+              ^superstate.problem-space <ps>)
+   (<id> ^{ <att> <> duplicate-of } <val>)
+   (<ps> ^ground-object-attribute <att>)
+  -{ (<s> ^counted <c>)
+     (<c> ^id <id> ^att <att> ^val <val>) }
+-->
+   (<s> ^operator <op> + > =)
+   (<op> ^name ground-wme ^id <id> ^att <att> ^val <val>)}
+
+sp {selection-world*propose*failure-evaluation*ground-wme*handle
+   :default
+   (state <s> ^grounding true
+              ^ground-scope-declared true
+              ^ground-world-object <id>)
+   (<id> ^object-handle <val>)
+  -{ (<s> ^counted <c>)
+     (<c> ^id <id> ^att object-handle ^val <val>) }
+-->
+   (<s> ^operator <op> + > =)
+   (<op> ^name ground-wme ^id <id> ^att object-handle ^val <val>)}

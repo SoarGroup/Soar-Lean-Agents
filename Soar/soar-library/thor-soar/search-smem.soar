@@ -2,7 +2,6 @@
 
 ## Propose search-smem.
 sp {thor-soar*propose*search-smem*object*class
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.smem-retrieve true
               ^desireds.desired <desired>
@@ -22,9 +21,9 @@ sp {thor-soar*propose*search-smem*object*class
 ## Apply search-smem -> sets smem-query, cue, copy-destination ....
 ## retrieves the object and its in relation
 ## should it retrieve just the object (but that is insufficient to know where it is)
-sp {apply*search-smem*only-object
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*search-smem*only-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^world <world>)
    (<world> ^objects <objects>
             ^anchored-world true)
@@ -40,9 +39,9 @@ sp {apply*search-smem*only-object
 }
 
 ## Apply search-smem -> sets smem-query, cue, copy-destination ....
-sp {apply*search-smem*in-object
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*search-smem*in-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^world <world>)
    (<op> ^name search-smem
          ^argument1.unanchored-object <object>) # unanchored object
@@ -60,9 +59,9 @@ sp {apply*search-smem*in-object
 }
 
 ## Apply search-smem -> sets smem-query, cue, copy-destination ....
-sp {apply*search-smem*in-object2
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*search-smem*in-object2
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^world <world>)
    (<op> ^name search-smem
          ^argument2.unanchored-object <object>) # unanchored object

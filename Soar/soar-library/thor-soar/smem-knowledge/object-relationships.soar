@@ -1,0 +1,98 @@
+
+##### PART RELATIONSHIP
+
+# Adds links to/from part to parent entity
+#   (@part ^part-of @parent)
+#   (@parent ^component-part @part)
+smem --add {
+    (@class-shelf ^part-of @class-shelvingunit)
+    (@class-shelvingunit ^component-part @class-shelf)
+}
+
+smem --add {
+    (@class-sinkbasin ^part-of @class-sink)
+    (@class-sink ^component-part @class-sinkbasin)
+}
+
+smem --add {
+    (@class-faucet ^part-of @class-sink)
+    (@class-sink ^component-part @class-faucet)
+}
+
+smem --add {
+    (@class-stoveburner ^part-of @class-stove)
+    (@class-stove ^component-part @class-stoveburner)
+}
+
+smem --add {
+    (@class-stoveknob ^part-of @class-stove)
+    (@class-stove ^component-part @class-stoveknob)
+}
+
+smem --add {
+    (@class-bathtubbasin ^part-of @class-bathtub)
+    (@class-bathtub ^component-part @class-bathtubbasin)
+}
+
+smem --add {
+    (@class-desktop ^part-of @class-desk)
+    (@class-desk ^component-part @class-desktop)
+}
+
+smem --add {
+    (@class-floor ^part-of @class-room)
+    (@class-room ^component-part @class-floor)
+}
+
+smem --add {
+    (@class-wall ^part-of @class-room)
+    (@class-room ^component-part @class-wall)
+}
+
+smem --add {
+    (@class-ceiling ^part-of @class-room)
+    (@class-room ^component-part @class-ceiling)
+}
+
+smem --add {
+    (@class-window ^part-of @class-room)
+    (@class-room ^component-part @class-window)
+}
+
+smem --add {
+    (@class-door ^part-of @class-room)
+    (@class-room ^component-part @class-door)
+}
+
+smem --add {
+    (@class-lightswitch ^part-of @class-room)
+    (@class-room ^component-part @class-lightswitch)
+}
+
+
+##### COOKS RELATIONSHIP
+
+# Adds links to/from cookable object to thing that cooks it
+#   (@food ^cookable-by @device)
+#   (@device ^cooks @food)
+smem --add {
+    (@class-breadsliced ^cookable-by @class-toaster)
+    (@class-toaster ^cooks @class-breadsliced)
+}
+
+smem --add {
+    (@class-eggcracked ^cookable-by @class-stove)
+    (@class-stove ^cooks @class-eggcracked)
+}
+
+smem --add {
+    (@class-potato ^cookable-by @class-microwave)
+    (@class-microwave ^cooks @class-potato)
+}
+
+smem --add {
+    (@class-potatosliced ^cookable-by @class-stove)
+    (@class-stove ^cooks @class-potatosliced)
+}
+
+

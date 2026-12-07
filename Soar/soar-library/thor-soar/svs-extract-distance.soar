@@ -4,14 +4,14 @@
 ## init-soar
 ## distance
 sp {thor-soar*propose*svs-extract-distance*no-distance
-    :default
    (state <s> ^superstate nil
               ^flags.explore true
               ^name thor-soar
               ^scene.objects <objects>)
    (<objects> ^object <object>)
    (<object> -^distance
-              ^derived-from-input.class)
+              ^derived-from-input
+              ^class)
   -{(<objects> ^object { < <object> <object2> }) # So only get one instantiation.
     (<object2> -^distance)}
 -->
@@ -22,7 +22,6 @@ sp {thor-soar*propose*svs-extract-distance*no-distance
 
 ## Preference for svs-extract-distance.
 sp {thor-soar*compare*svs-extract-distance
-    :default
    (state <s> ^name thor-soar
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -34,7 +33,6 @@ sp {thor-soar*compare*svs-extract-distance
 
 ## Apply svs-extract-distance -> sets extract, type, a ....
 sp {thor-soar*apply*svs-extract-distance*distance
-    :default
    (state <s> ^name thor-soar
               ^svs.command <cmd>
               ^operator.name svs-extract-distance)

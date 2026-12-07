@@ -1,0 +1,46 @@
+## add-close-doors-desired.soar -- thor-soar: 1 proposal, 1 compare, 1 application.
+## 3 Dec 2026 (JL): with ^flags.close-doors-desired true, a top-state operator adds a ^close-doors true desired to the
+## task's desireds and raises ^desired-count by one, before the task is attempted, so that anything opened during the
+## task is closed (thor-soar/elaborations/close-doors.soar). Not added when a task desired wants an object open.
+## The flag is false by default (elaborations/flags-initialization.soar).
+
+## Propose add-close-doors-desired.
+sp {thor-soar*propose*add-close-doors-desired
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.close-doors-desired true
+              ^desireds <desireds>)
+   (<desireds> ^desired-count <count>
+              -^close-doors-desired-added true
+              -^desired.object.open true)
+-->
+   (<s> ^operator <operator> + > =)
+   (<operator> ^name add-close-doors-desired)
+}
+
+## Preference: add-close-doors-desired before any task operator (with only a best preference it tied with one, e.g.
+## cook-microwave, and both were evaluated in look-ahead).
+sp {thor-soar*compare*add-close-doors-desired*first
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+              ^operator { <> <op1> <op2> } +)
+   (<op1> ^name add-close-doors-desired)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Apply add-close-doors-desired -> sets desired, desired-count, close-doors-desired-added.
+sp {thor-soar*apply*add-close-doors-desired
+   (state <s> ^problem-space.name thor-world
+              ^operator.name add-close-doors-desired
+              ^desireds <desireds>)
+   (<desireds> ^desired-count <count>)
+-->
+   (log 1 (crlf) |Add desired close-doors true; desired-count | <count> | -> | (+ <count> 1))
+   (<desireds> ^desired <new>
+               ^desired-count <count> -
+                              (+ <count> 1)
+               ^close-doors-desired-added true)
+   (<new> ^close-doors true)
+}

@@ -2,7 +2,6 @@
 
 ## Propose explore-test-action.
 sp {thor-soar*propose*explore-test-action
-    :default
    (state <s> ^name thor-soar
               ^scene.objects.object <object>
               ^explore-structure <es>)
@@ -26,7 +25,6 @@ sp {thor-soar*propose*explore-test-action
 
 ## Propose explore-test-action.
 sp {thor-soar*propose*explore-test-action*fill
-    :default
    (state <s> ^name thor-soar
               ^scene.objects.object <object>
               ^explore-structure <es>)
@@ -51,7 +49,6 @@ sp {thor-soar*propose*explore-test-action*fill
 
 ## Preference for explore-test-action.
 sp {thor-soar*compare*explore-test-action
-    :default
    (state <s> ^name thor-soar
               ^operator <op1> +
                         {<> <op1> <op2> } +)
@@ -64,9 +61,9 @@ sp {thor-soar*compare*explore-test-action
 }
 
 ## Apply explore-test-action -> sets perform-action, tested-action, action ....
-sp {apply*explore-test-action*apply*action*error
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-test-action*apply*action*error
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^io.output-link <output>
               ^explore-structure <es>)
    (<es> ^actions.action <action>
@@ -90,9 +87,9 @@ sp {apply*explore-test-action*apply*action*error
 }
 
 ## Apply explore-test-action -> sets perform-action, tested-action, action ....
-sp {apply*explore-test-action*apply*action*undo-none
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-test-action*apply*action*undo-none
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^io.output-link <output>
               ^explore-structure <es>)
    (<es> ^actions.action <action>
@@ -116,9 +113,9 @@ sp {apply*explore-test-action*apply*action*undo-none
 }
 
 ## Apply explore-test-action -> sets perform-action, tested-action, action ....
-sp {apply*explore-test-action*apply*action*success
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*explore-test-action*apply*action*success
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^io.output-link <output>
               ^explore-structure <es>)
    (<es> ^actions.action <action>

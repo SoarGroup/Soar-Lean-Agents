@@ -1,0 +1,63 @@
+## info-desireds.soar -- object-world: 3 elaborations and the look-ahead copy of info desireds.
+## A desired (<d> ^info.unanchored-object.object-handle <h>) (World-Conventions L8-014) is achieved when the world's ^info
+## has the same unanchored object and an ^anchored-object, that is, when grounding has found it. Moved from agent-world in
+## v2.50 (grounding is object-world's); agent-world counts the marks as for any desired.
+
+## Elaborate state achieved-desired info -> sets achieved.
+sp {object-world*elaborate*state*achieved-desired*info
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>
+              ^world.info <info>)
+   (<info> ^unanchored-object.object-handle <object-handle>
+           ^anchored-object)
+   (<desireds> ^desired <desired>)
+   (<desired> ^info <info2>)
+   (<info2> ^unanchored-object.object-handle <object-handle>)
+-->
+   (<desireds> ^achieved <desired>)
+}
+
+## Elaborate state unachieved-desired info -> sets unachieved.
+sp {object-world*elaborate*state*unachieved-desired*info
+   :default
+   (state <s> ^<< desireds termination-desireds >> <desireds>)
+  -{(<s> ^world.info <info>)
+    (<info> ^unanchored-object.object-handle <object-handle>
+            ^anchored-object <anchored-object>)}
+   (<desireds> ^desired <desired>)
+   (<desired> ^info <info>)
+   (<info> ^unanchored-object.object-handle <object-handle>)
+  -{(<desireds> ^achieved <desired>)}
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## Elaborate operator acheived-desired info -> sets achieved, unachieved, anchored-object.
+sp {object-world*elaborate*operator*acheived-desired*info
+   :i-support
+   :default
+   (state <s> ^operator <ad-operator> +
+              ^world.info <info>)
+   (<ad-operator> ^desireds <desireds>)
+   (<info> ^unanchored-object.object-handle <object-handle>
+           ^anchored-object <anchored-object>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^info <info2>)
+   (<info2> ^unanchored-object.object-handle <object-handle>)
+-->
+   (<desireds> ^achieved <desired>
+               ^unachieved <desired> -)
+   (<info2> ^anchored-object <anchored-object>)
+}
+
+## Elaborate evaluate-operator copy-desired-info.
+sp {object-world*elaborate*evaluate-operator*copy-desired-info
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^info <info>)
+-->
+   (<desired> ^info <info>)}

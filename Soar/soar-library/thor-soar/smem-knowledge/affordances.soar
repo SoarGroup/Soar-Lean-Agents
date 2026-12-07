@@ -1,0 +1,1175 @@
+
+# Adding set of all object classes used in thor soar (for efficient retrieval of affordances)
+smem --add {
+   (@thor-soar-classes ^id thor-soar-classes)
+}
+
+smem --add {
+    (@property-graspable ^property-handle graspable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-cookable ^property-handle cookable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-cooks ^property-handle cooks ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-dirtyable ^property-handle dirtyable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-surface ^property-handle surface ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-receptacle ^property-handle receptacle ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-openable ^property-handle openable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-activatable ^property-handle activatable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-breakable ^property-handle breakable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-fillable ^property-handle fillable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-sliceable ^property-handle sliceable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-moveable ^property-handle moveable ^type property ^instance-of affordance)
+}
+
+smem --add {
+    (@property-recyclable ^property-handle recyclable ^type property ^instance-of affordance)
+}
+
+
+# Affordances
+#   Adds an affordance relationship onto the class
+#   (@class ^affordance graspable)
+#  
+# Note: it is assumed all subclasses will inherit this affordance
+#    without being explicitly specified
+
+# Affordance cooks - Objects that can cook another object
+smem --add {
+    (@class-microwave ^affordance @property-cooks)
+    (@thor-soar-classes ^class @class-microwave)
+}
+
+smem --add {
+    (@class-stove ^affordance @property-cooks)
+    (@thor-soar-classes ^class @class-stove)
+}
+
+smem --add {
+    (@class-oven ^affordance @property-cooks)
+    (@thor-soar-classes ^class @class-oven)
+}
+
+
+smem --add {
+    (@class-toaster ^affordance @property-toasts)
+    (@thor-soar-classes ^class @class-toaster)
+}
+
+
+smem --add {
+    (@class-alarmclock ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-alarmclock)
+}
+
+smem --add {
+    (@class-aluminumfoil ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-aluminumfoil)
+}
+
+smem --add {
+    (@class-apple ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-apple)
+}
+
+smem --add {
+    (@class-applesliced ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-applesliced)
+}
+
+smem --add {
+    (@class-baseballbat ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-baseballbat)
+}
+
+smem --add {
+    (@class-basketball ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-basketball)
+}
+
+smem --add {
+    (@class-book ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-book)
+}
+
+smem --add {
+    (@class-boots ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-boots)
+}
+
+smem --add {
+    (@class-bottle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-bottle)
+}
+
+smem --add {
+    (@class-bowl ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-bowl)
+}
+
+smem --add {
+    (@class-box ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-box)
+}
+
+smem --add {
+    (@class-bread ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-bread)
+}
+
+smem --add {
+    (@class-breadsliced ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-breadsliced)
+}
+
+smem --add {
+    (@class-butterknife ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-butterknife)
+}
+
+smem --add {
+    (@class-can ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-can)
+}
+
+smem --add {
+    (@class-candle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-candle)
+}
+
+smem --add {
+    (@class-cd ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-cd)
+}
+
+smem --add {
+    (@class-cellphone ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-cellphone)
+}
+
+smem --add {
+    (@class-cloth ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-cloth)
+}
+
+smem --add {
+    (@class-creditcard ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-creditcard)
+}
+
+smem --add {
+    (@class-cup ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-cup)
+}
+
+smem --add {
+    (@class-dishsponge ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-dishsponge)
+}
+
+smem --add {
+    (@class-dumbbell ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-dumbbell)
+}
+
+smem --add {
+    (@class-egg ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-egg)
+}
+
+smem --add {
+    (@class-eggcracked ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-eggcracked)
+}
+
+smem --add {
+    (@class-fork ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-fork)
+}
+
+smem --add {
+    (@class-handtowel ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-handtowel)
+}
+
+smem --add {
+    (@class-kettle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-kettle)
+}
+
+smem --add {
+    (@class-keychain ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-keychain)
+}
+
+smem --add {
+    (@class-knife ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-knife)
+}
+
+smem --add {
+    (@class-ladle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-ladle)
+}
+
+smem --add {
+    (@class-laptop ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-laptop)
+}
+
+smem --add {
+    (@class-lettuce ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-lettuce)
+}
+
+smem --add {
+    (@class-lettucesliced ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-lettucesliced)
+}
+
+smem --add {
+    (@class-mug ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-mug)
+}
+
+smem --add {
+    (@class-newspaper ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-newspaper)
+}
+
+smem --add {
+    (@class-pan ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-pan)
+}
+
+smem --add {
+    (@class-papertowelroll ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-papertowelroll)
+}
+
+smem --add {
+    (@class-pen ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-pen)
+}
+
+smem --add {
+    (@class-pencil ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-pencil)
+}
+
+smem --add {
+    (@class-peppershaker ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-peppershaker)
+}
+
+smem --add {
+    (@class-pillow ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-pillow)
+}
+
+smem --add {
+    (@class-plate ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-plate)
+}
+
+smem --add {
+    (@class-plunger ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-plunger)
+}
+
+smem --add {
+    (@class-pot ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-pot)
+}
+
+smem --add {
+    (@class-potato ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-potato)
+}
+
+smem --add {
+    (@class-potatosliced ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-potatosliced)
+}
+
+smem --add {
+    (@class-remotecontrol ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-remotecontrol)
+}
+
+smem --add {
+    (@class-saltshaker ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-saltshaker)
+}
+
+smem --add {
+    (@class-scrubbrush ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-scrubbrush)
+}
+
+smem --add {
+    (@class-soapbar ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-soapbar)
+}
+
+smem --add {
+    (@class-soapbottle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-soapbottle)
+}
+
+smem --add {
+    (@class-spatula ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-spatula)
+}
+
+smem --add {
+    (@class-spoon ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-spoon)
+}
+
+smem --add {
+    (@class-spraybottle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-spraybottle)
+}
+
+smem --add {
+    (@class-statue ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-statue)
+}
+
+smem --add {
+    (@class-tabletopdecor ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-tabletopdecor)
+}
+
+smem --add {
+    (@class-teddybear ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-teddybear)
+}
+
+smem --add {
+    (@class-tennisracket ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-tennisracket)
+}
+
+smem --add {
+    (@class-tissuebox ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-tissuebox)
+}
+
+smem --add {
+    (@class-toiletpaper ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-toiletpaper)
+}
+
+smem --add {
+    (@class-tomato ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-tomato)
+}
+
+smem --add {
+    (@class-tomatosliced ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-tomatosliced)
+}
+
+smem --add {
+    (@class-towel ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-towel)
+}
+
+smem --add {
+    (@class-vase ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-vase)
+}
+
+smem --add {
+    (@class-watch ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-watch)
+}
+
+smem --add {
+    (@class-wateringcan ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-wateringcan)
+}
+
+smem --add {
+    (@class-winebottle ^affordance @property-graspable)
+    (@thor-soar-classes ^class @class-winebottle)
+}
+
+
+smem --add {
+    (@class-apple ^affordance @property-sliceable)
+    (@thor-soar-classes ^class @class-apple)
+}
+
+smem --add {
+    (@class-bread ^affordance @property-sliceable)
+    (@thor-soar-classes ^class @class-bread)
+}
+
+smem --add {
+    (@class-egg ^affordance @property-sliceable)
+    (@thor-soar-classes ^class @class-egg)
+}
+
+smem --add {
+    (@class-lettuce ^affordance @property-sliceable)
+    (@thor-soar-classes ^class @class-lettuce)
+}
+
+smem --add {
+    (@class-potato ^affordance @property-sliceable)
+    (@thor-soar-classes ^class @class-potato)
+}
+
+smem --add {
+    (@class-tomato ^affordance @property-sliceable)
+    (@thor-soar-classes ^class @class-tomato)
+}
+
+
+smem --add {
+    (@class-coffeetable ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-coffeetable)
+}
+
+smem --add {
+    (@class-countertop ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-countertop)
+}
+
+smem --add {
+    (@class-desk ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-desk)
+}
+
+smem --add {
+    (@class-diningtable ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-diningtable)
+}
+
+smem --add {
+    (@class-plate ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-plate)
+}
+
+smem --add {
+    (@class-shelf ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-shelf)
+}
+
+smem --add {
+    (@class-sidetable ^affordance @property-surface)
+    (@thor-soar-classes ^class @class-sidetable)
+}
+
+
+smem --add {
+    (@class-armchair ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-armchair)
+}
+
+smem --add {
+    (@class-bathtub ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-bathtub)
+}
+
+smem --add {
+    (@class-bathtubbasin ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-bathtubbasin)
+}
+
+smem --add {
+    (@class-bed ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-bed)
+}
+
+smem --add {
+    (@class-bowl ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-bowl)
+}
+
+smem --add {
+    (@class-box ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-box)
+}
+
+smem --add {
+    (@class-cabinet ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-cabinet)
+}
+
+smem --add {
+    (@class-coffeemachine ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-coffeemachine)
+}
+
+smem --add {
+    (@class-cup ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-cup)
+}
+
+smem --add {
+    (@class-dishwasher ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-dishwasher)
+}
+
+smem --add {
+    (@class-drawer ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-drawer)
+}
+
+smem --add {
+    (@class-dresser ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-dresser)
+}
+
+smem --add {
+    (@class-fridge ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-fridge)
+}
+
+smem --add {
+    (@class-garbagecan ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-garbagecan)
+}
+
+smem --add {
+    (@class-handtowelholder ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-handtowelholder)
+}
+
+smem --add {
+    (@class-laundryhamper ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-laundryhamper)
+}
+
+smem --add {
+    (@class-microwave ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-microwave)
+}
+
+smem --add {
+    (@class-mug ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-mug)
+}
+
+smem --add {
+    (@class-ottoman ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-ottoman)
+}
+
+smem --add {
+    (@class-pan ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-pan)
+}
+
+smem --add {
+    (@class-pot ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-pot)
+}
+
+smem --add {
+    (@class-recyclingbin ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-recyclingbin)
+}
+
+smem --add {
+    (@class-safe ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-safe)
+}
+
+smem --add {
+    (@class-sink ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-sink)
+}
+
+smem --add {
+    (@class-sinkbasin ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-sinkbasin)
+}
+
+smem --add {
+    (@class-sofa ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-sofa)
+}
+
+smem --add {
+    (@class-stoveburner ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-stoveburner)
+}
+
+smem --add {
+    (@class-toaster ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-toaster)
+}
+
+smem --add {
+    (@class-toilet ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-toilet)
+}
+
+smem --add {
+    (@class-toiletpaperhanger ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-toiletpaperhanger)
+}
+
+smem --add {
+    (@class-towelholder ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-towelholder)
+}
+
+smem --add {
+    (@class-tvstand ^affordance @property-receptacle)
+    (@thor-soar-classes ^class @class-tvstand)
+}
+
+
+smem --add {
+    (@class-armchair ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-armchair)
+}
+
+smem --add {
+    (@class-chair ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-chair)
+}
+
+smem --add {
+    (@class-coffeemachine ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-coffeemachine)
+}
+
+smem --add {
+    (@class-coffeetable ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-coffeetable)
+}
+
+smem --add {
+    (@class-desk ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-desk)
+}
+
+smem --add {
+    (@class-desklamp ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-desklamp)
+}
+
+smem --add {
+    (@class-desktop ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-desktop)
+}
+
+smem --add {
+    (@class-diningtable ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-diningtable)
+}
+
+smem --add {
+    (@class-dogbed ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-dogbed)
+}
+
+smem --add {
+    (@class-dresser ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-dresser)
+}
+
+smem --add {
+    (@class-floorlamp ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-floorlamp)
+}
+
+smem --add {
+    (@class-footstool ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-footstool)
+}
+
+smem --add {
+    (@class-garbagebag ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-garbagebag)
+}
+
+smem --add {
+    (@class-garbagecan ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-garbagecan)
+}
+
+smem --add {
+    (@class-houseplant ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-houseplant)
+}
+
+smem --add {
+    (@class-laundryhamper ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-laundryhamper)
+}
+
+smem --add {
+    (@class-microwave ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-microwave)
+}
+
+smem --add {
+    (@class-ottoman ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-ottoman)
+}
+
+smem --add {
+    (@class-recyclingbin ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-recyclingbin)
+}
+
+smem --add {
+    (@class-roomdecor ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-roomdecor)
+}
+
+smem --add {
+    (@class-safe ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-safe)
+}
+
+smem --add {
+    (@class-shelvingunit ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-shelvingunit)
+}
+
+smem --add {
+    (@class-sidetable ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-sidetable)
+}
+
+smem --add {
+    (@class-sofa ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-sofa)
+}
+
+smem --add {
+    (@class-stool ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-stool)
+}
+
+smem --add {
+    (@class-television ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-television)
+}
+
+smem --add {
+    (@class-toaster ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-toaster)
+}
+
+smem --add {
+    (@class-tvstand ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-tvstand)
+}
+
+smem --add {
+    (@class-vacuumcleaner ^affordance @property-moveable)
+    (@thor-soar-classes ^class @class-vacuumcleaner)
+}
+
+
+smem --add {
+    (@class-bed ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-bed)
+}
+
+smem --add {
+    (@class-bowl ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-bowl)
+}
+
+smem --add {
+    (@class-cloth ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-cloth)
+}
+
+smem --add {
+    (@class-cup ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-cup)
+}
+
+smem --add {
+    (@class-mirror ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-mirror)
+}
+
+smem --add {
+    (@class-mug ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-mug)
+}
+
+smem --add {
+    (@class-pan ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-pan)
+}
+
+smem --add {
+    (@class-plate ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-plate)
+}
+
+smem --add {
+    (@class-pot ^affordance @property-dirtyable)
+    (@thor-soar-classes ^class @class-pot)
+}
+
+
+smem --add {
+    (@class-blinds ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-blinds)
+}
+
+smem --add {
+    (@class-book ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-book)
+}
+
+smem --add {
+    (@class-box ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-box)
+}
+
+smem --add {
+    (@class-cabinet ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-cabinet)
+}
+
+smem --add {
+    (@class-dishwasher ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-dishwasher)
+}
+
+smem --add {
+    (@class-drawer ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-drawer)
+}
+
+smem --add {
+    (@class-fridge ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-fridge)
+}
+
+smem --add {
+    (@class-kettle ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-kettle)
+}
+
+smem --add {
+    (@class-laptop ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-laptop)
+}
+
+smem --add {
+    (@class-microwave ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-microwave)
+}
+
+smem --add {
+    (@class-safe ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-safe)
+}
+
+smem --add {
+    (@class-showercurtain ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-showercurtain)
+}
+
+smem --add {
+    (@class-showerdoor ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-showerdoor)
+}
+
+smem --add {
+    (@class-toilet ^affordance @property-openable)
+    (@thor-soar-classes ^class @class-toilet)
+}
+
+
+smem --add {
+    (@class-bottle ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-bottle)
+}
+
+smem --add {
+    (@class-bowl ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-bowl)
+}
+
+smem --add {
+    (@class-can ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-can)
+}
+
+smem --add {
+    (@class-cup ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-cup)
+}
+
+smem --add {
+    (@class-houseplant ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-houseplant)
+}
+
+smem --add {
+    (@class-kettle ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-kettle)
+}
+
+smem --add {
+    (@class-mug ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-mug)
+}
+
+smem --add {
+    (@class-pot ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-pot)
+}
+
+smem --add {
+    (@class-wateringcan ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-wateringcan)
+}
+
+smem --add {
+    (@class-winebottle ^affordance @property-fillable)
+    (@thor-soar-classes ^class @class-winebottle)
+}
+
+
+smem --add {
+    (@class-bottle ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-bottle)
+}
+
+smem --add {
+    (@class-bowl ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-bowl)
+}
+
+smem --add {
+    (@class-cellphone ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-cellphone)
+}
+
+smem --add {
+    (@class-cup ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-cup)
+}
+
+smem --add {
+    (@class-egg ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-egg)
+}
+
+smem --add {
+    (@class-laptop ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-laptop)
+}
+
+smem --add {
+    (@class-mirror ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-mirror)
+}
+
+smem --add {
+    (@class-mug ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-mug)
+}
+
+smem --add {
+    (@class-plate ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-plate)
+}
+
+smem --add {
+    (@class-showerdoor ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-showerdoor)
+}
+
+smem --add {
+    (@class-showerglass ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-showerglass)
+}
+
+smem --add {
+    (@class-statue ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-statue)
+}
+
+smem --add {
+    (@class-television ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-television)
+}
+
+smem --add {
+    (@class-vase ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-vase)
+}
+
+smem --add {
+    (@class-window ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-window)
+}
+
+smem --add {
+    (@class-winebottle ^affordance @property-breakable)
+    (@thor-soar-classes ^class @class-winebottle)
+}
+
+
+smem --add {
+    (@class-breadsliced ^affordance @property-cookable)
+    (@thor-soar-classes ^class @class-breadsliced)
+}
+
+smem --add {
+    (@class-eggcracked ^affordance @property-cookable)
+    (@thor-soar-classes ^class @class-eggcracked)
+}
+
+smem --add {
+    (@class-potato ^affordance @property-cookable)
+    (@thor-soar-classes ^class @class-potato)
+}
+
+smem --add {
+    (@class-potatosliced ^affordance @property-cookable)
+    (@thor-soar-classes ^class @class-potatosliced)
+}
+
+
+smem --add {
+    (@class-candle ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-candle)
+}
+
+smem --add {
+    (@class-cellphone ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-cellphone)
+}
+
+smem --add {
+    (@class-coffeemachine ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-coffeemachine)
+}
+
+smem --add {
+    (@class-dishwasher ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-dishwasher)
+}
+
+smem --add {
+    (@class-desklamp ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-desklamp)
+}
+
+smem --add {
+    (@class-faucet ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-faucet)
+}
+
+smem --add {
+    (@class-floorlamp ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-floorlamp)
+}
+
+smem --add {
+    (@class-laptop ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-laptop)
+}
+
+smem --add {
+    (@class-lightswitch ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-lightswitch)
+}
+
+smem --add {
+    (@class-microwave ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-microwave)
+}
+
+smem --add {
+    (@class-showerhead ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-showerhead)
+}
+
+smem --add {
+    (@class-stoveburner ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-stoveburner)
+}
+
+smem --add {
+    (@class-stoveknob ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-stoveknob)
+}
+
+smem --add {
+    (@class-television ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-television)
+}
+
+smem --add {
+    (@class-toaster ^affordance @property-activatable)
+    (@thor-soar-classes ^class @class-toaster)
+}
+
+
+smem --add {
+    (@class-aluminumfoil ^affordance @property-recyclable)
+    (@thor-soar-classes ^class @class-aluminumfoil)
+}
+
+smem --add {
+    (@class-bottle ^affordance @property-recyclable)
+    (@thor-soar-classes ^class @class-bottle)
+}
+
+smem --add {
+    (@class-can ^affordance @property-recyclable)
+    (@thor-soar-classes ^class @class-can)
+}
+
+smem --add {
+    (@class-newspaper ^affordance @property-recyclable)
+    (@thor-soar-classes ^class @class-newspaper)
+}
+
+smem --add {
+    (@class-winebottle ^affordance @property-recyclable)
+    (@thor-soar-classes ^class @class-winebottle)
+}
+

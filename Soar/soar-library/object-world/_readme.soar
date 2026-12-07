@@ -1,34 +1,43 @@
 # object-world
 #
-# Objects in the world. Finding and grounding objects named by handle (find-object, find-object-direct), 
-# anchoring, removing objects, scene/world context and storing objects in semantic memory. Used by tasks that 
-# have an object-handle world; the desired-state machinery does not need it.
+# Objects in the world. The scene and the attended objects, building world objects and relations from the scene,
+# finding and grounding objects named by handle (find-object, find-object-direct), info desireds, look-ahead
+# assumptions about grounding, and storing objects in semantic memory. Used by tasks that have an object-handle world;
+# the desired-state machinery (agent-world) does not need it.
 #
-# Requires: soar-base, selection-world, agent-world.
+# Requires: soar-base, agent-world, selection-world.
 # Loaded by: soar-library.soar
 #
-# Contents (rules per file)
-#     22  find-object-direct.soar: Grounds objects by handle/class directly, including the objects of a relation, selecting as soon as the information is available.
-#     22  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location).
-#      5  Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar: In look-ahead, fails an evaluation when grounding fails.
+# Contents (105 rules; rules per file)
+#      2  _flags.soar: Defaults of the flags object-world reads: smem-store, explore (v2.50, from agent-world).
+#     26  find-object-direct.soar: Grounds objects by handle or class directly, including the objects of a relation, as soon as the information is available; hooks ^grounding-paired-class (L13-015).
+#     34  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location).
+#      7  goal-completed.soar: Applications of agent-world's goal-completed: semantic-memory storage of the scene (^flags.smem-store true; v2.50, from agent-world).
+#      1  initialize-agent-world.soar: Application of agent-world's initialize-agent-world: ^scene, ^attends, ^smem-storage-structure (v2.50, from agent-world).
+#      4  elaborations/info-desireds.soar: Info desireds (L8-014): achieved when grounding has found the object; state and operator marks and the look-ahead copy (v2.50, from agent-world).
+#      1  elaborations/scene.soar: The scene in operator substates (v2.50, from agent-world).
+#      4  elaborations/search-control.soar: Search control naming object-world's operators and markers; copies ^failed-grounding-desired into substates and look-ahead (v2.50).
 #      1  elaborations/smem-store-in.soar: Stores in-relations in semantic memory.
 #      1  elaborations/smem-store-object.soar: Stores objects in semantic memory.
 #      1  elaborations/smem-store-scene.soar: Stores scenes in semantic memory.
 #      3  elaborations/smem.soar: Cleans up after semantic-memory retrievals.
 #      4  elaborations/world-context.soar: World context: classes used to define objects in desireds.
-#      1  elaborations/world-from-scene.soar: Builds world objects from the scene.
-#      3  find-object/assume-successful-grounding.soar: In look-ahead, assumes a find-object succeeds.
+#      2  elaborations/world-from-scene.soar: Builds world objects, and the relations between them, from the scene (L12-003, L12-005).
+#      1  Impasse__Operator_Tie/elaborations.soar: ==== failed grounding (from selection-world, v2.50) ====
+#      7  Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar: In look-ahead, fails an evaluation when grounding fails and marks ^failed-grounding-desired.
+#      6  find-object/assume-successful-grounding.soar: In look-ahead, assumes a find-object succeeds with a placeholder object; hook ^grounding-task-placeholder-class (L13-016).
+#
+# What a task supplies (hooks), on the real top state, read through ^external-top-state (L6-014): ^grounding-paired-class <class> (L13-015) and
+#   ^grounding-task-placeholder-class <class> (L13-016); the properties of placeholder objects (^fake true).
 #
 # Datamap
 #   object-world.vsa.json holds this project's state attributes plus those of the projects it requires.
-#   Top-state attributes owned by this project: (none)
-#   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the
-#   project files with: python3 tools/datamaps.py <this-directory> --assemble
+#   Top-state attributes owned by this project: ^attends, ^grounding-paired-class, ^grounding-task-placeholder-class,
+#     ^initial-in-relations, ^scene, ^smem-storage-structure
+#   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the project
+#   files with: python3 tools/dmcheck.py <this-directory> --update, then python3 tools/datamaps.py <this-directory> --assemble
 #
-# Flags read: smem-store
-# Flags written: (none recorded)
-# Hooks: not yet defined (see the refactoring proposal, Section 4); this file will list them.
-# Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.
-# Notes: docs/ holds comment-only notes from the old projects (not sourced).
-
-# generated by build.py
+# Flags read: smem-store, explore, desired-preferences (agent-world default)
+# Flags written: (none)
+# Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to
+#   override them.

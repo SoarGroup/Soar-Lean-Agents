@@ -1,0 +1,27 @@
+## future-event.soar -- thor-soar: operators that disturb a pending event. The real-world completion of future events
+## (clearing, property changes, new desireds) moved to agent-world/elaborations/future-event.soar (4 Dec 2026, JL).
+
+## Elaborate reject operators disturbing future-event -> sets future-event-disruption.
+sp {thor-soar*elaborate*reject*operators*disturbing*future-event
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+              ^world.future-event.<< argument1 argument2 >> <argument>)
+   (<op1> ^<< argument1 argument2 argument3 >> <argument>
+          ^name <> go-to)
+-->
+   (<op1> ^future-event-disruption true)
+}
+
+## Preference for future-event2.
+sp {thor-soar*compare*future-event2
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name
+         -^future-event-disruption true
+          ^name go-to)
+   (<op2> ^name
+          ^future-event-disruption true)
+-->
+   (<s> ^operator <op2> <)
+}

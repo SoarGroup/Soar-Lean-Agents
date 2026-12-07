@@ -1,0 +1,77 @@
+## assume-successful-grounding.soar -- thor-soar: 1 elaboration, 3 applications. The proposals and the placeholder
+## object are in object-world (L13-016); Thor adds its properties to the placeholder and builds its own
+## placeholder for slices (classes in ^constants.transformations).
+
+## Apply assume-successful-grounding -> sets info, unanchored-object, anchored-object ....
+sp {thor-soar*apply*assume-successful-grounding*sliced
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^constants.transformations.<class>
+              ^world <world1> <world2>)
+   (<world1> ^objects <objects>
+             ^anchored-world true)
+   (<world2> ^objects <objects2>)
+   (<objects2> ^object <unanchored-object>)
+   (<op> ^name assume-successful-grounding
+         ^argument1 <unanchored-object2>)
+   (<unanchored-object> -^anchored true
+                         ^object-handle <faked-object-handle>
+                        ^class <class>)  # Is an object that was sliced
+   (<unanchored-object2> -^anchored true # ^object-handle <faked-object-handle>
+                        ^class <class>)  # Is an object that was sliced
+  -{(<s> ^superstate <superstate>)
+    (<superstate> ^desireds <desireds>
+                  ^duplicate-look-ahead-operator <operator>
+                  ^operator <operator>
+                  ^name evaluate-operator)
+    (<operator> ^name find-object)}
+-->
+   (<world1> ^info <info>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <fake-anchored-object>)
+   (<objects> ^object <unanchored-object>)
+   (<unanchored-object> ^anchored true  # are these necessary?
+                                  false -
+                        ^reachable true  # are these necessary?
+                        ^accessible true  # are these necessary?
+                        ^fake true
+                        ^sliced true
+                        ^cookable true
+                        ^cook-state raw
+                        ^temperature room-temp
+                        ^class <class>
+                        ^object-handle <faked-object-handle>)
+   (<fake-anchored-object> ^anchored true  # Create new fake object to use in look ahead
+                                     false -
+                           ^reachable true
+                           ^accessible true
+                           ^fake true
+                           ^class <class>
+                           ^sliced true
+                           ^cookable true
+                           ^cook-state raw
+                           ^temperature room-temp
+                           ^object-handle  (concat <faked-object-handle> |-fake|))
+}
+
+## Apply assume-successful-grounding placeholder-properties -> sets reachable, accessible, openable, open, temperature.
+## Thor's properties for the library's placeholder objects (^fake true): the world object and the anchored object in ^info.
+## v2.50: any selected operator, not only assume-successful-grounding. The library's placeholder often achieves the
+## find-object that assume-successful-grounding is under, so its substate goes away before this rule can fire; the
+## placeholder then had no ^reachable, go-to had no internal application, and the evaluation failed
+## (Thor make-toast-on-plate-plate-on-countertop: the knife for slicing the bread). It fires at the next operator.
+sp {thor-soar*apply*assume-successful-grounding*placeholder-properties
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^world <world>)
+   (<world> ^<< objects info >> <set>)
+   (<set> ^<< object anchored-object >> <object>)
+   (<object> ^fake true
+            -^reachable)
+-->
+   (<object> ^reachable true
+             ^accessible true
+             ^openable true
+             ^open true
+             ^temperature room-temp)
+}

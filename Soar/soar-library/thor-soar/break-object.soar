@@ -1,10 +1,9 @@
-## break-object.soar -- thor-soar: 4 proposals, 8 applications.
+## break-object.soar -- thor-soar: 1 elaboration, 4 proposals, 8 applications.
 
 ## Propose break-object.
 ## Nothing that is cut can be broken...
 ## MEA Selection
 sp {thor-soar*propose*break-object*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
@@ -41,15 +40,13 @@ sp {thor-soar*propose*break-object*mea
 ## Propose break-object.
 ## MEA Selection Egg - breaking an egg replaces it with a new eggcracked object (argument2)
 sp {thor-soar*propose*break-object*egg*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
-             ^objects.object <object>)
-   (<object> ^object-handle <break-object-handle>
-             ^class egg)
+             ^objects.egg <object>)
+   (<object> ^object-handle <break-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-object>)
@@ -80,15 +77,13 @@ sp {thor-soar*propose*break-object*egg*mea
 ## Propose break-object.
 ## MEA Selection Egg - need to break in order for it to be cooked
 sp {thor-soar*propose*break-object*to-cook-egg*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
-             ^objects.object <object>)
-   (<object> ^object-handle <break-object-handle>
-             ^class egg)
+             ^objects.egg <object>)
+   (<object> ^object-handle <break-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-object>)
@@ -118,9 +113,9 @@ sp {thor-soar*propose*break-object*to-cook-egg*mea
 
 ## Apply break-object -> sets in, on, object.
 ## EGG  # in scene
-sp {apply*break-object*external*egg*in-on
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*external*egg*in-on
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^scene <scene>
              -^flags.view-frustum true
@@ -132,9 +127,8 @@ sp {apply*break-object*external*egg*in-on
             ^on <on>
             ^objects <objects-scene>)
    (<objects-scene> ^object <object-orig>)
-   (<objects> ^object <object-orig>)
-   (<object-orig> ^class egg
-                  ^object-handle <orig-object-handle>)
+   (<objects> ^egg <object-orig>)
+   (<object-orig> ^object-handle <orig-object-handle>)
    (<in> ^argument1 <object-orig>)
    (<on> ^argument1 <object-orig>)
    (<operator> ^name break-object
@@ -154,9 +148,9 @@ sp {apply*break-object*external*egg*in-on
 }
 
 ## Apply break-object -> sets in, object.
-sp {apply*break-object*external*egg*in
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*external*egg*in
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^scene <scene>
              -^flags.view-frustum true
@@ -167,9 +161,8 @@ sp {apply*break-object*external*egg*in
    (<scene> ^in <in>
             ^objects <objects-scene>)
    (<objects-scene> ^object <object-orig>)
-   (<objects> ^object <object-orig>)
-   (<object-orig> ^class egg
-                  ^object-handle <orig-object-handle>)
+   (<objects> ^egg <object-orig>)
+   (<object-orig> ^object-handle <orig-object-handle>)
    (<in> ^argument1 <object-orig>)
    (<operator> ^name break-object
                ^argument1 <object>
@@ -186,9 +179,9 @@ sp {apply*break-object*external*egg*in
 }
 
 ## Apply break-object -> sets on, object.
-sp {apply*break-object*external*egg*on
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*external*egg*on
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^scene <scene>
              -^internal-actions true)
@@ -198,9 +191,8 @@ sp {apply*break-object*external*egg*on
    (<scene> ^on <on>
             ^objects <objects-scene>)
    (<objects-scene> ^object <object-orig>)
-   (<objects> ^object <object-orig>)
-   (<object-orig> ^class egg
-                  ^object-handle <orig-object-handle>)
+   (<objects> ^egg <object-orig>)
+   (<object-orig> ^object-handle <orig-object-handle>)
    (<on> ^argument1 <object-orig>)
    (<operator> ^name break-object
                ^argument1 <object>
@@ -218,17 +210,16 @@ sp {apply*break-object*external*egg*on
 
 ## Apply break-object -> sets future-event, type, argument1 ....
 ## Create future-event where deal with egg after it is broken
-sp {apply*break-object*external*egg*in-microwave*create-event
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*external*egg*in-microwave*create-event
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^flags.view-frustum true
               ^world <world>
              -^internal-actions true)
    (<world> ^in <in1>
-            ^objects.object <egg-object>
+            ^objects.egg <egg-object>
             ^time <time>)
-   (<egg-object> ^class egg
-                 ^object-handle <orig-egg-object-handle>)
+   (<egg-object> ^object-handle <orig-egg-object-handle>)
    (<in1> ^argument1 <egg-object>
           ^argument2 <microwave-object>)
    (<microwave-object> ^class microwave)
@@ -240,6 +231,7 @@ sp {apply*break-object*external*egg*in-microwave*create-event
    (log 1 (crlf) |Apply Break egg - future event when can't see egg: |<new-egg-object>)
    (<world> ^future-event <broken-egg-event>)
    (<broken-egg-event> ^type broken-egg
+                       ^completed-by-task true     # finish-broken-egg removes it, not the library (4 Dec 2026)
                        ^argument1 <egg-object>
                        ^argument2 <microwave-object>
                        ^argument3 <new-egg-object>
@@ -248,15 +240,14 @@ sp {apply*break-object*external*egg*in-microwave*create-event
 }
 
 ## Apply break-object -> sets object, anchored, class ....
-sp {apply*break-object*internal
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*internal
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^internal-actions true)
    (<world> ^objects <objects>)
-   (<objects> ^object <object-orig>)
-   (<object-orig> ^class egg
-                  ^object-handle <orig-object-handle>)
+   (<objects> ^egg <object-orig>)
+   (<object-orig> ^object-handle <orig-object-handle>)
    (<operator> ^name break-object
                ^argument1 <object>
                ^argument2 <new-object>
@@ -271,8 +262,7 @@ sp {apply*break-object*internal
                       <new-object>)
    (<new-object>  ^anchored true
                   ^class eggcracked
-                  ^origin-object-handle <orig-object-handle>
-                  ^object-handle (concat <orig-object-handle> |-broken|)
+                  ^object-handle <orig-object-handle>   # v2.50: the cracked egg keeps the egg's handle in look-ahead
                   ^cookable true
                   ^broken true
                   ^cook-state raw
@@ -286,9 +276,9 @@ sp {apply*break-object*internal
 ## Apply break-object -> sets broken.
 ## Breaking an object other than an egg changes only its broken state; the object is not replaced.
 ## In the real world, broken is updated from input like other state properties.
-sp {apply*break-object*internal*not-egg
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*internal*not-egg
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name break-object
                ^argument1 <object>
@@ -302,10 +292,33 @@ sp {apply*break-object*internal*not-egg
                      true)
 }
 
+## Elaborate break-object external success -> the scene object is broken (v2.50, 6 Dec 2026, JL).
+## In AI2-THOR a broken object other than an egg keeps its handle but is no longer reported visible, so with the view
+## frustum on it leaves the input-link and its scene copy kept ^broken false: break-object stayed unachieved and the
+## agent went back to the object (break-mug-lightswitch-off). The action's success is enough; when the object is seen
+## again the input agrees. An egg is replaced by a new object (finish-broken-egg.soar).
+sp {thor-soar*elaborate*break-object*external*success*broken
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^scene.objects.object <object>
+              ^io.output-link.perform-action <perform>)
+   (<perform> ^name break
+              ^argument1 <object-handle>
+              ^status success)
+   (<object> ^object-handle <object-handle>
+             ^class { <> egg }
+             ^broken false)
+-->
+   (log 1 (crlf) |Broken: | <object-handle> | (break succeeded).|)
+   (<object> ^broken false -
+                     true)
+}
+
 ## Apply break-object -> sets in, argument1, argument2.
-sp {apply*break-object*internal-in
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*internal-in
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^world.objects <objects>
               ^internal-actions true)
@@ -327,9 +340,9 @@ sp {apply*break-object*internal-in
 }
 
 ## Apply break-object -> sets on, argument1, argument2.
-sp {apply*break-object*internal-on
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*break-object*internal-on
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^world.objects <objects>
               ^internal-actions true)
@@ -353,7 +366,6 @@ sp {apply*break-object*internal-on
 ## Propose break-object.
 ## Non MEA Selection
 sp {thor-soar*propose*break-object*not-mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <object>)

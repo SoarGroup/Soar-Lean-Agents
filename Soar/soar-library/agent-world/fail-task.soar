@@ -1,0 +1,27 @@
+## fail-task.soar -- agent-world: 1 proposal, 1 application.
+## fail-task (L19-007): a top state declared stuck fails its desireds, and goal-completed ends the task (from declare-stuck.soar, v2.50).
+
+## Propose fail-task: the top state has been declared stuck.
+sp {agent-world*propose*fail-task
+   :default
+   (state <s> ^superstate nil
+              ^stuck <desireds>
+              ^desireds <desireds>)
+  -(<s> ^failure <desireds>)
+-->
+   (<s> ^operator <op> + =, >)
+   (<op> ^name fail-task
+         ^task-operator false
+         ^failed-desireds <desireds>)
+}
+
+## Apply fail-task -> the task fails (L19-001: goal-completed with ^result failure).
+sp {agent-world*apply*fail-task
+   :default
+   (state <s> ^operator <op>)
+   (<op> ^name fail-task
+         ^failed-desireds <desireds>)
+-->
+   (log 1 (crlf) |Stuck: no operator for the task.|)
+   (<s> ^failure <desireds>)
+}

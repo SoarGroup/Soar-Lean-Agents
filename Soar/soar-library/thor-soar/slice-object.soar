@@ -1,20 +1,56 @@
-## slice-object.soar -- thor-soar: 3 proposals, 4 applications.
+## slice-object.soar -- thor-soar: 4 proposals, 2 elaborations, 6 applications.
+## v2.50 (3 Dec 2026): the three means-ends proposals only name the object to slice; the operator's desireds (the object on
+## a surface, the knife held, the object reachable) are built by one elaboration, and a second one adds the world contexts
+## for an object that is not anchored yet. Before, each proposal carried the same 40 lines.
 
-## Propose slice-object.
+## Propose slice-object for a desired object of the unsliced class that is not anchored yet (slice the apple).
 ## Might not know knife
 sp {thor-soar*propose*slice-object*no-knife-yet*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^constants.transformations.<sliced> <unsliced>
               ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
-   (<world1> # ^anchored-world true
+   (<world1> ^anchored-world false        # the task's world-context: the object to find, of the unsliced class (L8-005)
+             ^objects.object <object>)
+   (<object> ^object-handle <slice-object-handle>
+             ^class <unsliced>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+  -{(<s> ^operator <selected>)                  # not a world context that the selected operator adds to the state:
+    (<selected> ^desireds.world-context <world1>)}   # slice-object's own context matched and the proposal fired again
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^sliced true
+                     ^object-handle <slice-object-handle>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name slice-object
+               ^task-operator true
+               ^action-handle slice
+               ^super-desired <desired>
+               ^argument1 <slice-object>
+               ^argument-count 1
+               ^unanchored-argument true)
+   (<slice-object> ^class <unsliced>
+                   ^object-handle <slice-object-handle>)
+}
+
+## Propose slice-object for a desired slice (2 Dec 2026, JL): the desired object and the world-context object are of the
+## sliced class (toast wants a breadsliced); the object to slice is of the unsliced class.
+sp {thor-soar*propose*slice-object*no-knife-yet*mea*sliced-class
+   (state <s> ^problem-space.name thor-world
+              ^constants.transformations.<sliced> <unsliced>
+              ^flags.mea-operator-selection true
+              ^world <world1>
+              ^desireds <desireds>)
+   (<world1> ^anchored-world false        # the task's world-context: the slice to find
              ^objects.object <object>)
    (<object> ^object-handle <slice-object-handle>
              ^class <sliced>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
+  -{(<s> ^operator <selected>)                  # not a world context that the selected operator adds to the state
+    (<selected> ^desireds.world-context <world1>)}
    (<desired> ^object <desired-object>)
    (<desired-object> ^sliced true
                      ^object-handle <slice-object-handle>
@@ -27,42 +63,13 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea
                ^super-desired <desired>
                ^argument1 <slice-object>
                ^argument-count 1
-               ^desireds <desireds2>)
-   (<desireds2> ^desired-count 3
-                ^preferred-desired <desired1>
-                ^avoid-desired <desired3>
-                ^desired <desired1> <desired2> <desired3>
-                ^world-context <world-context1> <world-context2> <world-context3> <world-context4>)
-   (<desired1> ^on <on>)
-   (<on> ^argument1 <argument1>
-         ^argument2 <argument2>)
-   (<argument1> ^object-handle <slice-object-handle>)
-   (<argument2> ^object-handle (concat |Undefined-Surface| <desired1>) ) # Need to distinguish between different surfaces used for different purposes
-   (<desired2> ^holding-object <holding-object>)
-   (<holding-object> ^object-handle |Undefined-knife|)  # don't need to worry about confusion - used to be (concat  |Undefined-knife| <desired2>)
-   (<desired3> ^object <desired-object3>)
-   (<desired-object3> ^reachable true
-                      ^object-handle <slice-object-handle>)
-   (<world-context1> ^objects.object <surface>)
-   (<world-context2> ^objects.object <knife>)
-   (<world-context3> ^objects.object <food>)
-   (<world-context4> ^objects.object <slice-object>)
-   (<knife> ^object-handle |Undefined-knife|  # don't need to worry about confusion - used to be (concat  |Undefined-knife| <desired2>)
-            ^class knife
-            ^anchored false)
-   (<surface> ^object-handle (concat |Undefined-Surface| <desired1>)
-              ^class countertop
-              ^anchored false)
-   (<food> ^object-handle <slice-object-handle>
-           ^class <unsliced>
-           ^anchored false)
+               ^unanchored-argument true)
    (<slice-object> ^class <unsliced>
-                    ^object-handle <slice-object-handle>)
+                   ^object-handle <slice-object-handle>)
 }
 
-## Propose slice-object.
+## Propose slice-object for an anchored object of the unsliced class.
 sp {thor-soar*propose*slice-object*no-knife-yet*mea-b
-    :default
    (state <s> ^problem-space.name thor-world
               ^constants.transformations.<sliced> <unsliced>
               ^flags.mea-operator-selection true
@@ -71,13 +78,13 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea-b
    (<world1> ^anchored-world true
              ^objects.object <slice-object>
             -^objects.object.class <sliced>)
-   (<slice-object> ^object-handle <slice-object-handle>)
+   (<slice-object> ^object-handle <slice-object-handle>
+                   ^class <unsliced>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-object>)
    (<desired-object> ^sliced true
-                     ^<< origin-object-handle object-handle >> <slice-object-handle>
-                     ^class <sliced>)
+                     ^object-handle <slice-object-handle>)
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name slice-object
@@ -85,13 +92,24 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea-b
                ^action-handle slice
                ^super-desired <desired>
                ^argument1 <slice-object>
-               ^argument-count 1
-               ^desireds <desireds2>)
+               ^argument-count 1)
+}
+
+## Elaborate slice-object desireds: the object is on a surface (preferred), a knife is held, and the object is reachable
+## (avoided as a first step). The knife and the surface are not anchored yet.
+sp {thor-soar*elaborate*slice-object*desireds
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +)
+   (<operator> ^name slice-object
+               ^super-desired
+               ^argument1.object-handle <slice-object-handle>)
+-->
+   (<operator> ^desireds <desireds2>)
    (<desireds2> ^desired-count 3
                 ^preferred-desired <desired1>
                 ^avoid-desired <desired3>
                 ^desired <desired1> <desired2> <desired3>
-                ^world-context <world-context1> <world-context2> <world-context3>)
+                ^world-context <world-context1> <world-context2>)
    (<desired1> ^on <on>)
    (<on> ^argument1 <argument1>
          ^argument2 <argument2>)
@@ -104,7 +122,7 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea-b
                       ^object-handle <slice-object-handle>)
    (<world-context1> ^objects.object <surface>)
    (<world-context2> ^objects.object <knife>)
-   (<knife> ^object-handle |Undefined-knife|  # don't need to worry about confusion - used to be (concat  |Undefined-knife| <desired2>)
+   (<knife> ^object-handle |Undefined-knife|
             ^class knife
             ^anchored false)
    (<surface> ^object-handle (concat |Undefined-Surface| <desired1>)
@@ -112,136 +130,96 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea-b
               ^anchored false)
 }
 
-## Apply slice-object -> sets object, on, anchored ....
-sp {apply*slice-object*internal
-#   :interrupt
-    :default
-   (state <s> ^operator <operator>
-              ^internal-actions true
-              ^world.objects <objects>
-              ^world <world>)
-   (<world> ^on <on>
-            ^holding-object <knife-object>)
-   (<objects> ^object <object2>)
-   (<on> ^argument1.object-handle <object-handle>
-         ^argument2 <object-surface>)
+## Elaborate slice-object desireds: world contexts for an object to slice that is not anchored yet.
+sp {thor-soar*elaborate*slice-object*desireds*unanchored-argument
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator> +)
    (<operator> ^name slice-object
-               ^argument1 <object>
-               ^pre-conditions-satisfied true)
-   (<object> ^object-handle <object-handle>)
-   (<object2> ^object-handle <object-handle>
-              ^class <food-type>
-              ^cook-state <cook-state>
-         #     ^dirtyable <dirtyable>
-              ^temperature <temp>)
+               ^unanchored-argument true
+               ^desireds <desireds2>
+               ^argument1 <slice-object>)
+   (<slice-object> ^class <unsliced>
+                   ^object-handle <slice-object-handle>)
 -->
-   (log 1 (crlf) |Apply slice: | <object-handle> | internal.|)
-   (<objects> ^object <object2> -
-                      <new-object1> <new-object2>)
-   (<world> ^on <on> -
-                <on1>
-                <on2>)
-   (<new-object1> ^anchored true
-                  ^class (concat <food-type> |sliced|)
-                  ^cook-state <cook-state>
-                  ^cookable true #^dirtyable <dirtyable> # ^dirty <dirty>
-                  ^graspable true
-                  ^object-handle (capitalize-symbol (concat <food-type> |Sliced| 1))
-                  ^origin-object-handle <object-handle>
-                  ^reachable true
-                  ^sliced true
-                  ^temperature <temp>
-                  ^cooks-on-stove true
-                  ^confirmed true
-                  ^sliced-by <knife-object>)
-   (<new-object2> ^anchored true
-                  ^class (concat <food-type> |sliced|)
-                  ^cook-state <cook-state>
-                  ^cookable true #^dirtyable <dirtyable>  # ^dirty <dirty>
-                  ^graspable true
-                  ^object-handle (capitalize-symbol (concat <food-type> |Sliced| 2))
-                  ^origin-object-handle <object-handle>
-                  ^reachable true
-                  ^sliced true
-                  ^temperature <temp>
-                  ^cooks-on-stove true
-                  ^confirmed true
-                  ^sliced-by <knife-object>)
-   (<on1> ^argument1 <new-object1>
-          ^argument2 <object-surface>)
-   (<on2> ^argument1 <new-object2>
-          ^argument2 <object-surface>)
+   (<desireds2> ^world-context <world-context3> <world-context4>)
+   (<world-context3> ^objects.object <food>)
+   (<world-context4> ^objects.object <slice-object>)
+   (<food> ^object-handle <slice-object-handle>
+           ^class <unsliced>
+           ^anchored false)
 }
 
-## Apply slice-object -> sets object, on, anchored ....
-sp {apply*slice-object*internal*no-cook
-#   :interrupt
-    :default
-   (state <s> ^operator <operator>
+## Apply slice-object in look-ahead (v2.50, 3 Dec 2026): the object becomes its slice in place. It keeps its handle,
+## so desireds and operators that name it need no ^origin-object-handle link in look-ahead.
+sp {thor-soar*apply*slice-object*internal
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true
-              ^world <world2>
               ^world <world>)
-   (<world2> ^objects <objects>
-            ^anchored-world true)
-   (<world> ^on <on>
-            ^anchored-world true
+   (<world> ^anchored-world true
+            ^objects.object <object2>
+            ^on.argument1.object-handle <object-handle>
             ^holding-object <knife-object>)
-   (<objects> ^object <object2>)
-   (<on> ^argument1.object-handle <object-handle>
-         ^argument2 <object-surface>)
    (<operator> ^name slice-object
-               ^argument1 <object>
+               ^argument1.object-handle <object-handle>
                ^pre-conditions-satisfied true)
-   (<object> ^object-handle <object-handle>)
    (<object2> ^object-handle <object-handle>
               ^class <food-type>
-             -^cook-state <cook-state>
-             # ^dirtyable <dirtyable>
-              ^temperature <temp>)
+             -^sliced true)
 -->
    (log 1 (crlf) |Apply slice: | <object-handle> | internal.|)
-   (<objects> ^object <object2> -
-                      <new-object1> <new-object2>)
-   (<world> ^on <on> -
-                <on1>
-                <on2>)
-   (<new-object1> ^anchored true
-                  ^class (concat <food-type> |sliced|)
-                 # ^dirtyable <dirtyable>  # ^dirty <dirty>
-                  ^graspable true
-                  ^object-handle (capitalize-symbol (concat <food-type> |Sliced| 1))
-                  ^origin-object-handle <object-handle>
-                  ^reachable true
-                  ^sliced true
-                  ^temperature <temp>
-                  ^confirmed true
-                  ^cookable true
-                  ^cook-state raw
-                  ^sliced-by <knife-object>)
-   (<new-object2> ^anchored true
-                  ^class (concat <food-type> |sliced|)
-                 # ^dirtyable <dirtyable>  # ^dirty <dirty>
-                  ^graspable true
-                  ^object-handle (capitalize-symbol (concat <food-type> |Sliced| 2))
-                  ^origin-object-handle <object-handle>
-                  ^reachable true
-                  ^sliced true
-                  ^temperature <temp>
-                  ^confirmed true
-                  ^cookable true
-                  ^cook-state raw
-                  ^sliced-by <knife-object>)
-   (<on1> ^argument1 <new-object1>
-          ^argument2 <object-surface>)
-   (<on2> ^argument1 <new-object2>
-          ^argument2 <object-surface>)
+   (<object2> ^class <food-type> -
+                     (concat <food-type> |sliced|)
+              ^sliced true
+              ^cookable true
+              ^graspable true
+              ^reachable true
+              ^cooks-on-stove true
+              ^confirmed true
+              ^sliced-by <knife-object>)
+}
+
+## Apply slice-object in look-ahead: the slice is no longer ^sliced false.
+sp {thor-soar*apply*slice-object*internal*not-unsliced
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^internal-actions true
+              ^world <world>)
+   (<world> ^anchored-world true
+            ^objects.object <object2>)
+   (<operator> ^name slice-object
+               ^argument1.object-handle <object-handle>
+               ^pre-conditions-satisfied true)
+   (<object2> ^object-handle <object-handle>
+              ^sliced false)
+-->
+   (<object2> ^sliced false -)
+}
+
+## Apply slice-object in look-ahead: a slice of an object with no cook-state is raw.
+sp {thor-soar*apply*slice-object*internal*no-cook
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^internal-actions true
+              ^world <world>)
+   (<world> ^anchored-world true
+            ^objects.object <object2>
+            ^on.argument1.object-handle <object-handle>
+            ^holding-object <knife-object>)
+   (<operator> ^name slice-object
+               ^argument1.object-handle <object-handle>
+               ^pre-conditions-satisfied true)
+   (<object2> ^object-handle <object-handle>
+             -^cook-state)
+-->
+   (<object2> ^cook-state raw)
 }
 
 ## Apply slice-object -> sets dirty.
-sp {apply*slice-object*internal*knife*dirty
+sp {thor-soar*apply*slice-object*internal*knife*dirty
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true
               ^world.holding-object <knife-object>)
    (<operator> ^name slice-object
@@ -252,11 +230,25 @@ sp {apply*slice-object*internal*knife*dirty
 }
 
 ## Apply slice-object -> sets failed-grounding.
-sp {apply*slice-object*internal*failed-grounding-try-again
+sp {thor-soar*apply*slice-object*internal*failed-grounding-try-again
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^desireds.desired.object <d>
+              ^internal-actions true)
+   (<operator> ^name slice-object
+               ^pre-conditions-satisfied true)
+   (<d> ^failed-grounding true)
+-->
+   (<d> ^failed-grounding true -)
+}
+
+## Apply slice-object -> removes failed-grounding from a relation argument (v2.50, 4 Dec 2026, JL; failed-grounding
+## now marks every desired object and relation argument with the handle).
+sp {thor-soar*apply*slice-object*internal*failed-grounding-try-again*relation
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^desireds.desired.<< in on controlled-by stored discarded >>.<< argument1 argument2 >> <d>
               ^internal-actions true)
    (<operator> ^name slice-object
                ^pre-conditions-satisfied true)
@@ -268,7 +260,6 @@ sp {apply*slice-object*internal*failed-grounding-try-again
 ## Propose slice-object.
 ## Non MEA Selection
 sp {thor-soar*propose*slice-object
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <object>)

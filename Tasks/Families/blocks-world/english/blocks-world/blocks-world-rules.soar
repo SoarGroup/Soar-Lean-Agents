@@ -50,12 +50,12 @@ sp {blocks-world*apply*initialize-blocks-world
    (log 1 (crlf) |Initialize blocks-world.|)
 }
 
-## Elaborate problem space: adds ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute, ^problem-space.
 sp {blocks-world*elaborate*problem-space
    (state <s> ^name blocks-world)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name blocks-world ^dont-copy-object-attribute goal-met)
+   (<p> ^name blocks-world ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {blocks-world*elaborate*problem-space*mea-substate
@@ -64,7 +64,7 @@ sp {blocks-world*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name blocks-world ^dont-copy-object-attribute goal-met)
+   (<p> ^name blocks-world ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -73,30 +73,6 @@ sp {blocks-world*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {blocks-world*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name blocks-world ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {blocks-world*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name blocks-world ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator move-to-table (statements 2, 3).

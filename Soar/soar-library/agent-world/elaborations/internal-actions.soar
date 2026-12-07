@@ -1,4 +1,4 @@
-## internal-actions.soar -- agent-world: 4 elaborations.
+## internal-actions.soar -- agent-world: 3 elaborations.
 
 ## Elaborate state internal-actions false -> sets internal-ac.
 sp {agent-world*elaborate*state*internal-actions*false
@@ -17,13 +17,6 @@ sp {agent-world*elaborate*state*internal-actions*no-environment
    :default
    (state <s> ^type state
               ^top-state.environment none)
--->
-   (<s> ^internal-actions true)}
-
-## Elaborate state internal-actions evaluate-operator -> sets internal-a.
-sp {agent-world*elaborate*state*internal-actions*evaluate-operator
-   :default
-   (state <s> ^name evaluate-operator)
 -->
    (<s> ^internal-actions true)}
 

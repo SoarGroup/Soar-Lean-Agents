@@ -1,0 +1,49 @@
+## Effects reported by the environment, applied to the real world once each (environment-effect rules, :o-support,
+## World-Conventions L3-007 exception, as the opponent's moves in Families/tictactoe/english).
+
+# A scored guess not yet applied becomes a record object, and the game's record count advances.
+sp {mastermind*apply*guess*environment-effect*record
+   :o-support
+   (state <s> ^problem-space.name mastermind
+              ^superstate nil
+              ^world <w>
+              ^feedback <f>)
+   (<f> ^number <n> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^white <wh>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^game <game>)
+   (<game> ^records { < <n> <k> })
+-->
+   (<objs> ^record <r>)
+   (<r> ^object-handle (concat |record-| <n>) ^anchored true ^type record ^static true
+        ^number <n> ^peg1 <p1> ^peg2 <p2> ^peg3 <p3> ^peg4 <p4> ^black <b> ^white <wh> ^black-white (+ <b> <wh>))
+   (<game> ^records <k> - <n>)
+   (write (crlf) |Feedback | <n> |: | <b> | black, | <wh> | white|)
+}
+
+# Four black: the game is solved.
+sp {mastermind*apply*guess*environment-effect*solved
+   :o-support
+   (state <s> ^problem-space.name mastermind
+              ^superstate nil
+              ^world <w>
+              ^feedback <f>)
+   (<f> ^number <n> ^black 4)
+   (<w> ^anchored-world true ^objects.game <game>)
+   (<game> ^records < <n> ^solved false)
+-->
+   (<game> ^solved false - true)
+}
+
+# The environment ends the game unsolved, once every scored guess is applied.
+sp {mastermind*apply*guess*environment-effect*lost
+   :o-support
+   (state <s> ^problem-space.name mastermind
+              ^superstate nil
+              ^world <w>
+              ^game-result lost
+              ^guesses-reported <n>)
+   (<w> ^anchored-world true ^objects.game <game>)
+   (<game> ^records <n> ^lost false)
+-->
+   (<game> ^lost false - true)
+}

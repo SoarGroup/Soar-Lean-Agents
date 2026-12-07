@@ -1,0 +1,154 @@
+## smem-retrieve.soar -- soar-base: 1 proposal, 7 applications. The general-purpose smem-retrieve operator: retrieval of a known long-term identifier (^smem-retrieve structure on any state).
+## From THOR-Soar/agent/smem (Rosie's smem operators), moved into the library 1 Dec 2026; rules renamed from anystate* to soar-base*.
+
+############################################################################
+# OPERATOR: smem-retrieve
+#   A general purpose smem operator for doing a non cue-based retrieval
+#     of an LTI from semantic memory
+#  
+# Usage: Elaborate the following structure on any state
+# (<s> ^smem-retrieve <retrieve>)
+# (<retrieve> ^identifier <id>
+#             ^depth <int>) # Optional parameter
+#
+#####
+# 
+# Creating this structure will cause the agent to 
+#   propose an operator with the name smem-retrieve
+#   which will perform the command to retrieve the lti
+#   and copy the result onto the ^smem-retrieve structure
+# (It will take 2 decision cycles to complete the command)
+#
+# (<retrieve> ^result << success failure >>
+#             ^retrieved <lti>)  # for success
+#
+# It will also clean up the command from smem when finished
+#
+#####
+#
+# You can optionally add the following to have the operator copy the 
+#   retrieved LTI to a specific location
+# (<retrieve> ^copy-destination <destination-id> 
+#             ^copy-name <name>)
+#
+# When the lti is retrieved, the operator will create the wme:
+#   (<destination-id> ^<name> <lti>)
+#
+##### 
+#
+# Example:
+# (<s> ^smem-retrieve <retrieve>)
+# (<retrieve> ^identifier <task-id>
+#             ^depth 3
+#             ^copy-destination <s>
+#             ^copy-name task-concept-network)
+#####
+
+# Propose smem-retrieve on any state with a ^smem-retrieve structure (without a result)
+sp {soar-base*propose*smem-retrieve
+   :default
+   (state <s> ^smem-retrieve <retrieve>)
+   (<retrieve> ^identifier <id>
+              -^result)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name smem-retrieve
+        ^retrieval-info <retrieve>)
+}
+
+# Apply: put the lti to retrieve on the smem command link
+sp {soar-base*apply*smem-retrieve*create*retrieve*command
+   :default
+   (state <s> ^operator <o>
+              ^smem.command <smem-command>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info.identifier <id>)
+-->
+   (<smem-command> ^retrieve <id>)
+}
+
+# Apply: copy any other smem parameters onto the command link
+#   (such as depth)
+sp {soar-base*apply*smem-retrieve*copy*params
+   :default
+   (state <s> ^operator <o>
+              ^smem.command <smem-command>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info <info>)
+   (<info> ^{ <param-name> << depth >> } <param-value>)
+-->
+   (<smem-command> ^<param-name> <param-value>)
+}
+
+# Apply: If it was a success, create ^result success and 
+#    copy the retrieved lti onto the smem-retrieve structure
+sp {soar-base*apply*smem-retrieve*create*result*success
+   :default
+   (state <s> ^operator <o>
+              ^smem.result <smem-result>)
+   (<smem-result> ^success <id>
+                  ^retrieved <lti>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info <info>)
+   (<info> ^identifier <id>)
+-->
+   (<info> ^result success
+           ^retrieved <lti>)
+}
+
+# Apply: If it was a failure, create ^result failure
+sp {soar-base*apply*smem-retrieve*create*result*failure
+   :default
+   (state <s> ^operator <o>
+              ^smem.result <smem-result>)
+   (<smem-result> ^failure <id>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info <info>)
+   (<info> ^identifier <id>)
+-->
+   (<info> ^result failure) 
+}
+
+# Apply: If it was a bad-cmd, create ^result failure
+sp {soar-base*apply*smem-retrieve*bad-cmd*create*result*failure
+   :default
+   (state <s> ^operator <o>
+              ^smem.result.bad-cmd.retrieve <id>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info <info>)
+   (<info> ^identifier <id>)
+-->
+   (<info> ^result failure) 
+}
+
+# Apply: If the smem-retrieve structure has copy information, 
+#   Copy the retrieved lti to that location
+sp {soar-base*apply*smem-retrieve*copy*result*to*destination
+   :default
+   (state <s> ^operator <o>
+              ^smem.result <result>)
+   (<result> ^success <id>
+             ^retrieved <lti>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info <info>)
+   (<info> ^identifier <id>
+           ^copy-destination <destination>
+           ^copy-name <name>)
+-->
+   (<destination> ^<name> <lti>)
+}
+
+# Apply: If there is a result (success or failure), 
+#   Delete everything from the smem command link
+sp {soar-base*apply*smem-retrieve*clear*smem*command
+   :default
+   (state <s> ^operator <o>
+              ^smem <smem>)
+   (<smem> ^result.{ << success failure >> } <id>
+           ^command <smem-command>)
+   (<o> ^name smem-retrieve
+        ^retrieval-info.identifier <id>)
+   (<smem-command> ^<attr> <value>)
+-->
+   (<smem-command> ^<attr> <value> -)
+}

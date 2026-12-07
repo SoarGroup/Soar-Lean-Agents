@@ -1,9 +1,9 @@
 ## above.soar -- thor-soar: 1 elaboration.
 
 ## Elaborate above -> sets above, argument1, argument2.
-sp {elaborate*above
-    :default
-   (state <s> ^superstate nil
+sp {thor-soar*elaborate*above
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^scene <scene>
               ^world <world>)
    (<scene> ^above <in-location>)

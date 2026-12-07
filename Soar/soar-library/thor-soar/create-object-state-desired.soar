@@ -3,8 +3,8 @@
 ## Propose create-object-state-desired.
 sp {thor-soar*propose*create-object-state-desired*open
 #   :interrupt
-    :default
-   (state <s> ^flags.clean-up-on-success true
+   (state <s> ^problem-space.name thor-world
+              ^flags.clean-up-on-success true
               ^success <desireds>
               ^desireds <desireds>
               ^constants.desired-object-states <dos>
@@ -24,8 +24,8 @@ sp {thor-soar*propose*create-object-state-desired*open
 ## If desireds came from language (via interaction stack)
 ## We want to clean them up via goal-completed, so do it first
 sp {thor-soar*compare*create-object-state-desired*desireds-source*language
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +
               ^flags.desireds-source language)
    (<op1> ^name create-object-state-desired)
@@ -38,8 +38,8 @@ sp {thor-soar*compare*create-object-state-desired*desireds-source*language
 ## If desireds came from elaboration,
 ## We want to do any clean up actions before moving on to the next
 sp {thor-soar*compare*create-object-state-desired*desireds-source*elaboration
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +
               ^flags.desireds-source elaboration)
    (<op1> ^name create-object-state-desired)
@@ -51,8 +51,8 @@ sp {thor-soar*compare*create-object-state-desired*desireds-source*elaboration
 ## Propose create-object-state-desired.
 sp {thor-soar*propose*create-object-state-desired*activate
 #   :interrupt
-    :default
-   (state <s> ^attends <attends>
+   (state <s> ^problem-space.name thor-world
+              ^attends <attends>
              -^world.future-event
               ^success <desireds>
               ^desireds <desireds>
@@ -74,8 +74,8 @@ sp {thor-soar*propose*create-object-state-desired*activate
 
 ## Preference for create-object-state-desired reachable.
 sp {thor-soar*compare*create-object-state-desired*reachable
-    :default
-   (state <s> ^world.objects.object <object1> <object2>
+   (state <s> ^problem-space.name thor-world
+              ^world.objects.object <object1> <object2>
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<object1> ^object-handle <object-handle1>
@@ -93,9 +93,9 @@ sp {thor-soar*compare*create-object-state-desired*reachable
 }
 
 ## Apply create-object-state-desired -> sets desireds, desired-count, object-state-desireds.
-sp {apply*create-object-state-desired1
-    :default
-   (state <s> ^operator <op>)
+sp {thor-soar*apply*create-object-state-desired1
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>)
    (<op> ^name create-object-state-desired)
 -->
    (<s> ^desireds <desireds>)
@@ -104,9 +104,9 @@ sp {apply*create-object-state-desired1
 }
 
 ## Apply create-object-state-desired -> sets desired, object-handle.
-sp {apply*create-object-state-desired
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*create-object-state-desired
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
              -^success <desireds>
               ^desireds <desireds>)
    (<desireds> ^object-state-desireds true)
@@ -122,9 +122,9 @@ sp {apply*create-object-state-desired
 }
 
 ## Apply create-object-state-desired -> sets desireds, success.
-sp {apply*create-object-state-desired*deleted
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*create-object-state-desired*deleted
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^desireds { <> <desireds> <desireds2> }
               ^success <desireds>
               ^desireds <desireds>)

@@ -60,12 +60,12 @@ sp {cheryls-birthday*apply*initialize-cheryls-birthday
    (log 1 (crlf) |Initialize cheryls-birthday.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {cheryls-birthday*elaborate*problem-space
    (state <s> ^name cheryls-birthday)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name cheryls-birthday ^copy-relation out3 ^copy-relation out4 ^copy-relation out5 ^copy-relation answer ^dont-copy-object-attribute goal-met)
+   (<p> ^name cheryls-birthday ^copy-relation out3 ^copy-relation out4 ^copy-relation out5 ^copy-relation answer ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {cheryls-birthday*elaborate*problem-space*mea-substate
@@ -74,7 +74,7 @@ sp {cheryls-birthday*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name cheryls-birthday ^dont-copy-object-attribute goal-met)
+   (<p> ^name cheryls-birthday ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -83,30 +83,6 @@ sp {cheryls-birthday*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {cheryls-birthday*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name cheryls-birthday ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {cheryls-birthday*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name cheryls-birthday ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator statement-3 (statements 3, 6).

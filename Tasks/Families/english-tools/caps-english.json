@@ -1,5 +1,5 @@
 {
- "about": "Decision caps for the English-derived family agents (Tasks/Families/<family>/english/). Default 3000 as for the families; the search tasks get more: their look-ahead is the library's iterative deepening, which with learning off repeats every shallower search. skip_settings: settings left out of routine regression runs (batch_settings3.py --all runs them too). 28 Nov 2026 (JL): missionaries-cannibals in every setting: without search control beyond the English its look-ahead does not reach the 11-crossing solution in practice (80 min CPU, seed 1); kept for comprehensive runs.",
+ "about": "Decision caps for the English-derived family agents (Tasks/Families/<family>/english/). Default 3000 as for the families; the search tasks get more: their look-ahead is the library's iterative deepening, which with learning off repeats every shallower search. skip_settings: settings left out of routine regression runs (batch_settings3.py --all runs them too). 28 Nov 2026 (JL): missionaries-cannibals in every setting: without search control beyond the English its look-ahead does not reach the 11-crossing solution in practice (80 min CPU, seed 1); kept for comprehensive runs. 30 Nov 2026: knights (counting closed tours) gets 120,000 (30,000 moves at 3 decisions each); left-right runs 10 episodes in every setting (it tests RL learning across episodes). In a 30-minute run on library v2.49 (30 Nov 2026), missionaries-cannibals solved with chunk never on seeds 1-3 (58,300-63,387 decisions, about 110 s each); with chunk only and always no result within 30 min.",
  "default_cap": 3000,
  "default_time_limit_s": 1800,
  "variants": {
@@ -23,6 +23,15 @@
     "only",
     "always"
    ]
+  },
+  "knights": {
+   "cap": 120000
+  },
+  "left-right": {
+   "episodes": 10
+  },
+  "arithmetic": {
+   "cap": 3000
   }
  }
 }

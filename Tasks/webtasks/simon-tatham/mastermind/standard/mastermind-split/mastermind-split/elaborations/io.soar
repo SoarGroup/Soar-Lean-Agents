@@ -1,0 +1,49 @@
+## Input and output (Soar-Conventions L3-092, L3-091). The guess operator writes its own command (guess.soar).
+
+# Copy the environment's counters onto the state: how many guesses it has scored, whether the game is over and how
+# it ended.
+sp {mastermind*elaborate*input*status
+   (state <s> ^name mastermind
+              ^io.input-link <il>)
+   (<il> ^guesses <n>
+         ^game-over <over>
+         ^result <result>)
+-->
+   (<s> ^guesses-reported <n>
+        ^game-over <over>
+        ^game-result <result>)
+}
+
+# Copy each scored guess onto the state as a record: its pegs, its black and white counts, and their sum.
+sp {mastermind*elaborate*input*record
+   (state <s> ^name mastermind
+              ^io.input-link.feedback <f>)
+   (<f> ^number <n>
+        ^peg1 <p1>
+        ^peg2 <p2>
+        ^peg3 <p3>
+        ^peg4 <p4>
+        ^black <b>
+        ^white <w>)
+-->
+   (<s> ^record <r>)
+   (<r> ^number <n>
+        ^peg1 <p1>
+        ^peg2 <p2>
+        ^peg3 <p3>
+        ^peg4 <p4>
+        ^black <b>
+        ^white <w>
+        ^black-white (+ <b> <w>))
+}
+
+# Generic clean-up: while any operator is selected, remove a command the environment has marked complete.
+sp {mastermind*apply*operator*remove-command
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^io.output-link <ol>)
+   (<ol> ^<command> <c>)
+   (<c> ^status complete)
+-->
+   (<ol> ^<command> <c> -)
+}

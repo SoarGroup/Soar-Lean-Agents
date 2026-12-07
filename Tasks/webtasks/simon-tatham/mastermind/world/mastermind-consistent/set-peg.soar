@@ -1,0 +1,69 @@
+## set-peg <slot> <colour> (non-task operator, L9-023: it builds the draft, the agent's hypothesis on the state, and
+## issues no output). While the draft can still be completed consistently, fill the open (first empty) slot with the
+## next colour to try there. Slots are filled in a fixed order (the slot order of World-Conventions L21-001) and
+## colours tried in the order of colour-next, so the search is depth first over codes in lexicographic order and the
+## first complete consistent draft is the lexicographically first consistent code.
+
+sp {mastermind*propose*set-peg
+   (state <s> ^name mastermind
+              ^mode search
+              ^game-over false
+              ^draft-consistent true
+              ^open-slot <sl>)
+   (<sl> ^next { <c> <> exhausted })
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name set-peg
+        ^task-operator false
+        ^slot <sl>
+        ^colour <c>)
+}
+
+# Fill the slot; its next colour is the colour that follows (colour-next).
+sp {mastermind*apply*set-peg*following
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^world <w>)
+   (<o> ^name set-peg
+        ^slot <sl>
+        ^colour <c>)
+   (<w> ^colour-next <r>)
+   (<r> ^argument1 <c> ^argument2 <following>)
+   (<sl> ^colour none
+         ^next <c>)
+-->
+   (<sl> ^colour none -
+         ^colour <c>
+         ^next <c> -
+         ^next <following>)
+}
+
+# Fill the slot with the last colour; no colour is left to try there.
+sp {mastermind*apply*set-peg*last
+   (state <s> ^name mastermind
+              ^operator <o>)
+   (<o> ^name set-peg
+        ^slot <sl>
+        ^colour <c>)
+   (<c> ^last true)
+   (<sl> ^colour none
+         ^next <c>)
+-->
+   (<sl> ^colour none -
+         ^colour <c>
+         ^next <c> -
+         ^next exhausted)
+}
+
+# The slot after it starts again from the first colour.
+sp {mastermind*apply*set-peg*reset-successor
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^first-colour <red>)
+   (<o> ^name set-peg
+        ^slot.successor <su>)
+   (<su> ^next { <n> <> <red> })
+-->
+   (<su> ^next <n> -
+         ^next <red>)
+}

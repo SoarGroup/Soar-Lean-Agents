@@ -1,8 +1,7 @@
 ## look-at.soar -- thor-soar: 2 proposals.
 
 ## Propose look-at.
-sp {goto*SNC*thor-soar*propose*look-at
-    :default
+sp {thor-soar*propose*goto*snc*look-at
    (state <s> ^attribute state
               ^impasse no-change
               ^superstate <ss>)
@@ -28,9 +27,12 @@ sp {goto*SNC*thor-soar*propose*look-at
                 ^argument-count 1)
 }
 
-## Propose look-at.
-sp {goto*SNC*thor-soar*propose*look-at-on
-    :default
+## Propose look-at at the object that the go-to object is on.
+## -^looked-at true on that object (2 Dec 2026), as in the proposal above: without it the proposal still matched after
+## the look-at succeeded, when the go-to object stayed out of view, and look-at stayed selected for ever.
+## Only when the go-to object has no coordinates of its own (2 Dec 2026): the negated test used the supporting object's
+## variables, so it tested that the two objects' coordinates differ and nearly always passed.
+sp {thor-soar*propose*goto*snc*look-at-on
    (state <s> ^attribute state
               ^impasse no-change
               ^superstate <ss>
@@ -44,10 +46,11 @@ sp {goto*SNC*thor-soar*propose*look-at-on
    (<on> ^argument1 <object1>
          ^argument2 <object2>)
    (<object1> ^in-view false)
-  -(<object1> ^x <x>
-              ^y <y>
-              ^z <z>)
+  -(<object1> ^x <x1>
+              ^y <y1>
+              ^z <z1>)
    (<object2> ^object-handle <object-handle>
+             -^looked-at true
               ^x <x>
               ^y <y>
               ^z <z>)

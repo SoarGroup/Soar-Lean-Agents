@@ -1,8 +1,7 @@
 ## elaborations.soar -- thor-soar: 3 elaborations.
 
 ## Elaborate clean-dishwasher substate problem-space -> sets problem-space, desireds, next-desireds ....
-sp {clean-dishwasher*elaborate*substate*problem-space
-    :default
+sp {thor-soar*elaborate*clean-dishwasher*substate*problem-space
    (state <s> ^name clean-dishwasher
               ^argument1.object-handle <dishwasher-object-handle>
               ^superstate.operator <so>)
@@ -24,13 +23,11 @@ sp {clean-dishwasher*elaborate*substate*problem-space
                 ^desired-count 1)
    (<desired4> ^object <dishwasher-object3>)
    (<dishwasher-object3> ^object-handle <dishwasher-object-handle>
-                         ^event-time 0
                          ^activated true)
 }
 
 ## Elaborate clean-dishwasher desireds dirty-object-locations -> sets achieved.
-sp {clean-dishwasher*elaborate*desireds*dirty-object-locations
-    :default
+sp {thor-soar*elaborate*clean-dishwasher*desireds*dirty-object-locations
    (state <s> ^name clean-dishwasher
               ^argument1 <dishwasher>
               ^desireds <desireds>
@@ -49,8 +46,7 @@ sp {clean-dishwasher*elaborate*desireds*dirty-object-locations
 }
 
 ## Elaborate clean-dishwasher substate desired-dirty-in-dishwasher -> sets desired, in, argument1 ....
-sp {clean-dishwasher*elaborate*substate*desired-dirty-in-dishwasher
-    :default
+sp {thor-soar*elaborate*clean-dishwasher*substate*desired-dirty-in-dishwasher
    (state <s> ^name clean-dishwasher
               ^problem-space.name clean-dishwasher
               ^argument1 <dishwasher>

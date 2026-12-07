@@ -1,4 +1,4 @@
-## search-control.soar -- agent-world: 2 elaborations, 12 compares, 2 applications.
+## search-control.soar -- agent-world: 3 elaborations, 11 compares, 2 applications.
 
 ## ---- elaborations ----
 
@@ -6,6 +6,7 @@
 sp {agent-world*elaborate*state*desired-selection-value*relation
     :default
    (state <s> ^superstate nil
+              ^flags.gps-desired-ordering true
               ^desireds.desired <desired>
               ^constants.desired-orderings.desired-ordering <do1>)
    (<desired> ^<in1>)
@@ -19,6 +20,7 @@ sp {agent-world*elaborate*state*desired-selection-value*relation
 sp {agent-world*elaborate*state*desired-selection-value*object-property
    :default
    (state <s> ^superstate nil
+              ^flags.gps-desired-ordering true
               ^desireds.desired <desired>
               ^constants.desired-orderings.desired-ordering <do1>)
    (<desired> ^object.<property>)
@@ -87,6 +89,7 @@ sp {agent-world*compare*task-operator-smem-query
 sp {agent-world*compare*preferred-desired*search-control
    :default
    (state <s> ^operator <op1> +
+              ^flags.desired-preferences true
               ^desireds.<< super-preferred-desired preferred-desired >> <super-desired>)
    (<op1> ^super-desired <super-desired>)
 -->
@@ -97,6 +100,7 @@ sp {agent-world*compare*preferred-desired*search-control
 sp {agent-world*compare*superpreferred-desired*search-control
    :default
    (state <s> ^operator <op1> +
+              ^flags.desired-preferences true
                         { <op2> <> <op1> } +
               ^desireds <desireds>)
    (<op1> ^super-desired <super-desired>)
@@ -111,30 +115,18 @@ sp {agent-world*compare*superpreferred-desired*search-control
 sp {agent-world*compare*avoid-desired*search-control
    :default
    (state <s> ^operator <op1> +
+              ^flags.desired-preferences true
               ^desireds.avoid-desired <super-desired>)
    (<op1> ^super-desired <super-desired>)
 -->
    (<s> ^operator <op1> <)
 }
 
-## Preference for avoid-desired search-control failed-grounding.
-sp {agent-world*compare*avoid-desired*search-control*failed-grounding
-   :default
-   (state <s> ^operator <op1> +
-                        { <op2> <> <op1> } +
-              ^desireds.failed-grounding-desired <super-desired>)
-   (<op1> ^super-desired <super-desired>
-          ^name find-object)
-   (<op2> #^super-desired <super-desired>
-          ^name <> find-object)
--->
-   (<s> ^operator <op1> -)#< <op2>) Can get conflicts
-}
-
 ## Preference for preferred-indifferent search-control.
 sp {agent-world*compare*preferred-indifferent*search-control
    :default
    (state <s> ^operator <op1> +
+              ^flags.desired-preferences true
               ^desireds.preferred-indifferent <super-desired>)
    (<op1> ^super-desired <super-desired>)
 -->
@@ -145,6 +137,7 @@ sp {agent-world*compare*preferred-indifferent*search-control
 sp {agent-world*compare*gps-desired-ordering*ordering*relations*same
    :default
    (state <s> ^operator <op1> +
+              ^flags.gps-desired-ordering true
               ^operator { < <op1> <op2> } +)
    (<op1> ^super-desired <sdesired1>
           ^task-operator true)
@@ -162,6 +155,7 @@ sp {agent-world*compare*gps-desired-ordering*ordering*relations*same
 sp {agent-world*compare*gps-desired-ordering*ordering*relations*better
    :default
    (state <s> ^operator <op1> +
+              ^flags.gps-desired-ordering true
               ^operator { <> <op1> <op2> } +
               ^desireds <desireds>)
    (<op1> ^super-desired.selection-value <v>
@@ -198,6 +192,7 @@ sp {agent-world*compare*required-desired*ordering*relations*better
 sp {agent-world*apply*desired-selection-value*relation
    :default
    (state <s> ^operator.desireds.desired <desired>
+              ^flags.gps-desired-ordering true
               ^constants.desired-orderings.desired-ordering <do1>)
    (<desired> ^<in1>)
    (<do1> ^relation <in1>
@@ -210,6 +205,7 @@ sp {agent-world*apply*desired-selection-value*relation
 sp {agent-world*apply*desired-selection-value*object-property
     :default
    (state <s> ^operator.desireds.desired <desired>
+              ^flags.gps-desired-ordering true
               ^constants.desired-orderings.desired-ordering <do1>)
    (<desired> ^object.<property>)
    (<do1> ^object-property <property>

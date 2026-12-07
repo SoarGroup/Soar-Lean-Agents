@@ -1,0 +1,41 @@
+## Colour counts of each record (scored guess): how many of its pegs have each colour.
+
+# For each record, peg position and colour: 1 if the record's peg at that position has the colour, else 0.
+sp {mastermind*elaborate*record*peg-colour*one
+   (state <s> ^name mastermind
+              ^record <r>
+              ^slot.attribute <at>
+              ^colour <c>)
+   (<c> ^name <cn>)
+   (<r> ^<at> <cn>)
+-->
+   (<r> ^peg-colour <i>)
+   (<i> ^attribute <at> ^colour <c> ^value 1)
+}
+
+sp {mastermind*elaborate*record*peg-colour*zero
+   (state <s> ^name mastermind
+              ^record <r>
+              ^slot.attribute <at>
+              ^colour <c>)
+   (<c> ^name <cn>)
+   (<r> ^<at> { <> <cn> })
+-->
+   (<r> ^peg-colour <i>)
+   (<i> ^attribute <at> ^colour <c> ^value 0)
+}
+
+# The record's count of each colour is the sum over its four pegs.
+sp {mastermind*elaborate*record*colour-count
+   (state <s> ^name mastermind
+              ^record <r>
+              ^colour <c>)
+   (<r> ^peg-colour <i1> <i2> <i3> <i4>)
+   (<i1> ^attribute peg1 ^colour <c> ^value <v1>)
+   (<i2> ^attribute peg2 ^colour <c> ^value <v2>)
+   (<i3> ^attribute peg3 ^colour <c> ^value <v3>)
+   (<i4> ^attribute peg4 ^colour <c> ^value <v4>)
+-->
+   (<r> ^colour-count <k>)
+   (<k> ^colour <c> ^value (+ <v1> <v2> <v3> <v4>))
+}

@@ -1,0 +1,234 @@
+############################## SPATIAL DIRECTIONS ###############################
+
+# 4 Cardinal Directions NSEW
+smem --add {
+   (@concept-north ^concept-handle north ^instance-of cardinal-direction ^dx  0.0 ^dy  1.0)
+   (@concept-south ^concept-handle south ^instance-of cardinal-direction ^dx  0.0 ^dy -1.0)
+   (@concept-east  ^concept-handle east  ^instance-of cardinal-direction ^dx  1.0 ^dy  0.0)
+   (@concept-west  ^concept-handle west  ^instance-of cardinal-direction ^dx -1.0 ^dy  0.0)
+}
+
+# Relative Directions (forward, right, left, behind, backward, up, down)
+smem --add {
+   (@concept-forward  ^concept-handle forward  ^instance-of relative-direction ^yaw-degrees   0.0)
+   (@concept-right    ^concept-handle right    ^instance-of relative-direction ^yaw-degrees  90.0)
+   (@concept-left     ^concept-handle left     ^instance-of relative-direction ^yaw-degrees -90.0)
+   (@concept-behind   ^concept-handle behind   ^instance-of relative-direction ^yaw-degrees 180.0)
+   (@concept-backward ^concept-handle backward ^instance-of relative-direction ^yaw-degrees 180.0)
+   (@concept-up       ^concept-handle up       ^instance-of relative-direction ^pitch-degrees 90.0)
+   (@concept-down     ^concept-handle down     ^instance-of relative-direction ^pitch-degrees -90.0)
+}
+
+# Relative Positions (used for stove)
+smem --add {
+    (@concept-front-left ^concept-handle front-left ^type concept ^instance-of relative-position ^property @property-relative-position)
+}
+
+smem --add {
+    (@concept-front-right ^concept-handle front-right ^type concept ^instance-of relative-position ^property @property-relative-position)
+}
+
+smem --add {
+    (@concept-back-left ^concept-handle back-left ^type concept ^instance-of relative-position ^property @property-relative-position)
+}
+
+smem --add {
+    (@concept-back-right ^concept-handle back-right ^type concept ^instance-of relative-position ^property @property-relative-position)
+}
+
+
+
+############################### UNITS OF MEASURE ####################
+smem --add {
+    (@concept-meters ^concept-handle meters ^type concept ^instance-of unit-of-measure)
+}
+
+smem --add {
+    (@concept-feet ^concept-handle feet ^type concept ^instance-of unit-of-measure)
+}
+
+smem --add {
+    (@concept-inches ^concept-handle inches ^type concept ^instance-of unit-of-measure)
+}
+
+smem --add {
+    (@concept-centimeters ^concept-handle centimeters ^type concept ^instance-of unit-of-measure)
+}
+
+smem --add {
+    (@concept-seconds ^concept-handle seconds ^type concept ^instance-of unit-of-measure)
+}
+
+smem --add {
+    (@concept-milliseconds ^concept-handle milliseconds ^type concept ^instance-of unit-of-measure)
+}
+
+
+############################## OBJECT FEATURES ###############################
+
+######## Size (small, medium, large)
+smem --add {
+    (@concept-small ^concept-handle small ^type concept ^instance-of object-feature ^property @property-size)
+}
+
+smem --add {
+    (@concept-medium ^concept-handle medium ^type concept ^instance-of object-feature ^property @property-size)
+}
+
+smem --add {
+    (@concept-large ^concept-handle large ^type concept ^instance-of object-feature ^property @property-size)
+}
+
+
+######## Colors (red, green, blue, etc)
+smem --add {
+    (@concept-red ^concept-handle red ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-orange ^concept-handle orange ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-yellow ^concept-handle yellow ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-green ^concept-handle green ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-blue ^concept-handle blue ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-purple ^concept-handle purple ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-brown ^concept-handle brown ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-white ^concept-handle white ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-gray ^concept-handle gray ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+smem --add {
+    (@concept-black ^concept-handle black ^type concept ^instance-of object-feature ^property @property-color)
+}
+
+
+####### Materials (metal, wood, plastic)
+smem --add {
+    (@concept-metal ^concept-handle metal ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-wood ^concept-handle wood ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-plastic ^concept-handle plastic ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-glass ^concept-handle glass ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-ceramic ^concept-handle ceramic ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-stone ^concept-handle stone ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-fabric ^concept-handle fabric ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-rubber ^concept-handle rubber ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-food ^concept-handle food ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-paper ^concept-handle paper ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-wax ^concept-handle wax ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-soap ^concept-handle soap ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-sponge ^concept-handle sponge ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+smem --add {
+    (@concept-organic ^concept-handle organic ^type concept ^instance-of object-feature ^property @property-material)
+}
+
+
+####### Temperature
+smem --add {
+    (@concept-hot ^concept-handle hot ^type concept ^instance-of object-feature ^property @property-temperature)
+}
+
+smem --add {
+    (@concept-cold ^concept-handle cold ^type concept ^instance-of object-feature ^property @property-temperature)
+}
+
+smem --add {
+    (@concept-room-temp ^concept-handle room-temp ^type concept ^instance-of object-feature ^property @property-temperature)
+}
+
+
+####### Cook State
+smem --add {
+    (@concept-raw ^concept-handle raw ^type concept ^instance-of object-feature ^property @property-cook-state)
+}
+
+smem --add {
+    (@concept-cooked ^concept-handle cooked ^type concept ^instance-of object-feature ^property @property-cook-state)
+}
+
+smem --add {
+    (@concept-burnt ^concept-handle burnt ^type concept ^instance-of object-feature ^property @property-cook-state)
+}
+
+
+###### Fill Amount
+smem --add {
+    (@concept-full ^concept-handle full ^type concept ^instance-of object-feature ^property @property-fill-amount)
+}
+
+smem --add {
+    (@concept-empty ^concept-handle empty ^type concept ^instance-of object-feature ^property @property-fill-amount)
+}
+
+
+############################### LIQUIDS ###############################
+smem --add {
+    (@concept-water ^concept-handle water ^type concept ^instance-of liquid ^property @property-liquid-contents)
+}
+
+smem --add {
+    (@concept-coffee ^concept-handle coffee ^type concept ^instance-of liquid ^property @property-liquid-contents)
+}
+
+smem --add {
+    (@concept-wine ^concept-handle wine ^type concept ^instance-of liquid ^property @property-liquid-contents)
+}
+
+

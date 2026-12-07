@@ -1,8 +1,7 @@
 ## turn-270.soar -- thor-soar: 1 proposal.
 
 ## Propose turn-270.
-sp {scan-room*propose*turn-270
-    :default
+sp {thor-soar*propose*scan-room*turn-270
    (state <s> ^name scan-room
              ^scan-record.scanned-270 false)
 -->

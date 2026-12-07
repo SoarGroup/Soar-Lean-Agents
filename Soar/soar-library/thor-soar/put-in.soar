@@ -3,7 +3,6 @@
 ## Propose put-in.
 ## MEA Proposal
 sp {thor-soar*propose*put-in*mea
-    :default
    (state <s> ^problem-space.name << thor-world store >>
               ^flags.mea-operator-selection true
               ^world <world1> <world2>
@@ -12,7 +11,7 @@ sp {thor-soar*propose*put-in*mea
              ^objects.object <container-object>)
    (<world2> ^anchored-world true
              ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>)
    (<container-object> ^object-handle <container-object-handle>
                        ^anchored <container-anchored>)
@@ -48,8 +47,8 @@ sp {thor-soar*propose*put-in*mea
 
 ## Preference for put-in.
 sp {thor-soar*compare*put-in
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^world.holding-object.object-handle none
               ^world.objects.object <object>
               ^world.objects.object <object2>
@@ -60,14 +59,14 @@ sp {thor-soar*compare*put-in
           ^super-desired <super-desired>)
    (<desireds1> ^desired <desired1>)
    (<desired1> ^holding-object.object-handle <h-object>)
-   (<object> ^<< origin-object-handle object-handle >> <h-object>
+   (<object> ^object-handle <h-object>
              ^reachable true)
    (<op2> ^name << put-in put-on >>
           ^desireds <desireds2>
           ^super-desired <super-desired>)
    (<desireds2> ^desired <desired2>)
    (<desired2> ^holding-object.object-handle <h-object2>)
-   (<object2> ^<< origin-object-handle object-handle >> <h-object2>
+   (<object2> ^object-handle <h-object2>
               ^reachable false)
 -->
 #  (log 1 (crlf) |**********thor-soar*compare*put-in1|)
@@ -76,8 +75,8 @@ sp {thor-soar*compare*put-in
 
 ## Preference for put-in2.
 sp {thor-soar*compare*put-in2
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^world.holding-object.object-handle <h-object>
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -96,8 +95,8 @@ sp {thor-soar*compare*put-in2
 
 ## Preference for put-in3 inview-reachable.
 sp {thor-soar*compare*put-in3*inview-reachable
-    :default
-   (state <s> ^world <world>
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<world> ^objects.object <object1> <object2>)
@@ -120,9 +119,9 @@ sp {thor-soar*compare*put-in3*inview-reachable
 }
 
 ## Apply put-in -> sets holding-object, in, argument1 ....
-sp {apply*put-in*external*in
-    :default
-   (state <s> ^real true
+sp {thor-soar*apply*put-in*external*in
+   (state <s> ^problem-space.name thor-world
+              ^real true
               ^flags.view-frustum true
               ^external-top-state.scene <scene>
               ^operator <operator>
@@ -149,9 +148,9 @@ sp {apply*put-in*external*in
 }
 
 ## Apply put-in -> sets in, argument1, argument2 ....
-sp {apply*put-in*external*on*real2
-    :default
-   (state <s> ^world <world>
+sp {thor-soar*apply*put-in*external*on*real2
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^flags.view-frustum true
               ^real true
               ^operator <operator>)
@@ -178,9 +177,9 @@ sp {apply*put-in*external*on*real2
 
 ## Apply put-in -> sets holding-object, in, reachable ....
 ## Internal Application
-sp {apply*put-in*internal
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*put-in*internal
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^world <world>
               ^operator <operator>)
    (<world> ^holding-object <holding-object>
@@ -205,9 +204,9 @@ sp {apply*put-in*internal
 }
 
 ## Apply put-in -> sets in, argument1, argument2.
-sp {apply*put-in*internal*ons
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*put-in*internal*ons
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^world <world>
               ^operator <operator>)
    (<world> ^holding-object <holding-object>
@@ -230,9 +229,9 @@ sp {apply*put-in*internal*ons
 }
 
 ## Apply put-in -> sets reachable.
-sp {apply*put-in*internal*on
-    :default
-   (state <s> ^internal-actions true
+sp {thor-soar*apply*put-in*internal*on
+   (state <s> ^problem-space.name thor-world
+              ^internal-actions true
               ^world <world>
               ^operator <operator>)
    (<world> ^holding-object <holding-object>
@@ -252,7 +251,6 @@ sp {apply*put-in*internal*on
 ## Propose put-in.
 ## Non MEA Selection
 sp {thor-soar*propose*put-in
-    :default
    (state <s> ^problem-space.name << thor-world store >>
               ^flags <flags>
               ^world.objects.object <container-object>

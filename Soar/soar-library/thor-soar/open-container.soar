@@ -4,7 +4,6 @@
 ## MEA Selection
 ## Want object open
 sp {thor-soar*propose*open-container*mea*open
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
@@ -46,7 +45,6 @@ sp {thor-soar*propose*open-container*mea*open
 ## Want object accessible - will not be accessible if in a closed container.
 ## So this is only for cases where either unknown where object is (handled with find-object?) or
 sp {thor-soar*propose*open-container*mea*accessible
-    :default
    (state <s> ^problem-space.name << move thor-world >>
               ^flags.mea-operator-selection true
               ^world.in <in>
@@ -62,7 +60,7 @@ sp {thor-soar*propose*open-container*mea*accessible
          ^argument2 <argument2>)
    (<argument2> ^object-handle <container-object-handle>
                 ^anchored true)
-   (<object> ^<< origin-object-handle object-handle >> <o-object-handle>
+   (<object> ^object-handle <o-object-handle>
              ^object-handle <object-handle>)
    (<desired> ^object <desired-object>)
    (<desired-object> ^accessible true             ## opening the container-object will make it accessible
@@ -93,8 +91,8 @@ sp {thor-soar*propose*open-container*mea*accessible
 
 ## Preference for open-container indifferent.
 sp {thor-soar*compare*open-container*indifferent
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { > <op1> <op2> }  +)
    (<op1> ^name open-container
           ^argument1 <container-object>)
@@ -106,8 +104,8 @@ sp {thor-soar*compare*open-container*indifferent
 
 ## Preference for open-container better-than go-to.
 sp {thor-soar*compare*open-container*better-than*go-to
-    :default
-   (state <s> ^flags.task-search-control true
+   (state <s> ^problem-space.name thor-world
+              ^flags.task-search-control true
               ^world.in <in>
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -124,8 +122,7 @@ sp {thor-soar*compare*open-container*better-than*go-to
 
 ## Preference for reject open-container drawer.
 ## Bug - too specific to get over weirdness - should do in planning without ordering relationships
-sp {thor-soar*reject*open-container*drawer
-    :default
+sp {thor-soar*compare*reject*open-container*drawer
    (state <s> ^name put-in
               ^world.objects.object <drawer-object>
               ^desireds <desireds>
@@ -150,9 +147,9 @@ sp {thor-soar*reject*open-container*drawer
 }
 
 ## Preference for reject open-object microwave cooking.
-sp {thor-soar*reject*open-object*microwave*cooking
-    :default
-   (state <s> ^world.future-event <future-event>
+sp {thor-soar*compare*reject*open-object*microwave*cooking
+   (state <s> ^problem-space.name thor-world
+              ^world.future-event <future-event>
               ^world.objects.object <object>
               ^operator <op1> +)
    (<object> ^object-handle <microwave-handle>
@@ -165,10 +162,10 @@ sp {thor-soar*reject*open-object*microwave*cooking
 }
 
 ## Apply open-container -> sets open.
-sp {apply*open-container*internal
+sp {thor-soar*apply*open-container*internal
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name open-container
                ^argument1 <container-object>
@@ -182,10 +179,10 @@ sp {apply*open-container*internal
 }
 
 ## Apply open-container -> sets reachable, visible, accessible.
-sp {apply*open-container*internal*reachable*visible
+sp {thor-soar*apply*open-container*internal*reachable*visible
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>
               ^internal-actions true)
    (<world> ^in <in>)
@@ -211,7 +208,6 @@ sp {apply*open-container*internal*reachable*visible
 ## Propose open-container.
 ## Non MEA Selection
 sp {thor-soar*propose*open-container*activatable
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.holding-object.object-handle none
@@ -233,7 +229,6 @@ sp {thor-soar*propose*open-container*activatable
 
 ## Propose open-container.
 sp {thor-soar*propose*open-container*not-activatable
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.holding-object.object-handle none

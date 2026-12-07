@@ -1,0 +1,20 @@
+## _all.soar -- selection-world: 1 elaboration.
+
+## ==== progress termination ====
+
+## Progress-bounded termination (^flags.termination progress). The task supplies ^progress-score on the task state (the root score R)
+## and on the evaluate-operator state (the score C of the branch). A branch is cut off (exceed-depth) when
+##     P = (C - R + 1) / (D + 1)  <  ^flags.progress-threshold      (default 0.15)
+## where D is the number of operators applied in the branch. The fixed depth cap still applies as a backstop.
+## Higher score = closer to the goal. Without ^progress-score nothing is cut.
+## Default score: minus the number of unachieved desireds (^desireds.unachieved-desireds-count), so the option works for any task with desireds.
+## A task supplies its own score with ^flags.progress-score task.
+
+## Elaborate default progress-score: minus the number of unachieved desireds.
+sp {selection-world*elaborate*state*progress-score*default
+   :default
+   (state <s> ^flags.termination progress
+             -^flags.progress-score task
+              ^desireds.unachieved-desireds-count $ <count>)
+-->
+   (<s> ^progress-score (- 0 <count>))}

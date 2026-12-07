@@ -1,0 +1,1187 @@
+{
+  "format": "worldspec-1",
+  "name": "arithmetic",
+  "title": "Multi-column arithmetic (families, from English)",
+  "statements": [
+    [
+      1,
+      "Solve multi-digit addition and subtraction problems column by column, as taught in school."
+    ],
+    [
+      2,
+      "Write the numbers one above the other and work from the ones column leftwards."
+    ],
+    [
+      3,
+      "Carry 1 to the next column when a column's sum is 10 or more."
+    ],
+    [
+      4,
+      "Borrow from the next column when a digit to subtract is larger than the digit above it."
+    ],
+    [
+      5,
+      "The goal is to give the correct answer to each problem."
+    ],
+    [
+      6,
+      "This instance solves one addition and one subtraction problem: 456 + 789 and 503 - 278."
+    ]
+  ],
+  "assumptions": [
+    {
+      "id": "A-AR1",
+      "kind": "intent",
+      "text": "Each column of a problem is an object: its kind (add or sub), its place (1 = ones), the top and bottom digits, and a left relation to the next column. The ones column starts ready; a column becomes ready when the column to its right is done. The leftmost column is marked last.",
+      "stmts": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "A-AR2",
+      "kind": "intent",
+      "text": "Addition: a column adds top, bottom and the carry it received; its answer digit is the sum mod 10 and the carry to the next column the sum div 10 (0 or 1). The last column writes its whole sum, so a final carry shows as a leading 1 (456 + 789 = 1245).",
+      "stmts": [
+        3
+      ]
+    },
+    {
+      "id": "A-AR3",
+      "kind": "intent",
+      "text": "Subtraction: borrowing lowers the next column's top digit, so each column keeps avail = its top digit less what was borrowed from it, in a property beside top, since arithmetic cannot be compiled in a condition. A column whose avail is below its bottom digit adds 10 and lowers the next column's avail by 1; borrowing from a 0 leaves -1 there, which borrows in turn (503 - 278 = 225). The top number is assumed not smaller than the bottom one.",
+      "stmts": [
+        4
+      ]
+    },
+    {
+      "id": "A-AR4",
+      "kind": "intent",
+      "text": "The problems: the family's addition and subtraction agents generate random problems; this instance fixes one 3-digit problem of each kind, chosen so that every addition column carries and the subtraction borrows across a 0. Not from the original rules.",
+      "stmts": [
+        6
+      ]
+    },
+    {
+      "id": "A-AR5",
+      "kind": "intent",
+      "text": "\"the correct answer\": every column has its answer digit (done = 1); the answers are in the columns' answer properties.",
+      "stmts": [
+        5
+      ]
+    }
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "handle": "sum-ones",
+      "type": "column",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "sum-ones"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "add"
+          }
+        ],
+        [
+          "place",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "top",
+          {
+            "int": 6
+          }
+        ],
+        [
+          "bottom",
+          {
+            "int": 9
+          }
+        ],
+        [
+          "ready",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "done",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "answer",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "last",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "carry",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "sum-tens",
+      "type": "column",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "sum-tens"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "add"
+          }
+        ],
+        [
+          "place",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "top",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "bottom",
+          {
+            "int": 8
+          }
+        ],
+        [
+          "ready",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "done",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "answer",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "last",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "carry",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "sum-hundreds",
+      "type": "column",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "sum-hundreds"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "add"
+          }
+        ],
+        [
+          "place",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "top",
+          {
+            "int": 4
+          }
+        ],
+        [
+          "bottom",
+          {
+            "int": 7
+          }
+        ],
+        [
+          "ready",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "done",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "answer",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "last",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "carry",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "difference-ones",
+      "type": "column",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "difference-ones"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "place",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "top",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "bottom",
+          {
+            "int": 8
+          }
+        ],
+        [
+          "ready",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "done",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "answer",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "last",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "avail",
+          {
+            "int": 3
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "difference-tens",
+      "type": "column",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "difference-tens"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "place",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "top",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "bottom",
+          {
+            "int": 7
+          }
+        ],
+        [
+          "ready",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "done",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "answer",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "last",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "avail",
+          {
+            "int": 0
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "difference-hundreds",
+      "type": "column",
+      "props": [
+        [
+          "name",
+          {
+            "sym": "difference-hundreds"
+          }
+        ],
+        [
+          "kind",
+          {
+            "sym": "sub"
+          }
+        ],
+        [
+          "place",
+          {
+            "int": 3
+          }
+        ],
+        [
+          "top",
+          {
+            "int": 5
+          }
+        ],
+        [
+          "bottom",
+          {
+            "int": 2
+          }
+        ],
+        [
+          "ready",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "done",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "answer",
+          {
+            "int": 0
+          }
+        ],
+        [
+          "last",
+          {
+            "int": 1
+          }
+        ],
+        [
+          "avail",
+          {
+            "int": 5
+          }
+        ]
+      ]
+    },
+    {
+      "handle": "task",
+      "type": "task",
+      "props": []
+    }
+  ],
+  "relations": [
+    [
+      "left",
+      [
+        "sum-ones",
+        "sum-tens"
+      ]
+    ],
+    [
+      "left",
+      [
+        "sum-tens",
+        "sum-hundreds"
+      ]
+    ],
+    [
+      "left",
+      [
+        "difference-ones",
+        "difference-tens"
+      ]
+    ],
+    [
+      "left",
+      [
+        "difference-tens",
+        "difference-hundreds"
+      ]
+    ]
+  ],
+  "maintained": [],
+  "sums": [],
+  "ops": [
+    {
+      "name": "add-column",
+      "params": [
+        [
+          "c",
+          "column"
+        ],
+        [
+          "l",
+          "column"
+        ]
+      ],
+      "stmts": [
+        1,
+        2,
+        3
+      ],
+      "pre": [
+        {
+          "has": "c",
+          "prop": "kind",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "sym": "add"
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "ready",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "done",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "rel": "left",
+          "args": [
+            {
+              "var": "c"
+            },
+            {
+              "var": "l"
+            }
+          ]
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "c",
+          "prop": "answer",
+          "rhs": {
+            "rem": [
+              {
+                "plus": [
+                  {
+                    "plus": [
+                      {
+                        "prop": [
+                          "c",
+                          "top"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "c",
+                          "bottom"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "prop": [
+                      "c",
+                      "carry"
+                    ]
+                  }
+                ]
+              },
+              {
+                "val": {
+                  "int": 10
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "c",
+          "prop": "done",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "update": "l",
+          "prop": "carry",
+          "rhs": {
+            "quot": [
+              {
+                "plus": [
+                  {
+                    "plus": [
+                      {
+                        "prop": [
+                          "c",
+                          "top"
+                        ]
+                      },
+                      {
+                        "prop": [
+                          "c",
+                          "bottom"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "prop": [
+                      "c",
+                      "carry"
+                    ]
+                  }
+                ]
+              },
+              {
+                "val": {
+                  "int": 10
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "l",
+          "prop": "ready",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Add column "
+        },
+        {
+          "handle": "c"
+        }
+      ]
+    },
+    {
+      "name": "add-last-column",
+      "params": [
+        [
+          "c",
+          "column"
+        ]
+      ],
+      "stmts": [
+        1,
+        3
+      ],
+      "pre": [
+        {
+          "has": "c",
+          "prop": "kind",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "sym": "add"
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "ready",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "done",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "last",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "c",
+          "prop": "answer",
+          "rhs": {
+            "plus": [
+              {
+                "plus": [
+                  {
+                    "prop": [
+                      "c",
+                      "top"
+                    ]
+                  },
+                  {
+                    "prop": [
+                      "c",
+                      "bottom"
+                    ]
+                  }
+                ]
+              },
+              {
+                "prop": [
+                  "c",
+                  "carry"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "c",
+          "prop": "done",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Add the last column "
+        },
+        {
+          "handle": "c"
+        }
+      ]
+    },
+    {
+      "name": "subtract-column",
+      "params": [
+        [
+          "c",
+          "column"
+        ],
+        [
+          "l",
+          "column"
+        ]
+      ],
+      "stmts": [
+        1,
+        2
+      ],
+      "pre": [
+        {
+          "has": "c",
+          "prop": "kind",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "sym": "sub"
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "ready",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "done",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "rel": "left",
+          "args": [
+            {
+              "var": "c"
+            },
+            {
+              "var": "l"
+            }
+          ]
+        },
+        {
+          "has": "c",
+          "prop": "avail",
+          "cmp": "ge",
+          "rhs": {
+            "prop": [
+              "c",
+              "bottom"
+            ]
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "c",
+          "prop": "answer",
+          "rhs": {
+            "minus": [
+              {
+                "prop": [
+                  "c",
+                  "avail"
+                ]
+              },
+              {
+                "prop": [
+                  "c",
+                  "bottom"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "c",
+          "prop": "done",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "update": "l",
+          "prop": "ready",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Subtract column "
+        },
+        {
+          "handle": "c"
+        }
+      ]
+    },
+    {
+      "name": "subtract-column-borrow",
+      "params": [
+        [
+          "c",
+          "column"
+        ],
+        [
+          "l",
+          "column"
+        ]
+      ],
+      "stmts": [
+        1,
+        2,
+        4
+      ],
+      "pre": [
+        {
+          "has": "c",
+          "prop": "kind",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "sym": "sub"
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "ready",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "done",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "rel": "left",
+          "args": [
+            {
+              "var": "c"
+            },
+            {
+              "var": "l"
+            }
+          ]
+        },
+        {
+          "has": "c",
+          "prop": "avail",
+          "cmp": "lt",
+          "rhs": {
+            "prop": [
+              "c",
+              "bottom"
+            ]
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "c",
+          "prop": "answer",
+          "rhs": {
+            "minus": [
+              {
+                "plus": [
+                  {
+                    "prop": [
+                      "c",
+                      "avail"
+                    ]
+                  },
+                  {
+                    "val": {
+                      "int": 10
+                    }
+                  }
+                ]
+              },
+              {
+                "prop": [
+                  "c",
+                  "bottom"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "c",
+          "prop": "done",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "update": "l",
+          "prop": "avail",
+          "rhs": {
+            "minus": [
+              {
+                "prop": [
+                  "l",
+                  "avail"
+                ]
+              },
+              {
+                "val": {
+                  "int": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "update": "l",
+          "prop": "ready",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Subtract column "
+        },
+        {
+          "handle": "c"
+        },
+        {
+          "text": ", borrowing from the next column"
+        }
+      ]
+    },
+    {
+      "name": "subtract-last-column",
+      "params": [
+        [
+          "c",
+          "column"
+        ]
+      ],
+      "stmts": [
+        1
+      ],
+      "pre": [
+        {
+          "has": "c",
+          "prop": "kind",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "sym": "sub"
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "ready",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "done",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 0
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "last",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        },
+        {
+          "has": "c",
+          "prop": "avail",
+          "cmp": "ge",
+          "rhs": {
+            "prop": [
+              "c",
+              "bottom"
+            ]
+          }
+        }
+      ],
+      "bind": [],
+      "effects": [
+        {
+          "update": "c",
+          "prop": "answer",
+          "rhs": {
+            "minus": [
+              {
+                "prop": [
+                  "c",
+                  "avail"
+                ]
+              },
+              {
+                "prop": [
+                  "c",
+                  "bottom"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "update": "c",
+          "prop": "done",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ],
+      "report": [
+        {
+          "text": "Subtract the last column "
+        },
+        {
+          "handle": "c"
+        }
+      ]
+    }
+  ],
+  "goal": {
+    "all": {
+      "outer": [],
+      "var": "x",
+      "type": "column",
+      "filter": [],
+      "body": [
+        {
+          "has": "x",
+          "prop": "done",
+          "cmp": "eq",
+          "rhs": {
+            "val": {
+              "int": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "goalStmts": [
+    5
+  ],
+  "failures": []
+}

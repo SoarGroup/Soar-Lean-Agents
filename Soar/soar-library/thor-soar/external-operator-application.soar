@@ -1,29 +1,11 @@
-## external-operator-application.soar -- thor-soar: 2 elaborations, 15 applications.
+## external-operator-application.soar -- thor-soar: 3 elaborations, 13 applications.
 
-## Apply turn-on -> sets perform-action, argument1.
-sp {apply*operator*external*turn-on*stove
-    :default
-   (state <s> ^operator <operator>
-              ^internal-actions false
-            #  ^quiescence t
-              ^io.output-link <output>)
-   (<operator> ^name <operator-name>
-               ^action-handle turn-on
-               ^pre-conditions-satisfied true
-               ^argument-count 2
-               ^argument1 <argument1>)
-   (<argument1> ^class stoveknob
-                ^object-handle <argument1-handle>)
--->
-   (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> |, action: turn-on external.|)
-   (<output> ^perform-action <perform>)
-   (<perform> ^name turn-on
-              ^argument1 <argument1-handle>)
-}
 
 ## Apply look-at-point -> sets perform-action, object, x ....
-sp {apply*operator*external*argument1*look-at
-    :default
+## No ^problem-space test (2 Dec 2026): look-at is also proposed in the state no-change below go-to's substate
+## (go-to/Impasse__State_No-Change/look-at.soar), which has no problem space; with the test, added in the conversion,
+## look-at was selected there and never applied, and the run waited for ever. ^action-handle look-at identifies the rule.
+sp {thor-soar*apply*operator*external*argument1*look-at
    (state <s> ^operator <operator>
               ^internal-actions false
               ^quiescence t
@@ -48,10 +30,10 @@ sp {apply*operator*external*argument1*look-at
 }
 
 ## Elaborate operator external argument1 look-at2 -> sets looked-at.
-sp {apply*operator*external*argument1*look-at2
+sp {thor-soar*elaborate*operator*external*argument1*look-at2
    :o-support
-    :default
-   (state <s> ^superstate nil
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^scene.objects.object <object>
               ^io.output-link <output>)
    (<object> ^object-handle <argument1-handle>)
@@ -66,9 +48,9 @@ sp {apply*operator*external*argument1*look-at2
 ## Apply operator task create completed-task world -> sets completed-task.
 ## If a task composite-operator is finished,
 ## (satisfied preconditions, no effect-desireds)
-sp {apply*operator*task*create*completed-task*world
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*operator*task*create*completed-task*world
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>)
    (<world> ^anchored-world true)
    (<operator> ^name <operator-name>
@@ -81,9 +63,9 @@ sp {apply*operator*task*create*completed-task*world
 }
 
 ## Apply operator task create completed-task world action -> sets completed-task.
-sp {apply*operator*task*create*completed-task*world*action
-    :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*operator*task*create*completed-task*world*action
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^io.output-link <output>
               ^world <world>)
    (<world> ^anchored-world true)
@@ -101,9 +83,9 @@ sp {apply*operator*task*create*completed-task*world*action
 
 ## Apply operator external argument2 no-handle1 no-handle2 -> sets perform-action, argument1, argument2.
 ## Overlays rule from agent-world that does not swap the order. Not sure if this is a thor-soar thing or a mistake in the rule
-sp {apply*operator*external*argument2*no-handle1*no-handle2
-   :default
-   (state <s> ^operator <operator>
+sp {thor-soar*apply*operator*external*argument2*no-handle1*no-handle2
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)
@@ -130,7 +112,6 @@ sp {apply*operator*external*argument2*no-handle1*no-handle2
 ## says ^rules environment: agent-world's generic map rules then leave Thor's operators alone; agent-world still uses
 ## the map's statuses to remove finished commands and report action events.
 sp {thor-soar*elaborate*top-state*environment-output-map
-   :default
    (state <s> ^superstate nil)
 -->
    (<s> ^environment-output-map <m>)
@@ -145,7 +126,17 @@ sp {thor-soar*elaborate*top-state*environment-output-map
         ^error-status error failure)
 }
 
-## ---- Application rules for perform-action (moved from agent-world/external-operator-application.soar, v2.47) ----
+## Thor's explore operators issue actions to find out whether a class affords them; their own rules read the error
+## status and remove the command, so the library's output-error rules do not apply to them (L10-020).
+sp {thor-soar*elaborate*operator*explore*handles-output-error
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +)
+   (<op> ^explore-operator true)
+-->
+   (<op> ^handles-output-error true)
+}
+
+## ---- Application rules for perform-action (moved from agent-world/elaborations/external-operator-application.soar, v2.47) ----
 ## They write Thor's command form directly and keep Thor's special cases (turn-on, turn-off, look-at, the microwave
 ## argument3 case).
 
@@ -153,8 +144,8 @@ sp {thor-soar*elaborate*top-state*environment-output-map
 ## Will not work for operators not in the constant-map
 ## Those have custom applications in their operator definition files
 sp {thor-soar*apply*operator*external*perform-action*argument0
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)
@@ -169,8 +160,8 @@ sp {thor-soar*apply*operator*external*perform-action*argument0
 
 ## Apply operator external argument1 -> sets perform-action, argument1.
 sp {thor-soar*apply*operator*external*perform-action*argument1
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)
@@ -188,14 +179,15 @@ sp {thor-soar*apply*operator*external*perform-action*argument1
 
 ## Apply turn-on -> sets perform-action, argument1.
 sp {thor-soar*apply*operator*external*perform-action*argument1*turn-on
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^io.output-link <output>)
    (<operator> ^name <operator-name>
                ^action-handle turn-on
                ^pre-conditions-satisfied true
                ^argument-count 1
+              -^duration
                ^argument1.object-handle <argument1-handle>)
 -->
    (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> |, action: turn-on external.|)
@@ -204,33 +196,35 @@ sp {thor-soar*apply*operator*external*perform-action*argument1*turn-on
               ^argument1 <argument1-handle>)
 }
 
-## Apply turn-on -> sets perform-action, argument1, argument2.
-sp {thor-soar*apply*operator*external*perform-action*argument1*turn-on*time
-   :default
-   (state <s> ^operator <operator>
+## Apply turn-on with a duration -> sets perform-action, argument1, argument2.
+## 2 Dec 2026 (JL): the run time of the machine is sent as ^argument2 (the connector's ms argument), as the old agent did
+## when the time was the operator's second argument. Since the time moved to ^duration (30 Nov 2026) the command carried
+## no time, so the simulator started no microwave, toaster, stove or coffee timer and nothing was cooked or brewed there;
+## the tasks ended on the agent's own future event.
+sp {thor-soar*apply*operator*external*perform-action*argument1*turn-on*duration
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
-           #   ^quiescence t
               ^io.output-link <output>)
    (<operator> ^name <operator-name>
                ^action-handle turn-on
                ^pre-conditions-satisfied true
-               ^argument-count 2
-               ^argument2 <event-time>
-               ^argument1 <argument1>)
-   (<argument1> ^class <> stoveknob
-                ^object-handle <argument1-handle>)
+               ^argument-count 1
+               ^duration <duration>
+               ^argument1.object-handle <argument1-handle>)
 -->
-   (log 1 (crlf) |Apply Turn-on: | <argument1-handle> |, time:| <event-time>)
+   (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> |, | <duration> |, action: turn-on external.|)
    (<output> ^perform-action <perform>)
    (<perform> ^name turn-on
               ^argument1 <argument1-handle>
-              ^argument2 <event-time>)
+              ^argument2 <duration>)
 }
+
 
 ## Apply turn-off -> sets perform-action, argument1.
 sp {thor-soar*apply*operator*external*perform-action*argument1*turn-off
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^quiescence t
               ^io.output-link <output>)
@@ -248,8 +242,8 @@ sp {thor-soar*apply*operator*external*perform-action*argument1*turn-off
 
 ## Apply operator external argument1 no-handle -> sets perform-action, argument1.
 sp {thor-soar*apply*operator*external*perform-action*argument1*no-handle
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions false
               ^quiescence t
               ^io.output-link <output>)
@@ -268,8 +262,8 @@ sp {thor-soar*apply*operator*external*perform-action*argument1*no-handle
 
 ## Apply operator external argument2 -> sets perform-action, argument1, argument2.
 sp {thor-soar*apply*operator*external*perform-action*argument2
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)
@@ -289,8 +283,8 @@ sp {thor-soar*apply*operator*external*perform-action*argument2
 
 ## Apply operator external argument2 no-handle1 -> sets perform-action, argument1, argument2.
 sp {thor-soar*apply*operator*external*perform-action*argument2*no-handle1
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)
@@ -311,8 +305,8 @@ sp {thor-soar*apply*operator*external*perform-action*argument2*no-handle1
 
 ## Apply operator external argument2 no-handle2 -> sets perform-action, argument1, argument2.
 sp {thor-soar*apply*operator*external*perform-action*argument2*no-handle2
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)
@@ -334,8 +328,8 @@ sp {thor-soar*apply*operator*external*perform-action*argument2*no-handle2
 ## Apply operator external argument3 no-handle2 -> sets perform-action, argument1, argument2.
 ## For turn on microwave - needs to be more general for handling extra argument3
 sp {thor-soar*apply*operator*external*perform-action*argument3*no-handle2
-   :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
              # ^quiescence t
               ^internal-actions false
               ^io.output-link <output>)

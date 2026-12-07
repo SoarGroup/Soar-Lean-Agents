@@ -3,7 +3,6 @@
 ## Propose fill-object.
 ## MEA Selection
 sp {thor-soar*propose*fill-object*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
@@ -40,7 +39,6 @@ sp {thor-soar*propose*fill-object*mea
 ## Propose fill-object.
 ## If only have contains-liquid as the goal - fill with water
 sp {thor-soar*propose*fill-object*mea*water
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world.objects.object <fill-object>
@@ -73,10 +71,10 @@ sp {thor-soar*propose*fill-object*mea*water
 }
 
 ## Apply fill-object -> sets liquid-contents, fill-amount.
-sp {apply*fill-object*internal
+sp {thor-soar*apply*fill-object*internal
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name fill-object
                ^argument1 <fill-object>
@@ -94,10 +92,10 @@ sp {apply*fill-object*internal
 }
 
 ## Apply fill-object -> sets liquid-contents, fill-amount.
-sp {apply*fill-object*internal*no-known-contents
+sp {thor-soar*apply*fill-object*internal*no-known-contents
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name fill-object
                ^argument1 <fill-object>
@@ -116,7 +114,6 @@ sp {apply*fill-object*internal*no-known-contents
 ## Propose fill-object.
 ## Non MEA Selection
 sp {thor-soar*propose*fill-object*coffee
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <not-filled-object>)
@@ -136,7 +133,6 @@ sp {thor-soar*propose*fill-object*coffee
 
 ## Propose fill-object.
 sp {thor-soar*propose*fill-object*wine
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <not-filled-object>)
@@ -156,7 +152,6 @@ sp {thor-soar*propose*fill-object*wine
 
 ## Propose fill-object.
 sp {thor-soar*propose*fill-object*water
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world.objects.object <not-filled-object>)

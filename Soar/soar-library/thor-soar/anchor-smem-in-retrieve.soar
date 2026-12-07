@@ -2,7 +2,6 @@
 
 ## Propose anchor-smem-in-retrieve.
 sp {thor-soar*propose*anchor-smem-in-retrieve
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.smem-retrieve true
               ^retrieved-object <object>)
@@ -18,8 +17,8 @@ sp {thor-soar*propose*anchor-smem-in-retrieve
 ## Preference for anchor-smem-in-retrieve.
 ## If can anchor to existing object directly, don't look in epmem.
 sp {thor-soar*compare*anchor-smem-in-retrieve
-    :default
-   (state <s>^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+             ^operator <op1> +
                        { <> <op1> <op2> }  +)
    (<op1> ^name anchor-smem-in-retrieve)
    (<op2> ^name << anchor-smem-object-retrieve anchor-info-existing-object anchor-epmem-retrieve >>)
@@ -29,8 +28,8 @@ sp {thor-soar*compare*anchor-smem-in-retrieve
 
 ## Preference for anchor-smem-in-retrieve search.
 sp {thor-soar*compare*anchor-smem-in-retrieve*search
-    :default
-   (state <s>^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+             ^operator <op1> +
                        { <> <op1> <op2> }  +)
    (<op1> ^name anchor-smem-in-retrieve)
    (<op2> ^name << search-smem search-closed-receptacles scan-room >>)
@@ -39,9 +38,9 @@ sp {thor-soar*compare*anchor-smem-in-retrieve*search
 }
 
 ## Apply anchor-smem-in-retrieve -> sets retrieved-object, smem-query, cue ....
-sp {apply*anchor-smem-in-retrieve*search
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*anchor-smem-in-retrieve*search
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^retrieved-object <object>)
    (<op> ^name anchor-smem-in-retrieve)
 -->

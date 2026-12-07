@@ -1,0 +1,15 @@
+## Mastermind guesser, split scoring (world conventions, external environment: ../../mmenv.py).
+## Shared Soar library (Soar/soar-library, v2.49); the path assumes this folder is Tasks/webtasks/simon-tatham/mastermind/world/<variant>.
+pushd "../../../../../../Soar/soar-library"
+source soar-library.soar
+popd
+source _firstload.soar
+source initialize-mastermind.soar
+source elaborations.soar
+source environment.soar
+source scoring.soar
+source consistency.soar
+source split.soar
+source enumerate-codes.soar
+source start-scoring.soar
+source guess.soar

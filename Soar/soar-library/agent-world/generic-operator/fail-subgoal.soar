@@ -1,0 +1,132 @@
+## fail-subgoal.soar -- agent-world: 2 elaborations, 1 proposal, 1 compare, 2 applications.
+## Failure in a means-ends (MEA) subgoal (World-Conventions L17-003, L17-004; v2.50, JL 2 Dec 2026), and in any operator
+## substate that declare-stuck found stuck (L19-007; the same path since 2 Dec 2026).
+## A task marks a dead end in an MEA substate with ^failure <its desireds> (L3-025). The failure means only that the
+## operator whose preconditions the substate was working on cannot be made applicable from here, so that operator,
+## and only that operator, is rejected in the state above. The failure is not passed further up: the state above may
+## still reach its own goal with another operator.
+##   real substate: a failed-operator record (failed-operators.soar, ^reason failure) rejects the operator, with the
+##     same retry limit and world-change rule as an output error (L10-019);
+##   look-ahead substate: the state above is marked ^failed-subgoal-operator <operator> and rejects it for as long as
+##     that state exists; when the operator is the one being evaluated (the look-ahead state's first operator) the
+##     look-ahead state is marked ^failure instead, which makes the evaluation a failure. On a random path (^random-path: a
+##     random continuation in the look-ahead state or a substate between it and this one, L4-004) the operator is not
+##     rejected: the substate's other operators are still rejected, so it reaches a dead end that iterative deepening
+##     evaluates as depth-exceeded.
+## A dead end in a look-ahead MEA substate (no operator left) is not handled here: iterative deepening's
+## initialize-failure-evaluation still makes it a failure of the operator being evaluated, which is over-general (the states
+## between may have alternatives). Treating it as a failure of the substate (JL, 2 Dec 2026) was tried and dropped: in the
+## blocks-world MEA-failure look-ahead test it took 5 to 13 times as many decisions (option 1, and option 3 with a limit of 1
+## to 10 dead ends per evaluation). In a real state a dead end is left to stuck detection (L19-007).
+## Through v2.49 two rules (pass-back-failure-mea-subgoaling, ...2) passed the failure up the chain of MEA substates as
+## a failure of every goal above it; in look-ahead that became a failure evaluation (a reject) of the operator being
+## evaluated, whatever alternatives the states in between still had.
+## A failure on the look-ahead state itself is unchanged: selection-world turns it into an evaluation
+## (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure).
+
+## ---- elaborations ----
+
+## Elaborate operator-substate failed: an operator substate whose goal has failed: an MEA substate (L17-001) marked by the task,
+## or any operator substate that declare-stuck found stuck (declare-stuck.soar, L19-007). Not a look-ahead state (its
+## superstate is the selection state): selection-world turns its ^failure into an evaluation.
+sp {agent-world*elaborate*operator-substate*failed
+   :default
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^failure <desireds>
+              ^desireds <desireds>
+              ^superstate <ss>)
+   (<ss> -^name selection
+          ^operator <super-operator>)
+-->
+   (<s> ^failed-subgoal <super-operator>)
+}
+
+## Elaborate operator-substate failed, no desireds: an operator substate without ^desireds that declare-stuck found
+## stuck (^failure stuck; v2.50, 6 Dec 2026, JL).
+sp {agent-world*elaborate*operator-substate*failed*no-desireds
+   :default
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^failure stuck
+             -^desireds
+              ^superstate <ss>)
+   (<ss> -^name selection
+          ^operator <super-operator>)
+-->
+   (<s> ^failed-subgoal <super-operator>)
+}
+
+## Reject every other operator in a failed operator substate: nothing done there can reach its goal.
+sp {agent-world*compare*operator-substate*failed*reject-others
+   :default
+   (state <s> ^failed-subgoal
+              ^operator <op> +)
+   (<op> -^name fail-subgoal)
+-->
+   (<s> ^operator <op> -)
+}
+
+## ---- operator proposal ----
+
+## Propose fail-subgoal: the MEA substate has failed. Real states only (v2.50): selection-world proposes it in look-ahead
+## (not on a random path) and applies it there (selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/fail-subgoal.soar).
+sp {agent-world*propose*fail-subgoal
+   :default
+   (state <s> ^failed-subgoal <super-operator>
+              ^real true)
+-->
+   (<s> ^operator <op> + >)
+   (<op> ^name fail-subgoal
+         ^task-operator false
+         ^failed-operator <super-operator>)
+}
+
+## ---- operator applications ----
+
+## Apply fail-subgoal, real, first time -> a new failed-operator record for the operator above (reason failure).
+## ^quiescence t: no chunk.
+sp {agent-world*apply*fail-subgoal*record
+   :default
+   (state <s> ^operator <op>
+              ^real true
+              ^quiescence t
+              ^external-top-state.failed-operators <fo>)
+   (<op> ^name fail-subgoal
+         ^failed-operator <super-operator>)
+   (<super-operator> ^name <name>)
+  -{(<s> ^superstate.failed-check <c0>)
+    (<c0> ^operator <super-operator>
+          ^match true)}
+-->
+   (log 1 (crlf) |Subgoal failed: | <name> | rejected.|)
+   (<fo> ^failed-operator <f>)
+   (<f> ^operator-name <name>
+        ^reason failure
+        ^failure-count 1
+        ^rejecting true
+        ^source-operator <super-operator>)
+}
+
+## Apply fail-subgoal, real, repeated -> the earlier record counts it and rejects again.
+sp {agent-world*apply*fail-subgoal*repeat
+   :default
+   (state <s> ^operator <op>
+              ^real true
+              ^quiescence t
+              ^superstate.failed-check <c>)
+   (<op> ^name fail-subgoal
+         ^failed-operator <super-operator>)
+   (<super-operator> ^name <name>)
+   (<c> ^operator <super-operator>
+        ^record <f>
+        ^match true)
+   (<f> ^failure-count <n>
+       -^rejecting true)
+-->
+   (log 1 (crlf) |Subgoal failed: | <name> | rejected again (| (+ <n> 1) |).|)
+   (<f> ^failure-count <n> -
+                       (+ <n> 1)
+        ^rejecting true)
+}
+

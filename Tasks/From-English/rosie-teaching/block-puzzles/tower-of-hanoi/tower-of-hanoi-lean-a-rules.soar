@@ -12,6 +12,10 @@
 ##   A-H3: "two clear green locations": two different green locations, both clear.
 ##   A-H4: Moving X onto Y: X's on relation and the matching below relation now name Y; the object X left becomes clear.
 ##   A-H5: The action has no name in the dialog; it is called move.
+##
+## Search control generated from the structure of the description (not stated in the English): up to 21 task-operator instantiations
+## can be proposed in one state (at least 20), so the rules end with replacements for four library comparison rules
+## whose matching grows with the square of the number of proposals (preferences unchanged).
 ## Matching hints for learned rules (World-Conventions L3-095, L11-009): many-valued attributes, sized from the initial world.
 production optimize-attribute location 3
 production optimize-attribute block 3
@@ -67,12 +71,12 @@ sp {tower-of-hanoi*apply*initialize-tower-of-hanoi
    (log 1 (crlf) |Initialize tower-of-hanoi.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {tower-of-hanoi*elaborate*problem-space
    (state <s> ^name tower-of-hanoi)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tower-of-hanoi ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name tower-of-hanoi ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {tower-of-hanoi*elaborate*problem-space*mea-substate
@@ -81,7 +85,7 @@ sp {tower-of-hanoi*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tower-of-hanoi ^dont-copy-object-attribute goal-met)
+   (<p> ^name tower-of-hanoi ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -90,30 +94,6 @@ sp {tower-of-hanoi*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {tower-of-hanoi*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name tower-of-hanoi ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {tower-of-hanoi*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name tower-of-hanoi ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator move (statements 4, 6).
@@ -199,4 +179,77 @@ sp {tower-of-hanoi*elaborate*goal
    (<r2> ^argument1 <l2>)
 -->
    (<task> ^goal-met true)
+}
+
+## Many proposals (generated search control): the library's four comparisons of two acceptable operators are replaced
+## by versions that first mark the operator compared, so their matching grows with the number of proposals, not its square.
+## Mark a proposed smem-query operator.
+sp {agent-world*elaborate*smem-query-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name smem-query)
+-->
+   (<s> ^smem-query-candidate <op1>)
+}
+## Prefer a marked smem-query operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*task-operator-smem-query
+   :default
+   (state <s> ^smem-query-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed non-task operator.
+sp {agent-world*elaborate*non-task-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^task-operator false)
+-->
+   (<s> ^non-task-candidate <op1>)
+}
+## Prefer a marked non-task operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*task-operator-non-task-operator
+   :default
+   (state <s> ^non-task-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed cutoff-search operator.
+sp {selection-world*elaborate*cutoff-search-candidate
+   :default
+   (state <s> ^operator <op1> +)
+   (<op1> ^name cutoff-search)
+-->
+   (<s> ^cutoff-search-candidate <op1>)
+}
+## Prefer a marked cutoff-search operator to a task operator (replaces the library rule of this name).
+sp {selection-world*compare*evaluate-operator*cutoff-search
+   :default
+   (state <s> ^cutoff-search-candidate <op1>
+              ^operator { <> <op1> <op2> } +)
+   (<op2> ^task-operator true)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+## Mark a proposed goal-completed operator in the top state.
+sp {agent-world*elaborate*goal-completed-candidate
+   :default
+   (state <s> ^superstate nil
+              ^operator <g> +)
+   (<g> ^name goal-completed)
+-->
+   (<s> ^goal-completed-candidate <g>)
+}
+## Prefer a marked goal-completed operator to a task operator (replaces the library rule of this name).
+sp {agent-world*compare*goal-completed*task-operator
+   :default
+   (state <s> ^superstate nil
+              ^goal-completed-candidate <g>
+              ^operator <o> +)
+   (<o> ^task-operator true)
+-->
+   (<s> ^operator <g> > <o>)
 }

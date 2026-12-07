@@ -1,4 +1,4 @@
-## find-object.soar -- object-world: 2 elaborations, 6 proposals, 9 compares, 5 applications.
+## find-object.soar -- object-world: 2 elaborations, 14 proposals, 9 compares, 9 applications.
 
 ## ---- elaborations ----
 
@@ -13,7 +13,7 @@ sp {object-world*elaborate*find-object*object*mea
                ^argument2 <unanchored-object>)
    (<desireds> ^desired.object { <desired-unanchored-object> <> <argument1> })  ## In the desired
    (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
-   (<unanchored-object> ^<< origin-object-handle object-handle >> <unachored-object-handle>)  ## is not anchored
+   (<unanchored-object> ^object-handle <unachored-object-handle>)  ## is not anchored
 -->
    (<operator> ^argument1 <desired-unanchored-object>)
 }
@@ -30,7 +30,7 @@ sp {object-world*elaborate*find-object*object*effect-desired
                ^argument2 <unanchored-object>)
    (<desireds> ^desired.object { <desired-unanchored-object> <> <argument1> })  ## In the desired
    (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
-   (<unanchored-object> ^<< origin-object-handle object-handle >> <unachored-object-handle>)  ## is not anchored
+   (<unanchored-object> ^object-handle <unachored-object-handle>)  ## is not anchored
 -->
    (<operator> ^argument1 <desired-unanchored-object>)
 }
@@ -43,10 +43,8 @@ sp {object-world*propose*find-object*object-handle*unknown*mea
    (state <s>
               ^desireds <desireds>)
   -{(<s> ^world.objects.object <object>)
-    (<object> ^object-handle <anchored-object-handle>
-             -^origin-object-handle <anchored-object-handle>)}
-  -(<s> ^world.objects.object.origin-object-handle <anchored-object-handle>)
-  -(<s> ^world.future-event.argument1.<< origin-object-handle object-handle >> <anchored-object-handle>)
+    (<object> ^object-handle <anchored-object-handle>)}
+  -(<s> ^world.future-event.argument1.object-handle <anchored-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-anchored-object>)  ## In the desired
@@ -60,65 +58,6 @@ sp {object-world*propose*find-object*object-handle*unknown*mea
                ^argument-count 1
                ^desireds <desireds2>
                ^mode a)
-   (<desireds2> ^desired.info.unanchored-object <desired-anchored-object>     # object that isn't anchored in world-context
-                ^desired-count 1)
-}
-
-## Propose find-object.
-sp {object-world*propose*find-object*object-handle*unknown*mea*origin*anchored
-   :default
-   (state <s>
-              ^desireds <desireds>
-              ^world <world>)
-   (<world> ^anchored-world true
-            ^objects.object <object>
-           -^future-event.argument1.<< origin-object-handle object-handle >> <anchored-object-handle>)
-   (<object> -^object-handle <anchored-object-handle>
-              ^origin-object-handle <anchored-object-handle>)
-   (<desireds> ^desired <desired>
-               ^unachieved <desired>)
-   (<desired> ^object <desired-anchored-object>)  ## In the desired
-   (<desired-anchored-object> ^object-handle <anchored-object-handle>
-                             -^failed-grounding true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name find-object
-               ^super-desired <desired>
-               ^argument1 <desired-anchored-object> # world object
-               ^argument-count 1
-               ^desireds <desireds2>)
-   (<desireds2> ^desired.info <info>
-                ^desired-count 1)
-   (<info> ^unanchored-object <desired-anchored-object>
-           ^anchored-object <object>)# object that isn't anchored in world-context
-}
-
-## Propose find-object.
-sp {object-world*propose*find-object*object-handle*unknown*mea*origin
-   :default
-   (state <s>
-              ^desireds <desireds>
-              ^world <world>)
-   (<world> -^anchored-world true
-             ^objects.object <object>)
-   (<object> -^object-handle <anchored-object-handle>
-              ^origin-object-handle <anchored-object-handle>)
-   (<desireds> ^desired <desired>
-               ^unachieved <desired>)
-   (<desired> ^object <desired-anchored-object>)  ## In the desired
-   (<desired-anchored-object> ^object-handle <anchored-object-handle>
-                             -^failed-grounding true)
-  -{(<s> ^world <world2>)
-    (<world2> ^anchored-world true
-              ^objects.object.origin-object-handle <anchored-object-handle>)} # should not be used if the one above can be.
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name find-object
-               ^super-desired <desired>
-               ^argument1 <desired-anchored-object> # world object
-               ^argument-count 1
-               ^desireds <desireds2>
-               ^mode b)
    (<desireds2> ^desired.info.unanchored-object <desired-anchored-object>     # object that isn't anchored in world-context
                 ^desired-count 1)
 }
@@ -161,7 +100,7 @@ sp {object-world*propose*find-object*object*mea
    (<desired> ^object <desired-unanchored-object>)  ## In the desired
    (<desired-unanchored-object> ^object-handle <unanchored-object-handle>
                                -^failed-grounding true)
-   (<unanchored-object> ^<< origin-object-handle object-handle >> <unanchored-object-handle>  ## is not anchored
+   (<unanchored-object> ^object-handle <unanchored-object-handle>  ## is not anchored
                         ^anchored false)
 -->
    (<s> ^operator <operator> +)
@@ -187,7 +126,7 @@ sp {object-world*propose*find-object*holding*mea
    (<desired> ^holding-object <desired-unanchored-object>)  ## In the desired
    (<desired-unanchored-object> ^object-handle <unachored-object-handle>
                                -^failed-grounding true)
-   (<unanchored-object> ^<< origin-object-handle object-handle discarded >> <unachored-object-handle>  ## is not anchored
+   (<unanchored-object> ^<< object-handle discarded >> <unachored-object-handle>  ## is not anchored
                         ^anchored false)
 -->
    (<s> ^operator <operator> +)
@@ -306,7 +245,7 @@ sp {object-world*compare*find-object*worse*operator-doesnt-need
                 ^anchored true)
    (<op2> ^name find-object
           ^argument1 <argument1x>)
-   (<argument1x> ^<< object-handle origin-object-handle >> <object-handle>)
+   (<argument1x> ^object-handle <object-handle>)
 -->
    (<s> ^operator <op1> > <op2>)
 }
@@ -315,7 +254,7 @@ sp {object-world*compare*find-object*worse*operator-doesnt-need
 sp {object-world*compare*reject*find-object*future-event
    :default
    (state <s> ^operator <op1> +
-              ^world.future-event.argument1.<< origin-object-handle object-handle >> <object-handle>)
+              ^world.future-event.argument1.object-handle <object-handle>)
    (<op1> ^name find-object
           ^argument1.object-handle <object-handle>)
 -->
@@ -460,6 +399,400 @@ sp {object-world*apply*find-object*object-found*super-desireds*object*argument1
    (log 1 (crlf) |Apply find-object super object: | <new-object-handle> | anchors and replaces | <unanchored-object-handle>)
    (<argument1> ^object-handle <unanchored-object-handle> -
                                     <new-object-handle>
+                ^anchored false -
+                          true)
+}
+
+## ---- moved from thor-soar (1 Dec 2026): proposals for relation arguments, unknown locations and completed-task objects; applications for holding-object, relations, effect-desireds and completed-task ----
+
+## Propose find-object.
+## More generally defined in agent-world
+sp {object-world*propose*find-object*object-handle*unknown*in*mea-not-anchored
+   :default
+   (state <s>
+            # -^external-top-state.scene.objects.object.object-handle <anchored-object-handle>
+             -^world.objects.object.object-handle <anchored-object-handle>
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument1 <desired-anchored-object>
+             -^failed-grounding true)  ## In the desired
+   (<desired-anchored-object> ^object-handle <anchored-object-handle>
+                             -^anchored true)
+  -{(<desireds> ^desired <desiredx>
+                ^unachieved <desiredx>)
+    (<desiredx> ^object <desired-anchored-objectx>)
+    (<desired-anchored-objectx> ^object-handle <anchored-object-handle>)}
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-anchored-object> # world object
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <desired-anchored-object>     # object that isn't anchored in world-context  - was info.anchored  why???
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object*object-handle*unknown*in*mea-anchored
+   :default
+   (state <s>
+            # -^external-top-state.scene.objects.object.object-handle <anchored-object-handle>
+             -^world.objects.object.object-handle <anchored-object-handle>
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument1 <desired-anchored-object>
+             -^failed-grounding true)  ## In the desired
+   (<desired-anchored-object> ^object-handle <anchored-object-handle>
+                              ^anchored true)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-anchored-object> # world object
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <desired-anchored-object>     # object that isn't anchored in world-context  - was info.anchored  why???
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object*object-handle*unknown*in2*mea
+   :default
+   (state <s>
+            # -^external-top-state.scene.objects.object.object-handle <anchored-object-handle>
+             -^world.objects.object.object-handle <anchored-object-handle>
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument2 <desired-anchored-object>)  ## In the desired
+   (<desired-anchored-object> ^object-handle <anchored-object-handle>)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +, <)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-anchored-object> # world object
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.anchored-object <desired-anchored-object>     # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object-handle*in*argument1*mea
+   :default
+   (state <s>
+              ^world.objects.object <unanchored-object>
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument1 <desired-unanchored-object>)  ## In the desired
+   (<desired-unanchored-object> ^object-handle <unachored-object-handle>
+                               -^failed-grounding true)
+   (<unanchored-object> ^object-handle <unachored-object-handle>  ## is not anchored
+                        ^anchored false)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-unanchored-object>           # desired unanchored object
+               ^argument2 <unanchored-object>            # world unanchored object
+               ^argument-count 2
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <unanchored-object>    # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object-handle*in*argument2*mea
+   :default
+   (state <s>
+              ^world.objects.object <unanchored-object>
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument2 <desired-unanchored-object>
+             -^failed-grounding true)  ## In the desired
+  -{(<s> ^problem-space.grounding-relation <grounding-relation2>)
+    (<desireds> ^desired.<grounding-relation2>.argument1 <desired-unanchored-object>)} # Avoid duplicate proposals
+   (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
+   (<unanchored-object> ^object-handle <unachored-object-handle>  ## is not anchored
+                        ^anchored false)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-unanchored-object>           # desired unanchored object
+               ^argument2 <unanchored-object>            # world unanchored object
+               ^argument-count 2
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <unanchored-object>    # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object-handle*in*argument1*world-in
+   :default
+   (state <s>
+              ^world <world>
+              ^desireds <desireds>)
+   (<world> ^anchored-world false
+            ^objects.object <unanchored-object>
+            ^<world-relation-name> <in>)
+   (<s> ^problem-space.grounding-relation <world-relation-name>)   # v2.50 (4 Dec 2026, JL): any declared relation, was ^in (L7-032)
+   (<in> ^argument1 <unanchored-object>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument1 <desired-unanchored-object>
+             -^failed-grounding true)  ## In the desired
+   (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
+   (<unanchored-object> ^object-handle <unachored-object-handle>  ## is not anchored
+                        ^anchored false)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-unanchored-object>           # desired unanchored object
+               ^argument2 <unanchored-object>            # world unanchored object
+               ^argument-count 2
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <unanchored-object>    # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object-handle*in*argument2*world-in
+   :default
+   (state <s>
+              ^world <world>
+              ^desireds <desireds>)
+   (<world> ^anchored-world false
+            ^objects.object <unanchored-object>
+            ^<world-relation-name> <in>)
+   (<s> ^problem-space.grounding-relation <world-relation-name>)   # v2.50 (4 Dec 2026, JL): any declared relation, was ^in (L7-032)
+   (<in> ^argument1 <unanchored-object>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<grounding-relation>.argument2 <desired-unanchored-object>
+             -^failed-grounding true)  ## In the desired
+  -{(<s> ^problem-space.grounding-relation <grounding-relation2>)
+    (<desireds> ^desired.<grounding-relation2>.argument1 <desired-unanchored-object>)}  ## In the desired
+   (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
+   (<unanchored-object> ^object-handle <unachored-object-handle>  ## is not anchored
+                        ^anchored false)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-unanchored-object>           # desired unanchored object
+               ^argument2 <unanchored-object>            # world unanchored object
+               ^argument-count 2
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <unanchored-object>    # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object*object-handle*known*location*unknown
+   :default
+   (state <s>
+              ^world <world>
+              ^desireds <desireds>)
+   (<world>  ^objects.object <object>
+             ^anchored-world true)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<object> ^object-handle <anchored-object-handle>
+            -^anchored true
+            -^x)
+   (<desired> ^<< holding-object object >> <desired-anchored-object>
+             -^failed-grounding true)  ## In the desired
+   (<desired-anchored-object> ^object-handle <anchored-object-handle>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-anchored-object> # world object
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <desired-anchored-object>
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object*task*object*unknown*mea
+   :default
+   (state <s>
+            # -^external-top-state.scene.objects.object.object-handle <anchored-object-handle>
+              -^world.objects.object.object-handle <anchored-object-handle>
+               ^desireds <desireds>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^completed-task.<argument-num> <argument>)
+   (<argument> ^instance-of << object-argument location-argument >>
+               ^object <desired-anchored-object>)
+   (<desired-anchored-object> ^object-handle <anchored-object-handle>)
+-->
+   (<s> ^operator <operator> +, <)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-anchored-object> # world object
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.anchored-object <desired-anchored-object>     # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Propose find-object.
+sp {object-world*propose*find-object*task*object*mea
+   :default
+   (state <s>
+              ^world <world>
+              ^desireds <desireds>)
+   (<world> ^objects.object <unanchored-object>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^completed-task.<argument-name> <argument>)
+   (<argument> ^instance-of << object-argument location-argument >>
+               ^object <desired-unanchored-object>)
+   (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
+   (<unanchored-object> ^<< object-handle discarded >> <unachored-object-handle>  ## is not anchored
+                        ^anchored false)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name find-object
+               ^super-desired <desired>
+               ^argument1 <desired-unanchored-object>           # desired unanchored object
+               ^argument2 <unanchored-object>            # world unanchored object
+               ^argument-count 2
+               ^desireds <desireds2>)
+   (<desireds2> ^desired.info.unanchored-object <unanchored-object>    # object that isn't anchored in world-context
+                ^desired-count 1)
+}
+
+## Apply find-object -> sets info, object-handle, anchored.
+## Apply
+sp {object-world*apply*find-object*object-found*super-desireds*holding-object
+   :default
+   (state <s>
+              ^operator <operator>
+              # ^quiescence t
+              ^super-desireds.desired.holding-object <desired-object>
+              ^world <world>)
+   (<desired-object> ^object-handle { <> <new-object-handle> <unanchored-object-handle> })
+   (<world> ^info <info>
+            ^objects <objects>)
+   (<objects> ^object <unanchored-object>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <anchored-object>)
+   (<anchored-object> ^object-handle $ <new-object-handle>
+                      ^anchored true)
+   (<operator> ^name find-object
+               ^pre-conditions-satisfied true
+               ^argument2 <unanchored-object>)
+   (<unanchored-object> ^object-handle $ <unanchored-object-handle>)
+-->
+   (<world> ^info <info> -)
+   (log 1 (crlf) |Apply find-object super holding: | <new-object-handle> | anchors and replaces | <unanchored-object-handle>)
+   (<desired-object> ^object-handle <unanchored-object-handle> -
+                                    <new-object-handle>
+                     ^anchored false -
+                               true)
+}
+
+## Apply find-object -> sets info, object-handle, anchored.
+sp {object-world*apply*find-object*object-found*super-desireds*on
+   :default
+   (state <s>
+              ^operator <operator>
+              # ^quiescence t
+              ^super-desireds <super-desired>
+              ^world <world>)
+   (<world> ^info <info>
+            ^objects <objects>)
+   (<super-desired> ^desired.<grounding-relation>.<< argument1 argument2 >> <argument1>)
+   (<argument1> ^object-handle { <> <new-object-handle> <unanchored-object-handle> })
+   (<objects> ^object <unanchored-object>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <anchored-object>)
+   (<anchored-object> ^object-handle $ <new-object-handle>
+                      ^anchored true)
+   (<operator> ^name find-object
+               ^pre-conditions-satisfied true
+               ^argument2 <unanchored-object>)
+   (<unanchored-object> ^object-handle $ <unanchored-object-handle>)
+   (<s> ^problem-space.grounding-relation <grounding-relation>)
+-->
+   (<world> ^info <info> -)
+   (log 1 (crlf) |Apply find-object super on/in: | <new-object-handle> | anchors and replaces | <unanchored-object-handle>)
+   (<argument1> ^object-handle <unanchored-object-handle> -
+                               <new-object-handle>
+                ^anchored false -
+                          true)
+}
+
+## Apply find-object -> sets object-handle.
+sp {object-world*apply*find-object*object-found*effect-desireds*object
+   :default
+   (state <s>
+              ^operator <operator>
+              ^world <world>
+              ^effect-desireds.desired.object <effect-desired-object>)
+   (<world> ^info <info>
+            ^objects <objects>)
+   (<objects> ^object <unanchored-object>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <anchored-object>)
+   (<anchored-object> ^object-handle $ <new-object-handle>
+                      ^anchored true)
+   (<operator> ^name find-object
+               ^pre-conditions-satisfied true
+               ^argument2 <unanchored-object>)
+   (<effect-desired-object> ^object-handle { <> <new-object-handle> <unanchored-object-handle> })
+   (<unanchored-object> ^object-handle $ <unanchored-object-handle>)
+-->
+   (log 1 (crlf) |Apply find-object effect-desired: | <new-object-handle> | anchors and replaces | <unanchored-object-handle>)
+   (<effect-desired-object> ^object-handle <unanchored-object-handle> -
+                                           <new-object-handle>)
+}
+
+## Apply find-object -> sets info, object-handle, anchored.
+sp {object-world*apply*find-object*object-found*super-desireds*completed-task
+   :default
+   (state <s>
+              ^operator <operator>
+              # ^quiescence t
+              ^super-desireds <super-desired>
+              ^world <world>)
+   (<world> ^info <info>
+            ^objects <objects>)
+   (<super-desired> ^desired.completed-task.<argument-name> <argument>)
+   (<argument> ^instance-of << object-argument location-argument >>
+               ^object <argument-object>)
+   (<argument-object> ^object-handle { <> <new-object-handle> <unanchored-object-handle> })
+   (<objects> ^object <unanchored-object>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <anchored-object>)
+   (<anchored-object> ^object-handle $ <new-object-handle>
+                      ^anchored true)
+   (<operator> ^name find-object
+               ^pre-conditions-satisfied true
+               ^argument2 <unanchored-object>)
+   (<unanchored-object> ^object-handle $ <unanchored-object-handle>)
+-->
+   (<world> ^info <info> -)
+   (log 1 (crlf) |Apply find-object super on/in: | <new-object-handle> | anchors and replaces | <unanchored-object-handle>)
+   (<argument-object> ^object-handle <unanchored-object-handle> -
+                                     <new-object-handle>
                 ^anchored false -
                           true)
 }

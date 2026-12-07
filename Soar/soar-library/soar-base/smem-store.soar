@@ -1,0 +1,231 @@
+## smem-store.soar -- soar-base: 9 elaborations, 1 proposal, 4 applications. The general-purpose smem-store operator: storage of a structure in semantic memory (^smem-store structure on any state).
+## From THOR-Soar/agent/smem (Rosie's smem operators), moved into the library 1 Dec 2026; rules renamed from anystate* to soar-base*.
+
+############################################################################
+# OPERATOR: smem-store
+#   A general purpose smem operator for storing one or more identifiers into semantic memory
+#  
+# Usage: Elaborate the following structure on any state
+# (<s> ^smem-store <store>)
+# (<store> ^store <id>                 | The identifier to store in smem
+#                                      |   Required
+#          ^recursive << true false >> | If true, will store all substructure as well
+#                                      |   Default = false
+#          ^max-depth <int>            | If given, limits the maximum store recursive store depth
+#                                      |   1: store child ids, 2: store grandchild ids, etc.
+#                                      |   Default = 0 (only store root)
+#          ^ignore-attr <str>*         | If given, will not recurse through attributes of the given name
+#          ^store-new << true false >> | If true, will force the given id to be stored as a new LTI
+#                                      |   Default = false
+# )
+#
+#####
+# 
+# Creating this structure will cause the agent to 
+#   propose an operator with the name smem-store
+#   which will perform the command to store all the ids
+# (It will take 2 decision cycles to complete the command)
+#
+# (<store> ^result success)
+#
+# It will also clean up the command from smem when finished
+#
+#####
+
+# Propose smem-store on any state with a ^smem-store structure (without a result)
+sp {soar-base*propose*smem-store
+   :default
+   (state <s> ^smem-store <store-info>)
+   (<store-info> ^store <id>
+                -^result)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name smem-store
+               ^root-id <id>
+               ^store-info <store-info>)
+}
+
+
+###### Elaborate Operator: ^recursive <bool> flag
+
+# Copy flag given on smem-store info
+sp {soar-base*elaborate*smem-store*recursive*copy*flag
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^store-info.recursive <flag>)
+-->
+   (<operator> ^recursive <flag>)
+}
+
+# If not given, elaborate the default = false
+sp {soar-base*elaborate*smem-store*recursive*default
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^store-info <store-info>)
+   (<store-info> -^recursive <flag>)
+-->
+   (<operator> ^recursive false)
+}
+
+
+###### Elaborate Operator: ^max-depth <int> flag
+
+# Copy flag given on smem-store info
+sp {soar-base*elaborate*smem-store*max-depth*copy*flag
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^store-info.max-depth <depth>)
+-->
+   (<operator> ^max-depth <depth>)
+}
+
+# If not given, elaborate the default = nil
+sp {soar-base*elaborate*smem-store*max-depth*default
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^store-info <store-info>)
+   (<store-info> -^max-depth <depth>)
+-->
+   (<operator> ^max-depth nil)
+}
+
+
+###### Elaborate Operator: ^store-new <bool> flag
+
+# Copy flag given on smem-store info
+sp {soar-base*elaborate*smem-store*store-new*copy*flag
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^store-info.store-new <flag>)
+-->
+   (<operator> ^store-new <flag>)
+}
+
+# If not given, elaborate the default = nil
+sp {soar-base*elaborate*smem-store*store-new*default
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^store-info <store-info>)
+   (<store-info> -^store-new <flag>)
+-->
+   (<operator> ^store-new false)
+}
+
+
+###### Elaborate Operator: ^to-store.<depth> <id>
+# Create a map 'to-store' of (<to-store> ^<depth> <id>)
+
+# Create the to-store map and add the root id at depth 0
+sp {soar-base*elaborate*smem-store*to-store*root-id*depth*0
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^root-id <id>)
+-->
+   (<operator> ^to-store <to-store>)
+   (<to-store> ^0 <id>)
+}
+
+# Recursively elaborate child ids onto the to-store map, with their depth
+sp {soar-base*elaborate*smem-store*to-store*max-depth*nil
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^recursive true
+               ^max-depth nil
+               ^to-store <to-store>)
+   (<to-store> ^<depth> <id>)
+   (<id> ^<attr> <child>)
+
+   # Check if child has substructure (is identifier)
+   (<child> ^<any> <value>) 
+
+   # Check if not already present to avoid cycles
+  -{(<to-store> ^{ <child-depth> <= <depth>} <child>)}
+-->
+   (<to-store> ^(+ <depth> 1) <child>)
+}
+
+# If max-depth is given,
+#   recursively elaborate child ids onto the to-store map, with their depth
+#   stopping at the given limit
+sp {soar-base*elaborate*smem-store*to-store*max-depth*limit
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> ^name smem-store
+               ^recursive true
+               ^max-depth { <max-depth> <> nil }
+               ^to-store <to-store>)
+   (<to-store> ^{ <depth> < <max-depth> } <id>)
+   (<id> ^<attr> <child>)
+
+   # Check if child has substructure (is identifier)
+   (<child> ^<any> <value>) # Check if child has substructure (is identifier)
+
+   # Check if not already present to avoid cycles
+  -{(<to-store> ^{ <child-depth> <= <depth>} <child>)}
+-->
+   (<to-store> ^(+ <depth> 1) <child>)
+}
+
+########################### APPLY #######################
+
+# Apply: put the ids to store on the smem command link
+sp {soar-base*apply*smem-store*create*store*command
+   :default
+   (state <s> ^operator <operator>
+              ^smem.command <smem-command>)
+   (<operator> ^name smem-store
+               ^store-new false
+               ^to-store.<depth> <id>)
+-->
+   (<smem-command> ^store <id>)
+}
+
+# Apply: put the ids to store on the smem command link
+#    (using store-new)
+sp {soar-base*apply*smem-store*create*store*command*store-new
+   :default
+   (state <s> ^operator <operator>
+              ^smem.command <smem-command>)
+   (<operator> ^name smem-store
+               ^store-new true
+               ^to-store.<depth> <id>)
+-->
+   (<smem-command> ^store-new <id>)
+}
+
+# Apply: When the store is finished, create ^result success
+sp {soar-base*apply*smem-store*create*result*success
+   :default
+   (state <s> ^smem-store <store-info>
+              ^operator <operator>
+              ^smem <smem>)
+   (<operator> ^name smem-store
+               ^root-id <id>
+               ^store-info <store-info>)
+   (<smem> ^result.success <id>)
+-->
+   (<store-info> ^result success)
+}
+
+# Apply: When the store is finished, clean up the smem command link
+sp {soar-base*apply*smem-store*clean*smem*command*link
+   :default
+   (state <s> ^operator <operator>
+              ^smem <smem>)
+   (<operator> ^name smem-store
+               ^to-store.<depth> <id>)
+   (<smem> ^command <smem-command>
+           ^result.success <id>)
+   (<smem-command> ^{ <command> << store store-new >> } <id>)
+-->
+   (<smem-command> ^<command> <id> -)
+}
+

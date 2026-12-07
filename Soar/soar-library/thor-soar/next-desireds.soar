@@ -4,8 +4,8 @@
 
 ## Preference for next-desireds.
 sp {thor-soar*compare*next-desireds
-    :default
-   (state <s> ^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name next-desireds)
    (<op2> ^name create-object-state-desired)

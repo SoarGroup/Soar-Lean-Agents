@@ -319,12 +319,15 @@ def legal_moves(t, st):
             if legal(t, st, op, list(args)) is not None: out.append((op['name'], list(args)))
     return out
 
+def has_opponent(t): return any(o.get('player') == 'opponent' for o in t['ops'])
+
 def initial(t, world_text):
     wobjs, wrels = parse_world(world_text)
     hmap = {o['id']: t['handle'](o) for o in wobjs}
     objs = [{'handle': t['handle'](o), 'type': next((vstr(v) for k, v in o['attrs'] if k == 'category'), 'object'),
              'props': [(k, v) for k, v in o['attrs'] if k != 'category']} for o in wobjs]
-    objs += [{'handle': 'task', 'type': 'task', 'props': []}]
+    # an opponent (30 Nov 2026): the task object counts the opponent's moves applied to the world (Sem.lean Task.initial)
+    objs += [{'handle': 'task', 'type': 'task', 'props': [('opponent-moves-applied', num(0))] if has_opponent(t) else []}]
     hs = [o['handle'] for o in objs]
     dups = sorted(set(h for h in hs if hs.count(h) > 1))
     if dups: raise SystemExit(f'worldspec_py: objects share a handle: {dups} (rename them in the world file)')
@@ -412,7 +415,13 @@ def to_json(t, st):
         **({'termination': {'name': t['termination']['name'], 'cond': t['termination']['cond'],
                             'stmts': t['termination'].get('stmts', [])}} if t.get('termination') else {}),
         **({'repeatCount': t['repeatCount']} if t.get('repeatCount') is not None else {}),
-        **({'slotOrder': False} if t.get('slot_order') is False else {})}
+        **({'slotOrder': False} if t.get('slot_order') is False else {}),
+        # reinforcement learning (30 Nov 2026): rewards while a condition holds, and RL over the task operators
+        **({'rewards': [{'name': r['name'], 'cond': r['cond'], 'value': r['value'], 'stmts': r.get('stmts', [])} for r in t['rewards']]} if t.get('rewards') else {}),
+        **({'rl': True} if t.get('rl') else {}),
+        # choice without look-ahead and operator priority (30 Nov 2026)
+        **({'indifferent': True} if t.get('indifferent') else {}),
+        **({'priority': [list(g) for g in t['priority']]} if t.get('priority') else {})}
 
 def compare_json(a, b):
     """Compare a rosiegen json export with ours (key order and number formatting aside)."""
@@ -480,7 +489,8 @@ def to_lean(t):
                    f'      effects := [' + ', '.join(l_eff(e) for e in o['effects']) + ']\n'
                    f'      report := [' + ', '.join(l_say(p) for p in o['report']) + ']' +
                    (f'\n      stepCost := some {l_rhs(o["stepCost"])}' if o.get('stepCost') is not None else '') +
-                   ('\n      monotonic := true' if o.get('monotonic') else '') + ' }')
+                   ('\n      monotonic := true' if o.get('monotonic') else '') +
+                   (f'\n      player := {ls(o["player"])}' if o.get('player', 'agent') != 'agent' else '') + ' }')
     L.append('  ops := [\n    ' + ',\n    '.join(ops) + ']')
     L.append('  goal := ' + l_cond(t['goal']))
     L.append(f'  goalStmts := {l_nats(t["goalStmts"])}')
@@ -517,6 +527,12 @@ def to_lean(t):
     if t.get('repeatCount') is not None: L.append(f'  repeatCount := some {t["repeatCount"]}')
     # Generated slot order (World-Conventions L21-001) turned off for this description, to compare runs without it.
     if t.get('slot_order') is False: L.append('  slotOrder := false')
+    if t.get('rewards'):
+        L.append('  rewards := [\n    ' + ',\n    '.join(
+            f'{{ name := {ls(r["name"])}, stmts := {l_nats(r.get("stmts", []))}, value := {r["value"]},\n      cond := {l_cond(r["cond"], "      ")} }}' for r in t['rewards']) + ']')
+    if t.get('rl'): L.append('  rl := true')
+    if t.get('indifferent'): L.append('  indifferent := true')
+    if t.get('priority'): L.append('  priority := [' + ', '.join('[' + ', '.join(ls(x) for x in g) + ']' for g in t['priority']) + ']')
     L += ['', 'end WorldSpec.Tasks', '']
     return '\n'.join(L)
 

@@ -1,0 +1,91 @@
+## guess <candidate>: send a candidate code to the environment as (<output-link> ^guess <g>) (<g> ^peg1 .. ^peg4)
+## (Soar-Conventions L2-014, L3-090), once every guess sent has been scored. The application writes the command
+## itself (not through a generic copy of ^actions, L3-028): the proposal retracts in the same cycle.
+
+# The opening guess is red red orange orange (Knuth's 1122; assumption A-MM3).
+sp {mastermind*propose*guess*opening
+   (state <s> ^name mastermind
+              ^codes enumerated
+              ^game-over false
+              ^guesses-sent 0
+              ^guesses-reported 0
+              ^candidate <x>)
+   (<x> ^code red-red-orange-orange)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name guess
+        ^candidate <x>)
+}
+
+# The second guess: any candidate consistent with the first record, indifferent among themselves (not scored:
+# after the opening up to 256 candidates remain, and scoring them takes minutes; assumption A-MM5).
+sp {mastermind*propose*guess*second
+   (state <s> ^name mastermind
+              ^game-over false
+              ^guesses-sent 1
+              ^guesses-reported 1
+              ^consistent <x>)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name guess
+        ^candidate <x>)
+}
+
+# Later guesses: any candidate consistent with every record, indifferent among themselves.
+sp {mastermind*propose*guess*consistent
+   (state <s> ^name mastermind
+              ^game-over false
+              ^guesses-sent <n>
+              ^guesses-reported { <n> > 1 }
+              ^parts-round <n>
+              ^consistent <x>)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name guess
+        ^candidate <x>)
+}
+
+# Search control: a top candidate (most parts) is best.
+sp {mastermind*select*guess*top-candidate
+   (state <s> ^name mastermind
+              ^operator <o> +
+              ^top-candidate <x>)
+   (<o> ^name guess
+        ^candidate <x>)
+-->
+   (<s> ^operator <o> >)
+}
+
+# Write the command to the output-link.
+sp {mastermind*apply*guess*output
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^io.output-link <ol>)
+   (<o> ^name guess
+        ^candidate <x>)
+   (<x> ^peg1 <c1> ^peg2 <c2> ^peg3 <c3> ^peg4 <c4>)
+-->
+   (<ol> ^guess <g>)
+   (<g> ^peg1 <c1> ^peg2 <c2> ^peg3 <c3> ^peg4 <c4>)
+}
+
+# Count the guess as sent.
+sp {mastermind*apply*guess*count
+   (state <s> ^name mastermind
+              ^operator.name guess
+              ^guesses-sent <n>)
+-->
+   (<s> ^guesses-sent <n> -
+        ^guesses-sent (+ <n> 1))
+}
+
+# Monitoring: print the guess and, when it was scored, its number of parts.
+sp {mastermind*monitor*guess
+   (state <s> ^name mastermind
+              ^operator <o>
+              ^guesses-sent <n>)
+   (<o> ^name guess
+        ^candidate.code <code>)
+-->
+   (write (crlf) |Guess | (+ <n> 1) |: | <code>)
+}

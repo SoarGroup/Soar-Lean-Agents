@@ -2,9 +2,9 @@
 
 ## Elaborate state scene not-filled-object-liquid -> sets liquid-contents.
 ## Useful for having a default value for liquid contents
-sp {elaborations*elaborate*state*scene*not-filled-object-liquid
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*scene*not-filled-object-liquid
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^scene <scene>)
    (<scene> ^objects.object <object-int>)
    (<object-int> ^derived-from-input.fill-amount empty)
@@ -13,9 +13,9 @@ sp {elaborations*elaborate*state*scene*not-filled-object-liquid
 }
 
 ## Elaborate state scene not-filled-object-liquid no-fill-amount -> sets liquid-contents.
-sp {elaborations*elaborate*state*scene*not-filled-object-liquid*no-fill-amount
-    :default
-   (state <s> ^top-state <s>
+sp {thor-soar*elaborate*state*scene*not-filled-object-liquid*no-fill-amount
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
               ^scene <scene>)
    (<scene> ^objects.object <object-int>)
    (<object-int> ^fillable true

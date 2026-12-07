@@ -1,8 +1,7 @@
 ## turn-360.soar -- thor-soar: 1 proposal.
 
 ## Propose turn-360.
-sp {scan-room*propose*turn-360
-    :default
+sp {thor-soar*propose*scan-room*turn-360
    (state <s> ^name scan-room
               ^scan-record.scanned-360 false)
 -->

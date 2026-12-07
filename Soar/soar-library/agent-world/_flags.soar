@@ -1,4 +1,4 @@
-## _flags.soar -- agent-world: 11 elaborations.
+## _flags.soar -- agent-world: 13 elaborations.
 
 ## Elaborate top-state flags -> sets flags.
 sp {agent-world*elaborate*top-state*flags
@@ -27,6 +27,31 @@ sp {agent-world*elaborate*flags*default*rl
              -^flag-override.rl <any>)
 -->
    (<f> ^rl false)
+}
+
+## Elaborate flags default gps-desired-ordering -> sets gps-desired-ordering.
+## true: task operators are ranked by the ^selection-value of the desired they achieve (their ^super-desired), from the
+## task's ^constants.desired-orderings (similar to the table of connections in GPS). false: no ranking; more look-ahead.
+sp {agent-world*elaborate*flags*default*gps-desired-ordering
+   :default
+   (state <s> ^superstate nil
+              ^flags <f>
+             -^flag-override.gps-desired-ordering <any>)
+-->
+   (<f> ^gps-desired-ordering true)
+}
+
+## Elaborate flags default desired-preferences -> sets desired-preferences.
+## true: the markers on an operator's ^desireds (preferred-desired, super-preferred-desired, avoid-desired,
+## preferred-indifferent, failed-grounding-desired) give preferences among the operators that achieve those desireds
+## (the ratings of an operator's preconditions in its proposal). false: the markers are ignored; more look-ahead.
+sp {agent-world*elaborate*flags*default*desired-preferences
+   :default
+   (state <s> ^superstate nil
+              ^flags <f>
+             -^flag-override.desired-preferences <any>)
+-->
+   (<f> ^desired-preferences true)
 }
 
 ## Elaborate flags default cost-metric -> sets cost-metric.
@@ -92,24 +117,36 @@ sp {agent-world*elaborate*flags*default*heuristic-weight
    (<f> ^heuristic-weight 1)
 }
 
-## Elaborate flags default smem-store -> sets smem-store.
-## true: store class structures in smem when a desired is achieved.
-sp {agent-world*elaborate*flags*default*smem-store
+## Elaborate flags default output-error -> sets output-error (L10-019).
+## reject: an external action that reports an error is recorded and rejected until the world changes. interrupt: recorded,
+## then the run is interrupted (debugging). fail: recorded, then the task fails at once.
+sp {agent-world*elaborate*flags*default*output-error
    :default
    (state <s> ^superstate nil
               ^flags <f>
-             -^flag-override.smem-store <any>)
+             -^flag-override.output-error <any>)
 -->
-   (<f> ^smem-store false)
+   (<f> ^output-error reject)
 }
 
-## Elaborate flags default explore -> sets explore.
-## true: explore the room for objects.
-sp {agent-world*elaborate*flags*default*explore
+## Elaborate flags default failed-operator-retries -> sets failed-operator-retries (L10-019).
+## How often a failed operator may be tried again after the world has changed; one more failure makes its rejection permanent.
+sp {agent-world*elaborate*flags*default*failed-operator-retries
    :default
    (state <s> ^superstate nil
               ^flags <f>
-             -^flag-override.explore <any>)
+             -^flag-override.failed-operator-retries <any>)
 -->
-   (<f> ^explore false)
+   (<f> ^failed-operator-retries 2)
+}
+
+## Elaborate flags default stuck-wait-limit -> sets stuck-wait-limit (L19-007).
+## The number of consecutive wait decisions after which a real state with no operator is declared stuck.
+sp {agent-world*elaborate*flags*default*stuck-wait-limit
+   :default
+   (state <s> ^superstate nil
+              ^flags <f>
+             -^flag-override.stuck-wait-limit <any>)
+-->
+   (<f> ^stuck-wait-limit 10)
 }

@@ -1,0 +1,277 @@
+## failed-operators.soar -- agent-world: 16 rules (11 elaborations, 1 compare, 4 applications).
+## Output errors and failed operators (World-Conventions L10-019, L10-020; v2.50, JL 1 Dec 2026).
+## The top state holds (<top> ^failed-operators.failed-operator <f>), one record for each operator that failed:
+##   ^operator-name, ^argument1 to ^argument3 (object handles, or the values), ^reason output-error | failure,
+##   ^failure-count, ^rejecting true while the record rejects, ^permanent true once the retry limit is passed,
+##   ^error-info for an output error.
+## While a record has ^rejecting true, a proposed operator with the same name and the same arguments is rejected, in
+## every state (real and look-ahead). When the world changes (an external command reports a done status, or, with no
+## external environment, a task operator is applied in a real state) the records stop rejecting, so the operator may be tried again; a record whose operator has failed more often than
+## ^flags.failed-operator-retries allows is permanent and rejects until the task ends (goal-completed removes the
+## records). Nothing here matches unless a record exists, apart from the one rule that reads an error status.
+## Records with ^reason failure are created by fail-subgoal (generic-operator/fail-subgoal.soar, L17-003) for the operator of
+## a failed operator substate: one marked ^failure by the task (MEA, L17-004) or by declare-stuck (declare-stuck.soar,
+## L19-007). v2.50 (2 Dec 2026): argument matching and copying consolidated (25 rules to 15).
+
+## ---- elaborations: which proposed operators match a record ----
+## For each proposed operator with the name of a record the state gets (<s> ^failed-check <c>) with ^operator, ^record,
+## ^slot argument1 argument2 argument3, ^argument-ok <slot> for each slot that agrees and, when all three do,
+## ^match true. The check is on the state, not on the operator: an augmentation of a selected operator did not retract when its conditions changed (Thor-Soar, 1 Dec 2026).
+
+## Elaborate state failed-check: a proposed operator with the name of a record. The check lists the three argument slots
+## (^slot), so that the slot rules below can test a slot that neither the operator nor the record has.
+sp {agent-world*elaborate*state*failed-check
+   :default
+   (state <s> ^operator <op> +
+              ^external-top-state.failed-operators.failed-operator <f>)
+   (<f> ^operator-name <name>)
+   (<op> ^name <name>)
+-->
+   (<s> ^failed-check <c>)
+   (<c> ^operator <op>
+        ^record <f>
+        ^slot argument1 argument2 argument3)
+}
+
+## Elaborate failed-check argument-ok: a slot agrees when neither has it, when the operator's argument is an object
+## with the record's handle, or when it is the record's value (v2.50, 2 Dec 2026: one rule per case for the three slots;
+## through 1 Dec three rules per slot).
+sp {agent-world*elaborate*failed-check*argument-ok*none
+   :default
+   (state <s> ^failed-check <c>)
+   (<c> ^slot <slot>
+        ^operator <op>
+        ^record <f>)
+   (<op> -^<slot>)
+   (<f> -^<slot>)
+-->
+   (<c> ^argument-ok <slot>)
+}
+sp {agent-world*elaborate*failed-check*argument-ok*handle
+   :default
+   (state <s> ^failed-check <c>)
+   (<c> ^slot <slot>
+        ^operator <op>
+        ^record <f>)
+   (<op> ^<slot>.object-handle <h>)
+   (<f> ^<slot> <h>)
+-->
+   (<c> ^argument-ok <slot>)
+}
+sp {agent-world*elaborate*failed-check*argument-ok*value
+   :default
+   (state <s> ^failed-check <c>)
+   (<c> ^slot <slot>
+        ^operator <op>
+        ^record <f>)
+   (<op> ^<slot> <v>)
+   (<f> ^<slot> <v>)
+-->
+   (<c> ^argument-ok <slot>)
+}
+
+## Elaborate failed-check match: every slot agrees.
+sp {agent-world*elaborate*failed-check*match
+   :default
+   (state <s> ^failed-check <c>)
+   (<c> ^argument-ok argument1 argument2 argument3)
+-->
+   (<c> ^match true)
+}
+
+## Elaborate failed-operator permanent: more failures than the retry limit allows (L10-019).
+sp {agent-world*elaborate*failed-operator*permanent
+   :default
+   (state <s> ^superstate nil
+              ^flags.failed-operator-retries <retries>
+              ^failed-operators.failed-operator <f>)
+   (<f> ^failure-count > <retries>)
+-->
+   (<f> ^permanent true)
+}
+
+## ---- evaluate / compare ----
+
+## Reject a proposed operator that matches a rejecting or permanent record.
+sp {agent-world*compare*failed-operator*reject
+   :default
+   (state <s> ^operator <op> +
+              ^failed-check <c>)
+   (<c> ^operator <op>
+        ^record <f>
+        ^match true)
+   (<f> ^<< rejecting permanent >> true)
+-->
+   (<s> ^operator <op> -)
+}
+
+## ---- applications ----
+
+## Apply operator external output-error, first failure -> a new record; the command is removed (L10-019).
+## The command is the selected operator's own: it carries the operator's action handle under the output map's name
+## attribute. ^quiescence t: no chunk.
+sp {agent-world*apply*operator*external*output-error*record
+   :default
+   :o-support
+   (state <s> ^operator <op>
+              ^quiescence t
+              ^real true
+              ^internal-actions false
+              ^io.output-link <ol>
+              ^external-top-state <top>)
+   (<top> ^output-map <m>
+          ^failed-operators <fo>)
+   (<m> ^command <command>
+        ^name-attribute <name-attribute>
+        ^error-status <status>)
+   (<op> ^name <name>
+         ^action-handle <action-handle>
+        -^handles-output-error true)
+  -{(<s> ^failed-check <c0>)
+    (<c0> ^operator <op>
+          ^match true)}
+   (<ol> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle>
+        ^status <status>)
+-->
+   (log 1 (crlf) |Output error: | <name> | recorded as failed.|)
+   (<fo> ^failed-operator <f>)
+   (<f> ^operator-name <name>
+        ^reason output-error
+        ^failure-count 1
+        ^rejecting true
+        ^command <c>
+        ^source-operator <op>)
+   (<ol> ^<command> <c> -)
+}
+
+## Apply operator external output-error, repeated failure -> the earlier record counts it and rejects again.
+sp {agent-world*apply*operator*external*output-error*repeat
+   :default
+   :o-support
+   (state <s> ^operator <op>
+              ^quiescence t
+              ^real true
+              ^internal-actions false
+              ^io.output-link <ol>
+              ^external-top-state.output-map <m>)
+   (<m> ^command <command>
+        ^name-attribute <name-attribute>
+        ^error-status <status>)
+   (<op> ^name <name>
+         ^action-handle <action-handle>
+        -^handles-output-error true)
+   (<s> ^failed-check <fc>)
+   (<fc> ^operator <op>
+         ^record <f>
+         ^match true)
+   (<f> ^failure-count <n>)
+   (<ol> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle>
+        ^status <status>)
+-->
+   (log 1 (crlf) |Output error: | <name> | failed again (| (+ <n> 1) |).|)
+   (<f> ^failure-count <n> -
+                       (+ <n> 1)
+        ^rejecting true
+        ^command <c>)
+   (<ol> ^<command> <c> -)
+}
+
+## Apply failed-operator error-info -> the command's ^error-info is kept on the record.
+sp {agent-world*elaborate*failed-operator*error-info
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^failed-operators.failed-operator <f>)
+   (<f> ^command.error-info <info>)
+-->
+   (<f> ^error-info <info>)
+}
+
+## Apply failed-operator argument -> the object handle, or the value, of each argument of the failed operator (argument1
+## to argument3; v2.50, 2 Dec 2026: one rule per case for the three slots).
+sp {agent-world*apply*failed-operator*argument*handle
+   :default
+   :o-support
+   (state <s> ^operator <op>
+              ^external-top-state.failed-operators.failed-operator <f>)
+   (<f> ^source-operator <op>)
+   (<op> ^{ << argument1 argument2 argument3 >> <slot> }.object-handle <h>)
+-->
+   (<f> ^<slot> <h>)
+}
+sp {agent-world*apply*failed-operator*argument*value
+   :default
+   :o-support
+   (state <s> ^operator <op>
+              ^external-top-state.failed-operators.failed-operator <f>)
+   (<f> ^source-operator <op>)
+   (<op> ^{ << argument1 argument2 argument3 >> <slot> } <v>)
+   (<v> -^object-handle)
+-->
+   (<f> ^<slot> <v>)
+}
+
+## Apply output-error interrupt (^flags.output-error interrupt): stop the run for debugging once the failure is recorded.
+sp {agent-world*elaborate*failed-operator*output-error*interrupt
+   :default
+   (state <s> ^superstate nil
+              ^flags.output-error interrupt
+              ^failed-operators.failed-operator <f>)
+   (<f> ^reason output-error
+        ^rejecting true
+        ^operator-name <name>)
+-->
+   (log 1 (crlf) |Interrupt: output error of | <name> | (flags.output-error interrupt).|)
+   (interrupt)
+}
+
+## Apply output-error fail (^flags.output-error fail): the task fails at once (goal-completed ends it).
+sp {agent-world*elaborate*failed-operator*output-error*fail
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^flags.output-error fail
+              ^desireds <desireds>
+              ^failed-operators.failed-operator <f>)
+   (<f> ^reason output-error
+        ^rejecting true)
+-->
+   (<s> ^failure <desireds>)
+}
+
+## Apply failed-operator world-changed -> the records stop rejecting (L10-019).
+## The world has changed when an external command reports one of the output map's done statuses. Matches only when a
+## rejecting record exists. Permanent records keep rejecting.
+sp {agent-world*elaborate*failed-operator*world-changed
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^failed-operators.failed-operator <f>
+              ^output-map.done-status <status>
+              ^io.output-link <ol>)
+   (<f> ^rejecting true)
+   (<ol> ^<command> <c>)
+   (<c> ^status <status>)
+-->
+   (<f> ^rejecting true -)
+}
+
+## Apply failed-operator world-changed, internal environment -> the records stop rejecting (L10-019; v2.50, JL 2 Dec 2026).
+## In a task with no external environment (^environment none, so ^internal-actions true in every state) no command
+## reports a status, so the rule above never fires and a record would reject until the task ends. Here the world has
+## changed when a task operator with its preconditions satisfied is applied in a real state (the top state or a real
+## substate). Matches only when a rejecting record exists. Permanent records keep rejecting.
+sp {agent-world*elaborate*failed-operator*world-changed*internal
+   :default
+   (state <s> ^operator <op>
+              ^real true
+              ^internal-actions true
+              ^external-top-state.failed-operators.failed-operator <f>)
+   (<op> ^task-operator true
+         ^pre-conditions-satisfied true)
+   (<f> ^rejecting true)
+-->
+   (<f> ^rejecting true -)
+}

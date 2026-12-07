@@ -1,0 +1,44 @@
+## initialize-mastermind (Soar-Conventions L3S-004)
+## State representation:
+##   ^colour: the six colours in a fixed order (^name, ^order 1-6, ^next: the following colour, exhausted after purple)
+##   ^first-colour: red
+##   ^slot: the four pegs of the draft code (^position 1-4, ^attribute peg1-peg4 as on the input-link feedback,
+##          ^colour <colour> or none, ^next: the next colour to try in this slot, or exhausted,
+##          ^predecessor and ^successor: the neighbouring slots, or none)
+##   ^mode first: the draft holds the opening guess (red red orange orange); search: the draft is built by search
+##   ^guesses-sent: guesses written to the output-link
+##   ^desired: the goal, the environment reporting the game solved (Soar-Conventions L6P-004)
+
+# If the state has no name, propose initializing the task.
+sp {mastermind*propose*initialize-mastermind
+   (state <s> ^superstate nil
+             -^name)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name initialize-mastermind)
+}
+
+# Create the colours, the draft (holding the opening guess red red orange orange, Knuth's 1122), the counters and the
+# desired.
+sp {mastermind*apply*initialize-mastermind
+   (state <s> ^operator.name initialize-mastermind)
+-->
+   (<s> ^name mastermind
+        ^mode first
+        ^guesses-sent 0
+        ^colour <red> <orange> <yellow> <green> <blue> <purple>
+        ^first-colour <red>
+        ^slot <s1> <s2> <s3> <s4>
+        ^desired <d>)
+   (<red> ^name red ^order 1 ^next <orange>)
+   (<orange> ^name orange ^order 2 ^next <yellow>)
+   (<yellow> ^name yellow ^order 3 ^next <green>)
+   (<green> ^name green ^order 4 ^next <blue>)
+   (<blue> ^name blue ^order 5 ^next <purple>)
+   (<purple> ^name purple ^order 6 ^next exhausted)
+   (<s1> ^position 1 ^attribute peg1 ^colour <red> ^next <red> ^predecessor none ^successor <s2>)
+   (<s2> ^position 2 ^attribute peg2 ^colour <red> ^next <red> ^predecessor <s1> ^successor <s3>)
+   (<s3> ^position 3 ^attribute peg3 ^colour <orange> ^next <red> ^predecessor <s2> ^successor <s4>)
+   (<s4> ^position 4 ^attribute peg4 ^colour <orange> ^next <red> ^predecessor <s3> ^successor none)
+   (<d> ^result solved)
+}

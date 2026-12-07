@@ -1,8 +1,7 @@
 ## smem-copy-retrieved-object.soar -- thor-soar: 2 proposals, 1 compare, 2 applications.
 
 ## Propose smem-copy-retrieved-object.
-sp {propose*smem-copy-retrieved-object*grasp
-    :default
+sp {thor-soar*propose*smem-copy-retrieved-object*grasp
    (state <s> ^problem-space.name thor-world
               ^flags.smem-retrieve true
               ^retrieved-object <object>)
@@ -15,8 +14,7 @@ sp {propose*smem-copy-retrieved-object*grasp
 }
 
 ## Propose smem-copy-retrieved-object.
-sp {propose*smem-copy-retrieved-object*lightswitch
-    :default
+sp {thor-soar*propose*smem-copy-retrieved-object*lightswitch
    (state <s> ^problem-space.name thor-world
               ^flags.smem-retrieve true
               ^retrieved-object <object>)
@@ -30,8 +28,8 @@ sp {propose*smem-copy-retrieved-object*lightswitch
 
 ## Preference for smem-copy-retrieved-object.
 sp {thor-soar*compare*smem-copy-retrieved-object
-    :default
-   (state <s>^operator <op1> +
+   (state <s> ^problem-space.name thor-world
+             ^operator <op1> +
                        { <> <op1> <op2> }  +)
    (<op1> ^name smem-copy-retrieved-object)
    (<op2> ^name << search-smem search-closed-receptacles scan-room >>)
@@ -40,9 +38,9 @@ sp {thor-soar*compare*smem-copy-retrieved-object
 }
 
 ## Apply smem-copy-retrieved-object -> sets object, memory-retrieved, anchored.
-sp {apply*smem-copy-retrieved-object
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^external-top-state.scene.objects <scene-objects>)
    (<op> ^name smem-copy-retrieved-object
          ^argument1 <new-object>)
@@ -53,15 +51,15 @@ sp {apply*smem-copy-retrieved-object
 }
 
 ## Apply smem-copy-retrieved-object -> sets retrieved-object.
-sp {apply*smem-copy-retrieved-object*copy
-    :default
-   (state <s> ^operator <op>
+sp {thor-soar*apply*smem-copy-retrieved-object*copy
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^retrieved-object <object>
               ^external-top-state.scene.objects.object <new-object>)
    (<op> ^name smem-copy-retrieved-object
          ^argument1 <new-object>
          ^argument2 <object>)
-   (<object> ^{ <> smem-stored <> derived-from-input <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
+   (<object> ^{ <> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
 -->
    (<s> ^retrieved-object <object> -)
    (<new-object> ^<attribute> <value>)

@@ -1,0 +1,122 @@
+# class template
+#    handle - uniquely identifies the class (using ^class-handle <handle>)
+#    super_class - either an LTI (@class-xyz) or none
+#
+# Note: This will name the LTI @class-[handle]
+
+# The base class of everything is thing
+smem --add {
+   (@class-thing ^class-handle thing ^instance-of class ^super-class nil)
+}
+
+# Major Classes
+smem --add {
+    (@class-object ^class-handle object ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-person ^class-handle person ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-location ^class-handle location ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-room ^class-handle room ^instance-of class ^super-class @class-location)
+}
+
+smem --add {
+    (@class-liquid ^class-handle liquid ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-object-feature ^class-handle object-feature ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-spatial-direction ^class-handle spatial-direction ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-cardinal-direction ^class-handle cardinal-direction ^instance-of class ^super-class @class-spatial-direction)
+}
+
+smem --add {
+    (@class-relative-direction ^class-handle relative-direction ^instance-of class ^super-class @class-spatial-direction)
+}
+
+smem --add {
+    (@class-relative-position ^class-handle relative-position ^instance-of class ^super-class @class-spatial-direction)
+}
+
+smem --add {
+    (@class-unit-of-measure ^class-handle unit-of-measure ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-property ^class-handle property ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-boolean-property ^class-handle boolean-property ^instance-of class ^super-class @class-property)
+}
+
+smem --add {
+    (@class-affordance ^class-handle affordance ^instance-of class ^super-class @class-boolean-property)
+}
+
+smem --add {
+    (@class-int-property ^class-handle int-property ^instance-of class ^super-class @class-property)
+}
+
+smem --add {
+    (@class-float-property ^class-handle float-property ^instance-of class ^super-class @class-property)
+}
+
+smem --add {
+    (@class-string-property ^class-handle string-property ^instance-of class ^super-class @class-property)
+}
+
+smem --add {
+    (@class-multivalued-property ^class-handle multivalued-property ^instance-of class ^super-class @class-property)
+}
+
+smem --add {
+    (@class-binary-relation ^class-handle binary-relation ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-spatial-relation ^class-handle spatial-relation ^instance-of class ^super-class @class-binary-relation)
+}
+
+smem --add {
+    (@class-action ^class-handle action ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-action-command ^class-handle action-command ^instance-of class ^super-class @class-action)
+}
+
+smem --add {
+    (@class-task ^class-handle task ^instance-of class ^super-class @class-action)
+}
+
+smem --add {
+    (@class-value-type ^class-handle value-type ^instance-of class ^super-class @class-thing)
+}
+
+smem --add {
+    (@class-integer ^class-handle integer ^instance-of class ^super-class @class-value-type)
+}
+
+smem --add {
+    (@class-float ^class-handle float ^instance-of class ^super-class @class-value-type)
+}
+
+smem --add {
+    (@class-string ^class-handle string ^instance-of class ^super-class @class-value-type)
+}
+
+
+

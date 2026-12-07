@@ -1,9 +1,16 @@
-## scene-update.soar -- thor-soar: 2 proposals, 1 application.
+## scene-update.soar -- thor-soar: 2 elaborations.
+## The scene's ^visible for an object in a container follows the container's ^open on the input-link.
+## v2.50 (6 Dec 2026, JL): o-supported top-state elaborations; before, the operator scene-update (two proposals with a best
+## preference, one application). As a top-state operator it displaced the task operator and every substate below it each
+## time a container opened or closed. In AI2-THOR (make-toast-cook-egg, view frustum on, smem-retrieve false) get-object
+## Knife44 opened Drawer29, scene-update interrupted it before the pick-up, toast then chose go-to Toaster79, whose substate
+## closed the drawer, and the cycle (open, scene-update, go-to, close, scene-update, slice-object, open ...) repeated to the
+## decision limit. Renamed from thor-soar*propose*scene-update*true, *false and thor-soar*apply*scene-update
+## (rule-renames.csv).
 
-## Propose scene-update.
-## Door closes - update to be not visible
-sp {thor-soar*propose*scene-update*true
-    :default
+## Elaborate scene-update not-visible: the container is closed -> the contained object is not visible.
+sp {thor-soar*elaborate*scene-update*not-visible
+   :o-support
    (state <s> ^superstate nil
               ^name thor-soar
               ^flags.hide-in-container-objects true
@@ -17,18 +24,13 @@ sp {thor-soar*propose*scene-update*true
    (<object> ^object-handle <object-handle>
              ^visible true)
 -->
-   (<s> ^operator <op> + =, >)
-   (<op> ^name scene-update
-         ^argument1 <object>
-         ^argument2 true
-         ^argument3 false
-         ^task-operator false)
+   (<object> ^visible true -
+                      false)
 }
 
-## Propose scene-update.
-## Door opens and update to be visible
-sp {thor-soar*propose*scene-update*false
-    :default
+## Elaborate scene-update visible: the container is open -> the contained object is visible.
+sp {thor-soar*elaborate*scene-update*visible
+   :o-support
    (state <s> ^superstate nil
               ^name thor-soar
               ^flags.hide-in-container-objects true
@@ -43,23 +45,6 @@ sp {thor-soar*propose*scene-update*false
    (<object> ^object-handle <object-handle>
              ^visible false)
 -->
-   (<s> ^operator <op> + =, >)
-   (<op> ^name scene-update
-         ^argument1 <object>
-         ^argument2 false
-         ^argument3 true
-         ^task-operator false)
-}
-
-## Apply scene-update -> sets visible.
-sp {apply*scene-update
-    :default
-   (state <s> ^operator <op>)
-   (<op> ^name scene-update
-         ^argument1 <object>
-         ^argument2 <true>
-         ^argument3 <false>)
--->
-   (<object> ^visible <true>  -
-                      <false>)
+   (<object> ^visible false -
+                      true)
 }

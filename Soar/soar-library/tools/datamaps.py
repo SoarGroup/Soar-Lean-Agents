@@ -7,7 +7,7 @@ import os, sys, json, uuid, re, copy, collections
 from soarparse import strip_comments
 from chunker import segment
 OLD='/tmp/s0/zip'
-LAYERS=['soar-base','selection-world','agent-world','object-world','thor-soar','thor-tasks']
+LAYERS=['soar-base','agent-world','selection-world','object-world','thor-soar','thor-tasks']   # load order (v2.50: agent-world before selection-world)
 SRC={'AW':'default-world/agent-world.vsa.json','SW':'default-world/selection-world.vsa.json','ID':'default-world/selection-iterative-deepening.vsa.json','T':'thor-soar.vsa.json'}
 SRC_LAYER={'AW':2,'SW':1,'ID':1,'T':4}
 IMPASSE={'Operator_Tie','Operator_Constraint-Failure','State_No-Change','Operator_Conflict'}
@@ -35,7 +35,7 @@ def used_attrs(out):
         s=set(); base=os.path.join(out,p)
         if not os.path.isdir(base): u[p]=s; continue
         for dp,dn,fn in os.walk(base):
-            if '/docs' in dp: continue
+            if '/docs' in dp or '/legacy' in dp: continue
             for f in fn:
                 if not f.endswith('.soar') or f.endswith('_source.soar'): continue
                 for seg in segment(open(os.path.join(dp,f),errors='replace').read()):
@@ -231,7 +231,7 @@ def substate_index(g,S,lay,out):
         if not os.path.isdir(base): continue
         res[p]={}
         for dp,dn,fn in os.walk(base):
-            if '/docs' in dp: continue
+            if '/docs' in dp or '/legacy' in dp: continue
             rel=os.path.relpath(dp,base); rel='' if rel=='.' else rel
             parent=os.path.dirname(dp)
             name=os.path.basename(dp)
@@ -279,6 +279,15 @@ def trim_set(out,V,root):
             drop.add((a,e['name'],e['toId'])); rep.append('.'.join(p)+' ^'+e['name'])
     return drop,sorted(rep)
 
+PROPOSE=re.compile(r'\^operator\s+<[^>]+>\s*\+')
+def proposes(path):
+    """True when a rule in the file proposes an operator (an acceptable operator preference on its RHS)."""
+    for seg in segment(open(path,errors='replace').read()):
+        if seg['kind']=='rule':
+            t=strip_comments(seg['text']); rhs=t.split('-->',1)[1] if '-->' in t else ''
+            if PROPOSE.search(rhs): return True
+    return False
+
 def assemble(out,d=None):
     d=d or json.load(open(os.path.join(out,'datamaps','library-datamap.json')))
     V={v['id']:v for v in d['vertices']}; root=d['rootId']; report=[]
@@ -311,11 +320,14 @@ def assemble(out,d=None):
         # layout
         def node(dp,rel,name):
             files=sorted((f for f in os.listdir(dp) if f.endswith('.soar') and not f.endswith('_source.soar')),key=lambda x:(not x.startswith('_'),x))
-            dirs=sorted((x for x in os.listdir(dp) if os.path.isdir(os.path.join(dp,x)) and x!='docs'),key=lambda x:(not x.startswith('_'),x))
+            dirs=sorted((x for x in os.listdir(dp) if os.path.isdir(os.path.join(dp,x)) and x not in ('docs','legacy')),key=lambda x:(not x.startswith('_'),x))
             ch=[]
             for f in files:
                 if f[:-5] in dirs: continue
-                ch.append(dict(file=f,id=uid(p,rel,f),name=f[:-5],type='FILE_OPERATOR'))
+                ty='FILE_OPERATOR'                       # a file of elaborations or other rules
+                if proposes(os.path.join(dp,f)):         # a low-level operator: the file proposes an operator
+                    ty='IMPASSE_OPERATOR' if (f[:-5] in IMPASSE or f.startswith('Impasse__')) else 'OPERATOR'
+                ch.append(dict(file=f,id=uid(p,rel,f),name=f[:-5],type=ty))
             for x in dirs:
                 r=(rel+'/'+x).lstrip('/'); sn=node(os.path.join(dp,x),r,x)
                 if x+'.soar' in files:

@@ -1,0 +1,102 @@
+## task-operator.soar -- selection-world: 1 elaboration, 4 compares, 3 applications.
+
+## ==== selection space ====
+
+## Preference for evaluate-operator look-ahead.
+sp {selection-world*compare*evaluate-operator*look-ahead
+   :default
+   (state <s> ^look-ahead-operator <operator>
+              ^untried-tied-operator <operator>
+             -^duplicate-look-ahead-operator)   # v2.50: not when the task's own proposal is required (elaborations.soar)
+   -->
+   (<s> ^operator <operator> !)}   # makes learning with add-osk on more general - # might cause problems in some cases.
+
+## ==== iterative deepening ====
+
+## Preference for evaluate-operator select duplicate-look-ahead.
+## support duplicate of look-ahead operator as long as it is proposed
+## and haven't exceeded search depth.
+sp {selection-world*compare*evaluate-operator*select*duplicate-look-ahead
+   :default
+   (state <s> ^operator <operator> +
+              ^flags.iterative-step << operator cost >>
+             -^current-evaluation-depth.value <= 0
+              ^duplicate-look-ahead-operator <operator>)
+   (<operator> ^name <name>)
+-->
+   (<s> ^operator <operator> ! =)
+}
+
+## Preference for evaluate-operator select duplicate-look-ahead tie-impasse.
+sp {selection-world*compare*evaluate-operator*select*duplicate-look-ahead*tie-impasse
+   :default
+   (state <s> ^operator <operator> +
+              ^flags.iterative-step tie-impasse
+             -^current-evaluation-depth.value < 0
+              ^duplicate-look-ahead-operator <operator>)
+   (<operator> ^name <name>)
+-->
+   (<s> ^operator <operator> ! =)
+}
+
+## Preference for operator maintain-operator preconditions-satisfied.
+sp {selection-world*compare*operator*maintain-operator*preconditions-satisfied
+   :default
+   (state <s> ^flags.iterative-step tie-impasse
+              ^real false
+              ^operator <o> +)
+   (<o> ^pre-conditions-satisfied true)
+-->
+   (<s> ^operator <o> >)
+}
+
+## Apply operator internal iterative-deepening -> sets applied-lookahead, value.
+sp {selection-world*apply*operator*internal*iterative-deepening
+   :default
+   (state <s> ^current-evaluation-depth <current-evaluation-depth>
+              ^flags.iterative-step operator
+              ^operator <operator>
+             -^applied-lookahead <operator>)     # charge each operator once
+   (<operator> ^pre-conditions-satisfied true)
+   (<current-evaluation-depth> ^value <value>)
+-->
+   (log 1 (crlf) |Decrement remaining depth state: | <s> |, current-evaluation-depth: | <current-evaluation-depth> |, value: | <value> | goes to | (- <value> 1))
+   (<s> ^applied-lookahead <operator>)
+   (<current-evaluation-depth> ^value (- <value> 1) <value> -)}
+
+## Apply operator internal iterative-deepening tie-impasse-step -> sets applied-.
+sp {selection-world*apply*operator*internal*iterative-deepening*tie-impasse-step
+   :default
+   (state <s> ^flags.iterative-step tie-impasse
+              ^real false
+              ^operator <operator>
+             -^duplicate-look-ahead-operator <operator>)   # v2.50: a duplicate is handled by the two rules below
+   (<operator> ^pre-conditions-satisfied true)
+-->
+   (<s> ^applied-lookahead true)
+}
+
+## v2.50 (JL, 2 Dec 2026): when the selected operator is the task's own proposal of the look-ahead operator
+## (^duplicate-look-ahead-operator), ^applied-lookahead true is not set until that operator is no longer proposed. A task
+## that marks duplicates (Thor-Soar) tests -^applied-lookahead true, so the mark and the require preference stay while the
+## operator is being carried out. Set on selection, the flag dropped the require preference after one decision: an operator
+## carried out in a substate (make-coffee) lost its selection to a tie before the substate existed, and the search never
+## applied it. The selected operator is recorded (^look-ahead-selected) because the absence of an acceptable preference is
+## also true before the proposal fires; a later proposal of the same action is a new operator and does not retract the flag.
+sp {selection-world*apply*operator*internal*iterative-deepening*tie-impasse-step*duplicate*selected
+   :default
+   (state <s> ^flags.iterative-step tie-impasse
+              ^real false
+              ^operator <operator>
+              ^duplicate-look-ahead-operator <operator>)
+-->
+   (<s> ^look-ahead-selected <operator>)
+}
+
+sp {selection-world*elaborate*evaluate-operator*applied-lookahead*duplicate*not-proposed
+   :default
+   (state <s> ^look-ahead-selected <operator>
+             -^operator <operator> +)
+-->
+   (<s> ^applied-lookahead true)
+}

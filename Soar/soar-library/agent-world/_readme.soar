@@ -1,53 +1,79 @@
 # agent-world
 #
-# The desired-state machinery. A task creates a ^world and ^desireds; this project detects when desireds are 
-# achieved, proposes/applies the generic operators around them (output to an environment or internal 
-# application), halts on success, and supports look-ahead by copying the world into substates. Optionally also 
-# time and future events (events/).
+# The desired-state machinery. A task creates a ^world and ^desireds; this project counts which desireds are achieved,
+# proposes and applies the generic operators around them (external output by the environment's output map, or internal
+# application), moves through phases and loops of desireds, ends every task through goal-completed (success or failure),
+# records failed operators and detects stuck states, and keeps time and future events in the real world. Look-ahead
+# rules are in selection-world, which is loaded after agent-world (v2.50).
 #
-# Requires: soar-base, selection-world.
+# Requires: soar-base.
 # Loaded by: soar-library.soar
 #
-# Contents (rules per file)
-#     12  _flags.soar: Flags convention: creates ^flags, copies ^flag-override values into it, and gives defaults to the flags agent-world reads.
-#     19  external-operator-application.soar: Writes a selected task operator to the output-link in the form of the top state's output map (elaborations/output.soar; default: ^perform-action) and reports action events. Thor-Soar's own perform-action rules are in thor-soar (v2.47).
-#     13  goal-completed.soar: Marks the task achieved (last phase, termination desireds or repeat count 0), logs it, reports success on the output link in testing mode, interrupts on a no-change wait when desireds come from elaborations.
-#      6  implementation-completed.soar: Ends an operator-implementation substate whose phases or loop are done (^completed-operator on the superstate; the operator is rejected) (v2.47).
-#      2  initialize-agent-world.soar: Operator that creates the ^world structure and agent-world state; a task's own initialize-<task> operator follows it.
-#     15  next-desireds.soar: Phases and loops of desireds: moves to the next phase (a fresh copy), counts passes, records a substate's progress on the superstate (v2.47; from thor-soar).
-#      1  Impasse__Operator_Conflict/elaborations.soar: Operator conflict impasse handling.
-#      2  Impasse__Operator_Tie/elaborations.soar: Tie impasse: constraint-failure handling (v2.38: force-conflict rule removed).
-#      0  Impasse__Operator_Tie/evaluate-operator.soar: Agent-world additions to the evaluate-operator operator (v2.38: the two force-conflict rules removed; the file is kept for the Visual Soar operator).
-#      4  Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar: Search cutoff in evaluation (noted in the source as not very helpful).
-#     27  Impasse__Operator_Tie/evaluate-operator/elaborations.soar: Adapters between agent-world operators and selection-world evaluation (what to copy, how achievement is passed back).
-#     11  elaborations/_all.soar: Elaborations for many states and substates, for example the pointer from a substate to the top state.
-#     72  elaborations/achieved-desired-operators.soar: The same for desireds attached to operators (^desireds on a task operator).
-#     75  elaborations/achieved-desireds.soar: Detects when each desired (object properties, relations, disjunctions) is achieved in the world and maintains ^achieved/^unachieved.
-#      4  elaborations/internal-actions.soar: Tasks with no external environment: all operators are applied internally.
+# Contents (375 rules; rules per file)
+#     13  _flags.soar: Flags: creates ^flags, copies ^flag-override values into it, and gives defaults to the flags agent-world reads (below).
+#      2  fail-task.soar: A stuck top state fails its desireds; goal-completed ends the task with ^result failure (L19-007).
+#      7  finish-future-event.soar: Completes a pending future event and advances the world clock, in any state with ^internal-actions true (look-ahead, and the real state of a task with ^environment none) (L18-016; back from selection-world, v2.50).
+#     14  goal-completed.soar: Ends every task, on success and on failure (L8-031, L19-001): RL value 0 (the last move gets its reward), end messages, test report (agent-mode testing), clean-up; object-world adds semantic-memory storage.
+#      2  initialize-agent-world.soar: Operator that creates the ^world, ^failed-operators and the agent-world state; object-world adds the scene, and a task's own initialize-<task> operator follows.
+#     15  next-desireds.soar: Phases and loops of desireds: moves to the next phase (a fresh copy), counts passes, records a substate's progress on the superstate.
+#     11  elaborations/_all.soar: Every substate: pointers to the external top state, world, io and flags; ^real; the copy of an operator's desireds and their search-control markers.
+#     71  elaborations/achieved-desired-operators.soar: Operator desireds: achieved marks for object properties (i-supported, on every proposed operator, v2.50), counts 0 to 10, ^pre-conditions-satisfied, next desireds.
+#    101  elaborations/achieved-desireds.soar: State desireds: disjunctions; object properties, a held object and two-argument relations for a task that declares them on its problem space (^desired-property-achieved, ^desired-property-unachieved, ^desired-holding-object, ^desired-relation; v2.50); learn and executed-action desireds; the counts 0 to 10 (L8-004) and ^success.
+#      2  elaborations/completed-operator.soar: Rejects an operator whose implementation substate completed it (^completed-operator).
+#      5  elaborations/cost.soar: Path cost in look-ahead (cost-metric none, unit, time).
+#      5  elaborations/desireds-list.soar: ^desireds-list (the current phase and every later one) and propagation of grounded object handles to all phases.
+#     19  elaborations/external-operator-application.soar: Writes a selected task operator to the output-link in the form of the top state's output map (elaborations/output.soar; default ^perform-action) and reports action events when the language layer's ^events exists (L10-002, L10-016).
+#     16  elaborations/failed-operators.soar: Output errors and failed operators (v2.50, L10-019, L10-020): a failed-operator record for an external action that reports an error, rejection of the same operator with the same arguments until the world changes, retry limit, ^flags.output-error.
+#     10  elaborations/future-event.soar: ---- elaborations ----
+#      3  elaborations/internal-actions.soar: ^internal-actions: false in the real state of a task with an environment; true in look-ahead and for ^environment none (L10-017).
 #      4  elaborations/monitor-operator.soar: Trace output for operator arguments.
-#      5  elaborations/output.soar: The output map (environment-declared or the default ^perform-action form), and removal and error logging of output commands by the map's statuses.
-#      3  elaborations/problem-space.soar: Problem-space name and agent-world flag elaborations.
-#      1  elaborations/reward.soar: Reward elaborations (not updated).
-#     14  elaborations/search-control.soar: Search-control preferences among operators.
-#      2  elaborations/super-desireds.soar: Copies super-desireds down into substates.
-#      1  elaborations/time.soar: Time elaboration.
-#     12  generic-operator/elaborations.soar: Elaborates an operator-implementation substate with the super-operator attributes, including the name; its desireds, termination desireds and repeat count (from the super-operator, or from the superstate's ^operator-progress after the first phase change).
-#      2  generic-operator/failure.soar: Failure handling for generic operators.
-#      5  goal-completed/clean-up-topstate.soar: Removes desireds and learning events and marks the segment satisfied when desireds come from language.
-#     21  events/: Optional time and event machinery: scheduled future events, waiting, skipping ahead and dispatching agent events. Comment the events line out of agent-world_source.soar to run without it.
+#      5  elaborations/output.soar: The output map (the environment's, or the default ^perform-action form); removal and error logging of output commands by the map's statuses (L10-014, L10-018).
+#      1  elaborations/reward.soar: RL reward 1 on success (^flags.rl true).
+#     16  elaborations/search-control.soar: Search control among operators: task over non-task operators, monotonic operators first, preferred, avoid, indifferent and required desireds, desired orderings.
+#      2  elaborations/super-desireds.soar: Accumulates the desireds of the states above in ^super-desireds.
+#      1  elaborations/time.soar: The world clock from the input-link.
+#      1  Impasse__Operator_Conflict/elaborations.soar: Operator conflict impasse: logs and interrupts (L3-053).
+#      5  Impasse__State_No-Change/declare-stuck.soar: Stuck detection (L19-007): declares the state stuck at the limit.
+#      4  Impasse__State_No-Change/dispatch-agent-event-idle.soar: ---- elaborations ----
+#      4  Impasse__State_No-Change/elaborations.soar: Operator-implementation substates: the super-operator's attributes, its desireds (effect-desireds, phases), termination desireds and repeat count.
+#      3  Impasse__State_No-Change/skip-wait.soar: ---- operator proposal ----
+#      2  Impasse__State_No-Change/stuck-wait.soar: Stuck detection (L19-007): waits while counting decisions in a state no-change.
+#      2  Impasse__State_No-Change/wait.soar: ---- operator proposal ----
+#     10  generic-operator/elaborations.soar: Operator-implementation substates (their problem space comes from the task, L7-008): the super-operator's attributes, its desireds (effect-desireds, phases), termination desireds and repeat count.
+#      6  generic-operator/fail-subgoal.soar: Failure in a means-ends (MEA) subgoal (World-Conventions L17-003, L17-004; v2.50, JL 2 Dec 2026), and in any operator
+#      4  generic-operator/implementation-completed.soar: Ends an operator-implementation substate whose phases, termination desireds or repeat count are done (^completed-operator on the superstate; the operator is rejected).
+#      9  goal-completed/clean-up-topstate.soar: Last step of goal-completed: removes desireds (desireds from language), events, failed-operator records; halts a single-task run and a run whose desireds come from elaboration.
 #
-# Events: events/ is sourced by agent-world_source.soar behind a comment; remove it to run without time/events.
+# What a task supplies (hooks)
+#   Top state: ^desireds (^desired-count, at most 10 ^desired, L8-001 to L8-004); the ^achieved and ^unachieved marks of
+#     object-property and relation desireds of a state (L8-018, L8-019); ^environment none for a problem with no
+#     environment (L10-017); ^environment-output-map when the environment does not take ^perform-action (L10-018);
+#     ^flag-override.<flag> (L6-007); optionally ^termination-desireds, ^repeat-count, ^constants.desired-orderings,
+#     ^success or ^failure (L5-008, L19-001).
+#   Task operators: ^task-operator true; ^desireds (preconditions) and ^effect-desireds; ^super-desired (search control);
+#     for external application ^action-handle, ^argument1 to ^argument3 and ^argument-count 0 to 3 (an operator with no
+#     ^argument-count is never written to the output-link); optionally ^step-cost (cost-metric unit), ^monotonic true
+#     (L15-027), ^termination-desireds, ^repeat-count, ^handles-output-error true (L10-020).
+#   MEA subgoals: ^failure <the substate's desireds> on a dead end (L17-004).
+#   Look-ahead: ^state-value on the evaluate-operator state for a net-value evaluation; ^world.future-event for events.
 #
 # Datamap
 #   agent-world.vsa.json holds this project's state attributes plus those of the projects it requires.
-#   Top-state attributes owned by this project: ^attends, ^effect-desireds, ^environment, ^events, ^external-top-state, ^completed-operator, ^failure, ^initial-in-relations, ^interaction-stack, ^operator-progress, ^repeat-count, ^reward-link, ^scene, ^smem, ^smem-storage-structure, ^super-desired, ^super-desireds, ^termination-desireds
-#   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the
-#   project files with: python3 tools/datamaps.py <this-directory> --assemble
+#   Top-state attributes owned by this project: ^completed-operator, ^deep-copy-world, ^depth-exceeded,
+#     ^effect-desireds, ^environment, ^environment-output-map, ^events, ^external-top-state, ^failed-check,
+#     ^failed-operators, ^failed-subgoal, ^failed-subgoal-operator, ^failure, ^interaction-stack, ^monotonic-candidate,
+#     ^operator-progress, ^output-map, ^repeat-count, ^reward-link, ^smem, ^stuck, ^stuck-candidate, ^stuck-count,
+#     ^super-desired, ^super-desireds, ^termination-desireds, ^top-selection
+#   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the project
+#   files with: python3 tools/dmcheck.py <this-directory> --update, then python3 tools/datamaps.py <this-directory> --assemble
 #
-# Flags read: run-mode, agent-mode, desireds-source, explore, rl, smem-store, cost-metric, min-step-cost, cost-weight, heuristic-weight
-# Flags written: (none recorded)
-# Hooks: not yet defined (see the refactoring proposal, Section 4); this file will list them.
-# Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.
+# Flags read: run-mode, agent-mode, desireds-source, rl, cost-metric, min-step-cost, cost-weight, heuristic-weight,
+#   iterative-step (through ^flag-override), output-error, failed-operator-retries, stuck-wait-limit,
+#   gps-desired-ordering, desired-preferences (both default true; reinstated v2.50, 5 Dec 2026)
+#   (smem-store and explore moved to object-world in v2.50)
+# Flags written: (none)
+# Upward references: none to object-world since v2.50 (find-object, ^scene, ^attends, ^smem-storage-structure and info
+#   desireds moved there). ^events and ^interaction-stack belong to the language layer, which the library does not load.
+# Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to
+#   override them.
 # Notes: docs/ holds comment-only notes from the old projects (not sourced).
-
-# generated by build.py

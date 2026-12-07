@@ -2,7 +2,6 @@
 
 ## Propose explore-in-receptacle-finished.
 sp {thor-soar*propose*explore-in-receptacle-finished
-    :default
    (state <s> ^name thor-soar
               ^desireds <desireds>)
    (<desireds> -^achieved <desired>
@@ -20,7 +19,6 @@ sp {thor-soar*propose*explore-in-receptacle-finished
 
 ## Preference for explore-in-receptacle-finished.
 sp {thor-soar*compare*explore-in-receptacle-finished
-    :default
    (state <s> ^name thor-soar
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
@@ -31,9 +29,9 @@ sp {thor-soar*compare*explore-in-receptacle-finished
 }
 
 ## Apply explore-in-receptacle-finished -> sets desireds, explore, explore-receptacles.
-sp {apply*explore-in-receptacle-finished
-    :default
-   (state <s> ^operator.name explore-in-receptacle-finished
+sp {thor-soar*apply*explore-in-receptacle-finished
+   (state <s> ^problem-space.name thor-world
+              ^operator.name explore-in-receptacle-finished
               ^flags <flags>
               ^desireds <desireds>)
    (<desireds> ^desired <desired>)

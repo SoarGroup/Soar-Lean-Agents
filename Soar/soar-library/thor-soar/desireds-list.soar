@@ -1,0 +1,74 @@
+## desireds-list.soar -- thor-soar: 2 elaborations, 2 handle records, 1 propagation (v2.50, 3 Dec 2026, JL).
+## The phases of a task's desireds are chained through ^next-desireds. ^desireds-list on the current top-state desireds
+## collects the current phase and every later one, so that a handle that is grounded, or re-grounded when its object is
+## destroyed, can be corrected in all of them. One handle then means one object in every phase.
+
+## Elaborate desireds-list: the current phase.
+sp {thor-soar*elaborate*desireds-list*current
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desireds <d>)
+-->
+   (<d> ^desireds-list <d>)
+}
+
+## Elaborate desireds-list: the phase after one on the list.
+sp {thor-soar*elaborate*desireds-list*next
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desireds <d>)
+   (<d> ^desireds-list <phase>)
+   (<phase> ^next-desireds <next>)
+-->
+   (<d> ^desireds-list <next>)
+}
+
+## Record the handle each desired object has in the task (o-support). Kept on the top state, not on the object: the
+## achievement rules treat every attribute of a desired object as a desired property.
+sp {thor-soar*elaborate*desired-handle*record*object
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desireds.desireds-list.desired.<< object holding-object >> <x>)
+   (<x> ^object-handle <handle>)
+  -{(<s> ^desired-handle <m>)
+    (<m> ^object <x>)}
+-->
+   (<s> ^desired-handle <new>)
+   (<new> ^object <x>
+          ^original <handle>)
+}
+
+sp {thor-soar*elaborate*desired-handle*record*relation
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desireds.desireds-list.desired.<< in on >>.<< argument1 argument2 >> <x>)
+   (<x> ^object-handle <handle>)
+  -{(<s> ^desired-handle <m>)
+    (<m> ^object <x>)}
+-->
+   (<s> ^desired-handle <new>)
+   (<new> ^object <x>
+          ^original <handle>)
+}
+
+## Propagate grounding (o-support): when a desired object no longer has its task handle, every desired object of any
+## phase that still has that task handle gets the same new handle.
+sp {thor-soar*elaborate*desired-handle*propagate
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desired-handle <m1>
+              ^desired-handle { <> <m1> <m2> })
+   (<m1> ^object <x>
+         ^original <task-handle>)
+   (<m2> ^object <y>
+         ^original <task-handle>)
+   (<x> ^object-handle { <> <task-handle> <new-handle> })
+   (<y> ^object-handle <task-handle>)
+-->
+   (<y> ^object-handle <task-handle> -
+                       <new-handle>)
+   (log 1 (crlf) |Desireds-list: | <task-handle> | is | <new-handle> | in another desired.|)
+}

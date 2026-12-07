@@ -3,8 +3,7 @@
 ## Propose drive.
 ## Propose moving forward a default amount
 ## (The current desired is to execute this action)
-sp {propose*drive*any*direction*no*distance*mea
-    :default
+sp {thor-soar*propose*drive*any*direction*no*distance*mea
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^desireds <desireds>)
@@ -28,8 +27,7 @@ sp {propose*drive*any*direction*no*distance*mea
 ## Propose drive.
 ## Propose moving forward a fixed amount
 ## (The current desired is to execute this action)
-sp {propose*drive*any*direction*with*distance*mea
-    :default
+sp {thor-soar*propose*drive*any*direction*with*distance*mea
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^desireds <desireds>)

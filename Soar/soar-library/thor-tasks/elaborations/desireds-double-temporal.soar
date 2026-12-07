@@ -1,8 +1,7 @@
 ## desireds-double-temporal.soar -- thor-tasks: 9 elaborations.
 
 ## Elaborate desired cook-potato light-off -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*cook-potato*light-off
-    :default
+sp {thor-tasks*elaborate*desired*cook-potato*light-off
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection cook-potato-light-off)
@@ -26,8 +25,7 @@ sp {elaborate*thor-soar*desired*cook-potato*light-off
 }
 
 ## Elaborate desired cook-potato-apple-in-sink -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*cook-potato-apple-in-sink
-    :default
+sp {thor-tasks*elaborate*desired*cook-potato-apple-in-sink
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection cook-potato-apple-in-sink)
@@ -56,8 +54,7 @@ sp {elaborate*thor-soar*desired*cook-potato-apple-in-sink
 }
 
 ## Elaborate desired cook-potato-slice-apple-class -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*cook-potato-slice-apple-class
-    :default
+sp {thor-tasks*elaborate*desired*cook-potato-slice-apple-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection cook-potato-slice-apple-class)
@@ -75,15 +72,13 @@ sp {elaborate*thor-soar*desired*cook-potato-slice-apple-class
                     ^anchored false)
    (<object-apple> ^object-handle |unanchored-apple-handle|
                    ^anchored false
-                   ^class applesliced)
+                   ^class apple)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle|)
 }
 
 ## Elaborate desired make-toast-slice-potato-class -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-slice-potato-class
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-slice-potato-class
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-slice-potato-class)
@@ -94,7 +89,6 @@ sp {elaborate*thor-soar*desired*make-toast-slice-potato-class
                ^desired-count 2
                ^world-context.objects.object <object-bread> <object-potato>)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^anchored false
               ^object-handle |unanchored-bread-handle|)
    (<object-bread> ^class breadsliced
@@ -102,15 +96,13 @@ sp {elaborate*thor-soar*desired*make-toast-slice-potato-class
                    ^anchored false)
    (<object-potato> ^object-handle |unanchored-potato-handle|
                     ^anchored false
-                    ^class potatosliced)
+                    ^class potato)
    (<object2> ^sliced true
-              ^class potatosliced
               ^object-handle |unanchored-potato-handle|)
 }
 
 ## Elaborate desired make-toast-cook-potato -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-cook-potato
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-cook-potato
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-cook-potato)
@@ -121,7 +113,6 @@ sp {elaborate*thor-soar*desired*make-toast-cook-potato
                ^desired-count 2
                ^world-context.objects.object <object-bread> <object-potato>)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^anchored false
               ^object-handle |unanchored-bread-handle|)
    (<object-bread> ^class breadsliced
@@ -136,8 +127,7 @@ sp {elaborate*thor-soar*desired*make-toast-cook-potato
 }
 
 ## Elaborate desired make-toast-cook-egg -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-cook-egg
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-cook-egg
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-cook-egg)
@@ -148,7 +138,6 @@ sp {elaborate*thor-soar*desired*make-toast-cook-egg
                ^desired-count 2
                ^world-context.objects.object <object-bread> <object-egg>)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^anchored false
               ^object-handle |unanchored-bread-handle|)
    (<object-bread> ^class breadsliced
@@ -163,8 +152,7 @@ sp {elaborate*thor-soar*desired*make-toast-cook-egg
 }
 
 ## Elaborate desired make-coffee-cook-potato -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-coffee-cook-potato
-    :default
+sp {thor-tasks*elaborate*desired*make-coffee-cook-potato
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-coffee-cook-potato)
@@ -188,8 +176,7 @@ sp {elaborate*thor-soar*desired*make-coffee-cook-potato
 }
 
 ## Elaborate desired make-toast-cook-egg lightswitch-off -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-cook-egg*lightswitch-off
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-cook-egg*lightswitch-off
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-cook-egg-lightswitch-off)
@@ -201,7 +188,6 @@ sp {elaborate*thor-soar*desired*make-toast-cook-egg*lightswitch-off
                ^desired-count 3
                ^world-context.objects.object <object-bread> <object-egg> <object-lightswitch>)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^anchored false
               ^object-handle |unanchored-bread-handle|)
    (<object-bread> ^class breadsliced
@@ -221,8 +207,7 @@ sp {elaborate*thor-soar*desired*make-toast-cook-egg*lightswitch-off
 }
 
 ## Elaborate desired make-toast-cook-egg make-coffee -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*make-toast-cook-egg*make-coffee
-    :default
+sp {thor-tasks*elaborate*desired*make-toast-cook-egg*make-coffee
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection make-toast-cook-egg-make-coffee)
@@ -234,7 +219,6 @@ sp {elaborate*thor-soar*desired*make-toast-cook-egg*make-coffee
                ^desired-count 3
                ^world-context.objects.object <object-bread> <object-egg> <object-mug>)
    (<object1> ^cook-state cooked
-              ^class breadsliced
               ^anchored false
               ^object-handle |unanchored-bread-handle|)
    (<object-bread> ^class breadsliced

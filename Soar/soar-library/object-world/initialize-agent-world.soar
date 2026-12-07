@@ -1,0 +1,13 @@
+## initialize-agent-world.soar -- object-world: 1 application of agent-world's initialize-agent-world (v2.50).
+## The top-state structures of object-world: the scene (objects perceived or recalled), the attended objects, and the
+## structure stored in semantic memory at the end of a task. Created by agent-world's initialize-agent-world until v2.50.
+
+## Apply initialize-agent-world -> sets scene, attends, smem-storage-structure.
+sp {object-world*apply*initialize-agent-world*scene
+   :default
+   (state <s> ^operator.name initialize-agent-world)
+-->
+   (<s> ^scene.objects <scene-objects>
+        ^attends <attends>
+        ^smem-storage-structure.initial-in-relations <iir>)
+}

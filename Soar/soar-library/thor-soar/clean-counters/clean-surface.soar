@@ -1,9 +1,9 @@
 ## clean-surface.soar -- thor-soar: 3 proposals.
 
 ## Propose clean-surface.
-sp {clean-counters*propose*cabinet3
-    :default
-   (state <s> ^superstate.operator.name clean-counters
+sp {thor-soar*propose*clean-counters*cabinet3
+   (state <s> ^name clean-counters
+              ^superstate.operator.name clean-counters
               ^world <world>)
    (<world> ^objects.object <object>)
    (<object> ^graspable true
@@ -25,9 +25,9 @@ sp {clean-counters*propose*cabinet3
 }
 
 ## Propose clean-surface.
-sp {clean-counters*propose*Fridge40
-    :default
-   (state <s> ^superstate.operator.name clean-counters
+sp {thor-soar*propose*clean-counters*fridge40
+   (state <s> ^name clean-counters
+              ^superstate.operator.name clean-counters
               ^world <world>)
    (<world> ^objects.object <object>)
    (<object> ^graspable true
@@ -49,9 +49,9 @@ sp {clean-counters*propose*Fridge40
 }
 
 ## Propose clean-surface.
-sp {clean-counters*propose*CounterTop21
-    :default
-   (state <s> ^superstate.operator.name clean-counters
+sp {thor-soar*propose*clean-counters*countertop21
+   (state <s> ^name clean-counters
+              ^superstate.operator.name clean-counters
               ^world <world>)
    (<world> ^objects.object <object>)
    (<object> ^graspable true

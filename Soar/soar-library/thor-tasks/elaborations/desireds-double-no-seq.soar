@@ -1,8 +1,7 @@
 ## desireds-double-no-seq.soar -- thor-tasks: 10 elaborations.
 
 ## Elaborate desired break-mug-put-apple-in-sink -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*break-mug-put-apple-in-sink
-    :default
+sp {thor-tasks*elaborate*desired*break-mug-put-apple-in-sink
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection break-mug-put-apple-in-sink)
@@ -31,8 +30,7 @@ sp {elaborate*thor-soar*desired*break-mug-put-apple-in-sink
 }
 
 ## Elaborate desired break-mug-lightswitch-off -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*break-mug-lightswitch-off
-    :default
+sp {thor-tasks*elaborate*desired*break-mug-lightswitch-off
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection break-mug-lightswitch-off)
@@ -55,8 +53,7 @@ sp {elaborate*thor-soar*desired*break-mug-lightswitch-off
 }
 
 ## Elaborate desired lightswitch-off-put-potato-on-plate -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*lightswitch-off-put-potato-on-plate
-    :default
+sp {thor-tasks*elaborate*desired*lightswitch-off-put-potato-on-plate
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection lightswitch-off-put-potato-on-plate)
@@ -85,8 +82,7 @@ sp {elaborate*thor-soar*desired*lightswitch-off-put-potato-on-plate
 }
 
 ## Elaborate desired lightswitch-off-put-carrot-on-plate -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*lightswitch-off-put-carrot-on-plate
-    :default
+sp {thor-tasks*elaborate*desired*lightswitch-off-put-carrot-on-plate
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection lightswitch-off-put-carrot-on-plate)
@@ -115,8 +111,7 @@ sp {elaborate*thor-soar*desired*lightswitch-off-put-carrot-on-plate
 }
 
 ## Elaborate desired fill-mug-put-apple-in-sink -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*fill-mug-put-apple-in-sink
-    :default
+sp {thor-tasks*elaborate*desired*fill-mug-put-apple-in-sink
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection fill-mug-put-apple-in-sink)
@@ -146,8 +141,7 @@ sp {elaborate*thor-soar*desired*fill-mug-put-apple-in-sink
 
 ## Elaborate desired slice-apple potato-in-microwave -> sets desireds, desired, world-context ....
 ## Slice a apple
-sp {elaborate*thor-soar*desired*slice-apple*potato-in-microwave
-    :default
+sp {thor-tasks*elaborate*desired*slice-apple*potato-in-microwave
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-apple-potato-in-microwave)
@@ -158,9 +152,8 @@ sp {elaborate*thor-soar*desired*slice-apple*potato-in-microwave
                ^desired-count 2)
    (<desired1> ^object <object1>)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle|)
-   (<object-apple> ^class applesliced
+   (<object-apple> ^class apple
                     ^object-handle |unanchored-apple-handle|
                     ^anchored false)
    (<object-potato> ^object-handle |unanchored-potato-handle|
@@ -177,8 +170,7 @@ sp {elaborate*thor-soar*desired*slice-apple*potato-in-microwave
 }
 
 ## Elaborate desired break-mug-lightswitch-off-put-apple-in-sink -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*break-mug-lightswitch-off-put-apple-in-sink
-    :default
+sp {thor-tasks*elaborate*desired*break-mug-lightswitch-off-put-apple-in-sink
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection break-mug-lightswitch-off-put-apple-in-sink)
@@ -213,8 +205,7 @@ sp {elaborate*thor-soar*desired*break-mug-lightswitch-off-put-apple-in-sink
 }
 
 ## Elaborate desired slice-apple-potato-in-microwave-mug-in-sink -> sets desireds, desired, world-context ....
-sp {elaborate*thor-soar*desired*slice-apple-potato-in-microwave-mug-in-sink
-    :default
+sp {thor-tasks*elaborate*desired*slice-apple-potato-in-microwave-mug-in-sink
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-apple-potato-in-microwave-mug-in-sink)
@@ -225,9 +216,8 @@ sp {elaborate*thor-soar*desired*slice-apple-potato-in-microwave-mug-in-sink
                ^desired-count 3)
    (<desired1> ^object <object1>)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle1|)
-   (<object-apple> ^class applesliced
+   (<object-apple> ^class apple
                    ^object-handle |unanchored-apple-handle1|
                    ^anchored false)
    (<object-potato> ^object-handle |unanchored-potato-handle|
@@ -255,8 +245,7 @@ sp {elaborate*thor-soar*desired*slice-apple-potato-in-microwave-mug-in-sink
 }
 
 ## Elaborate desired slice-apple-lightswitch-on-potato-on-plate -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*slice-apple-lightswitch-on-potato-on-plate
-    :default
+sp {thor-tasks*elaborate*desired*slice-apple-lightswitch-on-potato-on-plate
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-apple-lightswitch-on-potato-on-plate)
@@ -268,9 +257,8 @@ sp {elaborate*thor-soar*desired*slice-apple-lightswitch-on-potato-on-plate
                ^desired-count 3
                ^world-context.objects.object <object-lightswitch> <object-potato> <object-plate> <object-apple>)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle|)
-   (<object-apple> ^class applesliced
+   (<object-apple> ^class apple
                    ^object-handle |unanchored-apple-handle|
                    ^anchored false)
    (<object2> ^activated true
@@ -292,8 +280,7 @@ sp {elaborate*thor-soar*desired*slice-apple-lightswitch-on-potato-on-plate
 }
 
 ## Elaborate desired slice-apple-lightswitch-on-carrot-on-plate -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*slice-apple-lightswitch-on-carrot-on-plate
-    :default
+sp {thor-tasks*elaborate*desired*slice-apple-lightswitch-on-carrot-on-plate
    (state <s> ^name thor-soar
               ^superstate nil
               ^flags.desired-selection slice-apple-lightswitch-on-carrot-on-plate)
@@ -305,9 +292,8 @@ sp {elaborate*thor-soar*desired*slice-apple-lightswitch-on-carrot-on-plate
                ^desired-count 3
                ^world-context.objects.object <object-lightswitch> <object-carrot> <object-plate> <object-apple>)
    (<object1> ^sliced true
-              ^class applesliced
               ^object-handle |unanchored-apple-handle|)
-   (<object-apple> ^class applesliced
+   (<object-apple> ^class apple
                    ^object-handle |unanchored-apple-handle|
                    ^anchored false)
    (<object2> ^activated true

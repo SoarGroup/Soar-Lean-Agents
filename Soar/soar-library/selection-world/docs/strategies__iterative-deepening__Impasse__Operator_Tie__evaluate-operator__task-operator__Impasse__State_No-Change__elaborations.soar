@@ -1,0 +1,30 @@
+## Removed from the library 4 Dec 2026 (v2.50, JL; World-Conventions L16-022): inactive, no rule creates a state named
+## failure-evaluation with ^feature-count. State grounding (ground-state.soar, L16-048) replaced them in v2.24. Kept for reference; not sourced.
+## elaborations.soar -- selection-world: 3 elaborations.
+
+## Elaborate failure-evaluation substate selection-superstate -> sets selection-s.
+sp {selection-world*elaborate*failure-evaluation*substate*selection-superstate
+   :default
+   (state <s> ^name failure-evaluation
+              ^superstate.selection-superstate <ss>)
+-->
+   (<s> ^selection-superstate <ss>)
+}
+
+## Elaborate failure-evaluation substate world.
+sp {selection-world*elaborate*failure-evaluation*substate*world
+   :default
+   (state <s> ^name failure-evaluation
+              ^superstate.world <w>)
+-->
+   (<s> ^world <w>)
+}
+
+## Elaborate failure-evaluation substate world2.
+sp {selection-world*elaborate*failure-evaluation*substate*world2
+   :default
+   (state <s> ^name failure-evaluation
+              ^superstate.superstate.world <w>)
+-->
+   (<s> ^world <w>)
+}

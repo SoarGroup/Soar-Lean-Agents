@@ -2,7 +2,6 @@
 
 ## Elaborate action-operators -> sets action-time.
 sp {thor-soar*elaborate*action-operators
-    :default
    (state <s> ^problem-space.name thor-world
               ^constants.action-time <action-time>
               ^flags.cost-metric time
@@ -15,7 +14,6 @@ sp {thor-soar*elaborate*action-operators
 
 ## Elaborate complex-action-operators -> sets action-time.
 sp {thor-soar*elaborate*complex-action-operators
-    :default
    (state <s> ^problem-space.name thor-world
               ^constants.complex-action-time <action-time>
               ^flags.cost-metric time
@@ -27,7 +25,6 @@ sp {thor-soar*elaborate*complex-action-operators
 
 ## Elaborate find-object -> sets action-time.
 sp {thor-soar*elaborate*find-object
-    :default
    (state <s> ^problem-space.name thor-world
               ^constants.complex-action-time <action-time>
               ^flags.cost-metric time
@@ -39,7 +36,6 @@ sp {thor-soar*elaborate*find-object
 
 ## Elaborate action-operators go-to -> sets action-time.
 sp {thor-soar*elaborate*action-operators*go-to
-    :default
    (state <s> ^problem-space.name thor-world
               ^constants.move-time <action-time>
               ^flags.cost-metric time
@@ -50,18 +46,25 @@ sp {thor-soar*elaborate*action-operators*go-to
 }
 
 ## Apply action-times -> sets time.
-sp {apply*action-times
-    :default
-   (state <s> ^operator <op>
+## v2.50 (JL, 2 Dec 2026): the time is added once for each operator, marked on the world by the operator's ^version-tag
+## (^timed-tag; selection-world gives every proposed operator of a look-ahead state a tag). The rule replaces the ^time it
+## tests, so without the mark it fired on every elaboration cycle while an operator whose application changed nothing
+## stayed selected; the look-ahead state then stayed the active level and no rule in the states below it could fire.
+sp {thor-soar*apply*action-times
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
               ^internal-actions true
               ^flags.cost-metric time
               ^world <world>)
-   (<world> ^time <time>)
+   (<world> ^time <time>
+           -^timed-tag <tag>)
    (<op> ^name <name>
          ^action-time <action-time>
+         ^version-tag <tag>
          ^pre-conditions-satisfied true)
 -->
    (<world> ^time <time> -
-                  (+ <time> <action-time>))
+                  (+ <time> <action-time>)
+            ^timed-tag <tag>)
    (log 1 (crlf) |Increment internal time: | (+ <time> <action-time>))
 }

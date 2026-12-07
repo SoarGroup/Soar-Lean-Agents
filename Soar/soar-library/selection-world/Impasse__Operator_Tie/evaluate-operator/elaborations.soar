@@ -1,0 +1,1604 @@
+## elaborations.soar -- selection-world: 85 elaborations, 1 proposal, 1 compare, 23 applications.
+
+## ==== selection space ====
+
+## Elaborate selection selection-substate -> sets selection-sup.
+sp {selection-world*elaborate*selection*selection-substate
+   :default
+   (state <s> ^superstate <ss>)
+   (<ss> ^name selection)
+-->
+   (<s> ^selection-superstate <ss>)
+}
+
+## Elaborate evaluate-operator evaluate-operator internal-actions -> sets internal-actions, real, top-state ....
+sp {selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions
+   :default
+   (state <s> ^name evaluate-operator)
+-->
+   (force-learn <s>)
+   (<s> ^internal-actions true
+        ^real false
+        ^top-state <s>
+        ^deep-copy-world true)
+}
+
+## Elaborate selection selection-substate copy -> sets selection-supe.
+sp {selection-world*elaborate*selection*selection-substate*copy
+   :default
+   (state <s> ^superstate <ss>)
+   (<ss> -^name selection
+          ^selection-superstate <sss>)
+-->
+   (<s> ^selection-superstate <sss>)
+}
+
+## Elaborate evaluate-operator state desireds -> sets desireds, duplicate-of, desired-count.
+## Create new desireds to which desired will be copied
+sp {selection-world*elaborate*evaluate-operator*state*desireds
+   :default
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^superstate.operator <super-operator>)
+   (<super-operator>  -^default-desired-copy yes
+                       ^name evaluate-operator
+                       ^evaluation.desireds <desireds>)
+   (<desireds> ^desired-count <desired-count>)
+-->
+   (<s> ^desireds <desireds2>)
+   (<desireds2> ^duplicate-of <desireds>
+                ^desired-count <desired-count>)}
+
+## Elaborate evaluate-operator state name.
+## Copies down name of supersuper state to be name of substate
+sp {selection-world*elaborate*evaluate-operator*state*name
+   :default
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^superstate.operator <super-operator>)
+   (<super-operator> ^name evaluate-operator
+                     ^superstate.name {<> evaluate-operator <name> })
+-->
+   (<s> ^name <name>)}
+
+## Elaborate evaluate-operator untried-tied-operator -> sets untried-tied-oper.
+## Propose look-ahead-operator
+sp {selection-world*elaborate*evaluate-operator*untried-tied-operator
+   :default
+   (state <s> ^look-ahead-operator <operator>
+             -^tried-tied-operator <operator>)
+-->
+   (<s> ^untried-tied-operator <operator>)}
+
+## Elaborate evaluate-operator world real false -> sets real.
+## v2.45: every copied (look-ahead) world is marked ^real false, so rules recognize a hypothetical world by a positive test
+## (^world.real false) instead of -^world.real true (World-Conventions L16-005).
+sp {selection-world*elaborate*evaluate-operator*world*real*false
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>)
+-->
+   (<new-world> ^real false)}
+
+## Elaborate evaluate-operator time anchored-world -> sets anchor.
+sp {selection-world*elaborate*evaluate-operator*time*anchored-world
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of.anchored-world <true>)
+-->
+   (<new-world> ^anchored-world <true>)}
+
+## Elaborate evaluate-operator time anchored-world false -> sets ancho.
+sp {selection-world*elaborate*evaluate-operator*time*anchored-world*false
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+  -(<new-world> ^duplicate-of.anchored-world <true>)
+-->
+   (<new-world> ^anchored-world false)}
+
+## Elaborate evaluate-operator time initialize-room false -> sets ancho.
+sp {selection-world*elaborate*evaluate-operator*time*initialize-room*false
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <world>)
+   (<world> -^room-name <room>
+            -^anchored-world true)
+-->
+   (<new-world> ^anchored-world false)}
+
+## Elaborate evaluate-operator default-state-copy-stamp -> sets parent-stamp (v2.28).
+## The look-ahead world starts with the version stamp of the world it was copied from (see ground-state.soar).
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-stamp
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of.stamp <p>)
+-->
+   (<new-world> ^parent-stamp <p>)}
+
+## Elaborate evaluate-operator default-state-copy-steps -> sets parent-steps (v2.47).
+## The look-ahead world starts with the look-ahead step count of the world it was copied from (0 below the real world), so
+## ^look-ahead-steps (ground-state.soar) counts the operators applied on the whole look-ahead path.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-steps
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of.look-ahead-steps <n>)
+-->
+   (<new-world> ^parent-steps <n>)}
+
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-steps*zero
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old>)
+   (<old> -^look-ahead-steps)
+-->
+   (<new-world> ^parent-steps 0)}
+
+## Object sets (v2.49, World-Conventions L7-029): ^objects.object holds every object of a world, and a typed object is
+## also in the set of its type, ^objects.T, with ^type T. Programs write the type sets; this rule adds each typed object to
+## ^object, so every library rule reaches objects through the constant attribute ^object (indexed by Soar) as in v2.48, and a
+## rule learned in a look-ahead tests (<objs> ^object <x>), never the unindexed (<objs> ^<T> <x>). Agents in the legacy layout
+## (every object under ^objects.object, no type sets) are unchanged. The rule matches only in the state that holds the world, not
+## in substates that share their superstate's world (arithmetic-solve-problem: 14,832 firings in 273 decisions otherwise).
+sp {selection-world*elaborate*world*objects*object
+   :default
+   (state <s> ^world <w>
+             -^superstate.world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^<obj-type> <o>)
+   (<o> ^type <obj-type>)
+-->
+   (<objs> ^object <o>)}
+
+## Elaborate evaluate-operator default-state-copy-object -> sets object, object-handle, duplicate-of.
+## The copy writes its own copy-map entry (v2.49; v2.45-v2.48: copy-map*copied).
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-object
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^objects <new-objects>
+                ^copy-map <map>
+                ^duplicate-of.objects.object <old-object>)
+   (<old-object> ^object-handle <handle>
+                -^static true)
+-->
+   (<new-objects> ^object <new-object>)
+   (<new-object> ^object-handle <handle>
+                 ^duplicate-of <old-object>)
+   (<map> ^<old-object> <new-object>)}
+
+## A typed copy joins the set of its type in the same elaboration as its attributes are copied (v2.49, L7-029), so a
+## rule that reaches objects through a type set (^objects.T) never sees a copy without its attributes. In v2.48 such rules
+## tested ^type, which arrived with the other attributes. The type is read from the object's own ^type, not from the old
+## world's type set: the copy then tests the old object only through ^objects.object, as default-state-copy-object does, so a
+## learned rule has one set condition per object, (<objs> ^object <x>), and (<x> ^type T) (Sujiko with learning, 600
+## decisions: 16 s; 33 s with a second test of the type set). In a look-ahead copy of a world in the legacy layout, an object
+## with ^type T is also put in a T set, which legacy rules do not test.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-object*type-set
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^objects <new-objects>
+                ^copy-map <map>
+                ^duplicate-of.objects.object <old-object>)
+   (<old-object> ^type <obj-type>)
+   (<map> ^<old-object> <new-object>)
+   (<new-object> ^duplicate-of <old-object>)
+-->
+   (<new-objects> ^<obj-type> <new-object>)}
+
+## Static objects (v2.48 candidate, World-Conventions L7-028): an object marked ^static true is one no operator changes, so the
+## look-ahead world shares it instead of copying it: the new world's ^objects holds the same identifier (in ^object and, if
+## typed, in the set of its type), and copy-map*static maps it to itself, so relations to it are copied with the object itself
+## as their argument (v2.49: relation-copy variants that took a static argument directly were tried and dropped: learned
+## rules then lost the identity of that argument, English towers-of-hanoi with learning made one move and stopped).
+sp {selection-world*elaborate*evaluate-operator*default-state-share-static-object
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^objects <new-objects>
+                ^duplicate-of.objects.object <old-object>)
+   (<old-object> ^static true)
+-->
+   (<new-objects> ^object <old-object>)}
+
+sp {selection-world*elaborate*evaluate-operator*default-state-share-static-object*type-set
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^objects <new-objects>
+                ^duplicate-of.objects.object <old-object>)
+   (<old-object> ^static true
+                 ^type <obj-type>)
+-->
+   (<new-objects> ^<obj-type> <old-object>)}
+
+## Copy map (v2.45): ^copy-map on the new world has one WME per object, whose attribute is the old object and whose value is
+## the object's copy in the new world (L7-026). Relation copies look up their arguments here: the
+## lookup is joined on the map's identifier, where matching the arguments' handles against every new object built about
+## relations x objects partial matches in each copy (KenKen 6-2: about 300,000; Soar - To-do row 5).
+sp {selection-world*elaborate*evaluate-operator*copy-map
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>)
+-->
+   (<new-world> ^copy-map <map>)}
+
+## copy-map*copied (v2.45-v2.48) is folded into default-state-copy-object (v2.49): the copy writes its own map entry.
+## Elaborate evaluate-operator default-state-copy-object-attributes.
+## Careful on copying ones that are elaborations. So issues here
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-object-attributes
+   :default
+   (state <s> ^deep-copy-world true
+              ^world.objects.object <new-object>
+              ^superstate.operator.super-problem-space <ps>)
+   (<new-object> ^duplicate-of <old-object>)
+   (<old-object> ^{ <> object-handle <> duplicate-of <> anchored <attribute> } <value>)
+  -(<ps> ^dont-copy-object-attribute <attribute>)
+-->
+   (<new-object> ^<attribute> <value>)}
+
+## Elaborate evaluate-operator default-state-copy-object-attributes anchored -> sets a.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-object-attributes*anchored
+   :default
+   (state <s> ^deep-copy-world true
+              ^world.objects.object <new-object>)
+   (<new-object> ^duplicate-of <old-object>)
+   (<old-object> ^anchored <value>) # don't copy accessible because it is an elaboration
+  -(<new-object> ^anchored <> <value>)  ## MEans can only have one value... Will get overflow if two values
+-->
+   (<new-object> ^anchored <value>)}
+
+## Static objects map to themselves (v2.48, L7-026, L7-028).
+sp {selection-world*elaborate*evaluate-operator*copy-map*static
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^copy-map <map>
+                ^duplicate-of.objects.object <old-object>)
+   (<old-object> ^static true)
+-->
+   (<map> ^<old-object> <old-object>)}
+
+## Relation copies (v2.45). A relation is copied with its arguments looked up in the copy map (L7-026).
+## above
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*in-container*above-location
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>
+                ^copy-map <map>)
+   (<old-world> ^above <relation-object>)
+   (<relation-object> ^argument1 <old-argument1>
+                      ^argument2 <old-argument2>)
+   (<map> ^<old-argument1> <new-argument1>
+          ^<old-argument2> <new-argument2>)
+-->
+   (<new-world> ^above <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^argument1 <new-argument1>
+                          ^argument2 <new-argument2>)
+}
+
+## on
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*in-container*on-location
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>
+                ^copy-map <map>)
+   (<old-world> ^on <relation-object>)
+   (<relation-object> ^argument1 <old-argument1>
+                      ^argument2 <old-argument2>)
+   (<map> ^<old-argument1> <new-argument1>
+          ^<old-argument2> <new-argument2>)
+-->
+   (<new-world> ^on <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^argument1 <new-argument1>
+                          ^argument2 <new-argument2>)
+}
+
+## in
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*in-container*in-location
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>
+                ^copy-map <map>)
+   (<old-world> ^in <relation-object>)
+   (<relation-object> ^argument1 <old-argument1>
+                      ^argument2 <old-argument2>)
+   (<map> ^<old-argument1> <new-argument1>
+          ^<old-argument2> <new-argument2>)
+-->
+   (<new-world> ^in <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^argument1 <new-argument1>
+                          ^argument2 <new-argument2>)
+}
+
+## Copy any relation the task declares: (<problem-space> ^copy-relation <name>) on the task's problem space.
+## (P-004) Relations are copied by name; on, above, in are always copied by the rules above. Do not declare derived relations
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*declared
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>
+              ^superstate.operator.super-problem-space.copy-relation <relation>)
+   (<new-world> ^duplicate-of <old-world>
+                ^copy-map <map>)
+   (<old-world> ^<relation> <relation-object>)
+   (<relation-object> ^argument1 <old-argument1>
+                      ^argument2 <old-argument2>)
+   (<map> ^<old-argument1> <new-argument1>
+          ^<old-argument2> <new-argument2>)
+-->
+   (<new-world> ^<relation> <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^argument1 <new-argument1>
+                          ^argument2 <new-argument2>)
+}
+
+## Shared relation (v2.48 candidate, L7-028): a relation the task declares with (<problem-space> ^share-relation <name>) is
+## one no operator changes, between static objects; the look-ahead world gets the same relation identifier, not a copy.
+sp {selection-world*elaborate*evaluate-operator*default-state-share-relation*declared
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>
+              ^superstate.operator.super-problem-space.share-relation <relation>)
+   (<new-world> ^duplicate-of <old-world>)
+   (<old-world> ^<relation> <relation-object>)
+-->
+   (<new-world> ^<relation> <relation-object>)
+}
+
+## Declared relation with one argument (v2.29), for example a maintained ^clear.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*declared*one-argument
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>
+              ^superstate.operator.super-problem-space.copy-relation <relation>)
+   (<new-world> ^duplicate-of <old-world>
+                ^copy-map <map>)
+   (<old-world> ^<relation> <relation-object>)
+   (<relation-object> ^argument1 <old-argument1>
+                     -^argument2)
+   (<map> ^<old-argument1> <new-argument1>)
+-->
+   (<new-world> ^<relation> <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^argument1 <new-argument1>)
+}
+
+## Elaborate evaluate-operator default-state-copy-relation controlled-by -> sets controlled-by.
+## No need to copy as will never be destroyed or modified. Can use original
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*controlled-by
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of.controlled-by <controlled-by>)
+-->
+   (<new-world> ^controlled-by <controlled-by>)
+}
+
+## Elaborate evaluate-operator default-state-copy-relation holding -> sets holding-object.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*holding
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>
+                ^objects.object <new-world-object>)
+   (<new-world-object> ^object-handle <object-handle>)
+   (<old-world> ^holding-object.object-handle <object-handle>)
+-->
+   (<new-world> ^holding-object <new-world-object>)
+}
+
+## Elaborate evaluate-operator default-state-copy-relation holding none -> sets holding-object.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*holding*none
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>)
+   (<old-world> ^holding-object.object-handle none)
+-->
+   (<new-world> ^holding-object.object-handle none)
+}
+
+## Elaborate evaluate-operator default-state-copy-self -> sets m.
+## Need to copy because it is internally created.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-self
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of.self.mobile <mobile>
+                ^self <new-self>)
+-->
+   (<new-self> ^mobile <mobile>)
+}
+
+## Elaborate evaluate-operator default-state-copy-relation future-event -> sets future-event, duplicate-of, type.
+## v2.45: copies every future event, whatever its arguments (before: only events with ^argument1 and ^argument2 both in the
+## copied world and a ^property-change-count; others, such as Thor's broken-egg event, were left out of the look-ahead).
+## The arguments, counts and completion time are copied by the rules below.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-relation*future-event
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>)
+   (<old-world> ^future-event <relation-object>)
+   (<relation-object> ^type <type>)
+-->
+   (<new-world> ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^type <type>)
+}
+
+## Elaborate evaluate-operator default-state-copy future-event argument -> sets argument1, argument2 or argument3.
+## Re-links each argument to the copied object with the same handle.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy*future-event*argument
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^future-event <new-relation-object>
+                ^objects.object <object-new>)
+   (<new-relation-object> ^duplicate-of <relation-object>)
+   (<relation-object> ^{ << argument1 argument2 argument3 >> <arg> } <object-value>)
+   (<object-value> ^object-handle <object-handle>)
+   (<object-new> ^object-handle <object-handle>)
+-->
+   (<new-relation-object> ^<arg> <object-new>)
+}
+
+## Elaborate evaluate-operator default-state-copy future-event count -> sets argument-count, property-change-count.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy*future-event*count
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>)
+   (<relation-object> ^{ << argument-count property-change-count >> <attr> } <n>)
+-->
+   (<new-relation-object> ^<attr> <n>)
+}
+
+## Elaborate evaluate-operator default-state-copy future-event completion-time -> sets completion-time.
+## Where the copied clock keeps its time (nested evaluations, L15-012), the completion time is copied unchanged.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy*future-event*completion-time
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of.completion-time <ctime>)
+  -{(<s> ^name evaluate-operator
+         ^superstate.top-selection true)
+    (<new-world> ^anchored-world true)}
+-->
+   (<new-relation-object> ^completion-time <ctime>)
+}
+
+## Elaborate evaluate-operator default-state-copy future-event completion-time rebaseline -> sets completion-time.
+## v2.45: an evaluation directly under the top selection starts its clock at 0 (selection-world*elaborate*evaluate-operator*time*copy*lock-in),
+## so a pending event's completion time is re-based to the time remaining: completion-time minus the copied world's ^time.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy*future-event*completion-time*rebaseline
+   :default
+   (state <s> ^name evaluate-operator
+              ^superstate.top-selection true
+              ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^anchored-world true
+                ^duplicate-of.time <old-time>
+                ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of.completion-time { > <old-time> <ctime> })
+-->
+   (<new-relation-object> ^completion-time (- <ctime> <old-time>))
+}
+
+## Elaborate evaluate-operator default-state-copy future-event completion-time rebaseline due -> sets completion-time 0.
+## An event already due (completion time not later than the copied world's ^time) is due at once in the look-ahead.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy*future-event*completion-time*rebaseline*due
+   :default
+   (state <s> ^name evaluate-operator
+              ^superstate.top-selection true
+              ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^anchored-world true
+                ^duplicate-of.time <old-time>
+                ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of.completion-time <= <old-time>)
+-->
+   (<new-relation-object> ^completion-time 0)
+}
+
+## Elaborate evaluate-operator default-state-copy future-event completion-time no clock -> sets completion-time.
+## A top-level evaluation whose source world has no ^time keeps the completion time.
+sp {selection-world*elaborate*evaluate-operator*default-state-copy*future-event*completion-time*no-clock
+   :default
+   (state <s> ^name evaluate-operator
+              ^superstate.top-selection true
+              ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^anchored-world true
+                ^duplicate-of <old-world>
+                ^future-event <new-relation-object>)
+   (<old-world> -^time)
+   (<new-relation-object> ^duplicate-of.completion-time <ctime>)
+-->
+   (<new-relation-object> ^completion-time <ctime>)
+}
+
+## Elaborate evaluate-operator default-state-copy-property-change -> sets property-change, object, property-handle ....
+## copies property-change to copied future-event
+## must use the local version of <object> via <object-handle>
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-property-change
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>
+                ^future-event <new-relation-object>
+                ^objects.object <copied-object>)
+   (<copied-object> ^object-handle <object-handle>)
+   (<new-relation-object> ^duplicate-of <relation-object>)
+   (<old-world> ^future-event <relation-object>)
+   (<relation-object> ^property-change <property-change>)
+   (<property-change> ^object.object-handle <object-handle>
+                      ^property-handle <property-handle>
+                      ^original-property-value <original-property-value>
+                      ^new-property-value <new-property-value>)
+-->
+   (<new-relation-object> ^property-change <new-property-change>)
+   (<new-property-change> ^object <copied-object>
+                          ^property-handle <property-handle>
+                          ^original-property-value <original-property-value>
+                          ^new-property-value <new-property-value>)
+}
+
+## Elaborate evaluate-operator default-state-copy-primary-property-change -> sets primary-property-change.
+## v2.45: matches the copied property change by object handle and property (before, it required the copy to point to the
+## original object, which the copy never does, so ^primary-property-change was never copied).
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-primary-property-change
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>
+                          ^property-change <new-property-change>)
+   (<relation-object> ^primary-property-change <primary>)
+   (<primary> ^object.object-handle <object-handle>
+              ^property-handle <property-handle>)
+   (<new-property-change> ^object.object-handle <object-handle>
+                          ^property-handle <property-handle>)
+-->
+   (<new-relation-object> ^primary-property-change <new-property-change>)
+}
+
+## Elaborate evaluate-operator default-state-copy-new-desired -> sets new-desired, object.
+## copies new-desired
+## must use the local version of <object> via <object-handle>
+sp {selection-world*elaborate*evaluate-operator*default-state-copy-new-desired
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of <old-world>
+                ^future-event <new-relation-object>)
+   (<new-relation-object> ^duplicate-of <relation-object>)
+   (<old-world> ^future-event <relation-object>)
+   (<relation-object> ^new-desired <new-desired>)
+   (<new-desired> ^object <new-desired-object>)
+-->
+   (<new-relation-object> ^new-desired <new-desired2>)
+   (<new-desired2> ^object <new-desired-object>)
+}
+
+## Propose evaluate-operator look-ahead acceptable.
+sp {selection-world*propose*evaluate-operator*look-ahead*acceptable
+   :default
+   (state <s> ^look-ahead-operator <operator>
+              ^untried-tied-operator <operator>
+             -^duplicate-look-ahead-operator)   # v2.50: the task's own proposal is applied instead (see the *duplicate rule below)
+-->
+   (<s> ^operator <operator> +)}
+
+## Apply evaluate-operator -> sets duplica.
+sp {selection-world*apply*evaluate-operator*state*duplicate-of
+   :default
+   (state <s> ^superstate <superstate>
+              ^default-state-copy yes)
+   (<superstate> ^operator <super-operator>)
+   (<super-operator> ^name evaluate-operator
+                     ^superstate <sss>)
+-->
+   (<s> ^duplicate-of <sss>)}
+
+## Apply look-ahead tried-tied-operator -> sets tried-tied-oper.
+sp {selection-world*apply*look-ahead*tried-tied-operator
+   :default
+   (state <s> ^operator <operator>
+              ^look-ahead-operator <operator>)
+-->
+   (<s> ^tried-tied-operator <operator>)}
+
+## Apply evaluate-operator -> sets symbolic-val.
+## Return Results
+## v2.50 (4 Dec 2026, JL): lose (a loss in a two-player game; a reject, like failure) is returned too: a game rule marks a
+## look-ahead state ^lose <desireds>. Before, the reject rule read lose but nothing returned it.
+## v2.47: a failure (partial-failure, exhaustion-failure, failure, prohibit-failure) is not passed back from a look-ahead state
+## that continued at random (^random-continuation true, soar-base/simple.soar): it shows only that one random path failed, not
+## that the evaluated operator fails; it is passed back as random-path-failure (rule below). Successes are passed back as before.
+## (Soar - To-do row 6: water-jug-look-ahead-rl learned 'pour 3->5 from (3,0) is partial-failure' after a random pour back.)
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal
+   :default
+   (state <s> ^superstate <superstate>
+              ^ { << required-success partial-success indifferent >> <svalue> } <desireds2>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^symbolic-value <svalue>)}
+
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure
+   :default
+   (state <s> ^superstate <superstate>
+             -^random-continuation true
+              ^ { << partial-failure exhaustion-failure no-evaluation failure lose prohibit-failure >> <svalue> } <desireds2>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^symbolic-value <svalue>)}
+
+## A failure after a random continuation is passed back as random-path-failure (it does not show that the evaluated operator fails).
+## v2.50 (4 Dec 2026, JL): random-path-failure is a value of its own (L16-047); it was depth-exceeded with ^random-failure true.
+## It behaves as depth-exceeded: no preference by itself, not chunked, evaluated again at the next depth, worst at the maximum depth.
+## v2.49: the evaluation is also marked ^random-failure true (no rule uses the mark; a preference against marked evaluations was
+## tried on 28 Nov 2026 and dropped: Rosie suko seed 3 and sujiko seed 2 lost again, as before the v2.49 marker repair).
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure*random-continuation
+   :default
+   (state <s> ^quiescence t   # no chunk (as for the other depth-exceeded results)
+              ^superstate <superstate>
+              ^random-continuation true
+              ^ { << partial-failure exhaustion-failure no-evaluation failure lose prohibit-failure constraint-failure >> <svalue> } <desireds2>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+-->
+   (<evaluation> ^symbolic-value random-path-failure)}
+
+## Apply evaluate-operator -> sets symbolic-va.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success
+   :default
+   (state <s> ^superstate <superstate>
+              ^success <desireds2>
+              ^flags.cost-metric none
+             -^flags.iterative-step cost
+             -^cost-exceeded true)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^symbolic-value success)}
+
+## Apply evaluate-operator -> sets symbolic-value success with a cost metric and a task state value (the path cost is not returned).
+## With a cost metric and no state value selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost returns the success
+## together with its path cost, so the chunk built from the result holds both and a success is never learned without its cost.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success*state-value
+   :default
+   (state <s> ^superstate <superstate>
+              ^success <desireds2>
+              ^flags.cost-metric << unit time >>
+              ^state-value <state-value>
+             -^flags.iterative-step cost
+             -^cost-exceeded true)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^symbolic-value success)}
+
+## Apply evaluate-operator -> sets symbolic-value success under cost-cap iteration (waits for the current cost-within-cap marker).
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success*cost-cap
+   :default
+   (state <s> ^superstate <superstate>
+              ^success <desireds2>
+              ^flags.iterative-step cost
+              ^cost-within-cap true
+             -^cost-exceeded true)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^symbolic-value success)}
+
+## Apply evaluate-operator -> sets numeri.
+sp {selection-world*apply*evaluate-operator*numeric-evaluation*from-subgoal
+   :default
+   (state <superstate> ^superstate <s>
+                       ^desireds <desireds2>
+                       ^numeric-value <v>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<s> ^operator <super-operator>
+        ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^numeric-value <v>)}
+
+## Apply evaluate-operator -> sets expecte.
+sp {selection-world*apply*evaluate-operator*expected-evaluation*from-subgoal
+   :default
+   (state <superstate> ^superstate <s>
+                       ^desireds <desireds2>
+                       ^expected-value <v>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<s> ^operator <super-operator>
+        ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+-->
+   (<evaluation> ^expected-value <v>)}
+
+## Apply evaluate-operator state world-copy -> sets world, objects, self ....
+## Creates world pointer and initiailized objects and self from super.superstate for deep copy
+sp {selection-world*apply*evaluate-operator*state*world-copy
+   :default
+   (state <s> ^impasse no-change
+              ^deep-copy-world true
+              ^attribute operator
+              ^superstate <ss>)
+   (<ss> ^superstate.world <old-world>
+         ^operator <super-operator>)
+-->
+   (<s> ^world <new-world>)
+   (<new-world> ^objects <objects>
+                ^self <self>
+                ^duplicate-of <old-world>)}
+
+## Apply evaluate-operator -> sets symbolic-value, failure-string.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*constraint-failure
+   :default
+   (state <s> ^superstate <superstate>
+             -^random-continuation true
+              ^constraint-failure <desireds2>
+              ^failure-string <failure-string>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (<evaluation> ^symbolic-value constraint-failure
+                 ^failure-string <failure-string>)}
+
+## Elaborate evaluate-operator state desireds better -> copies ^better (v2.40) and ^best (v2.45) to the look-ahead desireds, so nested selections
+## compare numeric values the way the top selection does.
+sp {selection-world*elaborate*evaluate-operator*state*desireds*better
+   :default
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^desireds <desireds2>)
+   (<desireds2> ^duplicate-of <desireds>)
+   (<desireds> ^{ << better best >> <attr> } <value>)
+-->
+   (<desireds2> ^<attr> <value>)}
+
+## v2.50 (JL, 2 Dec 2026): when the task proposes the look-ahead operator again in the look-ahead state, a strategy can mark that
+## proposal ^duplicate-look-ahead-operator and require it (iterative deepening does). The copy is then neither proposed nor
+## required (the two rules above and in task-operator.soar test -^duplicate-look-ahead-operator); with both required, every
+## such evaluation ended in an operator constraint-failure. The duplicate's arguments are objects of the look-ahead world, the
+## copy's are the objects of the world above. Applying the duplicate counts as trying the look-ahead operator.
+sp {selection-world*apply*look-ahead*tried-tied-operator*duplicate
+   :default
+   (state <s> ^operator <operator>
+              ^duplicate-look-ahead-operator <operator>
+              ^look-ahead-operator <look-ahead-operator>)
+-->
+   (<s> ^tried-tied-operator <look-ahead-operator>)}
+
+## ==== iterative deepening ====
+
+## Elaborate evaluate-operator current-evaluate-depth -> sets current-evaluation-depth.
+sp {selection-world*elaborate*evaluate-operator*current-evaluate-depth
+   :default
+   (state <s> ^superstate.operator <operator>
+              ^flags.iterative-step << operator cost >>)
+   (<operator> ^name evaluate-operator
+               ^current-evaluation-depth.value <current-evaluation-depth>)
+-->
+   (<s> ^current-evaluation-depth.value <current-evaluation-depth>)
+}
+
+## Elaborate evaluate-operator current-evaluate-depth tie-impasse -> sets current-evaluation-depth.
+sp {selection-world*elaborate*evaluate-operator*current-evaluate-depth*tie-impasse
+   :default
+   (state <s> ^superstate.operator <operator>
+              ^flags.iterative-step tie-impasse)
+   (<operator> ^name evaluate-operator
+               ^current-evaluation-depth.value <current-evaluation-depth>)
+-->
+   (<s> ^current-evaluation-depth.value (- <current-evaluation-depth> 1))
+}
+
+## Elaborate operator internal iterative-deepening error.
+sp {selection-world*elaborate*operator*internal*iterative-deepening*error
+   :default
+   (state <s> ^current-evaluation-depth <current-evaluation-depth>)
+   (<current-evaluation-depth> ^value < 0)
+-->
+   (log 1 (crlf) |Error - Current-evaluation-depth is < 0 | <current-evaluation-depth>)
+}
+
+## Apply evaluate-operator -> sets symbolic-value.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*depth-exceeded
+   :default
+   (state <s> ^quiescence t   # v2.46: no chunk (depth-exceeded rests on the absence of failure and success)
+              ^selection-superstate <superstate>
+              ^depth-exceeded.duplicate-of <desireds>)
+   (<superstate> ^operator <so>
+                 ^evaluation <evaluation>)
+   (<so> ^name evaluate-operator
+         ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+-->
+   (<evaluation> ^symbolic-value depth-exceeded)}
+
+## Apply evaluate-operator -> sets estimated-total-cost for a depth-exceeded branch (operator step).
+## The path cost so far (plus the task's optional ^estimated-remaining-cost) bounds the cost of any solution through this branch.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*depth-exceeded*numeric
+   :default
+   (state <s> ^quiescence t   # v2.46: no chunk (depth-exceeded rests on the absence of failure and success)
+              ^selection-superstate <superstate>
+              ^depth-exceeded.duplicate-of <desireds>
+              ^flags.cost-metric << unit time >>
+             -^progress-cut true
+              ^world <world>)
+   (<world> ^anchored-world true
+            ^path-cost <cost>
+           -^estimated-remaining-cost)
+   (<superstate> ^operator <so>
+                 ^evaluation <evaluation>)
+   (<so> ^name evaluate-operator
+         ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+-->
+   (<evaluation> ^estimated-total-cost <cost>)}
+
+## As above, with a task-supplied admissible estimate of the remaining cost.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*depth-exceeded*numeric*remaining
+   :default
+   (state <s> ^quiescence t   # v2.46: no chunk (depth-exceeded rests on the absence of failure and success)
+              ^selection-superstate <superstate>
+              ^depth-exceeded.duplicate-of <desireds>
+              ^flags.cost-metric << unit time >>
+             -^progress-cut true
+              ^flags.heuristic-weight <weight>
+              ^world <world>)
+   (<world> ^anchored-world true
+            ^path-cost <cost>
+            ^estimated-remaining-cost <rem>)
+   (<superstate> ^operator <so>
+                 ^evaluation <evaluation>)
+   (<so> ^name evaluate-operator
+         ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+-->
+   (<evaluation> ^estimated-total-cost (+ <cost> (* <weight> <rem>)))}
+
+## ==== agent-world look-ahead state (from agent-world, v2.50) ====
+
+## Elaborate evaluate-operator evaluate-operator external-top-state -> sets external-top-state.
+sp {selection-world*elaborate*evaluate-operator*evaluate-operator*external-top-state
+   :default
+   (state <s> ^name evaluate-operator
+              ^superstate.superstate.external-top-state <external-top-state>)
+-->
+   (<s> ^external-top-state <external-top-state>)
+}
+
+## Elaborate evaluate-operator state look-ahead-operator copy -> sets look-ahead-operator, copied-from.
+sp {selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy
+   :default
+   (state <s> ^problem-space.name <problem-space-name>
+              ^superstate.operator <super-operator>)
+   (<super-operator> ^name evaluate-operator
+                     ^super-operator <super-super-operator>
+                     ^super-problem-space.name <problem-space-name>)
+-->
+   (<s> ^look-ahead-operator <copy>)
+   (<copy> ^copied-from <super-super-operator>)
+}
+
+## Elaborate evaluate-operator look-ahead-operator copy attributes.
+## v2.48 candidate: ^version-tag is not copied. The copy gets its own tag (ground-state.soar); with the original's as well,
+## the local-version rules fired once per tag, so worlds got several versions at once and the work multiplied with depth
+## (Soar - To-do row 43: 8-men-on-a-raft 15,294 decisions in 31 s again, no finish in 900 s on v2.47).
+sp {selection-world*elaborate*evaluate-operator*look-ahead-operator*copy*attributes
+   :default
+   (state <s> ^look-ahead-operator <copy>)
+   (<copy> ^copied-from <real>)
+   (<real> ^{ <> copied-from <> evaluation <> super-operator <> desireds <> version-tag <attribute> } <value>)
+-->
+   (<copy> ^<attribute> <value>)
+}
+
+## Elaborate evaluate-operator look-ahead-operator copy desireds (v2.47, JL): the copy gets its own ^desireds (the
+## operator's preconditions). Until v2.46 the copy shared the tied operator's ^desireds, so the o-supported achievement
+## rules (then agent-world*apply*operator*acheived-desired*handle; i-supported elaborations since v2.50, *anchored-only, *info), matching the selected copy in a
+## look-ahead world, wrote ^achieved and removed ^unachieved on the real operator's preconditions, which then stayed
+## after the look-ahead ended (stale ^pre-conditions-satisfied; a Soar crash in a gen3 Tower of Hanoi agent).
+## The copy is one level deep: its ^desired structures are the original's; ^next-desireds is copied the same way.
+sp {selection-world*elaborate*evaluate-operator*look-ahead-operator*copy*desireds
+   :default
+   (state <s> ^look-ahead-operator <copy>)
+   (<copy> ^copied-from <real>)
+   (<real> ^desireds <desireds>)
+-->
+   (<copy> ^desireds <copy-desireds>
+           ^desireds-copy <copy-desireds>)
+   (<copy-desireds> ^copied-from <desireds>)
+}
+
+## Elaborate evaluate-operator look-ahead-operator copy next-desireds: a copied ^desireds gets its own ^next-desireds.
+sp {selection-world*elaborate*evaluate-operator*look-ahead-operator*copy*next-desireds
+   :default
+   (state <s> ^look-ahead-operator <copy>)
+   (<copy> ^desireds-copy <copy-desireds>)
+   (<copy-desireds> ^copied-from <desireds>)
+   (<desireds> ^next-desireds <next>)
+   (<next> -^loop-start true)
+-->
+   (<copy-desireds> ^next-desireds <copy-next>)
+   (<copy> ^desireds-copy <copy-next>)
+   (<copy-next> ^copied-from <next>)
+}
+
+## Elaborate evaluate-operator look-ahead-operator copy next-desireds loop-start -> sets next-desireds.
+## A chain that loops back is not copied again: the copy points to the loop start itself (L8-027), so the
+## recursive copy ends.
+sp {selection-world*elaborate*evaluate-operator*look-ahead-operator*copy*next-desireds*loop-start
+   :default
+   (state <s> ^look-ahead-operator <copy>)
+   (<copy> ^desireds-copy <copy-desireds>)
+   (<copy-desireds> ^copied-from <desireds>)
+   (<desireds> ^next-desireds <next>)
+   (<next> ^loop-start true)
+-->
+   (<copy-desireds> ^next-desireds <next>)
+}
+
+## Elaborate evaluate-operator look-ahead-operator copy desireds attributes: every attribute of the original desireds
+## except the counts, which the count rules compute for the copy.
+sp {selection-world*elaborate*evaluate-operator*look-ahead-operator*copy*desireds*attributes
+   :default
+   (state <s> ^look-ahead-operator <copy>)
+   (<copy> ^desireds-copy <copy-desireds>)
+   (<copy-desireds> ^copied-from <desireds>)
+   (<desireds> ^{ <> copied-from <> next-desireds <> achieved-desireds-count <> unachieved-desireds-count <> achieved-at-least <> unachieved-at-least <attribute> } <value>)
+-->
+   (<copy-desireds> ^<attribute> <value>)
+}
+
+## Elaborate evaluate-operator copy-desired -> sets desired, duplicate-o.
+sp {selection-world*elaborate*evaluate-operator*copy-desired
+   :default
+   (state <s> ^name evaluate-operator
+              ^superstate.operator <super-operator>
+              ^desireds <desireds>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation.desireds <duplicate-desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>)
+   (<duplicate-desireds> ^desired <desired>)
+-->
+   (<desireds> ^desired <new-desired>)
+   (<new-desired> ^duplicate-of <desired>)}
+
+## Elaborate evaluate-operator copy-desired-selection-value -> sets selection-val.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-selection-value
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^selection-value <value>)
+-->
+   (<desired> ^selection-value <value>)
+}
+
+## Elaborate evaluate-operator copy-desired-object -> sets object, object-handle.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-object
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^object <object>)
+   (<object> ^object-handle <object-handle>)
+-->
+   (<desired> ^object <new-object>)
+   (<new-object> ^object-handle <object-handle>)}
+
+## Elaborate evaluate-operator copy-desired-object attribute.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-object*attribute
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>
+              ^object <new-object>)
+   (<duplicate-desired> ^object <object>)
+   (<object> ^{ <attribute> <> duplicate-of <> object-handle } <value>)
+-->
+   (<new-object> ^<attribute> <value>)}
+
+## Elaborate evaluate-operator copy-desired-holding-object -> sets holding-object, object-handle.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-holding-object
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^holding-object <object>)
+   (<object> ^object-handle <object-handle>)
+-->
+   (<desired> ^holding-object <new-object>)
+   (<new-object> ^object-handle <object-handle>)}
+
+## Elaborate evaluate-operator copy-desired-holding-object attribute.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-holding-object*attribute
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>
+              ^holding-object <new-object>)
+   (<duplicate-desired> ^holding-object <object>)
+   (<object> ^{ <attribute> <> duplicate-of <> object-handle } <value>)
+-->
+   (<new-object> ^<attribute> <value>)}
+
+## Elaborate evaluate-operator copy-desired-relation -> sets argument1, argument2.
+## Relation - on in controlled-by above
+sp {selection-world*elaborate*evaluate-operator*copy-desired-relation
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^<relation> <value>)
+   (<value> ^argument1.object-handle <argument1-handle>
+            ^argument2.object-handle <argument2-handle>)
+-->
+   (<desired> ^<relation> <value1>)
+   (<value1> ^argument1.object-handle <argument1-handle>
+             ^argument2.object-handle <argument2-handle>)}
+
+## Elaborate evaluate-operator copy-desired-learn task -> sets learn.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-learn*task
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^learn task-goal
+                        ^task <task>)
+-->
+   (<desired> ^learn task-goal
+              ^task <task>)}
+
+## Elaborate evaluate-operator copy-desired-executed-action -> sets executed-acti.
+sp {selection-world*elaborate*evaluate-operator*copy-desired-executed-action
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^executed-action <action>)
+-->
+   (<desired> ^executed-action <action>)}
+
+## Elaborate evaluate-operator copy-desired-disjunction -> sets disjunction.
+## Disjunction: link the copies of the two disjunct desired
+sp {selection-world*elaborate*evaluate-operator*copy-desired-disjunction
+   :default
+   (state <s> ^name evaluate-operator ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired> { <> <desired> <desired2> })
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<desired2> ^duplicate-of <duplicate-desired2>)
+   (<duplicate-desired> ^disjunction <duplicate-desired2>)
+-->
+   (<desired> ^disjunction <desired2>)}
+
+## Elaborate evaluate-operator copy-desireds-preferences.
+## Preferred and avoid desired, and the other search-control markers (v2.50): point to the copies
+sp {selection-world*elaborate*evaluate-operator*copy-desireds-preferences
+   :default
+   (state <s> ^name evaluate-operator ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds> ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desireds> ^{ << preferred-desired avoid-desired super-preferred-desired preferred-indifferent required-desired >> <attribute> } <duplicate-desired>)
+-->
+   (<desireds> ^<attribute> <desired>)}
+
+## Elaborate evaluate-operator copy-desired-self.
+## Self, world-context and next-desireds: share the (read-only) structure
+sp {selection-world*elaborate*evaluate-operator*copy-desired-self
+   :default
+   (state <s> ^name evaluate-operator ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds> ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^self <self>)
+-->
+   (<desired> ^self <self>)}
+
+## Elaborate evaluate-operator copy-desireds-world-context-next.
+sp {selection-world*elaborate*evaluate-operator*copy-desireds-world-context-next
+   :default
+   (state <s> ^name evaluate-operator ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>)
+   (<duplicate-desireds> ^{ << world-context next-desireds >> <attribute> } <value>)
+-->
+   (<desireds> ^<attribute> <value>)}
+
+## Elaborate evaluate-operator time copy lock-in.
+sp {selection-world*elaborate*evaluate-operator*time*copy*lock-in
+   :default
+   (state <s> ^name evaluate-operator
+              ^superstate.top-selection true
+              ^world <new-world>)
+   (<new-world> ^anchored-world true)
+-->
+   (<new-world> ^time 0)}
+
+## Elaborate evaluate-operator time copy-not-from-super-state.
+## If not in a look-ahead, but doing a deep copy, uses current time
+## Copy time for superstate world
+sp {selection-world*elaborate*evaluate-operator*time*copy-not-from-super-state
+   :default
+   (state <s> -^name evaluate-operator
+               ^deep-copy-world true
+               ^superstate.superstate.world.time <time>
+               ^world <new-world>)
+   (<new-world> ^anchored-world true)
+-->
+   (<new-world> ^time <time>)}
+
+## Elaborate evaluate-operator time copy.
+sp {selection-world*elaborate*evaluate-operator*time*copy
+   :default
+   (state <s> ^name evaluate-operator
+             -^superstate.top-selection true
+              ^superstate.superstate.world.time <time>
+              ^world <new-world>)
+   (<new-world> ^anchored-world true)
+-->
+   (<new-world> ^time <time>)}
+
+## Apply evaluate-operator -> sets numeric-value, symbolic-value (the path cost: unit or time, see cost.soar).
+sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost
+   :default
+   (state <s> ^superstate <superstate>
+              ^success.duplicate-of <desireds>
+              ^world.path-cost $ <time>
+             -^state-value
+             -^flags.iterative-step cost
+             -^cost-exceeded true
+              ^flags.cost-metric << unit time >>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) <evaluation> | Pass back numeric-value path-cost: | <time>)
+   (<evaluation> ^numeric-value <time>
+                 ^symbolic-value success)
+}
+
+## Apply evaluate-operator -> sets numeric-value, symbolic-value under cost-cap iteration (waits for the current cost-within-cap marker).
+sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost*cost-cap
+   :default
+   (state <s> ^superstate <superstate>
+              ^success.duplicate-of <desireds>
+              ^world.path-cost $ <time>
+             -^state-value
+              ^flags.iterative-step cost
+              ^cost-within-cap true
+             -^cost-exceeded true
+              ^flags.cost-metric << unit time >>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) <evaluation> | Pass back numeric-value path-cost: | <time>)
+   (<evaluation> ^numeric-value <time>
+                 ^symbolic-value success)
+}
+
+## Apply evaluate-operator -> sets numeric-value = net value, symbolic-value (a task that supplies ^state-value on the evaluate-operator state).
+## net value = ^state-value - ^flags.cost-weight * ^world.path-cost. The task states ^better higher on ^desireds.
+sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*net-value
+   :default
+   (state <s> ^superstate <superstate>
+              ^success.duplicate-of <desireds>
+              ^world.path-cost <cost>
+              ^state-value <value>
+              ^flags.cost-metric << unit time >>
+              ^flags.cost-weight <weight>)
+   (<superstate> ^operator <super-operator>
+                 ^evaluation <evaluation>)
+   (<super-operator> ^name evaluate-operator
+                     ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+   (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
+-->
+   (log 1 (crlf) <evaluation> | Pass back numeric-value net value: | (- <value> (* <weight> <cost>)))
+   (<evaluation> ^numeric-value (- <value> (* <weight> <cost>))
+                 ^symbolic-value success)
+}
+
+## ==== cost cap (iterative-step cost; L16-050) ====
+
+## Iterative deepening on cost (^flags.iterative-step cost). The depth counter becomes an iteration index (it is no longer
+## decremented per operator); each iteration has a cost cap, ^cost-cap. A look-ahead branch whose cost bound exceeds the cap
+## is cut off (exceed-depth). The next cap is the smallest cut-off bound above the current cap (IDA*), or
+## cap + ^flags.cost-quantum when that flag is set.
+
+## Elaborate evaluate-operator cost-bound: the path cost so far (plus the task's optional admissible estimate of the remaining cost).
+sp {selection-world*elaborate*evaluate-operator*cost-bound
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.iterative-step cost
+              ^world <world>)
+   (<world> ^path-cost <cost>
+           -^estimated-remaining-cost)
+-->
+   (<s> ^cost-bound <cost> ^cost-bound-path <cost>)}
+
+sp {selection-world*elaborate*evaluate-operator*cost-bound*remaining
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.iterative-step cost
+              ^flags.heuristic-weight <weight>
+              ^world <world>)
+   (<world> ^path-cost <cost>
+            ^estimated-remaining-cost <rem>)
+-->
+   (<s> ^cost-bound (+ <cost> (* <weight> <rem>)) ^cost-bound-path <cost>)}
+
+## Elaborate evaluate-operator cost-exceeded: the cost bound passes the cap.
+sp {selection-world*elaborate*evaluate-operator*cost-exceeded
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.iterative-step cost
+              ^cost-cap <cap>
+              ^cost-bound > <cap>)
+-->
+   (<s> ^cost-exceeded true)}
+
+## Elaborate evaluate-operator cost-within-cap: the cost bound, computed from the current path cost, is within the cap.
+## A success is passed back only under this marker (or ^cost-exceeded blocks it). Without it the pass-back could fire in the cycles between a
+## change of the path cost and the update of ^cost-bound, when neither marker is current (path cost from the look-ahead clock, cost-metric time).
+sp {selection-world*elaborate*evaluate-operator*cost-within-cap
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.iterative-step cost
+              ^cost-cap <cap>
+              ^cost-bound <= <cap>
+              ^cost-bound-path <cost>
+              ^world.path-cost <cost>)
+-->
+   (<s> ^cost-within-cap true)}
+
+## ==== progress termination ====
+
+## Progress-bounded termination (^flags.termination progress). The task supplies ^progress-score on the task state (the root score R)
+## and on the evaluate-operator state (the score C of the branch). A branch is cut off (exceed-depth) when
+##     P = (C - R + 1) / (D + 1)  <  ^flags.progress-threshold      (default 0.15)
+## where D is the number of operators applied in the branch. The fixed depth cap still applies as a backstop.
+## Higher score = closer to the goal. Without ^progress-score nothing is cut.
+## Default score: minus the number of unachieved desireds (^desireds.unachieved-desireds-count), so the option works for any task with desireds.
+## A task supplies its own score with ^flags.progress-score task.
+
+## Elaborate evaluate-operator progress-rate P.
+sp {selection-world*elaborate*evaluate-operator*progress-rate
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.termination progress
+              ^root-progress-score <root>
+              ^start-depth <start>
+              ^current-evaluation-depth.value <now>
+              ^progress-score <score>)
+-->
+   (<s> ^progress-rate (/ (+ (- <score> <root>) 1) (+ (- <start> <now>) 1)))}
+
+## Elaborate evaluate-operator progress-cut: the progress rate is below the threshold.
+sp {selection-world*elaborate*evaluate-operator*progress-cut
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.termination progress
+              ^flags.progress-threshold <threshold>
+              ^progress-rate { < <threshold> })
+-->
+   (<s> ^progress-cut true)}
+
+## Apply evaluate-operator -> a branch cut by progress returns an unbounded cost bound: it is not worth deepening for.
+sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*progress-cut*numeric
+   :default
+   (state <s> ^quiescence t   # v2.46: no chunk (depth-exceeded rests on the absence of failure and success)
+              ^selection-superstate <superstate>
+              ^depth-exceeded.duplicate-of <desireds>
+              ^flags.cost-metric << unit time >>
+              ^progress-cut true)
+   (<superstate> ^operator <so>
+                 ^evaluation <evaluation>)
+   (<so> ^name evaluate-operator
+         ^evaluation <evaluation>)
+   (<evaluation> ^desireds <desireds>)
+-->
+   (<evaluation> ^estimated-total-cost 1000000)}
+
+## ==== grounding (L16-048) ====
+
+## When the look-ahead state has no operator (state no-change) the evaluation of the operator that led to it is a failure (initialize-failure-evaluation).
+## A failure set directly has a justification that does not mention the world, so the worst preference built from it persists after the world changes
+## while the operator keeps its identifier. Here, before the failure is set, a chain of operators reads every wme of the world and the desireds of the
+## state that has no operator and counts them in ^ground-count; ^state-grounded is set after the last read. initialize-failure-evaluation waits for it.
+## Soar has no universal quantifier, so the chain (as in count-object, count-relation) is how "all of the state" is tested.
+## No failure, no grounding.
+
+sp {selection-world*elaborate*world*stamp*local
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <w>)
+   (<w> ^local-version <v>)
+-->
+   (<w> ^stamp <v>)}
+
+sp {selection-world*elaborate*world*stamp*parent
+   :default
+   (state <s> ^deep-copy-world true
+              ^world <w>)
+   (<w> ^parent-stamp <p>
+       -^local-version)
+-->
+   (<w> ^stamp <p>)}
+
+## A new version each time an operator is applied to a look-ahead world (once per selected operator). Each version
+## rule tests the previous stamp, so a result's justification leads back through every version to the real count.
+## v2.47: the world records which operator versioned it by a constant tag of the operator (^version-tag), not by the
+## operator's identifier. When the operator belonged to a means-ends substate below the look-ahead state, the world kept
+## ^versioned-operator <op> after that state was removed, and the next version rule, which tested and replaced that WME,
+## crashed the Soar kernel (segmentation fault in elaborate_gds; Soar - To-do row 5, gen3 held-out blocks-world without its
+## search control: v2.45 every seed, v2.46 seed 3).
+## v2.47: the same rules count the operators applied on the look-ahead path (^look-ahead-steps, from the parent world's
+## ^parent-steps); evaluate-operator/exceed-depth.soar ends an evaluation that reaches ^flags.max-look-ahead-steps.
+## v2.50 (JL, 2 Dec 2026): the rule tests the state's ^real false, not ^world.real false. A state can hold several worlds (object-world
+## world contexts are worlds too, and all are copied in look-ahead); the old test gave an operator one tag per world, and the
+## version rule below then matched once for every pairing of tags and worlds (2187 matches with three worlds in Thor-Soar).
+sp {selection-world*elaborate*operator*version-tag
+   :default
+   (state <s> ^operator <op> +
+              ^internal-actions true
+              ^real false)
+   (<op> ^pre-conditions-satisfied true)
+-->
+   (<op> ^version-tag (make-constant-symbol |op|))}
+
+sp {selection-world*apply*world*local-version*first
+   :default
+   (state <s> ^operator <op>
+              ^internal-actions true
+              ^world <w>)
+   (<op> ^pre-conditions-satisfied true
+         ^version-tag <tag>)
+   (<w> ^real false
+        -^local-version
+        ^parent-stamp <p>
+        ^parent-steps <ps>)
+-->
+   (<w> ^local-version (make-constant-symbol |wv|)
+        ^versioned-tag <tag>
+        ^look-ahead-steps (+ <ps> 1))}
+
+sp {selection-world*apply*world*local-version
+   :default
+   (state <s> ^operator <op>
+              ^internal-actions true
+              ^world <w>)
+   (<op> ^pre-conditions-satisfied true
+         ^version-tag <tag>)
+   (<w> ^real false
+        ^local-version <v>
+        ^versioned-tag { <> <tag> <old> }
+        ^look-ahead-steps <n>)
+-->
+   (<w> ^local-version <v> - (make-constant-symbol |wv|)
+        ^versioned-tag <old> - <tag>
+        ^look-ahead-steps <n> - (+ <n> 1))}
+
+## ==== path cost in look-ahead (from agent-world, v2.50) ====
+
+## ^path-cost on the evaluated world is the cost of the operators applied so far in the look-ahead.
+##   unit: each task operator costs ^step-cost (default 1); the cost is the sum along the path.
+##   time: the cost is the look-ahead world clock (^time), which includes waits and overlapping actions.
+## Evaluations pass ^world.path-cost back as their numeric value (lower is better). cost-metric none keeps the earlier behavior.
+
+## Elaborate evaluate-operator path-cost copy lock-in -> sets path-cost 0 at the top selection (unit cost).
+sp {selection-world*elaborate*evaluate-operator*path-cost*copy*lock-in
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.cost-metric unit
+              ^superstate.top-selection true
+              ^world <new-world>)
+   (<new-world> ^anchored-world true)
+-->
+   (<new-world> ^path-cost 0)
+}
+
+## Elaborate evaluate-operator path-cost copy-not-from-super-state (unit cost).
+sp {selection-world*elaborate*evaluate-operator*path-cost*copy-not-from-super-state
+   :default
+   (state <s> -^name evaluate-operator
+               ^flags.cost-metric unit
+               ^deep-copy-world true
+               ^superstate.superstate.world.path-cost <cost>
+               ^world <new-world>)
+   (<new-world> ^anchored-world true)
+-->
+   (<new-world> ^path-cost <cost>)
+}
+
+## Elaborate evaluate-operator path-cost copy (unit cost).
+sp {selection-world*elaborate*evaluate-operator*path-cost*copy
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.cost-metric unit
+             -^superstate.top-selection true
+              ^superstate.superstate.world.path-cost <cost>
+              ^world <new-world>)
+   (<new-world> ^anchored-world true)
+-->
+   (<new-world> ^path-cost <cost>)
+}
+
+## Elaborate evaluate-operator path-cost time -> sets path-cost to the look-ahead clock (time cost).
+sp {selection-world*elaborate*evaluate-operator*path-cost*time
+   :default
+   (state <s> ^name evaluate-operator
+              ^flags.cost-metric time
+              ^world <w>)
+   (<w> ^anchored-world true
+        ^time <time>)
+-->
+   (<w> ^path-cost <time>)
+}
+
+## ==== agent-world look-ahead state (from agent-world, v2.50) ====
+
+## (selection-world*elaborate*state*internal-actions*evaluate-operator removed, v2.50: it repeated ^internal-actions true of
+## selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions, at the top of this file.)
+
+## ==== random continuation in look-ahead (from soar-base, v2.50; <s1> is the look-ahead state whose tie is broken) ====
+
+## Random continuation in look-ahead (JL, 21 Nov 2026): without a cost metric and without optimizing, an unresolvable tie in a
+## look-ahead state is broken at random as in a real state, so the look-ahead goes on past the depth limit. Any plan is acceptable
+## there, and this finds one much faster (artists-2: 82-283 instead of 4,028-4,408 decisions). With a cost metric or optimize true the
+## search stays sound (row 29 repair): the tie rule above applies only in real states.
+sp {selection-world*compare*default*select*indifferent-and-worst*tied*look-ahead*no-cost
+   "Indifferent an operator in a look-ahead state if it leads to a tie that can not be resolved (no cost metric, optimize false)."
+   :default
+   (state <s1> ^operator <o> +
+               ^real false
+               ^flags <f>)
+   (<f> ^cost-metric none
+        ^optimize false)
+   (state <s2> ^impasse tie
+               ^superstate <s1>
+               ^item <o>
+               ^quiescence t)
+   (state <s3> ^attribute state
+           ^choices none
+           ^superstate <s2>
+           ^quiescence t)
+   -->
+   (<s1> ^operator <o> =, < )}
+
+## Mark random continuation (v2.47; repaired in v2.49): the look-ahead state whose tie the rule above breaks at random records it,
+## so that a failure or dead end found in that state from then on is not passed back as a failure of the operator being evaluated
+## (it shows only that one random path failed; selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure*
+## random-continuation, selection-world*apply*initialize-failure-evaluation*random-continuation).
+## v2.49 (28 Nov 2026; Soar - To-do rows 3 and 6): through v2.48 the marker was a single rule declared :o-support, but as a result
+## of the substates it became a justification with i-support: it never fired (the tie was broken in the propose phase, before an
+## apply phase), and when made to fire it was retracted as soon as the tied operator's proposal went away (peg-solitaire seed 3: the
+## look-ahead of the right first move dead-ended on a random path and returned failure). Now the substate marks each tied operator
+## as a candidate (i-supported, with the tie-break preferences), and the look-ahead state itself records the random continuation
+## when it applies a candidate (o-supported: the rule tests the state's selected operator).
+sp {selection-world*elaborate*look-ahead*random-tie-candidate
+   :default
+   (state <s1> ^operator <o> +
+               ^real false
+               ^flags <f>)
+   (<f> ^cost-metric none
+        ^optimize false)
+   (state <s2> ^impasse tie
+               ^superstate <s1>
+               ^item <o>
+               ^quiescence t)
+   (state <s3> ^attribute state
+           ^choices none
+           ^superstate <s2>
+           ^quiescence t)
+   -->
+   (<s1> ^random-tie-candidate <o>)}
+
+sp {selection-world*apply*look-ahead*random-continuation
+   :default
+   (state <s1> ^operator <o>
+               ^random-tie-candidate <o>
+               ^real false)
+   -->
+   (<s1> ^random-continuation true)}
+
+## Random path (v2.50, JL 2 Dec 2026; L4-004, L17-003): a look-ahead state that continued at random, and every no-change substate
+## below it, is marked ^random-path true, so that a failure or dead end found in a means-ends substate below a random choice is
+## treated as the end of one random path, as one found in the look-ahead state itself. The mark stops at a tie (a selection state
+## is a tie substate).
+sp {selection-world*elaborate*look-ahead*random-path
+   :default
+   (state <s> ^random-continuation true)
+   -->
+   (<s> ^random-path true)}
+
+sp {selection-world*elaborate*look-ahead*random-path*substate
+   :default
+   (state <s> ^impasse no-change
+              ^superstate.random-path true)
+   -->
+   (<s> ^random-path true)}

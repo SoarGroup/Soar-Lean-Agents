@@ -2,14 +2,13 @@
 
 ## Propose discard.
 sp {thor-soar*propose*discard*mea
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
              ^objects.object <object>)
-   (<object> ^<< origin-object-handle object-handle >> <object-handle>)
+   (<object> ^object-handle <object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <d-object>)

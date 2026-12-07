@@ -1,0 +1,44 @@
+# soar-base architecture settings: command aliases, decision and chunking settings, epsilon-greedy selection.
+# (The production optimize-attribute hints are in soar-base/_optimize-attribute.soar, sourced first.)
+
+alias ms production matches
+alias fc production firing-counts
+alias pref preferences
+alias msw production matches --wmes
+
+max-nil-output-cycles 100  # maximum number of decisions before pings output
+#run -o 1000                # number of outputs it runs for
+
+max-goal-depth 50
+max-elaborations 100
+
+srand 1
+
+#soar wait-snc on
+#stats --track
+
+#decide indifferent-selection -g
+#decide indifferent-selection -e .0001
+#decide indifferent-selection -b
+#decide indifferent-selection -e 0
+#decide indifferent-selection -x
+#  Use epsilon - not softmax!
+decide indifferent-selection --epsilon-greedy   # v2.45: "-e" alone only printed epsilon; the policy stayed softmax
+
+wma -s activation off # on
+#wma -s decay-rate .001
+#wma -s forgetting on
+
+#output agent-logs 1 off
+
+#input_link_version = 2
+
+# v2.46 (JL, 22 Nov 2026; World-Conventions L5-022): add-osk is on whenever chunking is used. It has no effect while chunking is off,
+# so it is set here for every agent; tasks never turn add-osk off. The chunking mode itself defaults to chunk only (below).
+chunk add-osk on
+
+# v2.46 (JL, 23 Nov 2026; World-Conventions L5-021): learning from look-ahead is the default. chunk only learns in the states
+# that call force-learn: the selection states and evaluate-operator substates (L14-046), so look-ahead results are chunked
+# and other substates (operator no-change subgoals, means-ends subgoaling) are not. A task that must not learn sets
+# chunk never in its own files (sourced after the library), and says why.
+chunk only

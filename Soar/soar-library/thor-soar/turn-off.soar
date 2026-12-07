@@ -2,8 +2,8 @@
 
 ## Propose turn-off.
 sp {thor-soar*propose*turn-off*mea
-    :default
-   (state <s> ^flags.mea-operator-selection true
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
@@ -33,10 +33,10 @@ sp {thor-soar*propose*turn-off*mea
 }
 
 ## Apply turn-off -> sets activated.
-sp {apply*turn-off*internal
+sp {thor-soar*apply*turn-off*internal
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true)
    (<operator> ^name turn-off
                ^argument1 <object>
@@ -50,10 +50,10 @@ sp {apply*turn-off*internal
 }
 
 ## Apply turn-off -> sets cook-state, future-event, time.
-sp {apply*turn-off*stoveknob-internal
+sp {thor-soar*apply*turn-off*stoveknob-internal
 #   :interrupt
-    :default
-   (state <s> ^operator <operator>
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^internal-actions true
               ^world <world>)
    (<world> ^future-event <future-event>)
@@ -80,7 +80,6 @@ sp {apply*turn-off*stoveknob-internal
 ## Propose turn-off.
 ## Non MEA Selection
 sp {thor-soar*propose*turn-off-object
-    :default
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection false
               ^world <world>)

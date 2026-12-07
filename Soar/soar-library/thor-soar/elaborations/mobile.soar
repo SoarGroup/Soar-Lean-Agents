@@ -1,9 +1,12 @@
 ## mobile.soar -- thor-soar: 3 elaborations.
+## 3 Dec 2026 (JL): an open cabinet blocks the robot only when it is a lower cabinet (center below 1.5 m; in FloorPlan1 the
+## lower cabinets are centered at about 0.5 m and the upper ones at 2.0 m). The limit was 2.5 m, which included the upper
+## cabinets: with the plate in an upper cabinet the agent opened it and could then not go to the object to put on the plate.
 
 ## Elaborate state mobile false1 -> sets mobile.
-sp {elaborations*elaborate*state*mobile*false1
-    :default
-   (state <s> ^world <world>
+sp {thor-soar*elaborate*state*mobile*false1
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^superstate nil)
    (<world> ^anchored-world true
             ^self <self>
@@ -17,8 +20,7 @@ sp {elaborations*elaborate*state*mobile*false1
 }
 
 ## Elaborate state mobile true1 -> sets mobile.
-sp {elaborations*elaborate*state*mobile*true1
-    :default
+sp {thor-soar*elaborate*state*mobile*true1
    (state <s> ^world <world>
               ^superstate nil)
    (<world> ^anchored-world true
@@ -28,27 +30,25 @@ sp {elaborations*elaborate*state*mobile*true1
               ^reachable true
               ^z <  0.9
               ^class << drawer fridge  >>)} # lower cabinets can cause problems.
-   -{(<world> ^objects.object <object2>)
+   -{(<world> ^objects.cabinet <object2>)
     (<object2> ^open true
               ^reachable true
-              ^z < 2.5
-              ^class cabinet)} # lower cabinets can cause problems.
+              ^z < 1.5)} # lower cabinets can cause problems.
 -->
    (<self> ^mobile true)
 }
 
 ## Elaborate state mobile false2 -> sets mobile.
-sp {elaborations*elaborate*state*mobile*false2
-    :default
-   (state <s> ^world <world>
+sp {thor-soar*elaborate*state*mobile*false2
+   (state <s> ^problem-space.name thor-world
+              ^world <world>
               ^superstate nil)
    (<world> ^anchored-world true
             ^self <self>
-            ^objects.object <object>)
+            ^objects.cabinet <object>)
    (<object> ^open true
              ^reachable true
-              ^z < 2.5
-             ^class cabinet)
+              ^z < 1.5)
 -->
    (<self> ^mobile false)
 }

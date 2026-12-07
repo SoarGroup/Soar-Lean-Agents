@@ -1,0 +1,154 @@
+####### Boolean Properties
+# These are assertions about an object (true or false)
+# These have a mapping to a state property and value, 
+#   which are the expected representations in working memory
+# (Example: off is mapped to ^activated false on the state)
+smem --add {
+    (@property-on ^property-handle on ^type property ^instance-of boolean-property
+                           ^state-property-handle activated ^state-property-value true)
+}
+
+smem --add {
+    (@property-activated ^property-handle activated ^type property ^instance-of boolean-property
+                           ^state-property-handle activated ^state-property-value true)
+}
+
+smem --add {
+    (@property-running ^property-handle running ^type property ^instance-of boolean-property
+                           ^state-property-handle activated ^state-property-value true)
+}
+
+smem --add {
+    (@property-off ^property-handle off ^type property ^instance-of boolean-property
+                           ^state-property-handle activated ^state-property-value false)
+}
+
+smem --add {
+    (@property-deactivated ^property-handle deactivated ^type property ^instance-of boolean-property
+                           ^state-property-handle activated ^state-property-value false)
+}
+
+smem --add {
+    (@property-broken ^property-handle broken ^type property ^instance-of boolean-property
+                           ^state-property-handle broken ^state-property-value true)
+}
+
+smem --add {
+    (@property-dirty ^property-handle dirty ^type property ^instance-of boolean-property
+                           ^state-property-handle dirty ^state-property-value true)
+}
+
+smem --add {
+    (@property-clean ^property-handle clean ^type property ^instance-of boolean-property
+                           ^state-property-handle dirty ^state-property-value false)
+}
+
+smem --add {
+    (@property-held ^property-handle held ^type property ^instance-of boolean-property
+                           ^state-property-handle is-grabbed ^state-property-value true)
+}
+
+smem --add {
+    (@property-grabbed ^property-handle grabbed ^type property ^instance-of boolean-property
+                           ^state-property-handle is-grabbed ^state-property-value true)
+}
+
+smem --add {
+    (@property-open ^property-handle open ^type property ^instance-of boolean-property
+                           ^state-property-handle open ^state-property-value true)
+}
+
+smem --add {
+    (@property-closed ^property-handle closed ^type property ^instance-of boolean-property
+                           ^state-property-handle open ^state-property-value false)
+}
+
+smem --add {
+    (@property-shut ^property-handle shut ^type property ^instance-of boolean-property
+                           ^state-property-handle open ^state-property-value false)
+}
+
+smem --add {
+    (@property-reachable ^property-handle reachable ^type property ^instance-of boolean-property
+                           ^state-property-handle reachable ^state-property-value true)
+}
+
+smem --add {
+    (@property-anchored ^property-handle anchored ^type property ^instance-of boolean-property
+                           ^state-property-handle anchored ^state-property-value true)
+}
+
+smem --add {
+    (@property-unknown ^property-handle unknown ^type property ^instance-of boolean-property
+                           ^state-property-handle anchored ^state-property-value false)
+}
+
+smem --add {
+    (@property-used-up ^property-handle used-up ^type property ^instance-of boolean-property
+                           ^state-property-handle used-up ^state-property-value true)
+}
+
+smem --add {
+    (@property-sliced ^property-handle sliced ^type property ^instance-of boolean-property
+                           ^state-property-handle sliced ^state-property-value true)
+}
+
+smem --add {
+    (@property-moving ^property-handle moving ^type property ^instance-of boolean-property
+                           ^state-property-handle moving ^state-property-value true)
+}
+
+smem --add {
+    (@property-stopped ^property-handle stopped ^type property ^instance-of boolean-property
+                           ^state-property-handle moving ^state-property-value false)
+}
+
+smem --add {
+    (@property-clear ^property-handle clear ^type property ^instance-of boolean-property
+                           ^state-property-handle clear ^state-property-value true)
+}
+
+
+###### Float Properties
+
+# Mass
+smem --add {
+    (@property-mass ^property-handle mass ^type property ^instance-of float-property)
+}
+
+
+###### Multi-Valued Properties
+# (The property has many different possible values, such as color)
+smem --add {
+    (@property-class ^property-handle class ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-size ^property-handle size ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-color ^property-handle color ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-material ^property-handle material ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-liquid-contents ^property-handle liquid-contents ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-temperature ^property-handle temperature ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-cook-state ^property-handle cook-state ^type property ^instance-of multivalued-property)
+}
+
+smem --add {
+    (@property-relative-position ^property-handle relative-position ^type property ^instance-of multivalued-property)
+}
+
+

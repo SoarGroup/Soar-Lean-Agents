@@ -1,250 +1,175 @@
-## anchor-epmem-retrieve.soar -- thor-soar: 1 proposal, 3 compares, 9 applications.
+## anchor-epmem-retrieve.soar -- thor-soar: 2 elaborations, 1 proposal, 1 compare, 5 applications.
+## Episodic memory in grounding (v2.50, 6 Dec 2026, JL). With ^flags.epmem-retrieve true, anchor-smem-object-retrieve
+## asks episodic memory and (with ^flags.smem-retrieve true) prepares the semantic query in the same decision. When the
+## episodic retrieval succeeds, epmem-copy-retrieved is preferred to the semantic path: it copies the remembered object,
+## and its container or support, into the scene and drops the semantic query. When it fails, the semantic path goes on as
+## it would without episodic memory. With ^flags.epmem-retrieve false nothing here fires.
+## From a remembered object only its identity, class and features are copied, not what depended on where the robot was
+## (reachable, in-view, visible, looked-at ...), which is why the operator anchor-epmem-retrieve of the original agent
+## (13 rules, replaced; rule-renames.csv) failed 39 of the 66 Thor tests when turned on: the agent tried to pick up
+## objects it remembered as reachable. Episodic memory starts empty each run (_flags/_epmem-flags.soar).
 
-## Propose anchor-epmem-retrieve.
-sp {thor-soar*propose*anchor-epmem-retrieve
-    :default
+## Propose epmem-copy-retrieved: episodic memory returned an object for the cue.
+sp {thor-soar*propose*epmem-copy-retrieved
    (state <s> ^problem-space.name thor-world
-              ^desireds.desired.info <dinfo>  # real-object
-              ^flags.epmem-retrieve true)
-   (<dinfo> ^unanchored-object <unanchored-object>
-           -^epmem-retrieval <unanchored-object>)
+              ^flags.epmem-retrieve true
+              ^epmem-anchor-cue <cue-object>
+              ^epmem.result <result>
+              ^external-top-state.scene.objects <scene-objects>)
+   (<result> ^graph-match 1
+             ^mapping.node <node>)
+   (<node> ^cue <cue-object>
+           ^retrieved <episode-object>)
+   (<episode-object> ^object-handle <handle>)
+  -(<scene-objects> ^object.object-handle <handle>)
 -->
    (<s> ^operator <op> + =, >)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1 <unanchored-object> # unanchored object - object-handle defines it
-         ^argument2 <object>            # new object being created to search for
-         ^argument3 <world>
-         ^argument4 <dinfo>)
-   (<world> ^objects <objects>
-            ^anchored-world true
-            ^real true)
-   (<objects> ^object <object>)
-   (<object> ^anchored true)
+   (<op> ^name epmem-copy-retrieved
+         ^argument1 <episode-object>
+         ^argument2 <new-object>
+         ^argument3 <cue-object>)
 }
 
-## Apply anchor-epmem-retrieve.
-sp {elabrate*anchor-epmem-retrieve*copy-object-features
-    :default
-   (state <s> ^operator <op>
-              ^world <world>)
-   (<world> ^anchored-world false
-            ^objects.object <unanchored-object-world>)
-   (<unanchored-object-world> ^object-handle <object-handle>
-                              ^{<> object-handle <> anchored <attribute> } <value>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1.object-handle <object-handle>
-         ^argument2 <object>)
--->
-   (<object> ^<attribute> <value>)
-}
-
-## Apply anchor-epmem-retrieve -> sets argument1, argument2.
-sp {elabrate*anchor-epmem-retrieve*copy-relations*argument1*ungrounded
-    :default
-   (state <s> ^operator <op>
-              ^world <world>)
-   (<world> ^anchored-world false
-            ^{<< in on controlled-by >> <relation> } <in-on>)
-   (<in-on> ^argument1 <argument1>
-            ^argument2 <argument2>)
-   (<argument1> ^object-handle <object-handle>)
-#   (<argument2> ^anchored true)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1.object-handle <object-handle>
-         ^argument2 <object>
-         ^argument3 <new-world>)
--->
-   (<new-world> ^<relation> <new-in-on>)
-   (<new-in-on> ^argument1 <object>
-                ^argument2 <argument2>)       # assumes argument2 is anchored
-}
-
-## Apply anchor-epmem-retrieve -> sets argument1, argument2.
-sp {elabrate*anchor-epmem-retrieve*copy-relations*argument2*ungrounded
-    :default
-   (state <s> ^operator <op>
-              ^world <world>)
-   (<world> ^anchored-world false
-            ^{<< in on controlled-by >> <relation> } <in-on>)
-   (<in-on> ^argument1 <argument1>
-            ^argument2 <argument2>)
-   (<argument1> ^anchored true)
-   (<argument2> ^object-handle <object-handle>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1.object-handle <object-handle>
-         ^argument2 <object>
-         ^argument3 <world>)
--->
-   (<world> ^<relation> <new-in-on>)
-   (<in-on> ^argument1 <object>
-            ^argument2 <argument2>)       # assumes argument2 is anchored
-}
-
-## Preference for anchor-epmem-retrieve.
-## If can anchor to existing object directly, don't look in epmem.
-sp {thor-soar*compare*anchor-epmem-retrieve
-    :default
-   (state <s>^operator <op1> +
-                       { <> <op1> <op2> }  +)
-   (<op1> ^name anchor-epmem-retrieve)
-   (<op2> ^name anchor-info-existing-object)
--->
-   (<s> ^operator <op1> < <op2>)
-}
-
-## Preference for anchor-epmem-retrieve search.
-## epmem should be tried before smem or physical search
-sp {thor-soar*compare*anchor-epmem-retrieve*search
-    :default
-   (state <s>^operator <op1> +
-                       { <> <op1> <op2> }  +)
-   (<op1> ^name anchor-epmem-retrieve)
-   (<op2> ^name << search-smem search-closed-receptacles anchor-smem-object-retrieve >>)
+## Preference: the episodic result before the semantic path and any search.
+sp {thor-soar*compare*epmem-copy-retrieved
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> } +)
+   (<op1> ^name epmem-copy-retrieved)
+   (<op2> ^name << smem-query anchor-smem-in-retrieve smem-copy-retrieved-object smem-copy-retrieved-in anchor-smem-source-retrieve search-smem search-closed-receptacles scan-room failed-grounding >>)
 -->
    (<s> ^operator <op1> > <op2>)
 }
 
-## Preference for anchor-epmem-retrieve search find-object.
-## epmem should be tried before smem or physical search
-sp {thor-soar*compare*anchor-epmem-retrieve*search*find-object
-    :default
-   (state <s>^operator <op1> +
-                       { <> <op1> <op2> }  +)
-   (<op1> ^name anchor-epmem-retrieve)
-   (<op2> ^name find-object-direct
-          ^argument2.memory-retrieved true)
+## Apply epmem-copy-retrieved -> a new scene object for the remembered one; the episodic and semantic queries are done.
+sp {thor-soar*apply*epmem-copy-retrieved
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^epmem.command <command>
+              ^external-top-state.scene.objects <scene-objects>)
+   (<op> ^name epmem-copy-retrieved
+         ^argument1.object-handle <handle>
+         ^argument2 <new-object>
+         ^argument3 <cue-object>)
+   (<command> ^query <query>)
 -->
-   (<s> ^operator <op1> > <op2>)
+   (log 1 (crlf) |EPMEM: | <handle> | remembered|)
+   (<scene-objects> ^object <new-object>)
+   (<new-object> ^memory-retrieved true
+                 ^anchored true)
+   (<command> ^query <query> -)
+   (<s> ^epmem-anchor-cue <cue-object> -)
 }
 
-## Apply anchor-epmem-retrieve -> sets query, neg-query, problem-space ....
-sp {apply*anchor-epmem-retrieve*search
-    :default
-   (state <s> ^operator <op>
-              ^epmem.command <command>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1 <unanchored-object>
-         ^argument2 <object>
-         ^argument3 <world>)
+## Apply epmem-copy-retrieved -> the semantic query prepared in the same decision is dropped.
+sp {thor-soar*apply*epmem-copy-retrieved*drop-smem-query
+   (state <s> ^problem-space.name thor-world
+              ^operator.name epmem-copy-retrieved
+              ^smem-query <query>)
+   (<query> ^copy-name retrieved-object)
 -->
-   (log 1 (crlf) |Query EPMEM for unanchored-object (| <unanchored-object> |)|)
-   (<command> ^query <query>
-              ^neg-query <nq>)
-   (<query> ^problem-space.name thor-world
-            ^world <world>)
+   (<s> ^smem-query <query> -)
 }
 
-## Apply anchor-epmem-retrieve -> sets query, info, unanchored-object ....
-sp {apply*anchor-epmem-retrieve*search*process-results
-    :default
-   (state <s> ^operator <op>
-              ^world <world>
+## Apply epmem-copy-retrieved -> the remembered object's features, without those that depend on the robot's position or
+## that the scene keeps for itself (the list of smem-copy-retrieved-object, with looked-at, explored, searched).
+sp {thor-soar*apply*epmem-copy-retrieved*copy
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>)
+   (<op> ^name epmem-copy-retrieved
+         ^argument1 <episode-object>
+         ^argument2 <new-object>)
+   (<episode-object> ^{ <> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable <> in-view <> anchored <> accessible <> confirmed <> looked-at <> explored <> searched <> memory-retrieved <attribute> } <value>)
+-->
+   (<new-object> ^<attribute> <value>)
+}
+
+## Apply epmem-copy-retrieved -> where the object was: its in or on relation in the episode's world, to the scene object
+## with the container's handle.
+sp {thor-soar*apply*epmem-copy-retrieved*relation*known-container
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^epmem.result.retrieved.world <episode-world>
+              ^external-top-state.scene <scene>)
+   (<op> ^name epmem-copy-retrieved
+         ^argument1 <episode-object>
+         ^argument2 <new-object>)
+   (<episode-world> ^{ << in on >> <relation> } <episode-relation>)
+   (<episode-relation> ^argument1 <episode-object>
+                       ^argument2.object-handle <container-handle>)
+   (<scene> ^objects.object <container>)
+   (<container> ^object-handle <container-handle>)
+-->
+   (<scene> ^<relation> <new-relation>)
+   (<new-relation> ^argument1 <new-object>
+                   ^argument2 <container>)
+}
+
+## Apply epmem-copy-retrieved -> the same, when the scene has no object with the container's handle: a remembered
+## container (handle and class).
+sp {thor-soar*apply*epmem-copy-retrieved*relation*new-container
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^epmem.result.retrieved.world <episode-world>
+              ^external-top-state.scene <scene>)
+   (<op> ^name epmem-copy-retrieved
+         ^argument1 <episode-object>
+         ^argument2 <new-object>)
+   (<episode-world> ^{ << in on >> <relation> } <episode-relation>)
+   (<episode-relation> ^argument1 <episode-object>
+                       ^argument2 <episode-container>)
+   (<episode-container> ^object-handle <container-handle>
+                        ^class <container-class>)
+   (<scene> ^objects <scene-objects>)
+  -(<scene-objects> ^object.object-handle <container-handle>)
+-->
+   (<scene> ^<relation> <new-relation>)
+   (<new-relation> ^argument1 <new-object>
+                   ^argument2 <container>)
+   (<scene-objects> ^object <container>)
+   (<container> ^object-handle <container-handle>
+                ^class <container-class>
+                ^memory-retrieved true
+                ^anchored true)
+}
+
+## Elaborate epmem-anchor failed: the episodic retrieval found nothing usable (no complete match) -> the query and its
+## cue are cleared, and the semantic path goes on.
+sp {thor-soar*elaborate*epmem-anchor*failed
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^epmem-anchor-cue <cue-object>
               ^epmem <epmem>)
    (<epmem> ^command <command>
             ^result <result>)
-   (<command> ^query <q>)
-   (<world> ^objects.object <unanchored-object>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1 <unanchored-object>
-         ^argument2 <argument2>
-         ^argument4 <dinfo>)
-   (<result> ^graph-match 1
-             ^mapping.node <node>)
-   (<node> ^retrieved <anchored-object>
-           ^cue <argument2>)
-   (<anchored-object> ^object-handle <object-handle>)
+   (<command> ^query <query>)
+   (<query> ^world.objects.object <cue-object>)
+   (<result> ^<< success failure >> <query>
+            -^graph-match 1)
 -->
-   (<command> ^query <q> -)
-   (<world> ^info <info>)
-   (<info> ^unanchored-object <unanchored-object>
-           ^anchored-object <anchored-object>)
-   (<dinfo> ^epmem-retrieval <unanchored-object>)
+   (log 1 (crlf) |EPMEM: nothing remembered|)
+   (<command> ^query <query> -)
+   (<s> ^epmem-anchor-cue <cue-object> -)
 }
 
-## Apply anchor-epmem-retrieve -> sets object, memory-retrieved.
-sp {apply*anchor-epmem-retrieve*search*process-results*object
-    :default
-   (state <s> ^operator <op>
-              ^scene <scene>
-              ^epmem.result <result>)
-   (<scene> ^objects <objects>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument2 <argument2>)
-   (<result> ^graph-match 1
-             ^mapping.node <node>)
-   (<node> ^retrieved <anchored-object>
-           ^cue <argument2>)
--->
-   (<objects> ^object <anchored-object>)
-   (<anchored-object> ^memory-retrieved true)
-}
-
-## Apply anchor-epmem-retrieve -> sets in, argument1, argument2.
-sp {apply*anchor-epmem-retrieve*search*process-results*in
-    :default
-   (state <s> ^operator <op>
-              ^scene <scene>
-              ^epmem.result <result>)
-   (<scene> ^objects <objects>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument2 <argument2>)
-   (<result> ^graph-match 1
-             ^retrieved.world <ep-world>
-             ^mapping.node <node>)
-   (<ep-world> ^anchored-world true
-               ^in <in>)
-   (<node> ^retrieved <anchored-object>
-           ^cue <argument2>)
-   (<in> ^argument1 <anchored-object>
-         ^argument2.object-handle <container-object-handle>)
-   (<objects> ^object <container2>)
-   (<container2> ^object-handle <container-object-handle>)
--->
-   (<scene> ^in <in-new>)
-   (<in-new> ^argument1 <anchored-object>
-             ^argument2 <container2>)
-}
-
-## Apply anchor-epmem-retrieve -> sets on, argument1, argument2.
-sp {apply*anchor-epmem-retrieve*search*process-results*on
-    :default
-   (state <s> ^operator <op>
-              ^scene <scene>
-              ^epmem.result <result>)
-   (<scene> ^anchored-world true
-            ^objects <objects>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument2 <argument2>)
-   (<result> ^graph-match 1
-             ^retrieved.world <ep-world>
-             ^mapping.node <node>)
-   (<ep-world> ^anchored-world true
-               ^on <on>)
-   (<node> ^retrieved <anchored-object>
-           ^cue <argument2>)
-   (<on> ^argument1 <anchored-object>
-         ^argument2.object-handle <container-object-handle>)
-   (<objects> ^object <container2>)
-   (<container2> ^object-handle <container-object-handle>)
--->
-   (<scene> ^on <on-new>)
-   (<on-new> ^argument1 <anchored-object>
-             ^argument2 <container2>)
-}
-
-## Apply anchor-epmem-retrieve -> sets query, epmem-retrieval.
-sp {apply*anchor-epmem-retrieve*search*process-results*fail
-    :default
-   (state <s> ^operator <op>
-              ^epmem <epmem>)
-   (<op> ^name anchor-epmem-retrieve
-         ^argument1 <unanchored-object>
-         ^argument4 <dinfo>)
+## Elaborate epmem-anchor known: the remembered object is already in the scene -> the query and its cue are cleared
+## (anchoring to the scene object is anchor-info-existing-object's).
+sp {thor-soar*elaborate*epmem-anchor*known
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^epmem-anchor-cue <cue-object>
+              ^epmem <epmem>
+              ^external-top-state.scene.objects.object.object-handle <handle>)
    (<epmem> ^command <command>
             ^result <result>)
-   (<command> ^query <q>)
-   (<result> ^graph-match <> 1)
+   (<command> ^query <query>)
+   (<query> ^world.objects.object <cue-object>)
+   (<result> ^success <query>
+             ^graph-match 1
+             ^mapping.node <node>)
+   (<node> ^cue <cue-object>
+           ^retrieved.object-handle <handle>)
 -->
-   (<command> ^query <q> -)
-   (<dinfo> ^epmem-retrieval <unanchored-object>)
+   (<command> ^query <query> -)
+   (<s> ^epmem-anchor-cue <cue-object> -)
 }

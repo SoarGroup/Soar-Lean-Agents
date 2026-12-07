@@ -1,14 +1,18 @@
 ## smem-store-in.soar -- object-world: 1 elaboration.
 
-## Elaborate smem-store-object in-location first-time -> sets store, s.
+## Elaborate smem-store relation first-time -> sets store, smem-stored.
+## v2.50 (4 Dec 2026, JL): every relation object on the scene (any scene attribute whose value has an ^argument1 that is a
+## scene object), not only ^in, so storage during the run matches storage at goal-completed, which stores the whole scene
+## recursively. No relation is named (World-Conventions L7-032). The rule keeps its name.
 sp {object-world*elaborate*smem-store-object*in-location*first-time
    :default
    :o-support
    (state <s> ^superstate nil
-              ^scene.objects.object <object>
+              ^scene <scene>
               ^flags.smem-store true
-              ^scene.in <in>
               ^smem.command <cmd>)
+   (<scene> ^objects.object <object>
+            ^<relation> <in>)
    (<in> ^argument1 <object>)
   -(<in> ^smem-stored true)
 -->

@@ -1,13 +1,17 @@
-## close-doors.soar -- thor-soar: 3 elaborations.
+## close-doors.soar -- thor-soar: 4 elaborations.
 
 ## Elaborate close-doors achieved -> sets achieved.
+## 3 Dec 2026 (JL): in look-ahead states too (^top-state <s>, as selection-world sets it there; was ^superstate nil),
+## so an evaluation can achieve close-doors. The negation is on the world, so Soar does not move it ahead of the state.
 sp {thor-soar*elaborate*close-doors*achieved
-    :default
-   (state <s> ^superstate nil
-              ^desireds <desireds>)
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
+              ^desireds <desireds>
+              ^world <world>)
+   (<world> ^anchored-world true)
    (<desireds> ^desired <clean-desired>)
    (<clean-desired> ^close-doors true)
-  -{(<s> ^world.objects.object <object>)
+  -{(<world> ^objects.object <object>)
     (<object> ^openable true
               ^open true)}
 -->
@@ -16,12 +20,14 @@ sp {thor-soar*elaborate*close-doors*achieved
 
 ## Elaborate close-doors unachieved -> sets unachieved.
 sp {thor-soar*elaborate*close-doors*unachieved
-    :default
-   (state <s> ^superstate nil
-              ^desireds <desireds>)
+   (state <s> ^problem-space.name thor-world
+              ^top-state <s>
+              ^desireds <desireds>
+              ^world <world>)
+   (<world> ^anchored-world true
+            ^objects.object <object>)
    (<desireds> ^desired <clean-desired>)
    (<clean-desired> ^close-doors true)
-   (<s> ^world.objects.object <object>)
    (<object> ^openable true
              ^open true)
 -->
@@ -30,8 +36,8 @@ sp {thor-soar*elaborate*close-doors*unachieved
 
 ## Elaborate close-doors attend -> sets attend.
 sp {thor-soar*elaborate*close-doors*attend
-    :default
-   (state <s> ^superstate nil
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
               ^desireds.desired.close-doors true
               ^attends <attends>
               ^scene.objects.object <object>)
@@ -40,4 +46,18 @@ sp {thor-soar*elaborate*close-doors*attend
             -^class lightswitch)
 -->
    (<attends> ^attend <object-handle>)
+}
+
+## Elaborate evaluate-operator copy-desired close-doors -> sets close-doors (3 Dec 2026, JL).
+## The library copies desireds into look-ahead by kind (object, holding-object, relations, ...); a ^close-doors true desired
+## was copied as an empty desired, so an evaluation could never achieve it.
+sp {thor-soar*elaborate*evaluate-operator*copy-desired*close-doors
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^close-doors true)
+-->
+   (<desired> ^close-doors true)
 }

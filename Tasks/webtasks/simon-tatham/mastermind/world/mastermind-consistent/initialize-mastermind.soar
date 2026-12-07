@@ -1,0 +1,59 @@
+## initialize-mastermind (World-Conventions L7-010). Proposed once agent-world has made ^world and the top state has no
+## name. The task has an external environment (../../mmenv.py), so it does not create ^environment (L7-011).
+## World (the task situation, L7-005):
+##   colour objects (type colour, static, L7-028): red orange yellow green blue purple, with ^order 1-6 and ^last
+##   true for purple, false for the others; relation colour-next from each colour to the following one (static)
+##   the game object (type game): ^solved and ^lost (true/false), ^records (the number of records applied)
+##   record objects (type record, made by environment.soar from the environment's feedback): ^number, ^peg1-^peg4
+##   (colour handles), ^black, ^white, ^black-white
+## State (the agent's reasoning, not the task situation):
+##   ^slot: the draft code's four slots (^position 1-4, ^attribute peg1-peg4, ^colour <colour object> or none,
+##          ^next <colour object> or exhausted, ^predecessor and ^successor slots or none)
+##   ^mode first (the draft holds the opening guess red red orange orange) or search; ^guesses-sent
+## Desired: (game ^solved true).
+
+sp {mastermind*propose*initialize-mastermind
+   (state <s> ^superstate nil
+              ^world <w>
+             -^name)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name initialize-mastermind
+        ^task-operator false)
+}
+
+sp {mastermind*apply*initialize-mastermind
+   (state <s> ^operator.name initialize-mastermind
+              ^world <w>)
+   (<w> ^objects <objs>)
+-->
+   (<s> ^name mastermind
+        ^desireds <ds>
+        ^mode first
+        ^guesses-sent 0
+        ^first-colour <red>
+        ^slot <s1> <s2> <s3> <s4>)
+   (<objs> ^colour <red> <orange> <yellow> <green> <blue> <purple>
+           ^game <game>)
+   (<red> ^object-handle red ^anchored true ^type colour ^static true ^order 1 ^last false)
+   (<orange> ^object-handle orange ^anchored true ^type colour ^static true ^order 2 ^last false)
+   (<yellow> ^object-handle yellow ^anchored true ^type colour ^static true ^order 3 ^last false)
+   (<green> ^object-handle green ^anchored true ^type colour ^static true ^order 4 ^last false)
+   (<blue> ^object-handle blue ^anchored true ^type colour ^static true ^order 5 ^last false)
+   (<purple> ^object-handle purple ^anchored true ^type colour ^static true ^order 6 ^last true)
+   (<game> ^object-handle game ^anchored true ^type game ^solved false ^lost false ^records 0)
+   (<w> ^colour-next <n1> <n2> <n3> <n4> <n5>)
+   (<n1> ^argument1 <red> ^argument2 <orange>)
+   (<n2> ^argument1 <orange> ^argument2 <yellow>)
+   (<n3> ^argument1 <yellow> ^argument2 <green>)
+   (<n4> ^argument1 <green> ^argument2 <blue>)
+   (<n5> ^argument1 <blue> ^argument2 <purple>)
+   (<s1> ^position 1 ^attribute peg1 ^colour <red> ^next <red> ^predecessor none ^successor <s2>)
+   (<s2> ^position 2 ^attribute peg2 ^colour <red> ^next <red> ^predecessor <s1> ^successor <s3>)
+   (<s3> ^position 3 ^attribute peg3 ^colour <orange> ^next <red> ^predecessor <s2> ^successor <s4>)
+   (<s4> ^position 4 ^attribute peg4 ^colour <orange> ^next <red> ^predecessor <s3> ^successor none)
+   (<ds> ^desired-count 1 ^desired <d>)
+   (<d> ^object <do>)
+   (<do> ^object-handle game ^solved true)
+   (log 1 (crlf) |Initialize mastermind.|)
+}

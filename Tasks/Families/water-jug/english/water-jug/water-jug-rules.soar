@@ -41,12 +41,12 @@ sp {water-jug*apply*initialize-water-jug
    (log 1 (crlf) |Initialize water-jug.|)
 }
 
-## Elaborate problem space: adds ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute, ^problem-space.
 sp {water-jug*elaborate*problem-space
    (state <s> ^name water-jug)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name water-jug ^dont-copy-object-attribute goal-met)
+   (<p> ^name water-jug ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {water-jug*elaborate*problem-space*mea-substate
@@ -55,7 +55,7 @@ sp {water-jug*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name water-jug ^dont-copy-object-attribute goal-met)
+   (<p> ^name water-jug ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -64,30 +64,6 @@ sp {water-jug*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {water-jug*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name water-jug ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {water-jug*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name water-jug ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ## Operator fill (statements 1, 2).

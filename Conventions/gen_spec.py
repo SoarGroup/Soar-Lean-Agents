@@ -118,6 +118,8 @@ def main(src, dst, title=None):
             cur_topic = d[topic_col]
             out += [f'### {cur_topic}', '']
         tags = [t for t in (d.get('Type'), d.get('Strength'), d.get('Kind')) if t]
+        if d.get('Library'):
+            tags.append(f'library: {clean(d["Library"])}')
         if d.get('Capacity'):
             tags.append(f'capacity: {clean(d["Capacity"])}')
         if d.get('Status') and clean(d['Status']) != 'Proposed':
@@ -134,6 +136,8 @@ def main(src, dst, title=None):
         out += block('Example', d.get('Example'))
         out += block('Task supplies', d.get('Task supplies'))
         out += block('Library rules', d.get('Library rules'))
+        out += block('English form', d.get('English form'))
+        out += block('Domain rationale', d.get('Domain rationale'))
         refs = [x for x in (d.get('Parent') and f'parent {d["Parent"]}',
                             d.get('Related rows') and f'related {clean(d["Related rows"])}') if x]
         if refs:

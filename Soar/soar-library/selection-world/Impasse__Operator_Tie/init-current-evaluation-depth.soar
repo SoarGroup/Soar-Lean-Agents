@@ -1,0 +1,112 @@
+## init-current-evaluation-depth.soar -- selection-world: 3 proposals, 5 applications.
+
+## ==== depth ====
+
+## Propose init-current-evaluation-depth.
+## For top-level selection space
+sp {selection-world*propose*selection*init-current-evaluation-depth*top-selection*one
+   :default
+   (state <s> ^name selection
+              ^flags.init-evaluation-depth one
+              ^superstate.desireds.unachieved-desireds-count $ <count>
+              ^top-selection true
+             -^current-evaluation-depth)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name init-current-evaluation-depth
+               ^value 1)
+}
+
+## Propose init-current-evaluation-depth.
+sp {selection-world*propose*selection*init-current-evaluation-depth*top-selection
+   :default
+   (state <s> ^name selection
+              ^top-selection true
+              ^flags.init-evaluation-depth unachieved-desireds
+              ^superstate.desireds.unachieved-desireds-count { $ <count> > 2 }  #1
+             -^current-evaluation-depth)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name init-current-evaluation-depth
+               ^value <count>) # v2.38: start at the count; assumes each operator achieves at most one desired
+                               # (count - 1, the original, gave the same plans with up to 6x the decisions on blocks world and eight-puzzle)
+}
+
+## Propose init-current-evaluation-depth.
+sp {selection-world*propose*selection*init-current-evaluation-depth*top-selection*1
+   :default
+   (state <s> ^name selection
+              ^top-selection true
+              ^flags.init-evaluation-depth unachieved-desireds
+              ^superstate.desireds.unachieved-desireds-count { $ <count> <= 2 }
+             -^current-evaluation-depth)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name init-current-evaluation-depth
+               ^value 2) # 1 shallow
+}
+
+## Apply init-current-evaluation-depth -> sets current-evaluation-depth.
+sp {selection-world*apply*init-current-evaluation-depth
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^name init-current-evaluation-depth
+               ^value <value>)
+-->
+   (<s> ^current-evaluation-depth.value <value>)
+}
+
+## Apply init-current-evaluation-depth -> sets max-eval.
+sp {selection-world*apply*init-current-evaluation-depth*max
+   :default
+   (state <s> ^top-selection true
+             -^flags.iterative-step cost
+              ^flags.max-evaluation-depth <max>
+              ^operator <operator>)
+   (<operator> ^name init-current-evaluation-depth)
+-->
+   (<s> ^max-evaluation-depth <max>)
+}
+
+## ==== cost cap (L16-050) ====
+
+## Iterative deepening on cost (^flags.iterative-step cost). The depth counter becomes an iteration index (it is no longer
+## decremented per operator); each iteration has a cost cap, ^cost-cap. A look-ahead branch whose cost bound exceeds the cap
+## is cut off (exceed-depth). The next cap is the smallest cut-off bound above the current cap (IDA*), or
+## cap + ^flags.cost-quantum when that flag is set.
+
+## Apply init-current-evaluation-depth -> sets the first cost cap (0: the first iteration cuts every branch and returns the bounds).
+sp {selection-world*apply*init-current-evaluation-depth*cost-cap
+   :default
+   (state <s> ^top-selection true
+              ^flags.iterative-step cost
+              ^operator <operator>)
+   (<operator> ^name init-current-evaluation-depth)
+-->
+   (<s> ^cost-cap 0)}
+
+## Apply init-current-evaluation-depth -> sets max-evaluation-depth for cost iteration (iterations are not depth-limited).
+sp {selection-world*apply*init-current-evaluation-depth*max*cost
+   :default
+   (state <s> ^top-selection true
+              ^flags.iterative-step cost
+              ^operator <operator>)
+   (<operator> ^name init-current-evaluation-depth)
+-->
+   (<s> ^max-evaluation-depth 1000)}
+
+## ==== aspiration ====
+
+## Adaptive aspiration (satisficing). Set ^flags.aspiration <level> (a cost) to accept the first success that costs no more than the level.
+## When an iteration ends without an acceptable success, the level rises by ^flags.aspiration-step (default 1) and the search continues.
+## Lower is better only (cost metric); not used when the task states ^better higher.
+
+## Apply init-current-evaluation-depth -> sets aspiration-level from the flag.
+sp {selection-world*apply*init-current-evaluation-depth*aspiration-level
+   :default
+   (state <s> ^top-selection true
+              ^flags.aspiration <level>
+              ^operator <operator>)
+   (<operator> ^name init-current-evaluation-depth)
+-->
+   (<s> ^aspiration-level <level>)}

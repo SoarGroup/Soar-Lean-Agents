@@ -3,7 +3,6 @@
 ## Elaborate update-scene-object-visible remove-changed-feature.
 sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
    :o-support
-    :default
    (state <s> ^name thor-soar
               ^superstate nil
               ^scene.objects.object <scene-object>
@@ -17,6 +16,7 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
                      <> activated #
                      <> anchored
                      <> breakable
+                     <> class  # input has ^category; ^class is the scene's own (scene-creation)
                      <> confirmed
                      <> controls-object-handle
                      <> cookable
@@ -27,6 +27,7 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
                      <> dirtyable
                      <> discarded
                      <> distance
+                     <> explored    # set by explore-receptacles, not by perception
                      <> fillable
                      <> graspable
                      <> in-view
@@ -52,7 +53,6 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
 ## some attributes are maintained both by perception and internal reasoning - so need to check them.
 sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*activated
    :o-support
-    :default
    (state <s> ^name thor-soar
               ^superstate nil
               ^scene.objects.object <scene-object>
