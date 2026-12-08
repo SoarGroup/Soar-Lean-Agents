@@ -3,7 +3,7 @@ Every variant in ROOT/list.txt under three learning settings: chunk never (1 epi
 (2 episodes: run, init-soar, run again), seeds 1-3, through run2.py --chunk. KIND = original | world-lean | ...
 Caps and time limits from ROOT/caps.json; a 3 GB memory limit per run. Settings listed
 under a variant's skip_settings are reported as skipped, unless --all is given (comprehensive regression runs). Used for
-the English-derived agents (run3.py: run2.py plus the world-convention end test)."""
+the English-derived agents (run2.py, which has the world-convention end test since 7 Dec 2026)."""
 import sys, os, json, subprocess, resource, concurrent.futures as cf
 root, kind, outp = sys.argv[1:4]
 only = sys.argv[sys.argv.index('--only')+1].split(',') if '--only' in sys.argv else None
@@ -15,7 +15,7 @@ def skipped(v, ch): return not ALL and ch in C['variants'].get(v, {}).get('skip_
 def caps(v):
     x = C['variants'].get(v, {})
     return x.get('cap', C['default_cap']), x.get('time_limit_s', C['default_time_limit_s'])
-RUN2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run3.py')
+RUN2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run2.py')
 jobs = [(f, v, ch, C['variants'].get(v, {}).get('episodes', ep)) for f, v in L for ch, ep in (('never', 1), ('only', 2), ('always', 2))]   # episodes from caps (30 Nov 2026), as the families' batch_settings.py
 def lim(): resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
 def go(j):

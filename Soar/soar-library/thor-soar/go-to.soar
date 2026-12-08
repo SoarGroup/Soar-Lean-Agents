@@ -1,4 +1,4 @@
-## go-to.soar -- thor-soar: 5 proposals, 1 compare, 22 applications.
+## go-to.soar -- thor-soar: 5 proposals, 1 compare, 24 applications.
 
 ## Propose go-to.
 ## MEA Selection
@@ -174,6 +174,8 @@ sp {thor-soar*apply*go-to*external*in-view
           ^argument2 <container>)
    -{(<container> ^class <background-class>)
      (<s> ^constants.background-class <background-class>)}}
+  -{(<s> ^restore-held <held-r>           # 8 Dec 2026: not while an object put down for an in-the-way close is
+         ^world.holding-object.object-handle <> <held-r>)}  # ...to be picked up again (get-object*restore-held)
    (<operator> ^name go-to
                ^argument1 <object>
                ^pre-conditions-satisfied true)
@@ -197,6 +199,8 @@ sp {thor-soar*apply*go-to*external*in-view*false
           ^argument2 <container>)
    -{(<container> ^class <background-class>)
      (<s> ^constants.background-class <background-class>)}}
+  -{(<s> ^restore-held <held-r>           # 8 Dec 2026: not while an object put down for an in-the-way close is
+         ^world.holding-object.object-handle <> <held-r>)}  # ...to be picked up again (get-object*restore-held)
    (<operator> ^name go-to
                ^argument1 <object>
                ^pre-conditions-satisfied true)
@@ -233,6 +237,8 @@ sp {thor-soar*apply*go-to*external*in-container
    (<argument2> ^object-handle <container-object-handle>)
   -{(<argument2> ^class <background-class>)
     (<s> ^constants.background-class <background-class>)}
+  -{(<s> ^restore-held <held-r>           # 8 Dec 2026: not while an object put down for an in-the-way close is
+         ^world.holding-object.object-handle <> <held-r>)}  # ...to be picked up again (get-object*restore-held)
    (<operator> ^name go-to
                ^argument1 <object>
                ^pre-conditions-satisfied true)
@@ -243,6 +249,27 @@ sp {thor-soar*apply*go-to*external*in-container
    (<output> ^perform-action <perform>)
    (<perform> ^name approach
               ^object <object-handle>)  # when go to container and when go to object?
+}
+
+## Note that the object marked restore-held has been put down (8 Dec 2026; close-container*open-object-in-the-way*
+## record-held, get-object*mea*restore-held).
+sp {thor-soar*apply*go-to*restore-held*put-down
+   (state <s> ^operator.name go-to
+              ^restore-held <held-handle>
+              ^world.holding-object.object-handle <> <held-handle>)
+-->
+   (<s> ^restore-held-put-down <held-handle>)
+}
+
+## Remove the restore-held marks once the object is held again.
+sp {thor-soar*apply*go-to*restore-held*clean-up
+   (state <s> ^operator.name go-to
+              ^restore-held <held-handle>
+              ^restore-held-put-down <held-handle>
+              ^world.holding-object.object-handle <held-handle>)
+-->
+   (<s> ^restore-held <held-handle> -
+        ^restore-held-put-down <held-handle> -)
 }
 
 ## Apply go-to -> sets reachable.

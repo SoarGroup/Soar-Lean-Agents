@@ -1,4 +1,41 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 7 December 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 8 December 2026)
+
+## Release of 8 December 2026 (`SoarLean-2026-12-08-release.zip`, for library v2.51)
+
+The candidate of 7 December (b) (below) released for library v2.51, with no source change. Built with Lean 4.35.0
+(`lake build agentgen worldcheck rosiegen familygen`, 146 jobs).
+
+Regenerated and compared with the stored outputs (sweep r54, 8 Dec 2026; `Tasks/` sources from the PC):
+- familygen: 67 variants identical to `Tasks/Families/*/world-lean` (the W-TOP-021 and W-TOP-013 fixes of the 7 Dec (b)
+  candidate were committed on 7 Dec); worldcheck on the families' 473 world-lean files: 0 violations.
+- Rosie `gen.py`: every rule file identical, including the 6 Lean-path files and the 19 search-control variants
+  (`gen.py --control`).
+- English world agents (artists, mc, wizards, zebra), English families and worldgen: identical.
+- Paths A and B identical for all 12 WorldSpec tasks; `rosiegen json` equals the stored JSON for all 12.
+- PDDL agents (`Tasks/PDDL/tools/pddl2ws.py`, path B): the 10 stored rule files identical.
+- worldcheck on the generated task rules (125 files, PDDL agents included): 0 violations in every stored file. The 18
+  violations listed below for the 7 Dec release were fixed on 7 Dec (zebra, Rosie record-path, artists, tic-tac-toe). The
+  sweep's artists-2p variant (not stored; built from its own `gen.py`) has 2 W-TOP-022 (the cross proposals), the
+  pattern fixed in artists-world on 7 Dec.
+
+Results with library v2.51: `Tasks/Results on library v2.51 (2026-12-08).xlsx`.
+
+## Candidate of 7 December 2026 (b) (`SoarLean-2026-12-07b-candidate.zip`)
+
+The release of 7 December with one change:
+- **worldcheck W-TOP-022** (`agentgen/World/RulePred.lean`, `superDesiredTied`; World-Conventions L9-029, proposed
+  7 Dec 2026): a means-ends proposal that records `^super-desired <d>` must tie the operator to `<d>`, that is `<d>` appears
+  in some condition other than `(<ds> ^desired <d>)` and `(<ds> ^unachieved <d>)`. Otherwise `<d>` is any unachieved desired
+  and the operator is proposed once per unachieved desired (artists with one desired per person: 126 candidates in
+  place of 21; Soar – To-do row 40). Built with Lean 4.35.0 (`lake build worldcheck`, 41 jobs).
+
+Run over the generated task rules (114 files) and the families' world-lean programs (473 files), 7 Dec 2026:
+- W-TOP-022 in two English world agents, both with one desired, so no operator is duplicated today:
+  zebra-world (the 11 eliminate proposals and assign) and mc-world (the 5 crossing proposals). artists-world was
+  fixed the same day (proposals on `^unachieved-desireds true`).
+- The families' world-lean programs, which the release did not check, have no W-TOP-022 but 23 W-TOP-021 (a task-operator
+  proposal that also makes another preference: arithmetic 9, blocks-world 10, pyramid 2, count-add-smem 1,
+  count-in-substate 1) and 1 W-TOP-013 (towers-of-hanoi move-disc: ^argument-count 3 but 2 arguments); not yet examined.
 
 ## Release of 7 December 2026 (`SoarLean-2026-12-07-release.zip`, for library v2.50)
 

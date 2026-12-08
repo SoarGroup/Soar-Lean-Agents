@@ -1,4 +1,4 @@
-## get-object.soar -- thor-soar: 3 proposals, 1 compare, 2 applications.
+## get-object.soar -- thor-soar: 4 proposals, 1 compare, 2 applications.
 
 ## Propose get-object.
 sp {thor-soar*propose*get-object*mea
@@ -34,6 +34,52 @@ sp {thor-soar*propose*get-object*mea
                       ^object-handle <object-handle>)
    (<desired3> ^object <desired-object3>)
    (<desired-object3> ^accessible true  # was visible - but accessible is more general and will engage open if necessary
+                      ^anchored <object-anchored>
+                      ^object-handle <object-handle>)
+}
+
+## Propose get-object to pick up again an object put down for an open-object-in-the-way close (8 Dec 2026).
+## The state that selected go-to needs the object held and carries ^restore-held (close-container*open-object-in-the-way*
+## record-held). go-to*restore-held*clean-up removes the mark once the object is held again.
+## Seen in slice-potato-class: take the knife from a drawer, put it on the counter, close the drawer, then go to the
+## potato without the knife.
+sp {thor-soar*propose*get-object*mea*restore-held
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
+              ^world <world>
+              ^superstate <ss>)
+   (<ss> ^operator.name go-to
+         ^restore-held <o-object-handle>
+         ^desireds <super-desireds>)
+   (<super-desireds> ^desired <desired>
+                     ^unachieved <desired>)
+   (<desired> ^holding-object.object-handle <o-object-handle>)
+   (<world> ^anchored-world true
+            ^holding-object.object-handle none
+            ^objects.object <object>)
+   (<object> ^object-handle <o-object-handle>
+             ^object-handle <object-handle>
+             ^anchored <object-anchored>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name get-object
+               ^task-operator true
+               ^action-handle pick-up
+               ^super-desired <desired>
+               ^argument1 <object>
+               ^argument-count 1
+               ^desireds <desireds2>)
+   (<desireds2> ^desired-count 3
+                ^preferred-desired <desired1>
+                ^avoid-desired <desired2>
+                ^desired <desired1> <desired2> <desired3>)
+   (<desired1> ^holding-object.object-handle none)
+   (<desired2> ^object <desired-object2>)
+   (<desired-object2> ^reachable true
+                      ^anchored <object-anchored>
+                      ^object-handle <object-handle>)
+   (<desired3> ^object <desired-object3>)
+   (<desired-object3> ^accessible true
                       ^anchored <object-anchored>
                       ^object-handle <object-handle>)
 }

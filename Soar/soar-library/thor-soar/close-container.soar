@@ -1,4 +1,4 @@
-## close-container.soar -- thor-soar: 5 proposals, 10 compares, 4 applications.
+## close-container.soar -- thor-soar: 5 proposals, 10 compares, 5 applications.
 
 ## Propose close-container.
 ## MEA Selection
@@ -107,6 +107,25 @@ sp {thor-soar*propose*close-container*open-object-in-the-way
    (<desired1> ^object <objectdd>)
    (<objectdd> ^object-handle <object-handle>
                ^reachable true)
+}
+
+## Record the object to hold again after an open-object-in-the-way close (8 Dec 2026).
+## Closing needs an empty gripper, so a held object is put down first. The state that selected go-to still needs it
+## held, so the mark goes on that state: get-object*restore-held picks the object up again, and the external go-to
+## rules wait for it. Not for the take-out-needed-object close: there the object is put down on purpose.
+## Tests the superstate's holding desired, not the world's holding-object, which changes when the object is put down.
+sp {thor-soar*apply*close-container*open-object-in-the-way*record-held
+   (state <s> ^problem-space.name thor-world
+              ^real true
+              ^operator <operator>
+              ^superstate <ss>)
+   (<ss> ^operator.name go-to
+         ^desireds.desired.holding-object.object-handle { <> none <held-handle> })
+   (<operator> ^name close-container
+               ^special-case mobility
+              -^takes-out)
+-->
+   (<ss> ^restore-held <held-handle>)
 }
 
 ## Propose close-container when the open container is in the way and holds an object that is needed (3 Dec 2026, JL).

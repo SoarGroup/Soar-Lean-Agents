@@ -48,7 +48,10 @@ def main():
         for i in range(a.GetNumberCommands()):
             c = a.GetCommand(i)
             if c.GetCommandName() == 'perform-action' and c.GetParameterValue('status') is None:
-                acts.append([c.GetParameterValue('name'), c.GetParameterValue('argument1'), c.GetParameterValue('argument2')])
+                # Every argument the command has (argument1, argument2, argument3: the library's output map); until
+                # 7 Dec 2026 only the first two were recorded, so a three-argument action (bridge-and-torch cross-two)
+                # lost its third and rosiegen replay refused the plan.
+                acts.append([c.GetParameterValue('name')] + [v for v in (c.GetParameterValue('argument%d' % q) for q in (1, 2, 3)) if v is not None])
                 c.AddStatusComplete()
             elif c.GetParameterValue('status') is None:   # a declared output form (World-Conventions L10-018)
                 ps = [(c.GetChild(q).GetAttribute(), c.GetChild(q).GetValueAsString()) for q in range(c.GetNumberChildren())]

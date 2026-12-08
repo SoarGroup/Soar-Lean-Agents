@@ -6,7 +6,7 @@
 ## declare nothing run as before v2.47.
 ## Map fields: ^command <attr> and ^name-attribute <attr> (the command is (<ol> ^<command> <c>) (<c> ^<name-attribute>
 ## <action-handle>)), or ^command-is-action-handle true (the command is (<ol> ^<action-handle> <c>)); ^argument1 to
-## ^argument3 <attr> (the attribute each operator argument is written under); ^done-status (removed from the
+## ^argument7 <attr> (the attribute each operator argument is written under; v2.51 candidate: 7, was 3); ^done-status (removed from the
 ## output-link), ^success-status (an executed-action event), ^error-status (a failed-action event; kept on the
 ## output-link and its ^error-info logged); optional ^action <a> entries with ^action-handle <h> and their own command
 ## and argument fields for single actions; ^rules environment when the environment's own rules write the commands.
@@ -32,6 +32,10 @@ sp {agent-world*elaborate*top-state*output-map*default
         ^argument1 argument1
         ^argument2 argument2
         ^argument3 argument3
+        ^argument4 argument4
+        ^argument5 argument5
+        ^argument6 argument6
+        ^argument7 argument7
         ^done-status interrupted complete success
         ^success-status success
         ^error-status error failure)

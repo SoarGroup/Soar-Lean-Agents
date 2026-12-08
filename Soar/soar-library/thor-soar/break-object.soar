@@ -60,7 +60,8 @@ sp {thor-soar*propose*break-object*egg*mea
                ^super-desired <desired>
                ^argument1 <object>
                ^argument2 <new-object>
-               ^argument-count 2
+               ^argument3 <newer-object>
+               ^argument-count 3
                ^desireds <desireds2>)
    (<new-object> ^object-handle (concat <break-object-handle> |-broken|))
    (<desireds2> ^desired-count 2
@@ -97,7 +98,8 @@ sp {thor-soar*propose*break-object*to-cook-egg*mea
                ^super-desired <desired>
                ^argument1 <object>
                ^argument2 <new-object>
-               ^argument-count 2
+               ^argument3 <newer-object>
+               ^argument-count 3
                ^desireds <desireds2>)
    (<new-object> ^object-handle (concat <break-object-handle> |-broken|))
    (<desireds2> ^desired-count 2
@@ -250,7 +252,7 @@ sp {thor-soar*apply*break-object*internal
    (<object-orig> ^object-handle <orig-object-handle>)
    (<operator> ^name break-object
                ^argument1 <object>
-               ^argument2 <new-object>
+               ^argument3 <newer-object>
                ^pre-conditions-satisfied true)
    (<object> ^broken false
          #    ^dirty <dirty>   ## BUG - not on input link
@@ -259,8 +261,10 @@ sp {thor-soar*apply*break-object*internal
 -->
    (log 1 (crlf) |Apply Break: | <orig-object-handle> | internal|)
    (<objects> ^object <object-orig> -
-                      <new-object>)
-   (<new-object>  ^anchored true
+                      <newer-object>
+              ^egg <object-orig> - 
+                   <newer-object>)
+   (<newer-object>  ^anchored true
                   ^class eggcracked
                   ^object-handle <orig-object-handle>   # v2.50: the cracked egg keeps the egg's handle in look-ahead
                   ^cookable true
@@ -330,12 +334,12 @@ sp {thor-soar*apply*break-object*internal-in
          ^argument2 <object-surface>)
    (<operator> ^name break-object
                ^argument1 <object>
-               ^argument2 <new-object>
+               ^argument3 <newer-object>
                ^pre-conditions-satisfied true)
 -->
    (<world> ^in <in> -
                 <in1>)
-   (<in1> ^argument1 <new-object>
+   (<in1> ^argument1 <newer-object>
           ^argument2 <object-surface>)
 }
 
@@ -354,12 +358,12 @@ sp {thor-soar*apply*break-object*internal-on
          ^argument2 <object-surface>)
    (<operator> ^name break-object
                ^argument1 <object>
-               ^argument2 <new-object>
+               ^argument3 <newer-object>
                ^pre-conditions-satisfied true)
 -->
    (<world> ^on <on> -
                 <on1>)
-   (<on1> ^argument1 <new-object>
+   (<on1> ^argument1 <newer-object>
           ^argument2 <object-surface>)
 }
 

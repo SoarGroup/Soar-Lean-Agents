@@ -106,6 +106,8 @@ sp {missionaries-cannibals*elaborate*state*unachieved*object-property
 """]
 for n,m,c in LOADS:
     R.append(f"""
+## A crossing serves no single desired: proposed on ^unachieved-desireds true, without ^super-desired (World-Conventions
+## L9-029, worldcheck W-TOP-022; 7 Dec 2026; one desired, so behaviour is unchanged).
 sp {{missionaries-cannibals*propose*{n}*mea
    (state <s> ^problem-space.name missionaries-cannibals ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
    (<w> ^anchored-world true ^objects <objs>)
@@ -113,10 +115,10 @@ sp {{missionaries-cannibals*propose*{n}*mea
    (<boat> ^type boat ^side <fh>)
    (<from> ^type bank ^object-handle <fh> ^missionaries <fm> ^cannibals <fc>)
    (<to> ^type bank ^object-handle {{ <th> <> <fh> }} ^missionaries <tm> ^cannibals <tc>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name {n} ^task-operator true ^action-handle {n} ^super-desired <sd> ^argument1 <from> ^argument2 <to> ^argument-count 2 ^desireds <pre>
+   (<op> ^name {n} ^task-operator true ^action-handle {n} ^argument1 <from> ^argument2 <to> ^argument-count 2 ^desireds <pre>
          ^m-load {m} ^c-load {c}
          ^from-m (- <fm> {m}) ^from-c (- <fc> {c}) ^to-m (+ <tm> {m}) ^to-c (+ <tc> {c})
          ^result (concat <fh> |-| (- <fm> {m}) |-| (- <fc> {c}) |-| <th> |-| (+ <tm> {m}) |-| (+ <tc> {c}) |-| <th>))

@@ -1,5 +1,5 @@
 {
- "about": "Decision caps and time limits for the task-family runners (tools/batch.py, tools/batch_settings.py in families-v6-tools.zip). A variant not listed gets the defaults. The time limit is per variant and setting, for all seeds and episodes together. 25 Nov 2026 (evening, JL): the five arithmetic variants that solved 1,000 to 10,000 problems now solve 100 (original and World); they need at most about 4,300 decisions (seeds 1-3, every learning setting, library v2.47, both versions), so they get 10,000. Knights-6 stops after 100 closed tours and knights-8 after 20 (28 Nov 2026, JL) or 30,000 moves and then report their result; they need up to about 4,600 and 30,100 decisions (seeds 1-3, library v2.47, both versions), so they get 40,000. mac-look-ahead gets 80,000: with learning off (not its own setting) the World version's iterative deepening repeats every shallower search and needs about 52,000-56,000 decisions (seeds 1-3, v2.47). 28 Nov 2026 (JL): skip_settings lists learning settings a variant is not run in routine runs (batch_settings.py reports them as skipped; --all runs them for a comprehensive regression): blocks-world-hrl with chunk always (5 of 6 episodes reached the 3,000 cap, about 170 s); blocks-world-hrl-3level in every setting (chunk always timed out at 300 s); blocks-world-epmem in every setting (no world-lean version). 28 Nov 2026 (JL): episodes sets how many runs a variant gets in every setting (default 1 for chunk never, 2 for chunk only and always): water-jug-look-ahead-rl gets 10, since it tests learning RL values (To-do row 13). 29 Nov 2026 (JL): fifteen-puzzle in every setting (original and World make no move and give no result within the 3,000 cap, seeds 1-3, every setting). 29 Nov 2026 (JL): mac in every setting, failing by design (it picks crossings at random without search and fails at the first unsafe bank; the chance that a run solves is 1.7 in 100,000; 0 of 600 runs solved in either version). 29 Nov 2026 (JL): mac-rl in every setting until the RL template defect is fixed in the kernel (rl_build_template_instantiation does not clear the EBC variablization map, so template instances bind one variable to two identifiers and never match; fix in the Soar developer write-up, not yet built); it also needs far more episodes than the batch gives (with halt, L8-031, it first solves at episode 33-105 in both versions).",
+ "about": "Decision caps and time limits for the task-family runners (tools/batch.py, tools/batch_settings.py in families-v6-tools.zip). A variant not listed gets the defaults. The time limit is per variant and setting, for all seeds and episodes together. 25 Nov 2026 (evening, JL): the five arithmetic variants that solved 1,000 to 10,000 problems now solve 100 (original and World); they need at most about 4,300 decisions (seeds 1-3, every learning setting, library v2.47, both versions), so they get 10,000. Knights-6 stops after 100 closed tours and knights-8 after 20 (28 Nov 2026, JL) or 30,000 moves and then report their result; they need up to about 4,600 and 30,100 decisions (seeds 1-3, library v2.47, both versions), so they get 40,000. mac-look-ahead gets 80,000: with learning off (not its own setting) the World version's iterative deepening repeats every shallower search and needs about 52,000-56,000 decisions (seeds 1-3, v2.47). 28 Nov 2026 (JL): skip_settings lists learning settings a variant is not run in routine runs (batch_settings.py reports them as skipped; --all runs them for a comprehensive regression): blocks-world-hrl with chunk always (5 of 6 episodes reached the 3,000 cap, about 170 s); blocks-world-hrl-3level in every setting (chunk always timed out at 300 s); blocks-world-epmem in every setting (no world-lean version). 28 Nov 2026 (JL): episodes sets how many runs a variant gets in every setting (default 1 for chunk never, 2 for chunk only and always): water-jug-look-ahead-rl gets 10, since it tests learning RL values (To-do row 13). 29 Nov 2026 (JL): fifteen-puzzle in every setting (original and World make no move and give no result within the 3,000 cap, seeds 1-3, every setting). 29 Nov 2026 (JL): mac in every setting, failing by design (it picks crossings at random without search and fails at the first unsafe bank; the chance that a run solves is 1.7 in 100,000; 0 of 600 runs solved in either version). 29 Nov 2026 (JL): mac-rl in every setting until the RL template defect is fixed in the kernel (rl_build_template_instantiation does not clear the EBC variablization map, so template instances bind one variable to two identifiers and never match; fix in the Soar developer write-up, not yet built); it also needs far more episodes than the batch gives (with halt, L8-031, it first solves at episode 33-105 in both versions). 7 Dec 2026 (JL): chunk only skipped for addition, subtraction, arithmetic, arithmetic-v5, arithmetic-solve-problem, arithmetic-smem-chunk, blocks-world-operator-subgoaling-chunk, water-jug-hierarchy-chunk: they learn in operator no-change (implementation) substates and have no tie impasses, so chunk only (which learns only in selection states) learns nothing for them; their own setting is chunk always, in each _firstload.soar (Soar \u2013 To-do row 9).",
  "default_cap": 3000,
  "default_time_limit_s": 900,
  "variants": {
@@ -8,11 +8,17 @@
   },
   "arithmetic": {
    "cap": 10000,
-   "time_limit_s": 900
+   "time_limit_s": 900,
+   "skip_settings": [
+    "only"
+   ]
   },
   "arithmetic-v5": {
    "cap": 10000,
-   "time_limit_s": 900
+   "time_limit_s": 900,
+   "skip_settings": [
+    "only"
+   ]
   },
   "arithmetic-smem": {
    "cap": 10000,
@@ -20,7 +26,10 @@
   },
   "arithmetic-smem-chunk": {
    "cap": 10000,
-   "time_limit_s": 900
+   "time_limit_s": 900,
+   "skip_settings": [
+    "only"
+   ]
   },
   "arithmetic-smem-learn": {
    "cap": 10000,
@@ -79,6 +88,31 @@
     "never",
     "only",
     "always"
+   ]
+  },
+  "addition": {
+   "skip_settings": [
+    "only"
+   ]
+  },
+  "subtraction": {
+   "skip_settings": [
+    "only"
+   ]
+  },
+  "arithmetic-solve-problem": {
+   "skip_settings": [
+    "only"
+   ]
+  },
+  "blocks-world-operator-subgoaling-chunk": {
+   "skip_settings": [
+    "only"
+   ]
+  },
+  "water-jug-hierarchy-chunk": {
+   "skip_settings": [
+    "only"
    ]
   }
  }

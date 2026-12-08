@@ -379,7 +379,7 @@ sp {tic-tac-toe*propose*game-over
     (<pa> ^status complete -^effect-applied true)}
 -->
    (<s> ^operator <o> + >)
-   (<o> ^name game-over ^result <r>)
+   (<o> ^name game-over ^task-operator false ^result <r>)
 }
 
 sp {tic-tac-toe*apply*game-over

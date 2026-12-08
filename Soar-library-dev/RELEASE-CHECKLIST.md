@@ -1,4 +1,4 @@
-# Release checklist: library, conventions and generators (21 November 2026)
+# Release checklist: library, conventions and generators (21 November 2026; updated 8 December 2026)
 
 A release brings **everything that generates or checks agents** up to date with the newest library and conventions, and
 shows that every stored generated file is what the current generators produce. Work through the steps in order; record
@@ -25,8 +25,9 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 | `familygen` (`SoarLean/agentgen/Family/`) | Family Lean descriptions | `Tasks/Families/*/world-lean/*` (67 variants) |
 | `rosiegen compile` (path A) and `worldgen/spec_backend.py` (path B) | `WorldSpec/Tasks/*.lean`, `*-worldspec.json` | Lean-path Rosie agents (Hanoi, fox-goose-bean, KenKen); `Tasks/webtasks/classic-ai/*/*-rules.soar` |
 | Webtasks `*-spec.py` + `tools/worldspec_py.py` | `english-input.txt` statements | `*-worldspec.json`, `<Name>.lean` (must equal `rosiegen json`) |
-| Rosie `gen.py` (per task) + `tools/rosie_*.py`, `wg.py` | `script.txt` | `Tasks/From-English/rosie-teaching/*/*` rule files |
+| Rosie `gen.py` (per task) + `tools/rosie_*.py`, `wg.py` | `script.txt` | `Tasks/From-English/rosie-teaching/*/*` rule files: `gen.py` for `<task>-rules.soar`, and `gen.py --control SC-n[,SC-m]` for every stored search-control variant `<task>-scN[-scM]-rules.soar` (Tower of Hanoi 3, 4 and 5 disks, missionaries-and-cannibals) |
 | English world agents `gen.py` | artists, mc, wizards, zebra worlds | their rule files |
+| `Tasks/PDDL/tools/pddl2ws.py` → `worldspec_py.py json` → `worldgen/spec_backend.py` (path B; `run_pddl.py` does all three) | `Tasks/PDDL/<domain>/domain.pddl`, `problems/<problem>.pddl` | `Tasks/PDDL/<domain>/soar/<problem>/` (10 agents: `*-spec.py`, `*-worldspec.json`, `*-rules.soar`, the world file); runs with `run_pddl.py`, plans checked by the unified-planning validator |
 | `agentgen`, `world_backend.py` | Water Jug descriptions | Water Jug variants (33 rules for water-jug-look-ahead flat) |
 | `worldcheck` | generated rules, library | 0 violations on task rules |
 | `Conventions/gen_spec.py` | `World-Conventions-vN.xlsx`, `Soar-Conventions.xlsx` | `World-Conventions-Spec-vN.md`, `Soar-Conventions-Spec.md` |
@@ -48,6 +49,12 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 4. WorldSpec: every `wellFormed` theorem proved; `rosiegen json` equals the Python JSON for every task.
 
 ## 4. Regenerate and compare
+
+Work on a fresh copy of `Tasks/` taken from the PC, not an older snapshot (a snapshot can lack files, as the
+missionaries-and-cannibals `-sc1.soar` loader was missing on 6 Dec 2026). Before regenerating, list every stored
+generated file (`*-rules.soar`, `*-worldspec.json`, `world-lean/*`) and match each to an inventory row and invocation;
+a stored file that no invocation produces is a gap in the table (on 6 Dec 2026 the 19 search-control variants were
+stale because no step regenerated them).
 
 For every row of the inventory table: regenerate, then diff against the stored output.
 - Paths A and B identical (apart from the header line) for every WorldSpec task.

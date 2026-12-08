@@ -158,10 +158,11 @@ sp {{{n}*compare*operator*real-repeated-situation
    (<s> ^operator <op> <)
 }}
 
-## The look-ahead application records the situation it leaves and the one it produces.
+## The look-ahead application records the situation it leaves and the one it produces (only for an operator whose
+## pre-conditions hold, as every internal application, worldcheck W-APP-010; 7 Dec 2026).
 sp {{{n}*apply*operator*record-path
    (state <s> ^operator <op> ^internal-actions true ^world <w>)
-   (<op> ^task-operator true ^result <r>)
+   (<op> ^task-operator true ^pre-conditions-satisfied true ^result <r>)
    (<w> ^objects <objs>)
    (<objs> ^object <hist> <t>)
    (<hist> ^type history)
@@ -665,10 +666,11 @@ sp {{{n}*compare*operator*real-repeated-situation
    (<s> ^operator <op> <)
 }}
 
-## The look-ahead application records the situation it leaves and the one it produces.
+## The look-ahead application records the situation it leaves and the one it produces (only for an operator whose
+## pre-conditions hold, as every internal application, worldcheck W-APP-010; 7 Dec 2026).
 sp {{{n}*apply*operator*record-path
    (state <s> ^operator <op> ^internal-actions true ^world <w>)
-   (<op> ^task-operator true ^result <r>)
+   (<op> ^task-operator true ^pre-conditions-satisfied true ^result <r>)
    (<w> ^objects <objs>)
    (<objs> ^object <hist> <t>)
    (<hist> ^type history)

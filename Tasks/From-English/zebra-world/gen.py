@@ -243,16 +243,18 @@ sp {zebra*elaborate*failure*value-without-house
 ########################################################################
 """)
 
+# The proposals test ^unachieved-desireds true and record no ^super-desired: a deduction or a guess serves no single
+# desired (World-Conventions L9-029, worldcheck W-TOP-022; 7 Dec 2026; one desired, so behaviour is unchanged).
 def elim(name, conds, reason):
     return f"""
 sp {{zebra*propose*eliminate*{name}
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
 {conds}
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat {reason}) ^desireds <pre>)
    (<pre> ^desired-count 0)
@@ -311,6 +313,17 @@ R.append(elim('hidden-single', """   (<objs> ^object <h> <vo> <vo2>)
  "|House | <p> | is not | <e> |: only house | <p> | can be | <v> |.|"))
 
 R.append("""
+## Deductions are best and indifferent: taken before any branching, in any order. A search-control rule, so the
+## proposals make only the acceptable preference (worldcheck W-TOP-021; until 7 Dec 2026 each proposal made all three).
+sp {zebra*prefer*eliminate
+   (state <s> ^problem-space.name zebra ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true)
+-->
+   (<s> ^operator <op> = >)
+}
+""")
+
+R.append("""
 sp {zebra*apply*eliminate
    (state <s> ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^name eliminate ^pre-conditions-satisfied true ^house-handle <hh> ^value <e>)
@@ -339,7 +352,7 @@ sp {zebra*apply*eliminate*report
 
 sp {zebra*propose*assign
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds> ^open <o>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<o> ^house-handle <hh> ^position <p> ^group <c> ^rank <r>)
   -{(<s> ^open <o2>)
     (<o2> ^rank < <r>)}
@@ -351,7 +364,7 @@ sp {zebra*propose*assign
    (<vo> ^type value ^name <v> ^group <c>)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name assign ^task-operator true ^action-handle assign ^super-desired <sd>
+   (<op> ^name assign ^task-operator true ^action-handle assign
          ^argument1 <v> ^argument-count 1 ^house-handle <hh> ^position <p> ^group <c> ^value <v> ^desireds <pre>)
    (<pre> ^desired-count 0)
 }

@@ -46,7 +46,7 @@ sp {{artists*propose*raise-max-evaluation-depth
    (state <s> ^name selection ^top-selection true ^superstate.name artists ^max-evaluation-depth 7)
 -->
    (<s> ^operator <o> + >)
-   (<o> ^name raise-max-evaluation-depth)
+   (<o> ^name raise-max-evaluation-depth ^task-operator false)
 }}
 
 sp {{artists*prefer*raise-max-evaluation-depth
@@ -164,6 +164,10 @@ sp {{artists*elaborate*state*unachieved*object-property
 }}
 
 ### cross: one or two people on the boat's side row to the other bank
+## Proposed while any desired is unachieved, once per crossing, not once per unachieved desired with ^super-desired: a crossing
+## is not tied to one desired, and per-desired proposals multiply the candidates by the number of desireds (Soar – To-do row 40,
+## 7 Dec 2026: with one desired per person, 126 candidates in place of 21 and about 25 times the time per decision). The task
+## keeps one desired, the left bank empty (World-Conventions L8-032).
 
 sp {{artists*propose*cross*one*mea
    (state <s> ^problem-space.name artists ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -172,10 +176,10 @@ sp {{artists*propose*cross*one*mea
    (<boat> ^type boat ^side <fh>)
    (<p> ^type person ^side <fh> ^object-handle <ph>)
    (<to> ^type bank ^object-handle {{ <th> <> <fh> }})
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name cross ^task-operator true ^action-handle cross ^super-desired <sd> ^argument1 <p> ^argument-count 1
+   (<op> ^name cross ^task-operator true ^action-handle cross ^argument1 <p> ^argument-count 1
          ^moves <p> ^from <fh> ^to <th> ^text <ph> ^desireds <pre>)
    (<pre> ^desired-count 0)
 }}
@@ -188,10 +192,10 @@ sp {{artists*propose*cross*two*mea
    (<p1> ^type person ^side <fh> ^number <n1> ^object-handle <h1>)
    (<p2> ^type person ^side <fh> ^number > <n1> ^object-handle <h2>)
    (<to> ^type bank ^object-handle {{ <th> <> <fh> }})
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name cross ^task-operator true ^action-handle cross ^super-desired <sd> ^argument1 <p1> ^argument2 <p2> ^argument-count 2
+   (<op> ^name cross ^task-operator true ^action-handle cross ^argument1 <p1> ^argument2 <p2> ^argument-count 2
          ^moves <p1> <p2> ^from <fh> ^to <th> ^text (concat <h1> | and | <h2>) ^desireds <pre>)
    (<pre> ^desired-count 0)
 }}

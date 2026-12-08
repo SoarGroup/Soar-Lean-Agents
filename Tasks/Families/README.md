@@ -80,7 +80,7 @@ The comparison workbook of 25 November used the old counts; these variants enter
 
 ## 25 November 2026: agents from the English descriptions (`<family>/english/<task>/`)
 
-A third version of nine families, written from each family's `human-description.md` through a WorldSpec description (path B, SoarLean release 2026-11-25d), without reading the Soar rules of the original or world versions. The original initialize rules were read only for initial states the English leaves open (hanoi target peg C; eight-puzzle start and target). One agent per family. Each folder has `english-input.txt`, `<task>-spec.py` (with the assumption ledger), the `.world` file, `-worldspec.json` and `.lean`, the generated rules, the loader and a README with results. Tools: `english-tools/` (run3.py = run2.py plus the world-convention end test; batch_settings3.py; build.sh).
+A third version of nine families, written from each family's `human-description.md` through a WorldSpec description (path B, SoarLean release 2026-11-25d), without reading the Soar rules of the original or world versions. The original initialize rules were read only for initial states the English leaves open (hanoi target peg C; eight-puzzle start and target). One agent per family. Each folder has `english-input.txt`, `<task>-spec.py` (with the assumption ledger), the `.world` file, `-worldspec.json` and `.lean`, the generated rules, the loader and a README with results. Tools: `english-tools/` (run2.py, the family runner with the world-convention end test, merged from run3.py on 7 Dec 2026; batch_settings3.py; build.sh).
 
 Results (library v2.47, seeds 1-3, chunk never / only / always): hello-world, counting (0 to 100), pyramid (base 5, height 10, sum 0), towers-of-hanoi (7 moves with learning, 8-9 without), blocks-world (3 moves), eight-puzzle (5 moves), water-jug (4 steps) and wizards (C states white at the third turn) solve every seed in every setting. missionaries-cannibals did not finish in 80 minutes (iterative deepening to depth 11).
 
@@ -175,3 +175,17 @@ families-world-lean-2026-12-05.zip is regenerated with it (WS_LIBRARY_ACHIEVEMEN
 Each variant has two rules fewer (four where it had both state kinds); its problem-space rules declare the property and
 relation names its desireds use. These are the variants of the families batch run with the option on (204 jobs, every
 run succeeds; the differences from the option off are the tie-order cases above).
+
+## 7 December 2026: task-operator proposals make only `+` (families-world-lean-2026-12-07.zip)
+
+worldcheck, run over the world-lean programs for the first time, found 23 task-operator proposals that also make the
+indifferent preference (`+ =`; W-TOP-021, L9-004). familygen (SoarLean candidate of 7 Dec 2026 (b), `splitTaskPref` in
+Family/Task.lean) now writes such a proposal with `+` only, followed by `<task>*prefer*<operator>`, which gives
+`(<s> ^operator <o> =)` for the operator of that name in the proposal's problem space. 15 files in 12 variants change:
+the 8 arithmetic variants (write-result; arithmetic-v5 also write-borrow), blocks-world-hierarchical (10 operators),
+count-add-smem and count-in-substate (done), pyramid-hierarchical (expand-next-term, final-sum); every other file equals
+families-world-lean-2026-12-05.zip. Families batch on the 12 variants (36 jobs, chunk never, only and always, seeds
+1-3), old and new rules run the same day on library v2.50 with run2.py: results, plans, decisions and chunks identical.
+The one remaining finding, W-TOP-013 in towers-of-hanoi-mea, was a false positive of the per-rule check (^argument2 is
+added by an elaboration); worldcheck now counts such arguments, and every variant, checked with all its files in one
+call, has no violations (see SoarLean/README.md).

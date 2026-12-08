@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 06 December 2026, 22:24 by `gen_spec.py` from `World-Conventions-v6.xlsx` (675 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 08 December 2026, 14:23 by `gen_spec.py` from `World-Conventions-v6.xlsx` (681 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -15,10 +15,10 @@ Generated 06 December 2026, 22:24 by `gen_spec.py` from `World-Conventions-v6.xl
 | [L6 Program organization](#l6-program-organization) | 18 | Library conventions for naming, files, flags and constants. |
 | [L7 World state](#l7-world-state) | 31 | The world representation every agent-world program shares: ^world, objects and relations. |
 | [L8 Desireds](#l8-desireds) | 36 | How goals are represented as desireds, and the library's bookkeeping for them. |
-| [L9 Operators](#l9-operators) | 27 | Task, composite and non-task operators. |
-| [L10 Application and output](#l10-application-and-output) | 14 | Internal and external operator application, output commands and events. |
+| [L9 Operators](#l9-operators) | 28 | Task, composite and non-task operators. |
+| [L10 Application and output](#l10-application-and-output) | 15 | Internal and external operator application, output commands and events. |
 | [L11 Learning](#l11-learning) | 8 | Chunking conventions for agent-world programs. |
-| [L12 Scene and attention](#l12-scene-and-attention) | 8 | Holds when attention (attend/remove) over the scene is in use. |
+| [L12 Scene and attention](#l12-scene-and-attention) | 9 | Holds when attention (attend/remove) over the scene is in use. |
 | [L13 Grounding](#l13-grounding) | 29 | Holds when grounding (object-world) is in use. |
 | [L14 Selection space](#l14-selection-space) | 74 | Holds when the selection-world selection space is in use. |
 | [L15 Substates, search and look-ahead](#l15-substates-search-and-look-ahead) | 27 | Substates and search control in general, and look-ahead with its cost when in use. |
@@ -26,7 +26,7 @@ Generated 06 December 2026, 22:24 by `gen_spec.py` from `World-Conventions-v6.xl
 | [L17 MEA operator subgoaling](#l17-mea-operator-subgoaling) | 4 | Holds when means-ends (MEA) operator subgoaling is in use. |
 | [L18 Time and future events](#l18-time-and-future-events) | 17 | Holds when time, future events or idle waiting are in use. |
 | [L19 Goal completion and memory storage](#l19-goal-completion-and-memory-storage) | 9 | Holds when goal completion or semantic-memory storage is in use. |
-| [L20 Thor-Soar](#l20-thor-soar) | 36 | Applies only to Thor-Soar (the Thor-specific sheet). |
+| [L20 Thor-Soar](#l20-thor-soar) | 39 | Applies only to Thor-Soar (the Thor-specific sheet). |
 | [L21 Strategy selection](#l21-strategy-selection) | 1 | How a task description determines which problem-solving strategies an agent uses (for example look-ahead, iterative deepening, means-ends analysis, reinforcement learning) and how their flags are set. Added 21 Nov 2026; to be populated, and some existing rows may move here; its place in the order may change. |
 
 ## L0 Definitional
@@ -5032,7 +5032,7 @@ Task, composite and non-task operators.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Clean-object" proposal and MEA selection notes
 
-**L9-010** (Requirement, library: agent-world, formerly W-TOP-010) — ^argument-count equals the number of ^argument1..^argumentN attributes on the operator. The generic external application rules dispatch on it (0, 1, 2 or 3).
+**L9-010** (Requirement, library: agent-world, formerly W-TOP-010) — ^argument-count equals the number of ^argument1..^argumentN attributes on the operator. The generic external application rules dispatch on it (0 to 7).
 
 *Rationale:* Each external-application rule tests a literal ^argument-count and the matching ^argumentN attributes.
 
@@ -5052,7 +5052,7 @@ Task, composite and non-task operators.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* agent-world/elaborations/external-operator-application.soar:agent-world*apply*operator*external*argument0..argument3*no-handle2; Thor-Soar Agent Documentation (thor.txt) '^argument-count'
+*Source:* agent-world/elaborations/external-operator-application.soar:agent-world*apply*operator*external*argument0..argument7*named and *action-handle; Thor-Soar Agent Documentation (thor.txt) '^argument-count'
 
 **L9-011** (Requirement, library: agent-world, status: Accepted, formerly W-TOP-011) — Every task-action operator has ^pre-conditions-satisfied computed from ^desireds with ^desired-count, or, when it has no preconditions, its proposal writes ^pre-conditions-satisfied true itself instead of an empty ^desireds (^desired-count 0). The direct form is used only when no rule can add desireds or ^next-desireds to the operator; generators use it when no rule of the agent tests an operator's ^desireds.
 
@@ -5164,6 +5164,26 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 *See:* related L5-008; L3-062; L3-100; L9-027; L15-027
 
 *Source:* gen3 chunking review, 23 Nov 2026 (JL: task convention; a library or architecture fix would itself test a local negation)
+
+**L9-029** (Requirement, library: agent-world) — A task-action operator proposed under ^flags.mea-operator-selection true that achieves no particular desired by itself (a step that reaches the goal only as part of a sequence: a crossing, a tile slide, a guess) is proposed once, testing (<ds> ^unachieved-desireds true), and has no ^super-desired. A proposal tests (<ds> ^desired <d> ^unachieved <d>) and records ^super-desired <d> only when it also ties the operator to <d> (L9-009): one of its arguments, or the object or value its effect sets, is the one <d> names. A proposal that binds <d> to any unachieved desired, with no such tie, makes one copy of the operator per unachieved desired.
+
+*Rationale:* Copies of one operator that differ only in ^super-desired multiply the candidates of every tie, and the look-ahead work, by the number of unachieved desireds; the desired preferences (L9-003, L15-002, L15-004) would then rank identical actions by desireds they do not serve.
+
+*If violated:* With N unachieved desireds each operator is proposed N times and decisions become much slower (artists with one desired per person, six desireds: 126 candidates in place of 21, about 25 times the time per decision; Soar – To-do row 40, 7 Dec 2026).
+
+*Example:*
+
+```
+(state <s> ^problem-space.name artists ^flags.mea-operator-selection true ^world <w> ^desireds <ds>) ... (<ds> ^unachieved-desireds true) --> (<s> ^operator <op> +) (<op> ^name cross ^task-operator true ... ^pre-conditions-satisfied true). The worldgen and Rosie generators propose this way (eight-puzzle move-tile).
+```
+
+*Task supplies:* yes
+
+*Library rules:* ^unachieved-desireds (L8-024)
+
+*See:* related L8-024; L8-032; L9-003; L9-004; L9-009; L14-052; L15-002; L15-004
+
+*Source:* JL, 7 Dec 2026 (Soar – To-do row 40)
 
 ### Composite operators
 
@@ -5354,7 +5374,9 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 (<perform> ^name <action-handle> ^argument1 <argument1>) where (<argument1> -^object-handle)
 ```
 
-*Library rules:* agent-world*elaborate*operator*output-argument1*value, *output-argument2*value, *output-argument3*value
+*Library rules:* agent-world*elaborate*operator*output-argument1*value to *output-argument7*value
+
+*See:* related L20-057
 
 *Source:* agent-world/elaborations/external-operator-application.soar (output map, v2.47)
 
@@ -5472,7 +5494,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Source:* agent-world/elaborations/external-operator-application.soar:agent-world*apply*operator*external*report*action-event*success, *report*failed-action*event
 
-**L10-018** (Requirement, library: agent-world, status: Accepted) — The description of an agent and its environment states how the environment takes actions on the output-link: the command form and the statuses it reports. The agent declares it as ^environment-output-map <m> on the top state, with ^command <attr> and ^name-attribute <attr> (or ^command-is-action-handle true), ^argument1 to ^argument3 <attr>, ^done-status, ^success-status and ^error-status values, optional ^action entries (^action-handle <h> with their own command and argument fields) for actions written differently, and ^rules environment when the environment's own rules write the commands. Without a declaration the library's default map applies: the ^perform-action form of Thor-Soar (L20-042), which the test harnesses complete. Generators write the declaration from the description, and write any environment-effect rules they generate (rules that apply a completed command to the agent's world) for the same form.
+**L10-018** (Requirement, library: agent-world, status: Accepted) — The description of an agent and its environment states how the environment takes actions on the output-link: the command form and the statuses it reports. The agent declares it as ^environment-output-map <m> on the top state, with ^command <attr> and ^name-attribute <attr> (or ^command-is-action-handle true), ^argument1 to ^argument7 <attr>, ^done-status, ^success-status and ^error-status values, optional ^action entries (^action-handle <h> with their own command and argument fields) for actions written differently, and ^rules environment when the environment's own rules write the commands. Without a declaration the library's default map applies: the ^perform-action form of Thor-Soar (L20-042), which the test harnesses complete. Generators write the declaration from the description, and write any environment-effect rules they generate (rules that apply a completed command to the agent's world) for the same form.
 
 *Rationale:* Environments have different interfaces; a declared map lets the library write any of them, so a new environment needs no output rules.
 
@@ -5544,6 +5566,28 @@ sp {my-env*elaborate*environment-output-map
 *See:* related L10-019
 
 *Source:* JL, 1 Dec 2026 (review of agent-world); Proposals/Proposal-Output-Errors-and-Task-Failure.docx
+
+**L10-021** (Requirement, library: agent-world) — The description of an agent and its environment includes the environment interface: every input-link attribute the agent may test, with its values and when it is present (on every object, only on some, only in some configurations), and every output command with its arguments and the statuses it reports (L10-018). It comes with an input-link captured from the configuration the agent will run in. Input rules test no attribute the interface does not list; a property the agent needs that the input does not report is derived from reported attributes (Thor: L20-055).
+
+*Rationale:* Agents are written against the interface as it is, not against a description that may have drifted. A captured input-link cannot be out of date.
+
+*If violated:* Input rules test attributes that never arrive, and the operators that depend on them are never proposed, with no error.
+
+*Example:* Thor: Thor Kitchen Perception and Motor Interface Specification (7 Dec 2026), with the FloorPlan1 input-link sample.
+
+*Task supplies:* yes
+
+*English form:*
+
+```
+(no English: the environment specification gives it)
+```
+
+*Domain rationale:* The interface belongs to the environment, not to the task.
+
+*See:* related L10-018; L12-001; L18-004; L20-042; L20-055
+
+*Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
 ## L11 Learning
 
@@ -5778,6 +5822,28 @@ Holds when attention (attend/remove) over the scene is in use.
 *Library rules:* object-world*elaborate*substate*scene
 
 *Source:* object-world/elaborations/scene.soar:object-world*elaborate*substate*scene
+
+**L12-009** (Requirement, library: object-world, capacity: scene and attention) — When the input names an object by handle that is not itself on the input-link (a container's ^contains-object-handle for an object inside it or out of view), the task's input rules create a scene object with that ^object-handle, marked as not perceived (L12-001), and write the relation to it (L12-007). When the object is perceived, its input attributes go on that same scene object and the mark is removed; no second scene object is made for the handle.
+
+*Rationale:* A scene relation needs scene objects for its arguments (L12-005, L12-007). Without a placeholder, the knowledge that the carrot is in the fridge is lost until the fridge is opened.
+
+*If violated:* Containment the input reports is dropped; the agent must search containers it could have known about.
+
+*Example:* Input: (<fridge> ^object-handle Fridge40 ^contains-object-handle Carrot17), Carrot17 not on the input-link. Scene: (<c> ^object-handle Carrot17) marked not perceived, and in(Carrot17, Fridge40).
+
+*Task supplies:* yes
+
+*English form:*
+
+```
+(no English: the environment specification says what the agent perceives)
+```
+
+*Domain rationale:* What the agent knows about includes what it was told is inside something.
+
+*See:* related L12-001; L12-005; L12-007; L13-016; L20-056
+
+*Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
 ### Relations
 
@@ -8245,7 +8311,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/time.soar:agent-world*elaborate*state*time; Thor-Soar Agent Documentation (thor.txt) 'World'
 
-**L18-004** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-002) — The environment must supply ^io.input-link.time.ms (milliseconds).
+**L18-004** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-002) — The environment supplies ^io.input-link.time.ms when its timers are on: simulated milliseconds since the run started (not wall-clock time), advanced by fixed amounts the environment's configuration sets, one per input phase and one per executed action (the Thor connector: ms_per_decision_cycle and ms_per_action). It is required only by tasks that use time (timed look-ahead, future events, appliance timers); with timers off the input-link has no ^time.
 
 *Rationale:* Source of world time.
 
@@ -8353,7 +8419,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* object-world/find-object/assume-successful-grounding.soar; Thor-Soar Agent Documentation (thor.txt) Constants ^action-time; World ^time
 
-**L18-013** (Requirement, library: agent-world, capacity: time and future events) — The environment's input code puts ^io.input-link.decision-count on the input-link: the number of decisions since the last init-soar, updated every input phase. Required.
+**L18-013** (Guidance, library: agent-world, capacity: time and future events) — The environment's input code may put ^io.input-link.decision-count on the input-link: the number of decisions since the last init-soar, updated every input phase. Optional: no library rule reads it, and the Thor connector does not supply it.
 
 *Rationale:* Gives rules a count of decisions in the current run (alongside ^time.ms for real time).
 
@@ -8879,9 +8945,37 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar comment 'See in files in thor-soar for now. Tied to internal operator application rules'
 
+**L20-057** (Library definition, library: thor-soar, status: Accepted) — A Thor-Soar action operator may carry an argument that exists only for look-ahead: an object with no ^object-handle that the internal application builds (the cracked egg that break-object makes on ^argument3). It counts in ^argument-count (L9-010) but is not output: an action with ^argument-count 3 whose ^argument1 and ^argument2 have handles and whose ^argument3 has none is output as perform-action with argument1 and argument2 only. An exception to L10-004 for Thor-Soar.
+
+*Rationale:* The internal and external applications share one operator; the look-ahead object needs an argument slot so the internal rules can build it, and AI2-THOR's actions take object handles only.
+
+*If violated:* With the look-ahead object not counted, worldcheck reports W-TOP-013 (L9-010); with it counted and no output rule, no command is written and the operator is reselected until the decision limit (the four egg-breaking tasks).
+
+*Example:*
+
+```
+(<o> ^name break-object ^action-handle break ^argument1 <egg> ^argument2 <broken> ^argument3 <cracked> ^argument-count 3) with (<egg> ^object-handle Egg36) (<broken> ^object-handle |Egg36-broken|) and <cracked> without a handle gives (<perform> ^name break ^argument1 Egg36 ^argument2 |Egg36-broken|)
+```
+
+*Task supplies:* no
+
+*Library rules:* thor-soar*apply*operator*external*perform-action*argument3*no-handle3
+
+*English form:*
+
+```
+(no English: the action interface of the environment gives it)
+```
+
+*Domain rationale:* Which arguments an environment action takes is part of the environment interface.
+
+*See:* related L10-004; L9-010; L9-004; L14-007
+
+*Source:* JL decision, 8 Dec 2026 (W-TOP-013 on the break-object egg proposals; library v2.51)
+
 ### Output and events
 
-**L20-042** (Requirement, library: thor-soar, formerly L10-012; W-OUT-003) — In Thor-Soar, the real-world output of a task-action operator is (<output-link> ^perform-action <p>) (<p> ^name <action-handle> ^argument1 <handle> [^argument2 <handle>]), with ^status success, complete, interrupted, error or failure reported on it. Thor-Soar declares this as its output map with ^rules environment and writes the commands with its own rules (thor-soar/external-operator-application.soar, moved from agent-world in v2.47). The form is specific to Thor-Soar; it is also the library's default map, so agents that declare no map keep it (L10-018).
+**L20-042** (Requirement, library: thor-soar, formerly L10-012; W-OUT-003) — In Thor-Soar, the real-world output of a task-action operator is (<output-link> ^perform-action <p>) (<p> ^name <action-handle> ^argument1 <handle> [^argument2 <handle>]), with ^status success or error reported on it; an error also carries ^error-info (a message) and ^error-source AI2-THOR. Thor-Soar declares this as its output map with ^rules environment and writes the commands with its own rules (thor-soar/external-operator-application.soar, moved from agent-world in v2.47). The form is specific to Thor-Soar; it is also the library's default map, so agents that declare no map keep it (L10-018).
 
 *Rationale:* Generic rules translate the uniform operator structure into the environment command.
 
@@ -9050,6 +9144,54 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *See:* related L3-092; L1-021; L12-001; L20-007; L20-044
 
 *Source:* JL, 30 Nov 2026 (Thor-Soar conversion, input to world, piece 1)
+
+**L20-055** (Requirement, library: thor-soar) — The Thor connector reports no reach, affordances, surface or receptacle marks, or on and in relations. A property the agent needs and the connector does not report is elaborated on the scene object by the input-interpretation rules (L20-049), from reported attributes, and the interface description says how: acting on the object is possible when the input object has ^in-view true (the simulator's own check; an agent may add a distance limit from the poses); it can be picked up when the input object has ^grabbed, whatever the value; surfaces and receptacles come from class sets in ^constants (L7-031).
+
+*Rationale:* The connector reports only what AI2-THOR reports; anything more is the agent's interpretation. Stating each derivation once keeps generated agents and Thor-Soar consistent.
+
+*If violated:* Rules that test an unreported attribute never match, or two agents derive the same property in different ways.
+
+*Example:*
+
+```
+(<input-obj> ^in-view true) gives (<scene-obj> ^reachable true); (<input-obj> ^grabbed <any>) gives (<scene-obj> ^graspable true)
+```
+
+*Task supplies:* no
+
+*English form:*
+
+```
+(no English: the environment specification gives it)
+```
+
+*Domain rationale:* What the robot can do with an object is interpreted from what it perceives.
+
+*See:* related L20-049; L10-021; L7-031; L20-056
+
+*Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
+
+**L20-056** (Requirement, library: thor-soar) — The Thor connector reports containment as ^contains-object-handle on the container (AI2-THOR's receptacleObjectIds), without saying on or in. The input-interpretation rules write the scene relation (L12-007, L20-044) as ^on when the container's class is in the surface class set in ^constants (L7-031), and as ^in otherwise.
+
+*Rationale:* Thor-Soar and the generated stage 1 agent both make this split; one row keeps them the same.
+
+*If violated:* An apple on a countertop is recorded as in it, or a potato in a cabinet as on it, and desireds stated with the other relation are never achieved.
+
+*Example:*
+
+```
+(<countertop> ^contains-object-handle Apple1) gives on(Apple1, CounterTop1); (<cabinet> ^contains-object-handle Potato54) gives in(Potato54, Cabinet14)
+```
+
+*Task supplies:* no
+
+*English form:* Objects in or on a <surface class> are on it; objects in any other container are in it.
+
+*Domain rationale:* Whether a container is a surface is knowledge about its class.
+
+*See:* related L12-007; L20-044; L7-031; L20-055; L12-009
+
+*Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
 ## L21 Strategy selection
 

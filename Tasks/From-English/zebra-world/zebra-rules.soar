@@ -254,107 +254,107 @@ sp {zebra*elaborate*failure*value-without-house
 ## Propose eliminate in problem space zebra when its conditions below hold (position).
 sp {zebra*propose*eliminate*position
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation position ^number <n> ^x <e> ^position <q> ^text <t>)
    (<h> ^object-handle <hh> ^position { <p> <> <q> } ^candidate <e>)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |).|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*same*x
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation same ^number <n> ^x <x> ^y <e> ^text <t>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <e> -^candidate <x>)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and house | <p> | cannot be | <x> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*same*y
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation same ^number <n> ^x <e> ^y <y> ^text <t>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <e> -^candidate <y>)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and house | <p> | cannot be | <y> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*left-of*x
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h> ^object <r>)
    (<k> ^relation left-of ^number <n> ^x <e> ^y <y> ^text <t>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <e> ^right <rh>)
    (<r> ^object-handle <rh> -^candidate <y>)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and the house to its right cannot be | <y> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*left-of*x*edge
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation left-of ^number <n> ^x <e> ^text <t>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <e> -^right)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and it has no house to its right.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*left-of*y
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h> ^object <l>)
    (<k> ^relation left-of ^number <n> ^x <x> ^y <e> ^text <t>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <e> ^left <lh>)
    (<l> ^object-handle <lh> -^candidate <x>)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and the house to its left cannot be | <x> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*left-of*y*edge
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation left-of ^number <n> ^y <e> ^text <t>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <e> -^left)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and it has no house to its left.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*next-to*x
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation next-to ^number <n> ^x <e> ^y <o> ^text <t>)
@@ -363,15 +363,15 @@ sp {zebra*propose*eliminate*next-to*x
     (<objs> ^object <nb>)
     (<nb> ^object-handle <nh> ^candidate <o>)}
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and no neighbour of house | <p> | can be | <o> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*next-to*y
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^clue <k> ^house <h>)
    (<k> ^relation next-to ^number <n> ^y <e> ^x <o> ^text <t>)
@@ -380,30 +380,30 @@ sp {zebra*propose*eliminate*next-to*y
     (<objs> ^object <nb>)
     (<nb> ^object-handle <nh> ^candidate <o>)}
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: clue | <n> | (| <t> |) and no neighbour of house | <p> | can be | <o> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*naked-single
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<s> ^single <x>)
    (<x> ^value <e> ^position <q>)
    (<objs> ^house <h>)
    (<h> ^object-handle <hh> ^position { <p> <> <q> } ^candidate <e>)
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: house | <q> | can only be | <e> |.|) ^pre-conditions-satisfied true)
 }
 
 sp {zebra*propose*eliminate*hidden-single
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^house <h> ^value <vo> <vo2>)
    (<h> ^object-handle <hh> ^position <p> ^candidate <v> { <e> <> <v> })
@@ -412,10 +412,19 @@ sp {zebra*propose*eliminate*hidden-single
   -{(<objs> ^house { <h2> <> <h> })
     (<h2> ^type house ^candidate <v>)}
 -->
-   (<s> ^operator <op> + = >)
-   (<op> ^name eliminate ^task-operator true ^action-handle eliminate ^super-desired <sd>
+   (<s> ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true ^action-handle eliminate
          ^argument1 <e> ^argument-count 1 ^house-handle <hh> ^value <e>
          ^reason (concat |House | <p> | is not | <e> |: only house | <p> | can be | <v> |.|) ^pre-conditions-satisfied true)
+}
+
+## Deductions are best and indifferent: taken before any branching, in any order. A search-control rule, so the
+## proposals make only the acceptable preference (worldcheck W-TOP-021; until 7 Dec 2026 each proposal made all three).
+sp {zebra*prefer*eliminate
+   (state <s> ^problem-space.name zebra ^operator <op> +)
+   (<op> ^name eliminate ^task-operator true)
+-->
+   (<s> ^operator <op> = >)
 }
 
 sp {zebra*apply*eliminate
@@ -447,7 +456,7 @@ sp {zebra*apply*eliminate*report
 ## Propose assign in problem space zebra when its conditions below hold.
 sp {zebra*propose*assign
    (state <s> ^problem-space.name zebra ^flags.mea-operator-selection true ^world <w> ^desireds <ds> ^open <o>)
-   (<ds> ^desired <sd> ^unachieved <sd>)
+   (<ds> ^unachieved-desireds true)
    (<o> ^house-handle <hh> ^position <p> ^group <c> ^rank <r>)
   -{(<s> ^open <o2>)
     (<o2> ^rank < <r>)}
@@ -459,7 +468,7 @@ sp {zebra*propose*assign
    (<vo> ^name <v> ^group <c>)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name assign ^task-operator true ^action-handle assign ^super-desired <sd>
+   (<op> ^name assign ^task-operator true ^action-handle assign
          ^argument1 <v> ^argument-count 1 ^house-handle <hh> ^position <p> ^group <c> ^value <v> ^pre-conditions-satisfied true)
 }
 

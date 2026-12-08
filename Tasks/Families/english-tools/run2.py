@@ -1,4 +1,10 @@
-"""Generic task-level runner for the blind round trip (Soar via soar_sml).
+"""run2.py: the families runner. Generic task-level runner for the blind round trip (Soar via soar_sml).
+
+7 Dec 2026 (Soar – To-do row 34): run3.py merged in, so every agent ends an episode by one rule, as in run_agent.py
+(Rosie, WorldSpec): at (s1 ^failure), at (s1 ^success) once no phase or loop remains, at halt, or at the cap; a failure
+takes precedence. An agent with RL rules of its own runs on to its halt after that, since Soar makes the last RL
+update of an episode only on halt. Before the merge run2.py ended only at halt, TASK-RESULT or the cap, so an agent
+that reports success and then halts through goal-completed now ends about one decision earlier (hello-world 7 -> 6).
 
 usage: python3 run2.py DIR LOADFILE [--seeds 1-3] [--episodes 3] [--cap 3000] [--chunk never|only|always]
 
@@ -40,13 +46,17 @@ def main():
         else: default_rules = None
         a.ExecuteCommandLine(f'srand {seed}')
         a.ExecuteCommandLine('trace 1')
+        # an agent with RL rules runs on to its halt after the end test (30 Nov 2026): Soar makes the last RL update of an
+        # episode only on halt (World-Conventions L8-031), so stopping at ^success left every value at 0
+        # (the task's own RL rules; the library's agent-world*rl*goal-completed, v2.50, does not count)
+        to_halt = bool(re.search(r'^(?!agent-world\*)\S+\s+-?[\d.]+\s+\d+\s*$', a.ExecuteCommandLine('print --rl'), re.M))
         eps = []
         for ep in range(o.episodes):
             if ep: a.ExecuteCommandLine('init-soar'); a.ExecuteCommandLine('trace 1')
             out.clear(); acts=[]; t0 = time.time(); d0 = None
             st0 = a.ExecuteCommandLine('stats')
             m0 = re.search(r'(\d+) decisions', st0); d0 = int(m0.group(1)) if m0 else 0
-            halted = False; steps = 0
+            halted = False; steps = 0; wres = None
             seen = 0
             for steps in range(1, o.cap + 1):
                 a.RunSelf(1)
@@ -62,6 +72,24 @@ def main():
                     halted = True; break
                 if re.search(r'achieved - success|achieved all desireds|\S failed(?=\s|Interrupt|$)', tail) or 'TASK-RESULT' in tail:
                     break
+                # world-convention agents (WorldSpec, worldgen): a failure or ^success on the top state ends the episode;
+                # a failure takes precedence (as in run_agent.py)
+                if re.search(r'\^failure', a.ExecuteCommandLine('print s1')): wres = 'failure'; break
+                if 'success' in a.ExecuteCommandLine('print (s1 ^success *)'):
+                    # with phases or a loop a phase's success is not the end (as in run_agent.py)
+                    s1 = a.ExecuteCommandLine('print --depth 2 s1')
+                    if not re.search(r'\^next-desireds|\^repeat-count|\^termination-desireds', s1) or \
+                       re.search(r'achieved - success|achieved all desireds|completed its repeat count|achieved termination desireds', ''.join(out)):
+                        wres = 'success'; break
+            if to_halt and not halted:
+                for _ in range(100):
+                    a.RunSelf(1)
+                    n = a.GetNumberCommands()
+                    for i in range(n):
+                        c = a.GetCommand(i)
+                        if c.GetParameterValue('status') is None: c.AddStatusComplete()
+                    if n: a.Commit(); a.ClearOutputLinkChanges()
+                    if a.GetRunState() == S.sml_RUNSTATE_HALTED: halted = True; break
             wall = time.time() - t0
             txt = ''.join(out)
             # top-level operators from the decision trace (depth 0: 'N: O: Oxx (name)' directly after the cycle number)
@@ -73,6 +101,7 @@ def main():
             cpu = re.search(r'Kernel CPU Time:\s+([\d.]+)', st1)
             res = 'success' if 'TASK-RESULT: success' in txt else 'failure' if 'TASK-RESULT: failure' in txt else None
             mres = re.search(r'achieved - success|achieved all desireds|\S failed(?=\s|Interrupt|$)', txt)
+            if res is None and wres: res = wres
             if res is None and mres: res = 'failure' if 'failed' in mres.group(0) else 'success'
             if res is None:  # the generated originals' own messages
                 if 'The problem has been solved' in txt: res = 'success'

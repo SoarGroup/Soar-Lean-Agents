@@ -1,10 +1,11 @@
-## external-operator-application.soar -- agent-world: 8 elaborations, 11 applications.
+## external-operator-application.soar -- agent-world: 16 elaborations, 19 applications.
 ## v2.47: environment-neutral output (World-Conventions L10-002). A selected task operator with ^action-handle, applied
 ## externally, is written to the output-link in the form the top state's ^output-map gives (see
 ## elaborations/output.soar): either (<output-link> ^<command> <c>) (<c> ^<name-attribute> <action-handle> ^<attr1> <h1>
 ## ...), or, with ^command-is-action-handle true, (<output-link> ^<action-handle> <c>) (<c> ^<attr1> <h1> ...). An
 ## argument is written as its object handle, or as itself when it is not an object. A map with ^rules environment leaves
 ## application to the environment's own rules (Thor-Soar: thor-soar/external-operator-application.soar).
+## v2.51 candidate (7 Dec 2026): 0 to 7 arguments (was 0 to 3), for PDDL actions with up to 7 parameters (L10-018).
 
 ## Elaborate operator output-form: the form for this action, from the output map (World-Conventions L10-002).
 ## The map's own fields are the form unless it has an entry (^action) for this action handle.
@@ -94,6 +95,86 @@ sp {agent-world*elaborate*operator*output-argument3*value
    (<v> -^object-handle)
 -->
    (<operator> ^output-argument3 <v>)
+}
+
+## Elaborate operator output-argument4: the object handle of argument4, or argument4 itself when it is not an object.
+sp {agent-world*elaborate*operator*output-argument4*handle
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument4.object-handle <h>)
+-->
+   (<operator> ^output-argument4 <h>)
+}
+
+sp {agent-world*elaborate*operator*output-argument4*value
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument4 <v>)
+   (<v> -^object-handle)
+-->
+   (<operator> ^output-argument4 <v>)
+}
+
+## Elaborate operator output-argument5: the object handle of argument5, or argument5 itself when it is not an object.
+sp {agent-world*elaborate*operator*output-argument5*handle
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument5.object-handle <h>)
+-->
+   (<operator> ^output-argument5 <h>)
+}
+
+sp {agent-world*elaborate*operator*output-argument5*value
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument5 <v>)
+   (<v> -^object-handle)
+-->
+   (<operator> ^output-argument5 <v>)
+}
+
+## Elaborate operator output-argument6: the object handle of argument6, or argument6 itself when it is not an object.
+sp {agent-world*elaborate*operator*output-argument6*handle
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument6.object-handle <h>)
+-->
+   (<operator> ^output-argument6 <h>)
+}
+
+sp {agent-world*elaborate*operator*output-argument6*value
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument6 <v>)
+   (<v> -^object-handle)
+-->
+   (<operator> ^output-argument6 <v>)
+}
+
+## Elaborate operator output-argument7: the object handle of argument7, or argument7 itself when it is not an object.
+sp {agent-world*elaborate*operator*output-argument7*handle
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument7.object-handle <h>)
+-->
+   (<operator> ^output-argument7 <h>)
+}
+
+sp {agent-world*elaborate*operator*output-argument7*value
+   :default
+   (state <s> ^operator <operator>)
+   (<operator> ^output-form <form>
+               ^argument7 <v>)
+   (<v> -^object-handle)
+-->
+   (<operator> ^output-argument7 <v>)
 }
 
 ## Apply operator external, 0 arguments, command named by the form, action handle under its name attribute.
@@ -188,6 +269,130 @@ sp {agent-world*apply*operator*external*argument3*named
    (<c> ^<name-attribute> <action-handle> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3>)
 }
 
+## Apply operator external, 4 arguments, command named by the form, action handle under its name attribute.
+sp {agent-world*apply*operator*external*argument4*named
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 4
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>)
+   (<form> ^command <command>
+        ^name-attribute <name-attribute>
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, action: | <action-handle> | external.|)
+   (<output> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4>)
+}
+
+## Apply operator external, 5 arguments, command named by the form, action handle under its name attribute.
+sp {agent-world*apply*operator*external*argument5*named
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 5
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>
+               ^output-argument5 <v5>)
+   (<form> ^command <command>
+        ^name-attribute <name-attribute>
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>
+        ^argument5 <a5>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, | <v5> |, action: | <action-handle> | external.|)
+   (<output> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4> ^<a5> <v5>)
+}
+
+## Apply operator external, 6 arguments, command named by the form, action handle under its name attribute.
+sp {agent-world*apply*operator*external*argument6*named
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 6
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>
+               ^output-argument5 <v5>
+               ^output-argument6 <v6>)
+   (<form> ^command <command>
+        ^name-attribute <name-attribute>
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>
+        ^argument5 <a5>
+        ^argument6 <a6>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, | <v5> |, | <v6> |, action: | <action-handle> | external.|)
+   (<output> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4> ^<a5> <v5> ^<a6> <v6>)
+}
+
+## Apply operator external, 7 arguments, command named by the form, action handle under its name attribute.
+sp {agent-world*apply*operator*external*argument7*named
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 7
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>
+               ^output-argument5 <v5>
+               ^output-argument6 <v6>
+               ^output-argument7 <v7>)
+   (<form> ^command <command>
+        ^name-attribute <name-attribute>
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>
+        ^argument5 <a5>
+        ^argument6 <a6>
+        ^argument7 <a7>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, | <v5> |, | <v6> |, | <v7> |, action: | <action-handle> | external.|)
+   (<output> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4> ^<a5> <v5> ^<a6> <v6> ^<a7> <v7>)
+}
+
 ## Apply operator external, 0 arguments, command named by the action handle.
 sp {agent-world*apply*operator*external*argument0*action-handle
    :default
@@ -273,6 +478,126 @@ sp {agent-world*apply*operator*external*argument3*action-handle
    (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, action: | <action-handle> | external.|)
    (<output> ^<action-handle> <c>)
    (<c> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3>)
+}
+
+## Apply operator external, 4 arguments, command named by the action handle.
+sp {agent-world*apply*operator*external*argument4*action-handle
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 4
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>)
+   (<form> ^command-is-action-handle true
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, action: | <action-handle> | external.|)
+   (<output> ^<action-handle> <c>)
+   (<c> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4>)
+}
+
+## Apply operator external, 5 arguments, command named by the action handle.
+sp {agent-world*apply*operator*external*argument5*action-handle
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 5
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>
+               ^output-argument5 <v5>)
+   (<form> ^command-is-action-handle true
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>
+        ^argument5 <a5>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, | <v5> |, action: | <action-handle> | external.|)
+   (<output> ^<action-handle> <c>)
+   (<c> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4> ^<a5> <v5>)
+}
+
+## Apply operator external, 6 arguments, command named by the action handle.
+sp {agent-world*apply*operator*external*argument6*action-handle
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 6
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>
+               ^output-argument5 <v5>
+               ^output-argument6 <v6>)
+   (<form> ^command-is-action-handle true
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>
+        ^argument5 <a5>
+        ^argument6 <a6>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, | <v5> |, | <v6> |, action: | <action-handle> | external.|)
+   (<output> ^<action-handle> <c>)
+   (<c> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4> ^<a5> <v5> ^<a6> <v6>)
+}
+
+## Apply operator external, 7 arguments, command named by the action handle.
+sp {agent-world*apply*operator*external*argument7*action-handle
+   :default
+   (state <s> ^operator <operator>
+              ^quiescence t
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^name <operator-name>
+               ^action-handle <action-handle>
+               ^pre-conditions-satisfied true
+               ^argument-count 7
+               ^output-form <form>
+               ^output-argument1 <v1>
+               ^output-argument2 <v2>
+               ^output-argument3 <v3>
+               ^output-argument4 <v4>
+               ^output-argument5 <v5>
+               ^output-argument6 <v6>
+               ^output-argument7 <v7>)
+   (<form> ^command-is-action-handle true
+        ^argument1 <a1>
+        ^argument2 <a2>
+        ^argument3 <a3>
+        ^argument4 <a4>
+        ^argument5 <a5>
+        ^argument6 <a6>
+        ^argument7 <a7>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <v1> |, | <v2> |, | <v3> |, | <v4> |, | <v5> |, | <v6> |, | <v7> |, action: | <action-handle> | external.|)
+   (<output> ^<action-handle> <c>)
+   (<c> ^<a1> <v1> ^<a2> <v2> ^<a3> <v3> ^<a4> <v4> ^<a5> <v5> ^<a6> <v6> ^<a7> <v7>)
 }
 
 ## Apply operator external report action-event success -> sets executed-action, action-handle.
