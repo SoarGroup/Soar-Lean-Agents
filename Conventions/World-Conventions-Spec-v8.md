@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 08 December 2026, 14:23 by `gen_spec.py` from `World-Conventions-v6.xlsx` (681 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 09 December 2026, 10:39 by `gen_spec.py` from `World-Conventions-v6.xlsx` (704 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -13,21 +13,22 @@ Generated 08 December 2026, 14:23 by `gen_spec.py` from `World-Conventions-v6.xl
 | [L4 Default rules](#l4-default-rules) | 9 | Conventions set by the default rules of soar-base (loaded with the shared library). |
 | [L5 Selection space (classic)](#l5-selection-space-classic) | 13 | Conventions of the classic selection space that selection-world keeps. |
 | [L6 Program organization](#l6-program-organization) | 18 | Library conventions for naming, files, flags and constants. |
-| [L7 World state](#l7-world-state) | 31 | The world representation every agent-world program shares: ^world, objects and relations. |
-| [L8 Desireds](#l8-desireds) | 36 | How goals are represented as desireds, and the library's bookkeeping for them. |
+| [L7 World state](#l7-world-state) | 47 | The world representation every agent-world program shares: ^world, objects and relations. |
+| [L8 Desireds](#l8-desireds) | 37 | How goals are represented as desireds, and the library's bookkeeping for them. |
 | [L9 Operators](#l9-operators) | 28 | Task, composite and non-task operators. |
 | [L10 Application and output](#l10-application-and-output) | 15 | Internal and external operator application, output commands and events. |
 | [L11 Learning](#l11-learning) | 8 | Chunking conventions for agent-world programs. |
 | [L12 Scene and attention](#l12-scene-and-attention) | 9 | Holds when attention (attend/remove) over the scene is in use. |
 | [L13 Grounding](#l13-grounding) | 29 | Holds when grounding (object-world) is in use. |
-| [L14 Selection space](#l14-selection-space) | 74 | Holds when the selection-world selection space is in use. |
-| [L15 Substates, search and look-ahead](#l15-substates-search-and-look-ahead) | 27 | Substates and search control in general, and look-ahead with its cost when in use. |
+| [L14 Selection space](#l14-selection-space) | 75 | Holds when the selection-world selection space is in use. |
+| [L15 Substates, search and look-ahead](#l15-substates-search-and-look-ahead) | 28 | Substates and search control in general, and look-ahead with its cost when in use. |
 | [L16 Iterative deepening](#l16-iterative-deepening) | 49 | Holds when the iterative-deepening strategy is in use. |
 | [L17 MEA operator subgoaling](#l17-mea-operator-subgoaling) | 4 | Holds when means-ends (MEA) operator subgoaling is in use. |
 | [L18 Time and future events](#l18-time-and-future-events) | 17 | Holds when time, future events or idle waiting are in use. |
 | [L19 Goal completion and memory storage](#l19-goal-completion-and-memory-storage) | 9 | Holds when goal completion or semantic-memory storage is in use. |
 | [L20 Thor-Soar](#l20-thor-soar) | 39 | Applies only to Thor-Soar (the Thor-specific sheet). |
 | [L21 Strategy selection](#l21-strategy-selection) | 1 | How a task description determines which problem-solving strategies an agent uses (for example look-ahead, iterative deepening, means-ends analysis, reinforcement learning) and how their flags are set. Added 21 Nov 2026; to be populated, and some existing rows may move here; its place in the order may change. |
+| [L22 Multi-agent](#l22-multi-agent) | 4 | Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 2026. |
 
 ## L0 Definitional
 
@@ -2045,7 +2046,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 3, 4.1 Chase Operator Proposal; default soar-base/simple.soar soar-base*elaborate*default*state*io
 
-**L3-020** (Requirement, library: all programs, formerly STA-023) — Copy or derive input-link values needed by a substate onto that substate with an elaboration (e.g. ^sound-direction), or copy the whole ^io structure down to the substate, and have the substate's rules test the local copy.
+**L3-020** (Requirement, library: all programs, status: Accepted, formerly STA-023) — A substate that needs something sensed reads it from the world or scene, or from an elaboration derived from them (L7-045), never from input copied onto the substate. Derive such a value with one elaboration (e.g. ^sound-direction), so that only the elaboration changes if its source changes.
 
 *Rationale:* If the source of the value later changes (e.g. to a remembered value), only the elaboration has to change.
 
@@ -2056,6 +2057,8 @@ sp {wander*propose*move ...}
 ```
 sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.sound <d>) --> (<s> ^sound-direction <d>)}
 ```
+
+*See:* related L7-045
 
 *Source:* Tutorial Part 3, 4.2 Chase Operator Application; Tutorial Part 3, 5.1 Record-sound Operator
 
@@ -3652,7 +3655,7 @@ Library conventions for naming, files, flags and constants.
 
 *Library rules:* ^superstate nil: object-world*elaborate*world-from-scene*attended-object, *attended-relation. ^top-state <s>: agent-world*elaborate*clear*future-event, agent-world*elaborate*future-event*unexpected-completion, agent-world*compare*finish-future-event*past-completion*best
 
-*See:* related L6-014
+*See:* related L6-014; L7-047
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
@@ -3935,6 +3938,80 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 *Domain rationale:* Whether actions reach a real environment decides whether their results are observed or computed.
 
 *Source:* JEL, 12 Nov 2026; zebra and kenken (direct-world) programs
+
+**L7-045** (Requirement, library: all libraries, status: Accepted) — Only input interpretation reads the input. Only input-interpretation rules read ^io.input-link; they put what is sensed, the agent itself included (L7-046), into the scene and world. Egocentric relations (blocked forward, an enemy on the left, a missile from behind) are elaborations computed from the world and the agent's point of view (^self, L7-046; directions, L7-042), never read from the input. A relation the world cannot support (for example sound, in a model of another agent) is absent, and rules do not treat absent as 'no'.
+
+*Rationale:* Decision, achievement and look-ahead rules then work unchanged in look-ahead and in a model of another agent, where there is no input: the same rules decide for whatever point of view the state takes.
+
+*If violated:* Rules that read the input cannot run in look-ahead or in a model of another agent; a second set of rules, or a layer that imitates the input, is needed (TankSoar look-ahead-bot built the opponent's senses in the input's form).
+
+*Example:* Input interpretation: the radar's tank at distance 3 ahead becomes an enemy tank object at its cell. Elaboration: (<s> ^enemy-ahead 3) from ^self's cell and facing and the enemy's cell.
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:*
+
+```
+(no English: the generator writes input interpretation apart from the decision rules)
+```
+
+*Domain rationale:* What the agent senses becomes part of what it believes about the world; decisions read beliefs.
+
+*See:* related L20-049; L3-092; L1-021; L0-112; L3-020; L7-042; L7-046
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
+**L7-046** (Requirement, library: agent-world, status: Accepted) — The point of view. Every state names its point of view with ^self <object>: by default the world's ^self (L7-002), the agent's own object, copied into look-ahead and re-linked (L7-015). Egocentric elaborations (L7-045) and internal application rules (L10-007) act on the state's ^self, so one set of rules serves every point of view. A model of another agent points ^self elsewhere (L22-001).
+
+*Rationale:* One name for 'me' in every rule; the library's ^world.self already holds the agent's own object.
+
+*If violated:* Rules that reach the agent through task-specific paths (^scene.self.pose, ^self-tank) and cannot take another agent's point of view.
+
+*Example:*
+
+```
+(<s> ^self <me>) with <me> the world's ^self; (<me> ^x 5 ^y 7 ^direction north)
+```
+
+*Task supplies:* no
+
+*Library rules:* Planned: agent-world elaboration of the state's ^self from ^world.self in real and look-ahead states (Soar – To-do row 73)
+
+*English form:*
+
+```
+(no English)
+```
+
+*Domain rationale:* How an agent represents and predicts other agents.
+
+*See:* related L7-002; L7-015; L20-005; L7-045; L22-001
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
+**L7-047** (Requirement, library: all libraries, status: Accepted) — Rules that must not act in look-ahead or in a model of another agent (settings, recording the map, memory of past senses, the external wait) test ^real true (L7-004). They test ^superstate nil only if they must fire in the top state itself (L6-015). A model of another agent has ^real false (L22-002).
+
+*Rationale:* ^real true states the reason (the real situation); ^superstate nil states a position that is only incidentally the real situation.
+
+*If violated:* A rule that records or commands from a hypothetical situation, or that fails in a real substate.
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:*
+
+```
+(no English)
+```
+
+*Domain rationale:* How an agent represents and predicts other agents.
+
+*See:* related L7-004; L6-015; L22-002
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
 
 ### Objects
 
@@ -4245,6 +4322,30 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
+**L7-048** (Requirement, library: agent-world, status: Accepted) — Assumptions are stated and marked. A value the agent assumes about an object it cannot fully sense is written in the English as an assumption, with the reason, and marked on the object by attribute name: (<obj> ^<attribute> <value> ^assumed <attribute>). When the attribute is sensed, the sensed value replaces the assumed one and the mark is removed. A value seen earlier but not now is remembered, not assumed, and is not marked. The mark is copied into look-ahead with the object.
+
+*Rationale:* Rules and reports can tell guesses from observations; assumptions can be reviewed and replaced.
+
+*If violated:* Guessed values look like observations; a look-ahead's result silently depends on them.
+
+*Example:*
+
+```
+(<tank> ^facing west ^missiles 5 ^assumed facing ^assumed missiles)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None (Thor-Soar: thor-soar*apply*assume-successful-grounding*placeholder-properties to mark its placeholder properties; To-do row 74)
+
+*English form:* It assumes <attribute> of <object> is <value>, because <reason>.
+
+*Domain rationale:* What the agent cannot sense it may have to assume; the task says what and why.
+
+*See:* related L13-018; L7-015; L22-002
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
 ### Relations
 
 **L7-016** (Requirement, library: agent-world, formerly W-REL-001) — A relation is a relation object on the world: (<w> ^<relation> <r>) with (<r> ^argument1 <object> ^argument2 <object>), one object per fact; a one-argument relation has only ^argument1. In a look-ahead copy the relation object also has ^duplicate-of. A relation is never represented as an attribute of one object that points to the other.
@@ -4306,6 +4407,308 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 *See:* related L20-041; L8-034; L14-007
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
+
+### Grids
+
+**L7-033** (Requirement, library: agent-world, status: Accepted) — Grid cells. A grid world has one object per square, (<objs> ^cell <c>) (<c> ^type cell ^x <x> ^y <y>), or ^row ^column where the task speaks of rows and columns. The task states which way y runs (TankSoar: north is y - 1) and the grid's size (^width ^height on the grid or the world). Squares outside the grid have no cell, and a cell on the edge has no link off the grid.
+
+*Rationale:* Every grid task is matched the same way, and rules that step from cell to cell need to know the grid's orientation and edges.
+
+*If violated:* Rules that disagree on orientation or step off the grid.
+
+*Example:*
+
+```
+(<c> ^type cell ^x 3 ^y 5); (<map> ^width 14 ^height 14)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* The world is a grid of <width> by <height> squares; north is <toward smaller y>.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-029; L7-034; L7-038
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-034** (Requirement, library: agent-world, selection-world, status: Accepted) — Grid topology is static. Cell coordinates and adjacency never change. A cell that carries only its coordinates, its adjacency and other constant properties is ^static true (L7-028). A generator never puts a changing attribute on a cell of a task with look-ahead (L7-037).
+
+*Rationale:* Static cells and their links are shared by every look-ahead copy (L7-028), so a look-ahead step copies only what changes; copying a grid is expensive.
+
+*If violated:* Look-ahead copies every cell (cost), or links that point back into the original world (error).
+
+*Example:*
+
+```
+(<c> ^x 2 ^y 1 ^static true ^east <c3> ^south <c4>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* selection-world world copy (static objects)
+
+*English form:*
+
+```
+(no English: the generator writes this)
+```
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-028; L7-035; L7-037
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-035** (Requirement, library: agent-world, selection-world, status: Accepted) — Directed adjacency as direct links. Adjacency with a direction is written as direct attributes on the cell, (<c> ^north <n> ^east <e> ^south <s> ^west <w>), with 8 neighbours also ^north-east, ^south-east, ^south-west, ^north-west. It is allowed only when every cell is static (L7-034) or perceived (L7-040): such cells are shared, never copied, so the links stay correct in every look-ahead copy. Undirected adjacency stays an adjacent relation declared ^share-relation (L7-028). A task uses one form or the other; existing tasks keep theirs.
+
+*Rationale:* A direct link is one attribute test with no relation to copy or join; it is correct in a copy only when the cell it points to is not copied.
+
+*If violated:* Links in a copied world that point to the original neighbours.
+
+*Example:*
+
+```
+(<c22> ^north <c21> ^east <c32> ^south <c23> ^west <c12>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* Each square touches the squares north, east, south and west of it.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-028; L7-034; L7-040
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-036** (Requirement, library: agent-world, status: Accepted) — Grid matching hints. A grid task declares ^cell with production optimize-attribute sized width x height (an application of L3-095 and L11-009).
+
+*Rationale:* Rules and chunks that test several cells at once would otherwise be joined before the tests that narrow them.
+
+*If violated:* Slow matching; with learning, memory exhaustion (L11-009).
+
+*Example:* production optimize-attribute cell 196
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:*
+
+```
+(no English: the generator writes this)
+```
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L3-095; L11-009
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-037** (Requirement, library: agent-world, selection-world, status: Accepted) — With look-ahead, changing state is never on a grid cell. What occupies a square, or a property that changes (a tile, a piece, the agent, a mark, a visited count), belongs to the occupant: a copied relation between the occupant and the cell (^copy-relation at), or an attribute of the occupant whose value is a static cell ((<tank> ^at <c>)), which is safe because the cell is not copied. The cells, their links and the grid are shared by every copy.
+
+*Rationale:* Keeps the cells static (L7-034), so one look-ahead step copies only the objects and relations that change.
+
+*If violated:* Every cell copied at every look-ahead step.
+
+*Example:*
+
+```
+(<w> ^at <r>) (<r> ^argument1 <tile> ^argument2 <c22>); or (<tank> ^at <c22>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:*
+
+```
+(no English: the generator writes this)
+```
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-028; L7-034; L7-038; L7-039
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-038** (Requirement, library: agent-world, status: Accepted) — Grid terrain that changes. If a property of squares can change during the task (a wall that can be destroyed, food that is eaten), it is an object or a relation per changing square (food at a cell), not an attribute of the cell, so the cell stays static (L7-034).
+
+*Rationale:* Keeps cells static when only some squares change.
+
+*If violated:* Every cell copied because one property of some squares changes.
+
+*Example:*
+
+```
+(<objs> ^food <f>) (<w> ^at <r>) (<r> ^argument1 <f> ^argument2 <c>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:*
+
+```
+(no English: the generator writes this)
+```
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-034; L7-037
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-039** (Choice, library: agent-world, status: Accepted) — Without look-ahead, grid cells may hold changing information. In a task with no look-ahead nothing is copied, so cells may hold attributes that operators change (^visited, ^content), and links may still be direct (L7-035); cells are then not static. The task declares that it has no look-ahead (TankSoar TS-013), and a generator checks that no operator can be evaluated by look-ahead (the test of L7-022) before using this form; if look-ahead is added later, the task moves to L7-037 and L7-038.
+
+*Rationale:* With no copying, the simplest representation costs nothing.
+
+*If violated:* A task that later gains look-ahead copies every cell, with links that point back into the original world.
+
+*Example:*
+
+```
+(<c> ^x 4 ^y 7 ^visited true ^north <n>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* The agent does not look ahead.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-022; L7-034; L7-037
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-040** (Requirement, library: agent-world, selection-world, status: Accepted) — A map built from perception is part of the world, marked perceived. A map that an agent builds from what it senses (TankSoar's map of terrain seen by radar) stays in the world, (<w> ^map <m>), and the map and its cells are marked ^perceived true. Such an object is changed only by perception rules in the real state, never by an operator, and a look-ahead copy treats it as a static object (L7-028): the copy holds the same identifier and the copy map maps it to itself, so its links stay correct and nothing of it is copied. A look-ahead sees the map as currently known.
+
+*Rationale:* The map is the agent's knowledge of the world; sharing it keeps look-ahead correct and cheap.
+
+*If violated:* Look-ahead copies the map, with links into the original world.
+
+*Example:*
+
+```
+(<w> ^map <m>) (<m> ^perceived true ^cell <c>) (<c> ^perceived true ^content unknown ^north <n>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* selection-world world copy: share ^perceived true objects (to be written; needed only when a task with a perceived map uses look-ahead)
+
+*English form:* The agent keeps a map of what it has seen.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-028; L7-035; L7-041
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-041** (Requirement, library: agent-world, status: Accepted) — Unknown and revision in a perceived map. A remembered cell's content starts as unknown, is set when first sensed, and is revised only for a property the task says can change (L7-038). Things that move (tanks, missiles) are never stored in the map.
+
+*Rationale:* The map holds knowledge that stays true; moving things are sensed, not remembered.
+
+*If violated:* Stale positions of moving things treated as facts.
+
+*Example:*
+
+```
+(<c> ^content unknown) becomes (<c> ^content obstacle) the first time the radar sees it
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* At first every square is unknown; the first time it sees a square, it records what is there.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-040
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-042** (Requirement, library: agent-world, status: Accepted) — Egocentric to absolute directions. Where senses and actions are relative to the agent's facing, a direction table on the top state (^directions.facing with ^forward ^backward ^left ^right for each absolute facing) turns relative directions into absolute ones and back. The agent's place (its cell and its facing) is an elaboration. Sensed positions (a radar's distance and column) become cells by walking the links from the agent's cell, never by arithmetic on identifiers.
+
+*Rationale:* One table serves every rule that relates senses or actions to the grid.
+
+*If violated:* Rules that hard-code each facing, or that misplace what is sensed.
+
+*Example:*
+
+```
+(<f> ^name east ^forward east ^backward west ^left north ^right south)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* Directions it senses and moves in are relative to the way it faces.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-035; TankSoar TS-007, TS-008
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-043** (Requirement, library: agent-world, status: Accepted) — Grid distance and steps. Distance is Manhattan (4 neighbours) or Chebyshev (8 neighbours), compared on ^x ^y. The step toward a target is an elaboration per direction (the target's x or y is beyond the agent's), filtered by what blocks the step. Route planning (a path around obstacles) is a method the task states; it is not assumed.
+
+*Rationale:* Simple steps are cheap; a route method is a task's choice.
+
+*If violated:* A step that is taken where it is blocked, or route planning assumed where none was stated.
+
+*Example:*
+
+```
+(<s> ^step-toward east) when (<target> ^x > <x>)
+```
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* It moves toward <the target> one square at a time.
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-033; L7-035
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
+
+**L7-044** (Requirement, library: agent-world, status: Accepted) — Grid size. A grid task states its size (L7-033). A generator warns when a grid has more than 1,000 cells (about 6,000 WMEs with 4 links each).
+
+*Rationale:* The cost of a grid is (cells x links) WMEs once, plus matching.
+
+*If violated:* A task that is slow or large without the reason being visible.
+
+*Example:* TankSoar: 196 cells, about 1,200 WMEs
+
+*Task supplies:* no
+
+*Library rules:* None
+
+*English form:*
+
+```
+(no English: the generator writes this)
+```
+
+*Domain rationale:* How a grid world is represented, with and without look-ahead.
+
+*See:* related L7-033; L7-036
+
+*Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
 
 ## L8 Desireds
 
@@ -4739,6 +5142,30 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 *See:* related L8-036; L13-017; L20-050
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
+
+**L8-038** (Choice, library: agent-world, status: Accepted) — Standing desireds. A desireds structure marked ^standing true holds conditions to keep for the whole run, not a goal to reach: achieving all of them does not end the task, and losing one makes it unachieved again (achievement is elaborated, L8-004). agent-world*propose*goal-completed is not proposed for standing desireds; termination desireds (L8-028), a repeat count of 0 (L8-029) and ^failure (L19-001) still end the task. Standing is marked on the whole structure, not on single desireds; the agent is ongoing (L8-031).
+
+*Rationale:* An agent in a world with no end state (a TankSoar tank, which plays until the game ends) keeps conditions true, such as health and energy above thresholds; with ordinary desireds it would end its task, and with desireds from elaboration halt (L19-004), the first time all were achieved.
+
+*If violated:* The agent ends its task or halts as soon as every condition holds once, and does nothing more.
+
+*Example:*
+
+```
+(<desireds> ^standing true ^desired <d1> <d2>) on the top state; with every desired achieved goal-completed is not proposed and the state no-change selects wait (L9-025).
+```
+
+*Task supplies:* yes
+
+*Library rules:* agent-world*propose*goal-completed
+
+*English form:* The agent keeps <conditions> true for as long as it runs.
+
+*Domain rationale:* Whether reaching a condition ends a task or only satisfies it for now is part of the task.
+
+*See:* related L8-004, L8-028, L8-029, L8-031, L19-001, L19-004; TankSoar TS-014
+
+*Source:* JL, 8 Dec 2026 (TankSoar mea-bot, SoarGroup/tank-soar docs/conventions.md TS-014)
 
 ### Desireds bookkeeping
 
@@ -6969,6 +7396,26 @@ Holds when the selection-world selection space is in use.
 
 *Source:* JL, 4 Dec 2026 (selection-world review)
 
+**L14-076** (Requirement, library: selection-world, capacity: selection-world, status: Accepted) — Standing desireds are evaluated with numbers. A task with standing desireds (L8-038) that uses look-ahead defines the value of an outcome, stated in its English as a scoring rule. The value is elaborated as ^numeric-value on the evaluation state (L14-032) once the step's outcome is known (in a multi-agent task, after the other agents' actions, L22-004), computed from the world copy (L7-045), with ^better higher or lower on the desireds (L14-008). There is no library default value.
+
+*Rationale:* Standing desireds never succeed or fail, so look-ahead has nothing else to compare.
+
+*If violated:* Every candidate is evaluated alike, or by depth only; look-ahead chooses at random.
+
+*Example:* TankSoar look-ahead-bot: 10 per hit made, -10 per hit taken, +3/-3 for lines of fire, -2 per collision; ^better higher
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* It scores a situation as <scoring rule>; higher is better.
+
+*Domain rationale:* When goals are kept rather than reached, the task says how situations are compared.
+
+*See:* related L8-038; L14-008; L14-032; L22-004
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
 ### Look-ahead settings
 
 **L14-048** (Choice, library: selection-world, capacity: selection-world) — Choosing look-ahead settings: change no look-ahead flag unless a reason in L14-049 to L14-055 applies. With none set, look-ahead is iterative deepening on task-operator steps, starting at the number of unachieved desireds (at least 2) and stopping at 12, with no cost, and returns a plan with the fewest steps.
@@ -7528,6 +7975,28 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 *Domain rationale:* Some actions are known in advance to be bad in a situation.
 
 *Source:* selection-world/Impasse__Operator_Tie/elaborations.soar
+
+### Look-ahead settings
+
+**L15-029** (Requirement, library: selection-world, status: Accepted) — Look-ahead fits the decision budget of an environment step. A task that looks ahead in an environment that moves on states in its English the budget per step (agent-world: max-nil-output-cycles 100, L6-009) and whether it can be raised (yes in a simulation that waits for its agents, no in real time). The look-ahead is designed to fit: candidates x decisions per evaluation, plus any prediction of other agents (L22-004). Test runs check that no look-ahead was cut off (the library writes 'no longer the tied item' when a tied candidate is removed before its evaluation finishes).
+
+*Rationale:* A look-ahead that outlasts the step sees its candidates change and starts again; the agent acts on nothing.
+
+*If violated:* The agent does nothing for whole steps while its look-ahead restarts.
+
+*Example:* TankSoar look-ahead-bot: 8 candidates x 7 decisions, about 60 of 100
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* It may take <n> decisions per step to choose an action.
+
+*Domain rationale:* How long the agent may think before the world moves on is part of the task.
+
+*See:* related L6-009; L14-051; L22-004
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
 
 ### Cost
 
@@ -9218,3 +9687,99 @@ How a task description determines which problem-solving strategies an agent uses
 *See:* related L15-024; L15-027; L3-039; L11-003; L14-068; L3-111 (general form)
 
 *Source:* JL decision, 24 Nov 2026 (Mastermind search-structure hand-off, proposal 2); Instant Insanity, KenKen
+
+## L22 Multi-agent
+
+Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 2026.
+
+### World/state
+
+**L22-001** (Requirement, library: agent-world, status: Accepted) — The point of view in a model of another agent. In a model of another agent (L22-002) the state's ^self is that agent's object and ^other is the world's ^self (the modelling agent); with several other agents, ^other is each of the others. The world copy is shared, so the model does not change the world's ^self.
+
+*Rationale:* With L7-045 and L7-046 the agent's own rules then decide from the other agent's point of view with no extra rules.
+
+*If violated:* Egocentric elaborations in the model describe the modelling agent, not the modelled one.
+
+*Example:* look-ahead-bot (to be renamed): ^self-tank the enemy, ^other-tank the tank
+
+*Task supplies:* no
+
+*Library rules:* Planned (with L22-002)
+
+*English form:*
+
+```
+(no English)
+```
+
+*Domain rationale:* How an agent represents and predicts other agents.
+
+*See:* related L7-046; L22-002
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
+### Rule: operator evaluation/selection
+
+**L22-003** (Requirement, library: agent-world, status: Accepted) — A model can always act and never looks ahead itself. In a substate with ^agent-model true every proposal is made indifferent (a library rule), so the model chooses at random among the actions the agent's own preferences leave best, and never ties. The task declares the other agent's default action, which the model proposes with a worst preference; the English states it. Models that look ahead themselves are a possible later extension, not part of this row.
+
+*Rationale:* Without a default action a model with nothing to do falls into nested state no-changes; a tie in a model would start a look-ahead within the look-ahead.
+
+*If violated:* The run halts at the goal-depth limit (look-ahead-bot, first version), or look-ahead nests without bound.
+
+*Example:* TankSoar: When nothing else applies, the other tank waits.
+
+*Task supplies:* yes (the default action)
+
+*Library rules:* Planned: agent-world indifference in ^agent-model substates (Soar – To-do row 73)
+
+*English form:* When nothing else applies, <other agent> <default action>.
+
+*Domain rationale:* How an agent represents and predicts other agents.
+
+*See:* related L22-002; L15-029
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
+### Substates (general)
+
+**L22-002** (Requirement, library: soar-base, agent-world, status: Accepted) — A model of another agent is a substate. Another agent's action is predicted by an operator other-agent-action, whose operator-no-change substate models that agent: named like the agent (so the agent's own decision rules run in it), marked ^agent-model true, with ^self and ^other as in L22-001, its own desireds and its own memory, and ^real false (given by the library wherever the substate is created). It never shares the real state's desireds object. It knows only what the agent believes: the world copy and the stated assumptions (L7-048).
+
+*Rationale:* The agent's own knowledge predicts the other agent ('itself as the model'); a shared desireds object would mix the two agents' achieved and unachieved marks.
+
+*If violated:* Mixed goals, or a model that records or commands as if it were real.
+
+*Example:* look-ahead-bot (to be renamed): opponent-reply, ^opponent-model true
+
+*Task supplies:* yes
+
+*Library rules:* Planned: soar-base gives an other-agent-action substate ^real false instead of copying ^real (Soar – To-do row 73)
+
+*English form:* It predicts what <other agent> will do by putting itself in its place.
+
+*Domain rationale:* How an agent represents and predicts other agents.
+
+*See:* related L7-047; L7-048; L22-001; L22-003
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
+
+### Look-ahead / evaluation
+
+**L22-004** (Requirement, library: selection-world, status: Accepted) — The world model says who moves when. A task declares whether agents act simultaneously or in turn. Simultaneous: the other agent's action is predicted from the world as it was before the agent's own action, and both are applied together; clashes are resolved by the task's action model following the environment's rules (both entering one cell is a collision). One step ahead the prediction does not depend on the candidate, so it can be made once per step. In turn: the other agent's action is predicted from the world after the agent's action.
+
+*Rationale:* Predicting a simultaneous reply after the agent's move misses clashes.
+
+*If violated:* look-ahead-bot predicted the enemy's reply after its own move: 6 collisions a game against obscure-bot (mea-bot3: 0.3).
+
+*Example:* TankSoar: simultaneous (both tanks' commands take effect in the same turn)
+
+*Task supplies:* yes
+
+*Library rules:* None
+
+*English form:* <Agents> act at the same time. / <Agents> take turns.
+
+*Domain rationale:* Who acts when is part of the environment.
+
+*See:* related L22-002; L14-076; L15-029
+
+*Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)

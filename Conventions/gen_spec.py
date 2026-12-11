@@ -16,6 +16,8 @@ Library definition, ...) and, where it is not Proposed, its Status; rows show th
 so IDs cited in older sources can be found; Soar-Conventions rows shared with the World workbook are marked;
 the topics added since 18 November (Flags, Impasses, Evaluation values, Look-ahead settings) have their place
 in the development order instead of sorting last.
+
+Revision of 9 December 2026: the Multi-agent sheet (level L22) is read with the Conventions and Thor-specific sheets.
 """
 import re
 import sys
@@ -79,7 +81,7 @@ def main(src, dst, title=None):
         for r in wb['Levels'].iter_rows(min_row=2, values_only=True):
             if r[0] and r[0] != 'Total' and re.match(r'L\d+', str(r[0])):
                 meanings[r[0]] = clean(r[1])
-    sheets = [n for n in ('Conventions', 'Thor-specific') if n in wb.sheetnames]
+    sheets = [n for n in ('Conventions', 'Thor-specific', 'Multi-agent') if n in wb.sheetnames]
     rows = [d for n in sheets for d in rows_of(wb[n])]
     topic_col = 'Subject' if 'Subject' in rows[0] else 'Area'
     rows.sort(key=lambda d: (level_key(d['Level']), TOPIC_POS.get(d[topic_col], 999), id_key(d['ID'])))
