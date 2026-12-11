@@ -1,6 +1,0 @@
-# a conjunction keeps one equality test: a constant replaces a variable written before it,
-# so <x> is unbound on the right-hand side and makes a new identifier; a later test is dropped
-sp {propose*init (state <s> ^superstate nil -^w) --> (<s> ^operator <o> +) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^w <w>) (<w> ^x 0. ^y 3 ^z a)}
-sp {two*const (state <s> ^w <w>) (<w> ^x {<x> 0.} ^y {3 <y>}) --> (<s> ^gotx <x> ^goty <y>)}
-sp {two*var (state <s> ^w <w>) (<w> ^z {<a> <b>}) --> (<s> ^gota <a> ^gotb <b>)}

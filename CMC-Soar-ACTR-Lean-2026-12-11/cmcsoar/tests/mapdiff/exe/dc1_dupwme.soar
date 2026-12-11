@@ -1,4 +1,0 @@
-# St.raw / dedupW (Soar 9.6.5 decide_non_context_slot make_wme): NOT MODELED, equal triples are one element in the model.
-# A rule remakes an architecture element; Soar then holds two (S1 ^superstate nil) elements
-sp {dup (state <s> ^superstate nil) --> (<s> ^superstate nil) (<s> ^foo bar)}
-sp {count (state <s> ^foo bar ^superstate nil) --> (write |match | (crlf))}

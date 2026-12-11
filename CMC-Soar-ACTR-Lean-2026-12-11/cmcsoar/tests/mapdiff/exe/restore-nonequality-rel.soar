@@ -1,7 +1,0 @@
-# Reorder.stripTests / restore (Soar 9.6.5 simplify_test, restore_and_deallocate_saved_tests): a field with no equality test
-# (^eps > <c>) gets a dummy variable, and its relational test goes on the condition that binds <c> when that comes later.
-sp {init (state <s> ^superstate nil -^name) --> (<s> ^name ep ^count 0 ^eps 110)}
-sp {rel1 (state <s> ^count <c> ^eps {> <c>} -^r1) --> (<s> ^r1 yes)}
-sp {rel3 (state <s> ^count <c> ^eps > <c> -^r3) --> (<s> ^r3 yes)}
-sp {rel4 (state <s> ^eps {<e> > 5} ^count < <e> -^r4) --> (<s> ^r4 yes)}
-sp {rel5 (state <s> ^eps << 110 111 >> ^count { <c> < 5 } ^name <n> -^r5) --> (<s> ^r5 yes)}

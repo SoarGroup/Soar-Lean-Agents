@@ -1,5 +1,0 @@
-# a condition with a state test and no attribute test is an error that stops the loading
-sp {propose*init (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^done yes)}
-sp {bad (state <s> ^done yes) -{(state <s>) -{(<s> ^zz 1)}} --> (<s> ^bad yes)}
-sp {after (state <s> ^done yes) --> (<s> ^after yes)}

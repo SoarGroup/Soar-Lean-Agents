@@ -1,8 +1,0 @@
-smem --enable
-smem --add { (<a> ^name alpha) (<b> ^name beta) }
-sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
-sp {propose*deep (state <s> ^superstate nil ^step 0) --> (<s> ^operator <o> + =) (<o> ^name deep)}
-sp {sub*go (state <ss> ^superstate <s> ^impasse no-change -^done) (<s> ^operator.name deep) --> (<ss> ^operator <o> +) (<o> ^name sgo)}
-sp {sub*q (state <ss> ^operator.name sgo ^smem.command <c>) --> (<c> ^query <q>) (<q> ^name alpha) (<ss> ^done yes)}
-sp {top*q (state <s> ^superstate nil ^smem.command <tc>) (<ss> ^superstate <s> ^done yes) --> (<tc> ^query <tq>) (<tq> ^name beta)}

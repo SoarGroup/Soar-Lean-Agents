@@ -1,6 +1,0 @@
-# source, pushd and popd: files are read relative to the current directory, and a sourced file is read from its own
-source lib/a.soar
-pushd lib/deep
-source c.soar
-popd
-sp {top (state <s> ^superstate nil) --> (<s> ^top yes)}

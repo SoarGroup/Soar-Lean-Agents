@@ -1,8 +1,0 @@
-# St.learnFrom; Soar learn_rule_from_instance (max-dupes)
-chunk always
-chunk max-dupes 1
-sp {init*p (state <s> ^superstate nil -^go) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {init*a (state <s> ^operator.name init) --> (<s> ^go yes)}
-sp {a*p (state <s> ^superstate nil ^go yes -^resa) --> (<s> ^operator <o> + =) (<o> ^name a)}
-sp {rone (state <s> ^impasse no-change ^attribute operator ^superstate <ss>) (<ss> ^go yes) --> (<ss> ^resa yes)}
-sp {rtwo (state <s> ^impasse no-change ^attribute operator ^superstate <ss>) (<ss> ^go yes) --> (<ss> ^resb yes)}

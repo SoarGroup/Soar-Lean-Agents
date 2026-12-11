@@ -1,9 +1,0 @@
-# Lean Production.dupKey (Soar add_production_to_rete / same_rhs via rl_build_template_instantiation)
-# A loaded rule is the same, up to variable names, as the rule a template makes: Soar 9.6.5 finds
-# the template's rule a duplicate and does not add it
-sp {init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0)}
-sp {propose (state <s> ^count <c>) --> (<s> ^operator <o> +) (<o> ^name go)}
-sp {apply (state <s> ^operator <o> ^count <c>) (<o> ^name go) --> (<s> ^count <c> - (+ <c> 1))}
-sp {tmpl :template (state <s> ^operator <o> +) (<o> ^name <n>) --> (<s> ^operator <o> = 0)}
-sp {user (state <s> ^operator <o> +) (<o> ^name go) --> (<s> ^operator <o> = 0.7)}

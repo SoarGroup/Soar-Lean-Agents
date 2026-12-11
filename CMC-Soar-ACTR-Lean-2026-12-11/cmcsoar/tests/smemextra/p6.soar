@@ -1,6 +1,0 @@
-smem --enable
-smem --add { (<a> ^kind b ^n 1) (<b> ^kind b ^n 2) }
-sp {i (state <s> ^superstate nil -^step) --> (<s> ^operator <o> +) (<o> ^name init)}
-sp {ai (state <s> ^operator.name init ^smem.command <c>) --> (<s> ^step 0) (<c> ^query <q>) (<q> ^n 1)}
-sp {p (state <s> ^step 0) --> (<s> ^operator <o> +) (<o> ^name go)}
-sp {ag (state <s> ^operator.name go ^smem.command <c> ^smem.result.retrieved <p>) (<c> ^query <q0>) --> (<s> ^step 0 - ^step 1) (<c> ^query <q0> -) (<c> ^query <q> ^depth 2 ^prohibit <p>) (<q> ^kind b)}

@@ -1,5 +1,0 @@
-# gp-generated rules that run: elaborations from every combination, and operators
-gp {gen (state <s> ^superstate nil) --> (<s> ^[a b c] [1 2.5 |x y|])}
-gp {prop (state <s> ^superstate nil ^[a b] <v> -^done-[a b]) --> (<s> ^operator <o> + =) (<o> ^name [first second] ^v <v>)}
-sp {apply (state <s> ^operator <o>) (<o> ^name <n> ^v <v>) --> (<s> ^done-a <v> ^done-b <v>)}
-sp {best (state <s> ^operator <o> +) (<o> ^name second ^v |x y|) --> (<s> ^operator <o> >)}

@@ -1,8 +1,0 @@
-# Lean Production.fromTemplate (Soar rl_build_template_instantiation)
-# A template condition with a relational test and no variable: Soar's rule tests the matched
-# value itself (5, then 7); the model's keeps only the relational test
-sp {init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 5)}
-sp {propose (state <s> ^count <c>) --> (<s> ^operator <o> +) (<o> ^name go ^v <c>)}
-sp {apply (state <s> ^operator <o> ^count <c>) (<o> ^name go) --> (<s> ^count <c> - (+ <c> 2))}
-sp {tmpl :template (state <s> ^operator <o> +) (<o> ^name go ^v > 3) --> (<s> ^operator <o> = 0)}

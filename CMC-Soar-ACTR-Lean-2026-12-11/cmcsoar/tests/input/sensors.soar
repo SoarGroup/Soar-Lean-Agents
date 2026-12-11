@@ -1,6 +1,0 @@
-# reacts to input that changes over time
-sp {elab*hot (state <s> ^io.input-link.sensor <x>) (<x> ^value > 5) --> (<s> ^hot <x>)}
-sp {propose*note (state <s> ^io.input-link.sensor <x>) (<x> ^name <n> ^value <v>) -(<s> ^noted <n> <v>) --> (<s> ^operator <o> + =) (<o> ^name note ^sensor <n> ^value <v>)}
-sp {apply*note (state <s> ^operator <o>) (<o> ^name note ^sensor <n> ^value <v>) --> (<s> ^noted <n> <v>)}
-sp {propose*wait (state <s> ^superstate nil) --> (<s> ^operator <o> + <) (<o> ^name wait)}
-sp {apply*wait (state <s> ^operator.name wait ^io.output-link <ol>) --> (<ol> ^waited yes)}

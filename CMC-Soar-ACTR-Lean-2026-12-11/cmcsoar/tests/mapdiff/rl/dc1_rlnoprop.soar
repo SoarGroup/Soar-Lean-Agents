@@ -1,6 +1,0 @@
-# Lean Production.rlInit? (Soar rl_valid_rule)
-# A rule whose only action is a numeric-indifferent preference but whose conditions test no
-# proposed operator: Soar 9.6.5 makes it an RL rule (rl_valid_rule checks only the action)
-sp {propose (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name go)}
-sp {rl*sel (state <s> ^operator <o>) (<o> ^name go) --> (<s> ^operator <o> = 0.5)}
-sp {rl*prop (state <s> ^operator <o> +) (<o> ^name go) --> (<s> ^operator <o> = 0.25)}

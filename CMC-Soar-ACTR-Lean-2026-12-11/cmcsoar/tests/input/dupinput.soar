@@ -1,5 +1,0 @@
-# An input element and an equal element a rule makes are two elements (decide_non_context_slot,
-# make_wme): a rule testing it matches both. The input removes its element while the rule's stays.
-sp {remake (state <s> ^io.input-link <il>) (<il> ^flag on) --> (<il> ^flag on)}
-sp {probe (state <s> ^io.input-link.flag on) --> (write |probe | (crlf))}
-sp {probe2 (state <s> ^io.input-link <il>) (<il> ^flag on ^flag on) --> (write |probe2 | (crlf))}

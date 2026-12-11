@@ -1,9 +1,0 @@
-# A relational test between two identities in an operator proposal (^subtrahend <> <count>)
-# becomes an inequality between identifiers in the learned rule (Soar 9.6.5).
-chunk always
-sp {propose*init (state <s> ^superstate nil -^zero) --> (<s> ^operator <op> +) (<op> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^zero <z> ^one <o> ^digits <d>) (<z> ^digit 0) (<o> ^digit 1) (<d> ^digit <z> <o>)}
-sp {propose*go (state <s> ^superstate nil ^zero <z> -^done) --> (<s> ^operator <op> +) (<op> ^name go)}
-sp {sub*init (state <s> ^superstate <ss> ^impasse no-change) (<ss> ^operator.name go ^zero <z> ^one <o>) --> (<s> ^counter <z> ^subtrahend <o>)}
-sp {sub*propose*count (state <s> ^counter <c> ^subtrahend <> <c>) --> (<s> ^operator <op> +) (<op> ^name count)}
-sp {sub*apply*count (state <s> ^operator.name count ^superstate <ss> ^subtrahend <b>) --> (<ss> ^done <b>)}

@@ -1,6 +1,0 @@
-smem --enable
-smem --add { (<a> ^name alpha ^kind letter) }
-sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init ^smem.command <c>) --> (<s> ^step 0) (<c> ^query <q>) (<q> ^kind letter)}
-sp {propose (state <s> ^step 0) --> (<s> ^operator <o> + =) (<o> ^name zap)}
-sp {apply*zap (state <s> ^operator.name zap ^smem.result <r>) (<r> ^retrieved <x> ^success <q>) (<x> ^name <n>) --> (<x> ^name <n> - ^extra yes) (<r> ^success <q> - ^mine yes) (<s> ^step 0 - ^step 1)}

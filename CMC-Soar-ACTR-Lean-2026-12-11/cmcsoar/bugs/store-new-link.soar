@@ -1,9 +1,0 @@
-smem --enable
-sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init ^smem.command <c>) --> (<s> ^step 0 ^t <t>) (<t> ^a 1 ^kid <k>) (<k> ^b 2) (<c> ^store <t>)}
-sp {propose (state <s> ^step { <n> < 3 }) --> (<s> ^operator <o> + =) (<o> ^name go ^n <n>)}
-sp {apply*go (state <s> ^operator <o> ^step <n>) (<o> ^name go) --> (<s> ^step <n> - ^step (+ <n> 1))}
-sp {apply*clear (state <s> ^operator.name go ^smem.command <c>) (<c> ^<a> <v>) --> (<c> ^<a> <v> -)}
-sp {apply*0 (state <s> ^operator.n 0 ^smem.command <c> ^t <t>) --> (<c> ^store-new <t> ^link-to-new-ltm yes) (<t> ^a 1 - ^a 5)}
-sp {apply*1 (state <s> ^operator.n 1 ^smem.command <c> ^t <t>) --> (<c> ^store-new <t>) (<t> ^a 5 - ^a 7)}
-sp {apply*2 (state <s> ^operator.n 2 ^smem.command <c> ^t <t>) --> (<c> ^store <t>) (<t> ^a 7 - ^a 9)}

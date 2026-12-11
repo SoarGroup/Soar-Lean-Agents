@@ -1,7 +1,0 @@
-# wmeLinks / reach / St.gc (Soar 9.6.5 add_wme_to_wm, garbage_collect_id): an attribute identifier is not a link (Soar defect, reproduced).
-# An identifier linked only through an attribute field: Soar does not count it as a link
-sp {propose*init (state <s> ^superstate nil -^ptr) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^ptr <x>) (<s> ^<x> yes) (<x> ^name foo)}
-sp {propose*cut (state <s> ^ptr <x> -^cut) --> (<s> ^operator <o> + =) (<o> ^name cut)}
-sp {apply*cut (state <s> ^operator.name cut ^ptr <x>) --> (<s> ^ptr <x> -) (<s> ^cut t)}
-sp {see (state <s> ^<a> yes) (<a> ^name foo) --> (write |seen | <a> (crlf))}

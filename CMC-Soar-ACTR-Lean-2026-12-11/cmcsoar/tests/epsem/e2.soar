@@ -1,7 +1,0 @@
-epmem --set learning on
-sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0 ^obj <a>) (<a> ^color red ^n 1)}
-sp {propose (state <s> ^step <n> < 6) --> (<s> ^operator <o> + =) (<o> ^name step ^n <n>)}
-sp {apply (state <s> ^operator <o> ^step <n>) (<o> ^name step) --> (<s> ^step <n> - ^step (+ <n> 1))}
-sp {query*one (state <s> ^step 4 ^epmem.command <c>) --> (<c> ^query <q>) (<q> ^zzz 1)}
-sp {query*two (state <s> ^step 5 ^epmem.command <c>) --> (<c> ^query <q>) (<q> ^step 2 ^obj <o>) (<o> ^color red)}

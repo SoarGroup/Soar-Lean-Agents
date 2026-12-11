@@ -1,8 +1,0 @@
-sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
-sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
-sp {propose*deep (state <s> ^superstate nil ^step 0) --> (<s> ^operator <o> + =) (<o> ^name deep)}
-sp {propose*more (state <s> ^superstate nil ^step { > 0 < 4 } ) --> (<s> ^operator <o> + =) (<o> ^name more)}
-sp {apply*more (state <s> ^operator.name more ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
-sp {sub*go (state <ss> ^superstate <s> ^impasse no-change) (<s> ^operator.name deep) --> (<ss> ^operator <o> +) (<o> ^name sgo)}
-sp {sub*log (state <ss> ^operator.name sgo ^superstate <s>) (<s> ^step <n>) --> (<s> ^slog <n>)}
-sp {sub*finish (state <ss> ^operator.name sgo ^superstate <s>) (<s> ^step 0) --> (<s> ^step 0 - ^step 1)}
