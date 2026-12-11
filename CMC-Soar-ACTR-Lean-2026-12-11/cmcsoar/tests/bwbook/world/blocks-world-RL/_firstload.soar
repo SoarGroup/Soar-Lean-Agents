@@ -1,0 +1,18 @@
+# Classic 3 and 4 block blocks world
+# Formulated for reinforcement learning
+# John E. Laird
+# University of Michigan
+# 11/4/2019
+# Soar version 9.6
+
+## Using the default RL settings
+rl --set learning on
+
+## Modified to work with ^world pointer.
+
+# Give information to the rule reording algorithm to make the match more efficient.
+multi-attributes ontop 3
+multi-attributes clear 4
+multi-attributes in-place 3
+multi-attributes objects 4
+multi-attributes operator 9

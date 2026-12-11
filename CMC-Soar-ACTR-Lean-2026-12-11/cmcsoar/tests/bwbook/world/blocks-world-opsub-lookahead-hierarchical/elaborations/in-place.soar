@@ -1,0 +1,48 @@
+sp {P3*elaborate*object-on-table
+   (state <s> ^name blocks-world
+              ^world.object <table>)
+   (<table> ^name table)
+-->
+   (<s> ^inplace-object <table>)
+}
+
+sp {P4*elaborate*object-on-inplace
+   (state <s> ^name blocks-world
+              ^world.ontop <ontop-s>
+              ^desired.ontop <ontop-d>
+              ^inplace-object <blockB>)
+   (<ontop-s> ^bottom-block <blockB>
+              ^top-block <blockA>)
+   (<ontop-d> ^top-block <blockA>
+              ^bottom-block <blockB>)
+-->
+   (<s> ^inplace-object <blockA>)
+}
+
+sp {elaborate*object-out-of-place*not-in-goal-position
+   (state <s> ^name blocks-world
+              ^world.ontop <ontop-s>
+              ^desired.ontop <ontop-d>
+              ^inplace-object <blockB>)
+   (<ontop-d> ^bottom-block <blockB>
+              ^top-block <blockA>)
+  -{(<ontop-s> ^top-block <blockA>
+               ^bottom-block <blockB>)}
+-->
+   (<s> ^outplace-object <blockA>)
+}
+
+sp {elaborate*object-out-of-place*bottom-not-inplace
+   (state <s> ^name blocks-world
+              ^world.ontop <ontop-s>
+              ^desired.ontop <ontop-d>
+              ^outplace-object <blockB>)
+   (<ontop-s> ^bottom-block <blockB>
+              ^top-block <blockA>)
+   (<ontop-d> ^top-block <blockA>
+              ^bottom-block <blockB>)
+-->
+   (<s> ^outplace-object <blockA>)
+}
+
+

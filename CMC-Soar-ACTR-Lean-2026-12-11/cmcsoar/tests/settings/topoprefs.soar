@@ -1,0 +1,6 @@
+soar keep-all-top-oprefs on
+sp {propose (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply (state <s> ^operator.name init) --> (<s> ^count 0 ^flag a)}
+sp {propose2 (state <s> ^count <c> < 4) --> (<s> ^operator <o> +) (<o> ^name inc)}
+sp {apply2 (state <s> ^operator.name inc ^count <c>) --> (<s> ^count <c> - ^count (+ <c> 1) ^flag a)}
+sp {apply3 (state <s> ^operator.name inc ^flag a) --> (<s> ^flag a -)}

@@ -1,0 +1,32 @@
+svs --enable
+svs S1.scene.sgel add g1 world p 1 0 0 r 0 0 0.5
+svs S1.scene.sgel add b1 g1 v -1 -1 -1 1 -1 -1 -1 1 -1 1 1 -1 -1 -1 1 1 -1 1 -1 1 1 1 1 1 p 0.5 0 0 s 0.5 0.5 0.5
+svs S1.scene.sgel add s1 world b 0.7 p -2 1 0
+svs S1.scene.sgel add s2 g1 b 0.3 p 0 2 0
+svs S1.scene.sgel add p1 world v 0 0 0 p 3 3 3
+svs S1.scene.sgel tag add b1 color red
+svs S1.scene.sgel tag add s1 color blue
+svs S1.scene.sgel tag add s2 color red
+
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*tick (state <s> ^superstate nil ^step {<n> < 14}) --> (<s> ^operator <o> + =) (<o> ^name tick)}
+sp {apply*tick (state <s> ^operator.name tick ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {elab*extracts (state <s> ^superstate nil ^svs.command <c>) -->
+ (<c> ^extract <e1> <e2> <e3> <e4> <e5> <e6> <e7> <e8> <e9> <e10>)
+ (<e1> ^type distance ^a <a1> ^b <b1> ^distance_type hull) (<a1> ^type node ^id s1) (<b1> ^type all_nodes)
+ (<e2> ^type closest ^a <a2> ^b <b2>) (<a2> ^type node ^id p1) (<b2> ^type all_nodes)
+ (<e3> ^type tag_select ^a <a3> ^tag_name color ^tag_value red) (<a3> ^type all_nodes)
+ (<e4> ^type node_bbox ^a <a4>) (<a4> ^type all_nodes)
+ (<e5> ^type intersect_select ^a <a5> ^b <b5> ^intersect_type hull) (<a5> ^type node ^id b1) (<b5> ^type all_nodes)
+ (<e6> ^type axis_distance ^a <a6> ^b <b6> ^axis y) (<a6> ^type node ^id s1) (<b6> ^type node ^id s2)
+ (<e7> ^type volume_select ^a <a7> ^min 0.5 ^max 100 ^include_max false) (<a7> ^type all_nodes)
+ (<e8> ^type farthest ^a <a8> ^b <b8> ^distance_type centroid) (<a8> ^type node ^id p1) (<b8> ^type all_nodes)
+ (<e9> ^type node_position ^a <a9>) (<a9> ^type all_nodes)
+ (<e10> ^type contain_select ^a <a10> ^b <b10>) (<a10> ^type node ^id g1) (<b10> ^type all_nodes)}
+sp {elab*move1 (state <s> ^step 2 ^svs.command <c>) --> (<c> ^set_transform <t>) (<t> ^id s1 ^position <p>) (<p> ^x 0.5 ^y 0 ^z 0)}
+sp {elab*move2 (state <s> ^step 4 ^svs.command <c>) --> (<c> ^set_transform <t>) (<t> ^id g1 ^rotation <p>) (<p> ^x 0 ^y 0.3 ^z 1.2)}
+sp {elab*add (state <s> ^step 6 ^svs.command <c>) --> (<c> ^add_node <t>) (<t> ^id n9 ^parent g1 ^geometry box ^position <p> ^tags <tg>) (<p> ^x 1 ^y 1 ^z 0) (<tg> ^color red ^size big)}
+sp {elab*tag (state <s> ^step 8 ^svs.command <c>) --> (<c> ^set_tag <t>) (<t> ^id s1 ^tag_name color ^tag_value red)}
+sp {elab*del (state <s> ^step 10 ^svs.command <c>) --> (<c> ^delete_node <t>) (<t> ^id g1)}
+sp {elab*copy (state <s> ^step 12 ^svs.command <c>) --> (<c> ^copy_node <t>) (<t> ^id s1copy ^source s1 ^copy_tags true ^scale <sc>) (<sc> ^x 2 ^y 2 ^z 2)}

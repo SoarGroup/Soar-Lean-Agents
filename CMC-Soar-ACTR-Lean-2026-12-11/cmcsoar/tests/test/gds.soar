@@ -1,0 +1,82 @@
+sp {propose*init
+   (state <s> ^superstate nil)
+   -(<s> ^flag <_v1>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name init)
+}
+sp {apply*init
+   (state <s> ^operator <o>)
+   (<o> ^name init)
+-->
+   (<s> ^flag 1)
+}
+sp {propose*big
+   (state <s> ^flag <_v0>)
+   -(<s> ^done <_v1>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name big)
+}
+sp {propose*mark
+   (state <s> ^impasse no-change)
+   (<s> ^superstate <ss>)
+   (<ss> ^flag 1)
+   -(<s> ^marked <_v3>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name mark)
+}
+sp {apply*mark
+   (state <s> ^operator <o>)
+   (<o> ^name mark)
+   (<s> ^superstate <ss>)
+   (<ss> ^flag 1)
+-->
+   (<s> ^marked yes)
+}
+sp {propose*flip
+   (state <s> ^marked yes)
+   (<s> ^superstate <ss>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name flip)
+}
+sp {apply*flip
+   (state <s> ^operator <o>)
+   (<o> ^name flip)
+   (<s> ^superstate <ss>)
+   (<ss> ^operator <so>)
+   (<ss> ^flag 1)
+-->
+   (<ss> ^flag 1 -)
+   (<ss> ^flag 2)
+}
+sp {propose*finish
+   (state <s> ^impasse no-change)
+   (<s> ^superstate <ss>)
+   (<ss> ^flag 2)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name finish)
+}
+sp {apply*finish
+   (state <s> ^operator <o>)
+   (<o> ^name finish)
+   (<s> ^superstate <ss>)
+   (<ss> ^operator <so>)
+-->
+   (<ss> ^done yes)
+}
+sp {propose*stop
+   (state <s> ^done yes)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name stop)
+}
+sp {apply*stop
+   (state <s> ^operator <o>)
+   (<o> ^name stop)
+-->
+   (halt)
+}

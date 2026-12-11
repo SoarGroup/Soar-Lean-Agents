@@ -1,0 +1,26 @@
+sp {pick-up*elaborate*desired
+   (state <s> ^name pick-up
+              ^superstate <ss>)
+   (<ss>  ^operator <so>
+          ^world <w>)
+   (<so> ^name pick-up
+         ^moving-block <block>)
+-->
+   (<s> ^desired <d>
+        ^world <w>)
+   (<d> ^moving-block <block>)
+}
+sp {put-down*elaborate*desired
+   (state <s> ^name put-down
+              ^superstate <ss>)
+   (<ss>  ^operator <so>
+          ^world <w>)
+   (<so> ^name  put-down
+         ^moving-block <block>
+         ^destination <dest>)
+-->
+   (<s> ^desired <d>
+        ^world <w>)
+   (<d> ^moving-block <block>
+        ^destination <dest>)
+}

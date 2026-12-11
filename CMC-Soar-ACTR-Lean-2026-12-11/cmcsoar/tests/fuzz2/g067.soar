@@ -1,0 +1,136 @@
+sp {propose-init
+   (state <s> ^superstate nil)
+   -(<s> ^x <_v1>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name init)
+}
+sp {apply-init
+   (state <s> ^operator <o>)
+   (<o> ^name init)
+-->
+   (<s> ^x 2)
+   (<s> ^y 2)
+}
+sp {elab-flag0
+   (state <s> ^x 2)
+   -(<s> ^x 1)
+-->
+   (<s> ^flag0 yes)
+}
+sp {elab-flag1
+   (state <s> ^x 1)
+   -(<s> ^x 2)
+   (<s> ^flag0 yes)
+-->
+   (<s> ^flag1 yes)
+}
+sp {elab-flag2
+   (state <s> ^x 0)
+   -(<s> ^y 2)
+-->
+   (<s> ^flag2 yes)
+}
+sp {propose-op0
+   (state <s> ^x <xv>)
+   (<s> ^y <yv>)
+   (<s> ^x <> 1)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name op0)
+}
+sp {apply-op0
+   (state <s> ^operator <o>)
+   (<o> ^name op0)
+   (<s> ^x <old>)
+-->
+   (<s> ^x <old> -)
+   (<s> ^x 0)
+}
+sp {propose-op1
+   (state <s> ^x <xv>)
+   (<s> ^y <yv>)
+   (<s> ^flag2 yes)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name op1)
+}
+sp {apply-op1
+   (state <s> ^operator <o>)
+   (<o> ^name op1)
+   (<s> ^x <old>)
+-->
+   (<s> ^x <old> -)
+   (<s> ^x 0)
+}
+sp {propose-op2
+   (state <s> ^x <xv>)
+   (<s> ^y <yv>)
+   (<s> ^flag0 yes)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name op2)
+}
+sp {apply-op2
+   (state <s> ^operator <o>)
+   (<o> ^name op2)
+   (<s> ^y <old>)
+-->
+   (<s> ^y <old> -)
+   (<s> ^y 1)
+}
+sp {propose-op3
+   (state <s> ^x <xv>)
+   (<s> ^y <yv>)
+   -(<s> ^flag0 yes)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name op3)
+}
+sp {apply-op3
+   (state <s> ^operator <o>)
+   (<o> ^name op3)
+   (<s> ^x <old>)
+-->
+   (<s> ^x <old> -)
+   (<s> ^x 2)
+}
+sp {pref-binary-0
+   (state <s> ^operator <a> +)
+   (<a> ^name op1)
+   (<s> ^operator <b> +)
+   (<b> ^name op3)
+-->
+   (<s> ^operator <a> < <b>)
+}
+sp {pref-binary-1
+   (state <s> ^operator <a> +)
+   (<a> ^name op2)
+   (<s> ^operator <b> +)
+   (<b> ^name op3)
+-->
+   (<s> ^operator <a> > <b>)
+}
+sp {pref-unary-2
+   (state <s> ^operator <a> +)
+   (<a> ^name op0)
+   (<s> ^flag2 yes)
+-->
+   (<s> ^operator <a> <)
+}
+sp {pref-binary-3
+   (state <s> ^operator <a> +)
+   (<a> ^name op0)
+   (<s> ^operator <b> +)
+   (<b> ^name op3)
+-->
+   (<s> ^operator <a> < <b>)
+}
+sp {pref-binary-4
+   (state <s> ^operator <a> +)
+   (<a> ^name op0)
+   (<s> ^operator <b> +)
+   (<b> ^name op1)
+-->
+   (<s> ^operator <a> > <b>)
+}

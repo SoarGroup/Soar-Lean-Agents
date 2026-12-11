@@ -1,0 +1,5 @@
+smem --enable
+sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init ^smem.command <c>) --> (<s> ^step 0 ^thing <t>) (<t> ^a 1) (<c> ^store <t>)}
+sp {propose (state <s> ^step 0) --> (<s> ^operator <o> + =) (<o> ^name zap)}
+sp {apply*zap (state <s> ^operator.name zap ^smem.result <r>) (<r> ^success <q>) --> (<r> ^success <q> -) (<s> ^step 0 - ^step 1)}

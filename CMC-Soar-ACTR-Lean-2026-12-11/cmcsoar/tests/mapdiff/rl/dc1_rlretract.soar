@@ -1,0 +1,9 @@
+# Lean St.rlRetractOne / St.rlRetract (Soar remove_existing_context_and_descendents, rl_perform_update)
+# S2 selects an RL operator, a substate S3 forms below it, then S2 and S3 are removed together.
+# Soar updates S2's rule with trace increment 1 (S3 is already gone when S2 is updated).
+sp {propose*a (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name a)}
+sp {propose*b (state <s> ^superstate nil ^done t) --> (<s> ^operator <o> +) (<o> ^name b)}
+sp {propose*sub (state <s> ^superstate.superstate nil) --> (<s> ^operator <o> +) (<o> ^name sub)}
+sp {rl*sub (state <s> ^operator <o> +) (<o> ^name sub) --> (<s> ^operator <o> = 0.5)}
+sp {reward*s2 (state <s> ^superstate.superstate nil ^reward-link <r>) --> (<r> ^reward.value 1)}
+sp {s3*result (state <s3> ^superstate.superstate.superstate nil ^superstate.superstate <top>) --> (<top> ^done t)}

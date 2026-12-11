@@ -1,0 +1,3 @@
+# St.deepCopyFull; Soar recursive_wme_copy (identifier-valued attribute); St.neverLinked: the copy of an identifier that is only an attribute is never linked, so Soar never collects it.
+sp {init (state <s> ^superstate nil) --> (<s> ^x <x> ^k <k>) (<x> ^<k> <v>) (<v> ^c 1) (<k> ^name kk)}
+sp {p (state <s> ^superstate nil ^x <x> -^copy) --> (<s> ^copy (deep-copy <x>))}

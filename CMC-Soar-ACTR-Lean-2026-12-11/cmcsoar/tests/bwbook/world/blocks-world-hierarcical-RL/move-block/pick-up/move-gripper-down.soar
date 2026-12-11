@@ -1,0 +1,67 @@
+############################################
+## RL Proposal - very general
+
+sp {pick-up*propose*move-gripper-down*RL
+   (state <s> ^state-type gripper-operators
+              ^top-state.gripper.position up)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name move-gripper-down)
+}
+
+############################################
+## RL Selection
+#
+gp {put-down*select*move-gripper-down*RL
+   (state <s> ^name put-down
+              ^operator <op1> +
+              ^superstate.operator.destination.name [ A B C table ]
+              ^top-state.gripper.above.name  [ A B C table ])
+   (<op1> ^name move-gripper-down)
+-->
+   (<s> ^operator <op1> = 0)
+}
+
+gp {pick-up*select*move-gripper-down
+   (state <s> ^name pick-up
+              ^operator <op1> +
+              ^superstate.operator.moving-block.name [ A B C ]
+              ^top-state.gripper.above.name [ A B C table ])
+   (<op1> ^name move-gripper-down)
+-->
+   (<s> ^operator <op1> = 0)
+}
+
+#############################################
+###  Regular proposal 
+#
+#sp {put-down*propose*move-gripper-down
+#   (state <s> ^name put-down              
+#              ^top-state.gripper.position up
+#              ^desired.destination <dblock>
+#              ^top-state.gripper.above <dblock>)
+#-->
+#   (<s> ^operator <op> + =)
+#   (<op> ^name move-gripper-down)
+#}
+#
+#sp {pick-up*select*move-gripper-down
+#   (state <s> ^name pick-up
+#              ^top-state.gripper.position up
+#              ^desired.moving-block <mblock>
+#              ^top-state.gripper.above <mblock>)
+#-->
+#   (<s> ^operator <op> + =)
+#   (<op> ^name move-gripper-down)
+#}
+
+##################
+## For external operator implementation
+#
+sp {apply*down-gripper*pass*top-state
+   (state <s> ^operator.name move-gripper-down
+              ^top-state.io.output-link.gripper <gripper>)
+-->
+   (<gripper> ^command down)
+}
+

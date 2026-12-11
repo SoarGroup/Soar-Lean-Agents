@@ -1,0 +1,4 @@
+sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose (state <s> ^step 0) --> (<s> ^operator <o> + =) (<o> ^name zap)}
+sp {apply*zap (state <s> ^operator.name zap ^smem <m> ^epmem <e> ^reward-link <rl>) --> (<s> ^smem <m> - ^epmem <e> - ^reward-link <rl> - ^step 0 - ^step 1)}

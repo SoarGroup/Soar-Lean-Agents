@@ -1,0 +1,9 @@
+# Lean St.epDelta (Soar epmem_respond_to_cmd last_cmd_time / last_cmd_count)
+epmem --set learning on
+sp {pinit (state <s> ^superstate nil -^count) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {ainit (state <s> ^operator.name init) --> (<s> ^flag yes ^count 0)}
+sp {cmd (state <s> ^superstate nil ^flag yes ^epmem.command <c>) (<s> ^epmem.present-id > 2) --> (<c> ^retrieve 1)}
+sp {got (state <s> ^superstate nil ^epmem.result.retrieved <x>) --> (write |got| (crlf))}
+sp {prop (state <s> ^superstate nil ^epmem.result.retrieved <x> ^count < 3) --> (<s> ^operator <o> + =) (<o> ^name toggle)}
+sp {app1 (state <s> ^operator <o> ^flag yes ^count <n>) (<o> ^name toggle -^done) --> (<s> ^flag yes - ^count <n> - ^count (+ <n> 1)) (<o> ^done yes)}
+sp {app2 (state <s> ^operator <o> -^flag) (<o> ^name toggle ^done yes) --> (<s> ^flag yes)}

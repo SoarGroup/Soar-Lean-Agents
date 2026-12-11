@@ -1,0 +1,3 @@
+soar max-elaborations 7
+sp {grow (state <s> ^superstate nil ^n <n>) --> (<s> ^n (+ <n> 1))}
+sp {init (state <s> ^superstate nil -^n) --> (<s> ^n 0)}

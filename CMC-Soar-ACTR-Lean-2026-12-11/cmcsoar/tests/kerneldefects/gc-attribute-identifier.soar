@@ -1,0 +1,9 @@
+# Soar 9.6.5 defect: an identifier that appears only in an attribute field is not a link.
+# add_wme_to_wm (working_memory.cpp:142-144) calls post_link_addition only for the value, so
+# after apply*cut removes (S1 ^ptr X1), X1 is garbage-collected with (X1 ^name foo) although
+# (S1 ^X1 yes) still links it to the state ([Man] §2.2). Run `run 5 -d`, then `print X1`.
+sp {propose*init (state <s> ^superstate nil -^ptr) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^ptr <x>) (<s> ^<x> yes) (<x> ^name foo)}
+sp {propose*cut (state <s> ^ptr <x> -^cut) --> (<s> ^operator <o> + =) (<o> ^name cut)}
+sp {apply*cut (state <s> ^operator.name cut ^ptr <x>) --> (<s> ^ptr <x> -) (<s> ^cut t)}
+sp {see (state <s> ^<a> yes) (<a> ^name foo) --> (write |seen | <a> (crlf))}

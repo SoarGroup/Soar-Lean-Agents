@@ -1,0 +1,19 @@
+svs --enable
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*tick (state <s> ^superstate nil ^step {<n> < 12}) --> (<s> ^operator <o> + =) (<o> ^name tick)}
+sp {apply*tick (state <s> ^operator.name tick ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {elab*extracts (state <s> ^superstate nil ^svs.command <c>) -->
+ (<c> ^extract <e1> <e2> <e3> <e4> <e5> <e6> <e7> <e8>)
+ (<e1> ^type distance ^a <a1> ^b <b1> ^distance_type centroid) (<a1> ^type node ^id ball1) (<b1> ^type all_nodes)
+ (<e2> ^type intersect_select ^a <a2> ^b <b2> ^intersect_type hull) (<a2> ^type node ^id box1) (<b2> ^type all_nodes)
+ (<e3> ^type tag_select ^a <a3> ^tag_name color ^tag_value red) (<a3> ^type all_nodes)
+ (<e4> ^type node_position ^a <a4>) (<a4> ^type all_nodes)
+ (<e5> ^type node_bbox ^a <a5>) (<a5> ^type all_nodes)
+ (<e6> ^type volume ^a <a6>) (<a6> ^type all_nodes)
+ (<e7> ^type closest ^a <a7> ^b <b7>) (<a7> ^type node ^id box1) (<b7> ^type all_nodes)
+ (<e8> ^type contain_select ^a <a8> ^b <b8>) (<a8> ^type node ^id g1) (<b8> ^type all_nodes)}
+sp {elab*move (state <s> ^step 2 ^svs.command <c>) --> (<c> ^set_transform <t>) (<t> ^id ball1 ^position <p>) (<p> ^x 0.5 ^y 0 ^z 0)}
+sp {elab*add (state <s> ^step 4 ^svs.command <c>) --> (<c> ^add_node <t>) (<t> ^id n9 ^parent world ^geometry box ^position <p>) (<p> ^x 1 ^y 1 ^z 0)}
+sp {elab*tag (state <s> ^step 6 ^svs.command <c>) --> (<c> ^set_tag <t>) (<t> ^id ball1 ^tag_name color ^tag_value red)}
+sp {elab*del (state <s> ^step 8 ^svs.command <c>) --> (<c> ^delete_node <t>) (<t> ^id box1)}

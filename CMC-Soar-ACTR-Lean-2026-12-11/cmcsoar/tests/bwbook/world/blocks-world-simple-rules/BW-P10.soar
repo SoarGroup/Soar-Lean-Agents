@@ -1,0 +1,18 @@
+
+##P10*apply*move-block*internal
+##If an operator is selected for moving a block onto object and
+##   that block is on a second object 
+##then 
+##   add that the block is on the first object and 
+##   delete that the block is on the second object
+
+sp {P10*apply*move-block*internal
+   (state <s> ^operator <o>
+              ^ontop <ontop>)
+   (<ontop> ^top-block <mblock>
+            ^bottom-block { <> <tblock> <object> })
+   (<o> ^moving-block <mblock>
+        ^destination <tblock>)
+-->
+   (<ontop> ^bottom-block <tblock>
+            ^bottom-block <object> -)}

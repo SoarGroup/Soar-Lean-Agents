@@ -1,0 +1,54 @@
+##P1*elaborate*block*clear
+##If there is a block and
+##   there is nothing on top of that block
+##then 
+##   that block is clear
+
+sp {P1*elaborate*block*clear
+   (state <s> ^object <block>
+             -^ontop.bottom-block <block>)
+-->
+   (<s> ^clear <block>)}
+
+
+##P2*elaborate*table*clear
+##If there is the table 
+##then 
+##  the table is clear
+
+sp {P2*elaborate*table*clear
+   (state <s> ^object <object>)
+   (<object> ^type table)
+-->
+   (<s> ^clear <object>)}
+
+
+##P3*elaborate*table*inplace
+##If there is the table 
+##then 
+##   the table is inplace
+
+sp {P3*elaborate*object-on-table
+   (state <s> ^object <table>)
+   (<table> ^name table)
+-->
+   (<s> ^inplace-object <table>)}
+
+
+##P4*elaborate*block*in-place
+##If there is a object that is in-place and 
+##   there is a block on that object and 
+##   the block is on the object in the desired state
+##then
+##   the block is in-place
+
+sp {P4*elaborate*object-on-inplace
+   (state <s> ^desired.ontop <dontop1>
+              ^inplace-object <blockB>
+              ^ontop <ontop1>)
+   (<ontop1> ^top-block <blockA>
+             ^bottom-block <blockB>)
+   (<dontop1> ^top-block <blockA>
+              ^bottom-block <blockB>)
+-->
+   (<s> ^inplace-object <blockA>)}

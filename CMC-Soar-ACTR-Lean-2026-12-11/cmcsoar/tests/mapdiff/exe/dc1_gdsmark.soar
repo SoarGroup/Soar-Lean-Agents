@@ -1,0 +1,9 @@
+# St.gdsCheck (Soar 9.6.5 gds_invalid_so_remove_goal): S1's slot is not marked when a context already changed.
+# A tie substate S2 is removed by its GDS in an elaboration cycle after S2's own operator slot changed
+# (highest_goal_whose_context_changed already set): Soar does not mark S1's slot changed.
+sp {flag (state <s> ^superstate nil -^stop) --> (<s> ^flag 1)}
+sp {propose*a (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name a)}
+sp {propose*b (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name b)}
+sp {propose*t (state <s> ^impasse tie -^done) --> (<s> ^operator <o> + =) (<o> ^name t)}
+sp {apply*t (state <s> ^operator <o> ^superstate <ss>) (<o> ^name t) (<ss> ^flag 1)
+  --> (<s> ^done t) (<ss> ^stop t) (<s> ^operator <o> -)}

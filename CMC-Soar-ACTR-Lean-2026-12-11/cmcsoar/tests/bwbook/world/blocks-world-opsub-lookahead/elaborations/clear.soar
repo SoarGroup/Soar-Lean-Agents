@@ -1,0 +1,21 @@
+sp {blocks-world*elaborate*state*clear-table
+   (state <s> ^name blocks-world
+             -^superstate.name blocks-world
+              ^world <w>)
+   (<w> ^object <object>)
+   (<object> ^type table)
+-->
+   (<w> ^clear <object> +)
+}
+
+sp {blocks-world*elaborate*state*clear
+   (state <s> ^name blocks-world
+             -^superstate.name blocks-world
+              ^world <w>)
+   (<w> ^object <block>
+       -^ontop.bottom-block <block>
+       -^gripper.holding <block>)  
+-->
+   (<w> ^clear <block> +)
+}
+

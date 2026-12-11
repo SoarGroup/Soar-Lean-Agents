@@ -1,0 +1,49 @@
+sp {move-block*propose*pick-up
+   (state <s> ^name move-block
+              ^top-state <ts>)
+   (<ts> ^gripper.holding nothing
+         ^clear <block>)
+   (<block> ^type block)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name pick-up
+         ^moving-block <block>)}
+
+gp {move-block*select*pickup
+   (state <s> ^desired.moving-block.name [ A B C table ]
+              ^operator <o> +)
+   (<o> ^name pick-up
+        ^moving-block.name [ A B C table ])
+-->
+   (<s> ^operator <o> = 0)}
+
+sp {move-block*monitor*pickup
+   (state <s> ^name move-block
+              ^operator <o>)
+   (<o> ^name pick-up
+        ^moving-block.name <name>)
+-->
+   (write (crlf) |Pickup block | <name>)}
+#
+#sp {apply*pick-up*set-holding
+#   (state <s> ^operator <op>
+#              ^top-state.gripper <g>)
+#   (<op> ^name pick-up
+#         ^moving-block <block>)
+#   (<g> ^holding nothing)
+#-->
+#   (<g> ^holding nothing -
+#                 <block>)
+#}
+#
+#sp {apply*pick-up*remove-ontop*bottom
+#   (state <s> ^operator <op>
+#              ^top-state.ontop <ontop>)
+#   (<ontop> ^top-block <block>
+#            ^bottom-block <bblock>)
+#   (<op> ^name pick-up
+#         ^moving-block <block>)
+#-->
+#   (<ontop> ^bottom-block <bblock> -
+#            ^bottom-block.name gripper)
+#}

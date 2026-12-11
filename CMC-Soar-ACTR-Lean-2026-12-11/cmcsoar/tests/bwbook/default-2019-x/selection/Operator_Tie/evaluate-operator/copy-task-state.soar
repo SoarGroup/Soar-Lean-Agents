@@ -1,0 +1,631 @@
+##
+## Operator that creates a copy of the task state assuming that is encoded in the ^world augmentation
+## Replaces elaboration rules from earlier versions so this is more deliberate and easier to control
+##
+## Add flag to state as to whether state has been copied: ^copied-task-state true/false
+
+sp {evaluate-operator*propose*copy-task-state
+   (state <s> ^name evaluate-operator
+             -^copy-count 0)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name copy-task-state)
+}
+
+sp {apply*copy-task-state*create-task-state
+   (state <s> ^operator.name copy-task-state)
+-->
+   (<s> ^task-state-copy <tsc>
+        ^copy-count 5)
+}
+
+sp {apply*copy-task-state*decrement-count
+   (state <s> ^operator <op>
+              ^copy-count { > 0 <c> })
+   (<op> ^name copy-task-state)
+-->
+   (<s> ^copy-count (- <c> 1)
+                    <c> -)
+}
+
+### Add structures to the task-state-copy
+sp {apply*copy-task-state*problem-space
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>)
+   (<so> ^name evaluate-operator
+         ^superproblem-space <ps>)
+-->
+   (<tsc> ^problem-space <ps>)}
+                
+sp {apply*copy-task-state*name
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>)
+   (<so> ^name evaluate-operator
+         ^superstate.name {<> evaluate-operator <name> })
+-->
+   (<tsc> ^name <name>)}
+
+sp {apply*copy-task-state*desired
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>)
+   (<tsc> ^problem-space <ps>)
+   (<ps> -^no-local-negations <nln>)
+   (<so> -^default-desired-copy yes
+          ^name evaluate-operator
+          ^evaluation.desired <d>)
+-->
+   (<tsc> ^desired <d>)}
+
+sp {apply*copy-task-state*desired*nln
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>)
+   (<so> ^name evaluate-operator
+         ^evaluation.desired <d>)
+   (<tsc> ^problem-space.no-local-negations <nln>)
+-->
+   (<tsc> ^desired <d>)}
+
+###
+###      Applying copy-task-state operator
+###
+
+## Switch to look at current problem space, not super
+## If no signals on problem space, the default is to copy both state and operator
+
+sp {apply*copy-task-state*default-for-default-state-copy-is-yes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^problem-space <p>)
+  -(<p> ^default-state-copy no)
+-->
+   (<tsc> ^default-state-copy yes)}
+
+sp {apply*copy-task-state*default-state-copy-from-problem-space
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^problem-space.default-state-copy <yes-or-no>)
+-->
+   (<tsc> ^default-state-copy <yes-or-no>)}
+
+### Default is that all-attributes-at-level are copied
+
+sp {apply*copy-task-state*default-copy-is-all-attributes-at-level-one
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^problem-space <p>)
+   (<p> -^all-attributes-at-level two
+        -^one-level-attributes
+        -^two-level-attributes
+        -^dont-copy
+        -^dont-copy-anything)
+-->
+   (<tsc> ^all-attributes-at-level one)}
+
+sp {apply*copy-task-state*default-copy-is-all-attributes-at-level-one*no-problem-space
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>)
+   (<tsc> -^problem-space)
+   (<so> ^name evaluate-operator
+        -^superproblem-space <ps>)
+-->
+   (<tsc> ^all-attributes-at-level one)}
+
+### We want ^all-attributes-at-level one to be on the goal, but if someone
+### puts it on the space along with the other copying flags, we should allow
+### that.  So, copy it from the space to the goal.
+
+sp {apply*copy-task-state*copy-all-attributes-at-level-one-from-problem-space
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^problem-space.all-attributes-at-level one
+          ^default-state-copy yes)
+-->
+   (<tsc> ^all-attributes-at-level one)}
+
+### Set up identifier mapping table for state duplication.
+
+sp {apply*copy-task-state*create-duplicates-table
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^default-state-copy yes)
+-->
+   (<s> ^duplicates <d>)}
+
+     
+## install a copy of the state, when ^default-state-copying and there
+## is an operator tie.
+
+sp {apply*copy-task-state*create*state*duplicate-of
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy.default-state-copy yes
+              ^superstate.operator <so>)
+   (<so> ^name evaluate-operator
+         ^superstate <sss>)
+-->
+   (<s> ^duplicate-of <sss>)}
+
+### Copy one-level-attributes.
+
+sp {apply*copy-task-state*add-one-level-attributes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicate-of.<att> <val>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> ^problem-space.one-level-attributes <att>
+          ^default-state-copy yes)
+-->
+   (<tsc> ^<att> <val>)}
+
+## Copy all attributes, when ^all-attributes-at-level one.
+
+sp {apply*copy-task-state*add-all-attributes-at-level-one
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicate-of.<att> <val>
+              ^duplicate-of <ss>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> ^problem-space <p>
+          ^default-state-copy yes
+          ^all-attributes-at-level one)
+   (<p> -^dont-copy-anything
+        -^dont-copy <att>)
+   (<ss> ^{ <> duplicate-of <> tried-tied-operator <> problem-space
+            <> impasse <> attribute <> choices <> quiescence
+            <> operator <> superstate <> type <> name <> look-ahead-operator
+            <att> } <val>)
+-->
+   (<tsc> ^<att> <val>)}
+
+### If we copied a one-level-attribute, and it later turned
+### out that its value happened to be something that was pointed to by a
+### two-level-attribute, change its value to be the copied object.
+
+sp {apply*copy-task-state*change-one-level-attribute-to-duplicate
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.<att> <id>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> ^problem-space.one-level-attributes <att>
+          ^default-state-copy yes)
+-->
+   (<tsc> ^<att> <id> -
+          ^<att> <new-id>)}
+
+### Fixes, when all-attributess-at-level one.
+
+sp {apply*copy-task-state*change-all-attributes-at-level-one-to-duplicate
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.{ <> tried-tied-operator <att> } <id>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> -^problem-space.dont-copy <att>
+           ^default-state-copy yes
+           ^all-attributes-at-level one)
+-->
+   (<tsc> ^<att> <id> -
+          ^<att> <new-id>)}
+
+### Create new ids for two-level-attributes.
+
+sp {apply*copy-task-state*duplicate-id-for-attribute
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^duplicates <d>
+              ^duplicate-of.<att> <id>
+              ^task-state-copy <tsc>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> ^problem-space.two-level-attributes <att>
+          ^default-state-copy yes)
+-->
+   (<d> ^<id> <new-id>)}
+
+### Create new ids for all attributes, when ^all-attributes-at-level two.
+
+sp {apply*copy-task-state*duplicate-id-for-all-attributes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>
+              ^duplicate-of <ss>)
+   (<tsc> ^problem-space <p>
+          ^default-state-copy yes)
+   (<p> -^dont-copy-anything
+        -^dont-copy <att>
+         ^all-attributes-at-level two
+        -^one-level-attributes <att>)
+   (<ss> ^{ <> duplicate-of <> tried-tied-operator <> problem-space
+            <> impasse <> attribute <> choices <> quiescence
+            <> operator <> superstate
+            <att> } <id>)
+-->
+   (<d> ^<id> <new-id>)}
+
+### Create a copy of the old object on the new link.  First copy
+### augmentations that don't point to objects that have been
+### duplicated.
+
+              warnings --off
+sp {apply*copy-task-state*add-attribute-to-duplicate
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>)
+   (<tsc>  ^problem-space <ps>
+           ^default-state-copy yes)
+   (<ps> -^no-local-negations <nln>
+         -^dont-copy <sub-att>)
+   (<d> ^<id> <new-id>
+       -^<sub-val>)
+   (<id> ^ { <> tried-tied-operator <sub-att> } <sub-val>)
+-->
+   (<new-id> ^<sub-att> <sub-val>)}
+                        warnings --on
+                        warnings --off
+sp {apply*copy-task-state*add-attribute-to-duplicate*nln
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>)
+   (<tsc> ^problem-space.no-local-negations <nln>
+          ^default-state-copy yes)
+   (<d> ^<id> <new-id>)
+   (<id> ^ { <> tried-tied-operator <sub-att> } <sub-val>)
+-->
+   (<new-id> ^<sub-att> <sub-val>)}
+                        warnings --on
+### Next copy augmentations that point to duplicated objects:
+                        warnings --off
+sp {apply*copy-task-state*add-duplicated-attribute-to-duplicate
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>)
+   (<tsc> ^default-state-copy yes)
+   (<d> ^<id> <new-id>
+        ^<sub-val> <new-val>)
+   (<id> ^ { <> tried-tied-operator <sub-att> } <sub-val>)
+-->
+   (<new-id> ^<sub-att> <new-val>)}
+                        warnings --on
+### Added ^two-level-attributes <att>.  Previously, it
+### would copy any attribute that happened to point to the same value as
+### one of the two-level-attributes.
+sp {apply*copy-task-state*add-duplicate-to-state
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.<att> <id>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> ^problem-space.two-level-attributes <att>
+          ^default-state-copy yes)
+-->
+   (<tsc> ^<att> <new-id>)}
+
+
+### moves the new links to the state when ^all-atts two.
+
+sp {copy-task-state*add-duplicates-for-all-attributes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.{ <> tried-tied-operator <att> } <id>
+              ^superstate.superstate <sss>)
+   (<sss> -^world)
+   (<tsc> ^problem-space <p>
+          ^default-state-copy yes)
+   (<p> ^all-attributes-at-level two
+       -^dont-copy-anything
+       -^dont-copy <att>
+       -^one-level-attributes <att>)
+-->
+   (<s> ^<att> <new-id>)}
+                  
+###############################################################
+### Changed as of 10.25.2019 to support ^world convention ####
+
+## Create World attribute.
+
+sp {apply*copy-task-state*world
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.superstate.world)
+-->
+   (<tsc> ^world <w>)}
+
+
+               ### Copy one-level-attributes.
+
+sp {apply*copy-task-state*world*add-one-level-attributes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicate-of.world.<att> <val>)
+   (<tsc> ^problem-space.one-level-attributes <att>
+          ^world <w>
+          ^default-state-copy yes)
+-->
+   (<w> ^<att> <val>)}
+
+## Copy all attributes, when ^all-attributes-at-level one.
+
+sp {apply*copy-task-state*world*add-all-attributes-at-level-one
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicate-of.world.<att> <val>)
+   (<tsc> ^problem-space <p>
+          ^world <w>
+          ^default-state-copy yes
+          ^all-attributes-at-level one)
+   (<p> -^dont-copy-anything
+        -^dont-copy <att>)
+-->
+   (<w> ^<att> <val>)}
+
+### If we copied a one-level-attribute, and it later turned
+### out that its value happened to be something that was pointed to by a
+### two-level-attribute, change its value to be the copied object.
+
+sp {apply*copy-task-state*world*change-one-level-attribute-to-duplicate
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicate-of.world.<att> <id>
+              ^duplicates.<id> <new-id>)
+   (<tsc> ^problem-space.one-level-attributes <att>
+          ^world <w>
+          ^default-state-copy yes)
+-->
+   (<w> ^<att> <id> -
+        ^<att> <new-id>)}
+
+### Fixes, when all-attributess-at-level one.
+
+sp {apply*copy-task-state*world*change-all-attributes-at-level-one-to-duplicate
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.world.<att> <id>)
+   (<tsc> ^problem-space <ps>
+          ^world <w>
+          ^default-state-copy yes
+          ^all-attributes-at-level one)
+   (<ps> -^dont-copy <att>)
+-->
+   (<w> ^<att> <id> -
+        ^<att> <new-id>)}
+
+### Create new ids for two-level-attributes.
+
+sp {apply*copy-task-state*world*duplicate-id-for-attribute
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>
+              ^duplicate-of.world.<att> <id>)
+   (<tsc> ^problem-space.two-level-attributes <att>
+          ^default-state-copy yes)
+-->
+   (<d> ^<id> <new-id>)}
+
+### Unchanged with world
+### evaluate-operator*elaborate*state*duplicate-id-for-all-attributes
+### evaluate-operator*elaborate*add-attribute-to-duplicate
+### evaluate-operator*elaborate*add-attribute-to-duplicate*nln
+### evaluate-operator*elaborate*add-duplicated-attribute-to-duplicate
+
+### Added ^two-level-attributes <att>.  Previously, it
+### would copy any attribute that happened to point to the same value as
+### one of the two-level-attributes.
+sp {apply*copy-task-state*world*add-duplicate-to-state
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.world.<att> <id>)
+   (<tsc> ^problem-space.two-level-attributes <att>
+          ^world <w>
+          ^default-state-copy yes)
+-->
+   (<w> ^<att> <new-id>)}
+
+### moves the new links to the state when ^all-atts two.
+
+sp {apply*copy-task-state*world*add-duplicates-for-all-attributes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <new-id>
+              ^duplicate-of.world.<att> <id>)
+   (<tsc> ^problem-space <p>
+          ^world <w>
+          ^default-state-copy yes)
+   (<p> ^all-attributes-at-level two
+       -^dont-copy-anything
+       -^dont-copy <att>
+       -^one-level-attributes <att>)
+-->
+   (<w> ^<att> <new-id>)}
+
+###################################################################
+## -------------------------------
+## Desired copying:
+## -------------------------------
+
+## Copy attributes to the duplicate desired state.  We
+## do this after the state is installed so that the duplicates table
+## will already have been filled in.  We just copy all attributes over
+## from the original operator, except that attributes that pointed to
+## objects that have been duplicated (on the state) are modified to point
+## to the duplicate objects.
+
+sp {apply*copy-task-state*eval*desired
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>)
+   (<so> ^name evaluate-operator
+         ^evaluation.desired <d>
+         ^default-desired-copy yes)
+-->
+   (<tsc> ^desired <d-copy>)
+   (<d-copy> ^duplicate-of <d>)}
+
+
+## Copy attributes whose values haven't been duplicated.
+
+### SBH/mvp 9-2-94
+### Also, added the condition that the desired be attached to
+### an evaluation superoperator.  This is because if we use the same
+### desired in a lower lookahead context, this production re-firing
+### can cause stupid chunks.
+
+sp {duplicate-desired*apply*copy-task-state*copy-old-value
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^superstate.operator <so>
+              ^duplicates <d>)
+   (<tsc> ^problem-space <p>
+          ^desired <o-copy>)
+   (<so> ^name evaluate-operator
+         ^evaluation.desired <o>)
+   (<o-copy> ^duplicate-of <o>)
+   (<o> ^{ <> duplicate-of <att> } <val>)
+  -(<p> ^dont-copy <att>)
+  -(<d> ^<val>)
+-->
+   (<o-copy> ^<att> <val>)}
+
+## Copy attributes whose values have been duplicated.
+
+sp {duplicate-desired*apply*copy-task-state*replace-old-value
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates.<id> <copy-id>)
+   (<tsc> ^problem-space <p>
+          ^desired <o-copy>)
+   (<o-copy> ^duplicate-of <o>)
+   (<o> ^ { <> duplicate-of <att> } <id>)
+   (<p> -^dont-copy <att>)
+-->
+   (<o-copy> ^<att> <copy-id>)}
+
+
+###      7.3.2.3 Operator copying
+###
+### Copy attributes to the duplicate operator.  We
+### do this after the state is installed so that the duplicates table
+### will already have been filled in.  We just copy all attributes over
+### from the original operator, except that attributes that pointed to
+### objects that have been duplicated (on the state) are modified to point
+### to the duplicate objects.
+
+sp {apply*copy-task-state*default-operator-copy-is-yes
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^problem-space <ps>)
+   (<ps> -^default-operator-copy no)
+-->
+   (<tsc> ^default-operator-copy yes)}
+
+
+sp {apply*copy-task-state*copy-default-operator-copy-from-problem-space
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^problem-space.default-operator-copy <yes-or-no>)
+-->
+   (<tsc> ^default-operator-copy <yes-or-no>)}
+
+### Set up identifier mapping table for operator
+
+sp {apply*copy-task-state*create-duplicates-table-for-operator-only
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>)
+   (<tsc> ^default-operator-copy yes
+         -^default-state-copy yes)
+-->
+   (<s> ^duplicates <d>)}
+
+### Copy attributes whose values haven't been duplicated.
+###
+
+sp {apply*copy-task-state*add-attribute-to-duplicate-operator
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>
+              ^look-ahead-operator <o-copy>)
+   (<tsc> ^problem-space <p>)
+   (<o-copy> ^duplicate-of <o>)
+   (<o> ^ { <> duplicate-of <att> } <val>)
+   (<p> -^dont-copy <att>
+        -^no-local-negations <nln>)
+   (<d> - ^<val>)
+-->
+   (<o-copy> ^<att> <val>)}
+
+### Copy attributes whose values have been duplicated.
+
+sp {apply*copy-task-state*add-duplicated-attribute-to-duplicate-operator
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^duplicates <d>
+              ^look-ahead-operator <o-copy>)
+   (<tsc> ^problem-space <p>)
+   (<o-copy> ^duplicate-of <o>)
+   (<o> ^ { <> duplicate-of <att> } <id>)
+   (<p> -^dont-copy <att>
+        -^no-local-negations <nln>)
+   (<d> ^<id> <copy-id>)
+-->
+   (<o-copy> ^<att> <copy-id>)}
+
+sp {apply*copy-task-state*add-attribute-to-duplicate-operator*nln
+   :default
+   (state <s> ^operator.name copy-task-state
+              ^task-state-copy <tsc>
+              ^look-ahead-operator <o-copy>)
+   (<tsc> ^problem-space <p>)
+   (<o-copy> ^duplicate-of <o>)
+   (<o> ^ { <> duplicate-of <att> } <val>)
+   (<p> ^no-local-negations <nln>)
+-->
+   (<o-copy> ^<att> <val>)}

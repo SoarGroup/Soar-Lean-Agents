@@ -1,0 +1,12 @@
+rl --set learning on
+sp {p
+   (state <s> ^superstate nil)
+-->
+   (<s> ^operator <o1> + ^operator <o2> + ^thing <t1> ^thing <t2>)
+   (<o1> ^name a) (<o2> ^name b) (<t1> ^k 1) (<t2> ^k 2)}
+sp {tmpl
+   :template
+   (state <s> ^operator <o> + ^operator { <p> <> <o> } + ^thing <t> ^thing { <u> <> <t> })
+   (<o> ^name a) (<t> ^k 1)
+-->
+   (<s> ^operator <o> = 0.5)}

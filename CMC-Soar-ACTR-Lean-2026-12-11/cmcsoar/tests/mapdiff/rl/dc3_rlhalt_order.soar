@@ -1,0 +1,8 @@
+# Lean St.rlHalt (Soar run_soar.cpp halt loop, rl_perform_update)
+rl --set learning on
+rl --set decay-mode exp
+sp {rl*x (state <s> ^operator <o> +) (<o> ^name x) --> (<s> ^operator <o> = 0)}
+sp {propx (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name x)}
+sp {propx2 (state <s> ^superstate <ss>) (<ss> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name x)}
+sp {rew (state <s> ^reward-link <r>) --> (<r> ^reward.value 1)}
+sp {hlt (state <s> ^superstate <ss> ^operator.name x) (<ss> ^superstate nil) --> (halt)}

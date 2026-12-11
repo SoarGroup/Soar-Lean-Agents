@@ -1,0 +1,5 @@
+# a number then a dot before a test that is not a symbol is a path step (`^2.<< 2 >>.h`)
+sp {propose*init (state <s> ^superstate nil -^a) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^a <a>) (<a> ^2 <b>) (<b> ^2 <c>) (<c> ^h yes)}
+sp {path (state <s> ^a <a>) (<a> ^2.<< 2 3 >>.h <v>) --> (<s> ^found <v>)}
+sp {cmdarg (state <s> ^found yes) --> (write (cmd print <s> -d 1))}

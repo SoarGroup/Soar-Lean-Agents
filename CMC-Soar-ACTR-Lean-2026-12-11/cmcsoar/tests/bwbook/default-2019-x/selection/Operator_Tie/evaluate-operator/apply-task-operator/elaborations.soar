@@ -1,0 +1,27 @@
+sp {apply-task-operator*elaborate*substate
+   (state <s> ^name apply-task-operator
+              ^superstate.operator <so>)
+   (<so> ^name apply-task-operator
+         ^world <w>)
+-->
+   (<s> ^world <w>)
+}
+
+sp {apply-task-operator*reject-all-others
+   :default
+   (state <s> ^name apply-task-operator
+              ^superstate <ss>
+              ^operator { <> <o> <o1> } +)
+   (<ss> ^look-ahead-operator <o>
+         ^untried-tied-operator <o>)
+-->
+   (<s> ^operator <o1> -)}
+
+sp {apply-task-operator*propose-look-ahead
+   :default
+   (state <s> ^name apply-task-operator
+              ^superstate <ss>)
+   (<ss> ^look-ahead-operator <o>
+         ^untried-tied-operator <o>)
+-->
+   (<s> ^operator <o> + >)}

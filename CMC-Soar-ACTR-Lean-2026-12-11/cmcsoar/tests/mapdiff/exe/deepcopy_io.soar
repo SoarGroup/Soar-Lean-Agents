@@ -1,0 +1,3 @@
+# St.deepCopyFull; Soar recursive_deep_copy_helper (input wmes)
+sp {p (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name c)}
+sp {a (state <s> ^operator.name c ^io <io>) --> (<s> ^copy (deep-copy <io>) ^done t)}

@@ -1,0 +1,15 @@
+# smem --query with the naive base-level policy recomputes the candidates' activations
+smem --set activation-mode base-level
+smem --set base-update-policy naive
+smem --enable
+smem --add {
+  (<a> ^name alpha ^val 1)
+  (<b> ^name beta ^val 2)
+  (<c> ^name gamma ^val 3)
+}
+sp {propose*q (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name q)}
+sp {apply*q (state <s> ^operator.name q ^smem.command <c>) --> (<c> ^query <q>) (<q> ^name alpha) (<s> ^done 1)}
+sp {propose*q2 (state <s> ^done 1) --> (<s> ^operator <o> +) (<o> ^name q2)}
+sp {apply*q2 (state <s> ^operator.name q2 ^smem.command <c>) (<c> ^query <q>) --> (<c> ^query <q> -) (<c> ^query <q2>) (<q2> ^name beta) (<s> ^done 1 - ^done 2)}
+smem --query {(<x> ^name <n> -^val 9)}
+smem --query {(<x> ^val 2)} 3

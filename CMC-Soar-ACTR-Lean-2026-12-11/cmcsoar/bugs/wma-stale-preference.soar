@@ -1,0 +1,10 @@
+# Soar 9.6.5 reads a freed preference in working-memory activation (report Section 12).
+# elab*use is re-supported each cycle by a new instantiation after the count it tested was
+# rejected; Soar gives the new count one reference more than the source intends (compare
+# wma --history of ^count after 3 decisions with soar-lean --wma-debug).
+wma --set activation on
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0)}
+sp {propose*inc (state <s> ^count {<c> < 5}) --> (<s> ^operator <o> + =) (<o> ^name inc)}
+sp {apply*inc (state <s> ^operator.name inc ^count <c>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {elab*use (state <s> ^count {<c> > 0}) --> (<s> ^big yes)}

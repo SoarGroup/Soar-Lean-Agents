@@ -1,0 +1,12 @@
+rl --set decay-mode log
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0)}
+sp {propose*left (state <s> ^count < 30) --> (<s> ^operator <o> + =) (<o> ^name left)}
+sp {propose*right (state <s> ^count < 30) --> (<s> ^operator <o> + =) (<o> ^name right)}
+sp {rl*left (state <s> ^operator <o> +) (<o> ^name left) --> (<s> ^operator <o> = 0.5)}
+sp {rl*right (state <s> ^operator <o> +) (<o> ^name right) --> (<s> ^operator <o> = 0)}
+sp {apply*count (state <s> ^operator <o> ^count <c>) (<o> ^name << left right >>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {apply*last (state <s> ^operator <o>) (<o> ^name { << left right >> <n> }) --> (<s> ^last <n>)}
+sp {apply*forget (state <s> ^operator <o> ^last <l>) (<o> ^name <> <l>) --> (<s> ^last <l> -)}
+sp {reward*left (state <s> ^reward-link <r> ^last left) --> (<r> ^reward.value 1)}
+sp {reward*right (state <s> ^reward-link <r> ^last right) --> (<r> ^reward.value -0.5)}

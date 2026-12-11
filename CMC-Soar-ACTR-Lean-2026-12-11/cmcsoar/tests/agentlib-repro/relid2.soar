@@ -1,0 +1,13 @@
+# As relid, with the compared elements made by an operator application in the substate
+# (o-supported local elements) from the superstate operator and the top state.
+chunk always
+sp {propose*init (state <s> ^superstate nil -^zero) --> (<s> ^operator <op> +) (<op> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^zero <z> ^one <o> ^top-state <s>) (<z> ^digit 0 ^next-value 1) (<o> ^digit 1)}
+sp {elab*ts (state <s> ^superstate.top-state <t>) --> (<s> ^top-state <t>)}
+sp {propose*go (state <s> ^superstate nil ^one <o> -^done) --> (<s> ^operator <op> +) (<op> ^name go ^digit2 <o>)}
+sp {sub*propose*start (state <s> ^superstate.operator.name go -^counter) --> (<s> ^operator <op> + =) (<op> ^name start)}
+sp {sub*apply*start (state <s> ^operator.name start ^top-state.zero <z> ^superstate.operator <o>) (<o> ^digit2 <d2>) --> (<s> ^counter <z> ^subtrahend <d2>)}
+sp {sub*propose*count (state <s> ^counter <c> ^subtrahend <> <c>) --> (<s> ^operator <op> + =) (<op> ^name count)}
+sp {sub*apply*count (state <s> ^operator.name count ^counter <c> ^top-state.one <one>) (<c> ^next-value 1) --> (<s> ^counter <c> - <one>)}
+sp {sub*propose*done (state <s> ^counter <c> ^subtrahend <c>) --> (<s> ^operator <op> + =) (<op> ^name done)}
+sp {sub*apply*done (state <s> ^operator.name done ^superstate <ss> ^subtrahend <b>) --> (<ss> ^done <b>)}

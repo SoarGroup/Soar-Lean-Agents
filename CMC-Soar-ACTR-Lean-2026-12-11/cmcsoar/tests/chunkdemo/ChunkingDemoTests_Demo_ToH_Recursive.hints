@@ -1,0 +1,14 @@
+1 name=initialize-toh-recursive
+2 disk={larger=1,larger=10,larger=2,larger=3,larger=4,larger=5,larger=6,larger=7,larger=8,larger=9,name=11,size=11},name=move-disk,to={name=C},type=put-on-peg
+4 disk={larger=1,larger=2,larger=3,larger=4,larger=5,larger=6,larger=7,larger=8,larger=9,name=10,size=10},name=move-disk,to={name=B},type=clear-disk
+6 disk={larger=1,larger=2,larger=3,larger=4,larger=5,larger=6,larger=7,larger=8,name=9,size=9},name=move-disk,to={name=C},type=clear-disk
+8 disk={larger=1,larger=2,larger=3,larger=4,larger=5,larger=6,larger=7,name=8,size=8},name=move-disk,to={name=B},type=clear-disk
+10 disk={larger=1,larger=2,larger=3,larger=4,larger=5,larger=6,name=7,size=7},name=move-disk,to={name=C},type=clear-disk
+12 disk={larger=1,larger=2,larger=3,larger=4,larger=5,name=6,size=6},name=move-disk,to={name=B},type=clear-disk
+14 disk={larger=1,larger=2,larger=3,larger=4,name=5,size=5},name=move-disk,to={name=C},type=clear-disk
+16 disk={larger=1,larger=2,larger=3,name=4,size=4},name=move-disk,to={name=B},type=clear-disk
+18 disk={larger=1,larger=2,name=3,size=3},name=move-disk,to={name=C},type=clear-disk
+20 disk={larger=1,name=2,size=2},name=move-disk,to={name=B},type=clear-disk
+22 disk={name=1,size=1},name=move-disk,to={name=C},type=clear-disk
+23 disk={name=1,size=1},name=move-disk,to={name=B},type=clear-smaller
+24 disk={larger=1,name=2,size=2},name=move-disk,to={name=C},type=clear-smaller

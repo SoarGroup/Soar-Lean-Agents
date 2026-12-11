@@ -1,0 +1,15 @@
+# smem --remove: values, whole attributes, whole LTIs (named by alias, since smem --add numbers
+# LTIs in an order that varies between runs of Soar 9.6.5); queries then see the remaining store
+smem --enable
+smem --add {
+  (@alpha ^name alpha ^val 1 2 3 ^other x ^link @beta)
+  (@beta ^name beta ^val 2)
+  (@gamma ^name gamma ^val 3 ^other y)
+}
+smem --remove {(@alpha ^val 2 ^name)}
+smem --remove {(@gamma ^other)}
+smem --remove {(@beta)}
+sp {propose*q (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name q)}
+sp {apply*q (state <s> ^operator.name q ^smem.command <c>) --> (<c> ^query <q>) (<q> ^val 3) (<s> ^done 1)}
+sp {propose*q2 (state <s> ^done 1 ^smem.result.retrieved <r>) --> (<s> ^operator <o> +) (<o> ^name q2)}
+sp {apply*q2 (state <s> ^operator.name q2 ^smem.command <c> ^smem.result.retrieved <r>) (<c> ^query <q>) --> (<c> ^query <q> -) (<c> ^query <q2>) (<q2> ^other <any>) (<s> ^done 1 - ^done 2 ^first <r>)}

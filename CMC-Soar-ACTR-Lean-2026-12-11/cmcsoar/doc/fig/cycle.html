@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root { --navy:#1F3864; --line:#8C9BB5; --bg:#FFFFFF; --panel:#F3F6FB; --text:#1E1E1E;
+          --rl:#B5520F; --sm:#2E7D32; --ep:#6A1B9A; --ck:#B3261E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); font-family:Carlito, Calibri, 'Liberation Sans', sans-serif;
+         color:var(--text); font-size:23px; line-height:1.22; }
+  #fig { position:relative; width:1300px; padding:18px 18px 18px 74px; }
+  .cols { display:flex; gap:64px; align-items:flex-start; }
+  .left { width:640px; display:flex; flex-direction:column; gap:30px; }
+  .right { width:504px; display:flex; flex-direction:column; gap:22px; }
+  .phase { border:2px solid var(--navy); border-radius:8px; background:var(--bg); }
+  .phase h3 { margin:0; background:var(--navy); color:#fff; font-size:25px; padding:6px 12px; border-radius:5px 5px 0 0; }
+  .phase h3 span { font-weight:normal; font-size:21px; opacity:.9; }
+  .body { padding:8px 12px 10px 12px; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:3px 0; }
+  .sub { font-style:italic; color:#3A4A66; margin:2px 0 4px; }
+  .tag { display:inline-block; font-size:17px; font-weight:bold; color:#fff; border-radius:4px; padding:0 5px; margin-right:4px; vertical-align:2px; }
+  .rl { background:var(--rl); } .sm { background:var(--sm); } .ep { background:var(--ep); } .ck { background:var(--ck); }
+  .elab { border:2px solid var(--navy); border-radius:8px; background:var(--panel); }
+  .elab h3 { margin:0; background:var(--navy); color:#fff; font-size:25px; padding:6px 12px; border-radius:5px 5px 0 0; }
+  ol { margin:0; padding-left:28px; }
+  ol li { margin:5px 0; }
+  .note { border:2px dashed var(--line); border-radius:8px; padding:8px 12px; background:#fff; }
+  .note b { color:var(--navy); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:20px; align-items:center; }
+  svg#wires { position:absolute; left:0; top:0; pointer-events:none; overflow:visible; }
+  .looplabel { position:absolute; transform:rotate(-90deg); transform-origin:left top; font-size:21px; color:var(--navy); font-style:italic; white-space:nowrap; }
+</style></head>
+<body>
+<div id="fig">
+<div class="cols">
+ <div class="left">
+  <div class="phase" id="p1"><h3>1 Input</h3><div class="body"><ul>
+   <li>Decision count increases by one.</li>
+   <li>The input link's elements are replaced by the environment's, which may depend on the output link.</li>
+   <li>Unlinked elements are removed.</li></ul></div></div>
+
+  <div class="phase" id="p2"><h3>2 Proposal <span>— i&#8209;supported elaboration cycles to quiescence</span></h3><div class="body">
+   <div class="sub">Repeats the elaboration cycle (right) on i&#8209;supported activity only, at most max&#8209;elaborations (100) times:</div><ul>
+   <li>Consistency check before a cycle at a higher state than the last, and at minor quiescence: a state whose operator or impasse no longer fits its changed preferences loses it and its substates, and the phase ends.</li>
+   <li>After each cycle: <span class="tag sm">SMem</span>store commands are processed.</li>
+   <li>If a rule halted: the run stops after that cycle.</li></ul></div></div>
+
+  <div class="phase" id="p3"><h3>3 Decision <span>— from the highest state whose preferences changed</span></h3><div class="body"><ul>
+   <li>The first decidable state (no operator, changed preferences) is decided by its operator preferences (eight steps); if there is none, the bottom state has a no&#8209;change impasse.</li>
+   <li><b>New winner:</b> <span class="tag rl">RL</span>Sarsa update of the previous operator's RL rules; the substates below are removed; the operator is selected; <span class="tag ck">Chunk</span>its selection knowledge and winning preference are recorded.</li>
+   <li><b>Impasse</b> (tie, conflict, constraint failure, operator or state no&#8209;change): a substate is created with ^impasse, ^choices, ^item and the smem, epmem and reward links, replacing any substates below. If the same impasse persists, its items are updated and the next state down is examined.</li>
+   <li><span class="tag ep">EpMem</span>if phase = selection: episode recorded and commands processed.</li></ul></div></div>
+
+  <div class="phase" id="p4"><h3>4 Application <span>— elaboration cycles to quiescence</span></h3><div class="body">
+   <div class="sub">Repeats the elaboration cycle (right), at most max&#8209;elaborations times:</div><ul>
+   <li>At the highest state with activity: IE if it has i&#8209;supported activity, otherwise PE (the o&#8209;supported instantiations that apply operators). A state interrupted by activity above resumes its kind of firing.</li>
+   <li>Consistency checks as in proposal; a failed check ends the phase.</li>
+   <li>After each cycle: <span class="tag sm">SMem</span>store commands; halt as in proposal.</li></ul></div></div>
+
+  <div class="phase" id="p5"><h3>5 Output</h3><div class="body"><ul>
+   <li>The output link's contents become available to the environment.</li>
+   <li><span class="tag sm">SMem</span>commands of every state, bottom state first: store, retrieve, query; status and result elements are added.</li>
+   <li><span class="tag ep">EpMem</span>if phase = output (default): episode recorded when triggered (dc or output), then commands of every state, bottom first: retrieve, next, previous, cue&#8209;based query.</li>
+   <li>Memory systems add their results as preferences of an architectural instantiation; a working&#8209;memory phase follows each pass.</li></ul></div></div>
+ </div>
+
+ <div class="right">
+  <div class="elab" id="ec"><h3>One elaboration cycle</h3><div class="body"><ol>
+   <li>All rules, including learned rules, are matched; a match is new if the elements it matched (by timetag) have no instantiation.</li>
+   <li>The highest state with pending activity is chosen (level H) and the kind of firing (IE or PE).</li>
+   <li><b>Inner loop</b>, at H and then each lower state with activity: the pending instantiations of that kind fire. Below H, one that changes a state at or above a level already changed this cycle waits. <span class="tag rl">RL</span>RL rules' numeric&#8209;indifferent preferences carry their learned values.</li>
+   <li><span class="tag ck">Chunk</span>If learning: an explanation record for each firing in a substate.</li>
+   <li><b>Results</b> (preferences for a higher state), formed as each instantiation is made: <span class="tag ck">Chunk</span>a learned rule, or a justification, adds its own preferences for them; a duplicate rule's results are dropped.</li>
+   <li>At the end of each pass of the inner loop, its preferences go into preference memory: o&#8209;supported rejects first remove the preferences they reject. Working memory does not change until step 8.</li>
+   <li>Retractions at H only: i&#8209;supported preferences of instantiations that no longer match are removed.</li>
+   <li><b>Working&#8209;memory phase:</b> elements are made from preference memory; an operator whose acceptable preference is gone is removed with its substates; new o&#8209;supported elements in substates enter goal dependency sets; identifiers take the level of the highest state that links them; unlinked elements and substates whose dependencies changed are removed.</li></ol></div></div>
+
+  <div class="note" id="n1"><b>Whenever a substate is removed</b> (decision, consistency check, operator removal, dependency check): <span class="tag rl">RL</span>its rewards are collected and the expected current reward of its last RL operator is updated; everything made in it is removed.</div>
+  <div class="note" id="n2"><b>On halt</b>, after the cycle: <span class="tag rl">RL</span>a final update of both reward terms for every state; the run stops.</div>
+  <div class="note"><b>max&#8209;elaborations</b> reached in proposal or application: the phase ends.</div>
+  <div class="legend"><span class="tag rl">RL</span>reinforcement learning <span class="tag sm">SMem</span>semantic memory <span class="tag ep">EpMem</span>episodic memory <span class="tag ck">Chunk</span>chunking</div>
+ </div>
+</div>
+<div class="looplabel" id="loopl">next decision cycle</div>
+<svg id="wires"></svg>
+</div>
+<script>
+const fig = document.getElementById('fig'), svg = document.getElementById('wires');
+const R = id => { const r = document.getElementById(id).getBoundingClientRect(), f = fig.getBoundingClientRect();
+  return { l: r.left - f.left, r: r.right - f.left, t: r.top - f.top, b: r.bottom - f.top, cx: (r.left + r.right) / 2 - f.left, cy: (r.top + r.bottom) / 2 - f.top }; };
+svg.setAttribute('width', fig.offsetWidth); svg.setAttribute('height', fig.offsetHeight);
+const NS = 'http://www.w3.org/2000/svg';
+const defs = document.createElementNS(NS, 'defs');
+defs.innerHTML = '<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3864"/></marker>';
+svg.appendChild(defs);
+const path = (d, dash, noarrow) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', '#1F3864'); p.setAttribute('stroke-width', '3'); if (!noarrow) p.setAttribute('marker-end', 'url(#a)');
+  if (dash) p.setAttribute('stroke-dasharray', '8 6'); svg.appendChild(p); };
+// phase to phase
+for (const [a, b] of [['p1','p2'],['p2','p3'],['p3','p4'],['p4','p5']]) { const A = R(a), B = R(b); path(`M${A.cx},${A.b} L${A.cx},${B.t - 2}`); }
+// loop back: output -> input along the left
+const P1 = R('p1'), P5 = R('p5'); const x = P1.l - 36;
+path(`M${P5.l},${P5.cy} L${x},${P5.cy} L${x},${P1.cy} L${P1.l - 2},${P1.cy}`);
+const ll = document.getElementById('loopl'); ll.style.left = (x - 30) + 'px'; ll.style.top = ((P1.cy + P5.cy) / 2 + 90) + 'px';
+// proposal and application use the elaboration cycle
+const EC = R('ec'), P2 = R('p2'), P4 = R('p4'); const xm = (P2.r + EC.l) / 2;
+path(`M${P2.r},${P2.cy} L${xm},${P2.cy} L${xm},${EC.t + 60} L${EC.l - 2},${EC.t + 60}`, true);
+path(`M${P4.r},${P4.cy} L${xm},${P4.cy} L${xm},${P2.cy}`, true, true);
+</script>
+</body></html>

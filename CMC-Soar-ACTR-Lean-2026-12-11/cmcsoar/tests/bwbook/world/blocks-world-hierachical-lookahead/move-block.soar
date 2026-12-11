@@ -1,0 +1,136 @@
+###
+### MOVE-BLOCK
+###
+
+# Propose moving a clear block ontop a clear object
+ 
+sp {propose*move-block
+   (state <s> ^name blocks-world
+              ^world <w>)
+   (<w> ^moveable <blockA>
+        ^clear { <> <blockA> <object> })
+  -{(<w> ^ontop <ontop>)      # needed to avoid moving a block onto the table that is already there
+                (<ontop> ^top-block <blockA>
+                         ^bottom-block <object>)}
+                                      -{(<w> ^gripper.holding <> <blockA> <> nothing)}
+                                                             -{(<w> ^ontop <ontop2>)      # needed to avoid moving a block onto the table that is already there
+                                                                           (<ontop2> ^top-block <blockA>
+                                                                                     ^last-bottom-block <object>)}
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name move-block
+        ^preconditions-test-exists true
+        ^preconditions true 
+        ^applied-test-exists true
+        ^moving-block <blockA>
+        ^destination <object>)}
+
+#### If implemented in a substate
+
+sp {elaborate*move-block*applied-test-exists
+   (state <s> ^operator <op> +
+              ^parameters.move-block-implementation substate)
+   (<op> ^name move-block)
+-->
+   (<op> ^applied-test-exists true)       # Added   11/6/2019
+}
+
+sp {apply*move-block*applied
+   (state <s> ^operator <op>
+              ^world.ontop <ontop>)
+   (<ontop> ^top-block <mblock>
+            ^bottom-block <dblock>)
+   (<op> ^name move-block
+         ^moving-block <mblock>
+         ^destination <dblock>)
+-->
+   (<op> ^applied true)
+}
+
+## Move these to evaluate-task-state
+############ In look ahead and have a model in rules, use it
+
+sp {blocks-world*apply*operator*move-block*change-ontop*evaluation*add
+   (state <s> ^operator <o>
+              ^parameters.move-block-implementation rules
+              ^parent-evaluation <pe>
+              ^world.ontop <ontop>)
+   (<ontop> ^top-block <mblock>)
+   (<o> ^moving-block <mblock>
+        ^destination <tblock>)
+-->
+   (<ontop> ^bottom-block <tblock>)}
+
+sp {blocks-world*apply*operator*move-block*change-ontop*evaluation*remove
+   (state <s> ^operator <o>
+              ^parameters.move-block-implementation rules
+              ^parent-evaluation <pe>
+              ^world.ontop <ontop>)
+   (<ontop> ^top-block <mblock>
+            ^bottom-block { <> <tblock> <object> })
+   (<o> ^moving-block <mblock>
+        ^destination <tblock>)
+-->
+   (<ontop> ^bottom-block <object> -)}
+
+
+###### Counting moves in look-ahead (parent-evaluate <pe>)
+######  If move-block model is implemented in rules - no substate - can do it in parallel when preconditions true
+
+sp {apply*init-task-state*move-count
+   (state <s> ^operator.name init-task-state)
+-->
+   (<s> ^move-count 0)
+}
+sp {blocks-world*apply*operator*count-moves*rules-implementation
+   (state <s>^operator <o>
+             ^parent-evaluation <pe>
+             ^parameters.move-block-implementation rules
+             ^move-count <mc>)
+   (<o> ^name move-block
+        ^preconditions true)
+-->
+   (<s> ^move-count <mc> -
+                    (+ <mc> 1))
+}
+
+###### Counting moves in look-ahead (parent-evaluate <pe>)
+######  If move-block model implement in substate - record current count.
+
+sp {blocks-world*apply*operator*count-moves*substate-implementation
+   (state <s>^operator <o>
+             ^parent-evaluation <pe>
+             ^parameters.move-block-implementation substate
+             ^move-count <mc>
+            -^current-move-count <mc>)
+   (<o> ^name move-block
+        ^preconditions true)
+-->
+   (<s> ^current-move-count <mc>)
+}
+
+####################
+###### Remember moved block in look-ahead so can avoid moving same block twice
+######  If move-block model implement in rules - no substate - can do it in parallel when preconditions true
+sp {blocks-world*apply*operator*remember*moved-block
+   (state <s> ^operator <o>
+              ^world <w>)
+   (<s> -^last-moved-block <mblock>
+         ^parameters.move-block-implementation rules)
+   (<o> ^name move-block
+        ^preconditions true
+        ^moving-block <mblock>)
+-->
+   (<s> ^last-moved-block <mblock>)
+}
+
+sp {blocks-world*apply*operator*forget*moved-block
+   (state <s> ^operator <o>
+              ^world <w>)
+   (<s> ^last-moved-block <xblock>
+         ^parameters.move-block-implementation rules)
+   (<o> ^name move-block
+        ^preconditions true
+        ^moving-block { <mblock> <> <xblock> })
+-->
+   (<s> ^last-moved-block <xblock> -)}

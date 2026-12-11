@@ -1,0 +1,58 @@
+sp {move-block*elaborate*operator-subgoal
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^superstate <ss>)
+   (<ss> ^operator.name move-block
+         ^world <w>)
+-->
+   (<s> ^type operator-subgoal
+        ^name blocks-world
+        ^world <w>
+        ^desired <d>)}
+
+#sp {move-block*elaborate*copy*superstate
+#   (state <s> ^type operator-subgoal
+#              ^superstate <ss>)
+#   (<ss> ^{ << ontop clear problem-space last-moved-block move-count >> <att> } <value>)
+#-->
+#   (<s> ^<att> <value>)}
+
+# Creates clear as a desired for the destination
+sp {move-block*elaborate*operator-subgoal*clear*destination
+   (state <s> ^name blocks-world
+              ^type operator-subgoal
+              ^desired <ds>
+              ^superstate.operator.destination <mb>)
+-->
+   (<ds> ^clear <mb>)}
+
+# Creates clear as a desired for the moving block
+sp {move-block*elaborate*operator-subgoal*clear*moving-block
+   (state <s> ^name blocks-world
+              ^type operator-subgoal
+              ^desired <ds>
+              ^superstate.operator.moving-block <mb>)
+-->
+   (<ds> ^clear <mb>)}
+
+sp {blocks-world*clear*achieved
+   (state <s> ^name blocks-world
+              ^world.clear.name <x>
+              ^desired.clear <c>)
+   (<c> ^name <x>)
+-->
+   (<s> ^achieved <c>)
+   (write (crlf) |Clear | <x> | achieved.|)
+}
+
+sp {blocks-world*opsub*desired-achieved
+   (state <s> ^name blocks-world
+              ^desired <ds>)
+   (<ds> ^clear <c1>
+                { > <c1> <c2> })
+   (<s> ^achieved <c1>
+        ^achieved <c2>)
+-->
+   (<s> ^success <ds>)
+   (write (crlf) |Achieved desired state | <ds>)
+}

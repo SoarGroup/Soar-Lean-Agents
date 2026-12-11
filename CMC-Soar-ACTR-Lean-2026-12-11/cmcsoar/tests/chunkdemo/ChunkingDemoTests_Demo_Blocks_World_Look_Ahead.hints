@@ -1,0 +1,14 @@
+1 name=initialize-blocks-world
+3 name=evaluate-operator,superoperator={destination=C,moving-block=B,name=move-block}
+5 destination={name=C,type=block},duplicate-of={destination=C,moving-block=B,name=move-block},moving-block={name=B,type=block},name=move-block
+8 name=evaluate-operator,superoperator={destination=B,moving-block=C,name=move-block}
+10 destination={name=B,type=block},duplicate-of={destination=B,moving-block=C,name=move-block},moving-block={name=C,type=block},name=move-block
+11 destination={name=C,type=block},moving-block={name=A,type=block},name=move-block
+14 destination={name=table,type=table},moving-block={name=C,type=block},name=move-block
+16 name=evaluate-operator,superoperator={destination=C,moving-block=B,name=move-block}
+18 destination={name=C,type=block},duplicate-of={destination=C,moving-block=B,name=move-block},moving-block={name=B,type=block},name=move-block
+19 destination={name=B,type=block},moving-block={name=A,type=block},name=move-block
+20 destination={name=C,type=block},moving-block={name=B,type=block},name=move-block
+22 name=evaluate-operator,superoperator={destination=B,moving-block=A,name=move-block}
+24 destination={name=B,type=block},duplicate-of={destination=B,moving-block=A,name=move-block},moving-block={name=A,type=block},name=move-block
+25 destination={name=B,type=block},moving-block={name=A,type=block},name=move-block

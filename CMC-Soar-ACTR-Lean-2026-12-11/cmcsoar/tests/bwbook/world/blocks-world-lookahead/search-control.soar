@@ -1,0 +1,9 @@
+sp {blocks-world*select-operator*reject*move-block*twice
+   (state <s> ^name blocks-world
+              ^superstate.operator.name evaluate-operator ## Do this only during look-ahead
+              ^operator <o> +
+              ^world.last-moved-block <mb>)
+   (<o> ^moving-block <mb>)
+-->
+  # (write (crlf) |Reject moving | <mb> | because we just moved it and we are in an evaluation so can't be optimal.|)
+   (<s> ^operator <o> -)}

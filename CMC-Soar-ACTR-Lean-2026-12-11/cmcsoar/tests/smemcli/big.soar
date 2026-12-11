@@ -1,0 +1,21 @@
+# LTIs with 100 or more augmentations (thresh): their augmentations are at the highest activation and a
+# query orders them by their own activation, merged with the other candidates
+smem --enable
+smem --add {
+  (@big ^name big ^kind x ^n 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119)
+  (@big2 ^name big2 ^kind x ^n 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119)
+  (@small ^name small ^kind x ^n 1)
+  (@small2 ^name small2 ^kind x)
+}
+sp {propose (state <s> ^superstate nil -^step) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*step (state <s> ^step {<n> < 6}) --> (<s> ^operator <o> +) (<o> ^name step ^n <n>)}
+sp {apply*step (state <s> ^operator <o> ^step <n>) (<o> ^name step) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {clear (state <s> ^operator.name step ^smem.command <c>) (<c> ^<a> <v>) --> (<c> ^<a> <v> -)}
+sp {query0 (state <s> ^operator.n 0 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^name big2)}
+sp {query1 (state <s> ^operator.n 1 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^kind x ^n 1)}
+sp {query2 (state <s> ^operator.n 2 ^smem.command <c>) (<s> ^last <l>) --> (<c> ^query <q> ^prohibit <l>) (<q> ^kind x)}
+sp {query3 (state <s> ^operator.n 3 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^name big)}
+sp {query4 (state <s> ^operator.n 4 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^kind x)}
+sp {query5 (state <s> ^operator.n 5 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^kind x ^n <any>)}
+sp {keep (state <s> ^operator.name step ^smem.result.retrieved <r>) (<r> ^name <nm>) --> (<s> ^last <r> ^got <nm>)}

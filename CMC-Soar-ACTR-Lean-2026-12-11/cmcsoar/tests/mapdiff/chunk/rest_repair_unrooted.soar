@@ -1,0 +1,46 @@
+# Learned.repair; Soar reorder_and_validate_chunk, collect_root_variables (add_ungrounded false)
+chunk always
+
+sp {propose
+   (state <s> ^superstate nil -^res2)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name go)
+}
+
+sp {sub-make
+   (state <s> ^superstate <ss>)
+-->
+   (<s> ^tmp <n>)
+   (<n> ^v 1)
+}
+
+sp {sub-res1
+   (state <s> ^superstate <ss> ^tmp <n>)
+-->
+   (<ss> ^ra <m>)
+   (<m> ^rb <n>)
+}
+
+sp {sub-step1
+   (state <s> ^superstate <ss> ^tmp <n>)
+-->
+   (<s> ^step1 t)
+}
+sp {sub-step2
+   (state <s> ^step1 t)
+-->
+   (<s> ^step2 t)
+}
+sp {sub-step3
+   (state <s> ^step2 t)
+-->
+   (<s> ^step3 t)
+}
+
+sp {sub-res4
+   (state <s> ^tmp <n> ^step3 t)
+   (<n> ^v 1)
+-->
+   (<n> ^res2 yes)
+}

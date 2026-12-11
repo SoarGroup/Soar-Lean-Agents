@@ -1,0 +1,51 @@
+##########################################
+## Very General Proposal
+sp {pick-up*propose*close-gripper*RL
+   (state <s> ^state-type gripper-operators
+              ^top-state.gripper <g>)
+   (<g> ^open yes
+        ^position down)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name close-gripper)
+}
+
+#######################
+## RL control rules
+#
+gp {pick-up*select*close-gripper*RL*holding*nothing
+   (state <s> ^name pick-up
+              ^desired.moving-block.name [ A B C ]
+              ^operator <op1> +
+              ^top-state.gripper <g>)
+   (<g> ^position down
+        ^above.name [ A B C table ])
+   (<op1> ^name close-gripper)
+-->
+   (<s> ^operator <op1> = 0)
+}
+
+##########################################
+## Standard proposal and control knowledge
+#sp {pick-up*propose*close-gripper
+#   (state <s> ^name pick-up
+#              ^desired.moving-block.name <mblock>
+#              ^top-state.gripper <g>)
+#   (<g> ^holding nothing
+#        ^above.name <mblock>
+#        ^open yes
+#        ^position down)
+#-->
+#   (<s> ^operator <op> + =)
+#   (<op> ^name close-gripper)
+#}
+
+##################
+### For external operator implementations
+#
+sp {apply*close-gripper*pass*top-state
+   (state <s> ^operator.name close-gripper
+              ^top-state.io.output-link.gripper <gripper>)
+-->
+   (<gripper> ^command close)
+}

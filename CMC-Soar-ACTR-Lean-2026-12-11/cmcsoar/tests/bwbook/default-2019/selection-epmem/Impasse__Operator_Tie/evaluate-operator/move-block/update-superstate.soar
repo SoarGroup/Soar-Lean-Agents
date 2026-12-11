@@ -1,0 +1,38 @@
+sp {move-block*propose*update-superstate
+   (state <s> ^name move-block
+              ^initiated-next-state-retrieval yes)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name update-superstate)
+}
+
+sp {apply*update-superstate*tried-tied-operator
+   :default
+   (state <s> ^operator.name update-superstate
+              ^superstate <ss>)
+   (<ss> ^operator <o>
+         ^look-ahead-operator <o>
+         ^untried-tied-operator <o>)
+-->
+   (<ss> ^tried-tied-operator <o> 
+         ^untried-tied-operator <o> -)}
+
+sp {apply*update-superstate*ontop
+   (state <s> ^operator.name update-superstate
+              ^superstate <ss>
+              ^epmem.result.retrieved <rr>)
+   (<ss> ^ontop <ssot>
+         ^object <obj>)
+   (<obj> ^name <rrbb-name>)
+   (<rr> ^ontop <rrot>)
+   (<ssot> ^top-block.name <tb>
+           ^bottom-block <ssbb>)
+   (<ssbb> ^name <ssbbname>)
+   (<rrot> ^top-block.name <tb>
+           ^bottom-block <rrbb>)
+   (<rrbb> ^name { <> <ssbbname> <rrbb-name> })
+-->
+   (<ssot> ^bottom-block <ssbb> -
+                         <obj>)
+}
+

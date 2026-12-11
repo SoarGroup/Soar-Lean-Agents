@@ -1,0 +1,111 @@
+sp {monitor*achieved
+    (state <s> ^jug <j>)
+    (<j> ^achieved *yes*)
+    -->
+    (write (crlf) |### Achieved desired state with jug | <j>)
+    (halt)
+}
+
+sp {monitor*contents
+    (state <s> ^jug <j>)
+    (<j> ^contents <contents>)
+    -->
+    (write (crlf) |### Contents of jug | <j> | = | <contents>)
+}
+
+sp {apply*transfer
+    (state <s> ^operator <o>)
+    (<o> ^name Transfer ^amount <amount> ^to <to> ^from <from>)
+    (<to> ^contents <to-contents>)
+    (<from> ^contents <from-contents>)
+    -->
+    (<from> ^contents <from-contents> - ^contents (- <from-contents> <amount>))
+    (<to> ^contents <to-contents> - ^contents (+ <to-contents> <amount>))
+    (write (crlf) |*** Transferred contents of jug | <from> | to jug | <to>)
+}
+
+sp {apply*fill
+    (state <s> ^operator <o>)
+    (<o> ^name Fill ^jug <j>)
+    (<j> ^contents <contents> ^volume <vol>)
+    -->
+    (<j> ^contents <contents> - ^contents <vol>)
+    (write (crlf) |*** Filled jug | <j>)
+}
+
+sp {apply*empty
+    (state <s> ^operator <o>)
+    (<o> ^name Empty ^jug <j>)
+    (<j> ^contents <contents>)
+    -->
+    (<j> ^contents <contents> - ^contents 0)
+    (write (crlf) |*** Emptied jug | <j>)
+}
+
+sp {propose*transfer*partial-amount
+    (state <s> ^jug <j2> ^jug { <> <j2> <j1> })
+    (<j2> ^free { > 0 <free> })
+    (<j1> ^contents { > 0 > <free> <amt> })
+    -->
+    (<s> ^operator <o> + ^operator <o> =)
+    (<o> ^name Transfer ^from <j1> ^to <j2> ^amount <free>)
+}
+
+sp {propose*transfer*full-amount
+    (state <s> ^jug <j2> ^jug { <> <j2> <j1> })
+    (<j2> ^free <free>)
+    (<j1> ^contents { > 0 <= <free> <amt> })
+    -->
+    (<s> ^operator <o> + ^operator <o> =)
+    (<o> ^name Transfer ^from <j1> ^to <j2> ^amount <amt>)
+}
+
+sp {propose*fill
+    (state <s> ^jug <j>)
+    (<j> ^free { > 0 <f*1> })
+    -->
+    (<s> ^operator <o> + ^operator <o> =)
+    (<o> ^name Fill ^jug <j>)
+}
+
+sp {propose*empty
+    (state <s> ^jug <j>)
+    (<j> ^contents { > 0 <c*1> })
+    -->
+    (<s> ^operator <o> + ^operator <o> =)
+    (<o> ^name Empty ^jug <j>)
+}
+
+sp {elaborate*free
+    (state <s> ^jug <j>)
+    (<j> ^contents <contents> ^volume <vol>)
+    -->
+    (<j> ^free (- <vol> <contents>))
+}
+
+sp {prefs*achieved
+    (state <s> ^operator <o> +)
+    (<o> ^name { << Empty Fill Transfer >> <n*1> }
+          ^{ << jug from to >> <a*1> } <v*1>)
+    (<v*1> ^achieved *yes*)
+    -->
+    (<s> ^operator <o> -)
+}
+
+sp {elaborate*achieved
+    (state <s> ^desired-jug <dj> ^jug <j>)
+    (<dj> ^contents <contents> ^volume <vol>)
+    (<j> ^contents <contents> ^volume <vol>)
+    -->
+    (<j> ^achieved *yes*)
+}
+
+sp {init*waterjug
+    (state <s> ^superstate nil)
+    -->
+    (<s> ^jug <j1> ^jug <j2> ^desired-jug <dj>)
+    (<j1> ^volume 5 ^contents 0)
+    (<j2> ^volume 3 ^contents 0)
+    (<dj> ^volume 3 ^contents 1)
+}
+

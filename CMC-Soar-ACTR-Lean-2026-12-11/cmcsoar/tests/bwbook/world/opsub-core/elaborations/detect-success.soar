@@ -1,0 +1,25 @@
+### Detect Goal Achievement
+### For overall task
+### Will work in a look-ahead and at top level...
+#sp {task*detect-success
+#   (state <s> ^name optional-task-name
+#              ^desired <ds>
+#              ^world <w>)
+#   (<w> ^structures-that-determine-that-success-is-achieved)
+#-->
+#   (<s> ^success <ds>)
+#   (write (crlf) |Achieved goal.|)
+#}
+#
+#sp {task*detect-success*value
+#   (state <s> ^name optional-task-name
+#              ^desired <ds>
+#              ^world <w>)
+#   (<w> ^structures-that-determine-that-success-is-achieved
+#        ^value-for-how-good-success-is <v>)
+#-->
+#   (<s> ^numeric-value <v>)
+#   (write (crlf) |Solved with value | <v> |.|)
+#}
+#
+#

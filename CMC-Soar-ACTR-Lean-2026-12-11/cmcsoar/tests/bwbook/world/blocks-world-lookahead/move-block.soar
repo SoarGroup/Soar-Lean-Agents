@@ -1,0 +1,76 @@
+###
+### MOVE-BLOCK
+###
+
+# Propose moving a clear block ontop a clear object
+ 
+##P5*propose*operator*move-block
+##If the state has problem space move-single-unit-block and
+##   there is a block and
+##   that block is clear and
+##   there is a second object that is clear and
+##   the block is not on the table and being moved to the table
+##then
+##   create a move-block operator to
+##      move the block on to the second object and
+##   create an acceptable preference for that operator
+ 
+sp {P5*propose*move-block
+   (state <s> ^name blocks-world
+              ^world <w>)
+   (<w> ^moveable <blockA>
+        ^clear { <> <blockA> <object> })
+  -{(<w> ^ontop <ontop>)      # needed to avoid moving a block onto the table that is already there
+                (<ontop> ^top-block <blockA>
+                         ^bottom-block <object>)}
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name move-block
+        ^preconditions true
+        ^moving-block <blockA>
+        ^destination <object>)}
+
+sp {P10*apply*move-block*internal
+   (state <s> ^operator <o>
+              ^world.ontop <ontop>)
+   (<ontop> ^top-block <mblock>
+            ^bottom-block { <> <tblock> <object> })
+   (<o> ^preconditions true
+        ^moving-block <mblock>
+        ^destination <tblock>)
+-->
+   (<ontop> ^bottom-block <tblock>
+            ^bottom-block <object> -)}
+
+sp {blocks-world*apply*operator*count-moves
+   (state <s>^operator <o>
+             ^world <w>)
+   (<w> ^move-count <mc>)
+   (<o> ^name move-block
+        ^preconditions true)
+-->
+   (<w> ^move-count <mc> -
+                    (+ <mc> 1))
+}
+
+sp {blocks-world*apply*operator*remember*moved-block
+   (state <s> ^operator <o1>
+              ^world <w>)
+   (<w> -^last-moved-block <mb>)
+   (<o1> ^name move-block
+         ^preconditions true
+         ^moving-block <mb>)
+-->
+   (<w> ^last-moved-block <mb>)
+}
+
+sp {blocks-world*apply*operator*forget*moved-block
+   (state <s> ^operator <o>
+              ^world <w>)
+   (<w> ^last-moved-block <mb>)
+   (<o> ^name move-block
+        ^preconditions true
+        ^moving-block <> <mb>)
+-->
+   (<w> ^last-moved-block <mb> -)}
+

@@ -1,0 +1,12 @@
+sp {propose*b
+   (state <s> ^superstate nil)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name b)
+}
+sp {unary-pref-0
+   (state <s> ^operator <x> +)
+   (<x> ^name b)
+-->
+   (<s> ^operator <x> ~)
+}

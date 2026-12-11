@@ -1,0 +1,6 @@
+# St.oSupported / Production.changesWM; Soar calculate_support_for_instantiation_preferences (operator-preference actions count)
+chunk only
+sp {pa (state <s> ^superstate nil) --> (<s> ^operator <o> + >) (<o> ^name a)}
+sp {pb (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name b)}
+sp {sub (state <s> ^superstate <ss> ^impasse no-change) (<ss> ^operator <o>) (<o> ^name a) (<ss> ^operator <b> +) (<b> ^name b)
+-->  (<ss> ^operator <b> >)}

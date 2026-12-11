@@ -1,0 +1,19 @@
+sp {propose*move
+   (state <s> ^superstate nil)
+   (<s> ^io <io>)
+   (<io> ^output-link <ol>)
+   -(<ol> ^move <_v3>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name move)
+}
+sp {apply*move
+   (state <s> ^operator <o>)
+   (<o> ^name move)
+   (<s> ^io <io>)
+   (<io> ^output-link <ol>)
+-->
+   (<ol> ^move <m>)
+   (<m> ^direction north)
+   (<m> ^speed 2)
+}

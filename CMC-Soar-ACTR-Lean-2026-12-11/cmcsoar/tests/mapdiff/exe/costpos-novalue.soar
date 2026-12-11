@@ -1,0 +1,15 @@
+# Reorder.costPos (Soar 9.6.5 cost_of_adding_condition, simplify_test): order of t's conditions.
+# Soar's reorderer gives (<s> ^foo) a dummy value variable (simplify_test, production_reorder.cpp:300)
+# and cost 8; with bar declared multi-valued (cost 40), Soar orders ^foo before ^bar.
+multi-attributes bar 5
+sp {init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^bar pp ^bar qq ^foo x)}
+sp {t
+   (state <s> ^superstate nil)
+   (<s> ^bar <b>)
+   (<s> ^foo)
+-->
+   (<s> ^out <n>)
+   (<n> ^v <b>)}

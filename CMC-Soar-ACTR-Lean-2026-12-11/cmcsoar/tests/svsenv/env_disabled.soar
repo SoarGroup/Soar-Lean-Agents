@@ -1,0 +1,5 @@
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*tick (state <s> ^superstate nil ^step {<n> < 6}) --> (<s> ^operator <o> + =) (<o> ^name tick)}
+sp {apply*tick (state <s> ^operator.name tick ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {elab*svs (state <s> ^superstate nil ^svs <v>) --> (<s> ^has-svs yes)}

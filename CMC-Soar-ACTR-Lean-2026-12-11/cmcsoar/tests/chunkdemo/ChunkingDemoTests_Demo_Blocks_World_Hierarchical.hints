@@ -1,0 +1,15 @@
+1 name=initialize-blocks-world
+2 destination={name=table,type=table},moving-block={name=C,type=block},name=move-block
+4 moving-block={name=C,type=block},name=pick-up
+6 destination={name=C,type=block},name=move-gripper-above
+7 name=move-gripper-down
+8 name=close-gripper
+9 destination={name=table,type=table},moving-block={name=C,type=block},name=put-down
+11 name=move-gripper-up
+12 destination={name=table,type=table},name=move-gripper-above
+13 name=move-gripper-down
+14 name=open-gripper
+15 destination={name=C,type=block},moving-block={name=B,type=block},name=move-block
+17 moving-block={name=B,type=block},name=pick-up
+19 name=move-gripper-up
+20 destination={name=B,type=block},moving-block={name=A,type=block},name=move-block

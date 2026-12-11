@@ -1,0 +1,11 @@
+sp {report*initial-state
+    (state <S1> ^type state ^superstate nil ^epmem <E1> ^smem <S2>
+          ^reward-link <R1> ^io <I1>)
+    (<E1> ^present-id 1 ^result <R2> ^command <C1>)
+    (<S2> ^result <R3> ^command <C2>)
+    (<I1> ^output-link <I3> ^input-link <I2>)
+    -->
+    (halt)
+    (write (crlf) |correct initial state detected|)
+}
+

@@ -1,0 +1,20 @@
+svs --enable
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*tick (state <s> ^superstate nil ^step {<n> < 3}) --> (<s> ^operator <o> + =) (<o> ^name tick)}
+sp {apply*tick (state <s> ^operator.name tick ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {apply*tick*cmds (state <s> ^operator.name tick ^step 0 ^svs.command <c>) -->
+ (<c> ^add_node <c1> <c2> <c3> <c4> <c5> <c6> <c7> <c8> <c9> <c10> <c11> <c12>)
+ (<c1> ^id k ^position <p1>) (<p1> ^x 1 ^y 0 ^z 0)
+ (<c2> ^id k ^position <p2>) (<p2> ^x 2 ^y 0 ^z 0)
+ (<c3> ^id k ^position <p3>) (<p3> ^x 3 ^y 0 ^z 0)
+ (<c4> ^id k ^position <p4>) (<p4> ^x 4 ^y 0 ^z 0)
+ (<c5> ^id k ^position <p5>) (<p5> ^x 5 ^y 0 ^z 0)
+ (<c6> ^id k ^position <p6>) (<p6> ^x 6 ^y 0 ^z 0)
+ (<c7> ^id k ^position <p7>) (<p7> ^x 7 ^y 0 ^z 0)
+ (<c8> ^id k ^position <p8>) (<p8> ^x 8 ^y 0 ^z 0)
+ (<c9> ^id k ^position <p9>) (<p9> ^x 9 ^y 0 ^z 0)
+ (<c10> ^id k ^position <p10>) (<p10> ^x 10 ^y 0 ^z 0)
+ (<c11> ^id k ^position <p11>) (<p11> ^x 11 ^y 0 ^z 0)
+ (<c12> ^id k ^position <p12>) (<p12> ^x 12 ^y 0 ^z 0)}
+sp {elab*ext (state <s> ^superstate nil ^svs.command <c>) --> (<c> ^extract <e>) (<e> ^type node_position ^a <a>) (<a> ^type node ^id k)}

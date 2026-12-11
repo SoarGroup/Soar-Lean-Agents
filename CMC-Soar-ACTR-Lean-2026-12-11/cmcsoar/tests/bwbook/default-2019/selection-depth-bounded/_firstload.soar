@@ -1,0 +1,19 @@
+## 
+##
+############################# -*- Mode: Soar -*- #############################
+## 
+## File            : default/selection-depth-bounded.soar
+## Author          : John Laird
+## Created on      : January 17, 2014  
+## Last Modified On: 18 January, 2014
+## 
+## Contents:     Default productions for selection problem space for Soar 8.6 with depth-bounded search
+##                  !!!! Only works for look-ahead over operators that execute in single cycle - no operator-no-change
+######################################################################
+### Changes from Iterative Deepening
+
+sp {Impasse__Operator_Tie*elaborate*learn*on
+   (state <s> ^impasse tie)
+-->
+   (force-learn <s>)
+}

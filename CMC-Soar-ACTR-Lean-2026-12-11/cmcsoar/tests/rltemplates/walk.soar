@@ -1,0 +1,17 @@
+# a 1-D walk learned with an RL template: one rule per position and direction
+sp {propose*init (state <s> ^superstate nil -^x) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^x 0)}
+sp {propose*right (state <s> ^x { <x> < 4 }) --> (<s> ^operator <o> + =) (<o> ^name move ^dir right ^from <x>)}
+sp {propose*left (state <s> ^x { <x> > 0 < 4 }) --> (<s> ^operator <o> + =) (<o> ^name move ^dir left ^from <x>)}
+sp {propose*reset (state <s> ^x 4) --> (<s> ^operator <o> +) (<o> ^name reset)}
+sp {apply*right (state <s> ^operator <o> ^x <x>) (<o> ^name move ^dir right ^from <x>) --> (<s> ^x <x> - ^x (+ <x> 1))}
+sp {apply*left (state <s> ^operator <o> ^x <x>) (<o> ^name move ^dir left ^from <x>) --> (<s> ^x <x> - ^x (- <x> 1))}
+sp {apply*reset (state <s> ^operator.name reset ^x 4) --> (<s> ^x 4 - ^x 0)}
+sp {reward*goal (state <s> ^reward-link <r> ^x 4) --> (<r> ^reward.value 1)}
+sp {reward*step (state <s> ^reward-link <r> ^x { <x> < 4 }) --> (<r> ^reward.value -0.1)}
+sp {walk*template
+   :template
+   (state <s> ^operator <o> + ^x <x>)
+   (<o> ^name move ^dir <d>)
+-->
+   (<s> ^operator <o> = 0)}

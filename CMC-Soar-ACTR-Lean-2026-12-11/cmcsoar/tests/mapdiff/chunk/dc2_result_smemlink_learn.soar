@@ -1,0 +1,5 @@
+# St.learnDelta / St.resultSet; Soar add_results_if_needed, with learning on
+chunk always
+sp {p (state <s> ^superstate nil -^r) --> (<s> ^operator <o> +) (<o> ^name a)}
+sp {sub1 (state <s> ^impasse no-change ^attribute operator ^smem.command <c>) --> (<c> ^foo bar)}
+sp {sub2 (state <s> ^impasse no-change ^attribute operator ^superstate <ss> ^smem <l>) (<l> ^command.foo bar) --> (<ss> ^r <l>)}

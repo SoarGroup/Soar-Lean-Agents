@@ -1,0 +1,8 @@
+# Lean St.smemState / St.parseCmd (Soar respond_to_cmd link_to_ltm, a kernel defect)
+smem --enable
+sp {top*thing (state <s> ^superstate nil) --> (<s> ^thing <x>) (<x> ^name foo ^val 1)}
+sp {s2*store (state <s> ^superstate <ss>) (<ss> ^superstate nil ^thing <x>) (<s> ^smem.command <c>) --> (<c> ^store <x>)}
+sp {s3*query (state <s> ^superstate <ss>) (<ss> ^superstate <sss>) (<sss> ^superstate nil) (<s> ^smem.command <c>) --> (<c> ^query <q> ^link-to-ltm no) (<q> ^name foo)}
+sp {top*retrieve (state <s> ^superstate nil ^thing <x> ^smem.command <c>) (<s2> ^superstate <s>) (<s3> ^superstate <s2>) --> (<c> ^retrieve <x>)}
+sp {s4*re (state <s> ^superstate <s3>) (<s3> ^superstate <s2>) (<s2> ^superstate <s1>) (<s1> ^superstate nil ^smem.result.retrieved <y>) (<s> ^smem.command <c>) --> (<c> ^retrieve <y>)}
+sp {s4*report (state <s> ^superstate <s3>) (<s3> ^superstate <s2>) (<s2> ^superstate <s1>) (<s1> ^superstate nil) (<s> ^smem.result <r>) (<r> ^<status> <y>) --> (<s1> ^s4status <status>)}

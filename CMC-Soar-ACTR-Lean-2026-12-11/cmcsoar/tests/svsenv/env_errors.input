@@ -1,0 +1,19 @@
+1 svs add box1 world v -1 -1 -1 1 -1 -1 -1 1 -1 1 1 -1 -1 -1 1 1 -1 1 -1 1 1 1 1 1
+1 svs add box1 world b 3
+1 svs add ball1 nowhere b 1
+1 svs add ball1 world b 0.5 p 2 0 0
+2 svs change nosuch p 1 1 1
+2 svs change ball1 p 1 0 0
+3 svs xyz ball1
+3 svs change ball1 b 0.75
+4 svs change box1 b 2
+4 svs change ball1 v 0 0 0 1 1 1
+4 svs change ball1 p 1.5 0
+5 svs delete nosuch
+5 svs tag add nosuch color red
+5 svs tag add ball1 color red
+6 svs add g1 world p 0 0 0 b 1 v 0 0 0
+6 svs add g1 world p 1 1 1
+7 svs add inner g1 v -1 -1 -1 1 -1 -1 -1 1 -1 1 1 -1 -1 -1 1 1 -1 1 -1 1 1 1 1 1 s 0.2 0.2 0.2
+8 svs delete g1
+9 svs add g1 world p 9 9 9

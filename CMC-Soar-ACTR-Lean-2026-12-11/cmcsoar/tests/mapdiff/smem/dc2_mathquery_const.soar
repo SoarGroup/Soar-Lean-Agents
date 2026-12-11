@@ -1,0 +1,5 @@
+# Lean St.cueElements (Soar processMathQuery)
+smem --enable
+smem --add {(<a> ^name foo ^val 3)}
+sp {qp (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name q)}
+sp {qa (state <s> ^operator.name q ^smem.command <c>) --> (<c> ^query <q> ^math-query <m>) (<q> ^name foo) (<m> ^val 5) (<s> ^done yes)}

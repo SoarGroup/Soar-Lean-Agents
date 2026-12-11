@@ -1,0 +1,21 @@
+sp {blocks-world*elaborate*problem-space
+   (state <s> ^name blocks-world)
+-->
+   (<s> ^problem-space <p>)
+   (<p> ^name move-blocks
+        ^default-state-copy yes
+        ^dont-copy top-state clear inplace-object
+        ^two-level-attributes ontop gripper 
+        ^one-level-attributes object)}
+
+#sp {evaluate-operator*elaborate*state*desired
+#    :default
+#    (state <s> ^impasse no-change ^attribute operator ^superstate <s*1>)
+#   -( <s> ^problem-space.two-level-attributes desired)
+#   -{ (<s> ^problem-space <p*1>)
+#      (<p*1> ^no-local-negations <nln>)}
+#    (<s*1> ^operator <so>)
+#    (<so> -^default-desired-copy yes ^name evaluate-operator ^evaluation <e*1>)
+#    (<e*1> ^desired <d>)
+#    -->
+#   (<s> ^desired <d> +)}

@@ -1,0 +1,9 @@
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0)}
+sp {propose*go (state <s> ^count < 5) --> (<s> ^operator <o> + =) (<o> ^name go)}
+sp {propose*stay (state <s> ^count < 5) --> (<s> ^operator <o> + =) (<o> ^name stay)}
+sp {rl*go (state <s> ^operator <o> +) (<o> ^name go) --> (<s> ^operator <o> = 0.25)}
+sp {rl*stay (state <s> ^operator <o> +) (<o> ^name stay) --> (<s> ^operator <o> = 0.75)}
+sp {apply*step (state <s> ^operator <o> ^count <c>) (<o> ^name << go stay >>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {reward*step (state <s> ^reward-link <r> ^count { > 0 <c> }) --> (<r> ^reward.value <c>)}
+sp {finish (state <s> ^count 5 ^reward-link <r>) --> (<r> ^reward.value 10) (halt)}

@@ -1,0 +1,367 @@
+sp {count-test*apply*test-complete
+    (state <s> ^operator <o*1> ^current-test <ct>)
+    (<o*1> ^name test-complete)
+    -->
+    (<ct> ^test-complete true)
+}
+
+sp {count-test*apply*test-complete*clear-count
+    (state <s> ^operator <o*1> ^count <c>)
+    (<o*1> ^name test-complete)
+    -->
+    (<s> ^count <c> -)
+}
+
+sp {count-test*propose*test-complete
+    (state <s> ^count 0 ^name count-test)
+   -{ (<s> ^current-test <c*1>)
+      (<c*1> ^test-complete true)}
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name test-complete)
+}
+
+sp {count-test*apply*set-up-current-test*add-counts
+    (state <s> ^name count-test ^operator <o*1> ^current-test <ct>)
+    (<o*1> ^name set-up-current-test)
+    (<ct> ^test-count <test-count>)
+    -->
+    (<ct> ^test-initialized true)
+    (<s> ^count <test-count>)
+}
+
+sp {count-test*apply*set-up-current-test*monitor
+    (state <s> ^name count-test ^operator <o*1> ^current-test <ct>)
+    (<o*1> ^name set-up-current-test)
+    (<ct> ^test-count <test-count> ^test-comment <tc> ^test-number <tn>)
+    -->
+    (write (crlf) |Test #| <tn> | | <tc>)
+    (write (crlf) |Running for | <test-count> | counts.|)
+}
+
+sp {count-test*propose*set-up-current-test
+    (state <s> ^name count-test ^current-test <ct>)
+    (<ct> -^test-initialized true -^test-complete true)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name set-up-current-test)
+}
+
+sp {count-test*apply*no-next-test
+    (state <s> ^current-test <ct> ^operator <o>)
+    (<ct> ^next-test nil)
+    (<o> ^current-test <ct>)
+    -->
+    (write (crlf) |**************Tests all complete.**********|)
+    (halt)
+}
+
+sp {count-test*apply*next-test
+    (state <s> ^operator <o*1> ^current-test <ct>)
+    (<o*1> ^name next-test)
+    (<ct> ^next-test <nt>)
+    -->
+    (<s> ^current-test <ct> - ^current-test <nt>)
+}
+
+sp {count-test*apply*next-test*monitor
+    (state <s> ^current-test <ct> ^operator <o*1>)
+    (<ct> ^test-complete true ^test-number <tn>)
+    (<o*1> ^name next-test)
+    -->
+    (write (crlf) |Test #| <tn> | Complete.|)
+}
+
+sp {count-test*propose*next-test
+    (state <s> ^name count-test ^current-test <ct>)
+    (<ct> ^test-complete true)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name next-test ^current-test <ct>)
+}
+
+sp {apply*initialize-count-test
+    (state <s> ^operator <op>)
+    (<op> ^name initialize-count-test)
+    -->
+    (<s> ^name count-test ^current-test <t1>)
+    (<t1> ^test-number 1 ^test-comment |Count in top-state using operators.|
+           ^test-count 5000 ^next-test <t2>)
+    (<t2> ^test-number 2
+           ^test-comment |Count in top-state in single operator using rules.|
+           ^test-count 5000 ^next-test <t3>)
+    (<t3> ^test-number 3
+           ^test-comment |Count in top-state using monotonic applications - no deletions. Can grow WM to be very large.|
+           ^test-count 5000 ^next-test <t4>)
+    (<t4> ^test-number 4
+           ^test-comment |Count in substate using operators - test operator no-change, o-support results, chunking.|
+           ^test-count 5000 ^next-test <t5>)
+    (<t5> ^test-number 5
+           ^test-comment |Create count operators in substate - test state no-change, i-support results via suboperator, chunking.|
+           ^test-count 5000 ^next-test <t6>)
+    (<t6> ^test-number 6
+           ^test-comment |Create count operators in substate - test state no-change, i-support results via elaboration, chunking.|
+           ^test-count 5000 ^next-test <t7>)
+    (<t7> ^test-number 7
+           ^test-comment |Select count operators in substate - test tie subgoal, i-support results via supoperator, chunking.|
+           ^test-count 5000 ^next-test <t8>)
+    (<t8> ^test-number 8
+           ^test-comment |Select count operators in substate - test tie subgoal, i-support results, chunking.|
+           ^test-count 5000 ^next-test <t9>)
+    (<t9> ^test-number 9 ^test-count 10
+           ^test-comment |Select count operators in substate - try to get chunking to crash on conditions.|
+           ^next-test nil)
+}
+
+sp {propose*initialize-count-test
+    (state <s> ^superstate nil -^name <n*1>)
+    -->
+    (<s> ^operator <o> +)
+    (<o> ^name initialize-count-test)
+}
+
+sp {count-test9*count-operator-substate*apply*count
+    (state <s> ^operator <o*1> ^superstate <ss>)
+    (<o*1> ^name count-test9)
+    (<ss> ^count <count>)
+    -->
+    (<ss> ^count <count> - ^count (- <count> 1))
+}
+
+sp {count-test9*propose*substate-count
+    (state <s> ^name count-test9 ^test-structure <ts>
+          -^test-structure { <> <ts> <x> } ^superstate <ss>
+          ^test-structure <t*2> ^superstate <s*1>)
+   -{ (<ss> ^current-test <c*2>)
+      (<c*2> ^test-number { <> 9 <t*1> })}
+    (<ss> ^current-test <ct> -^current-test { <> <ct> <otherct> })
+    (<ct> ^test-number 9)
+    (<t*2> ^test-structure <t*3>)
+    (<t*3> ^test-comment <tn>)
+    (<s*1> ^count { > 0 <c*1> })
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name count-test9)
+}
+
+sp {count-test9*elaborate*substate
+    (state <s> ^name count-test9 ^superstate <s*1>)
+    (<s*1> ^current-test <ct>)
+    (<ct> ^test-comment <tc> ^test-number <tn>)
+    -->
+    (<s> ^test-structure <ts> ^test-number <tn>)
+    (<ts> ^test-comment <tc> ^test-structure <ts>)
+}
+
+sp {count-test*propose*count-test9
+    (state <s> ^name count-test -^count 0 ^current-test <ct>)
+    (<ct> -^test-complete true ^test-initialized true ^test-number 9)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name count-test9)
+}
+
+sp {count-test*apply*count-test8
+    (state <s> ^operator <o*1> ^count <c>)
+    (<o*1> ^name count-test8)
+    -->
+    (<s> ^count <c> - ^count (- <c> 1))
+}
+
+sp {count-test*propose*count-test8b
+    (state <s> ^name count-test ^current-test <ct> ^count { > 0 <c*1> })
+    (<ct> -^test-number 6 -^test-complete true ^test-initialized true
+          ^test-number 8)
+    -->
+    (<s> ^operator <op> +)
+    (<op> ^name count-test8)
+}
+
+sp {count-test*propose*count-test8
+    (state <s> ^name count-test ^current-test <ct> ^count { > 0 <c*1> })
+    (<ct> -^test-complete true ^test-initialized true ^test-number 8)
+    -->
+    (<s> ^operator <op> +)
+    (<op> ^name count-test8)
+}
+
+sp {count-test*apply*count-test7
+    (state <s> ^operator <o*1> ^count <c>)
+    (<o*1> ^name count-test7)
+    -->
+    (<s> ^count <c> - ^count (- <c> 1))
+}
+
+sp {count-test*propose*count-test7b
+    (state <s> ^name count-test ^current-test <ct> ^count { > 0 <c*1> })
+    (<ct> -^test-number 6 -^test-complete true ^test-initialized true
+          ^test-number 7)
+    -->
+    (<s> ^operator <op> +)
+    (<op> ^name count-test7)
+}
+
+sp {count-test*propose*count-test7
+    (state <s> ^name count-test ^current-test <ct> ^count { > 0 <c*1> })
+    (<ct> -^test-complete true ^test-initialized true ^test-number 7)
+    -->
+    (<s> ^operator <op> +)
+    (<op> ^name count-test7)
+}
+
+sp {count-test*apply*count-test6
+    (state <s> ^operator <o*1> ^count <c>)
+    (<o*1> ^name count-test6)
+    -->
+    (<s> ^count <c> - ^count (- <c> 1))
+}
+
+sp {count-test*apply*count-test5
+    (state <s> ^operator <o*1> ^count <c>)
+    (<o*1> ^name count-test5)
+    -->
+    (<s> ^count <c> - ^count (- <c> 1))
+}
+
+sp {Impasse__State_No-Change*apply*propose-super-operator-test5
+    (state <s> ^operator <o*1> ^superstate <ss>)
+    (<o*1> ^name propose-super-operator-test5)
+    (<ss> ^count { > 0 <c*1> })
+    -->
+    (<ss> ^operator <o*2> +)
+    (<o*2> ^name count-test5)
+}
+
+sp {Impasse__State_No-Change*propose*propose-super-operator-test5
+    (state <s> ^impasse no-change ^attribute state ^superstate <s*1>)
+    (<s*1> ^current-test <c*1>)
+    (<c*1> ^test-number 5)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name propose-super-operator-test5)
+}
+
+sp {Impasse__State_No-Change*propose*propose-super-operator-test6
+    (state <s> ^impasse no-change ^attribute state ^superstate <ss>)
+    (<ss> ^current-test <c*1> ^count { > 0 <c*2> })
+    (<c*1> ^test-number 6)
+    -->
+    (<ss> ^operator <o*1> +)
+    (<o*1> ^name count-test6)
+}
+
+sp {Impasse__operator_tie*apply*select-super-operator-test7
+    (state <s> ^operator <o*1> ^superstate <ss>)
+    (<o*1> ^name select-super-operator-test7)
+    (<ss> ^operator <o> +)
+    -->
+    (<ss> ^operator <o> =)
+}
+
+sp {Impasse__operator_tie*propose*select-super-operator-test7
+    (state <s> ^impasse tie ^superstate <s*1>)
+    (<s*1> ^current-test <c*1>)
+    (<c*1> ^test-number 7)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name select-super-operator-test7)
+}
+
+sp {Impasse__State_No-Change*propose*propose-super-operator-test8
+    (state <s> ^impasse tie ^superstate <ss>)
+    (<ss> ^current-test <c*1> ^operator <o> +)
+    (<c*1> ^test-number 8)
+    -->
+    (<ss> ^operator <o> =)
+}
+
+sp {count-test4*count-operator-substate*apply*count
+    (state <s> ^operator <o*1> ^superstate <ss>)
+    (<o*1> ^name substate-count)
+    (<ss> ^count <count>)
+    -->
+    (<ss> ^count <count> - ^count (- <count> 1))
+}
+
+sp {count-test4*propose*substate-count
+    (state <s> ^name count-test4 ^superstate <s*1>)
+    (<s*1> ^count { > 0 <c*1> })
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name substate-count)
+}
+
+sp {count-test*propose*count-test4
+    (state <s> ^name count-test -^count 0 ^current-test <ct>)
+    (<ct> -^test-complete true ^test-initialized true ^test-number 4)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name count-test4)
+}
+
+sp {count-test*apply*count-test3
+    (state <s> ^operator <o*1> ^count { > 0 <count> })
+    (<o*1> ^name count-test3)
+    -->
+    (<s> ^count (- <count> 1))
+}
+
+sp {count-test*propose*count-test3
+    (state <s> ^name count-test -^count 0 ^current-test <ct>)
+    (<ct> -^test-complete true ^test-initialized true ^test-number 3)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name count-test3)
+}
+
+sp {count-test*apply*count-test2
+    (state <s> ^operator <o*1> ^count { > 0 <count> })
+    (<o*1> ^name count-test2)
+    -->
+    (<s> ^count <count> - ^count (- <count> 1))
+}
+
+sp {count-test*propose*count-test2
+    (state <s> ^name count-test -^count 0 ^current-test <ct>)
+    (<ct> -^test-complete true ^test-initialized true ^test-number 2)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name count-test2)
+}
+
+sp {count-test*apply*count-test1
+    (state <s> ^operator <o*1> ^count <c>)
+    (<o*1> ^name count-test1)
+    -->
+    (<s> ^count <c> - ^count (- <c> 1))
+}
+
+sp {count-test*propose*count-test1
+    (state <s> ^name count-test ^current-test <c*1> ^count { > 0 <c*2> })
+    (<c*1> ^test-number 1)
+    -->
+    (<s> ^operator <op> + ^operator <op> =)
+    (<op> ^name count-test1)
+}
+
+sp {elaborate*top-state*top-state
+    (state <s> ^superstate nil)
+    -->
+    (<s> ^top-state <s>)
+}
+
+sp {elaborate*state*top-state
+    (state <s> ^superstate <s*1>)
+    (<s*1> ^top-state <ts>)
+    -->
+    (<s> ^top-state <ts>)
+}
+
+sp {elaborate*state*name
+    (state <s> ^superstate <s*1>)
+    (<s*1> ^operator <o*1>)
+    (<o*1> ^name <name>)
+    -->
+    (<s> ^name <name>)
+}
+

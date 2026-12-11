@@ -1,0 +1,23 @@
+###
+### MOVE-BLOCK
+###
+
+# Propose moving a clear block ontop a clear object
+## Modified to test that block is moveable instead of clear
+##   clear will not stay in working memory during a move
+## Added gripper tests so only proposed when gripper is empty or it is holding <blockA>
+sp {propose*move-block
+   (state <s> ^name blocks-world
+              ^world <w>)
+   (<w> ^moveable <blockA>
+        ^clear { <> <blockA> <object> })
+  -{(<w> ^ontop <ontop>)      # needed to avoid moving a block onto the table that is already there
+    (<ontop> ^top-block <blockA>
+                         ^bottom-block <object>)}
+  -{(<w> ^gripper.holding <> <blockA> <> nothing)}
+-->
+   (<s> ^operator <o> +, =)
+   (<o> ^name move-block
+        ^preconditions true      # Added   11/4/2019
+        ^moving-block <blockA>
+        ^destination <object>)}

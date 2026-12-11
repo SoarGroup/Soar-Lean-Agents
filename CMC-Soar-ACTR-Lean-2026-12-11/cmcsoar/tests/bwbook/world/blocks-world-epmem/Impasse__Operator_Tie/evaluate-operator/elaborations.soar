@@ -1,0 +1,53 @@
+## These evaluations are used to direct the search.
+##  Just another example of how to encode evaluation knowledge in Soar.
+
+sp {evaluate-operator*evaluate*c*not-inplace
+   (state <s> ^name evaluate-operator
+              ^tried-tied-operator
+              ^inplace-object.name table
+              ^not-inplace-object.name C
+              ^ontop <o1> <o2>)
+   (<o1> ^top-block.name B
+         ^bottom-block.name <x>)
+   (<o2> ^top-block.name A
+         ^bottom-block.name <y>)
+-->
+   (<s> ^numeric-value 0)}
+               
+sp {evaluate-operator*evaluate*c*inplace
+   (state <s> ^name evaluate-operator
+              ^tried-tied-operator
+              ^inplace-object.name C
+              ^not-inplace-object.name B
+              ^ontop <o1>)
+   (<o1> ^top-block.name A
+         ^bottom-block.name <x>)
+-->
+   (<s> ^numeric-value 1)}
+
+
+sp {evaluate-operator*evaluate*cb*inplace
+   (state <s> ^name evaluate-operator
+              ^tried-tied-operator
+              ^inplace-object.name C
+              ^inplace-object.name B
+              ^not-inplace-object.name A)
+-->
+   (<s> ^numeric-value 2)}
+
+sp {evaluate-operator*evaluate*cba*inplace
+   (state <s> ^name evaluate-operator
+              ^tried-tied-operator
+              ^inplace-object.name C
+              ^inplace-object.name B
+              ^inplace-object.name A)
+-->
+   (<s> ^numeric-value 3)}
+
+sp {P3*elaborate*object-on-tableb
+   (state <s> ^name evaluate-operator
+              ^object <table>
+              ^tried-tied-operator)
+   (<table> ^name table)
+-->
+   (<s> ^inplace-object <table>)}

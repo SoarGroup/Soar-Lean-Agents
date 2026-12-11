@@ -1,0 +1,119 @@
+sp {init
+   (state <s> ^superstate nil -^step)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name init)
+}
+
+sp {apply*init
+   (state <s> ^operator.name init)
+-->
+   (<s> ^step 0)
+   (<o0> ^id 0 ^tag 1)
+   (<s> ^obj <o0>)
+   (<s> ^<o0> no)
+   (<o0> ^<o1> sub)
+   (<o1> ^id 1 ^tag 2)
+   (<s> ^<o1> no)
+   (<o2> ^id 2 ^tag 2)
+   (<s> ^obj <o2>)
+   (<s> ^<o2> maybe)
+   (<o2> ^<o0> sub)
+}
+
+sp {propose*tick
+   (state <s> ^step <n> < 4)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name tick ^n <n>)
+}
+
+sp {apply*tick
+   (state <s> ^operator <o> ^step <n>)
+   (<o> ^name tick ^n <n>)
+-->
+   (<s> ^step <n> - ^step (+ <n> 1))
+}
+
+sp {act0
+   (state <s> ^operator <p>)
+   (<p> ^name tick ^n 2)
+   (<s> ^<x> <w>)
+   (<x> ^id 0 ^<y> sub)
+-->
+   (<x> ^<y> sub -)
+}
+
+sp {act1
+   (state <s> ^operator <p>)
+   (<p> ^name tick ^n 1)
+   (<s> ^<x> <w>)
+   (<x> ^id 1 ^<y> sub)
+-->
+   (<x> ^<y> sub -)
+}
+
+sp {act2
+   (state <s> ^operator <p>)
+   (<p> ^name tick ^n 1)
+   (<s> ^obj <x>)
+   (<x> ^id 2)
+-->
+   (<s> ^obj <x> -)
+}
+
+sp {obs1
+   (<s> ^step 4 ^obj <x> ^<x> <w>)
+   (<x> ^id <v>)
+-->
+   (<s> ^operator <p> + <)
+   (<p> ^name pick1 ^v <v>)
+}
+
+sp {obs4
+   (<s> ^step 4 ^obj <x> ^<y> <w>)
+   (<x> ^id <v>)
+   (<y> ^id {<> <v>})
+-->
+   (<s> ^operator <p> + =)
+   (<p> ^name pick4 ^v <v>)
+}
+
+sp {obs3
+   (<s> ^step 4 ^obj <x> ^<y> <w>)
+   (<x> ^id <v>)
+   (<y> ^id {<> <v>})
+-->
+   (<s> ^operator <p> + <)
+   (<p> ^name pick3 ^v <v>)
+}
+
+sp {obs0
+   (<s> ^step 4 ^obj <x>)
+   (<x> ^id <v>)
+   -(<s> ^<x> yes)
+-->
+   (<s> ^operator <p> + =)
+   (<p> ^name pick0 ^v <v>)
+}
+
+sp {obs2
+   (<s> ^step 4 ^<a> yes)
+   (<a> ^id <v>)
+-->
+   (<s> ^operator <p> + =)
+   (<p> ^name pick2 ^v <v>)
+}
+
+sp {apply*pick
+   (state <s> ^operator <p>)
+   (<p> ^name << pick0 pick1 pick2 pick3 pick4 >> ^v <v>)
+-->
+   (<s> ^picked <v>)
+}
+
+sp {done
+   (state <s> ^picked <v>)
+-->
+   (halt)
+}

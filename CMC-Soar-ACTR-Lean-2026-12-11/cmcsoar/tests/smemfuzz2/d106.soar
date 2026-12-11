@@ -1,0 +1,43 @@
+smem --enable
+smem --add {
+  (<f0> ^kind a)
+  (<f1> ^color blue ^kind b)
+  (<f2> ^size 4 ^kind b ^color green)
+  (<f3> ^shape square ^link <f1>)
+  (<f4> ^size 3 ^link <f1>)
+}
+sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0 ^obj <w0> <w1> <w2>) (<w0> ^kind a) (<w1> ^color green ^link <w0>) (<w2> ^size 3 ^shape square ^kind b ^link <w0>) (<w0> ^id 0) (<w1> ^id 1) (<w2> ^id 2)}
+sp {propose*0 (state <s> ^superstate nil ^step 0) --> (<s> ^operator <o> + =) (<o> ^name step ^n 0)}
+sp {propose*1 (state <s> ^superstate nil ^step 1) --> (<s> ^operator <o> + =) (<o> ^name step ^n 1)}
+sp {propose*2 (state <s> ^superstate nil ^step 2) --> (<s> ^operator <o> + =) (<o> ^name step ^n 2)}
+sp {propose*3 (state <s> ^superstate nil ^step 3) --> (<s> ^operator <o> + =) (<o> ^name deep ^n 3)}
+sp {propose*4 (state <s> ^superstate nil ^step 4) --> (<s> ^operator <o> + =) (<o> ^name deep ^n 4)}
+sp {propose*5 (state <s> ^superstate nil ^step 5) --> (<s> ^operator <o> + =) (<o> ^name step ^n 5)}
+sp {propose*6 (state <s> ^superstate nil ^step 6) --> (<s> ^operator <o> + =) (<o> ^name step ^n 6)}
+sp {propose*7 (state <s> ^superstate nil ^step 7) --> (<s> ^operator <o> + =) (<o> ^name step ^n 7)}
+sp {apply*step (state <s> ^operator <o> ^step <n>) (<o> ^name step) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {apply*clear (state <s> ^operator.name << step deep >> ^smem.command <c>) (<c> ^<a> <v>) --> (<c> ^<a> <v> -)}
+sp {cmd*0 (state <s> ^operator.n 0 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^size 4 ^kind <anykind> ^link <anylink>)}
+sp {cmd*2 (state <s> ^operator.n 2 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^color green)}
+sp {cmd*3 (state <s> ^operator.n 3 ^smem.command <c>) (<s> ^last <p>) --> (<c> ^query <q>) (<q> ^size <anysize>) (<c> ^prohibit <p>) (<c> ^depth 3)}
+sp {cmd*4 (state <s> ^operator.n 4 ^smem.command <c>) (<s> ^obj <x>) (<x> ^id 0) --> (<c> ^store <x> ^query <q>) (<q> ^color red)}
+sp {elab*cmd*5 (state <s> ^superstate nil ^step 5 ^smem.command <c>) (<s> ^last <p>) --> (<c> ^query <q>) (<q> ^color red) (<c> ^prohibit <p>) (<c> ^neg-query <nq>) (<nq> ^shape square) (<c> ^depth 3) (<c> ^link-to-ltm no)}
+sp {cmd*7 (state <s> ^operator.n 7 ^smem.command <c>) --> (<c> ^query <q>) (<q> ^color green ^link <anylink>) (<c> ^math-query <m>) (<m> ^size <mz>) (<mz> ^less 3)}
+sp {zap*0 (state <s> ^operator.n 0 ^smem.result <r>) (<r> ^retrieved <x>) (<x> ^size <v>) --> (<x> ^size <v> -)}
+sp {sub*init (state <ss> ^superstate <s> ^impasse no-change -^sstep) (<s> ^operator.name deep) --> (<ss> ^operator <o> + =) (<o> ^name sinit)}
+sp {sub*apply-init (state <ss> ^operator.name sinit) --> (<ss> ^sstep 0)}
+sp {sub*propose (state <ss> ^sstep <k> < 3) --> (<ss> ^operator <o> + =) (<o> ^name sstep ^k <k>)}
+sp {sub*apply (state <ss> ^operator <o> ^sstep <k>) (<o> ^name sstep) --> (<ss> ^sstep <k> - ^sstep (+ <k> 1))}
+sp {sub*clear (state <ss> ^operator.name sstep ^smem.command <c>) (<c> ^<a> <v>) --> (<c> ^<a> <v> -)}
+sp {sub*cmd*1 (state <ss> ^operator.k 1 ^smem.command <c> ^superstate <s>) --> (<c> ^query <q>) (<q> ^size 4 ^shape <anyshape> ^link <anylink>)}
+sp {sub*cmd*2 (state <ss> ^operator.k 2 ^smem.command <c> ^superstate <s>) (<s> ^obj <x2>) (<x2> ^id 2) (<s> ^obj <x0>) (<x0> ^id 0) --> (<c> ^store <x2> ^store <x0>)}
+sp {sub*finish (state <ss> ^sstep 3 ^superstate <s>) (<s> ^operator.name deep ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {log*retrieved (state <s> ^operator <o> ^smem.result.retrieved <x>) (<o> ^n <n>) (<x> ^<a> <v>) --> (<s> ^log <l>) (<l> ^n <n> ^attr <a> ^val <v>)}
+sp {log*status (state <s> ^operator <o> ^smem.result <r>) (<o> ^n <n>) (<r> ^{ <st> << success failure bad-cmd >> } <v>) --> (<s> ^log <l>) (<l> ^n <n> ^status <st>)}
+sp {log*depth (state <s> ^operator <o> ^smem.result.depth-retrieved <x>) (<o> ^n <n>) (<x> ^<a> <v>) --> (<s> ^log <l>) (<l> ^n <n> ^dattr <a> ^dval <v>)}
+sp {keep*last (state <s> ^superstate nil ^operator.n <n> ^smem.result.retrieved <x>) --> (<s> ^last <x>)}
+sp {sub*log (state <ss> ^operator <o> ^superstate <s> ^smem.result <r>) (<o> ^name sstep ^k <k>) (<s> ^step <n>) (<r> ^{ <st> << success failure bad-cmd >> } <v>) --> (<s> ^slog <l>) (<l> ^n <n> ^k <k> ^status <st>)}
+sp {sub*log-ret (state <ss> ^operator <o> ^superstate <s> ^smem.result.retrieved <x>) (<o> ^name sstep ^k <k>) (<s> ^step <n>) (<x> ^<a> <v>) --> (<s> ^slog <l>) (<l> ^n <n> ^k <k> ^attr <a> ^val <v>)}
+sp {sub*keep (state <ss> ^operator.name sstep ^smem.result.retrieved <x>) --> (<ss> ^last <x>)}
+

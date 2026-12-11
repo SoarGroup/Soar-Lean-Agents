@@ -1,0 +1,20 @@
+svs --enable
+svs S1.scene.sgel add a1 world b 1 p 0 0 0
+svs S1.scene.sgel add a2 world b 1 p 5 0 0
+svs S1.scene.sgel tag add a1 color red
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*tick (state <s> ^superstate nil ^step {<n> < 8}) --> (<s> ^operator <o> + =) (<o> ^name tick)}
+sp {apply*tick (state <s> ^operator.name tick ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+# product of two growing lists (gen_new_combinations early return)
+sp {elab*prod (state <s> ^superstate nil ^svs.command <c>) -->
+ (<c> ^extract <e1> <e2> <e3> <e4>)
+ (<e1> ^type distance ^a <x1> ^b <y1>) (<x1> ^type all_nodes) (<y1> ^type all_nodes)
+ (<e2> ^type tag_select ^a <x2> ^tag_name color ^tag_value red) (<x2> ^type node ^id a1)
+ (<e3> ^type tag_select ^a <x3> ^tag_name color ^tag_value red) (<x3> ^type all_nodes)
+ (<e4> ^type larger ^a <x4> ^b <y4>) (<x4> ^type node ^id a1) (<y4> ^type node ^id a2)}
+sp {elab*add1 (state <s> ^step 1 ^svs.command <c>) --> (<c> ^add_node <t>) (<t> ^id a3 ^geometry sphere ^position <p>) (<p> ^x 1 ^y 1 ^z 1)}
+sp {elab*add2 (state <s> ^step 3 ^svs.command <c>) --> (<c> ^add_node <t>) (<t> ^id a4 ^geometry box ^position <p>) (<p> ^x 2 ^y 2 ^z 2)}
+sp {elab*tag (state <s> ^step 4 ^svs.command <c>) --> (<c> ^delete_tag <t>) (<t> ^id a1 ^tag_name color)}
+sp {elab*grow (state <s> ^step 5 ^svs.command <c>) --> (<c> ^set_transform <t>) (<t> ^id a1 ^scale <p>) (<p> ^x 9 ^y 9 ^z 9)}
+sp {elab*del (state <s> ^step 6 ^svs.command <c>) --> (<c> ^delete_node <t>) (<t> ^id a3)}

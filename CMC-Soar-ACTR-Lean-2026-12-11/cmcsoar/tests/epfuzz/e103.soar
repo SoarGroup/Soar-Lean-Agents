@@ -1,0 +1,27 @@
+epmem --set learning on
+sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0 ^a <w0> ^b <w1> ^c <w2>) (<w0> ^color blue) (<w1> ^color red) (<w2> ^color green ^shape square)}
+sp {propose (state <s> ^step <n> < 10) --> (<s> ^operator <o> + =) (<o> ^name step ^n <n>)}
+sp {apply*step (state <s> ^operator <o> ^step <n>) (<o> ^name step) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {apply*clear (state <s> ^operator.name step ^epmem.command <c>) (<c> ^<a> <v>) --> (<c> ^<a> <v> -)}
+sp {ch*1*868316 (state <s> ^operator.n 1 ^a <x>) (<x> ^color <c>) --> (<x> ^color <c> - ^color green)}
+sp {cmd*2 (state <s> ^operator.n 2 ^epmem.command <c>) --> (<c> ^query <q>) (<q> ^d <dd>) (<dd> ^color red)}
+sp {ch*4*90252 (state <s> ^operator.n 4 ^c <x>) --> (<x> ^shape round)}
+sp {ch*4*497761 (state <s> ^operator.n 4 ^c <x>) --> (<s> ^c <x> - ^c <y>) (<y> ^color red)}
+sp {ch*5*554244 (state <s> ^operator.n 5 ^a <x>) --> (<s> ^a <x> - ^a <y>) (<y> ^color green)}
+sp {ch*5*43439 (state <s> ^operator.n 5 ^c <x>) (<x> ^color <c>) --> (<x> ^color <c> - ^color blue)}
+sp {cmd*5 (state <s> ^operator.n 5 ^epmem.command <c>) --> (<c> ^query <q>) (<q> ^d <dd>) (<q> ^c <v1>) (<v1> ^color blue ^shape round) (<c> ^neg-query <nq>) (<nq> ^c <nx>) (<nx> ^color red)}
+sp {ch*6*858782 (state <s> ^operator.n 6 ^b <x>) --> (<s> ^d <x>)}
+sp {ch*6*785896 (state <s> ^operator.n 6 ^d <x>) --> (<s> ^d <x> -)}
+sp {cmd*7 (state <s> ^operator.n 7 ^epmem.command <c>) --> (<c> ^query <q>) (<q> ^c <v1>) (<v1> ^color red ^part <pp>) (<q> ^a <v2>) (<v2> ^color green ^part <pp>) (<q> ^d <dd>) (<dd> ^color red)}
+sp {ch*8*415887 (state <s> ^operator.n 8 ^b <x>) (<x> ^color <c>) --> (<x> ^color <c> - ^color blue)}
+sp {cmd*8 (state <s> ^operator.n 8 ^epmem.command <c>) --> (<c> ^query <q>) (<q> ^a <v1>) (<v1> ^color green ^part <pp>) (<q> ^d <v1>) (<q> ^step 6) (<q> ^b <v2>) (<v2> ^color red)}
+sp {ch*9*419139 (state <s> ^operator.n 9 ^c <x>) (<x> ^color <c>) --> (<x> ^color <c> - ^color red)}
+sp {log*meta (state <s> ^operator <o> ^epmem.result <r>) (<o> ^name step ^n <n>) (<r> ^{ <at> << status memory-id match-score match-cardinality graph-match cue-size normalized-match-score present-id >> } <v>) --> (<s> ^log <l>) (<l> ^n <n> ^attr <at> ^val <v>)}
+sp {log*nomem (state <s> ^operator <o> ^epmem.result <r>) (<o> ^name step ^n <n>) (<r> ^retrieved no-memory) --> (<s> ^log <l>) (<l> ^n <n> ^nomem yes)}
+sp {log*status (state <s> ^operator <o> ^epmem.result <r>) (<o> ^name step ^n <n>) (<r> ^{ <at> << success failure >> } <v>) --> (<s> ^log <l>) (<l> ^n <n> ^status <at>)}
+sp {log*ret (state <s> ^operator <o> ^epmem.result.retrieved <x>) (<o> ^name step ^n <n>) (<x> ^<a> <v>) --> (<s> ^log <l>) (<l> ^n <n> ^rattr <a>)}
+sp {log*ret2 (state <s> ^operator <o> ^epmem.result.retrieved <x>) (<o> ^name step ^n <n>) (<x> ^{ <a> << a b c d step >> } <y>) (<y> ^<b> <v>) --> (<s> ^log <l>) (<l> ^n <n> ^rattr <a> ^battr <b> ^bval <v>)}
+sp {log*step (state <s> ^operator <o> ^epmem.result.retrieved <x>) (<o> ^name step ^n <n>) (<x> ^step <v>) --> (<s> ^log <l>) (<l> ^n <n> ^rstep <v>)}
+sp {log*map (state <s> ^operator <o> ^epmem.result.mapping.node <nn>) (<o> ^name step ^n <n>) (<nn> ^retrieved <rv>) (<rv> ^<a> <v>) --> (<s> ^log <l>) (<l> ^n <n> ^mattr <a> ^mval <v>)}
+

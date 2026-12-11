@@ -1,0 +1,5 @@
+# PRec.sameResult, XInst.prefAct; Soar add_pref_to_results (numeric-indifferent is binary)
+chunk always
+sp {pa (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name a)}
+sp {pb (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name b)}
+sp {tt (state <s> ^superstate <ss> ^impasse tie) (<ss> ^operator <o> +) (<o> ^name a) --> (<ss> ^operator <o> = 1) (<ss> ^operator <o> = 2)}

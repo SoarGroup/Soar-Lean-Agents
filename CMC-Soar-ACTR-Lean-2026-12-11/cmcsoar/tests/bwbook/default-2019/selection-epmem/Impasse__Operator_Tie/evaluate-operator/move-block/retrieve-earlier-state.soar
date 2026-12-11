@@ -1,0 +1,41 @@
+sp {move-block*propose*retrieve-earlier-state
+   (state <s> ^name move-block
+             -^epmem.result. << success failure >>
+             -^initiated-next-state-retrieval yes)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name retrieve-earlier-state)
+}
+
+sp {apply*retrieve-earlier-state*using-parts-of-superstate*operator
+   (state <s> ^name move-block
+              ^operator.name retrieve-earlier-state
+              ^superstate <ss>
+              ^epmem.command <cmd>)
+-->
+   (<cmd> ^query <q>)}
+
+sp {apply*retrieve-earlier-state*using-operator
+   :o-support
+   (state <s> ^name move-block
+              ^operator.name retrieve-earlier-state
+              ^superstate <ss>
+              ^epmem.command.query <q>)
+   (<ss> ^operator <o>)
+   (<o> ^name move-block
+        ^destination <dd>
+        ^moving-block <mb>)
+-->
+   (<q> ^operator <new-o>)
+   (<new-o> ^destination <dd>
+            ^moving-block <mb>)}
+
+sp {apply*retrieve-earlier-state*using-parts-of-superstate*ontop
+   (state <s> ^name move-block
+              ^operator.name retrieve-earlier-state
+              ^superstate <ss>
+              ^epmem.command.query <q>)
+   (<ss> ^ontop <ontop>)
+-->
+   (<s> ^initiated-earlier-state-retrieval yes)
+   (<q> ^ontop <ontop>)}

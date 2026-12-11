@@ -1,0 +1,10 @@
+svs --enable
+svs S1.scene.sgel add box1 world v -1 -1 -1 1 -1 -1 -1 1 -1 1 1 -1 -1 -1 1 1 -1 1 -1 1 1 1 1 1 p 0.3 0.2 0.1 r 0.7854 0.1 0.3 s 0.1 0.2 0.3
+svs S1.scene.sgel add ball1 world b 0.5 p 1 2 3
+sp {propose*init (state <s> ^superstate nil -^name) --> (<s> ^operator.name init)}
+sp {apply*init (state <s> ^operator.name init ^svs.command <c>) -->
+  (<s> ^name t)
+  (<c> ^extract <e1> ^extract <e2> ^extract <e3>)
+  (<e1> ^type node_bbox ^a <a1>) (<a1> ^type node ^id box1)
+  (<e2> ^type distance ^a <a2> ^b <b2> ^distance_type centroid) (<a2> ^type node ^id box1) (<b2> ^type all_nodes)
+  (<e3> ^type volume ^a <a3>) (<a3> ^type all_nodes)}

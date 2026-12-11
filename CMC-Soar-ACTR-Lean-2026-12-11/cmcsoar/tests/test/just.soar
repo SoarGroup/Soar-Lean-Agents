@@ -1,0 +1,38 @@
+sp {sub*elaborate
+   (state <s> ^impasse no-change)
+   (<s> ^attribute state)
+   (<s> ^superstate <ss>)
+   (<ss> ^superstate nil)
+   (<ss> ^io <io>)
+-->
+   (<ss> ^hint <h>)
+   (<h> ^value 7)
+}
+sp {propose*use
+   (state <s> ^hint <h>)
+   (<h> ^value <x>)
+   -(<s> ^used <_v2>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name use)
+}
+sp {apply*use
+   (state <s> ^operator <o>)
+   (<o> ^name use)
+   (<s> ^hint <h>)
+   (<h> ^value <x>)
+-->
+   (<s> ^used <x>)
+}
+sp {propose*stop
+   (state <s> ^used <_v0>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name stop)
+}
+sp {apply*stop
+   (state <s> ^operator <o>)
+   (<o> ^name stop)
+-->
+   (halt)
+}

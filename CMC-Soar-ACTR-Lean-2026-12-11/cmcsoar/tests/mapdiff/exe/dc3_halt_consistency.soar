@@ -1,0 +1,4 @@
+# St.phaseLoop (Soar 9.6.5 do_one_top_level_phase): the consistency check after the halting cycle still runs.
+sp {prop (state <s> ^superstate nil) --> (<s> ^operator <o> + =) (<o> ^name go)}
+sp {app (state <s> ^operator <o>) (<o> ^name go) --> (<s> ^applied yes)}
+sp {hlt (state <s> ^applied yes ^operator <o> +) --> (<s> ^operator <o> -) (halt)}

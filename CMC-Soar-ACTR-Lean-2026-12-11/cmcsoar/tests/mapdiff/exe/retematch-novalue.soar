@@ -1,0 +1,12 @@
+# St.reteKey / St.reteMatchOf (Soar 9.6.5 p_node_left_addition): two ^foo elements give 4 matches of t.
+# Soar 9.6.5 fires t four times (two ^foo elements x two); soar-lean fires it twice (reteMatchOf/reteKey).
+sp {init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^foo xx ^foo yy)}
+sp {t
+   (state <s> ^superstate nil)
+   (<s> ^foo <v>)
+   (<s> ^foo)
+-->
+   (<s> ^out (make-constant-symbol |k|))}

@@ -1,0 +1,23 @@
+# gmatch / gmTry; Soar epmem_graph_match (bound_nodes erased on backtracking, a Soar defect)
+epmem --set learning on
+
+sp {init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^a <n1> ^b <n1> ^b <n2> ^c <n1> ^done t)
+}
+
+sp {propose-query
+   (state <s> ^superstate nil ^done t -^asked)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name query)
+}
+
+sp {apply-query
+   (state <s> ^operator.name query ^epmem.command <c>)
+-->
+   (<s> ^asked t)
+   (<c> ^query <q>)
+   (<q> ^a <x> ^b <x> ^c <y>)
+}

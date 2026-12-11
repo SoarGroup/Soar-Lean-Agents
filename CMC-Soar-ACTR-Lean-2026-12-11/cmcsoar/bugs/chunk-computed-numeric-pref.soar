@@ -1,0 +1,11 @@
+# Soar 9.6.5 crashes (segmentation fault) when it learns a rule whose only action is a numeric
+# indifferent preference with a computed value: make_production (production.cpp:444) takes the
+# rule for an RL rule (rl_valid_rule) and calls get_number_from_symbol(rhs_value_to_symbol(...))
+# on a function call, not a symbol. Run 4 decisions. Found 2026-11-02 in the agent library
+# (water-jug-look-ahead V1 with selection-RL.soar, rule
+# selection*select*partial-success-evaluation-becomes-numeric-preference).
+chunk always
+sp {propose*a (state <s> ^superstate nil -^done) --> (<s> ^operator <o> + ^depth 3) (<o> ^name a)}
+sp {propose*b (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name b)}
+sp {tie*value (state <s> ^impasse tie ^superstate <ss> ^item <o>) (<ss> ^depth <d>) --> (<ss> ^operator <o> = (+ 1 <d>))}
+sp {apply (state <s> ^operator <o>) --> (<s> ^done t)}

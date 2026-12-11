@@ -1,0 +1,5 @@
+# St.learnFrom (bottom-up results via St.resultSet); Soar get_results_for_instantiation, add_results_if_needed
+chunk always
+sp {ap (state <s> ^superstate nil) --> (<s> ^operator <o> +) (<o> ^name a)}
+sp {sub2 (state <s> ^impasse no-change ^attribute operator ^superstate.operator.name a) --> (<s> ^x <x>) (<x> ^color red)}
+sp {sub3 (state <s> ^impasse no-change ^attribute state ^superstate <s2>) (<s2> ^x <x> ^superstate <s1>) --> (<s1> ^a <x>)}

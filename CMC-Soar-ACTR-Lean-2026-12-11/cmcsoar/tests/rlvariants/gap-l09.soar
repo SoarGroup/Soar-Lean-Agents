@@ -1,0 +1,16 @@
+rl --set eligibility-trace-decay-rate 0.9
+rl --set eligibility-trace-tolerance 0.01
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0 ^phase act)}
+sp {propose*act-a (state <s> ^phase act ^count < 20) --> (<s> ^operator <o> + =) (<o> ^name act-a)}
+sp {propose*act-b (state <s> ^phase act ^count < 20) --> (<s> ^operator <o> + =) (<o> ^name act-b)}
+sp {rl*a (state <s> ^operator <o> + ^phase act) (<o> ^name act-a) --> (<s> ^operator <o> = 1.0)}
+sp {rl*b (state <s> ^operator <o> + ^phase act) (<o> ^name act-b) --> (<s> ^operator <o> = 0.2)}
+sp {rl*b2 (state <s> ^operator <o> + ^count > 4) (<o> ^name act-b) --> (<s> ^operator <o> = 0.3)}
+sp {apply*act (state <s> ^operator <o> ^phase act ^count <c>) (<o> ^name << act-a act-b >>) --> (<s> ^phase act - ^phase rest ^count <c> - ^count (+ <c> 1))}
+sp {propose*rest (state <s> ^phase rest) --> (<s> ^operator <o> +) (<o> ^name rest)}
+sp {propose*rest2 (state <s> ^phase rest2) --> (<s> ^operator <o> +) (<o> ^name rest2)}
+sp {apply*rest (state <s> ^operator.name rest) --> (<s> ^phase rest - ^phase rest2)}
+sp {apply*rest2 (state <s> ^operator.name rest2) --> (<s> ^phase rest2 - ^phase act)}
+sp {reward*a (state <s> ^reward-link <r> ^phase rest ^count > 2) --> (<r> ^reward.value 2)}
+sp {reward*b (state <s> ^reward-link <r> ^phase rest2) --> (<r> ^reward.value -1)}

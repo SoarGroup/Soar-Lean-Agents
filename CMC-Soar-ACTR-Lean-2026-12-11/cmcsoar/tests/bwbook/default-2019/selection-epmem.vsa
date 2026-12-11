@@ -1,0 +1,19 @@
+VERSION 4
+\selection-epmem\selection-epmem.dm
+0	ROOT selection-epmem selection-epmem 1
+1	0	FOPERATOR _firstload _firstload.soar 2
+2	0	FOLDER all all 3
+3	0	FOLDER elaborations elaborations 4
+4	0	FOPERATOR _readme _readme.soar 16
+5	0	HLIOPERATOR Impasse__Operator_Tie Impasse__Operator_Tie.soar Impasse__Operator_Tie 6 5
+6	5	FOPERATOR elaborations elaborations.soar 6
+7	5	HLOPERATOR evaluate-operator evaluate-operator.soar evaluate-operator 10 7
+8	7	HLIOPERATOR Impasse__State_No-Change Impasse__State_No-Change.soar Impasse__State_No-Change 33 8
+9	8	FOPERATOR elaborations elaborations.soar 9
+10	7	HLOPERATOR move-block move-block.soar move-block 40 10
+11	10	FOPERATOR elaborations elaborations.soar 11
+12	10	OPERATOR failed-retrieval failed-retrieval.soar 12
+13	10	OPERATOR next-state next-state.soar 13
+14	10	OPERATOR retrieve-earlier-state retrieve-earlier-state.soar 14
+15	10	OPERATOR update-superstate update-superstate.soar 15
+END

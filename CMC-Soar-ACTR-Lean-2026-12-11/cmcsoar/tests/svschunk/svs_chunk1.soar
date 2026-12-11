@@ -1,0 +1,13 @@
+chunk always
+svs --enable
+svs S1.scene.sgel add w1 world p 0 0 1
+svs S1.scene.sgel add c1 w1 v 0 0 0 1 0 0 0 1 0 0 0 1 p 1 1 1
+svs S1.scene.sgel add b2 world b 0.5 p 2 0 0
+svs S1.scene.sgel tag add c1 kind cube
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {top*propose*go (state <s> ^superstate nil ^step {<n> < 3}) --> (<s> ^operator <o> +) (<o> ^name go ^num <n>)}
+sp {sub*result (state <s> ^superstate <ss> ^svs.spatial-scene.child <c>) (<ss> ^operator.name go) (<c> ^id <id> ^child.kind <k>) --> (<ss> ^seen <id> ^kind <k>)}
+sp {sub*cmds (state <s> ^superstate.operator.name go ^svs.command <c>) --> (<c> ^extract <e>) (<e> ^type node_position ^a <a>) (<a> ^type all_nodes)}
+sp {sub*propose*finish (state <s> ^superstate.operator.name go ^svs.command.extract.result.record.value.x <x>) --> (<s> ^operator <o> +) (<o> ^name finish ^x <x>)}
+sp {sub*apply*finish (state <s> ^operator <o> ^superstate <ss>) (<o> ^name finish ^x <x>) (<ss> ^step <n>) --> (<ss> ^step <n> - ^step (+ <n> 1) ^last-x <x>)}

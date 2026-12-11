@@ -1,0 +1,44 @@
+### Detect Goal Achievement
+###
+###
+##P11*halt*all-blocks-in-desired-position
+##If block A is in-place and 
+##   block B is in-place and 
+##   block C is in-place 
+##then 
+##   write “Goal Achieved” and 
+##   halt
+#
+sp {P11*halt*all-blocks-in-desired-position
+   (state <s> ^name blocks-world
+              ^desired <ds>
+              ^inplace-object.name A
+              ^inplace-object.name B
+              ^inplace-object.name C)
+-->
+   (<s> ^success <ds>)
+   (write (crlf) |TASK: Finished Stacking the Blocks.|)}
+
+sp {all-blocks-in-desired-position*value
+   (state <s> -^superstate nil
+               ^name blocks-world
+               ^desired <ds>
+               ^move-count <mc>
+               ^inplace-object.name A
+               ^inplace-object.name B
+               ^inplace-object.name C)
+-->
+   (<s> ^numeric-value <mc>)
+   (write (crlf) |Solved with | <mc> | steps.|)
+}
+
+
+sp {all-blocks-in-desired-position*move-count
+   (state <s> ^name blocks-world
+              ^success <ds>
+              ^desired <ds>
+              ^move-count <mc>)
+-->
+   (write (crlf) |Solved with | <mc> | steps.|)
+}
+

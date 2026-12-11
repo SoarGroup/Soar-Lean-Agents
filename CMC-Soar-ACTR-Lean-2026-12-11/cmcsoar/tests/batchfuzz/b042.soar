@@ -1,0 +1,78 @@
+smem --enable
+
+smem --add {
+   (<l0> ^kind x ^val 1 ^tag 2)
+   (<l1> ^kind x ^val 2 ^tag 1)
+}
+
+
+
+sp {init
+   (state <s> ^superstate nil -^step)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name init)
+}
+
+sp {apply*init
+   (state <s> ^operator.name init)
+-->
+   (<s> ^step 0)
+}
+
+sp {propose*wait
+   (state <s> ^step <n> < 3)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name wait ^n <n>)
+}
+
+sp {apply*wait
+   (state <s> ^operator <o>)
+   (<o> ^name << wait ask >> ^n <n>)
+-->
+   (<s> ^step <n> - ^step (+ <n> 1))
+}
+
+sp {propose*ask
+   (state <s> ^step 3)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name ask ^n 3)
+}
+
+sp {apply*ask
+   (state <s> ^operator.name ask ^smem.command <c>)
+-->
+   (<c> ^query <q>)
+   (<q> ^kind x)
+}
+
+sp {obs0
+   (<s> ^step 4 ^io.input-link.sensor <r>)
+   (<r> ^val <v> ^tag 2)
+-->
+   (<s> ^operator <p> + =)
+   (<p> ^name pick0 ^v <v>)
+}
+
+sp {obs1
+   (<s> ^step 4 ^io.input-link.sensor <r>)
+   (<r> ^val <v>)
+-->
+   (<s> ^operator <p> + =)
+   (<p> ^name pick1 ^v <v>)
+}
+
+sp {apply*pick
+   (state <s> ^operator <p>)
+   (<p> ^name << pick0 pick1 pick2 pick3 pickboth >> ^v <v>)
+-->
+   (<s> ^picked <v>)
+}
+
+sp {done
+   (state <s> ^picked <v>)
+-->
+   (halt)
+}

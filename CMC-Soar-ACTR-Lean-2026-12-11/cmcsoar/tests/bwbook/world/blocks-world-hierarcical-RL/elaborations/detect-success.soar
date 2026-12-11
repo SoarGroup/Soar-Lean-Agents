@@ -1,0 +1,20 @@
+
+sp {P11*all-blocks-in-desired-position
+   (state <s> ^name blocks-world
+              ^reward-link <r>
+              ^inplace-object.name A
+              ^inplace-object.name B
+              ^inplace-object.name C)
+-->
+   (<r> ^reward.value 1)}
+
+### Need to have at least one elaborations
+### between when reward is given and when Soar halts.
+
+sp {halt
+   (state <s> ^name blocks-world
+              ^reward-link.reward.value 1)
+-->
+   (write (crlf) |TASK: Finished Stacking the Blocks.|)
+   (halt)}
+

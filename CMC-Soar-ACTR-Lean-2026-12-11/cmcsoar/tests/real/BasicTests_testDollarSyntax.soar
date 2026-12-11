@@ -1,0 +1,42 @@
+sp {test-complete
+    (state <s> ^result-complex <c> ^result-longhand <b> ^result-shorthand <a>)
+    -->
+    (write (crlf) |All tests completed successfully!|)
+    (write (crlf) |Shorthand result: | <a>)
+    (write (crlf) |Longhand result: | <b>)
+    (write (crlf) |Complex result: | <c>)
+    (halt)
+}
+
+sp {test-complex-conjunctive
+    (state <s> ^value { $$ <z> < 5 <z> })
+    -->
+    (<s> ^result-complex <z>)
+}
+
+sp {test-longhand
+    (state <s> ^name $ <y>)
+    -->
+    (<s> ^result-longhand <y>)
+}
+
+sp {test-shorthand
+    (state <s> ^value $ <x>)
+    -->
+    (<s> ^result-shorthand <x>)
+}
+
+sp {init
+    (state <s> ^superstate nil)
+    -->
+    (<s> ^value 3 ^name test)
+    (write (crlf) |=== Testing Dollar Syntax Printing ===|)
+    (write (crlf) |Printing test-shorthand rule:|)
+    (write (cmd print test-shorthand))
+    (write (crlf) |Printing test-longhand rule:|)
+    (write (cmd print test-longhand))
+    (write (crlf) |Printing test-complex-conjunctive rule:|)
+    (write (cmd print test-complex-conjunctive))
+    (write (crlf) |=== End Printing Test ===|)
+}
+

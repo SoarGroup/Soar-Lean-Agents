@@ -1,0 +1,7 @@
+# a rule redefined by a text that fails to parse: Soar excises the old rule when it reads the
+# name, then stops loading; `2.5.` is the number 2.5 and a dot, an illegal right-hand-side value
+sp {propose*init (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^done yes)}
+sp {mark (state <s> ^done yes) --> (<s> ^marked yes)}
+sp {mark (state <s> ^done yes) --> (<s> ^marked 2.5. ^other 1)}
+sp {after (state <s> ^done yes) --> (<s> ^after yes)}

@@ -1,0 +1,5 @@
+# moves toward a goal position given on the input link; the environment moves it
+sp {propose*move (state <s> ^io.input-link <il>) (<il> ^x <x> ^goal <g>) (<il> -^x <g>) --> (<s> ^operator <o> +) (<o> ^name move ^dir (ifeq 1 1 east west) ^from <x>)}
+sp {apply*move (state <s> ^operator <o> ^io.output-link <ol>) (<o> ^name move ^dir <d> ^from <x>) --> (<ol> ^move <m>) (<m> ^dir <d> ^from <x>)}
+sp {apply*clean (state <s> ^operator <o> ^io.output-link <ol>) (<ol> ^move <m>) (<m> ^status complete) --> (<ol> ^move <m> -)}
+sp {done (state <s> ^io.input-link <il>) (<il> ^x <g> ^goal <g>) --> (<s> ^arrived yes)}

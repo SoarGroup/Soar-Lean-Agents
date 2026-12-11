@@ -1,0 +1,22 @@
+# If an block does not have another block ontop of it, it is clear.
+
+sp {P1*elaborate*block*clear*gripper
+   (state <s>  ^name blocks-world
+               ^world <w>)
+   (<w> ^object <block>
+       -^gripper.holding <block>
+       -^ontop.bottom-block <block>)
+-->
+   (<w> ^clear <block>)
+}
+
+# Table is always clear
+
+sp {blocks-world*elaborate*table*clear
+   (state <s> ^name blocks-world
+              ^world <w>)
+   (<w> ^object <object>)
+   (<object> ^type table)
+-->
+   (<w> ^clear <object>)
+}

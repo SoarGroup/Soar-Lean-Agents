@@ -1,0 +1,48 @@
+###
+### Initialize the state
+###
+
+## Propose the initialize-blocks-world operator
+## uses the creation of ^ontop to indicate state is initialized
+
+sp {P0*propose*initialize-blocks-world
+   (state <s> ^superstate nil
+             -^ontop)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name initialize-blocks-world)}
+
+## Apply the initialize-blocks-world operator
+## Modify this rule to change the initial state or the goal.
+## The initial state and the desired state must share the same
+## identifiers for the objects 
+## (<blockA>, <blockB>, <blockC>, <table>) because of
+## the way the goal is detecte by P4.
+#
+sp {P0*apply*initialize-blocks-world
+   (state <s> ^operator.name initialize-blocks-world)
+-->
+   (<s> ^problem-space.name move-single-unit-block
+        ^ontop <ontop1> <ontop2> <ontop3>
+        ^object <blockA> <blockB> <blockC> <table>
+        ^desired <ds>)
+   (<ontop1> ^top-block <blockC>
+             ^bottom-block <blockA>)
+   (<ontop2> ^top-block <blockA>
+             ^bottom-block <table>)
+   (<ontop3> ^top-block <blockB>
+             ^bottom-block <table>)
+   (<blockA> ^name A ^type block)
+   (<blockB> ^name B ^type block)
+   (<blockC> ^name C ^type block)
+   (<table> ^name table ^type table)
+   (write (crlf) |Simple Internal Blocks World.|)
+   (write (crlf) |Initial state has C on A, A on table, and B on the table.|)
+   (<ds> ^ontop <dontop1> <dontop2> <dontop3>)
+   (<dontop1> ^top-block <blockA>
+              ^bottom-block <blockB>)
+   (<dontop2> ^top-block <blockB>
+              ^bottom-block <blockC>)
+   (<dontop3> ^top-block <blockC>
+              ^bottom-block <table>)
+   (write (crlf) |The goal is to get A on B on C on the table.|)}

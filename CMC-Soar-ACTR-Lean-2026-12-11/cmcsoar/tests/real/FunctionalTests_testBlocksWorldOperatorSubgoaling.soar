@@ -1,0 +1,166 @@
+sp {move-block*elaborate*copy*superstate
+    (state <s> ^type operator-subgoal ^superstate <ss>)
+    (<ss>
+          ^{ <> choices <> impasse <> clear <> name <> quiescence <> superstate <> attribute <> operator <> desired <att> } <value>)
+    -->
+    (<s> ^<att> <value>)
+}
+
+sp {move-block*elaborate*operator-subgoal
+    (state <s> ^impasse no-change ^attribute operator ^superstate <s*1>)
+    (<s*1> ^operator <so>)
+    (<so> ^destination <des> ^moving-block <mb>)
+    -->
+    (<s> ^type operator-subgoal ^name blocks-world ^desired <d>)
+    (<d> ^clear <mb> ^clear <des>)
+}
+
+sp {blocks-world*apply*operator*move-block*change-ontop
+    (state <s> ^clear <tblock> ^operator <o> ^clear <mblock> ^ontop <ontop>)
+    (<o> ^destination <tblock> ^moving-block <mblock>)
+    (<ontop> ^top-block <mblock> ^bottom-block { <> <tblock> <object> })
+    -->
+    (<ontop> ^bottom-block <tblock> ^bottom-block <object> -)
+}
+
+sp {blocks-world*propose*operator
+    (state <s> ^name blocks-world ^object <blockA>
+          ^object { <> <blockA> <object> })
+    (<blockA> ^type block)
+   -{ (<s> ^ontop <ontop>)
+      (<ontop> ^top-block <blockA> ^bottom-block <object>)}
+    -->
+    (<s> ^operator <o> + ^operator <o> =)
+    (<o> ^name move-block ^moving-block <blockA> ^destination <object>)
+}
+
+sp {blocks-world*apply*initialize-blocks-world-operator-subgoaling
+    (state <s> ^operator <o*1>)
+    (<o*1> ^name initialize-blocks-world-operator-subgoaling)
+    -->
+    (<s> ^name blocks-world ^ontop <ontop1> ^ontop <ontop2> ^ontop <ontop3>
+           ^object <blockA> ^object <blockB> ^object <blockC> ^object <table>
+           ^desired <ds>)
+    (<ontop1> ^top-block <blockA> ^bottom-block <blockB>)
+    (<ontop2> ^top-block <blockB> ^bottom-block <table>)
+    (<ontop3> ^top-block <blockC> ^bottom-block <table>)
+    (<blockA> ^name A ^type block)
+    (<blockB> ^name B ^type block)
+    (<blockC> ^name C ^type block)
+    (<table> ^name table ^type table)
+    (write (crlf) |Simple Blocks World - just move blocks.|)
+    (write (crlf) |Initial state has A on B, B on table, and C on the table.|)
+    (<ds> ^ontop <dontop1> ^ontop <dontop2> ^ontop <dontop3>)
+    (<dontop1> ^top-block <blockA> ^bottom-block <blockB>)
+    (<dontop2> ^top-block <blockB> ^bottom-block <blockC>)
+    (<dontop3> ^top-block <blockC> ^bottom-block <table>)
+    (write (crlf) |The goal is to get A on B on C on the table.|)
+}
+
+sp {blocks-world*propose*initialize-blocks-world-operator-subgoalin
+    (state <s> ^superstate nil -^name <n*1>)
+    -->
+    (<s> ^operator <o> +)
+    (<o> ^name initialize-blocks-world-operator-subgoaling)
+}
+
+sp {blocks-world*avoid*clobbering*clear-block
+    (state <s> ^desired <d*1> ^operator <o> +)
+    (<o> ^destination <ub>)
+    (<d*1> ^clear <ub>)
+    -->
+    (<s> ^operator <o> <)
+}
+
+sp {blocks-world*prefer*ontop
+    (state <s> ^desired <d*1> ^operator <o> +)
+    (<o> ^destination <db> ^moving-block <mb>)
+    (<d*1> ^ontop <ot>)
+    (<ot> ^top-block <mb> ^bottom-block <db>)
+    -->
+    (<s> ^operator <o> >)
+}
+
+sp {blocks-world*prefer*clear-block
+    (state <s> ^desired <d*1> ^operator <o> + ^ontop <ot>)
+    (<o> ^destination <d*2> ^moving-block <mb>)
+    (<ot> ^top-block <mb> ^bottom-block { <> <d*2> <ub> })
+    (<d*1> ^clear <ub>)
+    -->
+    (<s> ^operator <o> >)
+}
+
+sp {blocks-world*monitor*avoid*clobber*clear
+    (state <s> ^desired <d*1> ^operator <o> +)
+    (<o> ^destination <db> ^moving-block <mb>)
+    (<d*1> ^clear <db>)
+    (<db> ^name <db-name>)
+    (<mb> ^name <mb-name>)
+    -->
+    (write (crlf) |Avoid moving | <mb-name> | to | <db-name> | so don't clobber clear | <db-name> | goal.|)
+}
+
+sp {blocks-world*monitor*prefer*ontop
+    (state <s> ^desired <d*1> ^operator <o> +)
+    (<o> ^destination <db> ^moving-block <mb>)
+    (<db> ^name <db-name>)
+    (<mb> ^name <mb-name>)
+    (<d*1> ^ontop <ot>)
+    (<ot> ^top-block <mb> ^bottom-block <db>)
+    -->
+    (write (crlf) |Prefer move | <mb-name> | to | <db-name>)
+}
+
+sp {blocks-world*monitor*prefer*clear-block
+    (state <s> ^desired <d*1> ^operator <o> + ^ontop <ot>)
+    (<o> ^destination <db> ^moving-block <mb>)
+    (<db> ^name <db-name>)
+    (<mb> ^name <mb-name>)
+    (<ot> ^top-block <mb> ^bottom-block { <> <db> <ub> })
+    (<d*1> ^clear <ub>)
+    (<ub> ^name <ub-name>)
+    -->
+    (write (crlf) |Prefer move | <mb-name> | --> | <db-name> | to clear | <ub-name>)
+}
+
+sp {blocks-world*monitor*world-state
+    (state <s> ^ontop <ontop>)
+    (<ontop> ^top-block <t*1> ^bottom-block <b*1>)
+    (<b*1> ^name <bottom-name>)
+    (<t*1> ^name <top-name>)
+    -->
+    (write (crlf) |  ontop(| <top-name> |,| <bottom-name> |)|)
+}
+
+sp {blocks-world*elaborate*state*success
+    (state <s> ^desired <ds> ^ontop <ontopa3>
+          ^ontop { <> <ontopa3> <ontopa2> }
+          ^ontop { <> <ontopa2> <> <ontopa3> <ontopa1> })
+    (<ds> ^ontop <ontop3> ^ontop { <> <ontop3> <ontop2> }
+          ^ontop { <> <ontop2> <> <ontop3> <ontop1> })
+    (<ontop3> ^top-block <blockC> ^bottom-block <table>)
+    (<ontop2> ^bottom-block <blockC> ^top-block <blockB>)
+    (<ontop1> ^bottom-block <blockB> ^top-block <blockA>)
+    (<ontopa3> ^top-block <blockC> ^bottom-block <table>)
+    (<ontopa2> ^top-block <blockB> ^bottom-block <blockC>)
+    (<ontopa1> ^top-block <blockA> ^bottom-block <blockB>)
+    -->
+    (halt)
+    (write (crlf) |Achieved Goal.|)
+}
+
+sp {blocks-world*elaborate*state*clear-table
+    (state <s> ^name blocks-world ^object <object>)
+    (<object> ^type table)
+    -->
+    (<s> ^clear <object>)
+}
+
+sp {blocks-world*elaborate*state*clear
+    (state <s> ^name blocks-world ^object <block>)
+   -{ (<s> ^ontop <o*1>)
+      (<o*1> ^bottom-block <block>)}
+    -->
+    (<s> ^clear <block>)
+}
+

@@ -1,0 +1,17 @@
+wma --set petrov-approx on
+wma --set decay-thresh 2
+wma --set decay-rate 0.5
+wma --set activation on
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0 ^obj <o0> ^obj <o1> ^obj <o2>) (<o0> ^id 0 ^p v3) (<o1> ^id 1 ^r v3) (<o2> ^id 2 ^p v2)}
+sp {propose*step (state <s> ^count {<c> < 20}) --> (<s> ^operator <o> + =) (<o> ^name step)}
+sp {apply*step (state <s> ^operator.name step ^count <c>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {apply*set0 (state <s> ^operator.name step ^count <c> ^obj <x>) (<x> ^id 1) (<x> ^q <old>) --> (<x> ^q <old> - ^q v1)}
+sp {apply*set1 (state <s> ^operator.name step ^count <c> ^obj <x>) (<x> ^id 2) (<x> ^p <old>) --> (<x> ^p <old> - ^p v1)}
+sp {apply*set2 (state <s> ^operator.name step ^count <c> ^obj <x>) (<x> ^id 1) (<x> ^p <old>) --> (<x> ^p <old> - ^p v1)}
+sp {apply*touch3 (state <s> ^operator.name step ^count <c> ^obj <x>) (<x> ^id 2) (<s> ^count {> 7}) (<x> ^p <v> ^p <w>) --> (<x> ^seen <n>) (<n> ^c <c> ^v <v>)}
+sp {apply*set4 (state <s> ^operator.name step ^count <c> ^obj <x>) (<x> ^id 1) (<x> ^q <old>) --> (<x> ^q <old> - ^q v3)}
+sp {apply*set5 (state <s> ^operator.name step ^count <c> ^obj <x>) (<x> ^id 2) (<x> ^p <old>) --> (<x> ^p <old> - ^p v3)}
+sp {elab0 (state <s> ^count <c> {> 0}) --> (<s> ^e0 (+ <c> 100))}
+sp {elab1 (state <s> ^count <c> {> 0}) --> (<s> ^e1 (+ <c> 100))}
+sp {elab2 (state <s> ^count <c> {> 0}) --> (<s> ^e2 (+ <c> 100))}

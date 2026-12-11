@@ -1,0 +1,19 @@
+# Classic 3 block blocks world
+# Modified from the Soar Book
+# John E. Laird
+# University of Michigan
+# 11/2/2019
+# Soar version 9.6
+# Updated 12/27/2022
+# In this formulation, clear is computed as an elaboration
+# (in elaborations/clear). The table is always clear
+
+## Modified to work with ^world pointer.
+## Added precondition to operator proposal and execution
+
+# Give information to the rule reording algorithm to make the match more efficient.
+multi-attributes ontop 3
+multi-attributes clear 4
+multi-attributes in-place 3
+multi-attributes objects 4
+multi-attributes operator 9

@@ -1,0 +1,3 @@
+# St.justifyResults; Soar learn_rule_from_instance (no conditions: no justification)
+sp {a*p (state <s> ^superstate nil -^r) --> (<s> ^operator <o> + =) (<o> ^name a)}
+sp {sub (state <s> ^impasse no-change ^superstate <ss>) --> (<ss> ^r 1)}

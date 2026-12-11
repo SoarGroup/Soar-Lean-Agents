@@ -1,0 +1,3 @@
+max-elaborations 3
+sp {grow (state <s> ^superstate nil ^n <n> < 50) --> (<s> ^n (+ <n> 1))}
+sp {init (state <s> ^superstate nil -^n) --> (<s> ^n 0)}

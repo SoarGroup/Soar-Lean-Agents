@@ -1,0 +1,26 @@
+## Failure when state no-change - also an opportunity
+sp {default*generic*opsub*failure*no-operator
+   :default
+   (state <s> ^superstate <ss>
+              ^impasse no-change
+              ^attribute state
+              ^quiescence t)
+   (<ss> ^type operator-subgoal
+         ^desired <d>)
+-->
+   (<ss> ^failure <d>)}
+
+
+###########################################################################################################################
+## Maybe this should add an augmentation to the superoperator to say that it failed.
+## Then can have knowledge about what to do when that operator failed. Maybe reject it?
+## If that operator is being evaluated for a look ahead - in subgoal of evaluation, then could mark that evaluation as faile.
+sp {default*generic*opsub*failure*no-operator*pass-back-failure
+   :default
+   (state <s> ^superstate <ss>
+              ^failure <d>
+              ^desired <d>
+              ^type operator-subgoal)
+   (<ss> ^desired <d1>)
+-->
+   (<ss> ^failure <d1>)}

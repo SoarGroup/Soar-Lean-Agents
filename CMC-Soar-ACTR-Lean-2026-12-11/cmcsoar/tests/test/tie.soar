@@ -1,0 +1,40 @@
+sp {propose*a
+   (state <s> ^superstate nil)
+   -(<s> ^done <_v1>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name a)
+}
+sp {propose*b
+   (state <s> ^superstate nil)
+   -(<s> ^done <_v1>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name b)
+}
+sp {tie*prefer-b
+   (state <s> ^impasse tie)
+   (<s> ^superstate <ss>)
+   (<s> ^item <o>)
+   (<o> ^name b)
+-->
+   (<ss> ^operator <o> >)
+}
+sp {apply*any
+   (state <s> ^operator <o>)
+   (<o> ^name <n>)
+-->
+   (<s> ^done <n>)
+}
+sp {propose*stop
+   (state <s> ^done <_v0>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name stop)
+}
+sp {apply*stop
+   (state <s> ^operator <o>)
+   (<o> ^name stop)
+-->
+   (halt)
+}

@@ -1,0 +1,8 @@
+# Reorder.costPos (Soar 9.6.5 cost_of_adding_condition, simplify_test): (<s> ^foo) has no equality
+# test on its value, so Soar gives it a dummy variable (production_reorder.cpp:298-301), cost 8,
+# and joins it before ^bar (multi-valued, cost 40); the order of t's firings follows the join order
+# and shows in the k1..k12 attribute names.
+multi-attributes bar 5
+sp {init (state <s> ^superstate nil) --> (<s> ^bar b0 ^bar b2 ^baz z0 ^foo f1 ^foo f0 ^baz z1 ^bar b1)}
+sp {t (state <s> ^superstate nil) (<s> ^foo) (<s> ^bar <b>) (<s> ^baz <z>)
+   --> (write |t | <b> | | <z> (crlf)) (<s> ^(make-constant-symbol |k|) <b> ^(make-constant-symbol |j|) <z>)}

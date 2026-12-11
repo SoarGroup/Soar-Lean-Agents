@@ -1,0 +1,24 @@
+# LEnv.learn / negInTc; Soar cond_is_in_tc
+chunk always
+
+sp {init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^a 1 ^c 2)
+}
+
+sp {propose
+   (state <s> ^superstate nil -^res)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name go)
+}
+
+sp {sub-result
+   (state <s> ^superstate <ss>)
+   (<ss> ^c <c>)
+  -{(<ss> ^a <x>)
+    (<s> ^b <x>)}
+-->
+   (<ss> ^res <c>)
+}

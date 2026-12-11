@@ -1,0 +1,36 @@
+
+############################################
+##  Regular proposal 
+
+sp {put-down*propose*move-gripper-down
+   (state <s> ^name put-down              
+              ^world.gripper.position up
+              ^desired.destination <dblock>
+              ^world.gripper.above <dblock>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name move-gripper-down
+         ^preconditions true)
+}
+
+sp {pick-up*select*move-gripper-down
+   (state <s> ^name pick-up
+              ^world.gripper.position up
+              ^desired.moving-block <mblock>
+              ^world.gripper.above <mblock>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name move-gripper-down
+         ^preconditions true)
+}
+
+##################
+## For external operator implementation
+#
+sp {apply*down-gripper*pass*top-state
+   (state <s> ^operator.name move-gripper-down
+              ^top-state.io.output-link.gripper <gripper>)
+-->
+   (<gripper> ^command down)
+}
+

@@ -1,0 +1,15 @@
+##P11*halt*all-blocks-in-desired-position
+##If block A is in-place and 
+##   block B is in-place and 
+##   block C is in-place 
+##then 
+##   write “Goal Achieved” and 
+##   halt
+
+sp {P11*halt*all-blocks-in-desired-position
+   (state <s> ^inplace-object.name A
+              ^inplace-object.name B
+              ^inplace-object.name C)
+-->
+   (write (crlf) |Goal Achieved.|)
+   (halt)}

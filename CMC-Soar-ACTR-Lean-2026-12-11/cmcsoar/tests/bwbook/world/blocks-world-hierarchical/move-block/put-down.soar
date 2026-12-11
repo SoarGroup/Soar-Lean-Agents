@@ -1,0 +1,24 @@
+sp {move-block*propose*put-down
+   (state <s> ^name move-block
+              ^desired.destination <block>
+              ^world <w>)
+   (<w> ^gripper.holding { <> nothing <> <block> <mblock>}
+        ^clear <block>)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name put-down
+        ^preconditions true
+        ^destination <block>
+        ^moving-block <mblock>)
+}
+
+############# Monitor
+sp {move-block*monitor*putdown
+   (state <s> ^name move-block
+              ^world.gripper.holding.name <mname>
+              ^operator <o>)
+   (<o> ^name put-down
+        ^destination.name <dname>)
+-->
+   (write (crlf) |Put | <mname> | on | <dname>)}
+

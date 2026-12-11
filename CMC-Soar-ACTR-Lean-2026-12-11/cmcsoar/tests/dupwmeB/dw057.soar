@@ -1,0 +1,47 @@
+sp {init
+   (state <s> ^superstate nil -^step)
+-->
+   (<s> ^step 0)
+}
+sp {tick
+   (state <s> ^superstate nil ^step <n> < 5)
+-->
+   (<s> ^step <n> - ^step (+ <n> 1))
+}
+sp {propose*a
+   (state <s> ^superstate nil ^step 5 -^done)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name a)
+}
+sp {propose*b
+   (state <s> ^superstate nil ^step 4 -^done)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name b)
+}
+sp {remake*top0
+   (state <s> ^superstate nil ^step {>= 0 <= 4})
+-->
+   (<s> ^io <io>)
+}
+sp {remake*sub0
+   (state <s> ^superstate <ss> ^impasse tie ^quiescence t)
+-->
+   (<s> ^attribute operator)
+}
+sp {remake*sub1
+   (state <s> ^superstate <ss> ^impasse tie ^quiescence t)
+-->
+   (<s> ^attribute operator)
+}
+sp {probe0
+   (state <s> ^superstate nil ^io <io>)
+-->
+   (write |probe0 | (crlf))
+}
+sp {probe1
+   (state <s> ^superstate nil ^type state)
+-->
+   (write |probe1 | (crlf))
+}

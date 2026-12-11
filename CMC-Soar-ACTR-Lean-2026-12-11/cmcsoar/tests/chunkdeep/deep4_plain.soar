@@ -1,0 +1,31 @@
+chunk always
+
+sp {init
+   (state <s> ^superstate nil)
+-->
+   (<s> ^topstate <s> ^x <x> ^x <x2>)
+   (<x> ^val 1 ^k <k> ^a <a1>)
+   (<a1> ^b <b1>)
+   (<b1> ^c <c1>)
+   (<c1> ^d 7)
+   (<x2> ^val 1 ^k <k2>)
+}
+sp {propose*op1
+   (state <s> ^superstate nil)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name op1)
+}
+sp {elaborate*topstate
+   (state <s> ^superstate.topstate <ts>)
+-->
+   (<s> ^topstate <ts>)
+}
+sp {sub*result
+   (state <s> ^topstate <ts> ^superstate.operator.name op1)
+   (<ts> ^x <x>)
+   (<x> ^val 1 ^k <k>)
+   -{ (<x> ^a <y0>) -{ (<y0> ^b <y1>) -{ (<y1> ^c <y2>) -{ (<y2> ^d 1) } } } }
+-->
+   (<ts> ^result <x>)
+}

@@ -1,0 +1,69 @@
+sp {move-block*propose*pick-up*search
+   (state <s> ^name move-block
+              ^parameters.pick-up-search substate
+              ^world <w>)
+   (<w> ^gripper.holding nothing
+        ^clear <block>)
+   (<block> ^type block)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name pick-up
+         ^moving-block <block>)
+}
+
+sp {move-block*propose*pick-up*no-search
+   (state <s> ^name move-block
+              ^parameters.pick-up-search rules
+              ^world <w>
+              ^desired.moving-block <block>)
+   (<w> ^gripper.holding nothing
+        ^clear <block>)
+   (<block> ^type block)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name pick-up
+         ^preconditions true
+         ^moving-block <block>)
+}
+
+sp {move-block*monitor*pickup
+   (state <s> ^name move-block
+              ^operator <o>)
+   (<o> ^name pick-up
+        ^moving-block.name <name>)
+-->
+   (write (crlf) |Pickup block | <name>)}
+
+
+############# Rules for implementing pickup
+
+sp {move-block*apply*pick-up
+   (state <s> ^name move-block
+              ^parent-evaluation <e>
+              ^parameters.pick-up-implementation rules
+              ^operator <o>
+              ^world <w>)
+   (<w> ^gripper <grip>
+        ^ontop <ontop>)
+   (<grip> ^holding nothing)
+   (<ontop> ^top-block <mblock>
+            ^bottom-block <dblock>)
+   (<o> ^name pick-up
+        ^preconditions true
+        ^moving-block <mblock>)
+-->
+   (<ontop> ^bottom-block <dblock> -
+            ^last-bottom-block <dblock>)
+   (<grip> ^holding nothing -
+           ^holding <mblock>)
+}
+
+sp {apply*pick-up*applied
+   (state <s> ^operator <op>
+              ^world.gripper.holding <mblock>)
+   (<op> ^name pick-up
+         ^preconditions true
+         ^moving-block <mblock>)
+-->
+   (<op> ^applied true)
+}

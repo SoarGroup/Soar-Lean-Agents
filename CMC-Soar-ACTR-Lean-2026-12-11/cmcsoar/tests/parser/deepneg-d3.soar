@@ -1,0 +1,15 @@
+# negations nested three and four deep
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0 ^a <x1> ^a <x2>) (<x1> ^b <y1>) (<y1> ^c 1) (<x2> ^b <y2>) (<y2> ^c 2)}
+sp {propose*step (state <s> ^step <n> < 4) --> (<s> ^operator <o> +) (<o> ^name step ^n <n>)}
+sp {apply*step0 (state <s> ^operator <o> ^step 0 ^a <x>) (<o> ^name step) (<x> ^b.c 2) --> (<x> ^b <z>) (<z> ^c 1)}
+sp {apply*step1 (state <s> ^operator <o> ^step 1 ^a <x>) (<o> ^name step) (<x> ^b <y>) (<y> ^c 1) --> (<y> ^d yes)}
+sp {apply*step2 (state <s> ^operator <o> ^step 2 ^a <x>) (<o> ^name step) (<x> ^b <y>) (<y> ^d yes) --> (<y> ^d yes -)}
+sp {apply*count (state <s> ^operator <o> ^step <n>) (<o> ^name step ^n <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {three (state <s> ^superstate nil ^step) -{ (<s> ^a <x>) -{ (<x> ^b <y>) -{ (<y> ^c 1) } } } --> (<s> ^three yes)}
+sp {three-b (state <s> ^superstate nil ^step) -{ (<s> ^a <x>) -{ (<x> ^b <y>) -{ (<y> ^c 1) } -{ (<y> ^c 2) } } } --> (<s> ^three-b yes)}
+sp {four (state <s> ^superstate nil ^step) -{ (<s> ^a <x>) -{ (<x> ^b <y>) (<y> ^c <c>) -{ (<y> ^d yes) -{ (<s> ^step 3) } } } } --> (<s> ^four yes)}
+sp {mixed (state <s> ^superstate nil ^step <n>) -{ (<s> ^a <x>) -(<x> ^zzz) -{ (<x> ^b <y>) -{ (<y> ^c <n>) } } } --> (<s> ^mixed <n>)}
+sp {structneg (state <s> ^superstate nil ^step) -(<s> ^a (<x> -^b.c 2)) --> (<s> ^structneg yes)}
+sp {structneg2 (state <s> ^superstate nil ^step) -(<s> ^a (<x> ^b (<y> -^d yes))) --> (<s> ^structneg2 yes)}
+sp {structneg3 (state <s> ^superstate nil ^step) -(<s> ^a (<x> -^b)) --> (<s> ^structneg3 yes)}

@@ -1,0 +1,3 @@
+soar wait-snc on
+sp {propose (state <s> ^superstate nil -^done) --> (<s> ^operator <o> +) (<o> ^name go)}
+sp {sub (state <s> ^superstate.operator.name go) --> (<s> ^in-sub yes)}

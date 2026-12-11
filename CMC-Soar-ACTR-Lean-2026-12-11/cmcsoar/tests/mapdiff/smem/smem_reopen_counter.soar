@@ -1,0 +1,7 @@
+# Lean SMemDB.reopen (Soar SMem_Manager::init_db, reset_id_counters)
+smem --set database file
+smem --set path smem_reopen_counter.db
+smem --enable
+smem --add {(<y> ^c 3)}
+sp {init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init ^smem.command <c>) --> (<s> ^step 0) (<c> ^query <q>) (<q> ^c 3)}

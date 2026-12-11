@@ -1,0 +1,9 @@
+# St.addGds / St.wmPhase (Soar 9.6.5 decide_non_context_slot): a GDS is elaborated only while the goal has none.
+sp {init*p (state <s> ^superstate nil -^x) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {init*a (state <s> ^operator.name init) --> (<s> ^x 1 ^y 1)}
+sp {a*p (state <s> ^superstate nil ^x 1) --> (<s> ^operator <o> + =) (<o> ^name a)}
+sp {a*a (state <s> ^operator.name a ^go yes ^y 1) --> (<s> ^y 1 - ^y 2)}
+sp {b*p (state <s> ^impasse no-change ^attribute operator -^done1) --> (<s> ^operator <o> + =) (<o> ^name b)}
+sp {b*a (state <s> ^operator.name b ^superstate <ss>) (<ss> ^x 1) --> (<s> ^done1 yes)}
+sp {c*p (state <s> ^impasse no-change ^attribute operator ^done1 -^done2) --> (<s> ^operator <o> + =) (<o> ^name c)}
+sp {c*a (state <s> ^operator.name c ^superstate <ss>) (<ss> ^y 1) --> (<s> ^done2 yes) (<ss> ^go yes)}

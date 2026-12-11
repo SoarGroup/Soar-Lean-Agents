@@ -1,0 +1,25 @@
+svs --enable
+svs S1.scene.sgel add eye world v 0 0 0 p 0 0 5
+svs S1.scene.sgel add tgt world v -1 -1 0 1 -1 0 1 1 0 -1 1 0 -1 -1 -0.5 1 1 -0.5 p 0 0 0
+svs S1.scene.sgel add wall world v -0.5 -0.5 0 0.5 -0.5 0 0.5 0.5 0 -0.5 0.5 0 -0.5 -0.5 0.2 0.5 0.5 0.2 p 0.3 0.2 2.5
+svs S1.scene.sgel add ball world b 0.8 p 0.5 0 0 r 0 0.4 1.1
+svs S1.scene.sgel add box world v -1 -1 -1 1 -1 -1 -1 1 -1 1 1 -1 -1 -1 1 1 -1 1 -1 1 1 1 1 1 p 1 0.3 0 s 0.5 0.5 0.5 r 0.2 0 0.9
+svs S1.scene.sgel tag add box object-source belief
+svs S1.scene.sgel change ball p 0.4 0.1 0
+svs S1.scene.sgel tag change ball color green
+sp {propose*init (state <s> ^superstate nil -^step) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^step 0)}
+sp {propose*tick (state <s> ^superstate nil ^step {<n> < 8}) --> (<s> ^operator <o> + =) (<o> ^name tick)}
+sp {apply*tick (state <s> ^operator.name tick ^step <n>) --> (<s> ^step <n> - ^step (+ <n> 1))}
+sp {elab*ex (state <s> ^superstate nil ^svs.command <c>) -->
+ (<c> ^extract <e1> <e2> <e3> <e4> <e5> <e6> <e7>)
+ (<e1> ^type monitor_position ^a <a1>) (<a1> ^type all_nodes)
+ (<e2> ^type monitor_volume ^a <a2>) (<a2> ^type all_nodes)
+ (<e3> ^type axis_relation_select ^a <a3> ^b <b3> ^axis x ^greater true ^aligned true ^top 5 ^bottom 0) (<a3> ^type node ^id tgt) (<b3> ^type all_nodes)
+ (<e4> ^type calculate_placement ^a <a4> ^b <b4> ^reference <r4> ^x_axis_separation 0.1 ^z_axis_separation -0.2) (<a4> ^type node ^id ball) (<b4> ^type node ^id box) (<r4> ^type node ^id ball)
+ (<e5> ^type occlusion ^a <a5> ^b <b5>) (<a5> ^type node ^id tgt) (<b5> ^type all_nodes)
+ (<e6> ^type overlap ^a <a6> ^b <b6>) (<a6> ^type node ^id ball) (<b6> ^type node ^id box)
+ (<e7> ^type overlap_select ^a <a7> ^b <b7> ^min 0.01) (<a7> ^type node ^id box) (<b7> ^type all_nodes)}
+sp {elab*move (state <s> ^step 2 ^svs.command <c>) --> (<c> ^set_transform <t>) (<t> ^id ball ^position <p> ^scale <q>) (<p> ^x 0.9 ^y 0.2 ^z 0.1) (<q> ^x 1.5 ^y 1 ^z 1)}
+sp {elab*copy (state <s> ^step 4 ^svs.command <c>) --> (<c> ^copy_node <t>) (<t> ^id ball2 ^source ball ^adjust true ^position <p>) (<p> ^x 1.2 ^y 0.3 ^z 0)}
+sp {elab*ct (state <s> ^step 6 ^svs.command <c>) --> (<c> ^copy_transform <t>) (<t> ^source box ^destination wall ^position yes ^scale true ^adjust true)}

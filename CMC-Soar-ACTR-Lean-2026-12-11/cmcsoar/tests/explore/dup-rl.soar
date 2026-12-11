@@ -1,0 +1,16 @@
+decide indifferent-selection --epsilon-greedy
+decide indifferent-selection --epsilon 0.4
+srand 44
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0)}
+sp {propose*a (state <s> ^count <c> < 40) --> (<s> ^operator <o> + =) (<o> ^name a ^count <c>)}
+sp {propose*b (state <s> ^operator <x> +) (<x> ^name a ^count <c>) --> (<s> ^operator <o> + =) (<o> ^name b ^count <c>)}
+sp {propose*c (state <s> ^operator <x> +) (<x> ^name b ^count <c>) --> (<s> ^operator <o> + =) (<o> ^name c ^count <c>)}
+sp {propose*d (state <s> ^operator <x> +) (<x> ^name c ^count <c>) --> (<s> ^operator <o> + =) (<o> ^name d ^count <c>)}
+sp {apply (state <s> ^operator <o> ^count <c>) (<o> ^count <c>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {val*a (state <s> ^operator <o> +) (<o> ^name a) --> (<s> ^operator <o> = 1.0)}
+sp {val*b (state <s> ^operator <o> +) (<o> ^name b) --> (<s> ^operator <o> = 4.0)}
+sp {val*c (state <s> ^operator <o> +) (<o> ^name c) --> (<s> ^operator <o> = 3.0)}
+sp {val*d (state <s> ^operator <o> +) (<o> ^name d) --> (<s> ^operator <o> = 2.0)}
+sp {valx*a (state <s> ^operator <o> +) (<o> ^name a) --> (<s> ^operator <o> = 9.0)}
+sp {valx*c (state <s> ^operator <o> +) (<o> ^name c) --> (<s> ^operator <o> = 9.0)}

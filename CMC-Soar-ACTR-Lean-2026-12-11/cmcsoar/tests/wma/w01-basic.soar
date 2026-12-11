@@ -1,0 +1,9 @@
+wma --set activation on
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> + =) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0 ^store <x> ^other <y>) (<x> ^a 1 ^b 2) (<y> ^c 3)}
+sp {propose*inc (state <s> ^count <c> < 12) --> (<s> ^operator <o> + =) (<o> ^name inc)}
+sp {apply*inc (state <s> ^operator.name inc ^count <c>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {apply*inc*touch (state <s> ^operator.name inc ^count <c> ^store <x>) (<x> ^a <a>) --> (<x> ^last <c>)}
+sp {apply*inc*touch2 (state <s> ^operator.name inc ^count <c> ^store <x>) (<x> ^last {<l> < <c>}) --> (<x> ^last <l> -)}
+sp {elab*sum (state <s> ^store <x>) (<x> ^a <a> ^b <b>) --> (<s> ^sum (+ <a> <b>))}
+sp {elab*use (state <s> ^sum <m> ^count {<c> > 5}) --> (<s> ^big <c>)}

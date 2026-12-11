@@ -1,0 +1,10 @@
+# chunking through an episodic-memory retrieve by number and a next command
+epmem --set learning on
+chunk always
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0 ^obj <o>) (<o> ^v a)}
+sp {propose*count (state <s> ^superstate nil ^count { <c> < 3 }) --> (<s> ^operator <o> + =) (<o> ^name count)}
+sp {apply*count (state <s> ^operator.name count ^count <c>) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {propose*recall (state <s> ^superstate nil ^count 3 -^recalled) --> (<s> ^operator <o> +) (<o> ^name recall)}
+sp {sub*retrieve (state <s> ^superstate <ss> ^epmem.command <c>) (<ss> ^operator.name recall) --> (<c> ^retrieve 2)}
+sp {sub*return (state <s> ^superstate <ss> ^epmem.result.retrieved <r>) (<ss> ^operator.name recall) (<r> ^count <n> ^obj <ob>) (<ob> ^v <v>) --> (<ss> ^recalled <n> ^was <v>)}

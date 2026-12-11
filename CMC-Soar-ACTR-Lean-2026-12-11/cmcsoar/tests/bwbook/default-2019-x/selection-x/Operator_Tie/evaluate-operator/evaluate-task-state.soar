@@ -1,0 +1,10 @@
+
+## No termination conditions because if an evaluation is produced it will propogate up to evaluate-operator
+##  and terminate that operator. Maybe should be more flexible, but this should be sufficient for now. 
+sp {evaluate-operator*propose*evaluate-task-state
+   (state <s> ^name evaluate-operator
+              ^tried-tied-operator <o>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name evaluate-task-state)
+}

@@ -1,0 +1,12 @@
+# chunk add-ltm-links: a rule learned from a semantic-memory retrieval links its result to the LTI
+smem --enable
+smem --add { (@bird ^name bird ^legs 2) }
+smem --add { (@cat ^name cat ^legs 4 ^sound meow) }
+chunk always
+chunk add-ltm-links on
+sp {propose*init (state <s> ^superstate nil -^want) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^want cat)}
+sp {propose*find (state <s> ^superstate nil ^want <w> -^found) --> (<s> ^operator <o> +) (<o> ^name find ^what <w>)}
+sp {sub*query (state <s> ^superstate <ss> ^smem.command <c>) (<ss> ^operator <o>) (<o> ^name find ^what <w>) --> (<c> ^query <q>) (<q> ^name <w>)}
+sp {sub*return (state <s> ^superstate <ss> ^smem.result.retrieved <r>) (<ss> ^operator.name find) --> (<ss> ^found <r>)}
+sp {check (state <s> ^found { <f> @+ }) --> (<s> ^found-is-lti yes)}

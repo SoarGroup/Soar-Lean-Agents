@@ -1,0 +1,17 @@
+sp {propose*init (state <s> ^superstate nil -^count) --> (<s> ^operator <o> +) (<o> ^name init)}
+sp {apply*init (state <s> ^operator.name init) --> (<s> ^count 0)}
+sp {propose*task (state <s> ^superstate nil ^count < 6 -^done) --> (<s> ^operator <o> + =) (<o> ^name task)}
+sp {propose*other (state <s> ^superstate nil ^count < 6 -^done) --> (<s> ^operator <o> + =) (<o> ^name other)}
+sp {rl*task (state <s> ^operator <o> +) (<o> ^name task) --> (<s> ^operator <o> = 0.7)}
+sp {rl*other (state <s> ^operator <o> +) (<o> ^name other) --> (<s> ^operator <o> = 0.1)}
+sp {apply*other (state <s> ^operator <o> ^count <c>) (<o> ^name other) --> (<s> ^count <c> - ^count (+ <c> 1))}
+sp {apply*done-clear (state <s> ^operator <o> ^done <d>) (<o> ^name other) --> (<s> ^done <d> -)}
+sp {top*reward (state <s> ^superstate nil ^reward-link <r> ^done yes) --> (<r> ^reward.value 3)}
+sp {sub*propose*x (state <s> ^impasse no-change ^attribute operator -^steps 2) --> (<s> ^operator <o> + =) (<o> ^name sub-x)}
+sp {sub*propose*y (state <s> ^impasse no-change ^attribute operator -^steps 2) --> (<s> ^operator <o> + =) (<o> ^name sub-y)}
+sp {sub*rl*x (state <s> ^operator <o> + ^impasse no-change) (<o> ^name sub-x) --> (<s> ^operator <o> = 0.4)}
+sp {sub*rl*y (state <s> ^operator <o> + ^impasse no-change) (<o> ^name sub-y) --> (<s> ^operator <o> = -0.2)}
+sp {sub*apply*step0 (state <s> ^operator <o> -^steps) (<o> ^name << sub-x sub-y >>) --> (<s> ^steps 1)}
+sp {sub*apply*step1 (state <s> ^operator <o> ^steps 1) (<o> ^name << sub-x sub-y >>) --> (<s> ^steps 1 - ^steps 2)}
+sp {sub*reward (state <s> ^impasse no-change ^reward-link <r> ^steps 1) --> (<r> ^reward.value 0.5)}
+sp {sub*finish (state <s> ^impasse no-change ^steps 2 ^superstate <ss>) (<ss> ^operator <so> ^count <c>) (<so> ^name task) --> (<ss> ^done yes ^count <c> - ^count (+ <c> 1))}

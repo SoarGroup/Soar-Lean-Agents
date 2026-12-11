@@ -1,0 +1,4 @@
+# St.rhsCtx (Soar 9.6.5 rhs_functions_math.cpp size): only id->slots elements count.
+sp {a*p (state <s> ^superstate nil) --> (<s> ^operator <o> + =) (<o> ^name a)}
+sp {top (state <s> ^superstate nil -^n) --> (<s> ^n (size <s>))}
+sp {sub (state <s> ^impasse no-change -^n) --> (<s> ^n (size <s>))}
