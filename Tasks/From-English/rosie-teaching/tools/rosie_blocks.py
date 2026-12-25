@@ -108,7 +108,7 @@ def move_pile(t, name='move', k_max=4, clear=True, accessible=False):
    (<bl> ^argument1 <c> ^argument2 <b>)''', '''(<r> ^argument2 <c> - <l>)
    (<bl> ^argument1 <c> - <l>)''', '', 'blocks')
     # block counts, and clear: C is now clear; L stops being clear if it was empty
-    for case, lcond, crhs in (('onto-empty', '^block-count { <m> 0 }', '\n   (<w> ^clear <cl> -)' if clear else ''),
+    for case, lcond, crhs in (('onto-empty', '^block-count { <m> <= 0 }', '\n   (<w> ^clear <cl> -)' if clear else ''),
                               ('onto-pile', '^block-count { <m> > 0 }', '')):
         ccl = '\n   (<w> ^clear <cl>)\n   (<cl> ^argument1 <l>)' if (clear and case == 'onto-empty') else ''
         add_c = '\n   (<w> ^clear <nc>)\n   (<nc> ^argument1 <c>)' if clear else ''

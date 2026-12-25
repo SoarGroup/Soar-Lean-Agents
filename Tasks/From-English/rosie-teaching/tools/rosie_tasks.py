@@ -224,10 +224,10 @@ def frogs(name, world, default_world, nums, variant):
             red = {i for i, a in objs.items() if a['category'] == 'block' and a.get('color') == 'red'}
             under_red = {l for l, b in rels.get('below', []) if b in red}
             return {i for i, a in objs.items() if a['category'] == 'location' and i not in under_red}
-    desc += ('## Search settings: ^iterative-step tie-impasse, chosen by the P6 probe (probe_settings.py, 16 Nov 2026, library\n'
-             '## v2.34, seeds 1-3): same 3-move plans as operator depth with fewer decisions (probe.json).\n')
+    desc += ('## Search settings: the library defaults (iterative-step operator), chosen by the P6 probe (probe_settings.py,\n'
+             '## 25 Dec 2026, seeds 1-6): always 3 moves, and fewer decisions than tie-impasse (probe.json).\n')
     t = R.RosieTask(name, desc, world, lambda i, a: f"{a['category']}-{i}", maintained=maintained, concept=concept,
-                    extra_props=_block_count, static_relations=_apart(objs), extra_flags=' ^iterative-step tie-impasse')
+                    extra_props=_block_count, static_relations=_apart(objs), extra_flags='')
     nblocks = sum(1 for a in objs.values() if a['category'] == 'block')
     B.move_pile(t, 'move', k_max=nblocks, clear=goal_clear, accessible=acc)
     if goal_clear:

@@ -1,12 +1,15 @@
 {
  "task": "./king-stacked-frogs-rules.soar",
- "library": "/home/claude/repo/Soar/soar-library",
+ "library": "Soar/soar-library",
  "seeds": [
   1,
   2,
-  3
+  3,
+  4,
+  5,
+  6
  ],
- "cap": 200000,
+ "cap": 20000,
  "fixed_by_task": {},
  "configs": [
   {
@@ -24,34 +27,61 @@
     {
      "seed": 1,
      "solved": true,
-     "decisions": 269,
+     "decisions": 36,
      "operators": 3,
-     "wall_s": 1.36,
+     "wall_s": 0.02,
      "load_error": false,
      "cost": null
     },
     {
      "seed": 2,
      "solved": true,
-     "decisions": 373,
+     "decisions": 31,
      "operators": 3,
-     "wall_s": 2.94,
+     "wall_s": 0.02,
      "load_error": false,
      "cost": null
     },
     {
      "seed": 3,
      "solved": true,
-     "decisions": 286,
+     "decisions": 100,
      "operators": 3,
-     "wall_s": 3.01,
+     "wall_s": 0.05,
+     "load_error": false,
+     "cost": null
+    },
+    {
+     "seed": 4,
+     "solved": true,
+     "decisions": 192,
+     "operators": 3,
+     "wall_s": 0.09,
+     "load_error": false,
+     "cost": null
+    },
+    {
+     "seed": 5,
+     "solved": true,
+     "decisions": 311,
+     "operators": 3,
+     "wall_s": 0.15,
+     "load_error": false,
+     "cost": null
+    },
+    {
+     "seed": 6,
+     "solved": true,
+     "decisions": 50,
+     "operators": 3,
+     "wall_s": 0.03,
      "load_error": false,
      "cost": null
     }
    ],
-   "solved": 3,
-   "decisions": 928,
-   "quality": 9,
+   "solved": 6,
+   "decisions": 720,
+   "quality": 18,
    "quality_kind": "operators"
   },
   {
@@ -69,48 +99,73 @@
     {
      "seed": 1,
      "solved": true,
-     "decisions": 358,
+     "decisions": 2176,
      "operators": 3,
-     "wall_s": 3.74,
+     "wall_s": 0.96,
      "load_error": false,
      "cost": null
     },
     {
      "seed": 2,
      "solved": true,
-     "decisions": 212,
+     "decisions": 8910,
      "operators": 3,
-     "wall_s": 1.87,
+     "wall_s": 3.04,
      "load_error": false,
      "cost": null
     },
     {
      "seed": 3,
+     "solved": false,
+     "decisions": 20000,
+     "operators": 0,
+     "wall_s": 9.41,
+     "load_error": false,
+     "cost": null
+    },
+    {
+     "seed": 4,
      "solved": true,
-     "decisions": 239,
+     "decisions": 10000,
      "operators": 3,
-     "wall_s": 0.8,
+     "wall_s": 4.88,
+     "load_error": false,
+     "cost": null
+    },
+    {
+     "seed": 5,
+     "solved": true,
+     "decisions": 10817,
+     "operators": 3,
+     "wall_s": 5.05,
+     "load_error": false,
+     "cost": null
+    },
+    {
+     "seed": 6,
+     "solved": false,
+     "decisions": 20000,
+     "operators": 0,
+     "wall_s": 9.67,
      "load_error": false,
      "cost": null
     }
    ],
-   "solved": 3,
-   "decisions": 809,
-   "quality": 9,
+   "solved": 4,
+   "decisions": 71903,
+   "quality": 12,
    "quality_kind": "operators"
   }
  ],
  "recommended": {
   "effective": {
-   "iterative-step": "tie-impasse",
+   "iterative-step": "operator",
    "cost-metric": "none",
    "optimize": "false"
   },
-  "override": {
-   "iterative-step": "tie-impasse"
-  },
+  "override": {},
   "solved_all": true,
-  "rule": "(<f> ^iterative-step tie-impasse)"
+  "rule": "no override: library defaults"
  },
  "warnings": []
 }

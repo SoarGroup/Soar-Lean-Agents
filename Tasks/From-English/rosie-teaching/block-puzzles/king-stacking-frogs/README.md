@@ -10,15 +10,18 @@
 `gen.py` regenerates the rules (`tools/rosie_tasks.py`, function `frogs`); `python3 gen.py WORLD` writes the same rules with
 another example state as the initial world, for the state checks.
 
-## Results (Soar 9.6.6, library v2.34, 16 Nov 2026)
+## Results (Soar-Rust, which mirrors 9.6.6; 25 Dec 2026)
+
+Measured again after a correction: `{ <m> 0 }` lost its variable in Soar, so a move onto an empty location did not change the block counts.
+The numbers of 16 Nov 2026 (Soar 9.6.6) were taken with that fault and are replaced. The new ones have not been run in Soar 9.6.6.
 
 | Check | Result |
 |---|---|
 | Example states | init-kstacked-frogs: goal false; final-kstacked-frogs: goal true |
 | Moves proposed in the initial state | 6 (the instructor's answer: six) |
-| Seeds 1-3, tie-impasse | solved, 3 moves each (the shortest), 359 / 213 / 240 decisions |
+| Seeds 1-6 | solved, 3 moves each (the shortest), 36 / 31 / 100 / 192 / 311 / 50 decisions |
 | Independent replay | every move legal, goal holds |
-| Settings probe (P6, `probe.json`) | operator: 9 moves, 928 decisions; tie-impasse: 9 moves, 809 decisions. tie-impasse chosen |
+| Settings probe (P6, `probe.json`), 6 seeds | operator: 18 moves, 720 decisions; tie-impasse: 4 of 6 seeds solved within 20,000 decisions, 71,903 decisions. operator (the library default) chosen |
 
 ## Assumption ledger (places where the English is open)
 
@@ -31,4 +34,4 @@ another example state as the initial world, for the state checks.
 | A-P5 | The action has no name in the dialog; it is called `move`. |
 | A-P6 | "all the blocks are on a red location": expanded over the four blocks of the world file (each on a red location). |
 
-Convention notes: apart-k is a static relation computed from the locations' x and y (declared `^copy-relation`); `^block-count` is a mutable object attribute set by the moves; `clear` (where the goal uses it) is maintained. Search settings: the P6 probe chose `^iterative-step tie-impasse` (same plans, fewer decisions), set in the flags rule.
+Convention notes: apart-k is a static relation computed from the locations' x and y (declared `^copy-relation`); `^block-count` is a mutable object attribute set by the moves; `clear` (where the goal uses it) is maintained. Search settings: the P6 probe chose the library defaults (iterative-step operator).
