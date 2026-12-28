@@ -1,4 +1,4 @@
-## reidentify-objects.soar -- thor-soar: 29 elaborations.
+## reidentify-objects.soar -- thor-soar: 30 elaborations.
 ## Port from THOR-Soar (agent 2.1.0 and 2.1.5), 28 Dec 2026. Off unless the connector asks for it.
 ## Re-identifying objects when perception gives them a new handle.
 ## With the connector setting reidentify_objects = true (only with frustum culling),
@@ -152,6 +152,37 @@ sp {thor-soar*elaborate*reidentify*candidate*held
    (<c> ^object <object>
         ^by holding
         ^d2 -1.0
+        ^within true)
+}
+
+## Candidate by container: the percept is in a container the agent sees, and the agent remembers an object of that
+## class in it. When a container is carried, what is in it moves too, but keeps the position where it was last seen, so
+## location can't match: the potato in a pan moved to the stove became a new object, and the remembered one, never seen
+## again, was taken to be cooked when the time was up (THOR-Soar agent 2.2.1).
+sp {thor-soar*elaborate*reidentify*candidate*container
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>
+              ^scene <scene>)
+   (<scene> ^objects.object <object>
+            ^in <in>)
+   (<p> ^handle <percept>
+        ^class <class>)
+  -{(<p> ^candidate <cl>)
+    (<cl> ^by location
+          ^within true)}
+   (<object> ^class <class>
+            -^derived-from-input
+             ^x)                   # without a position: candidates by features
+   (<in> ^argument1 <object>
+         ^argument2 <container>)
+   (<container> ^derived-from-input.contains-object-handle <percept>
+                ^grabbed)          # only a container that can be carried
+-->
+   (<p> ^candidate <c>)
+   (<c> ^object <object>
+        ^by container
+        ^d2 0.0
         ^within true)
 }
 
