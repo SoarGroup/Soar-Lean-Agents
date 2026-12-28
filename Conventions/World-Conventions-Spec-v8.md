@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:50 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:44 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2133,7 +2133,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 4, 3. Initial State Creation: Initialize-mac
 
-**L3-025** (Requirement, library: all programs, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
+**L3-025** (Requirement, library: all programs, status: Accepted, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
 
 *Rationale:* An i-supported mark retracts automatically when the state is no longer a failure. Failure knowledge in a proposal is correct only where it is known in advance, and it moves problem knowledge into the problem space.
 
@@ -2179,21 +2179,23 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.6.1 Move Operator Proposal
 
-**L3-027** (Requirement, library: all programs, formerly OPR-013) — Where practical, make the operator representation describe the change it makes (e.g. entity type as attribute and count as value) so that a single general application rule can apply all instances.
+**L3-027** (Requirement, library: all programs, status: Accepted, formerly OPR-013) — Where practical, make the operator representation describe the change it makes (for example entity type as attribute and count as value), so that a general application rule can apply all instances. The operator carries every count, zeros included, and the application rule tests them all (L3-075). Correctness comes before fewer rules: when one general rule would leave untested something that distinguishes two instances, write more rules.
 
-*Rationale:* General application rules replace many operator-specific ones.
+*Rationale:* General application rules replace many operator-specific ones, but a count that is missing from the operator, or that no rule tests, is missing from the chunks too, and an over-general chunk can reject a correct operator (L3-075).
 
-*If violated:* Many near-duplicate application rules
+*If violated:* Many near-duplicate application rules; or, with a count left out, an over-general chunk rejects an operator on the solution path
 
 *Example:*
 
 ```
-(<o> ^name move-mac-boat ^bank <b> ^cannibals 1 ^boat 1 ^types 1)
+(<o> ^name move-mac-boat ^bank <b> ^missionaries 0 ^cannibals 1 ^boat 1)
 ```
+
+*See:* related L3-075; L3-030
 
 *Source:* Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 4, 4. Operator Proposal; Tutorial Part 4, 5. Operator Application
 
-**L3-028** (Requirement, library: all programs, formerly OPR-014) — For operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
+**L3-028** (Requirement, library: all programs, status: Accepted, formerly OPR-014) — In programs that do not use agent-world (agent-world writes commands from its output map, L10-018), for operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
 
 *Rationale:* A single generic rule then performs output for every operator without copying unrelated operator augmentations.
 
@@ -2217,23 +2219,25 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.3.1 Operator Selection: Multiple Instances
 
-**L3-030** (Requirement, library: all programs, formerly OPR-016) — A parameter that ranges over a small set of constants (for example move 1 or 2 missionaries) gets one proposal rule per value, with the value as a constant on the operator; application rules read it from the operator. Related: L3-075: the application rules then test every parameter, zero values included.
+**L3-030** (Requirement, library: all programs, status: Accepted, formerly OPR-016) — A parameter that ranges over a small set of constants (for example move 1 or 2 missionaries) gives one operator per value, with the value as a constant on the operator. Write one proposal rule per value, or one rule that proposes the fixed set when the operators differ only in that constant and have the same conditions (L3-040). When the values need different conditions (moving 2 needs at least 2 there), write one rule per value. Application rules read the value from the operator and test every parameter, zero values included (L3-075).
 
 *Rationale:* Operator instances are distinguishable for preferences, chunking and RL.
 
-*If violated:* Instances indistinguishable
+*If violated:* Instances indistinguishable; or, with one rule for values that need different conditions, illegal operators are proposed
 
-*See:* related L3-075
+*See:* related L3-075; L3-040; L3-027
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
 ### Rule: state elaboration
 
-**L3-031** (Requirement, library: all programs, formerly ELB-011) — A feature that is entailed by core state features (a block is clear, a jug's free space) may be an i-supported elaboration, so that operator applications change only the core features, provided that both its presence and its absence are computed by rules and those rules use no local negations (negations over structure in a substate such as a look-ahead state). A feature that cannot be computed that way is maintained by the operator applications that change it.
+**L3-031** (Requirement, library: all programs, status: Accepted, formerly ELB-011) — A feature that is entailed by core state features (a jug's free space) may be an i-supported elaboration, so that operator applications change only the core features, provided that both its presence and its absence are computed by rules and those rules use no local negations (negations over structure in a substate such as a look-ahead state). A feature that cannot be computed that way is maintained by the operator applications that change it.
 
 *Rationale:* Elaborations retract and re-derive automatically, which simplifies operator encoding. A rule that tests the absence of structure leaves a local negation out of any chunk built from it, so the chunk is over-general.
 
 *If violated:* Application rules that must maintain every derived feature by hand; or chunks that are over-general because a derived feature is computed with a local negation.
+
+*See:* related L3-100
 
 *Source:* Manual §2.1.9, p.12; Tutorial Part 1, 1.4.5 Water Jug State Elaboration; Tutorial Part 1, 1.4.13 Summary of Problem Formulation in Soar; JL review 18 Nov 2026
 
@@ -2275,7 +2279,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals
 
-**L3-035** (Requirement, library: all programs, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
+**L3-035** (Requirement, library: all programs, status: Accepted, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
 
 *Rationale:* A negated test on state structure is a local negation in a substate and is left out of the chunk. A presence test is a positive condition that chunking keeps, but it fails when no record exists yet, so the record must exist from the first decision.
 
@@ -2400,7 +2404,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: operator elaboration
 
-**L3-043** (Requirement, library: all programs, formerly OEL-004) — Issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
+**L3-043** (Requirement, library: all programs, status: Accepted, formerly OEL-004) — In programs that do not use agent-world (agent-world writes commands from its output map, L10-018), issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
 
 *Rationale:* Direct writes produce output early and can preempt other output in environments that run the agent until output appears.
 
@@ -2516,19 +2520,23 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Consolidation review (gap); Manual §2.3.3
 
-**L3-052** (Requirement, library: all programs, formerly APP-026) — When an operator may apply to an attribute that has no current value, provide a separate application rule that adds the value only when none exists (tests -^attr); the rule of L2-010 changes the value when one exists. Together they cover both cases. It is preferred that the attribute is initialized when its object is created, so that this rule is not needed.
+**L3-052** (Requirement, library: all programs, status: Accepted, formerly APP-026) — Every attribute that an operator changes gets a value when its object is created, wherever possible (for example none, 0 or false), so that the rule of L2-010 always has a value to replace. When an attribute can't be given a starting value, a separate application rule adds the value when none exists (it tests -^attr). Use such a rule only where nothing is learned through it, for example a rule that fires only in the real world: in a substate such as look-ahead, chunking drops the -^attr test and the chunk is over-general (L3-062).
 
-*Rationale:* L2-010's rule needs an old value to match; without one it does not fire.
+*Rationale:* L2-010's rule needs an old value to match; without one it does not fire. A starting value removes the need to test for absence, which chunks do not keep (L3-035).
 
-*If violated:* Attribute never set when it starts with no value
+*If violated:* An attribute that starts with no value is never set; or, with a -^attr rule in look-ahead, over-general chunks.
 
 *Example:*
 
 ```
+# when the object is created: (<s> ^attr none)
+# only where nothing is learned through it:
 (state <s> ^operator <o>) (<o> ^name set ^value <v>)
 -(<s> ^attr)
 --> (<s> ^attr <v>)
 ```
+
+*See:* related L2-010; L3-035; L3-062
 
 *Source:* Decided 6 Nov 2026 (JL)
 
@@ -2600,13 +2608,15 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §3.4.1, p.85
 
-**L3-060** (Requirement, library: all programs, formerly SET-014) — When a state no-change should mean waiting rather than impassing (e.g. expert models waiting on the world), enable soar wait-snc so no substate is created.
+**L3-060** (Requirement, library: all programs, status: Accepted, formerly SET-014) — In a program that does not use the library, when a state no-change should mean waiting rather than impassing (e.g. expert models waiting on the world), enable soar wait-snc so no substate is created. The library leaves wait-snc off: it has its own wait operator (L4-006) and stuck detection (L19-007).
 
 *Rationale:* A wait state repeats the decision cycle without creating a substate.
 
 *If violated:* Spurious substates while waiting.
 
 *Example:* soar wait-snc on
+
+*See:* related L4-006; L19-007
 
 *Source:* Manual §9.1.1 soar wait-snc, p.190
 
@@ -3047,7 +3057,7 @@ sp {apply*move-north (state <s> ^operator.name move-north ^io.output-link <out>)
 
 *Source:* Tutorial Part 2, 2.2.2 Soar Version; Tutorial Part 2, 2.3.2 Operator Application: Persistence; Manual §3.5.1, p.87; §3.5.2, p.88-89; §3.5.3, p.90
 
-**L3-091** (Requirement, library: all programs, formerly IO-016) — One generic application rule copies the selected operator's command to the output-link and another removes each command, by rejecting its link on the output-link, after the environment marks it ^status complete, so that an operator with an external action needs only a proposal rule.
+**L3-091** (Requirement, library: all programs, status: Accepted, formerly IO-016) — In programs that do not use agent-world (agent-world writes commands from its output map, L10-018), one generic application rule copies the selected operator's command to the output-link and another removes each command, by rejecting its link on the output-link, after the environment marks it ^status complete, so that an operator with an external action needs only a proposal rule.
 
 *Rationale:* Removes duplicated per-operator output rules.
 
@@ -3203,7 +3213,7 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 
 ### State representation
 
-**L4-003** (Requirement, library: soar-base, formerly STA-007) — Every state has ^top-state, which points to the top state. Rules reach top-level structure through ^top-state, not through a chain of ^superstate. In a look-ahead state ^top-state is the look-ahead state itself (L7-009).
+**L4-003** (Requirement, library: soar-base, status: Accepted, formerly STA-007) — Every state has ^top-state, which points to the top state. Rules reach top-level structure through ^top-state, not through a chain of ^superstate. In a look-ahead state ^top-state is the look-ahead state itself (L7-009). In a program that uses agent-world, anything kept only on the real top state is reached through ^external-top-state (L6-014).
 
 *Rationale:* Uniform access from any depth.
 
@@ -3214,6 +3224,8 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 ```
 (state <s> ^top-state <ts>)
 ```
+
+*See:* related L6-014; L7-009
 
 *Source:* Default: elaborations/top-state.soar; selection/elaborations/top-state.soar
 
@@ -3765,11 +3777,7 @@ Library conventions for naming, files, flags and constants.
 
 *If violated:* With a negation, a rule can fire before the flag is set, and a typo silently selects the off behavior. Without a default, neither the true rules nor the false rules can fire.
 
-*Library rules:*
-
-```
-(warning rule planned)
-```
+*Library rules:* agent-world\*elaborate\*flags\*boolean-flag\*warn\*other-value, \*both-values, \*no-value (agent-world/_flags.soar)
 
 *Domain rationale:* A misspelled setting should be noticed, not silently ignored.
 
@@ -6046,7 +6054,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*look-for-broken-egg, apply\*finish-broken-egg\*remove-original-from-scene, thor-soar\*propose\*assume-unseen-slices. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*propose\*look-for-broken-egg, thor-soar\*apply\*finish-broken-egg\*remove-original (finish-broken-egg.soar); thor-soar\*propose\*assume-unseen-slices, thor-soar\*apply\*assume-unseen-slices\*remove-object (remove-destroyed-object.soar). In the library since v2.53.
 
 *Domain rationale:* Look at what you just did before relying on it.
 
@@ -6288,7 +6296,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Source:* object-world/elaborations/scene.soar:object-world\*elaborate\*substate\*scene
 
-**L12-009** (Requirement, library: object-world, capacity: scene and attention) — When the input names an object by handle that is not itself on the input-link (a container's ^contains-object-handle for an object inside it or out of view), the task's input rules create a scene object with that ^object-handle, marked as not perceived (L12-001), and write the relation to it (L12-007). When the object is perceived, its input attributes go on that same scene object and the mark is removed; no second scene object is made for the handle.
+**L12-009** (Requirement, library: object-world, capacity: scene and attention, status: Accepted) — When the input names an object by handle that is not itself on the input-link (a container's ^contains-object-handle for an object inside it or out of view), the task's input rules create a scene object with that ^object-handle, marked as not perceived (L12-001), and write the relation to it (L12-007). When the object is perceived, its input attributes go on that same scene object and the mark is removed; no second scene object is made for the handle.
 
 *Rationale:* A scene relation needs scene objects for its arguments (L12-005, L12-007). Without a placeholder, the knowledge that the carrot is in the fridge is lost until the fridge is opened.
 
@@ -6634,7 +6642,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: search-open-surfaces, search-closed-receptacles (attended candidates, look-inside), clear-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* search-open-surfaces.soar, search-closed-receptacles.soar, find-object/clear-searched.soar. In the library since v2.53; search-closed-receptacles looks inside what it opens with its own rules, not THOR-Soar's \*look-inside.
 
 *English form:* If &lt;object&gt; is not seen, look for it: &lt;where, in order&gt;.
 
@@ -6652,7 +6660,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8 elaborations/reachable.soar: \*reachable\*memory\*in-open-container, \*reachable\*memory\*on-reachable-surface, \*reachable\*on-looked-at-surface, \*reachable\*memory\*pick-up-failed. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* elaborations/reachable.soar: thor-soar\*elaborate\*state\*world\*remembered-reachable\*in-open-container, \*on-reachable-surface, \*on-looked-at-surface; thor-soar\*elaborate\*state\*world\*reachable\*memory; thor-soar\*elaborate\*reachable\*memory\*pick-up-failed. In the library since v2.53.
 
 *Domain rationale:* If you remember where you put it and you are looking there, reach for it.
 
@@ -6668,7 +6676,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: apply\*search-open-surfaces, apply\*search-closed-receptacles\*opened-by-search, \*look-inside, apply\*clear-searched\*surface-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*apply\*search-open-surfaces, thor-soar\*apply\*clear-searched, thor-soar\*apply\*clear-searched\*surface-searched. In the library since v2.53. The library has no ^looked-inside or ^opened-by-search marks: its search-closed-receptacles looks in and closes what it opens. THOR-Soar agent 2.1.8 has them (\*opened-by-search, \*look-inside).
 
 *Domain rationale:* Remember where you have already looked.
 
@@ -6908,7 +6916,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* agent-world/goal-completed.soar (until v2.49 the halt rules of selection-world/elaborations/top-state.soar)
 
-**L14-006** (Requirement, library: selection-world, capacity: selection-world, formerly W-WLD-017) — A task rule that reaches the top state through ^top-state also works in look-ahead, because the evaluation state is its own ^top-state.
+**L14-006** (Requirement, library: selection-world, capacity: selection-world, status: Accepted, formerly W-WLD-017) — A task rule that reaches the top state through ^top-state also works in look-ahead, because the evaluation state is its own ^top-state. What is kept only on the real top state is reached through ^external-top-state (L6-014).
 
 *Rationale:* Keeps hypothetical reasoning off the real top state.
 
@@ -6923,6 +6931,8 @@ Holds when the selection-world selection space is in use.
 ```
 
 *Domain rationale:* Representation convention; no domain content.
+
+*See:* related L6-014
 
 *Source:* selection-world selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions; agent-world/elaborations/_all.soar:elaborate\*substate\*top-state, agent-world\*elaborate\*substate\*external-top-state
 
@@ -8188,7 +8198,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*look-for-broken-egg, thor-soar\*prefer\*broken-egg-operators, thor-soar\*prefer\*assume-unseen-slices\*over\*task-operator. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*propose\*look-for-broken-egg, thor-soar\*compare\*broken-egg-operators (finish-broken-egg.soar); thor-soar\*compare\*assume-unseen-slices\*over\*task-operator (remove-destroyed-object.soar). In the library since v2.53.
 
 *See:* related L6-015; L7-047
 
@@ -8814,7 +8824,7 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*close-container\*open-object-in-the-way (negated test on the super-operator's target). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*propose\*close-container\*open-object-in-the-way (negated test on the super-operator's target; close-container.soar). In the library since v2.53.
 
 *See:* related L17-001
 
@@ -9188,7 +9198,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Flags and constants
 
-**L20-001** (Requirement, library: thor-soar, formerly W-FLG-007) — ^constants on the top state holds values used in reasoning, not switches: ^action-time, ^decision-time, ^complex-action-time, ^food-cook-time (ms, per food class), ^brew-time, ^dishwasher-time, ^transformations (sliced class -&gt; unsliced class), ^desired-object-states, ^desired-orderings.
+**L20-001** (Requirement, library: thor-soar, status: Accepted, formerly W-FLG-007) — ^constants holds values used in reasoning, not switches. thor-soar builds it on every state whose problem space is thor-world, so that chunks need fewer conditions. Times are in ms: ^action-time, ^complex-action-time, ^move-time, ^food-cook-time (one value per food class), ^brew-time, ^dishwasher-time. Class maps and sets: ^transformations (sliced class -&gt; source class), ^break-transformations (broken class -&gt; source class), ^background-class, ^unexplored-class, ^surface-class (L20-052). Goals: ^desired-object-states, ^desired-orderings.
 
 *Rationale:* Separate parameters from processing switches.
 
@@ -9199,6 +9209,8 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *English form:* Durations and orderings: &lt;action&gt; takes &lt;time&gt;; &lt;food&gt; cooks in &lt;time&gt;; ...; slicing &lt;class&gt; gives &lt;sliced class&gt;; goals are achieved in the order &lt;order&gt;.
 
 *Domain rationale:* Domain facts the agent reasons with, kept apart from settings.
+
+*See:* related L20-052; L13-027
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Constants"
 
@@ -9342,7 +9354,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* Without the mode, handles come from the simulator's ground truth and the identity problem is hidden.
 
-*Library rules:* THOR-Soar agent 2.1.8 reidentify-objects.soar (30 rules) and the \*reidentify variants in reachable, smem-copy-retrieved-in, update-scene-smem-object-visible, remove-destroyed-object, attended-objects. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* reidentify-objects.soar and the \*reidentify rules in smem-copy-retrieved-in.soar and remove-destroyed-object.soar. In the library since v2.53 (container matching changed in v2.54), behind ^flags.reidentify-objects (default false). Reachability and scene updates use one rule for both modes, not \*reidentify copies.
 
 *See:* related L12-001; L12-010
 
@@ -9512,7 +9524,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* The agent opens a container it cannot see into and never finds the object inside.
 
-*Library rules:* THOR-Soar agent 2.1.8 approach-before-acting.soar; go-to.soar apply\*go-to\*approach-error\*retry-with-bbox, \*approach-bbox-error\*retry-with-object, \*clear\*approach-retried. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* approach-before-acting.soar; go-to.soar: thor-soar\*apply\*go-to\*approach-error\*retry-with-bbox, thor-soar\*apply\*go-to\*approach-bbox-error\*retry-with-object, thor-soar\*elaborate\*go-to\*clear\*approach-retried. In the library since v2.53.
 
 *See:* related L20-043
 
@@ -9732,7 +9744,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no (thor-soar; set by the experiment)
 
-*Library rules:* THOR-Soar agent 2.1.8 search-open-surfaces.soar (whole file). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* search-open-surfaces.soar (whole file). In the library since v2.53, behind ^flags.search-open-surfaces (default false).
 
 *See:* related L13-030; L13-032; L20-054
 
@@ -9744,7 +9756,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* make-toast-slice-potato stalls after the slice.
 
-*Library rules:* THOR-Soar agent 2.1.8 remove-destroyed-object.soar: thor-soar\*propose\*assume-unseen-slices, apply\*assume-unseen-slices\*... , apply\*slice\*success\*mark-slice-succeeded. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* remove-destroyed-object.soar: thor-soar\*propose\*assume-unseen-slices, thor-soar\*apply\*assume-unseen-slices\*..., thor-soar\*elaborate\*slice\*success\*mark-slice-succeeded. In the library since v2.53.
 
 *See:* related L20-050; L10-022; L13-031
 
@@ -9828,16 +9840,16 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* JL, 30 Nov 2026 (Thor-Soar conversion, input to world, piece 1)
 
-**L20-055** (Requirement, library: thor-soar) — The Thor connector reports no reach, affordances, surface or receptacle marks, or on and in relations. A property the agent needs and the connector does not report is elaborated on the scene object by the input-interpretation rules (L20-049), from reported attributes, and the interface description says how: acting on the object is possible when the input object has ^in-view true (the simulator's own check; an agent may add a distance limit from the poses); it can be picked up when the input object has ^grabbed, whatever the value; surfaces and receptacles come from class sets in ^constants (L7-031).
+**L20-055** (Requirement, library: thor-soar, status: Accepted) — The Thor connector reports whether the agent stands where it can use an object (^well-positioned), but no reach, affordances, surface or receptacle marks, or on and in relations. A property the agent needs and the connector does not report is elaborated on the scene object by the input-interpretation rules (L20-049), from reported attributes, and the interface description says how: an object is ^reachable when the input object has ^in-view true (the simulator's own check) and it is within the agent's reach (2.19 m in Thor-Soar). With the view frustum on, an object that is not in view is also reachable from memory: when it was last known to be in a reachable open container and the agent has looked at it, or on a reachable surface when the agent has looked at it or at the surface and is within 2 m of where it was seen (L13-031). If a pick-up from memory is refused, the object is unreachable until the agent has approached it. Open and close need more than reach: when the object has ^well-positioned false, the agent approaches it first (L20-063). An object can be picked up when the input object has ^grabbed, whatever the value; surfaces and receptacles come from class sets in ^constants (L7-031).
 
-*Rationale:* The connector reports only what AI2-THOR reports; anything more is the agent's interpretation. Stating each derivation once keeps generated agents and Thor-Soar consistent.
+*Rationale:* The connector reports what AI2-THOR reports, plus ^well-positioned, which needs its navigation grid; anything more is the agent's interpretation. In view is not enough: from the side of a fridge the agent can't see inside it once it is open. In view is also not always needed: vision can miss an object right in front of the agent. Stating each derivation once keeps generated agents and Thor-Soar consistent.
 
 *If violated:* Rules that test an unreported attribute never match, or two agents derive the same property in different ways.
 
 *Example:*
 
 ```
-(<input-obj> ^in-view true) gives (<scene-obj> ^reachable true); (<input-obj> ^grabbed <any>) gives (<scene-obj> ^graspable true)
+(<input-obj> ^in-view true), within reach, gives (<scene-obj> ^reachable true); (<input-obj> ^grabbed <any>) gives (<scene-obj> ^graspable true)
 ```
 
 *Task supplies:* no
@@ -9850,7 +9862,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Domain rationale:* What the robot can do with an object is interpreted from what it perceives.
 
-*See:* related L20-049; L10-021; L7-031; L20-056
+*See:* related L20-049; L10-021; L7-031; L20-056; L13-031; L20-063
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
