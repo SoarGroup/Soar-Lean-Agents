@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:28 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:50 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -1635,7 +1635,7 @@ Adopted in essentially every Soar program.
 
 *Source:* VisualSoar templates; Tutorial Part 3, 3. Wander Operator - Subgoals; Tutorial Part 3, 3.4 General Rule Summary; Tutorial Part 3, 4.9 Wait Operator; Tutorial Part 3, 5. Improving Sound Detection
 
-**L2-002** (Requirement, library: all programs, formerly ORG-002) — A project uses one copy of the shared library, loaded from its shared folder (Soar/soar-library); it does not keep edited local copies.
+**L2-002** (Requirement, library: all programs, status: Accepted, formerly ORG-002) — A project uses one copy of the shared library, loaded from its shared folder (Soar/soar-library); it does not keep edited local copies. Exception (temporary): THOR-Soar keeps its own edited copy until its changes are ported to the shared library.
 
 *Rationale:* The corpus has at least five versions (default-1-24-17, default-2019, default-2019-x, default with Impasse__ folders, plus astar/iterative-deepening/epmem/RL variants), and local copies with changed rules.
 
@@ -3077,7 +3077,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
-**L3-093** (Requirement, library: all programs, formerly IO-022) — An agent in an environment halts on the environment's input-link signal that the task instance has ended (for example ^game-over true), by an operator application; the agent's own goal is not the end of the task instance unless the environment says so. The halting operator is proposed only once the agent's world holds every effect it has been told of: each opponent move reported, and the effect of each of its own commands that the environment has completed (no completed command without ^effect-applied), since the environment may report the end in the same input as the completion of the last move.
+**L3-093** (Requirement, library: all programs, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. In an environment that sends no such signal, this row does not apply: L8-031 says how the run ends (by default, when the agent's goal is completed). The halting operator is proposed only once the agent's world holds every effect it has been told of: each opponent move reported, and the effect of each of its own commands that the environment has completed (no completed command without ^effect-applied), since the environment may report the end in the same input as the completion of the last move.
 
 *Rationale:* The environment owns the task instance. In the task language Goal is terminal, so a goal reached before the environment's signal stops the agent too early.
 
@@ -3088,6 +3088,8 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 ```
 (state <s> ^operator <o>) (<o> ^name stop) --> (halt)   with stop proposed on ^game-over true
 ```
+
+*See:* related L8-031
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
@@ -3757,11 +3759,11 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*flags ('the flags should not be changed in substates')
 
-**L6-020** (Requirement, library: all libraries) — A boolean flag is tested only against one value, true (a rule that wants the flag off tests -^flag true). A misspelled value then means off, as the flag's default intends. The library warns at start-up when a flag that is meant to be boolean has a value other than true or false.
+**L6-020** (Requirement, library: all libraries, status: Accepted) — A rule tests a boolean flag for a value, true or false (^flags.x true, ^flags.x false), never with a negation (-^flags.x true). Every boolean flag is therefore given a value, true or false, by default, because an absent or misspelled value matches neither test. The library warns at start-up when a flag that is meant to be boolean has any other value. Flags with other kinds of values, such as run-mode, are outside this row.
 
-*Rationale:* A value such as fasle matches neither a test for true nor a test for false, so rules that test both silently disagree.
+*Rationale:* Negations can cause problems: -^flags.x true also matches before the flag has been set, and it takes a misspelled value such as fasle to mean off. A test for a value matches only when the flag has that value.
 
-*If violated:* A typo in a flag value silently turns a behavior off, or leaves both the on and the off rules unable to fire.
+*If violated:* With a negation, a rule can fire before the flag is set, and a typo silently selects the off behavior. Without a default, neither the true rules nor the false rules can fire.
 
 *Library rules:*
 
@@ -4071,7 +4073,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object" and "Desireds"; agent-world/elaborations/achieved-desired-operators.soar
 
-**L7-014** (Requirement, library: agent-world, formerly W-OBJ-003) — An object derived from another (for example a slice) has ^origin-object-handle naming the original. Desireds that named a destroyed object are rewritten to a derived object (L20-050), so no library rule matches a desired's or an operator's handle through ^origin-object-handle. Only re-grounding reads it: Thor's remove-destroyed-object finds, through the input's origin handle, which new objects came from a destroyed one.
+**L7-014** (Requirement, library: agent-world, status: Accepted, formerly W-OBJ-003) — An object derived from another (for example a slice) has ^origin-object-handle naming the original. Desireds that named a destroyed object are rewritten to a derived object (L20-050), so no library rule matches a desired's or an operator's handle through ^origin-object-handle. Only re-grounding reads it: Thor's remove-destroyed-object finds, through the input's origin handle, which new objects came from a destroyed one.
 
 *Rationale:* A desired may name an object that will only exist after transformation.
 
@@ -5084,7 +5086,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Domain rationale:* Whether a run ends with the task is a setting of the agent.
 
-*See:* related L8-025, L8-028, L8-029, L14-005, L19-001, L3-053; L0-114 (general form); L3-105 (general form)
+*See:* related L8-025, L8-028, L8-029, L14-005, L19-001, L3-053; L0-114 (general form); L3-105 (general form); L3-093 (environments that signal the end)
 
 *Source:* JL, 29 Nov 2026
 

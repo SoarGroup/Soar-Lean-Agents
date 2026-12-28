@@ -78,3 +78,24 @@ These rules read input that only the current THOR-Soar connector writes. They ca
 | `thor-soar/search-smem.soar` | 21 | `thor-soar*propose*search-smem*object*class` |
 | `thor-soar/smem-copy-retrieved-in.soar` | 38 | `apply*smem-copy-retrieved-in*create-in`, `apply*smem-copy-retrieved-in*create-on`, `apply*smem-copy-retrieved-in*create-in*argument2-exist`, `apply*smem-copy-retrieved-in*create-on*argument2-exist` |
 | `thor-soar/update-scene-smem-object-visible.soar` | 16, 26, 27, 29, 38 | `thor-soar*elaborate*update-scene-object-visible*remove-changed-feature`, `thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*activated` |
+
+## Boolean flag tests to change in the port (L6-020)
+
+L6-020 was accepted on 28 December 2026: rules test a boolean flag for true or for false, never with a negation (`-^flags.x true`). Nothing has been changed in the library yet. These counts come from a text scan of the rule conditions, and nothing was run.
+
+Library v2.51 has 11 conditions that negate a boolean flag. Each becomes a test for `false`.
+
+| Library file (`thor-soar/`) | Condition | Rules |
+| --- | --- | --- |
+| `anchor-smem-object-retrieve.soar` | `-^flags.smem-retrieve true` | `thor-soar*apply*anchor-smem-object-retrieve*issued` |
+| `search-closed-receptacles.soar` | `-^flags.smem-retrieve true` | `thor-soar*propose*search-closed-receptacles*info`, `thor-soar*propose*search-closed-receptacles*info*object-handle`, `thor-soar*propose*search-closed-receptacles*info*object-handle*storage-known`, `thor-soar*propose*search-closed-receptacles*info*storage-location` |
+| `break-object.soar` | `-^flags.view-frustum true` | `thor-soar*apply*break-object*external*egg*in`, `thor-soar*apply*break-object*external*egg*in-on` |
+| `elaborations/in-container.soar` | `-^flags.view-frustum true` | `thor-soar*elaborate*in-container`, `thor-soar*elaborate*in-container*picked-up`, `thor-soar*elaborate*in-container*put-down` |
+| `elaborations/on-location.soar` | `-^flags.view-frustum true` | `thor-soar*elaborate*on-location-remove` |
+
+One more rule, `thor-soar*propose*scan-room*object-anchored*class` (`scan-room.soar`), tests `^flags.smem-retrieve true` together with a second condition inside a negated conjunction. It can't be changed by replacing one test, so decide its form during the port.
+
+The THOR-Soar agent (2.1.8) also needs changes when its rules are ported:
+
+- It negates `reidentify-objects` in 16 rules, and `view-frustum` in 5 (`elaborate*in-container`, its `*picked-up` and `*put-down` variants, `elaborate*on-location-remove`, `thor-soar*propose*finish-broken-egg`). A few other rules test a flag inside a negated conjunction.
+- `reidentify-objects` is only ever set to true, and the agent sets no value for `search-open-surfaces`. Both need a default of `false`.
