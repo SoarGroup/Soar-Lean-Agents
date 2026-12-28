@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:43 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:47 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -4073,7 +4073,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object" and "Desireds"; agent-world/elaborations/achieved-desired-operators.soar
 
-**L7-014** (Requirement, library: agent-world, formerly W-OBJ-003) — An object derived from another (for example a slice) has ^origin-object-handle naming the original. Desireds that named a destroyed object are rewritten to a derived object (L20-050), so no library rule matches a desired's or an operator's handle through ^origin-object-handle. Only re-grounding reads it: Thor's remove-destroyed-object finds, through the input's origin handle, which new objects came from a destroyed one.
+**L7-014** (Requirement, library: agent-world, status: Accepted, formerly W-OBJ-003) — An object derived from another (for example a slice) has ^origin-object-handle naming the original. Desireds that named a destroyed object are rewritten to a derived object (L20-050), so no library rule matches a desired's or an operator's handle through ^origin-object-handle. Only re-grounding reads it: Thor's remove-destroyed-object finds, through the input's origin handle, which new objects came from a destroyed one.
 
 *Rationale:* A desired may name an object that will only exist after transformation.
 
