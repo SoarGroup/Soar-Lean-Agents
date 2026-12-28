@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 09 December 2026, 10:39 by `gen_spec.py` from `World-Conventions-v6.xlsx` (704 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 15:23 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -12,21 +12,21 @@ Generated 09 December 2026, 10:39 by `gen_spec.py` from `World-Conventions-v6.xl
 | [L3 Guidance](#l3-guidance) | 112 | Guidance from the Soar manual and tutorial that the library material supports. |
 | [L4 Default rules](#l4-default-rules) | 9 | Conventions set by the default rules of soar-base (loaded with the shared library). |
 | [L5 Selection space (classic)](#l5-selection-space-classic) | 13 | Conventions of the classic selection space that selection-world keeps. |
-| [L6 Program organization](#l6-program-organization) | 18 | Library conventions for naming, files, flags and constants. |
+| [L6 Program organization](#l6-program-organization) | 19 | Library conventions for naming, files, flags and constants. |
 | [L7 World state](#l7-world-state) | 47 | The world representation every agent-world program shares: ^world, objects and relations. |
 | [L8 Desireds](#l8-desireds) | 37 | How goals are represented as desireds, and the library's bookkeeping for them. |
 | [L9 Operators](#l9-operators) | 28 | Task, composite and non-task operators. |
-| [L10 Application and output](#l10-application-and-output) | 15 | Internal and external operator application, output commands and events. |
+| [L10 Application and output](#l10-application-and-output) | 16 | Internal and external operator application, output commands and events. |
 | [L11 Learning](#l11-learning) | 8 | Chunking conventions for agent-world programs. |
-| [L12 Scene and attention](#l12-scene-and-attention) | 9 | Holds when attention (attend/remove) over the scene is in use. |
-| [L13 Grounding](#l13-grounding) | 29 | Holds when grounding (object-world) is in use. |
+| [L12 Scene and attention](#l12-scene-and-attention) | 10 | Holds when attention (attend/remove) over the scene is in use. |
+| [L13 Grounding](#l13-grounding) | 32 | Holds when grounding (object-world) is in use. |
 | [L14 Selection space](#l14-selection-space) | 75 | Holds when the selection-world selection space is in use. |
-| [L15 Substates, search and look-ahead](#l15-substates-search-and-look-ahead) | 28 | Substates and search control in general, and look-ahead with its cost when in use. |
+| [L15 Substates, search and look-ahead](#l15-substates-search-and-look-ahead) | 29 | Substates and search control in general, and look-ahead with its cost when in use. |
 | [L16 Iterative deepening](#l16-iterative-deepening) | 49 | Holds when the iterative-deepening strategy is in use. |
-| [L17 MEA operator subgoaling](#l17-mea-operator-subgoaling) | 4 | Holds when means-ends (MEA) operator subgoaling is in use. |
+| [L17 MEA operator subgoaling](#l17-mea-operator-subgoaling) | 5 | Holds when means-ends (MEA) operator subgoaling is in use. |
 | [L18 Time and future events](#l18-time-and-future-events) | 17 | Holds when time, future events or idle waiting are in use. |
 | [L19 Goal completion and memory storage](#l19-goal-completion-and-memory-storage) | 9 | Holds when goal completion or semantic-memory storage is in use. |
-| [L20 Thor-Soar](#l20-thor-soar) | 39 | Applies only to Thor-Soar (the Thor-specific sheet). |
+| [L20 Thor-Soar](#l20-thor-soar) | 45 | Applies only to Thor-Soar (the Thor-specific sheet). |
 | [L21 Strategy selection](#l21-strategy-selection) | 1 | How a task description determines which problem-solving strategies an agent uses (for example look-ahead, iterative deepening, means-ends analysis, reinforcement learning) and how their flags are set. Added 21 Nov 2026; to be populated, and some existing rows may move here; its place in the order may change. |
 | [L22 Multi-agent](#l22-multi-agent) | 4 | Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 2026. |
 
@@ -3757,6 +3757,24 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*flags ('the flags should not be changed in substates')
 
+**L6-020** (Requirement, library: all libraries) — A boolean flag is tested only against one value, true (a rule that wants the flag off tests -^flag true). A misspelled value then means off, as the flag's default intends. The library warns at start-up when a flag that is meant to be boolean has a value other than true or false.
+
+*Rationale:* A value such as fasle matches neither a test for true nor a test for false, so rules that test both silently disagree.
+
+*If violated:* A typo in a flag value silently turns a behavior off, or leaves both the on and the off rules unable to fire.
+
+*Library rules:*
+
+```
+(warning rule planned)
+```
+
+*Domain rationale:* A misspelled setting should be noticed, not silently ignored.
+
+*See:* related L6-008; L6-011
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
 ### Other
 
 **L6-009** (Library definition, library: all libraries, formerly W-OTH-001) — agent-world sets Soar parameters for the whole agent: max-goal-depth 50, max-elaborations 100, max-nil-output-cycles 100, srand 1, epsilon-greedy indifferent selection (decide indifferent-selection --epsilon-greedy, epsilon 0.1; L3-102), working-memory activation off, and production optimize-attribute hints for multi-valued attributes (object, on, in, attend, desired and others).
@@ -6016,6 +6034,24 @@ sp {my-env*elaborate*environment-output-map
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
+### Application/output
+
+**L10-022** (Requirement, library: thor-soar) — After an external action that creates or transforms objects (break, slice, open, cook), the agent perceives the result before it reasons about the new objects: an operator that acts on an object made by the action waits until that object is perceived, or until the agent has looked where it should be (L13-031). The object that was replaced is removed from the scene, not only from the world.
+
+*Rationale:* The environment reports a new object only once perception sees it; an operator selected before that has nothing to bind to.
+
+*If violated:* An operator waits forever for an object that has not been perceived yet (finish-broken-egg before the cracked egg was seen), or the replaced object is attended again and duplicates the plan (two tied cook-microwave operators).
+
+*Task supplies:* yes
+
+*Library rules:* THOR-Soar agent 2.1.8: thor-soar*propose*look-for-broken-egg, apply*finish-broken-egg*remove-original-from-scene, thor-soar*propose*assume-unseen-slices. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*Domain rationale:* Look at what you just did before relying on it.
+
+*See:* related L7-024; L20-050; L13-031
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
 ## L11 Learning
 
 Chunking conventions for agent-world programs.
@@ -6271,6 +6307,22 @@ Holds when attention (attend/remove) over the scene is in use.
 *See:* related L12-001; L12-005; L12-007; L13-016; L20-056
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
+
+**L12-010** (Requirement, library: object-world, capacity: attention (attend/remove)) — A scene object is not removed or changed because perception stopped reporting it. It keeps its last known position and its relations (in, on), and is marked for whether it is currently perceived (^in-view) and where the belief came from (^derived-from-input for perceived, ^memory-retrieved true for memory). Only a percept that contradicts it (seen elsewhere, or not seen where it should be after a look) changes it.
+
+*Rationale:* A detector misses objects from one frame to the next; a scene that follows every miss makes the agent forget and replan constantly.
+
+*If violated:* With a trained detector the agent loses track of objects that flicker out of detection, and re-plans or searches for objects it already knows.
+
+*Task supplies:* yes
+
+*Library rules:* thor-soar update-scene-smem-object-visible (remove-changed-feature and its list of internal attributes, L20-060)
+
+*Domain rationale:* Not seeing something for a moment does not mean it is gone.
+
+*See:* related L12-001; L20-060; L20-062
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
 ### Relations
 
@@ -6571,6 +6623,56 @@ Holds when grounding (object-world) is in use.
 *See:* related L13-005; L13-016; L13-021; L13-023; L13-026
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
+
+**L13-030** (Requirement, library: object-world, capacity: grounding) — No operator waits on perception without a fallback. When an object to be grounded is not perceived, find-object's substate has search operators to propose (look at where it should be, scan, go to unsearched surfaces, open unsearched receptacles), and when they are exhausted, failed-grounding or failure ends the attempt. A state in which only wait can be selected while an object is missing is an error in the task.
+
+*Rationale:* Perception can miss an object at any distance; without a search the agent idles forever.
+
+*If violated:* The agent selects wait indefinitely (find-object on a potato 40 px wide from the scan point; get-object on a knife at the back of a drawer).
+
+*Task supplies:* yes
+
+*Library rules:* THOR-Soar agent 2.1.8: search-open-surfaces, search-closed-receptacles (attended candidates, look-inside), clear-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*English form:* If <object> is not seen, look for it: <where, in order>.
+
+*Domain rationale:* If you can't see it, go and look; if it isn't anywhere, give up.
+
+*See:* related L13-019; L13-025; L20-058
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
+**L13-031** (Requirement, library: object-world, capacity: grounding) — Once the agent has looked, memory counts as perception. An object that memory places in an open, reachable container or on a reachable surface, where the agent has looked (^looked-at true on the object), is treated as present and reachable although perception does not report it. The action that uses it confirms or refutes it: if the action fails, the object is marked (for example ^pick-up-failed) and searched for again.
+
+*Rationale:* Some objects are real but invisible to the detector (a knife at the back of a drawer under the counter lip, a knife standing upright, a cracked egg, small slices).
+
+*If violated:* The agent walks to the object, looks, does not see it, and repeats or waits forever.
+
+*Task supplies:* yes
+
+*Library rules:* THOR-Soar agent 2.1.8 elaborations/reachable.soar: *reachable*memory*in-open-container, *reachable*memory*on-reachable-surface, *reachable*on-looked-at-surface, *reachable*memory*pick-up-failed. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*Domain rationale:* If you remember where you put it and you are looking there, reach for it.
+
+*See:* related L12-010; L13-030
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
+**L13-032** (Requirement, library: object-world, capacity: grounding) — Search marks (^searched, ^surface-searched, ^looked-inside, ^opened-by-search) are kept on the real top state's scene object, reached through ^external-top-state.scene (L6-014), not on a substate, a ^world copy of the object or an operator. One operator (clear-searched) clears them when a search must start again. A task that adds such a mark also adds it to the scene's list of internal attributes (L20-060).
+
+*Rationale:* Substates are rebuilt during search and operator augmentations are i-supported, so marks kept there are lost.
+
+*If violated:* The agent searches the same surfaces forever (marks lost when find-object's substate was rebuilt), or never opens the fridge.
+
+*Task supplies:* yes
+
+*Library rules:* THOR-Soar agent 2.1.8: apply*search-open-surfaces, apply*search-closed-receptacles*opened-by-search, *look-inside, apply*clear-searched*surface-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*Domain rationale:* Remember where you have already looked.
+
+*See:* related L6-014; L13-030; L20-060
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
 ### Desireds/grounding
 
@@ -8074,6 +8176,22 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Source:* agent-world/elaborations/cost.soar; soar-library CHANGES.md (cost metric, v2.2x); World-Conventions-Spec-v6 section 6
 
+### Substates/search control
+
+**L15-030** (Requirement, library: all programs) — An operator that recovers from or reacts to an event in the real world (look-for, retry, assume-unseen) is proposed only in the real top state (^superstate nil, L6-015) and is preferred over task operators while it applies.
+
+*Rationale:* Proposed in every state, it is re-proposed inside the substates of the operators it should interrupt.
+
+*If violated:* The recovery operator recurses into substates (look-for-broken-egg re-proposed when cook-microwave was selected while it was looking).
+
+*Task supplies:* yes
+
+*Library rules:* THOR-Soar agent 2.1.8: thor-soar*propose*look-for-broken-egg, thor-soar*prefer*broken-egg-operators, thor-soar*prefer*assume-unseen-slices*over*task-operator. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*See:* related L6-015; L7-047
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
 ## L16 Iterative deepening
 
 Holds when the iterative-deepening strategy is in use.
@@ -8684,6 +8802,22 @@ Holds when the iterative-deepening strategy is in use.
 
 Holds when means-ends (MEA) operator subgoaling is in use.
 
+### Task operators
+
+**L17-005** (Requirement, library: thor-soar, capacity: MEA operator subgoaling) — A means-ends subgoal that restores a general condition (for example mobility: close open containers before moving) does not undo a condition that the super-operator's target depends on: it does not close the container that holds the object the super-operator is going to.
+
+*Rationale:* The super-operator re-achieves the condition at once, and the two alternate forever.
+
+*If violated:* go-to closes Drawer29 to be mobile, get-object reopens it, forever.
+
+*Task supplies:* yes
+
+*Library rules:* THOR-Soar agent 2.1.8: thor-soar*propose*close-container*open-object-in-the-way (negated test on the super-operator's target). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*See:* related L17-001
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
 ### MEA operator subgoaling
 
 **L17-001** (Library definition, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-002) — In an operator no-change substate whose superoperator has ^desireds and no ^pre-conditions-satisfied true, the library creates a local ^desireds with ^duplicate-of <the operator's desireds>, the same ^desired-count, the same ^desired identifiers, and ^world-context. ^preferred-desired and ^avoid-desired are copied when present.
@@ -9150,6 +9284,20 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar rules (4 Dec 2026, English-generation pilot finding 2); JL, 4 Dec 2026
 
+**L20-059** (Requirement, library: thor-soar) — With a detector (any vision parser other than perfect simulator perception), ^flags.hide-in-container-objects is true, so that the agent opens containers to find what is inside instead of expecting to see through their doors.
+
+*Rationale:* The detector sees only what is in the camera image; THOR metadata reports contained objects whether or not they are visible.
+
+*If violated:* The agent never opens a container to look for an object stored in it (get-carrot-in-fridge fails).
+
+*Task supplies:* no (set by the experiment)
+
+*Library rules:* thor-soar elaborations/flags-initialization.soar (default false)
+
+*See:* related L20-054
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
 ### World/state
 
 **L20-004** (Requirement, library: thor-soar, capacity: attention (attend/remove), status: Accepted, formerly W-WLD-019) — Which handles to attend is task knowledge. In Thor: the objects named in desireds (^object, ^holding-object, the arguments of ^in, ^on and ^stored, completed-task arguments, and objects derived from a desired object); the tools a desired kind needs (microwave, stove knobs and burners, oven, toaster and pan for cooking; coffee machine; knife for slicing; garbage can for discarding; dishwasher; sink basin and faucet for cleaning; reachable surfaces to empty the hand); slices when a sliced object is wanted; scene objects of the classes in an unanchored world (grounding candidates); the container of an attended object (^contains-object-handle); the container, surface or controller of every world object (its ^in, ^on and ^controlled-by relations on the scene); and the held object. The floor is never attended.
@@ -9171,6 +9319,32 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *Rationale:* Only those self properties matter in look-ahead.
 
 *Source:* selection-world/.../elaborations.soar:selection-world*elaborate*evaluate-operator*default-state-copy-self, *self*io*pose, *self*pose
+
+**L20-060** (Requirement, library: thor-soar) — thor-soar*elaborate*update-scene-object-visible*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
+
+*Rationale:* The rule keeps perceived features in step with input; it cannot tell an internal mark from a stale perceived one.
+
+*If violated:* The mark disappears on the next input cycle and the behavior that depends on it repeats forever.
+
+*Task supplies:* yes
+
+*Library rules:* thor-soar update-scene-smem-object-visible.soar
+
+*See:* related L12-010; L13-032
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
+**L20-062** (Library definition, library: thor-soar) — Re-identification mode (input-link ^reidentify-objects true, set by the connector): perception gives an object a new handle each time it comes back into view. The scene object keeps a permanent ^object-handle and records the current ^percept-handle; a new percept is bound to the nearest unbound scene object of the same class within a distance threshold (0.15 m fixed, 0.6 m openable, 0.5 m graspable), otherwise it becomes a new scene object. The agent sends its handle map on the output-link. Rules that join input-link and scene objects by handle have *reidentify variants.
+
+*Rationale:* A real vision system does not give stable identities; the agent must track objects itself.
+
+*If violated:* Without the mode, handles come from the simulator's ground truth and the identity problem is hidden.
+
+*Library rules:* THOR-Soar agent 2.1.8 reidentify-objects.soar (30 rules) and the *reidentify variants in reachable, smem-copy-retrieved-in, update-scene-smem-object-visible, remove-destroyed-object, attended-objects. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*See:* related L12-001; L12-010
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
 ### Objects
 
@@ -9329,6 +9503,18 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *See:* related L20-013; L8-005; L20-032
 
 *Source:* JL, 30 Nov 2026 (Thor-Soar conversion, desireds item 2)
+
+**L20-063** (Library definition, library: thor-soar) — Approach before acting. Before open or close, the agent walks up to the object unless the input-link says it is well positioned for it (^well-positioned true: in front of its usable side, object in view); being within reach is not enough. An object without ^well-positioned (for example one retrieved from memory) is not gated. If an approach fails, go-to retries once with the other planner (approach by object or by bounding box).
+
+*Rationale:* From the side of a fridge the agent cannot see inside once it is open, so it cannot perceive what it opened the fridge to find.
+
+*If violated:* The agent opens a container it cannot see into and never finds the object inside.
+
+*Library rules:* THOR-Soar agent 2.1.8 approach-before-acting.soar; go-to.soar apply*go-to*approach-error*retry-with-bbox, *approach-bbox-error*retry-with-object, *clear*approach-retried. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*See:* related L20-043
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
 ### Composite operators
 
@@ -9535,6 +9721,32 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *See:* related L7-014; L7-024; L8-037
 
 *Source:* JL, 3 Dec 2026 (claude/slicing-grounding-review-2026-12-03.md); JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
+
+**L20-058** (Choice, library: thor-soar) — ^flags.search-open-surfaces (default false; set true with a trained detector): when an object of the wanted class is not perceived, find-object's substate walks to an open surface (countertop, table, shelf, stove burner) that is attended and not yet searched and looks at it, marking it ^surface-searched (L13-032). When every surface is searched, search-closed-receptacles gets its turn.
+
+*Rationale:* A small object across the room is a few pixels and goes undetected; close up it is detected, and moving gives scan-room a new position.
+
+*If violated:* With a detector, find-object fails on objects in plain view but far away (cook-potato-microwave 0/3).
+
+*Task supplies:* no (thor-soar; set by the experiment)
+
+*Library rules:* THOR-Soar agent 2.1.8 search-open-surfaces.soar (whole file). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*See:* related L13-030; L13-032; L20-054
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
+
+**L20-061** (Library definition, library: thor-soar) — Unseen slices. When the agent's slice succeeded but it perceives neither the object nor any slice of it, assume-unseen-slices replaces the object with one slice where the object was (it takes the object's features and relations), so the task goes on; a slice perceived later is matched to it like any remembered object.
+
+*Rationale:* Small slices on a counter are often missed by the detector; without this the agent tries to slice again, the environment refuses, and it waits forever.
+
+*If violated:* make-toast-slice-potato stalls after the slice.
+
+*Library rules:* THOR-Soar agent 2.1.8 remove-destroyed-object.soar: thor-soar*propose*assume-unseen-slices, apply*assume-unseen-slices*... , apply*slice*success*mark-slice-succeeded. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+
+*See:* related L20-050; L10-022; L13-031
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
 ### Time and future events
 
