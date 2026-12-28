@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 20:36 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:39 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9834,16 +9834,16 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* JL, 30 Nov 2026 (Thor-Soar conversion, input to world, piece 1)
 
-**L20-055** (Requirement, library: thor-soar) — The Thor connector reports no reach, affordances, surface or receptacle marks, or on and in relations. A property the agent needs and the connector does not report is elaborated on the scene object by the input-interpretation rules (L20-049), from reported attributes, and the interface description says how: acting on the object is possible when the input object has ^in-view true (the simulator's own check; an agent may add a distance limit from the poses); it can be picked up when the input object has ^grabbed, whatever the value; surfaces and receptacles come from class sets in ^constants (L7-031).
+**L20-055** (Requirement, library: thor-soar, status: Accepted) — The Thor connector reports whether the agent stands where it can use an object (^well-positioned), but no reach, affordances, surface or receptacle marks, or on and in relations. A property the agent needs and the connector does not report is elaborated on the scene object by the input-interpretation rules (L20-049), from reported attributes, and the interface description says how: an object is ^reachable when the input object has ^in-view true (the simulator's own check) and it is within the agent's reach (2.19 m in Thor-Soar). With the view frustum on, an object that is not in view is also reachable from memory: when it was last known to be in a reachable open container and the agent has looked at it, or on a reachable surface when the agent has looked at it or at the surface and is within 2 m of where it was seen (L13-031). If a pick-up from memory is refused, the object is unreachable until the agent has approached it. Open and close need more than reach: when the object has ^well-positioned false, the agent approaches it first (L20-063). An object can be picked up when the input object has ^grabbed, whatever the value; surfaces and receptacles come from class sets in ^constants (L7-031).
 
-*Rationale:* The connector reports only what AI2-THOR reports; anything more is the agent's interpretation. Stating each derivation once keeps generated agents and Thor-Soar consistent.
+*Rationale:* The connector reports what AI2-THOR reports, plus ^well-positioned, which needs its navigation grid; anything more is the agent's interpretation. In view is not enough: from the side of a fridge the agent can't see inside it once it is open. In view is also not always needed: vision can miss an object right in front of the agent. Stating each derivation once keeps generated agents and Thor-Soar consistent.
 
 *If violated:* Rules that test an unreported attribute never match, or two agents derive the same property in different ways.
 
 *Example:*
 
 ```
-(<input-obj> ^in-view true) gives (<scene-obj> ^reachable true); (<input-obj> ^grabbed <any>) gives (<scene-obj> ^graspable true)
+(<input-obj> ^in-view true), within reach, gives (<scene-obj> ^reachable true); (<input-obj> ^grabbed <any>) gives (<scene-obj> ^graspable true)
 ```
 
 *Task supplies:* no
@@ -9856,7 +9856,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Domain rationale:* What the robot can do with an object is interpreted from what it perceives.
 
-*See:* related L20-049; L10-021; L7-031; L20-056
+*See:* related L20-049; L10-021; L7-031; L20-056; L13-031; L20-063
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
