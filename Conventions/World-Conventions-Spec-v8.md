@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 21:12 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 21:15 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9298,15 +9298,15 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar rules (4 Dec 2026, English-generation pilot finding 2); JL, 4 Dec 2026
 
-**L20-059** (Requirement, library: thor-soar, status: Accepted) — With a detector (any vision parser other than perfect simulator perception), ^flags.hide-in-container-objects is true, so that the agent opens containers to find what is inside instead of expecting to see through their doors.
+**L20-059** (Requirement, library: thor-soar, status: Accepted) — With the view frustum on (use_frustum_culling in the connector's configuration, reported as ^io.input-link.view-frustum and copied to ^flags.view-frustum), the connector does not list the contents of a closed container (^contains-object-handle), and the agent opens containers to find what is inside. No separate flag says that contents are hidden. The scene keeps what a container listed while it was open; a closed container that lists nothing is not known to be empty.
 
-*Rationale:* The detector sees only what is in the camera image; THOR metadata reports contained objects whether or not they are visible.
+*Rationale:* A real robot cannot see into a closed container; THOR metadata reports contained objects whether or not they are visible. Hiding them in the connector keeps the agent's rules free of information that they would have to ignore.
 
-*If violated:* The agent never opens a container to look for an object stored in it (get-carrot-in-fridge fails).
+*If violated:* The agent knows where unseen objects are without searching (contents reported), or never opens a container to look for an object stored in it (search rules not enabled; get-carrot-in-fridge fails).
 
-*Task supplies:* no (set by the experiment)
+*Task supplies:* no (set by the connector's configuration)
 
-*Library rules:* thor-soar elaborations/flags-initialization.soar (default false)
+*Library rules:* thor-soar elaborations/flags-initialization.soar (^view-frustum from the input-link, default false); search-closed-receptacles.soar; update-scene-smem-object-visible.soar
 
 *See:* related L20-054
 

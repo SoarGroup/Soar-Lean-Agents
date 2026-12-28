@@ -1,4 +1,4 @@
-## scene-update.soar -- thor-soar: 2 elaborations.
+## scene-update.soar -- thor-soar: 1 elaboration.
 ## The scene's ^visible for an object in a container follows the container's ^open on the input-link.
 ## v2.50 (6 Dec 2026, JL): o-supported top-state elaborations; before, the operator scene-update (two proposals with a best
 ## preference, one application). As a top-state operator it displaced the task operator and every substate below it each
@@ -7,33 +7,15 @@
 ## closed the drawer, and the cycle (open, scene-update, go-to, close, scene-update, slice-object, open ...) repeated to the
 ## decision limit. Renamed from thor-soar*propose*scene-update*true, *false and thor-soar*apply*scene-update
 ## (rule-renames.csv).
-
-## Elaborate scene-update not-visible: the container is closed -> the contained object is not visible.
-sp {thor-soar*elaborate*scene-update*not-visible
-   :o-support
-   (state <s> ^superstate nil
-              ^name thor-soar
-              ^flags.hide-in-container-objects true
-              ^io.input-link.objects <io-objects>
-              ^scene.objects <objects>)
-   (<io-objects> ^object <io-object> <container>)
-   (<io-object> ^object-handle <object-handle>)
-   (<container> ^contains-object-handle <object-handle>
-                ^open false)
-   (<objects> ^object <object>)
-   (<object> ^object-handle <object-handle>
-             ^visible true)
--->
-   (<object> ^visible true -
-                      false)
-}
+## v2.55 (28 Dec 2026, JL): the rule for a closed container is removed. With the view frustum on, the connector no longer lists
+## what is in a closed container, so it could never match.
 
 ## Elaborate scene-update visible: the container is open -> the contained object is visible.
 sp {thor-soar*elaborate*scene-update*visible
    :o-support
    (state <s> ^superstate nil
               ^name thor-soar
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^io.input-link.objects <io-objects>
               ^scene.objects <objects>)
    (<io-objects> ^object <io-object>)

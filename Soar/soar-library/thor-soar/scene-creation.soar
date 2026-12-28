@@ -63,14 +63,11 @@ sp {thor-soar*elaborate*scene-creation*hidden
    (state <s> ^superstate nil
               ^flags.reidentify-objects false
               ^scene.objects <objects>
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^io.input-link.objects <io-objects>)
    (<io-objects> ^object <object>)
    (<object> ^object-handle <object-handle>
              ^category <class>)
-  -{(<io-objects> ^object <container>)
-    (<container> ^contains-object-handle <object-handle>
-                 ^open false)}
   -{(<objects> ^object <object2>)
      (<object2> ^object-handle <object-handle>
                                )}# -^memory-retrieved true)}
@@ -92,7 +89,7 @@ sp {thor-soar*elaborate*scene-creation*not-hidden
               ^superstate nil
               ^flags.reidentify-objects false
               ^scene.objects <objects>
-              ^flags.hide-in-container-objects false
+              ^flags.view-frustum false
               ^io.input-link.objects <io-objects>)
    (<io-objects> ^object <object>)
    (<object> ^object-handle <object-handle>
@@ -117,7 +114,7 @@ sp {thor-soar*elaborate*scene-creation*not-hidden*visible-again
               ^superstate nil
               ^flags.reidentify-objects false
               ^scene.objects.object <object>
-              ^flags.hide-in-container-objects false
+              ^flags.view-frustum false
               ^io.input-link.objects.object <io-object>)
    (<io-object> ^object-handle <object-handle>
                 ^category <class>)
