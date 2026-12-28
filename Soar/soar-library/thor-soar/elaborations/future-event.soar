@@ -1,4 +1,4 @@
-## future-event.soar -- thor-soar: operators that disturb a pending event. The real-world completion of future events
+## future-event.soar -- thor-soar: operators that disturb a pending event (and, v2.59, turning off a stove that is cooking). The real-world completion of future events
 ## (clearing, property changes, new desireds) moved to agent-world/elaborations/future-event.soar (4 Dec 2026, JL).
 
 ## Elaborate reject operators disturbing future-event -> sets future-event-disruption.
@@ -24,4 +24,21 @@ sp {thor-soar*compare*future-event2
           ^future-event-disruption true)
 -->
    (<s> ^operator <op2> <)
+}
+
+## Preference for turn-off stoveknob future-event -> rejects turning off the knob of a burner that a pending event still uses.
+## The event names the food and the burner, so agent-world's reject for its arguments (L18-007) does not cover the knob. A
+## desired knob-off left by an earlier event otherwise turned the stove off at once, before the food could cook (v2.59).
+sp {thor-soar*compare*turn-off*stoveknob*future-event*reject
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^world.future-event <future-event>)
+   (<op> ^name turn-off
+         ^argument1 <stoveknob>)
+   (<stoveknob> ^class stoveknob
+                ^controls-object-handle <burner-handle>)
+   (<future-event> ^type stoveknob
+                   ^argument2.object-handle <burner-handle>)
+-->
+   (<s> ^operator <op> -)
 }
