@@ -8,6 +8,21 @@
 - The baseline is THOR-Soar at `f1fab078` (1 December 2026), before the vision work. "New" means a rule added since then whose name is not in the library. "Edited" means a rule whose body (comments and whitespace ignored) changed since then.
 - Nothing was run. A rule can be missing by name but have an equivalent under another name, and an edited rule may also have been changed in the library since 1 December. Each one needs a look before it is ported.
 
+## Port status (28 December 2026)
+
+The list was ported in library v2.53 (`Soar/soar-library/CHANGES.md`), from THOR-Soar main at `e640790` (the agent is still 2.1.8). These rules were left out on purpose, because the library has its own or a newer rule for the same purpose:
+
+| THOR-Soar rules | What the library has |
+| --- | --- |
+| Achieved and unachieved marks (PR 30) | The marks are i-supported since v2.50. |
+| `apply*achieved-max-depth*indifferent`, increment and limit rules (PR 43) | `selection-world` already stops at `^flags.max-evaluation-depth` and picks at random. Its default is 12; THOR-Soar's is 5. The default is unchanged. |
+| `*copy-unsliced-class`, `elaborate*state*slicing` (PRs 29, 32) | `anchor-smem-source-retrieve` and `^transformed-source-known` (v2.50). |
+| `*opened-by-search`, `*look-inside`, `*searched-after-closed` (PRs 26 to 29) | `search-closed-receptacles` looks in and closes what it opens (v2.50). |
+| `apply*break-object*internal*not-egg` (PR 24) | The library's own look-ahead rules for a broken object (v2.51). |
+| `apply*slice-object*internal*no-cook*no-temperature` (PR 29) | The library's internal rule needs no temperature or cook state. |
+| Attend rules `*contains*reidentify` and the candidates for searching closed receptacles (PRs 18, 38) | The library attends these objects through the scene. |
+| Separate `*reidentify` copies of the reachable and scene-update rules (PRs 38, 39) | One rule covers both modes, through `^percept-handle` or `^derived-from-input`. |
+
 ## Already in the library
 
 - Achieved and unachieved marks on operator desireds are i-supported (L8-019), so THOR-Soar PR 30 needs no port. The library's `thor-soar/elaborations/achieved-desireds-operators.soar` has 15 `:i-support` rules.
@@ -81,7 +96,7 @@ These rules read input that only the current THOR-Soar connector writes. They ca
 
 ## Boolean flag tests to change in the port (L6-020)
 
-L6-020 was accepted on 28 December 2026: rules test a boolean flag for true or for false, never with a negation (`-^flags.x true`). Nothing has been changed in the library yet. These counts come from a text scan of the rule conditions, and nothing was run.
+L6-020 was accepted on 28 December 2026: rules test a boolean flag for true or for false, never with a negation (`-^flags.x true`). The library was changed in v2.53. These counts come from a text scan of the rule conditions, and nothing was run.
 
 Library v2.51 has 11 conditions that negate a boolean flag. Each becomes a test for `false`.
 
