@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:28 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:39 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -1635,7 +1635,7 @@ Adopted in essentially every Soar program.
 
 *Source:* VisualSoar templates; Tutorial Part 3, 3. Wander Operator - Subgoals; Tutorial Part 3, 3.4 General Rule Summary; Tutorial Part 3, 4.9 Wait Operator; Tutorial Part 3, 5. Improving Sound Detection
 
-**L2-002** (Requirement, library: all programs, formerly ORG-002) — A project uses one copy of the shared library, loaded from its shared folder (Soar/soar-library); it does not keep edited local copies.
+**L2-002** (Requirement, library: all programs, status: Accepted, formerly ORG-002) — A project uses one copy of the shared library, loaded from its shared folder (Soar/soar-library); it does not keep edited local copies. Exception (temporary): THOR-Soar keeps its own edited copy until its changes are ported to the shared library.
 
 *Rationale:* The corpus has at least five versions (default-1-24-17, default-2019, default-2019-x, default with Impasse__ folders, plus astar/iterative-deepening/epmem/RL variants), and local copies with changed rules.
 
