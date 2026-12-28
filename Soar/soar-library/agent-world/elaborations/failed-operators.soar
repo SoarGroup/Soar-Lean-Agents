@@ -1,7 +1,7 @@
 ## failed-operators.soar -- agent-world: 16 rules (11 elaborations, 1 compare, 4 applications).
 ## Output errors and failed operators (World-Conventions L10-019, L10-020; v2.50, JL 1 Dec 2026).
 ## The top state holds (<top> ^failed-operators.failed-operator <f>), one record for each operator that failed:
-##   ^operator-name, ^argument1 to ^argument3 (object handles, or the values), ^reason output-error | failure,
+##   ^operator-name, ^argument1 to ^argument7 (object handles, or the values), ^reason output-error | failure,
 ##   ^failure-count, ^rejecting true while the record rejects, ^permanent true once the retry limit is passed,
 ##   ^error-info for an output error.
 ## While a record has ^rejecting true, a proposed operator with the same name and the same arguments is rejected, in
@@ -11,14 +11,15 @@
 ## records). Nothing here matches unless a record exists, apart from the one rule that reads an error status.
 ## Records with ^reason failure are created by fail-subgoal (generic-operator/fail-subgoal.soar, L17-003) for the operator of
 ## a failed operator substate: one marked ^failure by the task (MEA, L17-004) or by declare-stuck (declare-stuck.soar,
-## L19-007). v2.50 (2 Dec 2026): argument matching and copying consolidated (25 rules to 15).
+## L19-007). v2.50 (2 Dec 2026): argument matching and copying consolidated (25 rules to 15). v2.57 (28 Dec 2026):
+## arguments 4 to 7 recorded and compared too; before, operators that differed only there were rejected together.
 
 ## ---- elaborations: which proposed operators match a record ----
 ## For each proposed operator with the name of a record the state gets (<s> ^failed-check <c>) with ^operator, ^record,
-## ^slot argument1 argument2 argument3, ^argument-ok <slot> for each slot that agrees and, when all three do,
+## ^slot argument1 to argument7, ^argument-ok <slot> for each slot that agrees and, when all seven do,
 ## ^match true. The check is on the state, not on the operator: an augmentation of a selected operator did not retract when its conditions changed (Thor-Soar, 1 Dec 2026).
 
-## Elaborate state failed-check: a proposed operator with the name of a record. The check lists the three argument slots
+## Elaborate state failed-check: a proposed operator with the name of a record. The check lists the seven argument slots
 ## (^slot), so that the slot rules below can test a slot that neither the operator nor the record has.
 sp {agent-world*elaborate*state*failed-check
    :default
@@ -30,11 +31,11 @@ sp {agent-world*elaborate*state*failed-check
    (<s> ^failed-check <c>)
    (<c> ^operator <op>
         ^record <f>
-        ^slot argument1 argument2 argument3)
+        ^slot argument1 argument2 argument3 argument4 argument5 argument6 argument7)
 }
 
 ## Elaborate failed-check argument-ok: a slot agrees when neither has it, when the operator's argument is an object
-## with the record's handle, or when it is the record's value (v2.50, 2 Dec 2026: one rule per case for the three slots;
+## with the record's handle, or when it is the record's value (v2.50, 2 Dec 2026: one rule per case for all slots;
 ## through 1 Dec three rules per slot).
 sp {agent-world*elaborate*failed-check*argument-ok*none
    :default
@@ -74,7 +75,7 @@ sp {agent-world*elaborate*failed-check*argument-ok*value
 sp {agent-world*elaborate*failed-check*match
    :default
    (state <s> ^failed-check <c>)
-   (<c> ^argument-ok argument1 argument2 argument3)
+   (<c> ^argument-ok argument1 argument2 argument3 argument4 argument5 argument6 argument7)
 -->
    (<c> ^match true)
 }
@@ -190,14 +191,14 @@ sp {agent-world*elaborate*failed-operator*error-info
 }
 
 ## Apply failed-operator argument -> the object handle, or the value, of each argument of the failed operator (argument1
-## to argument3; v2.50, 2 Dec 2026: one rule per case for the three slots).
+## to argument7; one rule per case for all slots).
 sp {agent-world*apply*failed-operator*argument*handle
    :default
    :o-support
    (state <s> ^operator <op>
               ^external-top-state.failed-operators.failed-operator <f>)
    (<f> ^source-operator <op>)
-   (<op> ^{ << argument1 argument2 argument3 >> <slot> }.object-handle <h>)
+   (<op> ^{ << argument1 argument2 argument3 argument4 argument5 argument6 argument7 >> <slot> }.object-handle <h>)
 -->
    (<f> ^<slot> <h>)
 }
@@ -207,7 +208,7 @@ sp {agent-world*apply*failed-operator*argument*value
    (state <s> ^operator <op>
               ^external-top-state.failed-operators.failed-operator <f>)
    (<f> ^source-operator <op>)
-   (<op> ^{ << argument1 argument2 argument3 >> <slot> } <v>)
+   (<op> ^{ << argument1 argument2 argument3 argument4 argument5 argument6 argument7 >> <slot> } <v>)
    (<v> -^object-handle)
 -->
    (<f> ^<slot> <v>)
