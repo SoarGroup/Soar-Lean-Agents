@@ -23,7 +23,7 @@
 #      5  elaborations/cost.soar: Path cost in look-ahead (cost-metric none, unit, time).
 #      5  elaborations/desireds-list.soar: ^desireds-list (the current phase and every later one) and propagation of grounded object handles to all phases.
 #     19  elaborations/external-operator-application.soar: Writes a selected task operator to the output-link in the form of the top state's output map (elaborations/output.soar; default ^perform-action) and reports action events when the language layer's ^events exists (L10-002, L10-016).
-#     16  elaborations/failed-operators.soar: Output errors and failed operators (v2.50, L10-019, L10-020): a failed-operator record for an external action that reports an error, rejection of the same operator with the same arguments until the world changes, retry limit, ^flags.output-error.
+#     16  elaborations/failed-operators.soar: Output errors and failed operators (v2.50, L10-019, L10-020): a failed-operator record for an external action that reports an error, rejection of the same operator with the same arguments (up to 7) until the world changes, retry limit, ^flags.output-error.
 #     10  elaborations/future-event.soar: ---- elaborations ----
 #      3  elaborations/internal-actions.soar: ^internal-actions: false in the real state of a task with an environment; true in look-ahead and for ^environment none (L10-017).
 #      4  elaborations/monitor-operator.soar: Trace output for operator arguments.
