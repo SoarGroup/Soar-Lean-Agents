@@ -3,6 +3,11 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.54 — Thor-Soar: a remembered container is not taken for its neighbor (candidate, 28 December 2026)
+
+- **Matching a remembered container** (JL, 28 Dec 2026; thor-soar/smem-copy-retrieved-in.soar; L20-062; the same change is in THOR-Soar agent 2.1.9). With `^flags.reidentify-objects` and `^flags.smem-retrieve` both true, a container remembered in semantic memory was matched to the nearest seen object of its class within 0.6 m. Drawers in FloorPlan1 are closer together than that, so the agent took Drawer29, not seen yet, for the seen Drawer31, and looked for the knife there. The 0.6 m allows for an open door or drawer, whose box center moves. It now applies only when the remembered and the seen container differ in `^open`; otherwise the limit is 0.15 m, as for fixed objects. A container with no match gets its own scene object, which a later percept can be bound to. New rules thor-soar*elaborate*smem-copy-retrieved-in*container-candidate*within*reidentify and *within*open-changed*reidentify. Limit: two drawers less than 0.15 m apart can still be mixed up while only one of them has been seen.
+- **Tests** (28 Dec 2026): Thor internal simulator, 84 tasks, view frustum on: with re-identification and smem-retrieve both on, 81 succeed (v2.53: 66); with re-identification off, the results are the same as in v2.53 (81). AI2-THOR 5.0.0, both on: toast, get-knife-class and slice-potato-class succeed, as before. Only thor-soar rules changed, so the library test set was not rerun.
+
 ## v2.53 — Thor-Soar: the rules added to THOR-Soar since 1 December 2026 (candidate, 28 December 2026)
 
 Version 2.52 is the separate candidate with standing desireds (L8-038, `Soar-library-dev/candidates/`); it isn't in this version.
