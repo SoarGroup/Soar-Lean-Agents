@@ -189,3 +189,12 @@ families-world-lean-2026-12-05.zip. Families batch on the 12 variants (36 jobs, 
 The one remaining finding, W-TOP-013 in towers-of-hanoi-mea, was a false positive of the per-rule check (^argument2 is
 added by an elaboration); worldcheck now counts such arguments, and every variant, checked with all its files in one
 call, has no violations (see SoarLean/README.md).
+
+## Fifteen puzzle: a start that can reach the goal (28 December 2026)
+
+The fifteen puzzle's old start (2 1 7 8 / 6 15 3 4 / 5 9 10 11 / 12 13 14 blank) is an odd permutation with the blank in its place, so
+no moves lead from it to the goal; every version failed. The new start (blank 1 2 3 / 5 7 8 4 / 9 6 10 12 / 13 14 11 15) is 10 moves
+from the goal, each of which moves a tile home, which suits the agents' one-move evaluation as the eight puzzle's start does.
+Changed in original, world, world-lean (zip of 7 December), soar-conv (zip) and gen/eight.py (families-v6-tools.zip); caps.json no longer
+skips it. All four solve it on seeds 1-3 with chunk never, only and always, in 23 to 118 decisions (Soar-Rust). Not changed: older
+archives, and `EightPuzzle.lean` in the SoarLean release zip, from which world-lean is generated.
