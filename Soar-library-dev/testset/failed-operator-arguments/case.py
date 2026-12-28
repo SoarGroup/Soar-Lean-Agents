@@ -1,7 +1,7 @@
 """L10-019: a failed-operator record tells operators apart by any of their seven arguments.
 Two operators differ in one argument slot; the environment refuses the preferred one. Expected: the other one is still
 selected, so the task is solved with commands BGBGBGG (B refused, G done; after three failures the record is permanent).
-Usage: python case.py LIBDIR SLOT obj|val [NARGS] [-v]     (needs soar-sml; slots 4 to 7 fail before library v2.57)"""
+Usage: python case.py LIBDIR SLOT obj|val [NARGS] [-v]     (needs soar-sml; slots 4 to 7 fail before library v2.56)"""
 import sys,soar_sml as S
 lib,slot,kind=sys.argv[1],int(sys.argv[2]),sys.argv[3]; n=int(sys.argv[4]) if len(sys.argv)>4 else 7
 def args(which):

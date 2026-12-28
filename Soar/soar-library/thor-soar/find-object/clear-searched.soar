@@ -6,7 +6,7 @@ sp {thor-soar*propose*find-object*clear-searched
               ^desireds.desired.info.anchored-object.object-handle <object-handle>
               ^quiescence t
               ^world.real true
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^external-top-state.scene.objects <objects>
               ^external-top-state.scene.objects.object.searched true)
   -{(<objects> ^object <object>)
@@ -50,7 +50,7 @@ sp {thor-soar*propose*find-object*clear-searched*class
               ^desireds.desired.info.unanchored-object <unanchored-object>
               ^quiescence t
               ^world.real true
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^external-top-state <ets>)
    (<ets> ^scene.objects <objects>)
    (<unanchored-object> ^class <class>)

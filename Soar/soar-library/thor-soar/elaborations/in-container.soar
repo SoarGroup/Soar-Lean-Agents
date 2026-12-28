@@ -1,7 +1,7 @@
 ## in-container.soar -- thor-soar: 5 elaborations.
 
 ## Elaborate in-container -> sets in, argument1, argument2 ....
-## Don't need to test if hide-in-container-objects because if true, the contained object won't be in the scene
+## With the view frustum on, the connector does not list what is in a closed container (in-container*frustum*true below)
 sp {thor-soar*elaborate*in-container
    (state <s> ^problem-space.name thor-world
               ^superstate nil

@@ -9296,10 +9296,6 @@
       "toId": "726547afe0d3538e845e635a8b5e6c6f"
      },
      {
-      "name": "hide-in-container-objects",
-      "toId": "82af3ba57c49439d90775b736ca901a7"
-     },
-     {
       "name": "init-evaluation-depth",
       "toId": "0cf45c1c42015d44806ca7c7271d875c"
      },
@@ -9491,14 +9487,6 @@
     "type": "FLOAT"
    },
    {
-    "choices": [
-     "false",
-     "true"
-    ],
-    "id": "82af3ba57c49439d90775b736ca901a7",
-    "type": "ENUMERATION"
-   },
-   {
     "id": "0cf45c1c42015d44806ca7c7271d875c",
     "type": "STRING"
    },
@@ -9651,7 +9639,7 @@
     "type": "ENUMERATION",
     "choices": [
      "2.1.8+lib2.53",
-     "2.1.9+lib2.57"
+     "2.2.0+lib2.56"
     ]
    },
    {
@@ -10091,6 +10079,14 @@
    {
     "id": "33c1b81f716e53a09a36d924ee1fbb47",
     "type": "STRING"
+   },
+   {
+    "choices": [
+     "false",
+     "true"
+    ],
+    "id": "82af3ba57c49439d90775b736ca901a7",
+    "type": "ENUMERATION"
    },
    {
     "id": "b4d5f649f50c55b98706419529c7c1e7",
@@ -13095,10 +13091,6 @@
       "toId": "726547afe0d3538e845e635a8b5e6c6f"
      },
      {
-      "name": "hide-in-container-objects",
-      "toId": "82af3ba57c49439d90775b736ca901a7"
-     },
-     {
       "name": "init-evaluation-depth",
       "toId": "0cf45c1c42015d44806ca7c7271d875c"
      },
@@ -13773,7 +13765,6 @@
      "explore",
      "explore-receptacles",
      "gps-desired-ordering",
-     "hide-in-container-objects",
      "initialize-scene-with-smem",
      "mea-operator-selection",
      "optimize",

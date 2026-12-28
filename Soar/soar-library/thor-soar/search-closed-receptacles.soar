@@ -34,7 +34,7 @@ sp {thor-soar*propose*search-closed-receptacles*info
               ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^memory-exhausted <unanchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<desired> ^info.unanchored-object <unanchored-object>)
@@ -80,7 +80,7 @@ sp {thor-soar*propose*search-closed-receptacles*info*storage-location
               ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^memory-exhausted <unanchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<desired> ^info.unanchored-object <unanchored-object>)
@@ -127,7 +127,7 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle
               ^desireds.desired.info.<< unanchored-object anchored-object >> <anchored-object>
               ^quiescence t
               ^world.real true
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^memory-exhausted <anchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<anchored-object> ^object-handle <object-handle>
@@ -172,7 +172,7 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle*storage-known
               ^desireds.desired.info.anchored-object <anchored-object>
               ^quiescence t
               ^world.real true
-              ^flags.hide-in-container-objects true
+              ^flags.view-frustum true
               ^memory-exhausted <anchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<anchored-object> ^object-handle <object-handle>
@@ -352,7 +352,7 @@ sp {thor-soar*apply*search-closed-receptacles2
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
               ^world.real true
-              ^flags.hide-in-container-objects true)
+              ^flags.view-frustum true)
    (<operator> ^name put-in
                ^pre-conditions-satisfied true
                ^argument1 <object>)
