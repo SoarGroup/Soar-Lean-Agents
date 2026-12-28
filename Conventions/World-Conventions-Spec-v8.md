@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 20:39 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:40 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -6048,7 +6048,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*look-for-broken-egg, apply\*finish-broken-egg\*remove-original-from-scene, thor-soar\*propose\*assume-unseen-slices. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*propose\*look-for-broken-egg, thor-soar\*apply\*finish-broken-egg\*remove-original (finish-broken-egg.soar); thor-soar\*propose\*assume-unseen-slices, thor-soar\*apply\*assume-unseen-slices\*remove-object (remove-destroyed-object.soar). In the library since v2.53.
 
 *Domain rationale:* Look at what you just did before relying on it.
 
@@ -6636,7 +6636,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: search-open-surfaces, search-closed-receptacles (attended candidates, look-inside), clear-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* search-open-surfaces.soar, search-closed-receptacles.soar, find-object/clear-searched.soar. In the library since v2.53; search-closed-receptacles looks inside what it opens with its own rules, not THOR-Soar's \*look-inside.
 
 *English form:* If &lt;object&gt; is not seen, look for it: &lt;where, in order&gt;.
 
@@ -6654,7 +6654,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8 elaborations/reachable.soar: \*reachable\*memory\*in-open-container, \*reachable\*memory\*on-reachable-surface, \*reachable\*on-looked-at-surface, \*reachable\*memory\*pick-up-failed. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* elaborations/reachable.soar: thor-soar\*elaborate\*state\*world\*remembered-reachable\*in-open-container, \*on-reachable-surface, \*on-looked-at-surface; thor-soar\*elaborate\*state\*world\*reachable\*memory; thor-soar\*elaborate\*reachable\*memory\*pick-up-failed. In the library since v2.53.
 
 *Domain rationale:* If you remember where you put it and you are looking there, reach for it.
 
@@ -6670,7 +6670,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: apply\*search-open-surfaces, apply\*search-closed-receptacles\*opened-by-search, \*look-inside, apply\*clear-searched\*surface-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*apply\*search-open-surfaces, thor-soar\*apply\*clear-searched, thor-soar\*apply\*clear-searched\*surface-searched. In the library since v2.53. The library has no ^looked-inside or ^opened-by-search marks: its search-closed-receptacles looks in and closes what it opens. THOR-Soar agent 2.1.8 has them (\*opened-by-search, \*look-inside).
 
 *Domain rationale:* Remember where you have already looked.
 
@@ -8192,7 +8192,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*look-for-broken-egg, thor-soar\*prefer\*broken-egg-operators, thor-soar\*prefer\*assume-unseen-slices\*over\*task-operator. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*propose\*look-for-broken-egg, thor-soar\*compare\*broken-egg-operators (finish-broken-egg.soar); thor-soar\*compare\*assume-unseen-slices\*over\*task-operator (remove-destroyed-object.soar). In the library since v2.53.
 
 *See:* related L6-015; L7-047
 
@@ -8818,7 +8818,7 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*close-container\*open-object-in-the-way (negated test on the super-operator's target). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* thor-soar\*propose\*close-container\*open-object-in-the-way (negated test on the super-operator's target; close-container.soar). In the library since v2.53.
 
 *See:* related L17-001
 
@@ -9348,7 +9348,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* Without the mode, handles come from the simulator's ground truth and the identity problem is hidden.
 
-*Library rules:* THOR-Soar agent 2.1.8 reidentify-objects.soar (30 rules) and the \*reidentify variants in reachable, smem-copy-retrieved-in, update-scene-smem-object-visible, remove-destroyed-object, attended-objects. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* reidentify-objects.soar and the \*reidentify rules in smem-copy-retrieved-in.soar and remove-destroyed-object.soar. In the library since v2.53 (container matching changed in v2.54), behind ^flags.reidentify-objects (default false). Reachability and scene updates use one rule for both modes, not \*reidentify copies.
 
 *See:* related L12-001; L12-010
 
@@ -9518,7 +9518,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* The agent opens a container it cannot see into and never finds the object inside.
 
-*Library rules:* THOR-Soar agent 2.1.8 approach-before-acting.soar; go-to.soar apply\*go-to\*approach-error\*retry-with-bbox, \*approach-bbox-error\*retry-with-object, \*clear\*approach-retried. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* approach-before-acting.soar; go-to.soar: thor-soar\*apply\*go-to\*approach-error\*retry-with-bbox, thor-soar\*apply\*go-to\*approach-bbox-error\*retry-with-object, thor-soar\*elaborate\*go-to\*clear\*approach-retried. In the library since v2.53.
 
 *See:* related L20-043
 
@@ -9738,7 +9738,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no (thor-soar; set by the experiment)
 
-*Library rules:* THOR-Soar agent 2.1.8 search-open-surfaces.soar (whole file). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* search-open-surfaces.soar (whole file). In the library since v2.53, behind ^flags.search-open-surfaces (default false).
 
 *See:* related L13-030; L13-032; L20-054
 
@@ -9750,7 +9750,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* make-toast-slice-potato stalls after the slice.
 
-*Library rules:* THOR-Soar agent 2.1.8 remove-destroyed-object.soar: thor-soar\*propose\*assume-unseen-slices, apply\*assume-unseen-slices\*... , apply\*slice\*success\*mark-slice-succeeded. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* remove-destroyed-object.soar: thor-soar\*propose\*assume-unseen-slices, thor-soar\*apply\*assume-unseen-slices\*..., thor-soar\*elaborate\*slice\*success\*mark-slice-succeeded. In the library since v2.53.
 
 *See:* related L20-050; L10-022; L13-031
 
