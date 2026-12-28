@@ -1,4 +1,15 @@
-## accessible.soar -- thor-soar: 11 elaborations.
+## accessible.soar -- thor-soar: 12 elaborations.
+
+## Elaborate scene memory-retrieved false -> sets memory-retrieved: a scene object that did not come from memory. Only on the
+## top state, where nothing is learned; look-ahead copies the value, and the rule below that uses it tests for false (v2.56,
+## 28 Dec 2026, JL; L3-052, L6-020). In look-ahead Soar drops a test for a missing mark from the rule it learns.
+sp {thor-soar*elaborate*state*scene*memory-retrieved*false
+   (state <s> ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> -^memory-retrieved true)
+-->
+   (<object> ^memory-retrieved false)
+}
 
 ## Elaborate state accessible on -> sets accessible.
 ## if it is on something, then it is accessible
@@ -155,6 +166,7 @@ sp {thor-soar*elaborate*state*accessible*not-on-in
               ^world <world>)
    (<world> ^anchored-world true
             ^objects.object <object>)
+   (<object> ^memory-retrieved false)
   -(<s> ^world.future-event.argument1 <object>)
   -{(<s> ^world <world2>)
     (<world2> ^anchored-world true
@@ -164,7 +176,6 @@ sp {thor-soar*elaborate*state*accessible*not-on-in
                       (<world3> ^anchored-world true
                                 ^on <in2>)
                       (<in2> ^argument1 <object>)}
-  -(<object> ^memory-retrieved true)
 -->
    (<object> ^accessible true)
 }

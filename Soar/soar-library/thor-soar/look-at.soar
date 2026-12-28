@@ -1,4 +1,38 @@
-## look-at.soar -- thor-soar: 4 proposals, 2 compares, 3 applications.
+## look-at.soar -- thor-soar: 3 elaborations, 4 proposals, 2 compares, 3 applications.
+## ^looked-at and ^moved-in-look-ahead always have a value, true or false, and the proposals test for false (v2.56,
+## 28 Dec 2026, JL; L3-052, L6-020). They are proposed in look-ahead, where Soar drops a test for a missing mark from the
+## rule it learns: the learned rule then also applied to an object that the agent had already looked at.
+
+## Elaborate scene looked-at false -> sets looked-at: a scene object that has not been looked at. Only on the top state,
+## where nothing is learned; look-ahead copies the value with the object's other attributes.
+sp {thor-soar*elaborate*state*scene*looked-at*false
+   (state <s> ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> -^looked-at true)
+-->
+   (<object> ^looked-at false)
+}
+
+## Elaborate world moved-in-look-ahead false -> sets moved-in-look-ahead: the real world.
+sp {thor-soar*elaborate*state*world*moved-in-look-ahead*false
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^world <world>)
+   (<world> ^anchored-world true)
+-->
+   (<world> ^moved-in-look-ahead false)
+}
+
+## Elaborate world moved-in-look-ahead copy -> sets moved-in-look-ahead: a look-ahead world starts with the value of the
+## world that it copies, so the mark also holds in a look-ahead within a look-ahead.
+sp {thor-soar*elaborate*state*world*moved-in-look-ahead*copy
+   (state <s> ^problem-space.name thor-world
+              ^deep-copy-world true
+              ^world <new-world>)
+   (<new-world> ^duplicate-of.moved-in-look-ahead <value>)
+-->
+   (<new-world> ^moved-in-look-ahead <value>)
+}
 
 ## Propose look-at.
 sp {thor-soar*propose*look-at
@@ -9,7 +43,7 @@ sp {thor-soar*propose*look-at
    (<world> ^objects.object <object>
             ^anchored-world true)
    (<object> ^object-handle <object-handle>
-            -^looked-at true)
+             ^looked-at false)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-object>)
@@ -35,7 +69,7 @@ sp {thor-soar*propose*look-at2
    (<world> ^objects.object <object>
             ^anchored-world true)
    (<object> ^object-handle <object-handle>
-             -^looked-at true)
+              ^looked-at false)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
    (<desired> ^object <desired-object>)
@@ -65,7 +99,7 @@ sp {thor-soar*propose*look-at*mea*within-reach
               ^world <world>
               ^desireds <desireds>)
    (<world> ^anchored-world true
-           -^moved-in-look-ahead true
+            ^moved-in-look-ahead false
             ^objects.object <object>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
@@ -74,7 +108,7 @@ sp {thor-soar*propose*look-at*mea*within-reach
                      ^object-handle <object-handle>)
    (<object> ^object-handle <object-handle>
              ^in-view false
-            -^looked-at true)
+             ^looked-at false)
    (<filter> ^name reachable-objects
              ^result.record.value <object-handle>)
 -->
@@ -103,7 +137,7 @@ sp {thor-soar*propose*look-at*mea*in-open-container
               ^world <world>
               ^desireds <desireds>)
    (<world> ^anchored-world true
-           -^moved-in-look-ahead true
+            ^moved-in-look-ahead false
             ^objects.object <object>
             ^in <in>)
    (<desireds> ^desired <desired>
@@ -113,7 +147,7 @@ sp {thor-soar*propose*look-at*mea*in-open-container
                      ^object-handle <object-handle>)
    (<object> ^object-handle <object-handle>
              ^in-view false
-            -^looked-at true)
+             ^looked-at false)
    (<in> ^argument1 <object>
          ^argument2 <container>)
    (<container> ^open true
@@ -149,7 +183,8 @@ sp {thor-soar*apply*look-at*internal*within-reach
                       true
              ^reachable <reachable> -
                         true
-             ^looked-at true)
+             ^looked-at false -
+                        true)
 }
 
 ## The SVS result describes where the robot really is. After a go-to in look-ahead it no longer applies, so the look-ahead
@@ -162,9 +197,10 @@ sp {thor-soar*apply*go-to*internal*moved-in-look-ahead
    (<operator> ^name go-to
                ^pre-conditions-satisfied true)
    (<world> ^anchored-world true
-           -^moved-in-look-ahead true)
+            ^moved-in-look-ahead false)
 -->
-   (<world> ^moved-in-look-ahead true)
+   (<world> ^moved-in-look-ahead false -
+                                 true)
 }
 
 ## Preference: go-to for an object is rejected while the look-at above is proposed for it. (A better-than preference
@@ -205,5 +241,6 @@ sp {thor-soar*apply*operator*external*argument1*look-at2x
                ^pre-conditions-satisfied true)
 -->
    (log 1 (crlf) |look-at: | <object> | .|)
-   (<object> ^looked-at true)
+   (<object> ^looked-at false -
+                        true)
 }

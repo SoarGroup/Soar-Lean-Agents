@@ -12,7 +12,7 @@ sp {thor-soar*propose*goto*snc*look-at
    (<operator> ^name go-to
                ^argument1 <object>)
    (<object> ^object-handle <object-handle>
-            -^looked-at true
+             ^looked-at false
              ^in-view false
              ^x <x>
              ^y <y>
@@ -28,7 +28,7 @@ sp {thor-soar*propose*goto*snc*look-at
 }
 
 ## Propose look-at at the object that the go-to object is on.
-## -^looked-at true on that object (2 Dec 2026), as in the proposal above: without it the proposal still matched after
+## ^looked-at false on that object (2 Dec 2026), as in the proposal above: without it the proposal still matched after
 ## the look-at succeeded, when the go-to object stayed out of view, and look-at stayed selected for ever.
 ## Only when the go-to object has no coordinates of its own (2 Dec 2026): the negated test used the supporting object's
 ## variables, so it tested that the two objects' coordinates differ and nearly always passed.
@@ -50,7 +50,7 @@ sp {thor-soar*propose*goto*snc*look-at-on
               ^y <y1>
               ^z <z1>)
    (<object2> ^object-handle <object-handle>
-             -^looked-at true
+              ^looked-at false
               ^x <x>
               ^y <y>
               ^z <z>)
@@ -81,7 +81,7 @@ sp {thor-soar*propose*goto*snc*look-at-in
    (<in> ^argument1 <object1>
          ^argument2 <container>)
    (<object1> ^in-view false
-             -^looked-at true
+              ^looked-at false
              -^x)
    (<container> ^x <x>)
 -->

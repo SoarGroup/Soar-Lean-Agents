@@ -1,4 +1,4 @@
-## slice-object.soar -- thor-soar: 4 proposals, 2 elaborations, 6 applications.
+## slice-object.soar -- thor-soar: 4 proposals, 2 elaborations, 5 applications.
 ## v2.50 (3 Dec 2026): the three means-ends proposals only name the object to slice; the operator's desireds (the object on
 ## a surface, the knife held, the object reachable) are built by one elaboration, and a second one adds the world contexts
 ## for an object that is not anchored yet. Before, each proposal carried the same 40 lines.
@@ -165,35 +165,19 @@ sp {thor-soar*apply*slice-object*internal
                ^pre-conditions-satisfied true)
    (<object2> ^object-handle <object-handle>
               ^class <food-type>
-             -^sliced true)
+              ^sliced false)
 -->
    (log 1 (crlf) |Apply slice: | <object-handle> | internal.|)
    (<object2> ^class <food-type> -
                      (concat <food-type> |sliced|)
-              ^sliced true
+              ^sliced false -
+                       true
               ^cookable true
               ^graspable true
               ^reachable true
               ^cooks-on-stove true
               ^confirmed true
               ^sliced-by <knife-object>)
-}
-
-## Apply slice-object in look-ahead: the slice is no longer ^sliced false.
-sp {thor-soar*apply*slice-object*internal*not-unsliced
-   (state <s> ^problem-space.name thor-world
-              ^operator <operator>
-              ^internal-actions true
-              ^world <world>)
-   (<world> ^anchored-world true
-            ^objects.object <object2>)
-   (<operator> ^name slice-object
-               ^argument1.object-handle <object-handle>
-               ^pre-conditions-satisfied true)
-   (<object2> ^object-handle <object-handle>
-              ^sliced false)
--->
-   (<object2> ^sliced false -)
 }
 
 ## Apply slice-object in look-ahead: a slice of an object with no cook-state is raw.
@@ -234,12 +218,15 @@ sp {thor-soar*apply*slice-object*internal*failed-grounding-try-again
 #   :interrupt
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
-              ^desireds.desired.object <d>
+              ^desireds.desired <desired>
               ^internal-actions true)
    (<operator> ^name slice-object
                ^pre-conditions-satisfied true)
+   (<desired> ^object <d>)
    (<d> ^failed-grounding true)
 -->
+   (<desired> ^failed-grounding true -
+                                false)
    (<d> ^failed-grounding true -)
 }
 

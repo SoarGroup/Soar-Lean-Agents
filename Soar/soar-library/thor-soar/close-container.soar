@@ -251,7 +251,7 @@ sp {thor-soar*compare*close-container
    (<object1> ^reachable true)
    (<op2> ^name close-container
           ^argument1 <object2>)
-   (<object2> -^reachable true)
+   (<object2> ^reachable false)
 -->
    # (log 1 (crlf) |**********{thor-soar*compare*close-container|)
    (<s> ^operator <op1> > <op2>)
@@ -331,7 +331,8 @@ sp {thor-soar*apply*close-container*internal*distance
                ^pre-conditions-satisfied true)
    (<object> ^looked-at true)
 -->
-   (<object> ^looked-at true -)
+   (<object> ^looked-at true -
+                        false)
 }
 
 ## Propose close-container.

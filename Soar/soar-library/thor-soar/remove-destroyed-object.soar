@@ -212,11 +212,14 @@ sp {thor-soar*apply*remove-destroyed-object*world
 sp {thor-soar*apply*remove-destroyed-object*failed*find-object
    (state <s> ^problem-space.name thor-world
               ^operator <op>
-              ^desireds.desired.object <object>)
+              ^desireds.desired <desired>)
    (<op> ^name remove-destroyed-object
          ^argument1.object-handle <object-handle>)
+   (<desired> ^object <object>)
    (<object> ^failed-grounding true)
 -->
+   (<desired> ^failed-grounding true -
+                                false)
    (<object> ^failed-grounding true -)
 }
 

@@ -95,6 +95,7 @@ sp {object-world*apply*failed-grounding*world*in-on
 ## Apply failed-grounding -> sets failed-grounding on every desired object with the same handle (v2.50, 4 Dec 2026, JL).
 ## Two desireds can name one handle with two identifiers (an object desired and an on/in argument), and each has its
 ## own find-object proposal. Marking only the find-object's argument left the other proposal, which then failed again.
+## The desired itself is marked too, and the find-object proposals test the mark there (v2.56).
 sp {object-world*apply*failed-grounding*world*same-handle
    :default
    (state <s> ^operator <op>
@@ -107,6 +108,8 @@ sp {object-world*apply*failed-grounding*world*same-handle
    (<desired> ^<< object holding-object >> <object>)
    (<object> ^object-handle <handle>)
 -->
+   (<desired> ^failed-grounding false -
+                                true)
    (<object> ^failed-grounding true)
 }
 
