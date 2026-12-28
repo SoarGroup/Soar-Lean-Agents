@@ -12,7 +12,7 @@ sp {thor-soar*elaborate*init-thor-soar*flags
             ^iterative-step tie-impasse       # tie-impasse/operator - if impasse, an iterative step is when there is a tie-impasse. if operator, it is when a task operator is applied.
             ^init-evaluation-depth unachieved-desireds #one - uses unacheived-desireds - 1 as initial evaluation depth
             ^smem-store false                 # stores class structures in smem
-            ^initialize-scene-with-smem false #### If true, will initialize the scene from smem. Requires previously generating the smem structure (usually with hide-in-container-false) and saving it.
+            ^initialize-scene-with-smem false #### If true, will initialize the scene from smem. Requires previously generating the smem structure (usually with view-frustum false) and saving it.
             ^smem-retrieve true               # retrieves objects from smem for grounding (true for the v2.50 release, 6 Dec 2026, JL)
             ^epmem-retrieve false             # retrieve class structures in epmem
             ^clean-up-on-success false        # If true, will clean up after a top-state successful desireds (close doors, turn off the faucet). Haven't tested recently.
@@ -23,32 +23,30 @@ sp {thor-soar*elaborate*init-thor-soar*flags
             ^explore false                    # Will explore room looking for objects - only needed if view-frustum true (scan-room is proposed when view-frustum is true)
             ^explore-receptacles false        # Will open all closed receptacles and look to see what is inside
             ^search-open-surfaces false       # If true (view-frustum true), walks to open surfaces to look for an object of a class it has not seen (search-open-surfaces.soar).
-            # ^reidentify-objects, ^hide-in-container-objects and ^view-frustum: set from the input-link (rules below, 6 Dec 2026)
+            # ^reidentify-objects and ^view-frustum: set from the input-link (rules below, 6 Dec 2026)
             ^run-mode ongoing)       # ongoing / single-task         # Thor-Soar takes task after task: the library neither halts nor interrupts at the end of a task (L8-031); with desireds from elaboration it halts after goal-completed (L19-004).
 }
 
-## Elaborate flag-override view-frustum from input-link -> sets view-frustum, hide-in-container-objects (6 Dec 2026, JL).
+## Elaborate flag-override view-frustum from input-link -> sets view-frustum (6 Dec 2026, JL).
 ## The connector puts ^view-frustum true|false on the input-link from the configuration's use_frustum_culling.
-## With the frustum on the agent sees only objects in view and cannot see into closed containers.
-## hide-in-container-objects: if true, the agent cannot see into a container to see a contained object.
+## With the frustum on the agent sees only objects in view, and closed containers do not list their contents. ^view-frustum
+## stands for both since 28 Dec 2026 (JL); before, ^hide-in-container-objects, always set to the same value, stood for the second.
 sp {thor-soar*elaborate*init-thor-soar*flags*view-frustum*from*input-link
    (state <s> ^superstate nil
               ^flag-override <flags>
               ^io.input-link.view-frustum { << true false >> <view-frustum> })
 -->
-   (<flags> ^view-frustum <view-frustum>
-            ^hide-in-container-objects <view-frustum>)
+   (<flags> ^view-frustum <view-frustum>)
 }
 
-## Elaborate flag-override view-frustum default -> sets view-frustum, hide-in-container-objects false when the input-link
+## Elaborate flag-override view-frustum default -> sets view-frustum false when the input-link
 ## does not say (a connector without ^view-frustum); the values before 6 Dec 2026.
 sp {thor-soar*elaborate*init-thor-soar*flags*view-frustum*default
    (state <s> ^superstate nil
               ^flag-override <flags>
              -^io.input-link.view-frustum << true false >>)
 -->
-   (<flags> ^view-frustum false
-            ^hide-in-container-objects false)
+   (<flags> ^view-frustum false)
 }
 
 ## Elaborate flag-override reidentify-objects from input-link -> sets reidentify-objects (port from THOR-Soar, 28 Dec 2026).
@@ -77,7 +75,7 @@ sp {thor-soar*elaborate*init-thor-soar*boolean-flag
 -->
    (<s> ^boolean-flag task-search-control initialize-scene-with-smem smem-retrieve epmem-retrieve clean-up-on-success
                       close-doors-desired above-computed mea-operator-selection explore-receptacles view-frustum
-                      hide-in-container-objects reidentify-objects search-open-surfaces)
+                      reidentify-objects search-open-surfaces)
 }
 
 ## Elaborate top-state flags agent-mode from input-link -> sets agent-mode.
