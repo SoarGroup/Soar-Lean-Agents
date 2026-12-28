@@ -1,14 +1,44 @@
-## finish-broken-egg.soar -- thor-soar: 1 proposal, 4 applications.
+## finish-broken-egg.soar -- thor-soar: 1 elaboration, 2 proposals, 1 compare, 6 applications.
+## With the view frustum on, an egg that is broken is lost when the agent does not see the cracked egg (in a closed
+## microwave, or missed by the camera), so break-object makes a ^future-event broken-egg (break-object.soar).
+## 28 Dec 2026 (port from THOR-Soar, agent 2.1.4; L10-022): for an egg broken in or on anything, not only in the microwave.
+## The agent first looks at the container or surface (look-for-broken-egg); if the cracked egg is still not seen,
+## finish-broken-egg takes it from what the container is reported to hold: the one object that the agent knows nothing
+## about. The event is always removed. In the top state only, before anything else.
 
-## Propose finish-broken-egg.
-sp {thor-soar*propose*finish-broken-egg
- #  :interrupt
+## Propose look-for-broken-egg.
+sp {thor-soar*propose*look-for-broken-egg
    (state <s> ^problem-space.name thor-world
-               ^world <world>)
+              ^superstate nil
+              ^world <world>
+              ^flags.view-frustum true)
+   (<world> ^future-event <broken-egg-event>
+            ^real true)
+   (<broken-egg-event> ^type broken-egg
+                       ^argument2 <container>
+                      -^looked true)
+   (<container> ^x <x>)
+-->
+   (<s> ^operator <operator> + =, >)
+   (<operator> ^name look-for-broken-egg
+               ^action-handle look-at
+               ^pre-conditions-satisfied true
+               ^argument-count 1
+               ^argument1 <container>
+               ^future-event <broken-egg-event>)
+}
+
+## Propose finish-broken-egg: the agent has looked.
+sp {thor-soar*propose*finish-broken-egg
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^world <world>
+              ^flags.view-frustum true)
    (<world> ^future-event <broken-egg-event>
             ^time <time>
             ^real true)
    (<broken-egg-event> ^type broken-egg
+                       ^looked true
                        ^completion-time <= <time>)
 -->
    (<s> ^operator <operator> + =, >)
@@ -16,37 +46,76 @@ sp {thor-soar*propose*finish-broken-egg
                ^future-event <broken-egg-event>)
 }
 
-## Apply finish-broken-egg -> sets future-event, object, anchored ....
-sp {thor-soar*apply*finish-broken-egg*microwave
+## Preference for the two broken-egg operators over all others.
+sp {thor-soar*compare*broken-egg-operators
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^operator <op1> +
+              ^operator <op2> +)
+   (<op1> ^name << look-for-broken-egg finish-broken-egg >>)
+   (<op2> ^name { <> look-for-broken-egg <> finish-broken-egg })
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Elaborate broken-egg looked: a container without a position cannot be looked at.
+sp {thor-soar*elaborate*broken-egg*no-container-position
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^world <world>
+              ^flags.view-frustum true)
+   (<world> ^future-event <broken-egg-event>
+            ^real true)
+   (<broken-egg-event> ^type broken-egg
+                       ^argument2 <container>
+                      -^looked true)
+   (<container> -^x)
+-->
+   (<broken-egg-event> ^looked true)
+}
+
+## Apply look-for-broken-egg: the look has ended.
+sp {thor-soar*apply*look-for-broken-egg*done
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^io.output-link.perform-action <perform>)
+   (<operator> ^name look-for-broken-egg
+               ^future-event <broken-egg-event>)
+   (<perform> ^name look-at-point
+              ^status << success complete interrupted error >>)
+-->
+   (log 1 (crlf) |Looked for broken egg.|)
+   (<broken-egg-event> ^looked true)
+}
+
+## Apply finish-broken-egg, cracked egg not seen -> it is the object in the container that the agent knows nothing about
+## (the container, such as the fridge, can hold other things; objects that the agent has perceived are named by their
+## own handles). It is put in the scene, already looked at: the agent has just looked at where it is.
+sp {thor-soar*apply*finish-broken-egg*from-container
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
               ^scene <scene>
-              ^world <world>)
+              ^world.objects <world-objects>)
    (<operator> ^name finish-broken-egg
                ^future-event <broken-egg-event>)
-   (<world> ^future-event <broken-egg-event>
-            ^objects <world-objects>)
-   (<world-objects> -^object.object-handle <new-egg-object-handle>)
    (<broken-egg-event> ^type broken-egg
-                       ^argument1 <egg-object>
-                       ^argument2 <microwave-object>
+                       ^relation <relation>
+                       ^argument1.object-handle <original-egg-object-handle>
+                       ^argument2 <container-object>
                        ^argument3 <new-egg-object>)
    (<scene> ^objects <objects>)
-   (<objects> ^microwave <microwave-object>
-              ^object <egg-object2>)
-   (<egg-object> ^object-handle <original-egg-object-handle>)
-   (<egg-object2> ^object-handle <original-egg-object-handle>)
-   (<microwave-object> ^object-handle <microwave-object-handle>
-                       ^contains-object-handle <new-egg-object-handle>)
-  -{(<objects> ^eggcracked <object3>)
-    (<object3> ^object-handle <new-egg-object-handle>)}
+   (<objects> ^object <container-object>)
+   (<container-object> ^object-handle <container-object-handle>
+                       ^contains-object-handle { <> <original-egg-object-handle> <new-egg-object-handle> })
+  -(<world-objects> ^object.object-handle <new-egg-object-handle>)
+  -(<objects> ^object.object-handle <new-egg-object-handle>)
+  -(<objects> ^object.origin-object-handle <original-egg-object-handle>)
+  -(<s> ^io.input-link.objects.object.object-handle <new-egg-object-handle>)
 -->
-   (log 1 (crlf) |Apply finish broken egg.|)
-   (<world> ^future-event <broken-egg-event> -)
-   (<objects> ^object <new-egg-object>
-              ^object <egg-object2> -)
-   (<world-objects> ^object <egg-object> -
-                            <egg-object2> -)
+   (log 1 (crlf) |Apply finish broken egg: | <new-egg-object-handle> | | <relation> | | <container-object-handle> | (from memory).|)
+   (<objects> ^object <new-egg-object>)
    (<new-egg-object> ^anchored true
                      ^class eggcracked
                      ^origin-object-handle <original-egg-object-handle>
@@ -58,33 +127,38 @@ sp {thor-soar*apply*finish-broken-egg*microwave
                      ^dirty false
                      ^graspable true
                      ^surface false
-                     ^cook-state raw)
+                     ^cook-state raw
+                     ^looked-at true)
+   (<scene> ^<relation> <in-on>)
+   (<in-on> ^argument1 <new-egg-object>
+            ^argument2 <container-object>)
 }
 
-## Apply finish-broken-egg -> sets future-event, object.
-sp {thor-soar*apply*finish-broken-egg*microwave3
+## Apply finish-broken-egg -> the egg that was broken leaves the scene and the world.
+sp {thor-soar*apply*finish-broken-egg*remove-original
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
-              ^scene <scene>
+              ^<< scene world >>.objects <objects>)
+   (<operator> ^name finish-broken-egg
+               ^future-event <broken-egg-event>)
+   (<broken-egg-event> ^type broken-egg
+                       ^argument1.object-handle <egg-object-handle>)
+   (<objects> ^object <object>)
+   (<object> ^object-handle <egg-object-handle>)
+-->
+   (<objects> ^object <object> -)
+}
+
+## Apply finish-broken-egg -> the event is always removed, whether or not a cracked egg was found.
+sp {thor-soar*apply*finish-broken-egg*remove-event
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
               ^world <world>)
    (<operator> ^name finish-broken-egg
                ^future-event <broken-egg-event>)
-   (<world> ^future-event <broken-egg-event>
-            ^objects <world-objects>)
-   (<world-objects> ^object.object-handle <new-egg-object-handle>)
-   (<broken-egg-event> ^type broken-egg
-                       ^argument1 <egg-object>
-                       ^argument2 <microwave-object>)
-   (<scene> ^objects <objects>)
-   (<objects> ^microwave <microwave-object>)
-   (<egg-object> ^object-handle <original-egg-object-handle>)
-   (<microwave-object> ^object-handle <microwave-object-handle>
-                       ^contains-object-handle <new-egg-object-handle>)
+   (<world> ^future-event <broken-egg-event>)
 -->
-   (log 1 (crlf) |Apply finish broken egg. Remove future event|)
    (<world> ^future-event <broken-egg-event> -)
-   (<world-objects> ^object <egg-object> -)
-   (<objects> ^object <egg-object> -)
 }
 
 ## Apply finish-broken-egg -> sets contains-object-handle.

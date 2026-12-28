@@ -8,6 +8,7 @@ sp {thor-soar*propose*search-smem*object*class
              -^smem-query)
    (<desired> ^info <dinfo>)
    (<dinfo> ^unanchored-object.class <class>)  # object that is unanchored to be replaced
+  -(<s> ^external-top-state.smem-retrieval-failed <class>)   # memory already had nothing for this class (28 Dec 2026)
   -{(<s> ^world.objects.object <world-object>)    # real-object
     (<world-object> ^anchored true
                     ^class <class>)}

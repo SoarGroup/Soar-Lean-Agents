@@ -6,7 +6,7 @@ sp {object-world*elaborate*store-scene*smem*recur
    :default
    (state <s> ^smem.command <cmd>)
    (<cmd> ^store <something>)
-   (<something> ^{ <> duplicate-of <> info <> future-event <> derived-from-input <attr>}
+   (<something> ^{ <> duplicate-of <> info <> future-event <> derived-from-input <> percept-handle <> percept-id <attr>}
                    { <=> <cmd> <child-that-is-sym>}) # (same type as something you know is a symbol, not a constant)
   -(<child-that-is-sym> ^smem-stored true)
 -->

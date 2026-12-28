@@ -1,4 +1,4 @@
-## anchor-smem-object-retrieve.soar -- thor-soar: 2 proposals, 2 compares, 7 applications.
+## anchor-smem-object-retrieve.soar -- thor-soar: 2 proposals, 2 compares, 8 applications.
 
 ## Propose anchor-smem-object-retrieve.
 ## v2.50 (6 Dec 2026, JL): also proposed when only ^flags.epmem-retrieve is true; with ^flags.epmem-retrieve true it asks
@@ -67,7 +67,7 @@ sp {thor-soar*apply*anchor-smem-object-retrieve*search
 sp {thor-soar*apply*anchor-smem-object-retrieve*issued
    (state <s> ^problem-space.name thor-world
               ^operator <op>
-             -^flags.smem-retrieve true)
+              ^flags.smem-retrieve false)
    (<op> ^name anchor-smem-object-retrieve
          ^argument1 <unanchored-object>)
 -->
@@ -185,4 +185,19 @@ sp {thor-soar*apply*anchor-smem-source-retrieve
             ^depth 2
             ^copy-name retrieved-object)
    (<cue> ^class <source-class>)
+}
+
+## Apply any operator -> the top state remembers that semantic memory had nothing for this class or handle, so
+## that search-closed-receptacles can look for the object (thor-soar*elaborate*memory-exhausted*smem-failed; port of
+## THOR-Soar PR 21, 28 Dec 2026). It tests any selected operator: the failure appears while smem-query is being applied.
+sp {thor-soar*apply*smem-query*record*smem-retrieval-failed
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^smem-query <query>
+              ^external-top-state <ets>)
+   (<query> ^result failure
+            ^cue.<< class object-handle >> <class-or-handle>)
+  -(<ets> ^smem-retrieval-failed <class-or-handle>)
+-->
+   (<ets> ^smem-retrieval-failed <class-or-handle>)
 }

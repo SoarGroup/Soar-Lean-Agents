@@ -518,8 +518,7 @@ sp {thor-soar*compare*anchor-info-existing-object*in
                 ^argument2.object-handle <unanchored-object-handle>)
    (<op1> ^name anchor-info-existing-object
           ^argument1 <anchored-object>
-          ^argument2 <dinfo>)
-   (<dinfo> ^unanchored-object.object-handle <unanchored-object-handle>)
+          ^argument2.object-handle <unanchored-object-handle>)   # argument2 is the unanchored object itself (28 Dec 2026)
 -->
    (<s> ^operator <op1> >)
 }

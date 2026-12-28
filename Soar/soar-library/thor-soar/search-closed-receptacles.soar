@@ -1,13 +1,41 @@
-## search-closed-receptacles.soar -- thor-soar: 1 elaboration, 4 proposals, 4 compares, 6 applications.
+## search-closed-receptacles.soar -- thor-soar: 3 elaborations, 4 proposals, 4 compares, 6 applications.
+
+## ---- When memory cannot help (port of THOR-Soar PR 21, 28 Dec 2026) ----
+## Until now receptacles were searched only with ^flags.smem-retrieve false, so an object that semantic memory did not
+## hold was never found with it true (the release default): grounding failed without a search. A failed query is now
+## recorded on the top state (^smem-retrieval-failed <class or handle>; in anchor-smem-object-retrieve.soar), and the
+## object to find is ^memory-exhausted when memory is off or its query has failed.
+
+## Elaborate memory-exhausted: semantic memory is not used.
+sp {thor-soar*elaborate*memory-exhausted*no-smem
+   (state <s> ^problem-space.name thor-world
+              ^flags.smem-retrieve false
+              ^desireds.desired.info.<< unanchored-object anchored-object >> <object>)
+-->
+   (<s> ^memory-exhausted <object>)
+}
+
+## Elaborate memory-exhausted: semantic memory had nothing for the object's class or handle.
+sp {thor-soar*elaborate*memory-exhausted*smem-failed
+   (state <s> ^problem-space.name thor-world
+              ^flags.smem-retrieve true
+              ^desireds.desired.info.<< unanchored-object anchored-object >> <object>
+              ^external-top-state.smem-retrieval-failed <class-or-handle>)
+   (<object> ^<< class object-handle >> <class-or-handle>)
+-->
+   (<s> ^memory-exhausted <object>)
+}
 
 ## Propose search-closed-receptacles.
+## The storage-location of the two proposals that use one is a class object of semantic memory (elaborations/affordances.soar),
+## whose class name is its ^class-handle (28 Dec 2026; they tested ^class, which it does not have).
 sp {thor-soar*propose*search-closed-receptacles*info
    (state <s> ^problem-space.name thor-world
               ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
-             -^flags.smem-retrieve true # shouldn't need it if retrieved from smem
+              ^memory-exhausted <unanchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<desired> ^info.unanchored-object <unanchored-object>)
    (<unanchored-object> ^class <value>
@@ -53,11 +81,11 @@ sp {thor-soar*propose*search-closed-receptacles*info*storage-location
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
-             -^flags.smem-retrieve true # shouldn't need it if retrieved from smem
+              ^memory-exhausted <unanchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<desired> ^info.unanchored-object <unanchored-object>)
    (<unanchored-object> ^class <value>
-                        ^storage-location.class <storage-class>)
+                        ^storage-location.class-handle <storage-class>)
    (<object> ^receptacle true
              ^openable true
             -^graspable true
@@ -100,7 +128,7 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
-             -^flags.smem-retrieve true # shouldn't need it if retrieved from smem
+              ^memory-exhausted <anchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<anchored-object> ^object-handle <object-handle>
                       -^surface true
@@ -145,10 +173,10 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle*storage-known
               ^quiescence t
               ^world.real true
               ^flags.hide-in-container-objects true
-             -^flags.smem-retrieve true # shouldn't need it if retrieved from smem
+              ^memory-exhausted <anchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
    (<anchored-object> ^object-handle <object-handle>
-                      ^storage-location.class <storage-class>)
+                      ^storage-location.class-handle <storage-class>)
    (<object> ^receptacle true
              ^openable true
              ^class <storage-class>
@@ -249,7 +277,7 @@ sp {thor-soar*compare*transformed-source-known*reject-search
    (state <s> ^problem-space.name thor-world
               ^transformed-source-known
               ^operator <op> +)
-   (<op> ^name << search-closed-receptacles scan-room >>)
+   (<op> ^name << search-closed-receptacles search-open-surfaces scan-room >>)
 -->
    (<s> ^operator <op> -)
 }

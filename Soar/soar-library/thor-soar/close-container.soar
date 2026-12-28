@@ -91,6 +91,12 @@ sp {thor-soar*propose*close-container*open-object-in-the-way
      (<desired21> ^object <objectd1>)
      (<objectd1> ^object-handle <object-handle>
                  ^open true)}
+   ## Not the container that holds what the agent is going to (port from THOR-Soar; L17-005, 28 Dec 2026): closing it hides
+   ## the target again, the superstate opens it again, and the two repeat for ever.
+   -{(<s> ^superstate.operator.argument1.<< object-handle origin-object-handle >> <target-handle>
+          ^world.in <in-target>)
+     (<in-target> ^argument1.<< object-handle origin-object-handle >> <target-handle>
+                  ^argument2.object-handle <object-handle>)}
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name close-container

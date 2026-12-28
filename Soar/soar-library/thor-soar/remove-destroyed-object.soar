@@ -1,4 +1,4 @@
-## remove-destroyed-object.soar -- thor-soar: 4 proposals, 2 compares, 7 applications.
+## remove-destroyed-object.soar -- thor-soar: 1 elaboration, 6 proposals, 3 compares, 12 applications.
 
 ## Propose remove-destroyed-object.
 ## If an egg is broken or a potato is sliced for example. One operator for each object made from the destroyed one
@@ -84,6 +84,28 @@ sp {thor-soar*propose*remove-destroyed-object*out-of-sight*world-context
          ^replacement-handle <new-handle>
          ^replacement-class <new-class>)
    (<destroyed> ^object-handle <object-handle>)
+}
+
+## Propose remove-destroyed-object with re-identification: the destroyed object is no longer bound to a percept (its
+## ^derived-from-input is gone), and an object on the input-link names it as its origin (port from THOR-Soar, 28 Dec 2026).
+sp {thor-soar*propose*remove-destroyed-object*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io.input-link.objects.object <new-io>
+              ^scene.objects.object <object>)
+   (<object> ^object-handle <object-handle>
+            -^derived-from-input)
+   (<new-io> ^origin-object-handle <object-handle>
+             ^object-handle <new-handle>
+             ^category <new-class>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name remove-destroyed-object
+         ^task-operator false
+         ^argument1 <object>
+         ^replacement-handle <new-handle>
+         ^replacement-class <new-class>)
 }
 
 ## Re-ground on destruction (v2.50, 3 Dec 2026). The desireds that named the destroyed object now name one of the
@@ -208,4 +230,150 @@ sp {thor-soar*apply*remove-destroyed-object*failed*find-object*relation
    (<object> ^failed-grounding true)
 -->
    (<object> ^failed-grounding true -)
+}
+
+## ---- A slice that succeeds without the agent seeing any slices (port from THOR-Soar, agent 2.1.7; 28 Dec 2026) ----
+## The agent learns that an object has been cut from a slice that names it (^origin-object-handle). When the camera sees
+## no slice and no longer sees the object, nothing told it, and it tried to cut the object again; the connector refused and
+## it waited for ever. Now it assumes one slice where the object was. The rules above then re-ground the desireds.
+
+## Elaborate slice success -> sets slice-succeeded.
+sp {thor-soar*elaborate*slice*success*mark-slice-succeeded
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action <pa>
+              ^scene.objects.object <object>)
+   (<pa> ^name slice
+         ^argument1 <handle>
+         ^status success)
+   (<object> ^object-handle <handle>)
+-->
+   (<object> ^slice-succeeded true)
+}
+
+## Propose assume-unseen-slices.
+sp {thor-soar*propose*assume-unseen-slices
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.input-link.objects <io-objects>
+              ^scene.objects.object <object>)
+   (<object> ^slice-succeeded true
+             ^object-handle <handle>
+            -^derived-from-input)
+  -(<io-objects> ^object.origin-object-handle <handle>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name assume-unseen-slices
+         ^task-operator false
+         ^argument1 <object>)
+}
+
+## Preference for assume-unseen-slices over task operators.
+sp {thor-soar*compare*assume-unseen-slices*over*task-operator
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator1> +
+              ^operator <operator2> +)
+   (<operator1> ^name assume-unseen-slices)
+   (<operator2> ^task-handle <task-handle>)
+-->
+   (<s> ^operator <operator1> > <operator2>)
+}
+
+## Apply assume-unseen-slices -> a slice in the scene.
+sp {thor-soar*apply*assume-unseen-slices*create-slice
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^scene.objects <objects>)
+   (<op> ^name assume-unseen-slices
+         ^argument1 <object>)
+   (<object> ^object-handle <handle>
+             ^class <class>)
+  -(<objects> ^object.origin-object-handle <handle>)
+-->
+   (log 1 (crlf) |Sliced | <handle> | but sees no slices of it: assuming a slice where it was.|)
+   (<objects> ^object <slice>)
+   (<slice> ^object-handle (concat <handle> |-slice|)
+            ^class (concat <class> |sliced|)
+            ^origin-object-handle <handle>
+            ^sliced true
+            ^graspable true
+            ^anchored true
+            ^confirmed true
+            ^assumed-slice true)
+}
+
+## Apply assume-unseen-slices -> the slice takes the features of the object (its position, size ...).
+sp {thor-soar*apply*assume-unseen-slices*copy-features
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^scene.objects <objects>)
+   (<op> ^name assume-unseen-slices
+         ^argument1 <object>)
+   (<object> ^object-handle <handle>
+             ^{ <> object-handle <> class <> category <> sliced <> sliceable <> derived-from-input
+                <> percept-handle <> percept-id <> visible <> in-view <> anchored
+                <> confirmed <> reachable <> distance <> looked-at <> memory-retrieved
+                <> smem-stored <> location-unknown <> not-seen-where-expected
+                <> contains-object-handle <> slice-succeeded <> approached-for-action <> approach-retried <> well-positioned
+                <> memory-reach-failed <> memory-reach-retried <attribute> } <value>)
+   (<objects> ^object <slice>)
+   (<slice> ^origin-object-handle <handle>
+            ^assumed-slice true
+           -^<attribute>)
+-->
+   (<slice> ^<attribute> <value>)
+}
+
+## Apply assume-unseen-slices -> the slice is in or on what the object was in or on.
+sp {thor-soar*apply*assume-unseen-slices*move-relation
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^scene <scene>)
+   (<op> ^name assume-unseen-slices
+         ^argument1 <object>)
+   (<object> ^object-handle <handle>)
+   (<scene> ^objects.object <slice>
+            ^{ << on in >> <relation> } <r>)
+   (<slice> ^origin-object-handle <handle>
+            ^assumed-slice true)
+   (<r> ^argument1 <object>
+        ^argument2 <support>)
+-->
+   (<scene> ^<relation> <r> -
+            ^<relation> <r2>)
+   (<r2> ^argument1 <slice>
+         ^argument2 <support>)
+}
+
+## Apply assume-unseen-slices -> the object leaves the scene.
+sp {thor-soar*apply*assume-unseen-slices*remove-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^scene.objects <objects>)
+   (<op> ^name assume-unseen-slices
+         ^argument1 <object>)
+   (<object> ^object-handle <handle>)
+   (<objects> ^object <object>
+              ^object <slice>)
+   (<slice> ^origin-object-handle <handle>
+            ^assumed-slice true)
+-->
+   (<objects> ^object <object> -)
+}
+
+## Apply assume-unseen-slices -> the object leaves the world.
+sp {thor-soar*apply*assume-unseen-slices*remove-world-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^scene.objects.object <slice>
+              ^world.objects <objects>)
+   (<op> ^name assume-unseen-slices
+         ^argument1 <object>)
+   (<object> ^object-handle <handle>)
+   (<objects> ^object <object>)
+   (<slice> ^origin-object-handle <handle>
+            ^assumed-slice true)
+-->
+   (<objects> ^object <object> -)
 }

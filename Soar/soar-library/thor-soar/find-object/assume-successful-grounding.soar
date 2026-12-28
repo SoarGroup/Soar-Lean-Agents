@@ -1,4 +1,4 @@
-## assume-successful-grounding.soar -- thor-soar: 1 elaboration, 3 applications. The proposals and the placeholder
+## assume-successful-grounding.soar -- thor-soar: 3 applications. The proposals and the placeholder
 ## object are in object-world (L13-016); Thor adds its properties to the placeholder and builds its own
 ## placeholder for slices (classes in ^constants.transformations).
 
@@ -74,4 +74,49 @@ sp {thor-soar*apply*assume-successful-grounding*placeholder-properties
              ^openable true
              ^open true
              ^temperature room-temp)
+}
+
+## Apply assume-successful-grounding, a slice that is in no world (port from THOR-Soar PR 23, 28 Dec 2026).
+sp {thor-soar*apply*assume-successful-grounding*sliced*not-in-world
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^constants.transformations.<class>
+              ^world <world1>)
+   (<world1> ^objects <objects>
+             ^anchored-world true)
+   (<op> ^name assume-successful-grounding
+         ^argument1 <unanchored-object>)
+   (<unanchored-object> ^object-handle <faked-object-handle>
+                        ^class <class>)
+  -(<s> ^world.objects.object <unanchored-object>)
+  -{(<s> ^superstate <superstate>)
+    (<superstate> ^desireds <desireds>
+                  ^duplicate-look-ahead-operator <operator>
+                  ^operator <operator>
+                  ^name evaluate-operator)
+    (<operator> ^name find-object)}
+-->
+   (<world1> ^info <info>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <fake-anchored-object>)
+   (<objects> ^object <unanchored-object>)
+   (<unanchored-object> ^anchored true
+                                  false -
+                        ^reachable true
+                        ^accessible true
+                        ^fake true
+                        ^sliced true
+                        ^cookable true
+                        ^cook-state raw
+                        ^temperature room-temp)
+   (<fake-anchored-object> ^anchored true
+                           ^reachable true
+                           ^accessible true
+                           ^fake true
+                           ^class <class>
+                           ^sliced true
+                           ^cookable true
+                           ^cook-state raw
+                           ^temperature room-temp
+                           ^object-handle  (concat <faked-object-handle> |-fake|))
 }

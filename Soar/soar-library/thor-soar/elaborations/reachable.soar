@@ -1,4 +1,4 @@
-## reachable.soar -- thor-soar: 4 elaborations.
+## reachable.soar -- thor-soar: 13 elaborations.
 
 ## Elaborate extract reachable-objects -> sets extract, type, a ....
 ## reachable
@@ -13,7 +13,7 @@ sp {thor-soar*elaborate*extract*reachable-objects
              ^name reachable-objects
              ^a <robot-pos>
              ^b <objects>
-             ^distance-type hull
+             ^distance_type hull   # SVS reads distance_type; as distance-type it was ignored and the distance was centroid to centroid (28 Dec 2026)
              ^min 0.0
              ^max 2.19) #2.28 cabinet8
             # ^max 2.0) # within 1.2 meters - wasn't enough for the microwave 1.5 was too much for potato
@@ -32,8 +32,9 @@ sp {thor-soar*elaborate*state*world*reachable
               ^scene.objects.object <object>
               ^io.input-link.objects.object <io-object>
               ^svs.command.extract <filter>)
-   (<object> ^object-handle <object-handle>
-             -^memory-retrieved true)
+   (<object> ^<< object-handle percept-handle >> <object-handle>   # percept-handle: its name on the input-link and in SVS with re-identification
+            -^memory-retrieved true
+            -^reach-failed true)          # the connector has just refused a put-down on it
    (<io-object> ^object-handle <object-handle>
                 ^in-view true)
    (<filter> ^name reachable-objects
@@ -43,19 +44,21 @@ sp {thor-soar*elaborate*state*world*reachable
 #   (log 2 |Reachable: | <object-handle> (crlf))
 }
 
-## Elaborate state world reachable false -> sets reachable.
+## Elaborate state world reachable false -> sets reachable: neither the rule above nor the one from memory (below) applies.
 sp {thor-soar*elaborate*state*world*reachable*false
    (state <s> ^superstate nil
               ^scene.objects.object <object>)
-   (<object> ^object-handle <object-handle>
-             -^memory-retrieved true)
+   (<object> ^object-handle <any-handle>
+            -^memory-retrieved true)
  -{(<s> ^io.input-link.objects.object <io-object>
          ^svs.command.extract <filter>)
+    (<object> ^<< object-handle percept-handle >> <object-handle>
+             -^reach-failed true)
     (<io-object> ^object-handle <object-handle>
                  ^in-view true)
-   # (<object> ^visible true)
     (<filter> ^name reachable-objects
               ^result.record.value <object-handle>)}
+  -(<s> ^remembered-reachable <object>)
 -->
    (<object> ^reachable false)
 }
@@ -66,8 +69,178 @@ sp {thor-soar*elaborate*state*world*reachable*unknown
               ^superstate nil
               ^scene.objects.object <object>)
    (<object> ^object-handle <object-handle>
-              ^memory-retrieved true)
+             ^memory-retrieved true)
+  -(<s> ^remembered-reachable <object>)
 -->
    (<object> ^reachable false)
 #   (log 2 |Reachable false smem retrieved: | <object-handle> (crlf))
+}
+
+## ---- Reachable from memory (port from THOR-Soar, agent 2.1.3; L13-030; 28 Dec 2026) ----
+## Only objects in view can be measured, so an object out of view was never reachable, and an object that vision misses
+## when the agent stands in front of it could never be picked up. An object that is not in view counts as reachable when
+## it was last known to be in an open container that is reachable, or on a surface that is reachable, and the agent has
+## looked at it (or at the surface). On a surface it must also be within 2 m of where it was seen: a counter can be
+## reachable at one end and the object lie at the other. The marks are on the top state (^remembered-reachable <object>),
+## computed one elaboration cycle before ^reachable, so that ^reachable true and false never hold together.
+
+## Elaborate remembered-reachable: in an open container that is reachable.
+sp {thor-soar*elaborate*state*world*remembered-reachable*in-open-container
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true      # with the frustum off, everything known is on the input-link
+              ^scene.in <in>)
+   (<in> ^argument1 <object>
+         ^argument2 <container>)
+   (<object> ^looked-at true
+            -^derived-from-input.in-view true
+            -^memory-reach-failed true)     # a pick-up from here has already failed
+   (<container> ^open true
+                ^reachable true)
+-->
+   (<s> ^remembered-reachable <object>)
+}
+
+## Elaborate remembered-object-range: how far the agent is from where the object is (cm; the integers make LHS tests exact).
+sp {thor-soar*elaborate*state*world*remembered-object-range
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^io.input-link.self.pose <pose>
+              ^scene.on <on>)
+   (<pose> ^x <x>
+           ^y <y>)
+   (<on> ^argument1 <object>
+         ^argument2.reachable true)
+   (<object> ^x <x1>
+             ^y <y1>
+            -^derived-from-input.in-view true)
+-->
+   (<s> ^remembered-object-range <range>)
+   (<range> ^object <object>
+            ^cm (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x1>) (* 100.0 <y1>)))
+}
+
+## Elaborate remembered-reachable: on a surface that is reachable; the object has been looked at.
+sp {thor-soar*elaborate*state*world*remembered-reachable*on-reachable-surface
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^scene.on <on>)
+   (<on> ^argument1 <object>
+         ^argument2.reachable true)
+   (<object> ^looked-at true
+            -^derived-from-input.in-view true
+            -^memory-reach-failed true)
+  -{(<s> ^remembered-object-range <range>)
+    (<range> ^object <object>
+             ^cm > 200)}
+-->
+   (<s> ^remembered-reachable <object>)
+}
+
+## Elaborate remembered-reachable: on a surface that is reachable and has been looked at.
+sp {thor-soar*elaborate*state*world*remembered-reachable*on-looked-at-surface
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^scene.on <on>)
+   (<on> ^argument1 <object>
+         ^argument2 <surface>)
+   (<surface> ^reachable true
+              ^looked-at true)
+   (<object> -^derived-from-input.in-view true
+             -^memory-reach-failed true)
+  -{(<s> ^remembered-object-range <range>)
+    (<range> ^object <object>
+             ^cm > 200)}
+-->
+   (<s> ^remembered-reachable <object>)
+}
+
+## Elaborate state world reachable from memory -> sets reachable.
+sp {thor-soar*elaborate*state*world*reachable*memory
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^remembered-reachable <object>)
+-->
+   (<object> ^reachable true)
+}
+
+## ---- The connector refuses (port from THOR-Soar, agent 2.1.1 to 2.1.3; L13-031) ----
+## A pick-up of an object reachable from memory, or a put-down on a surface, that the connector refuses as out of reach
+## makes the object or surface unreachable until the next approach has ended, so go-to walks up to it; then the operator is
+## tried once more. Once for each object (^memory-reach-retried, ^reach-retried): a refusal for another reason is left to
+## the failed-operator records (L10-019).
+
+## Elaborate reachable memory pick-up-failed -> removes the command, sets memory-reach-failed.
+sp {thor-soar*elaborate*reachable*memory*pick-up-failed
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^io.output-link <ol>
+              ^scene.objects.object <object>)
+   (<ol> ^perform-action <pa>)
+   (<pa> ^name pick-up
+         ^argument1 <handle>
+         ^status error)
+   (<object> ^object-handle <handle>
+             ^reachable true
+            -^memory-reach-retried true
+            -^derived-from-input.in-view true)
+-->
+   (log 1 (crlf) |Pick-up of | <handle> | from memory failed; walking up to it.|)
+   (<ol> ^perform-action <pa> -)
+   (<object> ^memory-reach-failed true)
+}
+
+## Elaborate reachable memory pick-up-failed clear: an approach has ended.
+sp {thor-soar*elaborate*reachable*memory*pick-up-failed*clear
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action <pa>
+              ^scene.objects.object <object>)
+   (<pa> ^name << approach approach-bbox >>
+         ^status << success error >>)
+   (<object> ^memory-reach-failed true)
+-->
+   (<object> ^memory-reach-failed true -
+             ^memory-reach-retried true)
+}
+
+## Elaborate reachable put-down-refused -> removes the command, sets reach-failed.
+sp {thor-soar*elaborate*reachable*put-down-refused
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link <ol>
+              ^scene.objects.object <surface>)
+   (<ol> ^perform-action <pa>)
+   (<pa> ^name put-down
+         ^argument1 <handle>
+         ^status error)
+   (<surface> ^object-handle <handle>
+              ^reachable true
+             -^reach-retried true)
+-->
+   (log 1 (crlf) |Put-down on | <handle> | refused; walking up to it.|)
+   (<ol> ^perform-action <pa> -)
+   (<surface> ^reach-failed true)
+}
+
+## Elaborate reachable put-down-refused clear: an approach has ended.
+sp {thor-soar*elaborate*reachable*put-down-refused*clear
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action <pa>
+              ^scene.objects.object <object>)
+   (<pa> ^name << approach approach-bbox >>
+         ^status << success error >>)
+   (<object> ^reach-failed true)
+-->
+   (<object> ^reach-failed true -
+             ^reach-retried true)
 }

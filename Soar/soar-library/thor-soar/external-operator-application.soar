@@ -1,4 +1,4 @@
-## external-operator-application.soar -- thor-soar: 3 elaborations, 14 applications.
+## external-operator-application.soar -- thor-soar: 4 elaborations, 16 applications.
 
 
 ## Apply look-at-point -> sets perform-action, object, x ....
@@ -45,6 +45,54 @@ sp {thor-soar*elaborate*operator*external*argument1*look-at2
    (<object> ^looked-at true)
 }
 
+## Apply look-at for an object without a position (for example from semantic memory) that is known to be on or in another:
+## look at that object (port from THOR-Soar PR 22, 28 Dec 2026). No ^problem-space test, as above.
+sp {thor-soar*apply*operator*external*argument1*look-at*support
+   (state <s> ^operator <operator>
+              ^internal-actions false
+              ^quiescence t
+              ^io.output-link <output>
+              ^world <world>)
+   (<operator> ^name <operator-name>
+               ^action-handle look-at
+               ^pre-conditions-satisfied true
+               ^argument-count 1
+               ^argument1 <argument1>)
+   (<argument1> ^object-handle <argument1-handle>
+               -^x)
+   (<world> ^<< on in >> <relation>)
+   (<relation> ^argument1 <argument1>
+               ^argument2 <support>)
+   (<support> ^object-handle <support-handle>
+              ^x <x>
+              ^y <y>
+              ^z <z>)
+-->
+   (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> | (no position, looking at | <support-handle> |), action: look-at external.|)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name look-at-point
+              ^object <support-handle>
+              ^for-object <argument1-handle>
+              ^x <x>
+              ^y <y>
+              ^z <z>)
+}
+
+## Elaborate looked-at for the object that has no position.
+sp {thor-soar*elaborate*operator*external*argument1*look-at*support*looked-at
+   :o-support
+   (state <s> ^superstate nil
+              ^scene.objects.object <object>
+              ^io.output-link <output>)
+   (<object> ^object-handle <argument1-handle>)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name look-at-point
+              ^for-object <argument1-handle>
+              ^status success)
+-->
+   (<object> ^looked-at true)
+}
+
 ## Apply operator task create completed-task world -> sets completed-task.
 ## If a task composite-operator is finished,
 ## (satisfied preconditions, no effect-desireds)
@@ -82,7 +130,9 @@ sp {thor-soar*apply*operator*task*create*completed-task*world*action
 }
 
 ## Apply operator external argument2 no-handle1 no-handle2 -> sets perform-action, argument1, argument2.
-## Overlays rule from agent-world that does not swap the order. Not sure if this is a thor-soar thing or a mistake in the rule
+## 28 Dec 2026: the arguments are sent in their order. This rule swapped them, because the connector took the degrees of
+## turn as argument1; the connector was corrected on 15 Dec 2026 (THOR-Soar 570d874: direction, then degrees, as in the
+## operator), and since then every turn of scan-room had failed.
 sp {thor-soar*apply*operator*external*argument2*no-handle1*no-handle2
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
@@ -101,8 +151,8 @@ sp {thor-soar*apply*operator*external*argument2*no-handle1*no-handle2
    (log 1 (crlf) |Apply | <operator-name> |: | <argument1> |, | <argument2> |, action: | <action-handle> | external.|)
    (<output> ^perform-action <perform>)
    (<perform> ^name <action-handle>
-              ^argument1 <argument2>
-              ^argument2 <argument1>)
+              ^argument1 <argument1>
+              ^argument2 <argument2>)
 }
 
 ## ---- Output form (v2.47, World-Conventions L10-002, L20-042) ----
@@ -170,6 +220,10 @@ sp {thor-soar*apply*operator*external*perform-action*argument1
                ^pre-conditions-satisfied true
                ^argument-count 1
                ^argument1.object-handle <argument1-handle>)
+  -{(<operator> ^action-handle << open close >>    # wait for approach-before-acting.soar
+               ^argument1 <gated>)
+    (<gated> ^well-positioned false
+            -^approached-for-action true)}
 -->
    (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> |, action: | <action-handle> | external.|)
    (<output> ^perform-action <perform>)
@@ -317,6 +371,10 @@ sp {thor-soar*apply*operator*external*perform-action*argument2*no-handle2
                ^argument1.object-handle <argument1-handle>
                ^argument2 <argument2>)
    (<argument2> -^object-handle)
+  -{(<operator> ^action-handle << open close >>    # wait for approach-before-acting.soar
+               ^argument1 <gated>)
+    (<gated> ^well-positioned false
+            -^approached-for-action true)}
 -->
    (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> |, | <argument2> |, action: | <action-handle> | external.|)
    (<output> ^perform-action <perform>)

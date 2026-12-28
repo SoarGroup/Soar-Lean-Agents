@@ -5,7 +5,7 @@
 sp {thor-soar*elaborate*in-container
    (state <s> ^problem-space.name thor-world
               ^superstate nil
-             -^flags.view-frustum true
+              ^flags.view-frustum false
               ^scene <scene>)
    (<scene> ^objects.object <container-object>
                             <contained-object>)
@@ -27,7 +27,7 @@ sp {thor-soar*elaborate*in-container*picked-up
    (state <s> ^problem-space.name thor-world
               ^superstate nil
               ^world.holding-object <container-object>
-             -^flags.view-frustum true
+              ^flags.view-frustum false
               ^scene <scene>)
    (<scene> ^objects.object <container-object>
                             <contained-object>)
@@ -53,7 +53,7 @@ sp {thor-soar*elaborate*in-container*put-down
    (state <s> ^problem-space.name thor-world
               ^superstate nil
              -^world.holding-object.object-handle <object-handle>
-             -^flags.view-frustum true
+              ^flags.view-frustum false
               ^scene <scene>)
    (<scene> ^in <in>)
    (<in> ^argument2.object-handle <object-handle>

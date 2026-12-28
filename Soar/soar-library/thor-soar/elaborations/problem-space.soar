@@ -11,7 +11,8 @@
 ## rule that binds ^world.objects first. ^grounding-relation (4 Dec 2026, JL): the relations whose arguments object-world
 ## grounds (L7-032); above, below and next-to are declared although no Thor desired uses them yet.
 ## 6 Dec 2026 (JL): ^dont-copy-object-attribute also lists derived-from-input, mass, origin-object-handle, temperature,
-## grabbed, ms-remaining and size-x/y/z, which no rule tests in a look-ahead state, so look-ahead copies of objects omit them.
+## grabbed, ms-remaining and size-x/y/z, which no rule tests in a look-ahead state, so look-ahead copies of objects omit them. 28 Dec 2026: likewise the marks of the real world that the
+## port from THOR-Soar added (well-positioned to last-z).
 
 ## Elaborate problem-space thor-world -> sets problem-space.
 sp {thor-soar*elaborate*problem-space*thor-world
@@ -32,6 +33,9 @@ sp {thor-soar*elaborate*problem-space*thor-world
                     ^default-desired-copy no
                     ^dont-copy-object-attribute accessible derived-from-input mass origin-object-handle temperature grabbed ms-remaining
                                                 size-x size-y size-z
+                                                well-positioned approached-for-action approach-retried memory-reach-failed
+                                                memory-reach-retried reach-failed reach-retried surface-searched slice-succeeded
+                                                percept-handle percept-id location-unknown not-seen-where-expected last-x last-y last-z
                     ^grounding-relation in on controlled-by stored discarded above below next-to)}
 
 ## Apply thor-world -> sets problem-space.
@@ -58,6 +62,9 @@ sp {thor-soar*elaborate*problem-space*operator-subgoal
                     ^default-desired-copy no
                     ^dont-copy-object-attribute accessible derived-from-input mass origin-object-handle temperature grabbed ms-remaining
                                                 size-x size-y size-z
+                                                well-positioned approached-for-action approach-retried memory-reach-failed
+                                                memory-reach-retried reach-failed reach-retried surface-searched slice-succeeded
+                                                percept-handle percept-id location-unknown not-seen-where-expected last-x last-y last-z
                     ^grounding-relation in on controlled-by stored discarded above below next-to)
 }
 
@@ -89,5 +96,8 @@ sp {thor-soar*elaborate*problem-space*operator-implementation
                     ^default-desired-copy no
                     ^dont-copy-object-attribute accessible derived-from-input mass origin-object-handle temperature grabbed ms-remaining
                                                 size-x size-y size-z
+                                                well-positioned approached-for-action approach-retried memory-reach-failed
+                                                memory-reach-retried reach-failed reach-retried surface-searched slice-succeeded
+                                                percept-handle percept-id location-unknown not-seen-where-expected last-x last-y last-z
                     ^grounding-relation in on controlled-by stored discarded above below next-to)
 }

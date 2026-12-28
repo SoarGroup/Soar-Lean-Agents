@@ -1,0 +1,567 @@
+## reidentify-objects.soar -- thor-soar: 29 elaborations.
+## Port from THOR-Soar (agent 2.1.0 and 2.1.5), 28 Dec 2026. Off unless the connector asks for it.
+## Re-identifying objects when perception gives them a new handle.
+## With the connector setting reidentify_objects = true (only with frustum culling),
+## perception puts ^io.input-link.reidentify-objects true on the input-link and an
+## object gets a NEW, opaque ^object-handle (e.g. Mug_p17) every time it comes back
+## into view. Only while it stays on the input-link (or is held) does its handle stay.
+##   scene object ^object-handle      the agent's PERMANENT handle (first percept handle
+##                                    it was seen with, or its smem handle, e.g. Fridge40);
+##                                    everything else (world, relations, smem, desireds,
+##                                    commands) keeps using it.
+##   scene object ^percept-handle     the input-link handle it has now (or had last).
+##   scene object ^derived-from-input the input-link object it is bound to now.
+## Matching a new percept (all elaborations, so the candidate set is complete before the
+## o-supported bind/create rules fire in the apply phase):
+##   1. a percept that no scene object is bound to and whose handle no scene object has
+##   2. candidates: unbound scene objects of the same class; squared distance between
+##      remembered and perceived position (RHS arithmetic only, no LHS arithmetic)
+##   3. within the threshold: 0.15 m for fixed objects, 0.6 m for openable ones (their
+##      box moves when they open), 0.5 m for objects that can be picked up
+##   4. bind percept P to object X when X is P's nearest and P is X's nearest
+##   5. no candidate within the threshold -> a new scene object, handle = P
+## The agent tells the connector its names in ^io.output-link.handle-map; commands keep
+## using permanent handles, and properties that name other objects
+## (contains-object-handle, holding-object, origin-object-handle, ...) come back in the
+## agent's names.
+## Moved objects (extension): when the agent looks at where an object should be and does
+## not see it there, the object's location becomes unknown (^location-unknown true, last
+## position kept in ^last-x/y/z, ^anchored false so it is searched for), and a later
+## percept of the same class that matches no remembered location is matched to it on
+## size and state alone.
+## Rules that join input-link and scene objects by handle are switched off in this mode
+## (^flags.reidentify-objects false) and have variants here or next to them.
+
+## Elaborate reid: the workspace of the matching.
+sp {thor-soar*elaborate*reidentify*reid
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true)
+-->
+   (<s> ^reid <reid>)
+}
+
+## 1. Percepts not bound to a scene object
+sp {thor-soar*elaborate*reidentify*percept*unbound
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid <reid>
+              ^io.input-link.objects.object <io>
+              ^scene.objects <objects>)
+   (<io> ^object-handle <percept>
+         ^category <class>)          # input objects have ^category; ^class is the scene's own
+  -{(<objects> ^object <bound>)
+    (<bound> ^derived-from-input <io>)}
+  -{(<objects> ^object <named>)
+    (<named> ^percept-handle <percept>)}
+-->
+   (<reid> ^percept <p>)
+   (<p> ^io <io>
+        ^handle <percept>
+        ^class <class>)
+}
+
+## Squared distance (m^2) within which a remembered object can be this percept
+sp {thor-soar*elaborate*reidentify*percept*max-d2*graspable
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^io.grabbed)               # only objects that can be picked up have ^grabbed
+-->
+   (<p> ^max-d2 0.25)              # 0.5 m
+}
+
+sp {thor-soar*elaborate*reidentify*percept*max-d2*openable
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^io <io>)
+   (<io> -^grabbed
+          ^open)
+-->
+   (<p> ^max-d2 0.36)              # 0.6 m: an open door moves the box centre
+}
+
+sp {thor-soar*elaborate*reidentify*percept*max-d2*fixed
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^io <io>)
+   (<io> -^grabbed
+         -^open)
+-->
+   (<p> ^max-d2 0.0225)            # 0.15 m
+}
+
+## 2-3. Candidates by location
+sp {thor-soar*elaborate*reidentify*candidate*location
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>
+              ^scene.objects.object <object>)
+   (<p> ^io <io>
+        ^class <class>)
+   (<io> ^x <x> ^y <y> ^z <z>)
+   (<object> ^class <class>
+            -^derived-from-input
+            -^location-unknown true
+             ^x <x2> ^y <y2> ^z <z2>)
+-->
+   (<p> ^candidate <c>)
+   (<c> ^object <object>
+        ^by location
+        ^d2 (+ (* (- <x> <x2>) (- <x> <x2>))
+               (* (- <y> <y2>) (- <y> <y2>))
+               (* (- <z> <z2>) (- <z> <z2>))))
+}
+
+sp {thor-soar*elaborate*reidentify*candidate*location*within
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^max-d2 <max>
+        ^candidate <c>)
+   (<c> ^by location
+        ^d2 < <max>)
+-->
+   (<c> ^within true)
+}
+
+## Candidate by holding: the percept the agent now holds is the object it just picked up
+## (or is picking up). Its position is the hand's, not where the object was, so location
+## can't match: on John's PC with vision the potato picked up from the counter became a
+## new object, the agent put it down and went back for Potato55.
+## d2 -1 makes it the best candidate.
+sp {thor-soar*elaborate*reidentify*candidate*held
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>
+              ^io <io-root>
+              ^scene.objects.object <object>)
+   (<io-root> ^input-link.self.arm.holding-object <percept>
+              ^output-link.perform-action <pa>)
+   (<pa> ^name pick-up
+         ^argument1 <handle>)
+   (<p> ^handle <percept>
+        ^class <class>)
+   (<object> ^object-handle <handle>
+             ^class <class>
+            -^derived-from-input)
+-->
+   (<p> ^candidate <c>)
+   (<c> ^object <object>
+        ^by holding
+        ^d2 -1.0
+        ^within true)
+}
+
+## Merge on pick-up: the agent picked up the object it knows as <handle>, but the held
+## percept is already bound to ANOTHER scene object of the same class (a duplicate made
+## when the percept matched no remembered location, e.g. a knife put down and seen
+## again from elsewhere). The held object is the one the agent asked for: move the
+## percept to it and drop the duplicate. Without this, on John's PC the agent picked
+## up Knife_p72, saw it as Knife_p1103, put it down again and went back for Knife_p72.
+## The duplicate is found by its own handle (holding-object comes back in the agent's
+## names) or by its percept handle.
+sp {thor-soar*elaborate*reidentify*merge-on-pick-up
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io <io-root>
+              ^scene.objects <objects>)
+   (<io-root> ^input-link.self.arm.holding-object <held>
+              ^output-link.perform-action <pa>)
+   (<pa> ^name pick-up
+         ^argument1 <handle>)
+   (<objects> ^object <dup> ^object <object>)
+   (<dup> ^object-handle { <> <handle> <held> }
+          ^class <class>
+          ^derived-from-input <dio>)
+   (<dio> ^object-handle <percept>)
+   (<object> ^object-handle <handle>
+             ^class <class>
+            -^derived-from-input)
+-->
+   (log 1 (crlf) |Picked up | <handle> | but saw it as | <held> |: merging | <held> | into | <handle>)
+   (<object> ^derived-from-input <dio>
+             ^percept-handle <percept>
+             ^visible true
+             ^anchored true)
+   (<dup> ^merged-into <object>)
+   (<objects> ^object <dup> -)
+}
+
+sp {thor-soar*elaborate*reidentify*merge-on-pick-up*by-percept-handle
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io <io-root>
+              ^scene.objects <objects>)
+   (<io-root> ^input-link.self.arm.holding-object <held>
+              ^output-link.perform-action <pa>)
+   (<pa> ^name pick-up
+         ^argument1 <handle>)
+   (<objects> ^object <dup> ^object <object>)
+   (<dup> ^object-handle { <> <handle> <> <held> <dup-handle> }
+          ^class <class>
+          ^derived-from-input <dio>)
+   (<dio> ^object-handle <held>)
+   (<object> ^object-handle <handle>
+             ^class <class>
+            -^derived-from-input)
+-->
+   (log 1 (crlf) |Picked up | <handle> | but saw it as | <dup-handle> |: merging | <dup-handle> | into | <handle>)
+   (<object> ^derived-from-input <dio>
+             ^percept-handle <held>
+             ^visible true
+             ^anchored true)
+   (<dup> ^merged-into <object>)
+   (<objects> ^object <dup> -)
+}
+
+## Relations that name the dropped duplicate go with it
+sp {thor-soar*elaborate*reidentify*merge-on-pick-up*remove-relations
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene <scene>)
+   (<scene> ^{ << in on >> <relation> } <r>)
+   (<r> ^{ << argument1 argument2 >> } <dup>)
+   (<dup> ^merged-into)
+-->
+   (<scene> ^<relation> <r> -)
+}
+
+## Candidates by features, for remembered objects with no position: its location became
+## unknown (extension below), it was put down out of view (put-on removes the position),
+## or smem gave no position. Only when no remembered location matches.
+## If the object is in or on something the agent sees now, the percept must be in or on it.
+## d2 = squared size difference (0 without sizes).
+sp {thor-soar*elaborate*reidentify*candidate*features
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>
+              ^scene <scene>)
+   (<scene> ^objects.object <object>)
+   (<p> ^io <io>
+        ^handle <percept>
+        ^class <class>)
+  -{(<p> ^candidate <cl>)
+    (<cl> ^by location
+          ^within true)}
+   (<object> ^class <class>
+            -^derived-from-input
+            -^x)
+  -{(<scene> ^{ << in on >> } <r>)
+    (<r> ^argument1 <object>
+         ^argument2 <support>)
+    (<support> ^derived-from-input <sio>)
+    (<sio> -^contains-object-handle <percept>)}
+-->
+   (<p> ^candidate <c>)
+   (<c> ^object <object>
+        ^by features)
+}
+
+sp {thor-soar*elaborate*reidentify*candidate*features*size
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^io <io>
+        ^candidate <c>)
+   (<c> ^by features
+        ^object <object>)
+   (<io> ^size-x <sx> ^size-y <sy> ^size-z <sz>)
+   (<object> ^size-x <sx2> ^size-y <sy2> ^size-z <sz2>)
+-->
+   (<c> ^ratio-x (/ <sx> <sx2>)
+        ^ratio-y (/ <sy> <sy2>)
+        ^ratio-z (/ <sz> <sz2>)
+        ^d2 (+ (* (- <sx> <sx2>) (- <sx> <sx2>))
+               (* (- <sy> <sy2>) (- <sy> <sy2>))
+               (* (- <sz> <sz2>) (- <sz> <sz2>))))
+}
+
+sp {thor-soar*elaborate*reidentify*candidate*features*no-size
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^candidate <c>)
+   (<c> ^by features
+        ^object <object>)
+   (<object> -^size-x)
+-->
+   (<c> ^d2 0.0)
+}
+
+## Size within about 30% and the same sliced/broken state
+sp {thor-soar*elaborate*reidentify*candidate*features*within
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^candidate <c>
+        ^io <io>)
+   (<c> ^by features
+        ^d2
+        ^object <object>)
+  -(<c> ^{ << ratio-x ratio-y ratio-z >> } < 0.7)
+  -(<c> ^{ << ratio-x ratio-y ratio-z >> } > 1.43)
+  -{(<io> ^sliced <sliced>)
+    (<object> ^sliced { <> <sliced> })}
+  -{(<io> ^broken <broken>)
+    (<object> ^broken { <> <broken> })}
+-->
+   (<c> ^within true)
+}
+
+## 4. Mutual best. Ties are broken by ^percept-id (a number perception gives each
+##    percept; scene objects keep the one of their last percept).
+sp {thor-soar*elaborate*reidentify*candidate*best-for-percept
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^candidate <c>)
+   (<c> ^within true
+        ^d2 <d>
+        ^object <object>)
+  -{(<p> ^candidate { <> <c> <c2> })
+    (<c2> ^within true
+          ^d2 < <d>)}
+  -{(<p> ^candidate { <> <c> <c3> })     # equally near: the one with the lower id wins
+    (<c3> ^within true
+          ^d2 <d>
+          ^object.percept-id <id3>)
+    (<object> -^percept-id <= <id3>)}
+-->
+   (<c> ^best-for-percept true)
+}
+
+sp {thor-soar*elaborate*reidentify*candidate*best-for-object
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid <reid>)
+   (<reid> ^percept <p>)
+   (<p> ^candidate <c>
+        ^io.percept-id <id>)
+   (<c> ^within true
+        ^d2 <d>
+        ^object <object>)
+  -{(<reid> ^percept { <> <p> <p2> })
+    (<p2> ^candidate <c2>)
+    (<c2> ^object <object>
+          ^within true
+          ^d2 < <d>)}
+  -{(<reid> ^percept { <> <p> <p3> })
+    (<p3> ^candidate <c3>
+          ^io.percept-id < <id>)
+    (<c3> ^object <object>
+          ^within true
+          ^d2 <d>)}
+-->
+   (<c> ^best-for-object true)
+}
+
+## Bind a percept to a remembered object
+sp {thor-soar*elaborate*reidentify*bind
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>)
+   (<p> ^io <io>
+        ^handle <percept>
+        ^candidate <c>)
+   (<c> ^best-for-percept true
+        ^best-for-object true
+        ^by <by>
+        ^object <object>)
+   (<object> ^object-handle <handle>)
+-->
+   (log 2 (crlf) |Re-identify | <percept> | as | <handle> | (by | <by> |)|)
+   (<object> ^derived-from-input <io>
+             ^percept-handle <percept>
+             ^visible true
+             ^anchored true)
+}
+
+## Fast path: the same percept handle as before (never happens when perception
+## changes handles, but keeps the binding if an input object is re-created)
+sp {thor-soar*elaborate*reidentify*bind*same-percept-handle
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io.input-link.objects.object <io>
+              ^scene.objects.object <object>)
+   (<io> ^object-handle <percept>)
+   (<object> ^percept-handle <percept>
+            -^derived-from-input <io>)
+-->
+   (<object> ^derived-from-input <io>
+             ^visible true
+             ^anchored true)
+}
+
+sp {thor-soar*elaborate*reidentify*bind*remove-old-percept-handle
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene.objects.object <object>)
+   (<object> ^derived-from-input.object-handle <percept>
+             ^percept-handle { <> <percept> <old> })
+-->
+   (<object> ^percept-handle <old> -)
+}
+
+## A new binding: drop what only held while it was out of view
+sp {thor-soar*elaborate*reidentify*bind*clear
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene.objects.object <object>)
+   (<object> ^derived-from-input
+             ^{ << location-unknown not-seen-where-expected last-x last-y last-z >> <attr> } <value>)
+-->
+   (<object> ^<attr> <value> -)
+}
+
+sp {thor-soar*elaborate*reidentify*bind*clear*false
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene.objects.object <object>)
+   (<object> ^derived-from-input
+             ^{ << visible anchored >> <attr> } false)
+-->
+   (<object> ^<attr> false -)
+}
+
+## 5. A new object: no remembered object can be this percept
+sp {thor-soar*elaborate*reidentify*create
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^reid.percept <p>
+              ^scene.objects <objects>)
+   (<p> ^io <io>
+        ^handle <percept>
+        ^class <class>)
+  -{(<p> ^candidate <c>)
+    (<c> ^within true)}
+-->
+   (log 2 (crlf) |New object | <percept>)
+   (<objects> ^object <new-object>)
+   (<new-object> ^derived-from-input <io>
+                 ^percept-handle <percept>
+                 ^object-handle <percept>
+                 ^class <class>
+                 ^confirmed true
+                 ^visible true
+                 ^anchored true)
+}
+
+## Out of view: the object keeps its last features, but is not in view
+sp {thor-soar*elaborate*reidentify*unbound*not-in-view
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene.objects.object <object>)
+   (<object> -^derived-from-input
+              ^in-view true)
+-->
+   (<object> ^in-view true -)
+}
+
+## The agent's names for its percepts, for commands and for the properties
+## perception reports (contains-object-handle, holding-object, ...)
+sp {thor-soar*elaborate*reidentify*output-link*handle-map
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io.output-link <ol>)
+-->
+   (<ol> ^handle-map <hm>)
+}
+
+sp {thor-soar*elaborate*reidentify*output-link*handle-map*entry
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.handle-map <hm>
+              ^scene.objects.object <object>)
+   (<object> ^derived-from-input.object-handle <percept>
+             ^object-handle { <> <percept> <handle> })
+-->
+   (<hm> ^entry <e>)
+   (<e> ^object <handle>
+        ^percept <percept>)
+}
+
+## Extension: an object that is not where it should be.
+## The agent looked at the spot where it last saw an out-of-view object and no
+## percept there can be it: its location becomes unknown.
+## Only for objects it has seen before (^percept-handle): a location from smem alone
+## is not a reliable enough expectation (e.g. a wall microwave above the camera's view).
+sp {thor-soar*elaborate*reidentify*look-at*not-seen-where-expected
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io.output-link.perform-action <pa>
+              ^scene.objects.object <object>)
+   (<pa> ^name look-at-point
+         ^object <handle>
+         ^status success)
+   (<object> ^object-handle <handle>
+             ^percept-handle
+            -^derived-from-input
+             ^x <x> ^y <y> ^z <z>
+            -^location-unknown true)
+  -{(<s> ^scene.in <in>)                 # can't be seen inside a closed container
+    (<in> ^argument1 <object>
+          ^argument2.open false)}
+  -{(<s> ^reid.percept.candidate <c>)
+    (<c> ^object <object>
+         ^within true)}
+-->
+   (log 1 (crlf) |Not where expected: | <handle> | - location now unknown|)
+   (<object> ^location-unknown true
+             ^not-seen-where-expected true
+             ^last-x <x> ^last-y <y> ^last-z <z>
+             ^x <x> - ^y <y> - ^z <z> -
+             ^anchored true -
+             ^anchored false)
+}
+
+## It is no longer in or on what it was in or on
+sp {thor-soar*elaborate*reidentify*location-unknown*remove-relation
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene <scene>)
+   (<scene> ^objects.object <object>
+            ^{ << in on >> <relation> } <r>)
+   (<object> ^location-unknown true)
+   (<r> ^argument1 <object>)
+-->
+   (<scene> ^<relation> <r> -)
+}
+
+sp {thor-soar*elaborate*reidentify*location-unknown*remove-contains
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^scene.objects.object <container> <object>)
+   (<object> ^location-unknown true
+             ^object-handle <handle>)
+   (<container> ^contains-object-handle <handle>)
+-->
+   (<container> ^contains-object-handle <handle> -)
+}

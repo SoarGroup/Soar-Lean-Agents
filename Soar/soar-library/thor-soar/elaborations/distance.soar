@@ -6,7 +6,7 @@ sp {thor-soar*elaborate*objects*distance
    (state <s> ^name thor-soar
               ^svs.command.extract.result.record <record>
               ^scene.objects.object <object>)
-   (<object> ^object-handle <object-handle>)
+   (<object> ^<< object-handle percept-handle >> <object-handle>)
    (<record> ^value <distance>
              ^params <params>)
    (<params> ^distance_type hull
@@ -21,7 +21,7 @@ sp {thor-soar*elaborate*objects*distance*remove-old
    (state <s> ^name thor-soar
               ^svs.command.extract.result.record <record>
               ^scene.objects.object <object>)
-   (<object> ^object-handle <object-handle>
+   (<object> ^<< object-handle percept-handle >> <object-handle>
              ^distance { <distance-old> <> <distance> })
    (<record> ^value <distance>
              ^params <params>)

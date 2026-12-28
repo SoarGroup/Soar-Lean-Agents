@@ -1,4 +1,4 @@
-## break-object.soar -- thor-soar: 1 elaboration, 4 proposals, 8 applications.
+## break-object.soar -- thor-soar: 1 elaboration, 4 proposals, 9 applications.
 
 ## Propose break-object.
 ## Nothing that is cut can be broken...
@@ -120,7 +120,7 @@ sp {thor-soar*apply*break-object*external*egg*in-on
               ^operator <operator>
               ^world <world>
               ^scene <scene>
-             -^flags.view-frustum true
+              ^flags.view-frustum false
              -^internal-actions true)
    (<world> ^in <in>
             ^on <on>
@@ -155,7 +155,7 @@ sp {thor-soar*apply*break-object*external*egg*in
               ^operator <operator>
               ^world <world>
               ^scene <scene>
-             -^flags.view-frustum true
+              ^flags.view-frustum false
              -^internal-actions true)
    (<world> ^in <in>
            -^on.argument1 <object-orig>
@@ -212,7 +212,9 @@ sp {thor-soar*apply*break-object*external*egg*on
 
 ## Apply break-object -> sets future-event, type, argument1 ....
 ## Create future-event where deal with egg after it is broken
-sp {thor-soar*apply*break-object*external*egg*in-microwave*create-event
+## For an egg broken in or on anything, not only in the microwave (port from THOR-Soar, agent 2.1.4; L10-022; 28 Dec 2026):
+## with a camera the cracked egg can be missed anywhere, for example in the fridge. ^relation says in or on.
+sp {thor-soar*apply*break-object*external*egg*in*create-event
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
               ^flags.view-frustum true
@@ -223,19 +225,50 @@ sp {thor-soar*apply*break-object*external*egg*in-microwave*create-event
             ^time <time>)
    (<egg-object> ^object-handle <orig-egg-object-handle>)
    (<in1> ^argument1 <egg-object>
-          ^argument2 <microwave-object>)
-   (<microwave-object> ^class microwave)
+          ^argument2 <container-object>)
    (<operator> ^name break-object
                ^argument1 <egg-object>
                ^argument2 <new-egg>
                ^pre-conditions-satisfied true)
 -->
-   (log 1 (crlf) |Apply Break egg - future event when can't see egg: |<new-egg-object>)
+   (log 1 (crlf) |Apply Break egg - future event when can't see egg: | <new-egg>)
    (<world> ^future-event <broken-egg-event>)
    (<broken-egg-event> ^type broken-egg
                        ^completed-by-task true     # finish-broken-egg removes it, not the library (4 Dec 2026)
+                       ^relation in
                        ^argument1 <egg-object>
-                       ^argument2 <microwave-object>
+                       ^argument2 <container-object>
+                       ^argument3 <new-egg-object>
+                       ^argument-count 3
+                       ^completion-time (+ <time> 0))  # was 1
+}
+
+## Apply break-object, egg on a surface and in nothing -> a future event, as above.
+sp {thor-soar*apply*break-object*external*egg*on*create-event
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^flags.view-frustum true
+              ^world <world>
+             -^internal-actions true)
+   (<world> ^on <on1>
+           -^in.argument1 <egg-object>
+            ^objects.egg <egg-object>
+            ^time <time>)
+   (<egg-object> ^object-handle <orig-egg-object-handle>)
+   (<on1> ^argument1 <egg-object>
+          ^argument2 <surface-object>)
+   (<operator> ^name break-object
+               ^argument1 <egg-object>
+               ^argument2 <new-egg>
+               ^pre-conditions-satisfied true)
+-->
+   (log 1 (crlf) |Apply Break egg - future event when can't see egg: | <new-egg>)
+   (<world> ^future-event <broken-egg-event>)
+   (<broken-egg-event> ^type broken-egg
+                       ^completed-by-task true     # finish-broken-egg removes it, not the library (4 Dec 2026)
+                       ^relation on
+                       ^argument1 <egg-object>
+                       ^argument2 <surface-object>
                        ^argument3 <new-egg-object>
                        ^argument-count 3
                        ^completion-time (+ <time> 0))  # was 1
@@ -254,7 +287,7 @@ sp {thor-soar*apply*break-object*internal
                ^argument1 <object>
                ^argument3 <newer-object>
                ^pre-conditions-satisfied true)
-   (<object> ^broken false
+   (<object> -^broken true      # an object assumed in look-ahead has no ^broken (28 Dec 2026)
          #    ^dirty <dirty>   ## BUG - not on input link
              ^class egg
              ^object-handle <orig-object-handle>)
@@ -287,7 +320,7 @@ sp {thor-soar*apply*break-object*internal*not-egg
    (<operator> ^name break-object
                ^argument1 <object>
                ^pre-conditions-satisfied true)
-   (<object> ^broken false
+   (<object> -^broken true      # an object assumed in look-ahead has no ^broken (28 Dec 2026)
              ^class { <> egg }
              ^object-handle <object-handle>)
 -->

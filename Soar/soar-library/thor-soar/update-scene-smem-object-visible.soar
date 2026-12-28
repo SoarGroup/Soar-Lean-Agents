@@ -1,16 +1,36 @@
-## update-scene-smem-object-visible.soar -- thor-soar: 2 elaborations.
+## update-scene-smem-object-visible.soar -- thor-soar: 3 elaborations.
 
 ## Elaborate update-scene-object-visible remove-changed-feature.
+## 28 Dec 2026: the attributes that only the agent sets (marks of searching, approaching, reaching, slicing and
+## re-identification) are not removed; ^derived-from-input joins the scene object to its input object, since their handles can
+## differ with re-identification (a scene object can even have the handle that another percept has now);
+## ^contains-object-handle has its own rule below.
 sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
    :o-support
    (state <s> ^name thor-soar
               ^superstate nil
               ^scene.objects.object <scene-object>
               ^io.input-link.objects.object <io-object>)
-   (<io-object> ^object-handle <object-handle>
-               -^<attribute> <value>)
-   (<scene-object> ^object-handle <object-handle>
+   (<io-object> -^<attribute> <value>)
+   (<scene-object> ^derived-from-input <io-object>
                    ^{<attribute>
+                     <> object-handle          # the agent's own handle
+                     <> percept-handle
+                     <> contains-object-handle
+                     <> location-unknown
+                     <> not-seen-where-expected
+                     <> last-x
+                     <> last-y
+                     <> last-z
+                     <> surface-searched
+                     <> approached-for-action
+                     <> approach-retried
+                     <> memory-reach-failed
+                     <> memory-reach-retried
+                     <> reach-failed
+                     <> reach-retried
+                     <> slice-succeeded
+                     <> assumed-slice
                      <> accessible
                      <> activatable
                      <> activated #
@@ -57,10 +77,29 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*activ
               ^superstate nil
               ^scene.objects.object <scene-object>
               ^io.input-link.objects.object <io-object>)
-   (<io-object> ^object-handle <object-handle>
-                ^<attribute> <> <value>)
-   (<scene-object> ^object-handle <object-handle>
+   (<io-object> ^<attribute> <> <value>)
+   (<scene-object> ^derived-from-input <io-object>
                    ^{<attribute> << open activated in-view >> } <value>)
 -->
    (<scene-object> ^<attribute> <value> -)
+}
+
+## Elaborate update-scene-object-visible remove-changed-feature contains: an object that the input-link no longer lists as
+## contained, by the handle in the scene or by the contained object's percept handle.
+sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*contains
+   :o-support
+   (state <s> ^name thor-soar
+              ^superstate nil
+              ^scene.objects <objects>
+              ^io.input-link.objects.object <io-object>)
+   (<objects> ^object <scene-object>)
+   (<scene-object> ^derived-from-input <io-object>
+                   ^contains-object-handle <handle>)
+  -(<io-object> ^contains-object-handle <handle>)
+  -{(<objects> ^object <contained>)
+    (<contained> ^object-handle <handle>
+                 ^percept-handle <percept>)
+    (<io-object> ^contains-object-handle <percept>)}
+-->
+   (<scene-object> ^contains-object-handle <handle> -)
 }

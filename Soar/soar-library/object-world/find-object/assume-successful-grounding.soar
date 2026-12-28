@@ -1,4 +1,4 @@
-## assume-successful-grounding.soar -- object-world: 2 proposals, 2 compares, 2 applications.
+## assume-successful-grounding.soar -- object-world: 2 proposals, 2 compares, 3 applications.
 
 ## ---- evaluate / compare ----
 
@@ -142,6 +142,41 @@ sp {object-world*apply*assume-successful-grounding*placeholder
                          ^class <class>
                          ^object-handle <faked-object-handle>
                          ^anchored true)
+   (<fake-anchored-object> ^fake true
+                           ^class <class>
+                           ^object-handle (concat <faked-object-handle> |-fake|)
+                           ^anchored true)
+}
+
+## Apply assume-successful-grounding placeholder, object in no world -> the same, for an unanchored object that only the
+## desired's ^info names (port from THOR-Soar PR 23, 28 Dec 2026). Without it no application matched and the look-ahead
+## stood still.
+sp {object-world*apply*assume-successful-grounding*placeholder*not-in-world
+   :default
+   (state <s> ^operator <op>
+              ^world <world1>)
+   (<world1> ^objects <objects>
+             ^anchored-world true)
+   (<op> ^name assume-successful-grounding
+         ^argument1 <unanchored-object>)
+   (<unanchored-object> ^object-handle <faked-object-handle>
+                        ^class <class>)
+  -(<s> ^world.objects.object <unanchored-object>)
+  -(<s> ^external-top-state.grounding-task-placeholder-class <class>)
+  -{(<s> ^superstate <superstate>)
+    (<superstate> ^desireds <desireds>
+                  ^<< duplicate-look-ahead-operator look-ahead-operator >> <operator>
+                  ^operator <operator>
+                  ^name evaluate-operator)
+    (<operator> ^name find-object)}
+-->
+   (<world1> ^info <info>)
+   (<info> ^unanchored-object <unanchored-object>
+           ^anchored-object <fake-anchored-object>)
+   (<objects> ^object <unanchored-object>)
+   (<unanchored-object> ^fake true
+                        ^anchored true
+                                  false -)
    (<fake-anchored-object> ^fake true
                            ^class <class>
                            ^object-handle (concat <faked-object-handle> |-fake|)
