@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 15:23 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:13 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -64,7 +64,7 @@ sp {x (state <s> ^thing <t>) (<t> ^clear yes) --> ...}
 
 *Source:* Manual §2.3.1, p.17-18; §3.3.5.1, p.52; Manual §3.3.1; Tutorial Part 1, 1.2.6 Hello-World Rule: Soar Details; Tutorial Part 2, 2.2.2 Soar Version; Tutorial Part 2, 2.5.1 Syntax Errors
 
-**L0-003** (Definition, library: architecture, formerly SYN-004) — A rule must have at least one positive condition that references a state; a rule whose conditions are all negated fails to load. The first condition as written must be that positive test of the state, for example (state <s> ...) (L0-002). After it, negated conditions may be written in any order: the reorderer places each one after the positive conditions that bind its variables.
+**L0-003** (Definition, library: architecture, formerly SYN-004) — A rule must have at least one positive condition that references a state; a rule whose conditions are all negated fails to load. The first condition as written must be that positive test of the state, for example (state &lt;s&gt; ...) (L0-002). After it, negated conditions may be written in any order: the reorderer places each one after the positive conditions that bind its variables.
 
 *Rationale:* Matching starts from a positively matched state; negated conditions can only test the absence of structure relative to bound variables.
 
@@ -80,7 +80,7 @@ sp {x (state <s> ^thing <t>) (<t> ^clear yes) --> ...}
 
 *Source:* Manual §3.3.5.6, p.57-58; Soar kernel: production_reorder.cpp (vars requiring bindings), output_errors.cpp reorder_failed_no_roots; Tutorial Part 1, 1.4.3 Initial State Creation: The initialize-water-jug Operator
 
-**L0-004** (Definition, library: architecture, formerly SYN-005) — A production consists of sp {name ["doc"] [:type] conditions --> actions}; the name, conditions and actions are required, the documentation string and type optional.
+**L0-004** (Definition, library: architecture, formerly SYN-005) — A production consists of sp {name ["doc"] [:type] conditions --&gt; actions}; the name, conditions and actions are required, the documentation string and type optional.
 
 *Rationale:* Defined syntax.
 
@@ -108,11 +108,11 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *If violated:* Parse error.
 
-*Example:* # (<ontop> ^top-block <t>)
+*Example:* # (&lt;ontop&gt; ^top-block &lt;t&gt;)
 
 *Source:* Manual §3.3.4, p.51
 
-**L0-007** (Definition, library: architecture, formerly SYN-008) — Variables are written <name> with at least one non-pipe character; predicates <>, <=>, <, <=, >=, > precede a single value, and LTI predicates @, !@, @+, @- test long-term identifier links.
+**L0-007** (Definition, library: architecture, formerly SYN-008) — Variables are written &lt;name&gt; with at least one non-pipe character; predicates &lt;&gt;, &lt;=&gt;, &lt;, &lt;=, &gt;=, &gt; precede a single value, and LTI predicates @, !@, @+, @- test long-term identifier links.
 
 *Rationale:* Defined syntax.
 
@@ -126,7 +126,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.2-3.3.5.3, p.53-54
 
-**L0-008** (Definition, library: architecture, formerly SYN-009) — Disjunctive tests << ... >> may contain only constants (no variables or predicates) and need spaces inside the brackets; disjunctions of whole conditions are not allowed, so write separate rules instead.
+**L0-008** (Definition, library: architecture, formerly SYN-009) — Disjunctive tests &lt;&lt; ... &gt;&gt; may contain only constants (no variables or predicates) and need spaces inside the brackets; disjunctions of whole conditions are not allowed, so write separate rules instead.
 
 *Rationale:* Defined syntax.
 
@@ -140,7 +140,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.4, p.55
 
-**L0-009** (Definition, library: architecture, formerly SYN-010) — A conjunctive test {...} must not equate two variables (e.g. { <a> <b> }); use one variable throughout instead.
+**L0-009** (Definition, library: architecture, formerly SYN-010) — A conjunctive test {...} must not equate two variables (e.g. { &lt;a&gt; &lt;b&gt; }); use one variable throughout instead.
 
 *Rationale:* Illegal syntax.
 
@@ -154,7 +154,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *If violated:* Misread negation scope, e.g. negating only the last condition instead of the group.
 
-*Example:* -{(<s> ^ontop <on>) (<on> ^bottom-object.type table)}
+*Example:* -{(&lt;s&gt; ^ontop &lt;on&gt;) (&lt;on&gt; ^bottom-object.type table)}
 
 *Source:* Manual §3.3.5.6-3.3.5.7, p.56-58
 
@@ -194,7 +194,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *If violated:* Parse error.
 
-*Example:* ^ontop (^top-block <t> ^bottom-block <b>)
+*Example:* ^ontop (^top-block &lt;t&gt; ^bottom-block &lt;b&gt;)
 
 *Source:* Manual §3.3.5.12, p.67; §3.3.6.5, p.70
 
@@ -204,11 +204,11 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *If violated:* Unintended creation of new objects through typos in variable names.
 
-*Example:* --> (<s> ^operator <o> +) (<o> ^name wait)
+*Example:* --&gt; (&lt;s&gt; ^operator &lt;o&gt; +) (&lt;o&gt; ^name wait)
 
 *Source:* Manual §3.3.6.1, p.67-68
 
-**L0-016** (Definition, library: architecture, formerly SYN-017) — Operator preferences on the RHS use the forms + ! ~ - > < = with an optional second value or number for binary forms; identifier and value are always variables, and predicates cannot be used on the RHS. = followed by a number creates a numeric-indifferent preference, (<s> ^operator <o> = 0.5); this is the form RL rules use, with a constant number (L0-100).
+**L0-016** (Definition, library: architecture, formerly SYN-017) — Operator preferences on the RHS use the forms + ! ~ - &gt; &lt; = with an optional second value or number for binary forms; identifier and value are always variables, and predicates cannot be used on the RHS. = followed by a number creates a numeric-indifferent preference, (&lt;s&gt; ^operator &lt;o&gt; = 0.5); this is the form RL rules use, with a constant number (L0-100).
 
 *Rationale:* Defined syntax; RHS creates, conditions restrict.
 
@@ -225,7 +225,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.6.4, p.69
 
-**L0-017** (Definition, library: architecture, formerly SYN-018) — In RHS preference lists, > < = followed by a value are read as binary; use a comma (or ^, ) or another preference) after a unary > < = to keep it unary.
+**L0-017** (Definition, library: architecture, formerly SYN-018) — In RHS preference lists, &gt; &lt; = followed by a value are read as binary; use a comma (or ^, ) or another preference) after a unary &gt; &lt; = to keep it unary.
 
 *Rationale:* Defined disambiguation rule.
 
@@ -245,7 +245,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *If violated:* Rule fails to load or is task-specific.
 
-*Example:* { @ <orig> <retrieved> }
+*Example:* { @ &lt;orig&gt; &lt;retrieved&gt; }
 
 *Source:* Manual §6.2.1.2, p.145; §3.3.5.3, p.54
 
@@ -265,7 +265,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Tutorial Part 2, 2.5.1 Syntax Errors
 
-**L0-021** (Definition, library: architecture, formerly SYN-051) — Actions may call right-hand-side functions, written (name args ...); a function's value can be the value of a created WME. They are: stopping and pausing (halt, interrupt, wait); text output (write, crlf, log); mathematics (+ - * /, div, mod, abs, atan2, sqrt, sin, cos, min, max, the set- functions, int, float, ifeq); generating and manipulating symbols (capitalize-symbol, compute-heading, compute-range, concat, dc, deep-copy, @, link-stm-to-ltm, make-constant-symbol, rand-float, rand-int, round-off, round-off-heading, size, strlen, timestamp, trim); and interface calls (exec for registered user functions, cmd for Soar commands).
+**L0-021** (Definition, library: architecture, formerly SYN-051) — Actions may call right-hand-side functions, written (name args ...); a function's value can be the value of a created WME. They are: stopping and pausing (halt, interrupt, wait); text output (write, crlf, log); mathematics (+ - \* /, div, mod, abs, atan2, sqrt, sin, cos, min, max, the set- functions, int, float, ifeq); generating and manipulating symbols (capitalize-symbol, compute-heading, compute-range, concat, dc, deep-copy, @, link-stm-to-ltm, make-constant-symbol, rand-float, rand-int, round-off, round-off-heading, size, strlen, timestamp, trim); and interface calls (exec for registered user functions, cmd for Soar commands).
 
 *Rationale:* These are the only computations a rule can perform; everything else is matching and WME creation.
 
@@ -315,11 +315,11 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Operator WM representation
 
-**L0-025** (Definition, library: architecture, formerly OPR-001) — An operator is an identifier that is the value of ^operator on a state. Only the decision procedure creates the selected-operator WME (<s> ^operator <o>); a rule action written (<s> ^operator <o>) with no preference creates an acceptable preference.
+**L0-025** (Definition, library: architecture, formerly OPR-001) — An operator is an identifier that is the value of ^operator on a state. Only the decision procedure creates the selected-operator WME (&lt;s&gt; ^operator &lt;o&gt;); a rule action written (&lt;s&gt; ^operator &lt;o&gt;) with no preference creates an acceptable preference.
 
 *Rationale:* Only the decision procedure selects operators.
 
-*If violated:* Rule cannot create (<s> ^operator <o>) directly
+*If violated:* Rule cannot create (&lt;s&gt; ^operator &lt;o&gt;) directly
 
 *Source:* Manual §2.4, §3.2; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
 
@@ -331,7 +331,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.1.4, p.8; §2.4.1, p.19; Manual §2.4
 
-**L0-027** (Definition, library: architecture, formerly OPR-003) — Testing (<s> ^operator <o> +) matches a candidate operator, whereas (<s> ^operator <o>) matches only the selected operator; selection rules test the former and application rules the latter.
+**L0-027** (Definition, library: architecture, formerly OPR-003) — Testing (&lt;s&gt; ^operator &lt;o&gt; +) matches a candidate operator, whereas (&lt;s&gt; ^operator &lt;o&gt;) matches only the selected operator; selection rules test the former and application rules the latter.
 
 *Rationale:* Acceptable preferences and the selected-operator WME are distinct WMEs.
 
@@ -351,7 +351,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator proposal
 
-**L0-029** (Definition, library: architecture, formerly PRO-001) — An operator proposal tests a state (not its selected operator) and creates an acceptable preference (^operator <o> +) for a new operator object, and may add attributes to that object. The preference and the attributes are i-supported: they are removed when the proposal no longer matches. That an operator has a ^name is a practice (L2-006), not part of the definition.
+**L0-029** (Definition, library: architecture, formerly PRO-001) — An operator proposal tests a state (not its selected operator) and creates an acceptable preference (^operator &lt;o&gt; +) for a new operator object, and may add attributes to that object. The preference and the attributes are i-supported: they are removed when the proposal no longer matches. That an operator has a ^name is a practice (L2-006), not part of the definition.
 
 *Rationale:* Definition of proposal.
 
@@ -388,7 +388,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator evaluation/selection
 
-**L0-031** (Definition, library: architecture, formerly EVA-001) — An operator evaluation (selection) rule tests a state and the acceptable preferences of proposed operators, and creates only preferences (=, >, <, !, ~, -, numeric) for those operators. It creates no operator and no other structure. Its preferences are i-supported. Preferences are not created by rules that test the selected operator: such a rule's preferences are o-supported and persist.
+**L0-031** (Definition, library: architecture, formerly EVA-001) — An operator evaluation (selection) rule tests a state and the acceptable preferences of proposed operators, and creates only preferences (=, &gt;, &lt;, !, ~, -, numeric) for those operators. It creates no operator and no other structure. Its preferences are i-supported. Preferences are not created by rules that test the selected operator: such a rule's preferences are o-supported and persist.
 
 *Rationale:* Definition of selection knowledge.
 
@@ -404,7 +404,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4, §3.3.6; Manual §2.1.6, p.9; §2.3.3, p.18; Tutorial Part 1, 1.4.11 Search Control; Tutorial Part 2, 2.6.3 Move Operator Selection; Manual §3.3.6.4, p.69
 
-**L0-032** (Definition, library: architecture, formerly EVA-002) — Of all preferences, only acceptable operator preferences appear in working memory, so they are the only preferences that conditions can test (written (<s> ^operator <o> +)).
+**L0-032** (Definition, library: architecture, formerly EVA-002) — Of all preferences, only acceptable operator preferences appear in working memory, so they are the only preferences that conditions can test (written (&lt;s&gt; ^operator &lt;o&gt; +)).
 
 *Rationale:* Preference memory is separate and not matchable except for acceptable operator preferences.
 
@@ -490,7 +490,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator application
 
-**L0-041** (Definition, library: architecture, formerly APP-001) — An operator application rule tests a state and that state's selected operator (^operator <o>, without +), normally by ^name, and changes that state or structure linked to it, but not the operator object (L0-042). Its changes are o-supported: they persist after the rule or the operator is removed.
+**L0-041** (Definition, library: architecture, formerly APP-001) — An operator application rule tests a state and that state's selected operator (^operator &lt;o&gt;, without +), normally by ^name, and changes that state or structure linked to it, but not the operator object (L0-042). Its changes are o-supported: they persist after the rule or the operator is removed.
 
 *Rationale:* Definition of operator application.
 
@@ -603,7 +603,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.1, p.28; §2.7.7, p.34
 
-**L0-050** (Definition, library: architecture, formerly IMP-003) — A conflict impasse arises from contradictory better/worse preferences (A>B and B>A). Among the existing candidates it can be resolved only by require, reject or prohibit preferences. It can also be resolved when the substate creates an acceptable preference for a new candidate together with other preferences that make the new candidate the choice (for example better than each conflicting candidate).
+**L0-050** (Definition, library: architecture, formerly IMP-003) — A conflict impasse arises from contradictory better/worse preferences (A&gt;B and B&gt;A). Among the existing candidates it can be resolved only by require, reject or prohibit preferences. It can also be resolved when the substate creates an acceptable preference for a new candidate together with other preferences that make the new candidate the choice (for example better than each conflicting candidate).
 
 *Rationale:* Additional better/worse preferences cannot undo a cycle.
 
@@ -770,7 +770,7 @@ sp {sub*mark-superstate
 
 ### Semantic memory
 
-**L0-066** (Definition, library: architecture, formerly SMM-001) — Every state receives architecture-created ^smem structures (<s> ^smem <m>) (<m> ^command <c> ^result <r>); semantic memory commands are written under ^smem.command of a state and results appear under that state's ^smem.result.
+**L0-066** (Definition, library: architecture, formerly SMM-001) — Every state receives architecture-created ^smem structures (&lt;s&gt; ^smem &lt;m&gt;) (&lt;m&gt; ^command &lt;c&gt; ^result &lt;r&gt;); semantic memory commands are written under ^smem.command of a state and results appear under that state's ^smem.result.
 
 *Rationale:* Created by the architecture for each new state.
 
@@ -786,7 +786,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.1, p.143
 
-**L0-067** (Definition, library: architecture, formerly SMM-002) — Store a WM object in semantic memory with (<cmd> ^store <id>); only the object's direct attributes are stored, so deeper substructure needs further store commands, and success is reported as ^result.success <id>.
+**L0-067** (Definition, library: architecture, formerly SMM-002) — Store a WM object in semantic memory with (&lt;cmd&gt; ^store &lt;id&gt;); only the object's direct attributes are stored, so deeper substructure needs further store commands, and success is reported as ^result.success &lt;id&gt;.
 
 *Rationale:* Agent storage is not recursive.
 
@@ -838,7 +838,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.4, p.147-148; Tutorial Part 7, 4. Non-Cue-Based Retrieval; Tutorial Part 7, 5. Cue-Based Retrieval
 
-**L0-072** (Definition, library: architecture, formerly SMM-007) — A non-cue-based retrieval uses ^retrieve <lti-linked-id> and yields ^result.success and ^result.retrieved; a non-LTI value yields ^result.failure.
+**L0-072** (Definition, library: architecture, formerly SMM-007) — A non-cue-based retrieval uses ^retrieve &lt;lti-linked-id&gt; and yields ^result.success and ^result.retrieved; a non-LTI value yields ^result.failure.
 
 *Rationale:* Defined command format.
 
@@ -852,7 +852,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.4.1, p.148
 
-**L0-073** (Definition, library: architecture, formerly SMM-008) — A cue-based query uses ^query <cue>: constant values must match exactly, LTI-linked identifier values must match that LTI, and short-term identifier values match any value; results appear as ^result.success <cue> and ^result.retrieved <new-sti>, or ^result.failure <cue>. When several LTIs match, the one with the highest activation is retrieved; by default activation is recency (the most recently stored or retrieved).
+**L0-073** (Definition, library: architecture, formerly SMM-008) — A cue-based query uses ^query &lt;cue&gt;: constant values must match exactly, LTI-linked identifier values must match that LTI, and short-term identifier values match any value; results appear as ^result.success &lt;cue&gt; and ^result.retrieved &lt;new-sti&gt;, or ^result.failure &lt;cue&gt;. When several LTIs match, the one with the highest activation is retrieved; by default activation is recency (the most recently stored or retrieved).
 
 *Rationale:* Defined query semantics.
 
@@ -916,13 +916,13 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.2, p.156
 
-**L0-078** (Definition, library: architecture, formerly EPM-003) — An episode captures the whole top state except structure under excluded attributes; ^epmem and ^smem are excluded by default. What is stored is controlled by excluding specific attributes (epmem --set exclusions <attribute>): keep information that should be recorded episodically on the top state, and exclude attributes not worth recording. WMEs with identifier attributes are not supported.
+**L0-078** (Definition, library: architecture, formerly EPM-003) — An episode captures the whole top state except structure under excluded attributes; ^epmem and ^smem are excluded by default. What is stored is controlled by excluding specific attributes (epmem --set exclusions &lt;attribute&gt;): keep information that should be recorded episodically on the top state, and exclude attributes not worth recording. WMEs with identifier attributes are not supported.
 
 *Rationale:* Episodic storage captures only the top state, minus excluded attributes.
 
 *If violated:* Needed information missing from episodes; bloated episodes; undefined behaviour for identifier attributes.
 
-*Example:* epmem --set exclusions <attribute>
+*Example:* epmem --set exclusions &lt;attribute&gt;
 
 *Source:* Manual §7.2.1, p.156; Tutorial Part 8, 2. Episodic Storage
 
@@ -940,7 +940,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.3, p.157; §7.3.1, p.158-159
 
-**L0-080** (Definition, library: architecture, formerly EPM-005) — Absolute retrieval uses ^retrieve <time>; relative retrieval uses ^next or ^previous with an arbitrary identifier value.
+**L0-080** (Definition, library: architecture, formerly EPM-005) — Absolute retrieval uses ^retrieve &lt;time&gt;; relative retrieval uses ^next or ^previous with an arbitrary identifier value.
 
 *Rationale:* Defined command format.
 
@@ -954,7 +954,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.3.2-7.3.3, p.159-160
 
-**L0-081** (Definition, library: architecture, formerly EPM-006) — Retrieved episodes are recreated under ^result.retrieved, with acceptable operator preferences renamed ^operator*; rules must test ^operator* to see past candidate operators.
+**L0-081** (Definition, library: architecture, formerly EPM-006) — Retrieved episodes are recreated under ^result.retrieved, with acceptable operator preferences renamed ^operator\*; rules must test ^operator\* to see past candidate operators.
 
 *Rationale:* Avoids creating real acceptable preferences from memories.
 
@@ -1032,7 +1032,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.3.1, p.96-97; §4.5.2.2, p.104-105
 
-**L0-088** (Definition, library: architecture, formerly CHK-004) — Conditions that test the same superstate WME are merged into one chunk condition when that WME matches a singleton pattern: an architectural singleton (such as ^superstate), a user singleton (chunk singleton <type> <attribute> <type>), or one Soar creates automatically for string attributes (chunk automatically-create-singletons, on by default). A pattern stops applying when it is removed (chunk singleton -r), when automatic singletons are turned off (automatically-create-singletons off), or when user singletons are turned off (user-singletons off). Conditions on a WME that matches no singleton pattern each become their own chunk condition.
+**L0-088** (Definition, library: architecture, formerly CHK-004) — Conditions that test the same superstate WME are merged into one chunk condition when that WME matches a singleton pattern: an architectural singleton (such as ^superstate), a user singleton (chunk singleton &lt;type&gt; &lt;attribute&gt; &lt;type&gt;), or one Soar creates automatically for string attributes (chunk automatically-create-singletons, on by default). A pattern stops applying when it is removed (chunk singleton -r), when automatic singletons are turned off (automatically-create-singletons off), or when user singletons are turned off (user-singletons off). Conditions on a WME that matches no singleton pattern each become their own chunk condition.
 
 *Rationale:* A singleton WME can have only one value in a state, so conditions that match it are given the same identity and merge; otherwise EBC keeps the reasoning of each original condition.
 
@@ -1042,7 +1042,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.4.1, p.100; §4.5.2.1, p.103-104; §4.7.3.2, p.120; Soar CLI reference: chunk command (singleton, automatically-create-singletons, user-singletons)
 
-**L0-089** (Definition, library: architecture, formerly CHK-005) — The local ^superstate WME is an architectural singleton: all conditions testing (<s> ^superstate <ss>) share one identity during chunking.
+**L0-089** (Definition, library: architecture, formerly CHK-005) — The local ^superstate WME is an architectural singleton: all conditions testing (&lt;s&gt; ^superstate &lt;ss&gt;) share one identity during chunking.
 
 *Rationale:* A state can have only one superstate.
 
@@ -1050,9 +1050,9 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.4.1, p.100
 
-**L0-090** (Definition, library: architecture, formerly CHK-006) — Architectural WMEs such as a tie impasse's ^item are explained by architectural instantiations: each ^item <o> is backtraced to the superstate's acceptable preference for that operator, (<ss> ^operator <o> +), so a chunk whose reasoning tests ^item has a condition on that acceptable preference.
+**L0-090** (Definition, library: architecture, formerly CHK-006) — Architectural WMEs such as a tie impasse's ^item are explained by architectural instantiations: each ^item &lt;o&gt; is backtraced to the superstate's acceptable preference for that operator, (&lt;ss&gt; ^operator &lt;o&gt; +), so a chunk whose reasoning tests ^item has a condition on that acceptable preference.
 
-*Rationale:* The architecture creates ^item <o> because the superstate has an acceptable preference for <o>; that preference is what the item depends on.
+*Rationale:* The architecture creates ^item &lt;o&gt; because the superstate has an acceptable preference for &lt;o&gt;; that preference is what the item depends on.
 
 *Source:* Manual §4.2, p.93
 
@@ -1064,7 +1064,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.5.2.1, p.104; §4.6.10, p.112
 
-**L0-092** (Definition, library: architecture, formerly CHK-008) — Constraints (e.g. <> <x>, >= 0) that a condition on local substate structure places on a value that came from the superstate are carried into the chunk as tests on that superstate value.
+**L0-092** (Definition, library: architecture, formerly CHK-008) — Constraints (e.g. &lt;&gt; &lt;x&gt;, &gt;= 0) that a condition on local substate structure places on a value that came from the superstate are carried into the chunk as tests on that superstate value.
 
 *Rationale:* Constraint tracking prevents over-generality.
 
@@ -1142,7 +1142,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 ### Learning: RL
 
-**L0-100** (Definition, library: architecture, formerly RL-001) — A rule is an RL rule if and only if its LHS tests a proposed operator (^operator <o> +), it is not a :template rule, and its RHS has exactly one action: a numeric-indifferent preference with a constant value for that operator, (<s> ^operator <o> = <number>). Any other action (another preference, an RHS function, a variable value) makes the rule a non-RL rule; put such actions in separate rules.
+**L0-100** (Definition, library: architecture, formerly RL-001) — A rule is an RL rule if and only if its LHS tests a proposed operator (^operator &lt;o&gt; +), it is not a :template rule, and its RHS has exactly one action: a numeric-indifferent preference with a constant value for that operator, (&lt;s&gt; ^operator &lt;o&gt; = &lt;number&gt;). Any other action (another preference, an RHS function, a variable value) makes the rule a non-RL rule; put such actions in separate rules.
 
 *Rationale:* RL rules are identified purely by syntax; the format permits exactly one constant numeric-indifferent action.
 
@@ -1157,7 +1157,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.1, p.131-132; Tutorial Part 6, 2.1 RL Rules
 
-**L0-101** (Definition, library: architecture, formerly RL-002) — Reward is given via the state's architecture-created ^reward-link as (<rl> ^reward <r>) (<r> ^value number); structures not matching this pattern are ignored, and multiple valid rewards are summed.
+**L0-101** (Definition, library: architecture, formerly RL-002) — Reward is given via the state's architecture-created ^reward-link as (&lt;rl&gt; ^reward &lt;r&gt;) (&lt;r&gt; ^value number); structures not matching this pattern are ignored, and multiple valid rewards are summed.
 
 *Rationale:* Defined reward representation; the intermediate identifier allows equal-valued rewards and annotations.
 
@@ -1203,7 +1203,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.3.2, p.137; Manual rl parameter table (hrl-discount default off)
 
-**L0-106** (Definition, library: architecture, formerly RL-007) — A rule template is marked :template and otherwise follows the RL rule format, except that its numeric value may be a variable; it generates rules named rl*<template>*<n> for each novel combination of matched constants.
+**L0-106** (Definition, library: architecture, formerly RL-007) — A rule template is marked :template and otherwise follows the RL rule format, except that its numeric value may be a variable; it generates rules named rl\*&lt;template&gt;\*&lt;n&gt; for each novel combination of matched constants.
 
 *Rationale:* Defined template mechanism.
 
@@ -1305,7 +1305,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Rule syntax/naming
 
-**L1-001** (Definition, library: architecture, formerly SYN-022) — Different variables may bind to the same symbol; when two conditions must bind distinct objects or values (e.g. two jugs, two values of a multi-valued attribute), add an explicit test that excludes equality: not-equal (<j2> <> <j1>), or > or < ({<j2> > <j1>}). > and < work on numbers, strings and identifiers and give a canonical ordering, so the rule matches each pair only once instead of in both orders.
+**L1-001** (Definition, library: architecture, formerly SYN-022) — Different variables may bind to the same symbol; when two conditions must bind distinct objects or values (e.g. two jugs, two values of a multi-valued attribute), add an explicit test that excludes equality: not-equal (&lt;j2&gt; &lt;&gt; &lt;j1&gt;), or &gt; or &lt; ({&lt;j2&gt; &gt; &lt;j1&gt;}). &gt; and &lt; work on numbers, strings and identifiers and give a canonical ordering, so the rule matches each pair only once instead of in both orders.
 
 *Rationale:* Variable bindings are not unique unless forced.
 
@@ -1325,7 +1325,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *If violated:* Conditions match different ontop relations than intended.
 
-*Example:* ^ontop.top-block <b1> ^ontop.bottom-block <b2> # two different ontops
+*Example:* ^ontop.top-block &lt;b1&gt; ^ontop.bottom-block &lt;b2&gt; # two different ontops
 
 *Source:* Manual §3.3.5.11, p.62-64
 
@@ -1360,7 +1360,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Found 17 Nov 2026 in arithmetic-smem world-v6 (Tasks/Families README-v6.md)
 
-**L1-025** (Requirement, library: architecture, status: Accepted) — In a rule whose state condition refers to the state twice, such as (state <s> ^top-state <s> ...), a negated test of the state (-^name find-object) can be moved by the reorderer ahead of the positive condition it was meant to follow, and then it is false whenever any WME matches it. Write the positive form (^name <> find-object) instead.
+**L1-025** (Requirement, library: architecture, status: Accepted) — In a rule whose state condition refers to the state twice, such as (state &lt;s&gt; ^top-state &lt;s&gt; ...), a negated test of the state (-^name find-object) can be moved by the reorderer ahead of the positive condition it was meant to follow, and then it is false whenever any WME matches it. Write the positive form (^name &lt;&gt; find-object) instead.
 
 *Rationale:* The reorderer places a negated condition after the conditions that bind its variables; with a self-referencing state condition that can be earlier than intended.
 
@@ -1579,7 +1579,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 *Source:* Manual §3.5.3, p.90
 
-**L1-022** (Definition, library: architecture, formerly IO-008) — Every external action is issued as a command structure under ^io.output-link. The attribute used for the command is set by the environment interface: the tutorial environments use the command name itself (^move.direction north), many systems use ^command, and Thor-Soar (agent-world) uses ^perform-action with ^name <action-handle> and ^argument1, ^argument2, on which the environment reports ^status success, error or failure.
+**L1-022** (Definition, library: architecture, formerly IO-008) — Every external action is issued as a command structure under ^io.output-link. The attribute used for the command is set by the environment interface: the tutorial environments use the command name itself (^move.direction north), many systems use ^command, and Thor-Soar (agent-world) uses ^perform-action with ^name &lt;action-handle&gt; and ^argument1, ^argument2, on which the environment reports ^status success, error or failure.
 
 *Rationale:* The output-link is the only channel for motor commands.
 
@@ -1645,15 +1645,15 @@ Adopted in essentially every Soar program.
 
 ### Rule syntax/naming
 
-**L2-003** (Requirement, library: all programs, formerly SYN-025) — A rule name has asterisk-separated fields: <task-or-state>*<function>*<operator-or-feature>[*detail]. The function is one of propose, apply, elaborate, compare (or select), monitor, detect, evaluate. Library rules follow L6-006.
+**L2-003** (Requirement, library: all programs, formerly SYN-025) — A rule name has asterisk-separated fields: &lt;task-or-state&gt;\*&lt;function&gt;\*&lt;operator-or-feature&gt;[\*detail]. The function is one of propose, apply, elaborate, compare (or select), monitor, detect, evaluate. Library rules follow L6-006.
 
 *Rationale:* Readable traces; VisualSoar and tools rely on it; a checker can compare the declared type with the classified type.
 
-*Example:* water-jug*apply*pour*case1
+*Example:* water-jug\*apply\*pour\*case1
 
 *Source:* Tutorial Part 1; Manual §3.3.1, p.50; Tutorial Part 1, 1.4.3 Initial State Creation: The initialize-water-jug Operator; Tutorial Part 1, 1.4.9 State and Operator Monitoring; Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 1, 1.4.11 Search Control
 
-**L2-004** (Requirement, library: all programs, formerly SYN-026) — The state variable is <s> and the operator variable is <o> (or <op>); other variable names say what they bind.
+**L2-004** (Requirement, library: all programs, formerly SYN-026) — The state variable is &lt;s&gt; and the operator variable is &lt;o&gt; (or &lt;op&gt;); other variable names say what they bind.
 
 *Rationale:* Uniform variable names make rules quicker to read.
 
@@ -1671,7 +1671,7 @@ Adopted in essentially every Soar program.
 
 **L2-005** (Requirement, library: all programs, formerly STA-006) — Every state that rules reason about has ^name. The top state gets the task name from its initialization operator; a substate gets the name of the superstate's selected operator from the default elaboration (L4-008) or from a rule specific to that substate.
 
-*Rationale:* Every rule then tests (state <s> ^name X), which scopes it to one problem space.
+*Rationale:* Every rule then tests (state &lt;s&gt; ^name X), which scopes it to one problem space.
 
 *If violated:* Rules fire in unintended states
 
@@ -1699,7 +1699,7 @@ Adopted in essentially every Soar program.
 
 *See:* related L0-029 (name is practice)
 
-*Source:* Tutorial Part 1; default soar-base*elaborate*state*name; Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
+*Source:* Tutorial Part 1; default soar-base\*elaborate\*state\*name; Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
 
 **L2-007** (Requirement, library: all programs, formerly OPR-006) — Operator parameters are attributes of the operator object, created by the proposal rule; their values are the objects or constants the operator acts on. Parameters are not encoded in the operator's name.
 
@@ -1739,7 +1739,7 @@ Adopted in essentially every Soar program.
 
 ### Rule: operator application
 
-**L2-010** (Requirement, library: all programs, formerly APP-008) — An application rule that changes the value of a single-valued attribute adds the new value and removes the old one in the same rule (^attr <new> ^attr <old> -). A WME cannot be changed in place.
+**L2-010** (Requirement, library: all programs, formerly APP-008) — An application rule that changes the value of a single-valued attribute adds the new value and removes the old one in the same rule (^attr &lt;new&gt; ^attr &lt;old&gt; -). A WME cannot be changed in place.
 
 *Rationale:* Otherwise the attribute becomes multi-valued.
 
@@ -1777,7 +1777,7 @@ Adopted in essentially every Soar program.
 
 ### Learning: RL
 
-**L2-013** (Requirement, library: all programs, formerly RL-009) — An RL rule tests the proposed operator (^operator <op> +) together with the state features that define the state-action pair whose value is learned.
+**L2-013** (Requirement, library: all programs, formerly RL-009) — An RL rule tests the proposed operator (^operator &lt;op&gt; +) together with the state features that define the state-action pair whose value is learned.
 
 *Rationale:* Each RL rule stands for one state-action value.
 
@@ -1894,7 +1894,7 @@ sp {map*record-object :o-support ...}
 
 *Rationale:* Shorter rules that are easier to read and less error prone.
 
-*Example:* ^moving-block.name <n>
+*Example:* ^moving-block.name &lt;n&gt;
 
 *Source:* Manual §3.3.5.11, p.62
 
@@ -1989,7 +1989,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.2 State Representation; Tutorial Part 4, 2. State Representation
 
-**L3-016** (Requirement, library: all programs, formerly STA-018) — A set of similar objects is a multi-valued attribute (^jug <j1> ^jug <j2>).
+**L3-016** (Requirement, library: all programs, formerly STA-018) — A set of similar objects is a multi-valued attribute (^jug &lt;j1&gt; ^jug &lt;j2&gt;).
 
 *Rationale:* One set of rules can then process every member of the set.
 
@@ -2003,7 +2003,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.2 State Representation
 
-**L3-017** (Requirement, library: all programs, formerly STA-020) — A fixed lookup table (for example each direction and its opposite) is working-memory structure created either by an elaboration that tests only that the state exists, or by the initialize-<task-name> operator and then copied into substates.
+**L3-017** (Requirement, library: all programs, formerly STA-020) — A fixed lookup table (for example each direction and its opposite) is working-memory structure created either by an elaboration that tests only that the state exists, or by the initialize-&lt;task-name&gt; operator and then copied into substates.
 
 *Rationale:* General rules can then match relations directly instead of having one rule per case.
 
@@ -2044,7 +2044,7 @@ sp {wander*propose*move ...}
 (state <s> ^name tanksoar ^io.input-link.missiles 0)
 ```
 
-*Source:* Tutorial Part 3, 4.1 Chase Operator Proposal; default soar-base/simple.soar soar-base*elaborate*default*state*io
+*Source:* Tutorial Part 3, 4.1 Chase Operator Proposal; default soar-base/simple.soar soar-base\*elaborate\*default\*state\*io
 
 **L3-020** (Requirement, library: all programs, status: Accepted, formerly STA-023) — A substate that needs something sensed reads it from the world or scene, or from an elaboration derived from them (L7-045), never from input copied onto the substate. Derive such a value with one elaboration (e.g. ^sound-direction), so that only the elaboration changes if its source changes.
 
@@ -2133,7 +2133,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 4, 3. Initial State Creation: Initialize-mac
 
-**L3-025** (Requirement, library: all programs, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure <desireds>). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
+**L3-025** (Requirement, library: all programs, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
 
 *Rationale:* An i-supported mark retracts automatically when the state is no longer a failure. Failure knowledge in a proposal is correct only where it is known in advance, and it moves problem knowledge into the problem space.
 
@@ -2193,7 +2193,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 4, 4. Operator Proposal; Tutorial Part 4, 5. Operator Application
 
-**L3-028** (Requirement, library: all programs, formerly OPR-014) — For operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.<command>.<param> <value>), so generic rules can copy them to the output-link.
+**L3-028** (Requirement, library: all programs, formerly OPR-014) — For operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
 
 *Rationale:* A single generic rule then performs output for every operator without copying unrelated operator augmentations.
 
@@ -2239,7 +2239,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: operator proposal
 
-**L3-032** (Requirement, library: all programs, formerly OPR-017) — An operator that is carried out by suboperators which change what its proposal tests is proposed through a relevance elaboration (^<op>-relevant), so that the same operator stays selected while its substate works. The relevance elaboration is an i-supported rule on the state that tests the situations in which the operator is relevant, including the intermediate situations its suboperators create (for example, the jug is not full, or is full and still held), and creates ^<op>-relevant with the object the operator applies to; the proposal rule tests ^<op>-relevant in place of the conditions the suboperators change.
+**L3-032** (Requirement, library: all programs, formerly OPR-017) — An operator that is carried out by suboperators which change what its proposal tests is proposed through a relevance elaboration (^&lt;op&gt;-relevant), so that the same operator stays selected while its substate works. The relevance elaboration is an i-supported rule on the state that tests the situations in which the operator is relevant, including the intermediate situations its suboperators create (for example, the jug is not full, or is full and still held), and creates ^&lt;op&gt;-relevant with the object the operator applies to; the proposal rule tests ^&lt;op&gt;-relevant in place of the conditions the suboperators change.
 
 *Rationale:* Otherwise each result retracts the proposal, a new operator is made, and the substate ends and is rebuilt.
 
@@ -2275,7 +2275,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals
 
-**L3-035** (Requirement, library: all programs, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction <dir>): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction <> <dir>).
+**L3-035** (Requirement, library: all programs, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
 
 *Rationale:* A negated test on state structure is a local negation in a substate and is left out of the chunk. A presence test is a positive condition that chunking keeps, but it fails when no record exists yet, so the record must exist from the first decision.
 
@@ -2308,7 +2308,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Rationale:* Makes the semantics explicit; a non-acceptable preference alone does not imply acceptable.
 
-*If violated:* An operator given only (> ) is never selected.
+*If violated:* An operator given only (&gt; ) is never selected.
 
 *Example:*
 
@@ -2362,7 +2362,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
-**L3-106** (Requirement, library: all programs) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value > <v1>, or a numeric index); <> alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
+**L3-106** (Requirement, library: all programs) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value &gt; &lt;v1&gt;, or a numeric index); &lt;&gt; alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
 
 *Rationale:* Each instantiation creates a new operator: k symmetric bindings give k! duplicates, every pairwise preference rule multiplies the cost, and in look-ahead this repeats in every evaluated state.
 
@@ -2418,7 +2418,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: operator evaluation/selection
 
-**L3-044** (Requirement, library: all programs, formerly EVA-016) — Use require (!) rather than best (>) when an operator must be selected, because a candidate that is better than a best candidate wins over it.
+**L3-044** (Requirement, library: all programs, formerly EVA-016) — Use require (!) rather than best (&gt;) when an operator must be selected, because a candidate that is better than a best candidate wins over it.
 
 *Rationale:* BetterWorseFilter runs before BestFilter.
 
@@ -2426,7 +2426,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §2.4.1, p.20
 
-**L3-045** (Requirement, library: all programs, formerly EVA-017) — Use a worst (<) preference as a default: a worst operator is chosen only when there are no non-worst alternatives.
+**L3-045** (Requirement, library: all programs, formerly EVA-017) — Use a worst (&lt;) preference as a default: a worst operator is chosen only when there are no non-worst alternatives.
 
 *Rationale:* WorstFilter removes worst candidates unless all are worst.
 
@@ -2502,7 +2502,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *If violated:* Conflicting changes applied together
 
-*Example:* ^contents { <= <jempty> <icon> } vs ^contents { <icon> > <jempty> }
+*Example:* ^contents { &lt;= &lt;jempty&gt; &lt;icon&gt; } vs ^contents { &lt;icon&gt; &gt; &lt;jempty&gt; }
 
 *Source:* Tutorial Part 1, 1.4.8 Operator Application
 
@@ -2626,7 +2626,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *If violated:* Over-general justification or chunk.
 
-*Example:* -(<s> ^tried <x>) # local negation, dropped
+*Example:* -(&lt;s&gt; ^tried &lt;x&gt;) # local negation, dropped
 
 *See:* related L3-075; L0-094; L16-043
 
@@ -2704,7 +2704,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.4.1-6.4.2, p.148-149; Tutorial Part 7, 4. Non-Cue-Based Retrieval; Tutorial Part 7, 5. Cue-Based Retrieval
 
-**L3-069** (Requirement, library: all programs, formerly SMM-017) — Use ^prohibit <lti> modifiers (repeatable) to exclude already-retrieved LTIs and iterate over all matches; use ^neg-query and ^math-query to constrain the cue.
+**L3-069** (Requirement, library: all programs, formerly SMM-017) — Use ^prohibit &lt;lti&gt; modifiers (repeatable) to exclude already-retrieved LTIs and iterate over all matches; use ^neg-query and ^math-query to constrain the cue.
 
 *Rationale:* Ties among matching LTIs go to the most activated LTI.
 
@@ -2718,7 +2718,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.4.2, p.149-150
 
-**L3-070** (Requirement, library: all programs, formerly SMM-018) — Use ^depth <n> with a retrieval only when necessary, since deep retrievals can be costly.
+**L3-070** (Requirement, library: all programs, formerly SMM-018) — Use ^depth &lt;n&gt; with a retrieval only when necessary, since deep retrievals can be costly.
 
 *Rationale:* Retrieves children recursively.
 
@@ -2742,7 +2742,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §7.4, p.161-162
 
-**L3-072** (Requirement, library: all programs, formerly EPM-011) — Propose an episodic query operator only when the command link is empty (-^epmem.command.<cmd>), and replace the previous command when issuing the next one (e.g. ^query with ^next).
+**L3-072** (Requirement, library: all programs, formerly EPM-011) — Propose an episodic query operator only when the command link is empty (-^epmem.command.&lt;cmd&gt;), and replace the previous command when issuing the next one (e.g. ^query with ^next).
 
 *Rationale:* One command at a time; the agent maintains the command link.
 
@@ -2780,7 +2780,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Tutorial Part 5, 1.4.5 Chunking
 
-**L3-075** (Requirement, library: all programs, formerly CHK-021) — Application rules test every operator attribute that distinguishes one operator instance from another, including attributes whose value leaves the world unchanged (0, none, false). Apply a multi-part effect with one rule that tests all the parts and applies each, even when a part changes nothing (adding 0), not with one rule per part guarded by a test that the part is nonzero ({<n> > 0}): a part that fires no rule is tested by nothing, so chunks learned from evaluations omit it.
+**L3-075** (Requirement, library: all programs, formerly CHK-021) — Application rules test every operator attribute that distinguishes one operator instance from another, including attributes whose value leaves the world unchanged (0, none, false). Apply a multi-part effect with one rule that tests all the parts and applies each, even when a part changes nothing (adding 0), not with one rule per part guarded by a test that the part is nonzero ({&lt;n&gt; &gt; 0}): a part that fires no rule is tested by nothing, so chunks learned from evaluations omit it.
 
 *Rationale:* Chunking picks up only what the rules tested; untested distinguishing features yield overgeneral rejections. An effect that comes from a rule not firing is an absence, which chunking drops as it drops local negations (L3-062). gen3 missionaries-cannibals, 22 Nov 2026: the failure chunk for 'row 1 cannibal' carried no test of the missionary load and rejected 'row 1 missionary and 1 cannibal', which had never been evaluated; with one rule applying both loads the agent solves with chunk always in 418-443 decisions (11 moves).
 
@@ -2838,11 +2838,11 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §9.4.1.4 chunk max-chunks, p.235
 
-**L3-099** (Requirement, library: all programs) — A rule whose result can reach a chunk tests with $ (^attr $ <v>) a value that must stay a constant in the chunk, such as an object's name or handle, so that the chunk does not transfer to other objects. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
+**L3-099** (Requirement, library: all programs) — A rule whose result can reach a chunk tests with $ (^attr $ &lt;v&gt;) a value that must stay a constant in the chunk, such as an object's name or handle, so that the chunk does not transfer to other objects. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
 
 *Rationale:* Chunking turns such values into variables and adds no inequality between them, so a chunk learned for one object can fire for another. Cost: chunks transfer only to the same named objects.
 
-*If violated:* Over-general chunks. With $ in the excepted places, Soar reports "bad test type in hash_test ... cannot recover" (negated condition) or crashes when the rule loads ({ <> <x> $ <h> }).
+*If violated:* Over-general chunks. With $ in the excepted places, Soar reports "bad test type in hash_test ... cannot recover" (negated condition) or crashes when the rule loads ({ &lt;&gt; &lt;x&gt; $ &lt;h&gt; }).
 
 *Example:*
 
@@ -2876,7 +2876,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *If violated:* Over-general chunks give unevaluated operators a value, the tie dissolves before they are evaluated, and the agent picks poor moves (blocks-world-look-ahead-state-eval world version: 25, 21 and 109 moves instead of 3, until 21 Nov 2026).
 
-*Example:* Blocks world: 'C is not on the table, value 0' is true after B -> C only because C was already on A; the chunk fired for C -> table too. With tests of where A, B and C are, the moved block's new ^on is in the chunk.
+*Example:* Blocks world: 'C is not on the table, value 0' is true after B -&gt; C only because C was already on A; the chunk fired for C -&gt; table too. With tests of where A, B and C are, the moved block's new ^on is in the chunk.
 
 *See:* related L3-100, L14-035
 
@@ -2942,7 +2942,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *If violated:* Incomplete or error-prone hand enumeration
 
-*Example:* gp {rl*water-jug*empty ... (<op> ^name empty ^empty-jug.volume [3 5]) ... --> (<s> ^operator <op> = 0)}
+*Example:* gp {rl\*water-jug\*empty ... (&lt;op&gt; ^name empty ^empty-jug.volume [3 5]) ... --&gt; (&lt;s&gt; ^operator &lt;op&gt; = 0)}
 
 *Source:* Tutorial Part 6, 2.1 RL Rules; Manual §5.4.1, p.139; Manual §5.4.2, p.141
 
@@ -3152,9 +3152,9 @@ preferences I3 move --names
 
 ### Rule form
 
-**L3-104** (Requirement, library: all programs, status: Accepted Evening 25 Nov 2026: in all generators (JL: release and regenerate everything). Rosie: 20 object tests left out in 8 logic puzzles (kakuro, color-ken-ken, ken-ken, killer-sudoku, shuffle, sujiko, suko, survo); WorldSpec: the three color-ken-ken group-sum rules; families: 87 rule files (relation tests with several values on one attribute now count too).) — A rule that binds an object as an argument of a relation it tests on the world, (<w> ^rel <r>) (<r> ^argument1 <x>), does not also test (<w> ^objects.<type> <x>) or (<w> ^objects.object <x>). The object test adds nothing to what the rule matches and only offers Soar's reorderer a join of the world's objects with one another. The generators leave such tests out: familygen (Prod.dropRedundantObjectTests), wg.py (drop_redundant_object_tests, used by worldgen, the Rosie generators and, through wg.finish, the English-world generators) and WorldSpec (the group-sum rules, paths A and B).
+**L3-104** (Requirement, library: all programs, status: Accepted Evening 25 Nov 2026: in all generators (JL: release and regenerate everything). Rosie: 20 object tests left out in 8 logic puzzles (kakuro, color-ken-ken, ken-ken, killer-sudoku, shuffle, sujiko, suko, survo); WorldSpec: the three color-ken-ken group-sum rules; families: 87 rule files (relation tests with several values on one attribute now count too).) — A rule that binds an object as an argument of a relation it tests on the world, (&lt;w&gt; ^rel &lt;r&gt;) (&lt;r&gt; ^argument1 &lt;x&gt;), does not also test (&lt;w&gt; ^objects.&lt;type&gt; &lt;x&gt;) or (&lt;w&gt; ^objects.object &lt;x&gt;). The object test adds nothing to what the rule matches and only offers Soar's reorderer a join of the world's objects with one another. The generators leave such tests out: familygen (Prod.dropRedundantObjectTests), wg.py (drop_redundant_object_tests, used by worldgen, the Rosie generators and, through wg.finish, the English-world generators) and WorldSpec (the group-sum rules, paths A and B).
 
-*Rationale:* The library copies relations into look-ahead worlds through the copy map (selection-world*elaborate*evaluate-operator*default-state-copy-relation*declared), so a relation's arguments are always objects of the world that holds the relation. The redundant test makes the rule's cost depend on condition order: in kenken drop-tuple, ^objects.object <t> <x> joined before ^in-tuple ranges over 392 x 392 objects.
+*Rationale:* The library copies relations into look-ahead worlds through the copy map (selection-world\*elaborate\*evaluate-operator\*default-state-copy-relation\*declared), so a relation's arguments are always objects of the world that holds the relation. The redundant test makes the rule's cost depend on condition order: in kenken drop-tuple, ^objects.object &lt;t&gt; &lt;x&gt; joined before ^in-tuple ranges over 392 x 392 objects.
 
 *If violated:* KenKen families (kenken-6-1, 25 Nov 2026, chunk only): with the L11-009 declarations and the redundant tests, 18-20 s CPU per seed (1-2 s without the declarations) and kenken-6-4 not finishing in 300 s; with the tests left out, 4.0 s and every variant solves. Leaving the tests out alone changes no decision in any of the 67 family variants.
 
@@ -3187,7 +3187,7 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 
 *If violated:* library/task boundary unclear
 
-*Source:* Default rules (all files); agent-world/elaborations/*.soar (all rules flagged :default except three)
+*Source:* Default rules (all files); agent-world/elaborations/\*.soar (all rules flagged :default except three)
 
 ### Rule syntax/naming
 
@@ -3233,7 +3233,7 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 
 *Rationale:* An unresolvable conflict at the top is fatal.
 
-*Library rules:* soar-base*apply*default*top-goal*halt*operator*failure
+*Library rules:* soar-base\*apply\*default\*top-goal\*halt\*operator\*failure
 
 *Source:* soar-base/simple.soar
 
@@ -3249,15 +3249,15 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.name wait) --> (<s> ^operator <o> +) (<o> ^name wait)}
 ```
 
-*Library rules:* soar-base*propose*top-ps*wait; agent-world*compare*prefer*other*over*wait, agent-world*compare*state-no-change*wait*indifferent
+*Library rules:* soar-base\*propose\*top-ps\*wait; agent-world\*compare\*prefer\*other\*over\*wait, agent-world\*compare\*state-no-change\*wait\*indifferent
 
-*Source:* Default: soar-base/simple.soar soar-base*propose*top-ps*wait; Tutorial Part 3, 4.9 Wait Operator
+*Source:* Default: soar-base/simple.soar soar-base\*propose\*top-ps\*wait; Tutorial Part 3, 4.9 Wait Operator
 
 ### Substate representation
 
 **L4-008** (Library definition, library: soar-base, formerly SUB-005) — A substate created by an operator no-change impasse gets ^name equal to the ^name of the superstate's selected operator.
 
-*Rationale:* Lets the operator's implementation be written as rules testing (state <s> ^name <operator-name>).
+*Rationale:* Lets the operator's implementation be written as rules testing (state &lt;s&gt; ^name &lt;operator-name&gt;).
 
 *If violated:* Rules for the operator's implementation never match
 
@@ -3267,7 +3267,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 (state <s> ^superstate.operator.name <n>) --> (<s> ^name <n>)
 ```
 
-*Source:* Default: elaborations/_all.soar soar-base*elaborate*state*name; Tutorial Part 3, 3.3 Wander Operator Suboperators; Tutorial Part 3, 3.4 General Rule Summary
+*Source:* Default: elaborations/_all.soar soar-base\*elaborate\*state\*name; Tutorial Part 3, 3.3 Wander Operator Suboperators; Tutorial Part 3, 3.4 General Rule Summary
 
 ### Selection space
 
@@ -3275,7 +3275,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 
 *Rationale:* Breaks ties and conflicts the agent has no knowledge for. In look-ahead, random continuation finds some plan quickly where any plan is acceptable; where cost matters it would charge a random path to the evaluated operator.
 
-*Library rules:* soar-base*compare*default*select*indifferent-and-worst*tied; selection-world*compare*default*select*indifferent-and-worst*tied*look-ahead*no-cost; selection-world*compare*default*select*reject*conflict (L14-025); selection-world*elaborate*look-ahead*random-path, *random-path*substate
+*Library rules:* soar-base\*compare\*default\*select\*indifferent-and-worst\*tied; selection-world\*compare\*default\*select\*indifferent-and-worst\*tied\*look-ahead\*no-cost; selection-world\*compare\*default\*select\*reject\*conflict (L14-025); selection-world\*elaborate\*look-ahead\*random-path, \*random-path\*substate
 
 *See:* related L14-025
 
@@ -3293,7 +3293,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 sp {elaborate*state*io (state <s> ^superstate.io <io>) --> (<s> ^io <io>)}
 ```
 
-*Source:* Default: soar-base/simple.soar soar-base*elaborate*default*state*io; Tutorial Part 3, 3.3 Wander Operator Suboperators; Tutorial Part 3, 3.4 General Rule Summary
+*Source:* Default: soar-base/simple.soar soar-base\*elaborate\*default\*state\*io; Tutorial Part 3, 3.3 Wander Operator Suboperators; Tutorial Part 3, 3.4 General Rule Summary
 
 ## L5 Selection space (classic)
 
@@ -3335,7 +3335,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Goal/desired representation
 
-**L5-008** (Requirement, library: selection-world, formerly GOL-002) — A state signals achievement of its goal with an elaboration (<s> ^success <ds>), or ^required-success or ^partial-success, where <ds> is the state's ^desireds. It signals failure with ^failure, ^partial-failure or ^prohibit-failure <ds>, and the loss of a two-player game with ^lose <ds> (L14-075). In look-ahead these replace halting. On the real top state only ^success (or ^required-success) and ^failure end the task (L19-001). L14-027 lists every evaluation value. The rules that recognize success, failure or a repeated state in look-ahead lie on the path to every evaluation chunk, so they test only positive structure (L3-100). A goal or dead end stated as 'every X is Y' or 'no X has Y' (all tiles in place, a cell with no candidate) is a maintained count, updated by the operator applications that change it and tested as a value (^tiles-in-place 8, ^cand-count 0), not a negated condition or negated conjunction.
+**L5-008** (Requirement, library: selection-world, formerly GOL-002) — A state signals achievement of its goal with an elaboration (&lt;s&gt; ^success &lt;ds&gt;), or ^required-success or ^partial-success, where &lt;ds&gt; is the state's ^desireds. It signals failure with ^failure, ^partial-failure or ^prohibit-failure &lt;ds&gt;, and the loss of a two-player game with ^lose &lt;ds&gt; (L14-075). In look-ahead these replace halting. On the real top state only ^success (or ^required-success) and ^failure end the task (L19-001). L14-027 lists every evaluation value. The rules that recognize success, failure or a repeated state in look-ahead lie on the path to every evaluation chunk, so they test only positive structure (L3-100). A goal or dead end stated as 'every X is Y' or 'no X has Y' (all tiles in place, a cell with no candidate) is a maintained count, updated by the operator applications that change it and tested as a value (^tiles-in-place 8, ^cand-count 0), not a negated condition or negated conjunction.
 
 *Rationale:* The library turns these state attributes into evaluations and preferences. gen3 experiment, 22-23 Nov 2026: three writers broke this (kenken failure as ^value 0 -^cand; eight-puzzle 'tray solved' as a negated conjunction; Tower of Hanoi repeated state as a negated conjunction); under chunk only each learned an over-general chunk and reached the decision cap (kenken: the failure chunk tested only 'some cell has value 0' and rejected every assign).
 
@@ -3349,7 +3349,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 *See:* related L3-100; L3-062; L14-068; L9-028
 
-*Source:* Default selection: selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal; Tutorial Part 5, 1.4.4 Evaluating the result; Tutorial Part 5, 2.1.3 Modify goal detection; Tutorial Part 5, 2.1.4 Modify failure detection
+*Source:* Default selection: selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal; Tutorial Part 5, 1.4.4 Evaluating the result; Tutorial Part 5, 2.1.3 Modify goal detection; Tutorial Part 5, 2.1.4 Modify failure detection
 
 ### Rule: state elaboration
 
@@ -3367,7 +3367,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 *See:* related L9-007
 
-*Source:* Default selection: evaluate-operator*elaborate*state*tried-tied-operator; Water Jug originals; Tutorial Part 5, 1.4.4 Evaluating the result; Tutorial Part 5, 2.3 Numeric Evaluations
+*Source:* Default selection: evaluate-operator\*elaborate\*state\*tried-tied-operator; Water Jug originals; Tutorial Part 5, 1.4.4 Evaluating the result; Tutorial Part 5, 2.3 Numeric Evaluations
 
 ### Rule: operator proposal
 
@@ -3385,7 +3385,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 *Source:* Tutorial Part 5, 1. The Water Jug Problem; Tutorial Part 5, 2.1 Conversion to Planning and Learning
 
-**L5-015** (Library definition, library: selection-world, formerly PRO-006) — In a selection state, evaluate-operator is proposed for each tied ^item that has no evaluation with ^value true, with ^super-operator <item>. It stays selected until its evaluation has a value.
+**L5-015** (Library definition, library: selection-world, formerly PRO-006) — In a selection state, evaluate-operator is proposed for each tied ^item that has no evaluation with ^value true, with ^super-operator &lt;item&gt;. It stays selected until its evaluation has a value.
 
 *Rationale:* Exactly one evaluation is made per tied operator, and its order rarely matters.
 
@@ -3399,7 +3399,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 *See:* related L14-020
 
-*Source:* Tutorial Part 5, 1.3 Selection Operator Proposal; selection-world/Impasse__Operator_Tie/evaluate-operator.soar (selection*propose*evaluate-operator)
+*Source:* Tutorial Part 5, 1.3 Selection Operator Proposal; selection-world/Impasse__Operator_Tie/evaluate-operator.soar (selection\*propose\*evaluate-operator)
 
 ### Rule: operator evaluation/selection
 
@@ -3437,7 +3437,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 *If violated:* Double handling
 
-*Source:* Default selection: selection-world*apply*evaluate-operator*evaluation*failure*no-operators, *constraint-failure
+*Source:* Default selection: selection-world\*apply\*evaluate-operator\*evaluation\*failure\*no-operators, \*constraint-failure
 
 ### Substate representation
 
@@ -3451,11 +3451,11 @@ Conventions of the classic selection space that selection-world keeps.
 (state <s> ^name selection ^item <i>)
 ```
 
-*Source:* Default selection: selection-world*elaborate*selection*name*selection; Tutorial Part 5, 1.2 Selection Initial State Creation
+*Source:* Default selection: selection-world\*elaborate\*selection\*name\*selection; Tutorial Part 5, 1.2 Selection Initial State Creation
 
 ### Learning: chunking
 
-**L5-021** (Choice, library: selection-world, formerly SET-016) — Learning from look-ahead is the default: the library sets chunk only (soar-base/_settings.soar, library v2.46), so selection and evaluation results are chunked (force-learn, L14-046) and other substates (operator no-change subgoals, means-ends subgoaling) are not. A task turns learning off only for a stated reason, with chunk never in its own files and a comment giving the reason; a task that should also learn in other substates sets chunk always, or chunk all-except with dont-learn on the states that must not learn. add-osk stays on (L5-022). Rules on the path to look-ahead chunks follow the chunk-safety rows (L3-062, L3-075, L3-100, L5-008, L14-068); the library keeps depth-exceeded results out of chunks (L16-043). An agent generated from English gets the setting from its English statement: a line 'Learning: do not learn from look-ahead. <reason>' (before any Search control section) is turned into chunk never and the reason by the generators (Rosie: tools/learning.py; WorldSpec: Task.learning, both paths A and B; English world agents: gen.py), so the setting reaches the Soar agent through the same path as the task.
+**L5-021** (Choice, library: selection-world, formerly SET-016) — Learning from look-ahead is the default: the library sets chunk only (soar-base/_settings.soar, library v2.46), so selection and evaluation results are chunked (force-learn, L14-046) and other substates (operator no-change subgoals, means-ends subgoaling) are not. A task turns learning off only for a stated reason, with chunk never in its own files and a comment giving the reason; a task that should also learn in other substates sets chunk always, or chunk all-except with dont-learn on the states that must not learn. add-osk stays on (L5-022). Rules on the path to look-ahead chunks follow the chunk-safety rows (L3-062, L3-075, L3-100, L5-008, L14-068); the library keeps depth-exceeded results out of chunks (L16-043). An agent generated from English gets the setting from its English statement: a line 'Learning: do not learn from look-ahead. &lt;reason&gt;' (before any Search control section) is turned into chunk never and the reason by the generators (Rosie: tools/learning.py; WorldSpec: Task.learning, both paths A and B; English world agents: gen.py), so the setting reaches the Soar agent through the same path as the task.
 
 *Rationale:* Learning what look-ahead found avoids repeating the search, within the episode and in later ones. gen3 agents written without chunking, after the chunk-safety fixes, chunk only vs none (decisions in episode 1, seeds 1-3; 22-23 Nov 2026): missionaries-cannibals 418-443 vs 4,999-6,476; eight-puzzle 603-727 vs 911-1,213; Tower of Hanoi 213-224 vs 333-374; blocks-world 29-120 vs 76-283; water-jug 183-338 vs 420-528; episode 2 7-130. chunk only gave the same results as chunk always for these agents (their only substates are selection and evaluation) and keeps learning out of task substates where results may rest on local reasoning. Before the chunk-safety fixes, chunking broke five of nine of these agents, so the default depends on those rows. (JL, 23 Nov 2026: the default lives in the library.)
 
@@ -3542,7 +3542,7 @@ Library conventions for naming, files, flags and constants.
 
 **L6-004** (Requirement, library: all libraries, formerly W-NAM-004) — An operator attribute must not have the name of a state attribute the library uses (^world, ^io, ^flags, ^real, ^problem-space, ^top-state, ^scene, ^type, ^success, ^failure, ^path-cost and the like): every operator attribute is copied onto the operator's no-change substate (L15-009).
 
-*Rationale:* elaborate*substate*super-operator*attributes copies all operator attributes blindly.
+*Rationale:* elaborate\*substate\*super-operator\*attributes copies all operator attributes blindly.
 
 *If violated:* substate gets spurious multi-valued state attributes and library rules mis-match
 
@@ -3556,7 +3556,7 @@ Library conventions for naming, files, flags and constants.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* agent-world/generic-operator/elaborations.soar:agent-world*elaborate*substate*super-operator*attributes
+*Source:* agent-world/generic-operator/elaborations.soar:agent-world\*elaborate\*substate\*super-operator\*attributes
 
 **L6-005** (Reserved, library: all libraries, formerly W-NAM-005) — Task rules must not use the operator names reserved by the libraries: wait, smem-query, smem-retrieve, smem-store (soar-base); skip-wait, dispatch-agent-event-idle, stuck-wait, declare-stuck, fail-task, goal-completed, clean-up-topstate, initialize-agent-world, next-desireds, finish-future-event, fail-subgoal, implementation-completed (agent-world); evaluate-operator, cutoff-search, exceed-depth, achieved-max-depth, decrement-remaining-operators, increment-current-evaluation-depth, init-current-evaluation-depth, init-remaining-operators, remove-evaluation, all-evaluations-failed, initialize-failure-evaluation (selection-world); find-object, find-object-direct, failed-grounding, assume-successful-grounding (object-world). worldcheck checks the list (agentgen/World/Check.lean, reservedOps).
 
@@ -3576,7 +3576,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* all files of this assignment
 
-**L6-006** (Library definition, library: all libraries, formerly W-NAM-006) — A library rule is named <library>*<function>*<state-or-operator>[*detail], with the library name (soar-base, selection-world, agent-world, object-world) as prefix and function one of propose, apply, compare, elaborate.
+**L6-006** (Library definition, library: all libraries, formerly W-NAM-006) — A library rule is named &lt;library&gt;\*&lt;function&gt;\*&lt;state-or-operator&gt;[\*detail], with the library name (soar-base, selection-world, agent-world, object-world) as prefix and function one of propose, apply, compare, elaborate.
 
 *Source:* all files of this assignment
 
@@ -3594,7 +3594,7 @@ Library conventions for naming, files, flags and constants.
 
 *Task supplies:* yes
 
-*Library rules:* thor-soar/elaborations/problem-space.soar (thor-soar*elaborate*problem-space*thor-world, *operator-subgoal, *operator-implementation)
+*Library rules:* thor-soar/elaborations/problem-space.soar (thor-soar\*elaborate\*problem-space\*thor-world, \*operator-subgoal, \*operator-implementation)
 
 *English form:*
 
@@ -3634,17 +3634,17 @@ Library conventions for naming, files, flags and constants.
 
 *If violated:* The rule works in the real state and silently fails to match, or matches differently, in look-ahead.
 
-*Example:* -(<s> ^external-top-state.grounding-task-placeholder-class <class>)
+*Example:* -(&lt;s&gt; ^external-top-state.grounding-task-placeholder-class &lt;class&gt;)
 
 *See:* related L7-009; L6-013; L6-015
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
-**L6-015** (Requirement, library: all libraries, status: Accepted) — A rule that must fire only in the real top state tests ^superstate nil. A rule that must fire on the top of the current context, real or look-ahead, tests ^top-state <s>: the real top state and every evaluate-operator state are their own ^top-state (L7-009), and no other state is. Use ^top-state <s> when the rule must act on the real world and on each look-ahead world alike (pending future events are cleared, and moved to now when their effect already holds, in both); use ^superstate nil when it must not fire in look-ahead.
+**L6-015** (Requirement, library: all libraries, status: Accepted) — A rule that must fire only in the real top state tests ^superstate nil. A rule that must fire on the top of the current context, real or look-ahead, tests ^top-state &lt;s&gt;: the real top state and every evaluate-operator state are their own ^top-state (L7-009), and no other state is. Use ^top-state &lt;s&gt; when the rule must act on the real world and on each look-ahead world alike (pending future events are cleared, and moved to now when their effect already holds, in both); use ^superstate nil when it must not fire in look-ahead.
 
 *Rationale:* Says what is meant: the two tests differ only in look-ahead.
 
-*If violated:* With ^top-state <s> where only the real top state is meant, the rule also fires in look-ahead states that have the structures it tests; with ^superstate nil where both are meant, look-ahead worlds keep events that never finish.
+*If violated:* With ^top-state &lt;s&gt; where only the real top state is meant, the rule also fires in look-ahead states that have the structures it tests; with ^superstate nil where both are meant, look-ahead worlds keep events that never finish.
 
 *Example:*
 
@@ -3653,25 +3653,25 @@ Library conventions for naming, files, flags and constants.
 (state <s> ^top-state <s> ^world <w>)   real top state and the top of each look-ahead
 ```
 
-*Library rules:* ^superstate nil: object-world*elaborate*world-from-scene*attended-object, *attended-relation. ^top-state <s>: agent-world*elaborate*clear*future-event, agent-world*elaborate*future-event*unexpected-completion, agent-world*compare*finish-future-event*past-completion*best
+*Library rules:* ^superstate nil: object-world\*elaborate\*world-from-scene\*attended-object, \*attended-relation. ^top-state &lt;s&gt;: agent-world\*elaborate\*clear\*future-event, agent-world\*elaborate\*future-event\*unexpected-completion, agent-world\*compare\*finish-future-event\*past-completion\*best
 
 *See:* related L6-014; L7-047
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
-**L6-016** (Requirement, library: all libraries, status: Accepted) — A layer may extend an operator of a lower layer by adding application rules for it, named with the extending layer's prefix. It does not propose the operator again or change its preferences. Exception (v2.50): selection-world proposes agent-world's fail-subgoal in look-ahead states (selection-world*propose*fail-subgoal*look-ahead), since only it knows ^random-path; agent-world's proposal covers real states only.
+**L6-016** (Requirement, library: all libraries, status: Accepted) — A layer may extend an operator of a lower layer by adding application rules for it, named with the extending layer's prefix. It does not propose the operator again or change its preferences. Exception (v2.50): selection-world proposes agent-world's fail-subgoal in look-ahead states (selection-world\*propose\*fail-subgoal\*look-ahead), since only it knows ^random-path; agent-world's proposal covers real states only.
 
 *Rationale:* Each layer adds its own part of a shared step without the lower layer knowing about it.
 
 *If violated:* Duplicate proposals or conflicting preferences for a library operator.
 
-*Library rules:* object-world*apply*initialize-agent-world* (^scene, ^attends, ^smem-storage-structure); object-world*apply*goal-completed*store-smem* (semantic-memory storage)
+*Library rules:* object-world\*apply\*initialize-agent-world\* (^scene, ^attends, ^smem-storage-structure); object-world\*apply\*goal-completed\*store-smem\* (semantic-memory storage)
 
 *See:* related L6-005; L19-009
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
-**L6-017** (Requirement, library: all libraries, status: Accepted) — Library rules print with (log <level> ...), not (write ...), so all output follows the logging level. This includes the task's end result (goal-completed) and errors that stop the run (JL, 4 Dec 2026: no exception).
+**L6-017** (Requirement, library: all libraries, status: Accepted) — Library rules print with (log &lt;level&gt; ...), not (write ...), so all output follows the logging level. This includes the task's end result (goal-completed) and errors that stop the run (JL, 4 Dec 2026: no exception).
 
 *Rationale:* One switch for library output.
 
@@ -3687,7 +3687,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
-**L6-018** (Requirement, library: all libraries, status: Accepted) — Each library is organized as a standard Visual Soar project. A folder holds the rules of one operator's substate (with the operator's file of the same name beside it) or of one impasse (named Impasse__<type>, such as Impasse__Operator_Tie or Impasse__State_No-Change); the only other folders are elaborations/ at the top (rules for any state or the top state) and docs/ (not sourced). Files whose names start with "_" sit at the top level of the project: _readme.soar, _flags.soar, _firstload.soar, and _settings.soar (soar-base's architecture settings, sourced last). Each rule is in the folder of the state it tests, so it is checked against that state's datamap. An operator's file holds its proposal, comparisons and applications; elaborations of a state are in that folder's elaborations.soar. A mechanism that spans states (cost cap, lower bounds, progress, aspiration, grounding) is a commented section in each file it touches, not a file of its own.
+**L6-018** (Requirement, library: all libraries, status: Accepted) — Each library is organized as a standard Visual Soar project. A folder holds the rules of one operator's substate (with the operator's file of the same name beside it) or of one impasse (named Impasse__&lt;type&gt;, such as Impasse__Operator_Tie or Impasse__State_No-Change); the only other folders are elaborations/ at the top (rules for any state or the top state) and docs/ (not sourced). Files whose names start with "_" sit at the top level of the project: _readme.soar, _flags.soar, _firstload.soar, and _settings.soar (soar-base's architecture settings, sourced last). Each rule is in the folder of the state it tests, so it is checked against that state's datamap. An operator's file holds its proposal, comparisons and applications; elaborations of a state are in that folder's elaborations.soar. A mechanism that spans states (cost cap, lower bounds, progress, aspiration, grounding) is a commented section in each file it touches, not a file of its own.
 
 *Rationale:* Visual Soar's datamaps are per state; a rule outside its state's folder is checked against the wrong datamap.
 
@@ -3727,25 +3727,25 @@ Library conventions for naming, files, flags and constants.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*substate*flags
+*Library rules:* agent-world\*elaborate\*substate\*flags
 
-*English form:* Settings: plan with costs <none | unit | time>; choose actions by the goals they achieve (means-ends) <yes | no>; learn by reinforcement <yes | no>; run <one task | task after task>.
+*English form:* Settings: plan with costs &lt;none | unit | time&gt;; choose actions by the goals they achieve (means-ends) &lt;yes | no&gt;; learn by reinforcement &lt;yes | no&gt;; run &lt;one task | task after task&gt;.
 
 *Domain rationale:* Experiment settings, not facts about the world; kept apart from the task description.
 
 *See:* related L10-019
 
-*Source:* agent-world/goal-completed.soar; agent-world/goal-completed/clean-up-topstate.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar; elaborations/_all.soar:agent-world*elaborate*substate*flags; Thor-Soar Agent Documentation (thor.txt) 'Flags'
+*Source:* agent-world/goal-completed.soar; agent-world/goal-completed/clean-up-topstate.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar; elaborations/_all.soar:agent-world\*elaborate\*substate\*flags; Thor-Soar Agent Documentation (thor.txt) 'Flags'
 
 **L6-008** (Library definition, library: all libraries, formerly W-FLG-002) — The library creates ^flags on the top state and fills it with each project's defaults (:default rules in the _flags.soar files). A task changes a flag only by putting it under ^flag-override on the top state; it never writes ^flags. The same ^flags identifier is shared with every substate, including evaluate-operator states, and is never changed there.
 
-*Rationale:* All ID mode switches are read as ^flags.<x> on selection and evaluate-operator states.
+*Rationale:* All ID mode switches are read as ^flags.&lt;x&gt; on selection and evaluate-operator states.
 
 *If violated:* no depth initialised and no depth elaborated: search unbounded
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*substate*flags
+*Library rules:* agent-world\*elaborate\*substate\*flags
 
 *English form:*
 
@@ -3755,7 +3755,7 @@ Library conventions for naming, files, flags and constants.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*flags ('the flags should not be changed in substates')
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*flags ('the flags should not be changed in substates')
 
 **L6-020** (Requirement, library: all libraries) — A boolean flag is tested only against one value, true (a rule that wants the flag off tests -^flag true). A misspelled value then means off, as the flag's default intends. The library warns at start-up when a flag that is meant to be boolean has a value other than true or false.
 
@@ -3797,9 +3797,9 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *If violated:* library structures never created, or both init operators tie
 
-*Library rules:* agent-world*propose*initialize-agent-world
+*Library rules:* agent-world\*propose\*initialize-agent-world
 
-*Source:* agent-world/initialize-agent-world.soar:agent-world*propose*initialize-agent-world
+*Source:* agent-world/initialize-agent-world.soar:agent-world\*propose\*initialize-agent-world
 
 **L7-002** (Library definition, library: agent-world, object-world, formerly W-WLD-002) — The application of initialize-agent-world (agent-world) creates on the top state: ^top-state and ^external-top-state (the state itself), ^real true, ^quiescence t, ^super-desireds, ^failed-operators, and ^world with ^objects, ^real true, ^self, ^anchored-world true and ^applied-count 0. object-world adds ^scene.objects, ^attends and ^smem-storage-structure.initial-in-relations by its own application rule for the same operator (L6-016).
 
@@ -3807,29 +3807,29 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *If violated:* library rules fail to match
 
-*Library rules:* agent-world*apply*init-agent-world; object-world*apply*initialize-agent-world*scene
+*Library rules:* agent-world\*apply\*init-agent-world; object-world\*apply\*initialize-agent-world\*scene
 
-*Source:* agent-world/initialize-agent-world.soar:agent-world*apply*init-agent-world
+*Source:* agent-world/initialize-agent-world.soar:agent-world\*apply\*init-agent-world
 
 **L7-003** (Library definition, library: agent-world, formerly W-WLD-003) — Every substate shares its superstate's ^world identifier (the same object, not a copy), except selection states and states under evaluate-operator. An operator no-change substate therefore acts on the same world as its superstate.
 
 *Rationale:* Operator subgoaling works on the real world; only look-ahead copies it.
 
-*Library rules:* agent-world*elaborate*substate*world
+*Library rules:* agent-world\*elaborate\*substate\*world
 
 *See:* related L15-007 (overlap)
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*world
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*world
 
 **L7-004** (Library definition, library: soar-base, selection-world, formerly W-WLD-004) — ^real true marks a state that deals with the real situation: soar-base gives it to the top state and copies it to every substate except states named selection or evaluate-operator. selection-world gives an evaluate-operator state ^real false, which its substates copy. Rules that must act only on the real situation (goal-completed, skip-wait, constraint-failure messages) test ^real true. Until v2.50 agent-world set ^real.
 
 *Rationale:* Distinguish real from hypothetical reasoning; overlaps ^external-top-state.
 
-*Library rules:* soar-base*elaborate*real
+*Library rules:* soar-base\*elaborate\*real
 
-*Source:* soar-base/simple.soar: soar-base*elaborate*top-state*real, soar-base*elaborate*real; selection-world: evaluate-operator ^real false
+*Source:* soar-base/simple.soar: soar-base\*elaborate\*top-state\*real, soar-base\*elaborate\*real; selection-world: evaluate-operator ^real false
 
-**L7-005** (Requirement, library: agent-world, formerly W-WLD-005) — A world is the value of ^world on a state. It holds only the task situation: objects (^objects.object and the type sets ^objects.<type>, L7-029), relation objects, and a few other attributes (^time, ^future-event, ^info, ^path-cost). State-control structure is not part of the world.
+**L7-005** (Requirement, library: agent-world, formerly W-WLD-005) — A world is the value of ^world on a state. It holds only the task situation: objects (^objects.object and the type sets ^objects.&lt;type&gt;, L7-029), relation objects, and a few other attributes (^time, ^future-event, ^info, ^path-cost). State-control structure is not part of the world.
 
 *Rationale:* The world is the problem-space state that look-ahead copies and evaluates.
 
@@ -3837,7 +3837,7 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *Task supplies:* yes
 
-*English form:* The situation consists of the objects <list>, the relations among them <list>, and <the time, if actions take time>.
+*English form:* The situation consists of the objects &lt;list&gt;, the relations among them &lt;list&gt;, and &lt;the time, if actions take time&gt;.
 
 *Domain rationale:* The world is described by its objects and the relations among them, nothing else.
 
@@ -3849,7 +3849,7 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *If violated:* rules ground desireds against constraint worlds or act on hypothetical worlds
 
-*Library rules:* agent-world*apply*init-agent-world; object-world*elaborate*world-context*anchored-false
+*Library rules:* agent-world\*apply\*init-agent-world; object-world\*elaborate\*world-context\*anchored-false
 
 *Source:* agent-world/initialize-agent-world.soar; elaborations/world-context.soar; Thor-Soar Agent Documentation (thor.txt) 'World'
 
@@ -3861,7 +3861,7 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *Task supplies:* yes
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-object
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-object
 
 *English form:*
 
@@ -3901,7 +3901,7 @@ The world representation every agent-world program shares: ^world, objects and r
 
 **L7-009** (Library definition, library: soar-base, agent-world, selection-world, formerly W-WLD-009) — ^top-state of the top state, and of each look-ahead (evaluate-operator) state, is the state itself. Every other substate copies ^top-state from its superstate. ^external-top-state always points to the real top state, in look-ahead states too.
 
-*Rationale:* Rules that should run only on 'the world being modelled' test ^top-state <s>.
+*Rationale:* Rules that should run only on 'the world being modelled' test ^top-state &lt;s&gt;.
 
 *Example:*
 
@@ -3909,13 +3909,13 @@ The world representation every agent-world program shares: ^world, objects and r
 (state <s> ^world <w> ^top-state <s>)
 ```
 
-*Library rules:* soar-base*elaborate*top-state*top-state; soar-base*elaborate*state*top-state; agent-world*elaborate*substate*external-top-state; selection-world*elaborate*evaluate-operator*evaluate-operator*external-top-state; selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions
+*Library rules:* soar-base\*elaborate\*top-state\*top-state; soar-base\*elaborate\*state\*top-state; agent-world\*elaborate\*substate\*external-top-state; selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*external-top-state; selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions
 
 *See:* related L15-006 (overlap)
 
 *Source:* soar-base/simple.soar; agent-world/initialize-agent-world.soar; agent-world/elaborations/_all.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
-**L7-010** (Requirement, library: agent-world, formerly W-WLD-010) — The task supplies an operator initialize-<task>, proposed (acceptable and best) on the top state once ^world exists and the state has no ^name. Its application creates the top state's ^name, the task's ^desireds, and the world's objects and relations; adding ^name retracts its proposal. The order of selection is therefore initialize-agent-world, then initialize-<task>. It carries ^task-operator false.
+**L7-010** (Requirement, library: agent-world, formerly W-WLD-010) — The task supplies an operator initialize-&lt;task&gt;, proposed (acceptable and best) on the top state once ^world exists and the state has no ^name. Its application creates the top state's ^name, the task's ^desireds, and the world's objects and relations; adding ^name retracts its proposal. The order of selection is therefore initialize-agent-world, then initialize-&lt;task&gt;. It carries ^task-operator false.
 
 *Rationale:* Sequences library initialization before task initialization so the world, scene and attends skeleton exists when the task fills it.
 
@@ -3929,15 +3929,15 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*English form:* At the start: the objects are <objects with their properties>; the relations are <relations>; the goal is <goals>.
+*English form:* At the start: the objects are &lt;objects with their properties&gt;; the relations are &lt;relations&gt;; the goal is &lt;goals&gt;.
 
 *Domain rationale:* The initial situation and the goal define the task instance.
 
 *See:* related L7-001 (sequence)
 
-*Source:* JEL, 12 Nov 2026; Thor-Soar propose*initialize-thor-soar and apply*initialize-thor-soar*thor-soar; agent-world/initialize-agent-world.soar
+*Source:* JEL, 12 Nov 2026; Thor-Soar propose\*initialize-thor-soar and apply\*initialize-thor-soar\*thor-soar; agent-world/initialize-agent-world.soar
 
-**L7-011** (Requirement, library: agent-world, formerly W-WLD-011) — A task states whether it has an external environment. A task with none (every operator applied internally, nothing written to the output-link) puts ^environment none on the top state in initialize-<task>. A task with an external environment does not create ^environment.
+**L7-011** (Requirement, library: agent-world, formerly W-WLD-011) — A task states whether it has an external environment. A task with none (every operator applied internally, nothing written to the output-link) puts ^environment none on the top state in initialize-&lt;task&gt;. A task with an external environment does not create ^environment.
 
 *Rationale:* Lets the library decide internal versus external application of task operators from one declared fact.
 
@@ -3951,7 +3951,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*English form:* The agent acts on <an external environment through actions <list> | nothing outside itself: every action is carried out in its own model>.
+*English form:* The agent acts on &lt;an external environment through actions &lt;list&gt; | nothing outside itself: every action is carried out in its own model&gt;.
 
 *Domain rationale:* Whether actions reach a real environment decides whether their results are observed or computed.
 
@@ -3963,7 +3963,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *If violated:* Rules that read the input cannot run in look-ahead or in a model of another agent; a second set of rules, or a layer that imitates the input, is needed (TankSoar look-ahead-bot built the opponent's senses in the input's form).
 
-*Example:* Input interpretation: the radar's tank at distance 3 ahead becomes an enemy tank object at its cell. Elaboration: (<s> ^enemy-ahead 3) from ^self's cell and facing and the enemy's cell.
+*Example:* Input interpretation: the radar's tank at distance 3 ahead becomes an enemy tank object at its cell. Elaboration: (&lt;s&gt; ^enemy-ahead 3) from ^self's cell and facing and the enemy's cell.
 
 *Task supplies:* yes
 
@@ -3981,7 +3981,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
 
-**L7-046** (Requirement, library: agent-world, status: Accepted) — The point of view. Every state names its point of view with ^self <object>: by default the world's ^self (L7-002), the agent's own object, copied into look-ahead and re-linked (L7-015). Egocentric elaborations (L7-045) and internal application rules (L10-007) act on the state's ^self, so one set of rules serves every point of view. A model of another agent points ^self elsewhere (L22-001).
+**L7-046** (Requirement, library: agent-world, status: Accepted) — The point of view. Every state names its point of view with ^self &lt;object&gt;: by default the world's ^self (L7-002), the agent's own object, copied into look-ahead and re-linked (L7-015). Egocentric elaborations (L7-045) and internal application rules (L10-007) act on the state's ^self, so one set of rules serves every point of view. A model of another agent points ^self elsewhere (L22-001).
 
 *Rationale:* One name for 'me' in every rule; the library's ^world.self already holds the agent's own object.
 
@@ -4033,7 +4033,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 ### Objects
 
-**L7-012** (Requirement, library: agent-world, formerly W-OBJ-001) — Every object in an anchored world has ^anchored true and ^object-handle. The library's achievement tests for an operator's object desireds (the rules that add ^achieved <d> when a world object has the desired's handle and value, L8-008, L8-022) match only such objects.
+**L7-012** (Requirement, library: agent-world, formerly W-OBJ-001) — Every object in an anchored world has ^anchored true and ^object-handle. The library's achievement tests for an operator's object desireds (the rules that add ^achieved &lt;d&gt; when a world object has the desired's handle and value, L8-008, L8-022) match only such objects.
 
 *Rationale:* Operator-desired achievement rules match only world objects with ^anchored true.
 
@@ -4041,7 +4041,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*acheived-desired*handle; ...*anchored-only
+*Library rules:* agent-world\*elaborate\*operator\*acheived-desired\*handle; ...\*anchored-only
 
 *English form:*
 
@@ -4053,7 +4053,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *See:* related L8-008; L8-021; L8-022
 
-*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world*elaborate*operator*acheived-desired*handle; achieved-desireds.soar:unachieved rules
+*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*acheived-desired\*handle; achieved-desireds.soar:unachieved rules
 
 **L7-013** (Requirement, library: agent-world, formerly W-OBJ-002) — ^object-handle is the unique constant that names an object. Desireds, attends, world-context and output commands refer to objects only by handle, never by identifier; objects, relations and desireds are matched between the real world and its copies by handle.
 
@@ -4065,7 +4065,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Library rules:* all achievement rules
 
-*English form:* Each object has a unique name (<handle>); goals and actions refer to objects by that name.
+*English form:* Each object has a unique name (&lt;handle&gt;); goals and actions refer to objects by that name.
 
 *Domain rationale:* Objects must be identified the same way in goals, actions and observations.
 
@@ -4079,15 +4079,15 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*Library rules:* thor-soar*propose*remove-destroyed-object (reads the input's ^origin-object-handle)
+*Library rules:* thor-soar\*propose\*remove-destroyed-object (reads the input's ^origin-object-handle)
 
-*English form:* <Action> turns <object> into a new object <new class> (for example slicing an apple gives slices); goals about <object> then apply to the new object.
+*English form:* &lt;Action&gt; turns &lt;object&gt; into a new object &lt;new class&gt; (for example slicing an apple gives slices); goals about &lt;object&gt; then apply to the new object.
 
 *Domain rationale:* Some actions destroy an object and create others; goals must follow the object through the change.
 
 *See:* related L20-050; L8-037
 
-*Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object", clean-object proposal; agent-world/elaborations/achieved-desireds.soar:agent-world*elaborate*state*unachieved-desired-origin
+*Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object", clean-object proposal; agent-world/elaborations/achieved-desireds.soar:agent-world\*elaborate\*state\*unachieved-desired-origin
 
 **L7-015** (Requirement, library: agent-world, formerly W-OBJ-004) — Every attribute of a world object has a constant value (a symbol or a number), never an identifier. A structured value is flattened into constant attributes or held as a separate world object referred to by handle. This does not apply to relation objects, ^holding-object, ^future-event or ^self, which the library copies and re-links by handle, or to ^fixed (L7-017), which every copy deliberately shares because nothing under it changes (L7-018).
 
@@ -4113,9 +4113,9 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *See:* related L7-017; L7-018
 
-*Source:* JEL, 12 Nov 2026 (decision on LF-21); selection-world selection-world*elaborate*evaluate-operator*default-state-copy-object-attributes; kenken direct-world NOTES
+*Source:* JEL, 12 Nov 2026 (decision on LF-21); selection-world selection-world\*elaborate\*evaluate-operator\*default-state-copy-object-attributes; kenken direct-world NOTES
 
-**L7-017** (Requirement, library: agent-world, selection-world) — A world object may have ^fixed <fx>: a structure that holds object attributes that no task operator changes (for example its row and column, or its class). Every attribute under ^fixed has a constant value. Which attributes are fixed is relative to the task's operators: an attribute that any operator of the task changes is not fixed. Derived (i-supported) attributes are never under ^fixed (L14-026).
+**L7-017** (Requirement, library: agent-world, selection-world) — A world object may have ^fixed &lt;fx&gt;: a structure that holds object attributes that no task operator changes (for example its row and column, or its class). Every attribute under ^fixed has a constant value. Which attributes are fixed is relative to the task's operators: an attribute that any operator of the task changes is not fixed. Derived (i-supported) attributes are never under ^fixed (L14-026).
 
 *Rationale:* The look-ahead copy copies the ^fixed link like any other attribute value, so every copy shares the original's ^fixed structure instead of copying each fixed attribute: one WME per object in each look-ahead state instead of one per fixed attribute.
 
@@ -4130,9 +4130,9 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*Library rules:* selection-world*elaborate*evaluate-operator*default-state-copy-object-attributes (copies the link unchanged)
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*default-state-copy-object-attributes (copies the link unchanged)
 
-*English form:* <Property> of <object> never changes in this task (for example its position on the board).
+*English form:* &lt;Property&gt; of &lt;object&gt; never changes in this task (for example its position on the board).
 
 *Domain rationale:* Properties no action changes need not be tracked as the situation changes.
 
@@ -4160,7 +4160,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-019** (Requirement, library: agent-world) — Rules reach a fixed attribute through ^fixed: (<o> ^fixed.<attr> <value>), also through paths (^argument1.fixed.<attr>). A desired, an attend, a world-context or a find-object description names an attribute flat (^class mug); a desired object never has ^fixed. The library does not match desireds under ^fixed, so an attribute that any desired tests stays flat (L7-022).
+**L7-019** (Requirement, library: agent-world) — Rules reach a fixed attribute through ^fixed: (&lt;o&gt; ^fixed.&lt;attr&gt; &lt;value&gt;), also through paths (^argument1.fixed.&lt;attr&gt;). A desired, an attend, a world-context or a find-object description names an attribute flat (^class mug); a desired object never has ^fixed. The library does not match desireds under ^fixed, so an attribute that any desired tests stays flat (L7-022).
 
 *Rationale:* A desired describes what must hold, not where the world keeps it.
 
@@ -4204,7 +4204,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*English form:* These properties never change in this task: <list>. These change with actions: <list>.
+*English form:* These properties never change in this task: &lt;list&gt;. These change with actions: &lt;list&gt;.
 
 *Domain rationale:* Separates what the agent must track from what it can take as given.
 
@@ -4212,7 +4212,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-022** (Requirement, library: agent-world) — A generator computes the fixed set from the task. It uses ^fixed only when the task has look-ahead (some task operator is neither monotonic nor given an indifferent preference for every proposal) and, for an object type, only when (1) some operator writes some attribute of the type (a type no operator writes is shared whole, L7-028), (2) at least 3 constant-valued attributes of the type are written by no operator, by no rule other than the initialize rule, and by no rule that adds objects of the type, (3) no desired tests them, (4) no rule tests an attribute of the type through an attribute that is not a constant (^<a>, ^<< a b >>, ^{ ... }), since such a test would not see an attribute moved under ^fixed, and (5) an attribute name is fixed on every type that has it or on none. Library attributes (object-handle, type, anchored, static, fixed) stay flat. An operator that writes an attribute of an object whose type the generator cannot determine makes nothing fixed, and so does a non-constant attribute test on such an object, except on a desired object or when the attribute variable comes from a desired object's attribute (the achievement rules, whose attributes stay flat by (3)). The generator puts the set under ^fixed in the initialize rule (L7-017), reads it through ^fixed.<attr> (L7-019), and no generated rule writes it (L7-018).
+**L7-022** (Requirement, library: agent-world) — A generator computes the fixed set from the task. It uses ^fixed only when the task has look-ahead (some task operator is neither monotonic nor given an indifferent preference for every proposal) and, for an object type, only when (1) some operator writes some attribute of the type (a type no operator writes is shared whole, L7-028), (2) at least 3 constant-valued attributes of the type are written by no operator, by no rule other than the initialize rule, and by no rule that adds objects of the type, (3) no desired tests them, (4) no rule tests an attribute of the type through an attribute that is not a constant (^&lt;a&gt;, ^&lt;&lt; a b &gt;&gt;, ^{ ... }), since such a test would not see an attribute moved under ^fixed, and (5) an attribute name is fixed on every type that has it or on none. Library attributes (object-handle, type, anchored, static, fixed) stay flat. An operator that writes an attribute of an object whose type the generator cannot determine makes nothing fixed, and so does a non-constant attribute test on such an object, except on a desired object or when the attribute variable comes from a desired object's attribute (the achievement rules, whose attributes stay flat by (3)). The generator puts the set under ^fixed in the initialize rule (L7-017), reads it through ^fixed.&lt;attr&gt; (L7-019), and no generated rule writes it (L7-018).
 
 *Rationale:* The operators' effects give the fixed set without labels. With few fixed attributes, or without look-ahead, the extra ^fixed join costs more than the copies it saves (KenKen families: +17% CPU with 3-4 fixed attributes and light look-ahead, 26 Nov 2026; Rosie logic puzzles with heavy look-ahead: -10 to -56%).
 
@@ -4248,13 +4248,13 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *If violated:* A task rule that tests ^copy-map, or reads world attributes generically, sees identifier-valued attributes.
 
-*Library rules:* selection-world*elaborate*evaluate-operator*copy-map, *default-state-copy-object (writes the entry; *copy-map*copied before v2.49 candidate), relation-copy *static1/*static2/*static12 variants
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*copy-map, \*default-state-copy-object (writes the entry; \*copy-map\*copied before v2.49 candidate), relation-copy \*static1/\*static2/\*static12 variants
 
 *See:* related L7-016
 
 *Source:* Soar-library v2.45 candidate, 21 Nov 2026; Soar – To-do row 5
 
-**L7-027** (Requirement, library: agent-world, status: Accepted) — Interchangeable objects are represented by counts. Objects are interchangeable when nothing in the task tells them apart: (1) same category and same attribute values (no name or other distinguishing attribute); (2) each takes part in the same kinds of relations, only as a member of an object that is not itself interchangeable (on a bank, in a cell, in a container), never in a relation with another interchangeable object (no stacking or order among them); (3) no statement of the task refers to one of them individually. The world then keeps, on each place, one ^<kind>-count per kind, and one object per kind (^type kind, the shared attributes, ^total), in place of the individuals and their membership relations. Operators take a kind as their argument and change the counts; goals, failures and situation labels test counts. A kind needs at least two members; a single object (the boat) stays an individual. The generator detects the condition from the world description and the task's statements and writes counts wherever the task family's operators can be written over them.
+**L7-027** (Requirement, library: agent-world, status: Accepted) — Interchangeable objects are represented by counts. Objects are interchangeable when nothing in the task tells them apart: (1) same category and same attribute values (no name or other distinguishing attribute); (2) each takes part in the same kinds of relations, only as a member of an object that is not itself interchangeable (on a bank, in a cell, in a container), never in a relation with another interchangeable object (no stacking or order among them); (3) no statement of the task refers to one of them individually. The world then keeps, on each place, one ^&lt;kind&gt;-count per kind, and one object per kind (^type kind, the shared attributes, ^total), in place of the individuals and their membership relations. Operators take a kind as their argument and change the counts; goals, failures and situation labels test counts. A kind needs at least two members; a single object (the boat) stays an individual. The generator detects the condition from the world description and the task's statements and writes counts wherever the task family's operators can be written over them.
 
 *Rationale:* Individuals that are always treated the same multiply the operators (one per individual or pair) and the situations (every permutation), and every learned rule tests each of them. Counts remove the symmetry: Rosie missionaries-and-cannibals has 5 crossings instead of 21, learned rules of median 37 condition tests instead of 75, and solves in 529-576 decisions (0.7 s) instead of 1,680-2,081 (10-22 s); family-crossing 85-198 decisions instead of 2,738-3,152.
 
@@ -4264,7 +4264,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 24 Nov 2026; Soar – To-do row 48. Generators: Tasks/From-English/rosie-teaching/tools/aggregate.py (detection), rosie_gen.py (RosieTask aggregate=), rosie_river.py (river crossings over counts)
 
-**L7-028** (Requirement, library: agent-world, selection-world, status: Accepted) — An object that no rule other than the initialize rule ever changes (no operator writes any of its attributes) is marked ^static true. The look-ahead copy does not copy it: the new world's object set holds the same identifier, and the copy map maps it to itself, so relation copies take it as their argument (v2.49 candidate: relation copies that took a static argument directly, with no map entry, were tried and dropped; learned rules then lost that argument's identity). A relation that no operator changes and whose arguments are all static is declared with (<problem-space> ^share-relation <name>) in place of ^copy-relation, and the new world gets the same relation identifier. The task object is never static, nor is a type whose attributes a sum or count rule maintains. Generators mark both from the operators' effects.
+**L7-028** (Requirement, library: agent-world, selection-world, status: Accepted) — An object that no rule other than the initialize rule ever changes (no operator writes any of its attributes) is marked ^static true. The look-ahead copy does not copy it: the new world's object set holds the same identifier, and the copy map maps it to itself, so relation copies take it as their argument (v2.49 candidate: relation copies that took a static argument directly, with no map entry, were tried and dropped; learned rules then lost that argument's identity). A relation that no operator changes and whose arguments are all static is declared with (&lt;problem-space&gt; ^share-relation &lt;name&gt;) in place of ^copy-relation, and the new world gets the same relation identifier. The task object is never static, nor is a type whose attributes a sum or count rule maintains. Generators mark both from the operators' effects.
 
 *Rationale:* A static object or relation is the same in every look-ahead world, so sharing it saves the copy firings and the copy map's lookups. Instant Insanity: 384 to 134 s without learning, 1,287 to 747 s with it; other WorldSpec tasks 7-32% fewer WME changes; Rosie 876 to 753 s CPU; decisions identical (26 Nov 2026).
 
@@ -4279,7 +4279,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes (generators)
 
-*Library rules:* selection-world*elaborate*evaluate-operator*default-state-share-static-object, relation-copy variants *static1, *static2, *static12 (v2.49 candidate; *copy-map*static before), *default-state-share-relation*declared; default-state-copy-object skips ^static true
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*default-state-share-static-object, relation-copy variants \*static1, \*static2, \*static12 (v2.49 candidate; \*copy-map\*static before), \*default-state-share-relation\*declared; default-state-copy-object skips ^static true
 
 *English form:*
 
@@ -4293,11 +4293,11 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 26 Nov 2026; worldgen spec_backend.static_info, static_pass.mark_static; agentgen Compile.lean Task.staticInfo, Family/Task.lean markStatic
 
-**L7-029** (Requirement, library: agent-world, selection-world) — A world's ^objects.object holds every object. A typed object is also held in the set of its type, ^objects.T, the attribute being the object's ^type: (<objs> ^object <A> <B> <T> ^block <A> <B> ^table <T>). Objects keep their ^type attribute. Programs write the type sets (an object with no type under ^object only); the library adds each typed object to ^object (selection-world*elaborate*world*objects*object). A rule finds an object of a known type through its type set, (<w> ^objects.block <b>), and does not also test (<b> ^type block). The type is known from a ^type test, from a constant handle of an initial object, from an operator argument whose proposals give it one type (also through an output command's argument handle), from a WorldSpec parameter type, or from the type a universal condition is expanded over (types per scope: a negated single condition gives no type and keeps its ^type test). An untyped object the rule also binds as a relation argument has no object-set test (L3-104). Otherwise the rule tests ^objects.object. No rule tests the object sets through a variable attribute, (<objs> ^<T> <x>): Soar cannot index such a condition, so every working-memory change activates it. The library reaches objects through ^object; a look-ahead copy joins ^object at once and the set of its type in the same elaboration as its attributes are copied, so a rule that reaches objects through a type set never sees a copy without its attributes.
+**L7-029** (Requirement, library: agent-world, selection-world) — A world's ^objects.object holds every object. A typed object is also held in the set of its type, ^objects.T, the attribute being the object's ^type: (&lt;objs&gt; ^object &lt;A&gt; &lt;B&gt; &lt;T&gt; ^block &lt;A&gt; &lt;B&gt; ^table &lt;T&gt;). Objects keep their ^type attribute. Programs write the type sets (an object with no type under ^object only); the library adds each typed object to ^object (selection-world\*elaborate\*world\*objects\*object). A rule finds an object of a known type through its type set, (&lt;w&gt; ^objects.block &lt;b&gt;), and does not also test (&lt;b&gt; ^type block). The type is known from a ^type test, from a constant handle of an initial object, from an operator argument whose proposals give it one type (also through an output command's argument handle), from a WorldSpec parameter type, or from the type a universal condition is expanded over (types per scope: a negated single condition gives no type and keeps its ^type test). An untyped object the rule also binds as a relation argument has no object-set test (L3-104). Otherwise the rule tests ^objects.object. No rule tests the object sets through a variable attribute, (&lt;objs&gt; ^&lt;T&gt; &lt;x&gt;): Soar cannot index such a condition, so every working-memory change activates it. The library reaches objects through ^object; a look-ahead copy joins ^object at once and the set of its type in the same elaboration as its attributes are copied, so a rule that reaches objects through a type set never sees a copy without its attributes.
 
 *Rationale:* A rule then matches only the objects of the type it needs, instead of every world object followed by a ^type test (kenken-6-2 prototype: CPU 43.7 to 19.4 s over seeds 1-3). Keeping ^object for every object lets the library, and every rule learned in a look-ahead, reach objects through a constant attribute: the variants that held objects only under their type needed variable-attribute copy rules and were 1.6-3.8 times slower with learning (Sujiko, 600 decisions: v2.48 19.7 s; type sets only 26-63 s; this form 16-18 s; 27 Nov 2026).
 
-*If violated:* A rule that tests (<objs> ^<T> <x>) is unindexed and slows every agent that loads it; a rule that reaches look-ahead copies through ^object without a ^type test can match a copy before its attributes are copied (v2.48 behaviour); an object written under a type other than its ^type is missed by rules that test that type
+*If violated:* A rule that tests (&lt;objs&gt; ^&lt;T&gt; &lt;x&gt;) is unindexed and slows every agent that loads it; a rule that reaches look-ahead copies through ^object without a ^type test can match a copy before its attributes are copied (v2.48 behaviour); an object written under a type other than its ^type is missed by rules that test that type
 
 *Example:*
 
@@ -4308,9 +4308,9 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes (generators)
 
-*Library rules:* selection-world*elaborate*evaluate-operator*default-state-copy-object, *share-static-object, default-state-copy-object also writes the copy-map entry (copy-map*copied folded in), static objects have no map entry (relation copies take them as themselves), copy-attributes, future-event and property-change copies; agent-world achieved-desireds and achieved-desired-operators; failure grounding (ground-wme*object): all match ^objects.<obj-type>; object-world find-object proposals and applications (find-object.soar, find-object-direct.soar)
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*default-state-copy-object, \*share-static-object, default-state-copy-object also writes the copy-map entry (copy-map\*copied folded in), static objects have no map entry (relation copies take them as themselves), copy-attributes, future-event and property-change copies; agent-world achieved-desireds and achieved-desired-operators; failure grounding (ground-wme\*object): all match ^objects.&lt;obj-type&gt;; object-world find-object proposals and applications (find-object.soar, find-object-direct.soar)
 
-*English form:* Objects are of kinds: <kind>: <objects>; ...
+*English form:* Objects are of kinds: &lt;kind&gt;: &lt;objects&gt;; ...
 
 *Domain rationale:* Kinds of objects let actions and goals speak of "any block" or "any location".
 
@@ -4332,7 +4332,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*English form:* Objects of classes <list> are treated alike as <set name> (for example surfaces: countertop, shelf, plate).
+*English form:* Objects of classes &lt;list&gt; are treated alike as &lt;set name&gt; (for example surfaces: countertop, shelf, plate).
 
 *Domain rationale:* A named set states once which classes share a role, instead of in every rule.
 
@@ -4340,7 +4340,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L7-048** (Requirement, library: agent-world, status: Accepted) — Assumptions are stated and marked. A value the agent assumes about an object it cannot fully sense is written in the English as an assumption, with the reason, and marked on the object by attribute name: (<obj> ^<attribute> <value> ^assumed <attribute>). When the attribute is sensed, the sensed value replaces the assumed one and the mark is removed. A value seen earlier but not now is remembered, not assumed, and is not marked. The mark is copied into look-ahead with the object.
+**L7-048** (Requirement, library: agent-world, status: Accepted) — Assumptions are stated and marked. A value the agent assumes about an object it cannot fully sense is written in the English as an assumption, with the reason, and marked on the object by attribute name: (&lt;obj&gt; ^&lt;attribute&gt; &lt;value&gt; ^assumed &lt;attribute&gt;). When the attribute is sensed, the sensed value replaces the assumed one and the mark is removed. A value seen earlier but not now is remembered, not assumed, and is not marked. The mark is copied into look-ahead with the object.
 
 *Rationale:* Rules and reports can tell guesses from observations; assumptions can be reviewed and replaced.
 
@@ -4354,9 +4354,9 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*Library rules:* None (Thor-Soar: thor-soar*apply*assume-successful-grounding*placeholder-properties to mark its placeholder properties; To-do row 74)
+*Library rules:* None (Thor-Soar: thor-soar\*apply\*assume-successful-grounding\*placeholder-properties to mark its placeholder properties; To-do row 74)
 
-*English form:* It assumes <attribute> of <object> is <value>, because <reason>.
+*English form:* It assumes &lt;attribute&gt; of &lt;object&gt; is &lt;value&gt;, because &lt;reason&gt;.
 
 *Domain rationale:* What the agent cannot sense it may have to assume; the task says what and why.
 
@@ -4366,7 +4366,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 ### Relations
 
-**L7-016** (Requirement, library: agent-world, formerly W-REL-001) — A relation is a relation object on the world: (<w> ^<relation> <r>) with (<r> ^argument1 <object> ^argument2 <object>), one object per fact; a one-argument relation has only ^argument1. In a look-ahead copy the relation object also has ^duplicate-of. A relation is never represented as an attribute of one object that points to the other.
+**L7-016** (Requirement, library: agent-world, formerly W-REL-001) — A relation is a relation object on the world: (&lt;w&gt; ^&lt;relation&gt; &lt;r&gt;) with (&lt;r&gt; ^argument1 &lt;object&gt; ^argument2 &lt;object&gt;), one object per fact; a one-argument relation has only ^argument1. In a look-ahead copy the relation object also has ^duplicate-of. A relation is never represented as an attribute of one object that points to the other.
 
 *Rationale:* Uniform relation representation for MEA and look-ahead copying. A relation is an explicit object that points to its arguments, so chunks and RL rules test the relation object and the objects it points to and generalize over which objects are related; a numeric code for an argument or a fixed link would make learned rules specific to values.
 
@@ -4374,7 +4374,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Task supplies:* yes
 
-*English form:* <X> is <relation> <Y> (for example the mug is in the cabinet): a relation between two objects.
+*English form:* &lt;X&gt; is &lt;relation&gt; &lt;Y&gt; (for example the mug is in the cabinet): a relation between two objects.
 
 *Domain rationale:* Relations hold between objects; stating them as such lets goals and actions name either side.
 
@@ -4402,7 +4402,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Scene", "World"; moved from the Thor-specific sheet (L20-008) on 4 Dec 2026 because the library depends on it
 
-**L7-032** (Requirement, library: object-world, status: Accepted) — Library rules name only the standard relations (in, on, above). Any other relation reaches the library through a declaration on the task's problem space: ^copy-relation (L14-007), ^desired-relation (L8-034), and ^grounding-relation <r> for the relations whose arguments object-world grounds. object-world's grounding rules (find-object, find-object-direct, failed-grounding, assume-successful-grounding) test one set, the declared ^grounding-relation values; a task that declares none gets no relation grounding.
+**L7-032** (Requirement, library: object-world, status: Accepted) — Library rules name only the standard relations (in, on, above). Any other relation reaches the library through a declaration on the task's problem space: ^copy-relation (L14-007), ^desired-relation (L8-034), and ^grounding-relation &lt;r&gt; for the relations whose arguments object-world grounds. object-world's grounding rules (find-object, find-object-direct, failed-grounding, assume-successful-grounding) test one set, the declared ^grounding-relation values; a task that declares none gets no relation grounding.
 
 *Rationale:* Keeps the library free of task vocabulary; a new relation then needs its input rules and a declaration (claude/extending-thor-soar-2026-12-03.md).
 
@@ -4418,7 +4418,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Library rules:* object-world/find-object.soar, find-object-direct.soar, find-object/assume-successful-grounding.soar, Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar (17 conditions); thor-soar/elaborations/problem-space.soar (declaration)
 
-*English form:* Objects related by <relation list> may have to be found through those relations (for example a burner through the knob that controls it).
+*English form:* Objects related by &lt;relation list&gt; may have to be found through those relations (for example a burner through the knob that controls it).
 
 *Domain rationale:* Which relations matter for finding objects is part of the task.
 
@@ -4428,7 +4428,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 ### Grids
 
-**L7-033** (Requirement, library: agent-world, status: Accepted) — Grid cells. A grid world has one object per square, (<objs> ^cell <c>) (<c> ^type cell ^x <x> ^y <y>), or ^row ^column where the task speaks of rows and columns. The task states which way y runs (TankSoar: north is y - 1) and the grid's size (^width ^height on the grid or the world). Squares outside the grid have no cell, and a cell on the edge has no link off the grid.
+**L7-033** (Requirement, library: agent-world, status: Accepted) — Grid cells. A grid world has one object per square, (&lt;objs&gt; ^cell &lt;c&gt;) (&lt;c&gt; ^type cell ^x &lt;x&gt; ^y &lt;y&gt;), or ^row ^column where the task speaks of rows and columns. The task states which way y runs (TankSoar: north is y - 1) and the grid's size (^width ^height on the grid or the world). Squares outside the grid have no cell, and a cell on the edge has no link off the grid.
 
 *Rationale:* Every grid task is matched the same way, and rules that step from cell to cell need to know the grid's orientation and edges.
 
@@ -4444,7 +4444,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Library rules:* None
 
-*English form:* The world is a grid of <width> by <height> squares; north is <toward smaller y>.
+*English form:* The world is a grid of &lt;width&gt; by &lt;height&gt; squares; north is &lt;toward smaller y&gt;.
 
 *Domain rationale:* How a grid world is represented, with and without look-ahead.
 
@@ -4480,7 +4480,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
 
-**L7-035** (Requirement, library: agent-world, selection-world, status: Accepted) — Directed adjacency as direct links. Adjacency with a direction is written as direct attributes on the cell, (<c> ^north <n> ^east <e> ^south <s> ^west <w>), with 8 neighbours also ^north-east, ^south-east, ^south-west, ^north-west. It is allowed only when every cell is static (L7-034) or perceived (L7-040): such cells are shared, never copied, so the links stay correct in every look-ahead copy. Undirected adjacency stays an adjacent relation declared ^share-relation (L7-028). A task uses one form or the other; existing tasks keep theirs.
+**L7-035** (Requirement, library: agent-world, selection-world, status: Accepted) — Directed adjacency as direct links. Adjacency with a direction is written as direct attributes on the cell, (&lt;c&gt; ^north &lt;n&gt; ^east &lt;e&gt; ^south &lt;s&gt; ^west &lt;w&gt;), with 8 neighbours also ^north-east, ^south-east, ^south-west, ^north-west. It is allowed only when every cell is static (L7-034) or perceived (L7-040): such cells are shared, never copied, so the links stay correct in every look-ahead copy. Undirected adjacency stays an adjacent relation declared ^share-relation (L7-028). A task uses one form or the other; existing tasks keep theirs.
 
 *Rationale:* A direct link is one attribute test with no relation to copy or join; it is correct in a copy only when the cell it points to is not copied.
 
@@ -4528,7 +4528,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
 
-**L7-037** (Requirement, library: agent-world, selection-world, status: Accepted) — With look-ahead, changing state is never on a grid cell. What occupies a square, or a property that changes (a tile, a piece, the agent, a mark, a visited count), belongs to the occupant: a copied relation between the occupant and the cell (^copy-relation at), or an attribute of the occupant whose value is a static cell ((<tank> ^at <c>)), which is safe because the cell is not copied. The cells, their links and the grid are shared by every copy.
+**L7-037** (Requirement, library: agent-world, selection-world, status: Accepted) — With look-ahead, changing state is never on a grid cell. What occupies a square, or a property that changes (a tile, a piece, the agent, a mark, a visited count), belongs to the occupant: a copied relation between the occupant and the cell (^copy-relation at), or an attribute of the occupant whose value is a static cell ((&lt;tank&gt; ^at &lt;c&gt;)), which is safe because the cell is not copied. The cells, their links and the grid are shared by every copy.
 
 *Rationale:* Keeps the cells static (L7-034), so one look-ahead step copies only the objects and relations that change.
 
@@ -4608,7 +4608,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JL, 8 Dec 2026 (TankSoar; SoarGroup/tank-soar docs/grid-conventions-proposal.md)
 
-**L7-040** (Requirement, library: agent-world, selection-world, status: Accepted) — A map built from perception is part of the world, marked perceived. A map that an agent builds from what it senses (TankSoar's map of terrain seen by radar) stays in the world, (<w> ^map <m>), and the map and its cells are marked ^perceived true. Such an object is changed only by perception rules in the real state, never by an operator, and a look-ahead copy treats it as a static object (L7-028): the copy holds the same identifier and the copy map maps it to itself, so its links stay correct and nothing of it is copied. A look-ahead sees the map as currently known.
+**L7-040** (Requirement, library: agent-world, selection-world, status: Accepted) — A map built from perception is part of the world, marked perceived. A map that an agent builds from what it senses (TankSoar's map of terrain seen by radar) stays in the world, (&lt;w&gt; ^map &lt;m&gt;), and the map and its cells are marked ^perceived true. Such an object is changed only by perception rules in the real state, never by an operator, and a look-ahead copy treats it as a static object (L7-028): the copy holds the same identifier and the copy map maps it to itself, so its links stay correct and nothing of it is copied. A look-ahead sees the map as currently known.
 
 *Rationale:* The map is the agent's knowledge of the world; sharing it keeps look-ahead correct and cheap.
 
@@ -4696,7 +4696,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Library rules:* None
 
-*English form:* It moves toward <the target> one square at a time.
+*English form:* It moves toward &lt;the target&gt; one square at a time.
 
 *Domain rationale:* How a grid world is represented, with and without look-ahead.
 
@@ -4734,7 +4734,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 ### Desireds
 
-**L8-001** (Requirement, library: agent-world, formerly W-DES-001) — A state's goal is ^desireds <ds>: one or more ^desired structures, all of which must be achieved (a conjunction), with ^desired-count. Two desireds can instead be alternatives, either of which suffices (a disjunction, L8-012). Success and failure are signalled on the state as ^success <ds>, ^failure <ds> and the like, where <ds> is the state's own ^desireds.
+**L8-001** (Requirement, library: agent-world, formerly W-DES-001) — A state's goal is ^desireds &lt;ds&gt;: one or more ^desired structures, all of which must be achieved (a conjunction), with ^desired-count. Two desireds can instead be alternatives, either of which suffices (a disjunction, L8-012). Success and failure are signalled on the state as ^success &lt;ds&gt;, ^failure &lt;ds&gt; and the like, where &lt;ds&gt; is the state's own ^desireds.
 
 *Rationale:* Uniform goal representation used by MEA, look-ahead and halting.
 
@@ -4744,7 +4744,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Library rules:* achieved-desireds.soar count rules
 
-*English form:* The goal is that all of the following hold: <goal 1>; <goal 2>; ...
+*English form:* The goal is that all of the following hold: &lt;goal 1&gt;; &lt;goal 2&gt;; ...
 
 *Domain rationale:* A task is finished when every one of its goals holds at once.
 
@@ -4760,7 +4760,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*English form:* The goal comes from <the instruction | the task description>.
+*English form:* The goal comes from &lt;the instruction | the task description&gt;.
 
 *Domain rationale:* Where the goal comes from is part of the task.
 
@@ -4800,7 +4800,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*desired-count0..10*achieved-k, agent-world*elaborate*operator*desired-count0..10*achieved-k (count rules); agent-world*elaborate*desired-count*too-many, agent-world*elaborate*operator*desired-count*too-many
+*Library rules:* agent-world\*elaborate\*desired-count0..10\*achieved-k, agent-world\*elaborate\*operator\*desired-count0..10\*achieved-k (count rules); agent-world\*elaborate\*desired-count\*too-many, agent-world\*elaborate\*operator\*desired-count\*too-many
 
 *English form:*
 
@@ -4820,15 +4820,15 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*acheived-desired*handle
+*Library rules:* agent-world\*elaborate\*operator\*acheived-desired\*handle
 
 *English form:* Each goal states one fact: one property of one object, or one relation between two objects.
 
 *Domain rationale:* Goals that state one fact each can be checked and achieved one at a time.
 
-*Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^desired, ^object; agent-world/elaborations/achieved-desired-operators.soar:...*acheived-desired*handle
+*Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^desired, ^object; agent-world/elaborations/achieved-desired-operators.soar:...\*acheived-desired\*handle
 
-**L8-006** (Requirement, library: agent-world, formerly W-DES-006) — An object desired, (<d> ^object <o>), is a partial description: ^object-handle and the one property to achieve (for example ^sliced true). <o> is never the identifier of a world object.
+**L8-006** (Requirement, library: agent-world, formerly W-DES-006) — An object desired, (&lt;d&gt; ^object &lt;o&gt;), is a partial description: ^object-handle and the one property to achieve (for example ^sliced true). &lt;o&gt; is never the identifier of a world object.
 
 *Rationale:* Desireds describe changes and link to world by handle.
 
@@ -4842,9 +4842,9 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*acheived-desired*handle
+*Library rules:* agent-world\*elaborate\*operator\*acheived-desired\*handle
 
-*English form:* Goal: <object> is <property value> (for example the potato is sliced).
+*English form:* Goal: &lt;object&gt; is &lt;property value&gt; (for example the potato is sliced).
 
 *Domain rationale:* A goal about an object names the object and the one property it must have.
 
@@ -4868,9 +4868,9 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *See:* related L13-006 (overlap)
 
-*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world*elaborate*operator*acheived-desired*handle*anchored-only
+*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*acheived-desired\*handle\*anchored-only
 
-**L8-009** (Requirement, library: agent-world, formerly W-DES-009) — A relation desired, (<d> ^<relation> <r>), has only ^argument1.object-handle and ^argument2.object-handle. Further constraints on the arguments go in separate object desireds with the same handle, or in ^world-context.
+**L8-009** (Requirement, library: agent-world, formerly W-DES-009) — A relation desired, (&lt;d&gt; ^&lt;relation&gt; &lt;r&gt;), has only ^argument1.object-handle and ^argument2.object-handle. Further constraints on the arguments go in separate object desireds with the same handle, or in ^world-context.
 
 *Rationale:* Relation desireds are matched by handle against world relations.
 
@@ -4878,7 +4878,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*English form:* Goal: <X> is <relation> <Y>; further conditions on X or Y are stated as separate goals.
+*English form:* Goal: &lt;X&gt; is &lt;relation&gt; &lt;Y&gt;; further conditions on X or Y are stated as separate goals.
 
 *Domain rationale:* Each goal is one fact.
 
@@ -4898,19 +4898,19 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* object-world*elaborate*world-context*world
+*Library rules:* object-world\*elaborate\*world-context\*world
 
-*English form:* Goal about any object of class <class> (for example any egg): <goal>.
+*English form:* Goal about any object of class &lt;class&gt; (for example any egg): &lt;goal&gt;.
 
 *Domain rationale:* Some goals name a kind of object rather than a particular one; the agent picks one.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^world-context
 
-**L8-011** (Library definition, library: object-world, formerly W-DES-011) — When a state's ^desireds, or its selected operator's ^desireds, has ^world-context <wc>, the library adds (<s> ^world <wc>) and marks <wc> ^anchored-world false, so that rules can match the ungrounded structure.
+**L8-011** (Library definition, library: object-world, formerly W-DES-011) — When a state's ^desireds, or its selected operator's ^desireds, has ^world-context &lt;wc&gt;, the library adds (&lt;s&gt; ^world &lt;wc&gt;) and marks &lt;wc&gt; ^anchored-world false, so that rules can match the ungrounded structure.
 
 *Rationale:* World-context is treated as a constraint world.
 
-*Library rules:* object-world*elaborate*create-world-from*desired-world-context; object-world*elaborate*world-context*world; ...*anchored-false
+*Library rules:* object-world\*elaborate\*create-world-from\*desired-world-context; object-world\*elaborate\*world-context\*world; ...\*anchored-false
 
 *Source:* object-world/elaborations/world-context.soar (all 4 rules)
 
@@ -4920,25 +4920,25 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*state*achieved-desired*disjunction; thor-soar*elaborate*operator*achieved-desired*disjunction; selection-world*elaborate*evaluate-operator*copy-desired-disjunction
+*Library rules:* agent-world\*elaborate\*state\*achieved-desired\*disjunction; thor-soar\*elaborate\*operator\*achieved-desired\*disjunction; selection-world\*elaborate\*evaluate-operator\*copy-desired-disjunction
 
-*English form:* Either <goal A> or <goal B> (one is enough).
+*English form:* Either &lt;goal A&gt; or &lt;goal B&gt; (one is enough).
 
 *Domain rationale:* Some tasks accept alternative outcomes.
 
 *See:* related L8-001; L8-019; L8-021
 
-*Source:* Thor-Soar Agent Documentation (thor.txt) "Disjunction"; agent-world/elaborations/achieved-desireds.soar:agent-world*elaborate*state*achieved-desired*disjunction
+*Source:* Thor-Soar Agent Documentation (thor.txt) "Disjunction"; agent-world/elaborations/achieved-desireds.soar:agent-world\*elaborate\*state\*achieved-desired\*disjunction
 
-**L8-013** (Requirement, library: agent-world, status: Accepted, formerly W-DES-013) — ^next-desireds <ds2> on a desireds structure names the phase to pursue once every desired of the current one is achieved. A chain of desireds linked this way is a sequence of phases (L8-026); a chain whose last phase points back to an earlier one is a loop (L8-027). The state's ^desireds is always the current phase.
+**L8-013** (Requirement, library: agent-world, status: Accepted, formerly W-DES-013) — ^next-desireds &lt;ds2&gt; on a desireds structure names the phase to pursue once every desired of the current one is achieved. A chain of desireds linked this way is a sequence of phases (L8-026); a chain whose last phase points back to an earlier one is a loop (L8-027). The state's ^desireds is always the current phase.
 
 *Rationale:* Represents step-by-step procedures.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*propose*next-desireds, agent-world*apply*next-desireds (agent-world/next-desireds.soar); agent-world*elaborate*operator*acheived-all-next-desireds (operator preconditions)
+*Library rules:* agent-world\*propose\*next-desireds, agent-world\*apply\*next-desireds (agent-world/next-desireds.soar); agent-world\*elaborate\*operator\*acheived-all-next-desireds (operator preconditions)
 
-*English form:* First achieve <phase 1 goals>; then <phase 2 goals>; ...
+*English form:* First achieve &lt;phase 1 goals&gt;; then &lt;phase 2 goals&gt;; ...
 
 *Domain rationale:* Some tasks are sequences of stages, each with its own goals.
 
@@ -4954,15 +4954,15 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *See:* related L13-022
 
-*Source:* agent-world/elaborations/achieved-desireds.soar (info, learn, executed-action rules); achieved-desired-operators.soar:...*info
+*Source:* agent-world/elaborations/achieved-desireds.soar (info, learn, executed-action rules); achieved-desired-operators.soar:...\*info
 
 **L8-015** (Library definition, library: agent-world, formerly W-DES-015) — ^super-desireds on a state accumulates every ^desired of that state's ^desireds and of all superstates' ^super-desireds; it is created in operator substates (^attribute operator, i.e. ties and no-changes) except under evaluate-operator.
 
 *Rationale:* Lets substates know all goals being pursued above.
 
-*Library rules:* agent-world*elaborate*super-desireds*substate*super-desireds*desired; agent-world*elaborate*super-desireds*substate*desired
+*Library rules:* agent-world\*elaborate\*super-desireds\*substate\*super-desireds\*desired; agent-world\*elaborate\*super-desireds\*substate\*desired
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*super-desireds; super-desireds.soar
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*super-desireds; super-desireds.soar
 
 **L8-016** (Reserved, library: agent-world, formerly W-DES-016) — A desired uses only the forms the look-ahead copy preserves: ^object, ^holding-object, a relation with ^argument1.object-handle and ^argument2.object-handle, ^selection-value, ^learn, ^executed-action, ^info and ^disjunction. Any other desired attribute is absent from look-ahead desireds.
 
@@ -4982,7 +4982,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *See:* related L15-015 (overlap)
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*copy-desired*
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*copy-desired\*
 
 **L8-026** (Requirement, library: agent-world, status: Accepted) — Phases. A task, or a composite operator's effect, made of stages is a chain of desireds linked by ^next-desireds: the first is the initial ^desireds (or ^effect-desireds), the last has no ^next-desireds. The chain's desireds are templates: each phase entered becomes a fresh copy, and the templates are never current and must not be changed while in use. The goal is achieved when the last phase is achieved.
 
@@ -4994,7 +4994,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Library rules:* agent-world/next-desireds.soar
 
-*English form:* In stages: first <stage 1>; then <stage 2>; ...; finally <stage n>.
+*English form:* In stages: first &lt;stage 1&gt;; then &lt;stage 2&gt;; ...; finally &lt;stage n&gt;.
 
 *Domain rationale:* Some goals or actions are sequences of stages.
 
@@ -5010,9 +5010,9 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*apply*next-desireds*repeat-count; selection-world*elaborate*evaluate-operator*look-ahead-operator*copy*next-desireds*loop-start
+*Library rules:* agent-world\*apply\*next-desireds\*repeat-count; selection-world\*elaborate\*evaluate-operator\*look-ahead-operator\*copy\*next-desireds\*loop-start
 
-*English form:* Repeat <stages> (again and again).
+*English form:* Repeat &lt;stages&gt; (again and again).
 
 *Domain rationale:* Some tasks repeat a sequence.
 
@@ -5020,7 +5020,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* JL, 24 Nov 2026
 
-**L8-028** (Requirement, library: agent-world, status: Accepted) — Termination. The state that holds a loop may have ^termination-desireds <t>, a desireds structure. On the top state the task's initialization creates it; in an operator-implementation substate the library makes a local copy of the super-operator's ^termination-desireds. The library counts it like ^desireds, and the task's achievement rules match ^<< desireds termination-desireds >>. When <t> is achieved, the state's goal is achieved whatever phase is current: the task completes on the top state; the operator's implementation is done in a substate.
+**L8-028** (Requirement, library: agent-world, status: Accepted) — Termination. The state that holds a loop may have ^termination-desireds &lt;t&gt;, a desireds structure. On the top state the task's initialization creates it; in an operator-implementation substate the library makes a local copy of the super-operator's ^termination-desireds. The library counts it like ^desireds, and the task's achievement rules match ^&lt;&lt; desireds termination-desireds &gt;&gt;. When &lt;t&gt; is achieved, the state's goal is achieved whatever phase is current: the task completes on the top state; the operator's implementation is done in a substate.
 
 *Rationale:* An end condition that does not depend on the phase; on the state that holds the loop, not on each phase.
 
@@ -5028,9 +5028,9 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* achieved-desireds.soar (count rules); agent-world*propose*goal-completed*termination; agent-world*propose*implementation-completed*termination; generic-operator *termination-desireds
+*Library rules:* achieved-desireds.soar (count rules); agent-world\*propose\*goal-completed\*termination; agent-world\*propose\*implementation-completed\*termination; generic-operator \*termination-desireds
 
-*English form:* Until <condition>.
+*English form:* Until &lt;condition&gt;.
 
 *Domain rationale:* A repetition ends when a condition holds.
 
@@ -5044,9 +5044,9 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*apply*next-desireds*repeat-count; *substate*progress*...; agent-world*propose*goal-completed*repeat-count; agent-world*propose*implementation-completed*repeat-count
+*Library rules:* agent-world\*apply\*next-desireds\*repeat-count; \*substate\*progress\*...; agent-world\*propose\*goal-completed\*repeat-count; agent-world\*propose\*implementation-completed\*repeat-count
 
-*English form:* <N> times.
+*English form:* &lt;N&gt; times.
 
 *Domain rationale:* A repetition may run a fixed number of times.
 
@@ -5054,7 +5054,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* JL, 24 Nov 2026
 
-**L8-030** (Guidance, library: agent-world, status: Accepted) — From English. When a task or an operator's effect is described in stages (first ..., then ..., after that ..., finally ...), each stage is a phase, chained in order (L8-026). When it repeats (repeat, again, keep ..., each time), the repeated stages are a loop (L8-027). 'Until <condition>' gives the termination desireds (L8-028); 'N times' gives ^repeat-count N (L8-029). With neither, the loop is endless, and the description should say so.
+**L8-030** (Guidance, library: agent-world, status: Accepted) — From English. When a task or an operator's effect is described in stages (first ..., then ..., after that ..., finally ...), each stage is a phase, chained in order (L8-026). When it repeats (repeat, again, keep ..., each time), the repeated stages are a loop (L8-027). 'Until &lt;condition&gt;' gives the termination desireds (L8-028); 'N times' gives ^repeat-count N (L8-029). With neither, the loop is endless, and the description should say so.
 
 *Rationale:* The generators map sequential and repeating English onto one representation.
 
@@ -5074,13 +5074,13 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *If violated:* single-task run ended with interrupt: RL agents never learn the terminal reward (mac-rl world version: no learned value below -0.003 in 3,000 episodes); ongoing agent without the flag: it halts after its first task
 
-*Example:* single-task: no flag needed; ongoing: (<s> ^flags <f>) (<f> ^run-mode ongoing) on the top state, written by the task's initialization or copied from the input link
+*Example:* single-task: no flag needed; ongoing: (&lt;s&gt; ^flags &lt;f&gt;) (&lt;f&gt; ^run-mode ongoing) on the top state, written by the task's initialization or copied from the input link
 
 *Task supplies:* yes (ongoing agents only)
 
-*Library rules:* agent-world*propose*goal-completed*failure; agent-world*compare*goal-completed*task-operator; agent-world*apply*goal-completed*write*success, *termination, *repeat-count, *failure; agent-world*apply*goal-completed*clean-up-topstate*halt*single-task, *halt*desireds-elaboration (v2.49; before: five halt rules in selection-world/elaborations/top-state.soar, removed)
+*Library rules:* agent-world\*propose\*goal-completed\*failure; agent-world\*compare\*goal-completed\*task-operator; agent-world\*apply\*goal-completed\*write\*success, \*termination, \*repeat-count, \*failure; agent-world\*apply\*goal-completed\*clean-up-topstate\*halt\*single-task, \*halt\*desireds-elaboration (v2.49; before: five halt rules in selection-world/elaborations/top-state.soar, removed)
 
-*English form:* The agent <does one task and stops | takes task after task>.
+*English form:* The agent &lt;does one task and stops | takes task after task&gt;.
 
 *Domain rationale:* Whether a run ends with the task is a setting of the agent.
 
@@ -5088,7 +5088,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* JL, 29 Nov 2026
 
-**L8-032** (Guidance, library: agent-world, status: Accepted) — Goals over every object of a kind. A goal stated over all the objects of a kind ('all the red blocks are on a red location', 'all blocks are placed', 'all the blocks are on a destination bank') is given as one desired per object, (<d> ^object <o>) (<o> ^object-handle <h> ^<part> true), with task elaborations that set ^<part> true on each object that meets its part of the goal: one elaboration per object, testing the object's handle as a constant. ^<part> is a derived attribute, never copied into a look-ahead world, and objects of that kind are not static (L7-028). With more than one desired, ^desired is declared above the other matching hints (L11-009). A goal over more than 10 objects (L8-004), or over interchangeable objects kept as counts (L7-027), keeps a single desired (^goal-met true on the task object).
+**L8-032** (Guidance, library: agent-world, status: Accepted) — Goals over every object of a kind. A goal stated over all the objects of a kind ('all the red blocks are on a red location', 'all blocks are placed', 'all the blocks are on a destination bank') is given as one desired per object, (&lt;d&gt; ^object &lt;o&gt;) (&lt;o&gt; ^object-handle &lt;h&gt; ^&lt;part&gt; true), with task elaborations that set ^&lt;part&gt; true on each object that meets its part of the goal: one elaboration per object, testing the object's handle as a constant. ^&lt;part&gt; is a derived attribute, never copied into a look-ahead world, and objects of that kind are not static (L7-028). With more than one desired, ^desired is declared above the other matching hints (L11-009). A goal over more than 10 objects (L8-004), or over interchangeable objects kept as counts (L7-027), keeps a single desired (^goal-met true on the task object).
 
 *Rationale:*
 
@@ -5109,7 +5109,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Library rules:* None (object-property desireds, L8-022)
 
-*English form:* Goal: every <kind> <condition> (for example every red block is on a red location).
+*English form:* Goal: every &lt;kind&gt; &lt;condition&gt; (for example every red block is on a red location).
 
 *Domain rationale:* A goal over all objects of a kind is checked object by object.
 
@@ -5117,7 +5117,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* JL, 29 Nov 2026
 
-**L8-033** (Requirement, library: agent-world, status: Accepted, formerly L20-009) — A holding desired is (<d> ^holding-object.object-handle <h>), or <h> none for an empty hand.
+**L8-033** (Requirement, library: agent-world, status: Accepted, formerly L20-009) — A holding desired is (&lt;d&gt; ^holding-object.object-handle &lt;h&gt;), or &lt;h&gt; none for an empty hand.
 
 *Rationale:* Gripper goals; the form the library grounds, copies and marks (L7-030).
 
@@ -5131,7 +5131,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Task supplies:* yes
 
-*English form:* Goal: the agent holds <object> / the agent's hand is empty.
+*English form:* Goal: the agent holds &lt;object&gt; / the agent's hand is empty.
 
 *Domain rationale:* Holding is a goal like any other fact.
 
@@ -5147,7 +5147,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Task supplies:* yes
 
-*Library rules:* object-world*apply*failed-grounding*world*same-handle, *same-handle*relation; agent-world*elaborate*desired-handle*propagate; thor-soar*apply*remove-destroyed-object*reground*desired-object, *desired-relation
+*Library rules:* object-world\*apply\*failed-grounding\*world\*same-handle, \*same-handle\*relation; agent-world\*elaborate\*desired-handle\*propagate; thor-soar\*apply\*remove-destroyed-object\*reground\*desired-object, \*desired-relation
 
 *English form:*
 
@@ -5161,7 +5161,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L8-038** (Choice, library: agent-world, status: Accepted) — Standing desireds. A desireds structure marked ^standing true holds conditions to keep for the whole run, not a goal to reach: achieving all of them does not end the task, and losing one makes it unachieved again (achievement is elaborated, L8-004). agent-world*propose*goal-completed is not proposed for standing desireds; termination desireds (L8-028), a repeat count of 0 (L8-029) and ^failure (L19-001) still end the task. Standing is marked on the whole structure, not on single desireds; the agent is ongoing (L8-031).
+**L8-038** (Choice, library: agent-world, status: Accepted) — Standing desireds. A desireds structure marked ^standing true holds conditions to keep for the whole run, not a goal to reach: achieving all of them does not end the task, and losing one makes it unachieved again (achievement is elaborated, L8-004). agent-world\*propose\*goal-completed is not proposed for standing desireds; termination desireds (L8-028), a repeat count of 0 (L8-029) and ^failure (L19-001) still end the task. Standing is marked on the whole structure, not on single desireds; the agent is ongoing (L8-031).
 
 *Rationale:* An agent in a world with no end state (a TankSoar tank, which plays until the game ends) keeps conditions true, such as health and energy above thresholds; with ordinary desireds it would end its task, and with desireds from elaboration halt (L19-004), the first time all were achieved.
 
@@ -5175,9 +5175,9 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*propose*goal-completed
+*Library rules:* agent-world\*propose\*goal-completed
 
-*English form:* The agent keeps <conditions> true for as long as it runs.
+*English form:* The agent keeps &lt;conditions&gt; true for as long as it runs.
 
 *Domain rationale:* Whether reaching a condition ends a task or only satisfies it for now is part of the task.
 
@@ -5187,7 +5187,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 ### Desireds bookkeeping
 
-**L8-018** (Requirement, library: agent-world, formerly W-DBK-002) — The library marks a state's object-property, relation and holding desireds achieved and unachieved only for what the task declares on its problem space (L8-034, L8-035). For any other kind of desired, the task supplies i-supported elaborations that add (<desireds> ^achieved <d>) and (<desireds> ^unachieved <d>); the library computes the counts and ^success from them (L8-023, L8-025).
+**L8-018** (Requirement, library: agent-world, formerly W-DBK-002) — The library marks a state's object-property, relation and holding desireds achieved and unachieved only for what the task declares on its problem space (L8-034, L8-035). For any other kind of desired, the task supplies i-supported elaborations that add (&lt;desireds&gt; ^achieved &lt;d&gt;) and (&lt;desireds&gt; ^unachieved &lt;d&gt;); the library computes the counts and ^success from them (L8-023, L8-025).
 
 *Rationale:* Library only handles operator object-property desireds, disjunction, origin handles, info/learn/action desireds.
 
@@ -5197,7 +5197,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Library rules:* agent-world/elaborations/achieved-desireds.soar (declared forms, v2.50); task rules for other kinds
 
-*English form:* <Goal kind> holds when <condition on the situation>.
+*English form:* &lt;Goal kind&gt; holds when &lt;condition on the situation&gt;.
 
 *Domain rationale:* For goal kinds other than a property or relation of objects, the task says when they hold.
 
@@ -5205,7 +5205,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* agent-world/elaborations/achieved-desireds.soar (no general rule); Thor-Soar Agent Documentation (thor.txt) 'Other Innate Task Knowledge'
 
-**L8-019** (Requirement, library: agent-world, formerly W-DBK-003) — ^achieved <d> and ^unachieved <d> on a desireds structure are i-supported, and every desired is in exactly one of the two at any time.
+**L8-019** (Requirement, library: agent-world, formerly W-DBK-003) — ^achieved &lt;d&gt; and ^unachieved &lt;d&gt; on a desireds structure are i-supported, and every desired is in exactly one of the two at any time.
 
 *Rationale:* Counts and MEA proposals depend on them.
 
@@ -5227,7 +5227,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^achieved
 
-**L8-020** (Requirement, library: agent-world, formerly W-DBK-004) — ^unachieved is a positive WME, so that proposals and chunks test ^unachieved <d> and not a negation.
+**L8-020** (Requirement, library: agent-world, formerly W-DBK-004) — ^unachieved is a positive WME, so that proposals and chunks test ^unachieved &lt;d&gt; and not a negation.
 
 *Rationale:* Avoid negated conditions in chunks.
 
@@ -5247,11 +5247,11 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^unachieved
 
-**L8-021** (Library definition, library: agent-world, formerly W-DBK-005) — For an operator's desireds, the library's achieved rules also create an i-supported reject of ^unachieved <d>, which suppresses a task-created ^unachieved while the achieved condition holds.
+**L8-021** (Library definition, library: agent-world, formerly W-DBK-005) — For an operator's desireds, the library's achieved rules also create an i-supported reject of ^unachieved &lt;d&gt;, which suppresses a task-created ^unachieved while the achieved condition holds.
 
 *Rationale:* Prevents simultaneous achieved/unachieved on operator preconditions.
 
-*Library rules:* agent-world*elaborate*operator*acheived-desired*handle, *handle*anchored-only, *info
+*Library rules:* agent-world\*elaborate\*operator\*acheived-desired\*handle, \*handle\*anchored-only, \*info
 
 *See:* related L1-012 (overlap); L8-019 (overlap)
 
@@ -5265,9 +5265,9 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*acheived-desired*handle
+*Library rules:* agent-world\*elaborate\*operator\*acheived-desired\*handle
 
-*English form:* An action's precondition "<object> is <value>" holds when that object has that value now.
+*English form:* An action's precondition "&lt;object&gt; is &lt;value&gt;" holds when that object has that value now.
 
 *Domain rationale:* Preconditions are checked against the current situation.
 
@@ -5289,17 +5289,17 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Library rules:* same
 
-*Source:* agent-world/elaborations/achieved-desireds.soar:agent-world*elaborate*unachieved-desireds-true
+*Source:* agent-world/elaborations/achieved-desireds.soar:agent-world\*elaborate\*unachieved-desireds-true
 
-**L8-025** (Library definition, library: agent-world, formerly W-DBK-009) — When every desired of a state's ^desireds is achieved, the library adds (<s> ^success <desireds>) to that state. This holds for the top state, operator substates and look-ahead states.
+**L8-025** (Library definition, library: agent-world, formerly W-DBK-009) — When every desired of a state's ^desireds is achieved, the library adds (&lt;s&gt; ^success &lt;desireds&gt;) to that state. This holds for the top state, operator substates and look-ahead states.
 
 *Rationale:* Uniform success signal: halts at top, ends look-ahead, signals preconditions in operator substates.
 
 *Library rules:* count rules
 
-*Source:* agent-world/elaborations/achieved-desireds.soar:...*desired-count<N>*achieved-<N>; Thor-Soar Agent Documentation (thor.txt) 'Desireds'
+*Source:* agent-world/elaborations/achieved-desireds.soar:...\*desired-count&lt;N&gt;\*achieved-&lt;N&gt;; Thor-Soar Agent Documentation (thor.txt) 'Desireds'
 
-**L8-034** (Requirement, library: agent-world, status: Accepted) — A task that wants the library to mark its state desireds achieved and unachieved declares on its problem space (L6-012): ^desired-property-achieved <p> and ^desired-property-unachieved <p> for each object property, ^desired-relation <r> for each two-argument relation, and ^desired-holding-object true. A property is in only one list when the task supplies its own rule for the other direction. Without a declaration the library marks nothing (L8-018). The declarations go on each space whose states have desireds the library should mark, operator-implementation substate spaces included (L7-008, L9-022).
+**L8-034** (Requirement, library: agent-world, status: Accepted) — A task that wants the library to mark its state desireds achieved and unachieved declares on its problem space (L6-012): ^desired-property-achieved &lt;p&gt; and ^desired-property-unachieved &lt;p&gt; for each object property, ^desired-relation &lt;r&gt; for each two-argument relation, and ^desired-holding-object true. A property is in only one list when the task supplies its own rule for the other direction. Without a declaration the library marks nothing (L8-018). The declarations go on each space whose states have desireds the library should mark, operator-implementation substate spaces included (L7-008, L9-022).
 
 *Rationale:* The marking rules are general; which properties and relations a task's goals use is task knowledge. The two lists let a task keep its own rule for one direction.
 
@@ -5313,9 +5313,9 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Task supplies:* yes
 
-*Library rules:* thor-soar*elaborate*problem-space*thor-world, *operator-subgoal, *name (the declarations)
+*Library rules:* thor-soar\*elaborate\*problem-space\*thor-world, \*operator-subgoal, \*name (the declarations)
 
-*English form:* Goals of these kinds are checked by comparing with the situation: properties <list>; relations <list>; holding an object.
+*English form:* Goals of these kinds are checked by comparing with the situation: properties &lt;list&gt;; relations &lt;list&gt;; holding an object.
 
 *Domain rationale:* Tells which goal kinds can be checked directly from the objects and relations.
 
@@ -5327,7 +5327,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Rationale:* The same tests every task wrote, once.
 
-*Library rules:* agent-world*elaborate*state*achieved-desired*object*property, *unachieved-desired*object*property, *achieved-desired*holding-object, *unachieved-desired*holding-object, *achieved-desired*relation, *unachieved-desired*relation (agent-world/elaborations/achieved-desireds.soar)
+*Library rules:* agent-world\*elaborate\*state\*achieved-desired\*object\*property, \*unachieved-desired\*object\*property, \*achieved-desired\*holding-object, \*unachieved-desired\*holding-object, \*achieved-desired\*relation, \*unachieved-desired\*relation (agent-world/elaborations/achieved-desireds.soar)
 
 *See:* related L8-034; L8-019; L8-022; L7-012; L7-016
 
@@ -5337,7 +5337,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Rationale:* A handle grounded in one phase names the same object in later phases.
 
-*Library rules:* agent-world/elaborations/desireds-list.soar (agent-world*elaborate*desireds-list*current, *next, *desired-handle*record*object, *record*relation, *propagate)
+*Library rules:* agent-world/elaborations/desireds-list.soar (agent-world\*elaborate\*desireds-list\*current, \*next, \*desired-handle\*record\*object, \*record\*relation, \*propagate)
 
 *See:* related L8-037; L13-005
 
@@ -5357,15 +5357,15 @@ Task, composite and non-task operators.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*compare*task-operator-non-task-operator
+*Library rules:* agent-world\*compare\*task-operator-non-task-operator
 
-*English form:* Actions: <list> (each changes the situation). Internal steps (initialization, bookkeeping) are not actions.
+*English form:* Actions: &lt;list&gt; (each changes the situation). Internal steps (initialization, bookkeeping) are not actions.
 
 *Domain rationale:* Only actions that change the situation are compared when the agent plans.
 
 *See:* related L9-023 (overlap); L15-027
 
-*Source:* agent-world/elaborations/search-control.soar:agent-world*compare*task-operator-non-task-operator; initialize-agent-world.soar
+*Source:* agent-world/elaborations/search-control.soar:agent-world\*compare\*task-operator-non-task-operator; initialize-agent-world.soar
 
 **L9-002** (Library definition, library: agent-world, formerly W-TOP-002) — When every desired of an operator's ^desireds is achieved and the structure has ^next-desireds, the library replaces the operator's ^desireds with the next set.
 
@@ -5375,7 +5375,7 @@ Task, composite and non-task operators.
 
 *See:* related L9-024 (overlap)
 
-*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world*elaborate*operator*acheived-all-next-desireds, *pre-conditions-satisfied
+*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*acheived-all-next-desireds, \*pre-conditions-satisfied
 
 **L9-003** (Requirement, library: agent-world, formerly W-TOP-003) — ^avoid-desired, ^preferred-desired and the related desired preferences affect an operator only if the operator records the desired it serves as ^super-desired, with the same identifier. Operators proposed without testing a desired (forward-search proposals under ^flags.mea-operator-selection false, exploration operators, and suboperators that implement a superoperator) have no ^super-desired, so desired preferences do not apply to them.
 
@@ -5387,13 +5387,13 @@ Task, composite and non-task operators.
 
 *Library rules:* search-control rules
 
-*English form:* Prefer actions that serve goal <G>; avoid actions that serve goal <G>.
+*English form:* Prefer actions that serve goal &lt;G&gt;; avoid actions that serve goal &lt;G&gt;.
 
 *Domain rationale:* Goal preferences apply to actions chosen for a goal.
 
 *Source:* agent-world/elaborations/search-control.soar; Thor-Soar Agent Documentation (thor.txt) '^super-desired'
 
-**L9-004** (Requirement, library: agent-world, formerly W-TOP-004) — A task-action operator (TAO) is proposed as an operator object with ^name, ^task-operator true, ^action-handle <command name>, ^argument1 to ^argumentN (world objects), ^argument-count N, and ^desireds (its preconditions, a desireds structure with ^desired-count). If the proposal's conditions test a desired, the operator records that desired as ^super-desired; a proposal that tests no desired creates no ^super-desired.
+**L9-004** (Requirement, library: agent-world, formerly W-TOP-004) — A task-action operator (TAO) is proposed as an operator object with ^name, ^task-operator true, ^action-handle &lt;command name&gt;, ^argument1 to ^argumentN (world objects), ^argument-count N, and ^desireds (its preconditions, a desireds structure with ^desired-count). If the proposal's conditions test a desired, the operator records that desired as ^super-desired; a proposal that tests no desired creates no ^super-desired.
 
 *Rationale:* Uniform structure lets generic rules track preconditions, issue output and apply look-ahead bookkeeping.
 
@@ -5409,7 +5409,7 @@ Task, composite and non-task operators.
 
 *Library rules:* external-operator-application; achieved-desired-operators; monitor-operator
 
-*English form:* Operator <name> (environment action <command>) acts on <object 1> ... <object N>. Before it can be applied: <precondition 1>; ...; <precondition k>.
+*English form:* Operator &lt;name&gt; (environment action &lt;command&gt;) acts on &lt;object 1&gt; ... &lt;object N&gt;. Before it can be applied: &lt;precondition 1&gt;; ...; &lt;precondition k&gt;.
 
 *Domain rationale:* An action needs its objects named and its preconditions stated, so the agent knows what it acts on and when it can act.
 
@@ -5423,19 +5423,19 @@ Task, composite and non-task operators.
 
 *Library rules:* monitor-operator rules
 
-*English form:* <Action> acts on up to three objects: <objects>; what it uses but already holds (for example the knife for slicing) is a precondition, not an object it acts on.
+*English form:* &lt;Action&gt; acts on up to three objects: &lt;objects&gt;; what it uses but already holds (for example the knife for slicing) is a precondition, not an object it acts on.
 
 *Domain rationale:* Separates the objects an action changes from the conditions it needs.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "^argument1"
 
-**L9-006** (Library definition, library: agent-world, status: Partly resolved, formerly W-TOP-006) — An operator's precondition desireds are evaluated while the operator is proposed or selected; each is achieved or unachieved at any time and can change back. The counting rules, ^pre-conditions-satisfied and (since v2.50) the achievement rules for operator desireds all match ^operator <o> +, which a selected operator still has, so the marks exist for every proposed operator (L8-022).
+**L9-006** (Library definition, library: agent-world, status: Partly resolved, formerly W-TOP-006) — An operator's precondition desireds are evaluated while the operator is proposed or selected; each is achieved or unachieved at any time and can change back. The counting rules, ^pre-conditions-satisfied and (since v2.50) the achievement rules for operator desireds all match ^operator &lt;o&gt; +, which a selected operator still has, so the marks exist for every proposed operator (L8-022).
 
 *Rationale:* Preconditions known before selection.
 
-*Library rules:* agent-world/elaborations/achieved-desired-operators.soar (count rules, pre-conditions-satisfied: ^operator <o> +; achievement rules: ^operator.desireds); thor-soar/elaborations/achieved-desireds-operators.soar
+*Library rules:* agent-world/elaborations/achieved-desired-operators.soar (count rules, pre-conditions-satisfied: ^operator &lt;o&gt; +; achievement rules: ^operator.desireds); thor-soar/elaborations/achieved-desireds-operators.soar
 
-*Source:* agent-world/elaborations/achieved-desired-operators.soar (all count rules test ^operator <operator> +)
+*Source:* agent-world/elaborations/achieved-desired-operators.soar (all count rules test ^operator &lt;operator&gt; +)
 
 **L9-007** (Library definition, library: agent-world, formerly W-TOP-007) — A proposed operator gets ^pre-conditions-satisfied true (i-supported) when its desireds' achieved count equals ^desired-count, the unachieved count is 0, and the desireds have no ^next-desireds. The generic external application and every internal application rule test it.
 
@@ -5443,9 +5443,9 @@ Task, composite and non-task operators.
 
 *If violated:* action applied before preconditions
 
-*Library rules:* agent-world*elaborate*operator*pre-conditions-satisfied; external-operator-application
+*Library rules:* agent-world\*elaborate\*operator\*pre-conditions-satisfied; external-operator-application
 
-*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world*elaborate*operator*pre-conditions-satisfied; Thor-Soar Agent Documentation (thor.txt)
+*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*pre-conditions-satisfied; Thor-Soar Agent Documentation (thor.txt)
 
 **L9-008** (Library definition, library: agent-world, formerly W-TOP-008) — An operator whose ^desireds has ^desired-count 0 gets achieved and unachieved counts of 0, and so has ^pre-conditions-satisfied true at once.
 
@@ -5453,9 +5453,9 @@ Task, composite and non-task operators.
 
 *Library rules:* same
 
-*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world*elaborate*operator*desired-count0*achieved-0
+*Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*desired-count0\*achieved-0
 
-**L9-009** (Requirement, library: agent-world, formerly W-TOP-009) — A means-ends (MEA) proposal of a task-action operator tests: ^problem-space.name; ^flags.mea-operator-selection true; the anchored world (^anchored-world true) and the object or objects whose handle the desired names; and (<ds> ^desired <d> ^unachieved <d>) for a desired the operator achieves. Because it tests <d>, it records <d> on the operator as ^super-desired (L9-004). Its actions create the operator as L9-004 describes (L9-005, L9-011): ^super-desired <d> records what the action achieves, and ^desireds holds only the action's preconditions (what must hold for it to apply), which means-ends subgoaling achieves when they are unachieved (L17-002).
+**L9-009** (Requirement, library: agent-world, formerly W-TOP-009) — A means-ends (MEA) proposal of a task-action operator tests: ^problem-space.name; ^flags.mea-operator-selection true; the anchored world (^anchored-world true) and the object or objects whose handle the desired names; and (&lt;ds&gt; ^desired &lt;d&gt; ^unachieved &lt;d&gt;) for a desired the operator achieves. Because it tests &lt;d&gt;, it records &lt;d&gt; on the operator as ^super-desired (L9-004). Its actions create the operator as L9-004 describes (L9-005, L9-011): ^super-desired &lt;d&gt; records what the action achieves, and ^desireds holds only the action's preconditions (what must hold for it to apply), which means-ends subgoaling achieves when they are unachieved (L17-002).
 
 *Rationale:* Operators are proposed only for unachieved differences.
 
@@ -5469,7 +5469,7 @@ Task, composite and non-task operators.
 
 *Task supplies:* yes
 
-*English form:* To achieve <goal kind> for <object(s)>, use <operator> on <object(s)>.
+*English form:* To achieve &lt;goal kind&gt; for &lt;object(s)&gt;, use &lt;operator&gt; on &lt;object(s)&gt;.
 
 *Domain rationale:* Means-ends analysis: an action is considered because it achieves an unmet goal.
 
@@ -5483,11 +5483,11 @@ Task, composite and non-task operators.
 
 *If violated:* no external rule matches, so no perform-action is created and the operator stalls
 
-*Example:* ^argument-count 2 ^argument1 <a> ^argument2 <b>
+*Example:* ^argument-count 2 ^argument1 &lt;a&gt; ^argument2 &lt;b&gt;
 
 *Task supplies:* yes
 
-*Library rules:* apply*operator*external*argument*
+*Library rules:* apply\*operator\*external\*argument\*
 
 *English form:*
 
@@ -5497,7 +5497,7 @@ Task, composite and non-task operators.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* agent-world/elaborations/external-operator-application.soar:agent-world*apply*operator*external*argument0..argument7*named and *action-handle; Thor-Soar Agent Documentation (thor.txt) '^argument-count'
+*Source:* agent-world/elaborations/external-operator-application.soar:agent-world\*apply\*operator\*external\*argument0..argument7\*named and \*action-handle; Thor-Soar Agent Documentation (thor.txt) '^argument-count'
 
 **L9-011** (Requirement, library: agent-world, status: Accepted, formerly W-TOP-011) — Every task-action operator has ^pre-conditions-satisfied computed from ^desireds with ^desired-count, or, when it has no preconditions, its proposal writes ^pre-conditions-satisfied true itself instead of an empty ^desireds (^desired-count 0). The direct form is used only when no rule can add desireds or ^next-desireds to the operator; generators use it when no rule of the agent tests an operator's ^desireds.
 
@@ -5514,9 +5514,9 @@ Task, composite and non-task operators.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*pre-conditions-satisfied
+*Library rules:* agent-world\*elaborate\*operator\*pre-conditions-satisfied
 
-*English form:* <Action> can always be applied (no preconditions).
+*English form:* &lt;Action&gt; can always be applied (no preconditions).
 
 *Domain rationale:* Some actions have no preconditions.
 
@@ -5536,13 +5536,13 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Task supplies:* yes
 
-*English form:* Effect of <action>: <changes to objects and relations>.
+*English form:* Effect of &lt;action&gt;: &lt;changes to objects and relations&gt;.
 
 *Domain rationale:* The agent needs a model of each action's effect to plan ahead.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) 'Innate Task-Action Operators', 'Task Operator Rules', 'Internal Application'
 
-**L9-013** (Library definition, library: agent-world, formerly W-TOP-013) — A means-ends task-action operator ends when its ^super-desired becomes achieved: its proposal tests ^unachieved <d> and retracts. For a real action this happens when perception updates the world.
+**L9-013** (Library definition, library: agent-world, formerly W-TOP-013) — A means-ends task-action operator ends when its ^super-desired becomes achieved: its proposal tests ^unachieved &lt;d&gt; and retracts. For a real action this happens when perception updates the world.
 
 *Rationale:* Selection persists across MEA substates until the purpose of the operator is achieved.
 
@@ -5572,7 +5572,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) clean-object proposal
 
-**L9-026** (Requirement, library: agent-world) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of the same multi-valued attribute in the same role (e.g. ^cand <x1> ^cand { <x2> <> <x1> }), it orders them on a value that differs between them (e.g. ^value > <v1>, or a numeric ^index); <> alone is not enough. Negated conjunctions that count elements ("at least n") use the same ordering. If the elements have no distinguishing value, the task supplies one.
+**L9-026** (Requirement, library: agent-world) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of the same multi-valued attribute in the same role (e.g. ^cand &lt;x1&gt; ^cand { &lt;x2&gt; &lt;&gt; &lt;x1&gt; }), it orders them on a value that differs between them (e.g. ^value &gt; &lt;v1&gt;, or a numeric ^index); &lt;&gt; alone is not enough. Negated conjunctions that count elements ("at least n") use the same ordering. If the elements have no distinguishing value, the task supplies one.
 
 *Rationale:* Each instantiation creates a new operator identifier. k symmetric bindings give k! duplicate operators, every pairwise preference rule multiplies that cost, and in look-ahead this repeats in every evaluated state.
 
@@ -5598,19 +5598,19 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Source:* KenKen world version, 20 Nov 2026 (Soar – To-do row 5)
 
-**L9-028** (Requirement, library: agent-world, status: Adopted) — When a task maintains the number of options for a choice (a cell's candidates, a unit's places for a digit), the proposal for the case where exactly one option remains tests that count (^cand-count 1), and the proposal for the general case tests the count above one (^cand-count > 1). A result reached through a forced selection, such as a failure in look-ahead, then carries the test in its chunk.
+**L9-028** (Requirement, library: agent-world, status: Adopted) — When a task maintains the number of options for a choice (a cell's candidates, a unit's places for a digit), the proposal for the case where exactly one option remains tests that count (^cand-count 1), and the proposal for the general case tests the count above one (^cand-count &gt; 1). A result reached through a forced selection, such as a failure in look-ahead, then carries the test in its chunk.
 
 *Rationale:* Soar selects the only acceptable operator without an impasse. A chunk built through that selection includes the proposal and application rules of the forced operator but not that no other operator was proposed: that is an absence in the look-ahead state, which no rule tests and chunking cannot capture (L3-062), and it cannot be fixed in the architecture for the same reason. Results that summarize all alternatives (failure, best or lowest-cost values) are then over-general; success and depth-exceeded are not affected. gen3 KenKen, 23 Nov 2026: a failure chunk for assigning C13 tested that the next cell C14 had candidate c1, not that c1 was its only candidate, and rejected C13 where C14 had others.
 
 *If violated:* Failure chunks learned through a forced choice reject operators in states where the choice is not forced; the agent can reject every option and stall.
 
-*Example:* KenKen: kenken*propose*assign*forced tests (<c> ^value 0 ^cand-count 1 ^cand <v>), marked ^monotonic true; kenken*propose*assign*guess tests (<c> ^value 0 ^cand-count > 1 ^cand <v>).
+*Example:* KenKen: kenken\*propose\*assign\*forced tests (&lt;c&gt; ^value 0 ^cand-count 1 ^cand &lt;v&gt;), marked ^monotonic true; kenken\*propose\*assign\*guess tests (&lt;c&gt; ^value 0 ^cand-count &gt; 1 ^cand &lt;v&gt;).
 
 *See:* related L5-008; L3-062; L3-100; L9-027; L15-027
 
 *Source:* gen3 chunking review, 23 Nov 2026 (JL: task convention; a library or architecture fix would itself test a local negation)
 
-**L9-029** (Requirement, library: agent-world) — A task-action operator proposed under ^flags.mea-operator-selection true that achieves no particular desired by itself (a step that reaches the goal only as part of a sequence: a crossing, a tile slide, a guess) is proposed once, testing (<ds> ^unachieved-desireds true), and has no ^super-desired. A proposal tests (<ds> ^desired <d> ^unachieved <d>) and records ^super-desired <d> only when it also ties the operator to <d> (L9-009): one of its arguments, or the object or value its effect sets, is the one <d> names. A proposal that binds <d> to any unachieved desired, with no such tie, makes one copy of the operator per unachieved desired.
+**L9-029** (Requirement, library: agent-world) — A task-action operator proposed under ^flags.mea-operator-selection true that achieves no particular desired by itself (a step that reaches the goal only as part of a sequence: a crossing, a tile slide, a guess) is proposed once, testing (&lt;ds&gt; ^unachieved-desireds true), and has no ^super-desired. A proposal tests (&lt;ds&gt; ^desired &lt;d&gt; ^unachieved &lt;d&gt;) and records ^super-desired &lt;d&gt; only when it also ties the operator to &lt;d&gt; (L9-009): one of its arguments, or the object or value its effect sets, is the one &lt;d&gt; names. A proposal that binds &lt;d&gt; to any unachieved desired, with no such tie, makes one copy of the operator per unachieved desired.
 
 *Rationale:* Copies of one operator that differ only in ^super-desired multiply the candidates of every tie, and the look-ahead work, by the number of unachieved desireds; the desired preferences (L9-003, L15-002, L15-004) would then rank identical actions by desireds they do not serve.
 
@@ -5638,13 +5638,13 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Task supplies:* yes
 
-*English form:* <Composite action> is done by achieving <conditions> (for example store: put the object in its place and close the door).
+*English form:* &lt;Composite action&gt; is done by achieving &lt;conditions&gt; (for example store: put the object in its place and close the door).
 
 *Domain rationale:* Some actions are carried out entirely by achieving their conditions with other actions.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Simple Composite Task Operators"
 
-**L9-017** (Requirement, library: agent-world, formerly W-COP-002) — A complex composite task operator (cCTO) has the structure of an sCTO plus ^effect-desireds <ed>, a desireds structure (^desired, ^desired-count, optionally ^next-desireds and disjunctions). When every precondition is satisfied, <ed> becomes the ^desireds of the operator-implementation substate, where task-action and composite operators achieve it. The effect desireds may be the first of a chain of phases or a loop (L8-026, L8-027); the cCTO may also carry ^termination-desireds and ^repeat-count (L8-028, L8-029), which the library gives the substate (termination desireds as a local copy).
+**L9-017** (Requirement, library: agent-world, formerly W-COP-002) — A complex composite task operator (cCTO) has the structure of an sCTO plus ^effect-desireds &lt;ed&gt;, a desireds structure (^desired, ^desired-count, optionally ^next-desireds and disjunctions). When every precondition is satisfied, &lt;ed&gt; becomes the ^desireds of the operator-implementation substate, where task-action and composite operators achieve it. The effect desireds may be the first of a chain of phases or a loop (L8-026, L8-027); the cCTO may also carry ^termination-desireds and ^repeat-count (L8-028, L8-029), which the library gives the substate (termination desireds as a local copy).
 
 *Rationale:* Separates preconditions from effects; supports sequencing, disjunction and temporal extent.
 
@@ -5652,7 +5652,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Task supplies:* yes
 
-*English form:* <Composite action>: when <preconditions> hold, achieve <effect goals> (for example cook in the microwave: the food in the microwave, door closed, then turn it on).
+*English form:* &lt;Composite action&gt;: when &lt;preconditions&gt; hold, achieve &lt;effect goals&gt; (for example cook in the microwave: the food in the microwave, door closed, then turn it on).
 
 *Domain rationale:* Some actions have an effect reached by a sub-task of other actions.
 
@@ -5684,13 +5684,13 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Task supplies:* yes
 
-*English form:* <Composite action> is done exactly when <its conditions> hold.
+*English form:* &lt;Composite action&gt; is done exactly when &lt;its conditions&gt; hold.
 
 *Domain rationale:* A composite action with no effect of its own is finished when its conditions are met.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) 'sCTO' (inferred from 'do not have internal implementation rules')
 
-**L9-021** (Library definition, library: agent-world, formerly W-COP-006) — In the operator-implementation substate of an operator with ^pre-conditions-satisfied true and ^effect-desireds <ed>, agent-world makes <ed> itself (the same identifier) the substate's ^desireds and gives it the ^better of the superstate's desireds, or ^better lower when they have none.
+**L9-021** (Library definition, library: agent-world, formerly W-COP-006) — In the operator-implementation substate of an operator with ^pre-conditions-satisfied true and ^effect-desireds &lt;ed&gt;, agent-world makes &lt;ed&gt; itself (the same identifier) the substate's ^desireds and gives it the ^better of the superstate's desireds, or ^better lower when they have none.
 
 *Rationale:* Reuses all desireds machinery for the effects; ^better lower makes look-ahead minimise time.
 
@@ -5700,11 +5700,11 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 (<s> ^desireds <effect-desireds>) (<effect-desireds> ^better lower)
 ```
 
-*Library rules:* agent-world*elaborate*operator-implementation-substate*super-operator-desireds
+*Library rules:* agent-world\*elaborate\*operator-implementation-substate\*super-operator-desireds
 
-*Source:* agent-world/generic-operator/elaborations.soar:agent-world*elaborate*operator-implementation-substate*super-operator-desireds
+*Source:* agent-world/generic-operator/elaborations.soar:agent-world\*elaborate\*operator-implementation-substate\*super-operator-desireds
 
-**L9-022** (Requirement, library: agent-world, formerly W-COP-007) — In an operator-implementation substate the task creates the problem space (L7-008), with the declarations it needs in the same action (L6-012); implementation operators are proposed by testing its name. The generators name it after the operator and create it when the substate's ^name (copied from the operator) is the operator's name and the operator has ^pre-conditions-satisfied true: familygen for each operator whose name the task's rules test as a problem-space name; Thor-Soar for every operator-implementation substate (names <operator> and thor-world). A substate that only waits for an external action needs no problem space.
+**L9-022** (Requirement, library: agent-world, formerly W-COP-007) — In an operator-implementation substate the task creates the problem space (L7-008), with the declarations it needs in the same action (L6-012); implementation operators are proposed by testing its name. The generators name it after the operator and create it when the substate's ^name (copied from the operator) is the operator's name and the operator has ^pre-conditions-satisfied true: familygen for each operator whose name the task's rules test as a problem-space name; Thor-Soar for every operator-implementation substate (names &lt;operator&gt; and thor-world). A substate that only waits for an external action needs no problem space.
 
 *Rationale:* Gives the substate its own operator space, and lets the task declare on it what its desireds need.
 
@@ -5728,17 +5728,17 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *See:* related L7-008 (overlap)
 
-*Source:* agentgen Family/Task.lean (substateSpaces); thor-soar/elaborations/problem-space.soar:thor-soar*elaborate*problem-space*operator-implementation
+*Source:* agentgen Family/Task.lean (substateSpaces); thor-soar/elaborations/problem-space.soar:thor-soar\*elaborate\*problem-space\*operator-implementation
 
 ### Non-task operators
 
-**L9-023** (Requirement, library: agent-world, formerly W-NOP-001) — An internal (non-task) operator performs internal reasoning only, issues no output command, and has ^task-operator false. Examples: initialize-<task>, next-desireds, attend-object. Monotonic inference operators that change the world (e.g. candidate elimination) are not internal operators: they are task operators marked ^monotonic true (L15-027).
+**L9-023** (Requirement, library: agent-world, formerly W-NOP-001) — An internal (non-task) operator performs internal reasoning only, issues no output command, and has ^task-operator false. Examples: initialize-&lt;task&gt;, next-desireds, attend-object. Monotonic inference operators that change the world (e.g. candidate elimination) are not internal operators: they are task operators marked ^monotonic true (L15-027).
 
 *Rationale:* Internal bookkeeping operators are preferred over task operators.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*compare*task-operator-non-task-operator
+*Library rules:* agent-world\*compare\*task-operator-non-task-operator
 
 *English form:*
 
@@ -5752,11 +5752,11 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Non-Task Operators"; agent-world/elaborations/search-control.soar
 
-**L9-024** (Library definition, library: agent-world, status: Accepted, formerly W-NOP-002) — When a state's current phase (its ^desireds) is achieved and has ^next-desireds, the operator next-desireds (agent-world, any state) makes a fresh copy of the next phase the current desireds (^copied-from <template> ^phase-copy true); returning to a ^loop-start phase lowers the repeat count by 1, and when the count would reach 0 the phase stays and the count becomes 0. It is not proposed once the state's termination desireds are achieved or its count is 0. On the top state the copy is o-supported on the state; in an operator-implementation substate the progress is recorded on the superstate as ^operator-progress (^operator, ^phase, ^pass, ^repeat-count), a result, and the substate's desireds and count are elaborated from it, because o-supported progress in the substate would put the superstate's world into its GDS. Those results are not chunked.
+**L9-024** (Library definition, library: agent-world, status: Accepted, formerly W-NOP-002) — When a state's current phase (its ^desireds) is achieved and has ^next-desireds, the operator next-desireds (agent-world, any state) makes a fresh copy of the next phase the current desireds (^copied-from &lt;template&gt; ^phase-copy true); returning to a ^loop-start phase lowers the repeat count by 1, and when the count would reach 0 the phase stays and the count becomes 0. It is not proposed once the state's termination desireds are achieved or its count is 0. On the top state the copy is o-supported on the state; in an operator-implementation substate the progress is recorded on the superstate as ^operator-progress (^operator, ^phase, ^pass, ^repeat-count), a result, and the substate's desireds and count are elaborated from it, because o-supported progress in the substate would put the superstate's world into its GDS. Those results are not chunked.
 
 *Rationale:* Sequenced and repeating goals; fresh copies so no achievement flag carries over; no GDS removals in substates.
 
-*Library rules:* agent-world/next-desireds.soar (agent-world*propose*next-desireds, *apply*next-desireds, *apply*next-desireds*repeat-count, *apply*next-desireds*substate*progress*..., *elaborate*state*desireds*phase-copy*attributes); generic-operator/elaborations.soar (*operator-progress*desireds, *operator-progress*repeat-count); thor-soar*compare*next-desireds (Thor preference)
+*Library rules:* agent-world/next-desireds.soar (agent-world\*propose\*next-desireds, \*apply\*next-desireds, \*apply\*next-desireds\*repeat-count, \*apply\*next-desireds\*substate\*progress\*..., \*elaborate\*state\*desireds\*phase-copy\*attributes); generic-operator/elaborations.soar (\*operator-progress\*desireds, \*operator-progress\*repeat-count); thor-soar\*compare\*next-desireds (Thor preference)
 
 *See:* related L9-002 (overlap); L8-013, L8-026 to L8-029
 
@@ -5772,7 +5772,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 (<s> ^operator <o> + <) (<o> ^name wait)
 ```
 
-*Library rules:* soar-base*propose*top-ps*wait; agent-world*compare*prefer*other*over*wait, *state-no-change*wait*indifferent
+*Library rules:* soar-base\*propose\*top-ps\*wait; agent-world\*compare\*prefer\*other\*over\*wait, \*state-no-change\*wait\*indifferent
 
 *Source:* soar-base/simple.soar; agent-world/Impasse__State_No-Change/wait.soar
 
@@ -5782,7 +5782,7 @@ Internal and external operator application, output commands and events.
 
 ### Operator application (internal/external)
 
-**L10-002** (Library definition, library: agent-world, formerly W-APP-002) — External application is generic and environment-neutral. When a task operator with ^action-handle is selected, has ^pre-conditions-satisfied true, and the state has ^internal-actions false, library rules write the action to the output-link in the form given by the top state's ^output-map (L10-018): either (<output-link> ^<command> <c>) (<c> ^<name-attribute> <action-handle> ^<attr1> <h1> ...) or, with ^command-is-action-handle true, (<output-link> ^<action-handle> <c>) (<c> ^<attr1> <h1> ...). Each argument is written as its object handle, or as itself when it is not an object. A map with ^rules environment leaves application to the environment's own rules (Thor-Soar). Task operators need no external application rules.
+**L10-002** (Library definition, library: agent-world, formerly W-APP-002) — External application is generic and environment-neutral. When a task operator with ^action-handle is selected, has ^pre-conditions-satisfied true, and the state has ^internal-actions false, library rules write the action to the output-link in the form given by the top state's ^output-map (L10-018): either (&lt;output-link&gt; ^&lt;command&gt; &lt;c&gt;) (&lt;c&gt; ^&lt;name-attribute&gt; &lt;action-handle&gt; ^&lt;attr1&gt; &lt;h1&gt; ...) or, with ^command-is-action-handle true, (&lt;output-link&gt; ^&lt;action-handle&gt; &lt;c&gt;) (&lt;c&gt; ^&lt;attr1&gt; &lt;h1&gt; ...). Each argument is written as its object handle, or as itself when it is not an object. A map with ^rules environment leaves application to the environment's own rules (Thor-Soar). Task operators need no external application rules.
 
 *Rationale:* One set of library rules serves every environment; a new environment needs only its output map, not rules.
 
@@ -5793,7 +5793,7 @@ Default map: (<ol> ^perform-action <p>) (<p> ^name slide-block ^argument1 block-
 Map with ^command-is-action-handle true ^argument1 block ^argument2 destination: (<ol> ^slide-block <c>) (<c> ^block block-12 ^destination location-4)
 ```
 
-*Library rules:* agent-world*apply*operator*external*argument0..3*named, *argument0..3*action-handle; agent-world*elaborate*operator*output-form*map, *action; *output-argument1..3*handle, *value
+*Library rules:* agent-world\*apply\*operator\*external\*argument0..3\*named, \*argument0..3\*action-handle; agent-world\*elaborate\*operator\*output-form\*map, \*action; \*output-argument1..3\*handle, \*value
 
 *See:* related L10-018; L10-014; L10-016; L20-042; L1-022; L2-014
 
@@ -5803,7 +5803,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Rationale:* Selects between simulated and real application.
 
-*Library rules:* agent-world*elaborate*state*internal-actions*false, *no-environment, *evaluate-operator, *inherit (agent-world/elaborations/internal-actions.soar)
+*Library rules:* agent-world\*elaborate\*state\*internal-actions\*false, \*no-environment, \*evaluate-operator, \*inherit (agent-world/elaborations/internal-actions.soar)
 
 *See:* related L10-009 (overlap)
 
@@ -5819,7 +5819,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 (<perform> ^name <action-handle> ^argument1 <argument1>) where (<argument1> -^object-handle)
 ```
 
-*Library rules:* agent-world*elaborate*operator*output-argument1*value to *output-argument7*value
+*Library rules:* agent-world\*elaborate\*operator\*output-argument1\*value to \*output-argument7\*value
 
 *See:* related L20-057
 
@@ -5837,9 +5837,9 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 (state <s> ^operator <o> ^quiescence t ^internal-actions false ^io.output-link <out>)
 ```
 
-*Library rules:* agent-world*apply*init-agent-world
+*Library rules:* agent-world\*apply\*init-agent-world
 
-*Source:* agent-world/elaborations/external-operator-application.soar:agent-world*apply*operator*external*argument0 etc.; initialize-agent-world.soar:agent-world*apply*init-agent-world
+*Source:* agent-world/elaborations/external-operator-application.soar:agent-world\*apply\*operator\*external\*argument0 etc.; initialize-agent-world.soar:agent-world\*apply\*init-agent-world
 
 **L10-007** (Requirement, library: agent-world, formerly W-APP-007) — The internal application rule of a task-action operator tests ^internal-actions true on the state, the operator's ^name and arguments, and ^pre-conditions-satisfied true. It changes the world model directly (objects and relation objects, replacing old values) to the action's effect.
 
@@ -5855,7 +5855,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Task supplies:* yes
 
-*English form:* Effect of <action>: <changes to objects and relations>.
+*English form:* Effect of &lt;action&gt;: &lt;changes to objects and relations&gt;.
 
 *Domain rationale:* The agent needs a model of each action's effect to plan ahead.
 
@@ -5875,13 +5875,13 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *If violated:* internal apply rules do not fire
 
-*Library rules:* agent-world*elaborate*state*internal-actions*no-environment, agent-world*elaborate*state*internal-actions*false
+*Library rules:* agent-world\*elaborate\*state\*internal-actions\*no-environment, agent-world\*elaborate\*state\*internal-actions\*false
 
 *See:* related L10-003 (overlap)
 
 *Source:* JEL, 12 Nov 2026
 
-**L10-017** (Requirement, library: agent-world) — Two attributes answer two questions; a rule tests the one that matches its question. ^internal-actions answers "how is an operator applied?": internal application rules test ^internal-actions true, external application rules ^internal-actions false. ^real answers "is this situation hypothetical?": rules that must act only in look-ahead test the state's ^real false (or (<w> ^real false) when they already match the world), and rules that must act only on the real situation test ^real true. The values: real state of a task with an environment: internal-actions false, real true; real state of an internal problem (^top-state.environment none): internal-actions true, real true; look-ahead (evaluate-operator state and below): internal-actions true, real false.
+**L10-017** (Requirement, library: agent-world) — Two attributes answer two questions; a rule tests the one that matches its question. ^internal-actions answers "how is an operator applied?": internal application rules test ^internal-actions true, external application rules ^internal-actions false. ^real answers "is this situation hypothetical?": rules that must act only in look-ahead test the state's ^real false (or (&lt;w&gt; ^real false) when they already match the world), and rules that must act only on the real situation test ^real true. The values: real state of a task with an environment: internal-actions false, real true; real state of an internal problem (^top-state.environment none): internal-actions true, real true; look-ahead (evaluate-operator state and below): internal-actions true, real false.
 
 *Rationale:* An internal problem applies every operator internally yet its top state is real, so the two questions have different answers there; one internal application rule then serves both the internal problem and look-ahead, while look-ahead bookkeeping never fires in a real state.
 
@@ -5903,7 +5903,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 (<ol> ^<command> <v>) (<v> ^status complete), complete a done status of the map --> (<ol> ^<command> <v> -)
 ```
 
-*Library rules:* agent-world*elaborate*output-link*remove-command, agent-world*elaborate*output-link*error
+*Library rules:* agent-world\*elaborate\*output-link\*remove-command, agent-world\*elaborate\*output-link\*error
 
 *See:* related L10-018; L10-002; L10-019
 
@@ -5913,11 +5913,11 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Rationale:* Same output protocol as perform-action.
 
-*Library rules:* agent-world*elaborate*top-state*any*remove*completed*agent-event
+*Library rules:* agent-world\*elaborate\*top-state\*any\*remove\*completed\*agent-event
 
-*Source:* agent-world/elaborations/output.soar:agent-world*elaborate*top-state*any*remove*completed*agent-event
+*Source:* agent-world/elaborations/output.soar:agent-world\*elaborate\*top-state\*any\*remove\*completed\*agent-event
 
-**L10-016** (Library definition, library: agent-world, formerly W-OUT-007) — When the selected operator's output command reports one of the output map's ^success-status values during an active interaction segment, agent-world adds ^events.executed-action.action-handle <h>; when an output command reports one of its ^error-status values it adds ^events.failed-action.action-handle <h> and interrupts.
+**L10-016** (Library definition, library: agent-world, formerly W-OUT-007) — When the selected operator's output command reports one of the output map's ^success-status values during an active interaction segment, agent-world adds ^events.executed-action.action-handle &lt;h&gt;; when an output command reports one of its ^error-status values it adds ^events.failed-action.action-handle &lt;h&gt; and interrupts.
 
 *Rationale:* Reports action outcomes to the interaction/learning layer.
 
@@ -5929,17 +5929,17 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*apply*operator*external*report*action-event*success, *success*action-handle, *report*failed-action*event
+*Library rules:* agent-world\*apply\*operator\*external\*report\*action-event\*success, \*success\*action-handle, \*report\*failed-action\*event
 
-*English form:* When the environment reports that <action> succeeded, the agent notes it (goals of the form "<action> was done" use this).
+*English form:* When the environment reports that &lt;action&gt; succeeded, the agent notes it (goals of the form "&lt;action&gt; was done" use this).
 
 *Domain rationale:* Some goals are about actions done, not states reached.
 
 *See:* related L10-018; L10-019
 
-*Source:* agent-world/elaborations/external-operator-application.soar:agent-world*apply*operator*external*report*action-event*success, *report*failed-action*event
+*Source:* agent-world/elaborations/external-operator-application.soar:agent-world\*apply\*operator\*external\*report\*action-event\*success, \*report\*failed-action\*event
 
-**L10-018** (Requirement, library: agent-world, status: Accepted) — The description of an agent and its environment states how the environment takes actions on the output-link: the command form and the statuses it reports. The agent declares it as ^environment-output-map <m> on the top state, with ^command <attr> and ^name-attribute <attr> (or ^command-is-action-handle true), ^argument1 to ^argument7 <attr>, ^done-status, ^success-status and ^error-status values, optional ^action entries (^action-handle <h> with their own command and argument fields) for actions written differently, and ^rules environment when the environment's own rules write the commands. Without a declaration the library's default map applies: the ^perform-action form of Thor-Soar (L20-042), which the test harnesses complete. Generators write the declaration from the description, and write any environment-effect rules they generate (rules that apply a completed command to the agent's world) for the same form.
+**L10-018** (Requirement, library: agent-world, status: Accepted) — The description of an agent and its environment states how the environment takes actions on the output-link: the command form and the statuses it reports. The agent declares it as ^environment-output-map &lt;m&gt; on the top state, with ^command &lt;attr&gt; and ^name-attribute &lt;attr&gt; (or ^command-is-action-handle true), ^argument1 to ^argument7 &lt;attr&gt;, ^done-status, ^success-status and ^error-status values, optional ^action entries (^action-handle &lt;h&gt; with their own command and argument fields) for actions written differently, and ^rules environment when the environment's own rules write the commands. Without a declaration the library's default map applies: the ^perform-action form of Thor-Soar (L20-042), which the test harnesses complete. Generators write the declaration from the description, and write any environment-effect rules they generate (rules that apply a completed command to the agent's world) for the same form.
 
 *Rationale:* Environments have different interfaces; a declared map lets the library write any of them, so a new environment needs no output rules.
 
@@ -5958,9 +5958,9 @@ sp {my-env*elaborate*environment-output-map
 
 *Task supplies:* ^environment-output-map, when the environment does not take the default ^perform-action form
 
-*Library rules:* agent-world*elaborate*top-state*output-map*environment, *default
+*Library rules:* agent-world\*elaborate\*top-state\*output-map\*environment, \*default
 
-*English form:* The environment takes actions as <command form>, with arguments <how>, and reports <done | success | error> as <values>.
+*English form:* The environment takes actions as &lt;command form&gt;, with arguments &lt;how&gt;, and reports &lt;done | success | error&gt; as &lt;values&gt;.
 
 *Domain rationale:* How actions reach the environment is part of the environment specification.
 
@@ -5968,7 +5968,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Source:* JL decision, 23 Nov 2026; library v2.47 candidate
 
-**L10-019** (Library definition, library: agent-world) — Output errors. When the selected operator's own output command (the one that carries its action handle and arguments) reports one of the output map's ^error-status values, agent-world adds a record to the top state, (<top> ^failed-operators.failed-operator <f>) with ^operator-name, ^argument1 to ^argument3 (object handles, or the values), ^reason output-error and ^error-info, and removes the command from the output-link. In every state, real or look-ahead, a proposed operator with the same name and argument handles as a record is rejected until the world changes. A record is made with ^rejecting true and rejects only while it has it; a rule that matches only when a rejecting record exists removes ^rejecting when an external command reports one of the output map's done statuses, so a run without failures does no bookkeeping. A record that no longer rejects is kept and counts the operator's failures (^failure-count); the operator may be retried each time the world changes, and when it has failed on more retries than ^flags.failed-operator-retries allows (default 2, so on its third failure), the record gets ^permanent true and rejects until the task ends. goal-completed removes all records. ^flags.output-error selects the behaviour: reject (the default: record, remove, reject until the world changes, and the run continues), interrupt (record, then interrupt, for debugging) or fail (record, then mark the top state ^failure <desireds>, so the task ends at once). The record does not depend on ^events; with ^events present the failed-action event of L10-016 is still added. In a task with no external environment (^environment none) the world has changed when a task operator with its preconditions satisfied is applied in a real state.
+**L10-019** (Library definition, library: agent-world) — Output errors. When the selected operator's own output command (the one that carries its action handle and arguments) reports one of the output map's ^error-status values, agent-world adds a record to the top state, (&lt;top&gt; ^failed-operators.failed-operator &lt;f&gt;) with ^operator-name, ^argument1 to ^argument3 (object handles, or the values), ^reason output-error and ^error-info, and removes the command from the output-link. In every state, real or look-ahead, a proposed operator with the same name and argument handles as a record is rejected until the world changes. A record is made with ^rejecting true and rejects only while it has it; a rule that matches only when a rejecting record exists removes ^rejecting when an external command reports one of the output map's done statuses, so a run without failures does no bookkeeping. A record that no longer rejects is kept and counts the operator's failures (^failure-count); the operator may be retried each time the world changes, and when it has failed on more retries than ^flags.failed-operator-retries allows (default 2, so on its third failure), the record gets ^permanent true and rejects until the task ends. goal-completed removes all records. ^flags.output-error selects the behaviour: reject (the default: record, remove, reject until the world changes, and the run continues), interrupt (record, then interrupt, for debugging) or fail (record, then mark the top state ^failure &lt;desireds&gt;, so the task ends at once). The record does not depend on ^events; with ^events present the failed-action event of L10-016 is still added. In a task with no external environment (^environment none) the world has changed when a task operator with its preconditions satisfied is applied in a real state.
 
 *Rationale:* An action the environment refuses must not leave the agent waiting on an operator that can never finish, and planning must stop choosing it. The language layer (^events) is not always loaded.
 
@@ -5982,7 +5982,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Task supplies:* no
 
-*Library rules:* agent-world/elaborations/failed-operators.soar: agent-world*apply*operator*external*output-error*record, *repeat; agent-world*elaborate*state*failed-check, agent-world*elaborate*failed-check*argument-ok*none|handle|value, *match; agent-world*compare*failed-operator*reject; agent-world*elaborate*failed-operator*world-changed, *world-changed*internal, *argument*handle|value, *error-info, *output-error*interrupt, *output-error*fail; agent-world*elaborate*failed-operator*permanent; agent-world*apply*goal-completed*clean-up-topstate*remove*failed-operator
+*Library rules:* agent-world/elaborations/failed-operators.soar: agent-world\*apply\*operator\*external\*output-error\*record, \*repeat; agent-world\*elaborate\*state\*failed-check, agent-world\*elaborate\*failed-check\*argument-ok\*none|handle|value, \*match; agent-world\*compare\*failed-operator\*reject; agent-world\*elaborate\*failed-operator\*world-changed, \*world-changed\*internal, \*argument\*handle|value, \*error-info, \*output-error\*interrupt, \*output-error\*fail; agent-world\*elaborate\*failed-operator\*permanent; agent-world\*apply\*goal-completed\*clean-up-topstate\*remove\*failed-operator
 
 *See:* related L10-014; L10-016; L3-053; L6-007; L10-020; L19-007; L17-003
 
@@ -6002,9 +6002,9 @@ sp {my-env*elaborate*environment-output-map
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*apply*operator*external*output-error*record, *repeat (they test -^handles-output-error true); thor-soar*elaborate*operator*explore*handles-output-error
+*Library rules:* agent-world\*apply\*operator\*external\*output-error\*record, \*repeat (they test -^handles-output-error true); thor-soar\*elaborate\*operator\*explore\*handles-output-error
 
-*English form:* <Action> is tried to find out whether it is possible; its failure is information, not an error.
+*English form:* &lt;Action&gt; is tried to find out whether it is possible; its failure is information, not an error.
 
 *Domain rationale:* Some actions are experiments.
 
@@ -6044,7 +6044,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar*propose*look-for-broken-egg, apply*finish-broken-egg*remove-original-from-scene, thor-soar*propose*assume-unseen-slices. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*look-for-broken-egg, apply\*finish-broken-egg\*remove-original-from-scene, thor-soar\*propose\*assume-unseen-slices. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *Domain rationale:* Look at what you just did before relying on it.
 
@@ -6064,9 +6064,9 @@ Chunking conventions for agent-world programs.
 
 *If violated:* overgeneral chunks
 
-*Library rules:* agent-world*elaborate*substate*operator*desireds
+*Library rules:* agent-world\*elaborate\*substate\*operator\*desireds
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*operator*desireds (comment)
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*operator\*desireds (comment)
 
 **L11-003** (Requirement, library: agent-world, formerly W-CHK-004) — A rule whose result can reach a chunk does not test the absence of structure in a substate, such as a look-ahead world (L3-062). A concept that tests absence and decides operator legality (clear, empty, opposite) is therefore a maintained relation: created and removed by the operator applications that change it, and tested with positive conditions.
 
@@ -6084,7 +6084,7 @@ Chunking conventions for agent-world programs.
 
 *Library rules:* gen_hanoi.py, gen_blocks.py (test set v1.26); library v2.29 copies one-argument declared relations
 
-*English form:* <Concept> (for example clear, empty) holds when <condition>, and actions <list> change it as follows: <changes>.
+*English form:* &lt;Concept&gt; (for example clear, empty) holds when &lt;condition&gt;, and actions &lt;list&gt; change it as follows: &lt;changes&gt;.
 
 *Domain rationale:* Concepts defined by the absence of something are stated with the actions that change them.
 
@@ -6092,11 +6092,11 @@ Chunking conventions for agent-world programs.
 
 *Source:* FINDING-chunking-overgeneral.md; World-Conventions-Spec-v5 section 3
 
-**L11-005** (Requirement, library: agent-world, formerly W-CHK-006) — Task rules test object handles with $: ^object-handle $ <h> (and ^argument1.object-handle $ <h>), so that a chunk keeps the handle as a constant. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
+**L11-005** (Requirement, library: agent-world, formerly W-CHK-006) — Task rules test object handles with $: ^object-handle $ &lt;h&gt; (and ^argument1.object-handle $ &lt;h&gt;), so that a chunk keeps the handle as a constant. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
 
 *Rationale:* Chunking turns handles into variables and adds no inequality between them, so a chunk learned for one object can fire for another. Cost: chunks transfer only to the same named objects.
 
-*If violated:* Over-general chunks: Hanoi 2 discs takes 4 moves on 2 of 6 seeds when it reuses its chunks (operator step: 3 to 8 moves). With $ in the excepted places: Soar reports "bad test type in hash_test ... cannot recover" (negated condition) or crashes when the rule loads ({ <> <x> $ <h> }).
+*If violated:* Over-general chunks: Hanoi 2 discs takes 4 moves on 2 of 6 seeds when it reuses its chunks (operator step: 3 to 8 moves). With $ in the excepted places: Soar reports "bad test type in hash_test ... cannot recover" (negated condition) or crashes when the rule loads ({ &lt;&gt; &lt;x&gt; $ &lt;h&gt; }).
 
 *Example:*
 
@@ -6106,7 +6106,7 @@ Chunking conventions for agent-world programs.
 
 *Task supplies:* yes
 
-*Library rules:* worldgen v18 wg.literalize_handles (default Task(literal_handles=True)); test set v1.27 gen__* rules
+*Library rules:* worldgen v18 wg.literalize_handles (default Task(literal_handles=True)); test set v1.27 gen__\* rules
 
 *English form:*
 
@@ -6124,7 +6124,7 @@ Chunking conventions for agent-world programs.
 
 *Rationale:* A chunk over a no-match default turns a one-time guess into a permanent evaluation of the operator in that situation, and the selection rules then turn it into a learned preference. Neither kernel setting is a fit: allow-opaque off does not apply (the no-match path recalls nothing), and allow-local-negations off stops this but also most other learning, for every agent.
 
-*If violated:* blocks-world-epmem (standard Soar family, chunk always, Soar 9.6.6): the model-unknown rule's partial-success 2.5 is chunked without any test of the retrieval, partial-success becomes a learned best preference, and from decision 46 the agent alternates A->C and A->B without a tie until the 3,000-decision cap (0/3 seeds). With ^quiescence t on that rule: 3/3 seeds in both runs (174, 329, 129 decisions; run 2 217, 13, 47), and the action-model rules from real retrievals are still learned.
+*If violated:* blocks-world-epmem (standard Soar family, chunk always, Soar 9.6.6): the model-unknown rule's partial-success 2.5 is chunked without any test of the retrieval, partial-success becomes a learned best preference, and from decision 46 the agent alternates A-&gt;C and A-&gt;B without a tie until the 3,000-decision cap (0/3 seeds). With ^quiescence t on that rule: 3/3 seeds in both runs (174, 329, 129 decisions; run 2 217, 13, 47), and the action-model rules from real retrievals are still learned.
 
 *Example:*
 
@@ -6186,7 +6186,7 @@ production optimize-attribute placed 2
 
 *Rationale:* Placeholder RL support.
 
-*Library rules:* agent-world*elaborate*state*reward
+*Library rules:* agent-world\*elaborate\*state\*reward
 
 *Source:* agent-world/elaborations/reward.soar; Thor-Soar Agent Documentation (thor.txt) 'Flags' ^rl
 
@@ -6198,7 +6198,7 @@ production optimize-attribute placed 2
 
 *Task supplies:* ^flag-override.rl, and task rewards when success alone is too sparse
 
-*English form:* The task is repeated over episodes; reward: <success only | other rewards>.
+*English form:* The task is repeated over episodes; reward: &lt;success only | other rewards&gt;.
 
 *Domain rationale:* Learning from reward helps only when episodes repeat.
 
@@ -6214,7 +6214,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Rationale:* Listed by library (L6-011).
 
-*Library rules:* object-world*elaborate*flags*default*smem-store, *explore
+*Library rules:* object-world\*elaborate\*flags\*default\*smem-store, \*explore
 
 *See:* related L6-011; L19-008; L19-009
 
@@ -6230,7 +6230,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Task supplies:* yes
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-object
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-object
 
 *English form:*
 
@@ -6242,7 +6242,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Source:* agent-world/initialize-agent-world.soar (creates empty ^scene.objects); Thor-Soar Agent Documentation (thor.txt) 'Scene'
 
-**L12-002** (Requirement, library: object-world, capacity: attention (attend/remove), formerly W-WLD-013) — The top state's ^attends has one ^attend <object-handle> for each scene object that is to be in the world. The task creates them.
+**L12-002** (Requirement, library: object-world, capacity: attention (attend/remove), formerly W-WLD-013) — The top state's ^attends has one ^attend &lt;object-handle&gt; for each scene object that is to be in the world. The task creates them.
 
 *Rationale:* Keeps the world small; only attended objects are reasoned about.
 
@@ -6250,9 +6250,9 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Task supplies:* yes
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-object
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-object
 
-*English form:* Attend to: <objects named in goals, objects needed by actions>.
+*English form:* Attend to: &lt;objects named in goals, objects needed by actions&gt;.
 
 *Domain rationale:* The agent reasons only about the objects relevant to the task.
 
@@ -6262,11 +6262,11 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Rationale:* World and scene share object identifiers.
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-object
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-object
 
 *See:* related L0-042 (overlap); L12-004 (overlap)
 
-*Source:* object-world/elaborations/world-from-scene.soar:object-world*elaborate*world-from-scene*attended-object
+*Source:* object-world/elaborations/world-from-scene.soar:object-world\*elaborate\*world-from-scene\*attended-object
 
 **L12-004** (Library definition, library: object-world, capacity: attention (attend/remove), formerly W-WLD-015) — The rule that adds attended scene objects to the world is flagged :o-support and tests no selected operator, so a world object persists after its attend is removed. The library does not remove unattended objects.
 
@@ -6274,7 +6274,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *If violated:* stale objects remain
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-object
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-object
 
 *See:* related L0-042 (overlap); L12-003 (overlap)
 
@@ -6282,9 +6282,9 @@ Holds when attention (attend/remove) over the scene is in use.
 
 **L12-006** (Library definition, library: object-world, capacity: scene and attention, formerly W-SUB-007; L20-023) — Operator no-change substates get the superstate's ^scene (object-world).
 
-*Library rules:* object-world*elaborate*substate*scene
+*Library rules:* object-world\*elaborate\*substate\*scene
 
-*Source:* object-world/elaborations/scene.soar:object-world*elaborate*substate*scene
+*Source:* object-world/elaborations/scene.soar:object-world\*elaborate\*substate\*scene
 
 **L12-009** (Requirement, library: object-world, capacity: scene and attention) — When the input names an object by handle that is not itself on the input-link (a container's ^contains-object-handle for an object inside it or out of view), the task's input rules create a scene object with that ^object-handle, marked as not perceived (L12-001), and write the relation to it (L12-007). When the object is perceived, its input attributes go on that same scene object and the mark is removed; no second scene object is made for the handle.
 
@@ -6292,7 +6292,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *If violated:* Containment the input reports is dropped; the agent must search containers it could have known about.
 
-*Example:* Input: (<fridge> ^object-handle Fridge40 ^contains-object-handle Carrot17), Carrot17 not on the input-link. Scene: (<c> ^object-handle Carrot17) marked not perceived, and in(Carrot17, Fridge40).
+*Example:* Input: (&lt;fridge&gt; ^object-handle Fridge40 ^contains-object-handle Carrot17), Carrot17 not on the input-link. Scene: (&lt;c&gt; ^object-handle Carrot17) marked not perceived, and in(Carrot17, Fridge40).
 
 *Task supplies:* yes
 
@@ -6326,7 +6326,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 ### Relations
 
-**L12-005** (Library definition, library: object-world, capacity: attention (attend/remove), status: Accepted) — A relation object on the top state's scene (^<relation> <r> with ^argument1, and optionally ^argument2 and ^argument3, each a scene object) is also on the anchored world, on the top state only, while every one of its arguments is itself a world object (the same identifier). The relation object is shared with the scene, not copied, and is i-supported: it leaves the world when it leaves the scene or when an argument is not in the world. A task that needs a relation in the world attends both of its objects.
+**L12-005** (Library definition, library: object-world, capacity: attention (attend/remove), status: Accepted) — A relation object on the top state's scene (^&lt;relation&gt; &lt;r&gt; with ^argument1, and optionally ^argument2 and ^argument3, each a scene object) is also on the anchored world, on the top state only, while every one of its arguments is itself a world object (the same identifier). The relation object is shared with the scene, not copied, and is i-supported: it leaves the world when it leaves the scene or when an argument is not in the world. A task that needs a relation in the world attends both of its objects.
 
 *Rationale:* The world is built from the scene (L12-001, L12-003); relations reach the world the same way as objects, and a world never holds a relation to an object outside it, which the look-ahead copy assumes (L3-104).
 
@@ -6334,7 +6334,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Task supplies:* no (attention to both objects: yes)
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-relation
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-relation
 
 *English form:*
 
@@ -6356,7 +6356,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Task supplies:* yes
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-relation
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-relation
 
 *English form:*
 
@@ -6390,37 +6390,37 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* no
 
-*Library rules:* none (agent-world*elaborate*state*reward and the find-object-direct proposals do not test it)
+*Library rules:* none (agent-world\*elaborate\*state\*reward and the find-object-direct proposals do not test it)
 
-*Source:* Library P-006 (v2.14); agent-world/elaborations/reward.soar:agent-world*elaborate*state*reward; object-world/find-object.soar
+*Source:* Library P-006 (v2.14); agent-world/elaborations/reward.soar:agent-world\*elaborate\*state\*reward; object-world/find-object.soar
 
 ### Non-task operators
 
 **L13-002** (Library definition, library: soar-base, agent-world, selection-world, object-world, capacity: grounding, formerly W-NOP-004) — The library operators find-object, find-object-direct, wait, goal-completed and cutoff-search carry no ^task-operator, so the preference of L15-001 does not apply to them. object-world's failed-grounding and assume-successful-grounding have ^task-operator true (L13-016, L13-019).
 
-*Library rules:* object-world*propose*find-object* (6 rules); object-world*propose*find-object-direct*object-handle*in*on, *controlled-by; soar-base*propose*top-ps*wait; agent-world*propose*goal-completed; selection-world*propose*evaluate-operator*cutoff-search; object-world*propose*failed-grounding
+*Library rules:* object-world\*propose\*find-object\* (6 rules); object-world\*propose\*find-object-direct\*object-handle\*in\*on, \*controlled-by; soar-base\*propose\*top-ps\*wait; agent-world\*propose\*goal-completed; selection-world\*propose\*evaluate-operator\*cutoff-search; object-world\*propose\*failed-grounding
 
 *Source:* object-world/find-object.soar; object-world/find-object-direct.soar; object-world/Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar; soar-base/simple.soar; agent-world/Impasse__State_No-Change/wait.soar; agent-world/goal-completed.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar
 
 ### Search control
 
-**L13-003** (Library definition, library: object-world, capacity: grounding, formerly W-SCT-001) — ^failed-grounding-desired <d> on a desireds structure rejects a find-object operator for <d> whenever an operator other than find-object is also proposed.
+**L13-003** (Library definition, library: object-world, capacity: grounding, formerly W-SCT-001) — ^failed-grounding-desired &lt;d&gt; on a desireds structure rejects a find-object operator for &lt;d&gt; whenever an operator other than find-object is also proposed.
 
 *Rationale:* Avoid repeated failed grounding.
 
 *Library rules:* same
 
-*Source:* agent-world/elaborations/search-control.soar:object-world*compare*avoid-desired*search-control*failed-grounding
+*Source:* agent-world/elaborations/search-control.soar:object-world\*compare\*avoid-desired\*search-control\*failed-grounding
 
 **L13-004** (Library definition, library: object-world, capacity: grounding, time and future events, formerly W-SCT-002) — Search control for find-object: mode a is better than mode b; find-objects are mutually indifferent; operators with an unanchored argument2 are worse than find-object; operators whose arguments are all anchored, or that use an anchored object with find-object's handle, are better; find-object for an object locked by a future event is rejected.
 
-*Source:* object-world/find-object.soar:object-world*compare*find-object*, object-world*compare*reject*find-object*future-event
+*Source:* object-world/find-object.soar:object-world\*compare\*find-object\*, object-world\*compare\*reject\*find-object\*future-event
 
 **L13-021** (Library definition, library: object-world, capacity: grounding) — The library has one preference for find-object-direct: smem-query is better than find-object-direct. All other search control among find-object-direct candidates is the task's (Thor: L20-017).
 
 *Rationale:* Grounding from memory first.
 
-*Library rules:* object-world*compare*find-object-direct*smem-query
+*Library rules:* object-world\*compare\*find-object-direct\*smem-query
 
 *See:* related L20-017
 
@@ -6438,7 +6438,7 @@ Holds when grounding (object-world) is in use.
 (<desireds> ^desired.holding-object.object-handle |unanchored-object-egg-handle| ^world-context.objects.object <egg>) (<egg> ^class egg ^object-handle |unanchored-object-egg-handle| ^anchored false)
 ```
 
-*English form:* <role> is any object of class <class>; it has to be found before it can be used.
+*English form:* &lt;role&gt; is any object of class &lt;class&gt;; it has to be found before it can be used.
 
 *Domain rationale:* The task names a kind of object, not a particular one; the agent must find one in the world.
 
@@ -6448,17 +6448,17 @@ Holds when grounding (object-world) is in use.
 
 *Rationale:* Grounding is an MEA-style operator triggered by the goal.
 
-*Library rules:* object-world*propose*find-object*
+*Library rules:* object-world\*propose\*find-object\*
 
 *See:* related L8-008 (overlap); L7-032
 
-*Source:* object-world/find-object.soar:object-world*propose*find-object*
+*Source:* object-world/find-object.soar:object-world\*propose\*find-object\*
 
-**L13-007** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-003) — A find-object operator has ^name find-object, ^super-desired, ^argument1 <the desired object>, optionally ^argument2 <a world object>, ^argument-count, and ^desireds with one desired, ^info.unanchored-object <obj> (optionally ^info.anchored-object), and ^desired-count 1. It has no ^task-operator.
+**L13-007** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-003) — A find-object operator has ^name find-object, ^super-desired, ^argument1 &lt;the desired object&gt;, optionally ^argument2 &lt;a world object&gt;, ^argument-count, and ^desireds with one desired, ^info.unanchored-object &lt;obj&gt; (optionally ^info.anchored-object), and ^desired-count 1. It has no ^task-operator.
 
 *Source:* object-world/find-object.soar
 
-**L13-008** (Requirement, library: object-world, capacity: grounding, status: Accepted, formerly W-GRD-004) — find-object's precondition is satisfied when the world has ^info <i> with ^unanchored-object (the same object-handle) and ^anchored-object <a real object>. The grounding operators in find-object's substate (a task-supplied search, an smem retrieval, or assume-successful-grounding) must create exactly this ^world.info structure.
+**L13-008** (Requirement, library: object-world, capacity: grounding, status: Accepted, formerly W-GRD-004) — find-object's precondition is satisfied when the world has ^info &lt;i&gt; with ^unanchored-object (the same object-handle) and ^anchored-object &lt;a real object&gt;. The grounding operators in find-object's substate (a task-supplied search, an smem retrieval, or assume-successful-grounding) must create exactly this ^world.info structure.
 
 *Rationale:* agent-world's info special case of achieved-desired turns it into ^pre-conditions-satisfied.
 
@@ -6480,25 +6480,25 @@ Holds when grounding (object-world) is in use.
 
 *Domain rationale:* Library grounding; the English says only that objects must be found (L13-005).
 
-*Source:* object-world/find-object.soar apply rules; elaborations/achieved-desired-operators.soar:object-world*elaborate*operator*acheived-desired*info
+*Source:* object-world/find-object.soar apply rules; elaborations/achieved-desired-operators.soar:object-world\*elaborate\*operator\*acheived-desired\*info
 
 **L13-009** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-005) — When find-object applies, the placeholder ^object-handle on the desired object (and on matching super-desireds objects and the superoperator's ^argument1) is replaced by the anchored object's handle, ^anchored false becomes true, the world's ^info is removed and ^processed true is added to the world.
 
-*Library rules:* object-world*apply*find-object*object-found*
+*Library rules:* object-world\*apply\*find-object\*object-found\*
 
-*Source:* object-world/find-object.soar:object-world*apply*find-object*object-found, *-arg1, *imaginary, *super-desireds*object, *super-desireds*object*argument1
+*Source:* object-world/find-object.soar:object-world\*apply\*find-object\*object-found, \*-arg1, \*imaginary, \*super-desireds\*object, \*super-desireds\*object\*argument1
 
 **L13-010** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-006) — find-object's ^argument1 is elaborated with every other desired object (in the state's desireds or the superoperator's effect-desireds) that has the handle of argument2, so one grounding rewrites them all; ^argument1 can be multi-valued.
 
-*Source:* object-world/find-object.soar:object-world*elaborate*find-object*object*mea, *object*effect-desired
+*Source:* object-world/find-object.soar:object-world\*elaborate\*find-object\*object\*mea, \*object\*effect-desired
 
 **L13-011** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-007) — find-object-direct grounds immediately (no substate, ^pre-conditions-satisfied true at proposal, best+indifferent so a random candidate is picked) when a world-context object is constrained only by ^class (or ^class plus one feature) and an anchored world object of that class (and feature) exists; variants pair both arguments of desired in/on relations and the stoveburner/stoveknob pair of a controlled-by desired.
 
 *Rationale:* Grounding is trivial when the class alone determines the candidate set.
 
-*Library rules:* object-world*propose*find-object-direct*
+*Library rules:* object-world\*propose\*find-object-direct\*
 
-*Source:* object-world/find-object-direct.soar:object-world*propose*find-object-direct*
+*Source:* object-world/find-object-direct.soar:object-world\*propose\*find-object-direct\*
 
 **L13-012** (Requirement, library: object-world, capacity: grounding, formerly W-GRD-008) — A world-context object is constrained by at most ^class and one other feature (apart from ^anchored, ^object-handle, ^accessible and ^duplicate-of). An object with more constraints is not grounded by find-object-direct and is left to find-object.
 
@@ -6508,21 +6508,21 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*English form:* Any object of class <class> [with <one property>].
+*English form:* Any object of class &lt;class&gt; [with &lt;one property&gt;].
 
 *Domain rationale:* A kind of object is described by its class and at most one other property.
 
-*Source:* object-world/find-object-direct.soar:*class-only-one, *class-plus-one; Thor-Soar Agent Documentation (thor.txt) Desireds '^object' (limited to two features)
+*Source:* object-world/find-object-direct.soar:\*class-only-one, \*class-plus-one; Thor-Soar Agent Documentation (thor.txt) Desireds '^object' (limited to two features)
 
-**L13-013** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-009) — find-object-direct applies by rewriting the matching placeholder handle (and ^anchored false -> true) wherever it occurs: the desired object, the world-context object, desired holding-object, super-desireds, the superoperator's argument1/argument2, relation arguments in desireds, and the superoperator's effect-desireds; the rules whose names end in 34 or in argument3/argument4 do the same for the second pair of a four-argument find-object-direct (both objects of a relation).
+**L13-013** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-009) — find-object-direct applies by rewriting the matching placeholder handle (and ^anchored false -&gt; true) wherever it occurs: the desired object, the world-context object, desired holding-object, super-desireds, the superoperator's argument1/argument2, relation arguments in desireds, and the superoperator's effect-desireds; the rules whose names end in 34 or in argument3/argument4 do the same for the second pair of a four-argument find-object-direct (both objects of a relation).
 
-*Library rules:* object-world*apply*find-object-direct*
+*Library rules:* object-world\*apply\*find-object-direct\*
 
-*Source:* object-world/find-object-direct.soar:apply*find-object-direct*
+*Source:* object-world/find-object-direct.soar:apply\*find-object-direct\*
 
 **L13-014** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-010) — A desired object marked ^failed-grounding true is not proposed for find-object again.
 
-*Library rules:* object-world*propose*find-object* (-^failed-grounding true)
+*Library rules:* object-world\*propose\*find-object\* (-^failed-grounding true)
 
 *See:* related L13-017
 
@@ -6532,45 +6532,45 @@ Holds when grounding (object-world) is in use.
 
 *Rationale:* Every find-object proposal for the handle stops, not only the one that failed.
 
-*Library rules:* object-world*apply*failed-grounding*world*same-handle, *same-handle*relation; thor-soar*apply*slice-object*internal*failed-grounding-try-again*relation; thor-soar*apply*remove-destroyed-object*failed*find-object*relation
+*Library rules:* object-world\*apply\*failed-grounding\*world\*same-handle, \*same-handle\*relation; thor-soar\*apply\*slice-object\*internal\*failed-grounding-try-again\*relation; thor-soar\*apply\*remove-destroyed-object\*failed\*find-object\*relation
 
 *See:* related L8-037; L13-003; L20-027
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L13-019** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-012; L20-027) — failed-grounding (object-world): when a grounding desired (^info.unanchored-object of class C) has no anchored object of class C in the external scene and the object is not an argument of a declared grounding relation (L7-032) on the world, failed-grounding (^task-operator true, worst) is proposed. In look-ahead it sets the evaluation ^symbolic-value failed-grounding ^failed-grounding-info <info> (L14-067); otherwise it marks every desired object with the handle ^failed-grounding true (L13-017) and adds ^failed-grounding-desired to the superstate desireds (L13-003).
+**L13-019** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-012; L20-027) — failed-grounding (object-world): when a grounding desired (^info.unanchored-object of class C) has no anchored object of class C in the external scene and the object is not an argument of a declared grounding relation (L7-032) on the world, failed-grounding (^task-operator true, worst) is proposed. In look-ahead it sets the evaluation ^symbolic-value failed-grounding ^failed-grounding-info &lt;info&gt; (L14-067); otherwise it marks every desired object with the handle ^failed-grounding true (L13-017) and adds ^failed-grounding-desired to the superstate desireds (L13-003).
 
 *Rationale:* Pushes the need to find the object to the top level, which can lead to exploration.
 
-*Library rules:* object-world*propose*failed-grounding, apply*failed-grounding*
+*Library rules:* object-world\*propose\*failed-grounding, apply\*failed-grounding\*
 
 *See:* related L13-017; L13-003; L14-067; L20-029
 
 *Source:* object-world/Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar
 
-**L13-020** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-015; L20-030) — find-object is not evaluated by look-ahead. object-world detects that find-object itself is being evaluated through the task's ^duplicate-look-ahead-operator or the library's ^look-ahead-operator copy (L14-070): when assume-successful-grounding is selected under an evaluate-operator state whose look-ahead operator is find-object, the evaluate-operator state gets ^no-evaluation <desireds> (L14-074: a worst preference, not chunked).
+**L13-020** (Library definition, library: object-world, capacity: grounding, formerly W-GRD-015; L20-030) — find-object is not evaluated by look-ahead. object-world detects that find-object itself is being evaluated through the task's ^duplicate-look-ahead-operator or the library's ^look-ahead-operator copy (L14-070): when assume-successful-grounding is selected under an evaluate-operator state whose look-ahead operator is find-object, the evaluate-operator state gets ^no-evaluation &lt;desireds&gt; (L14-074: a worst preference, not chunked).
 
 *Rationale:* Grounding can't be simulated in look-ahead.
 
 *If violated:* n/a
 
-*Library rules:* object-world*apply*assume-successful-grounding*failue-if-would-assume-ground
+*Library rules:* object-world\*apply\*assume-successful-grounding\*failue-if-would-assume-ground
 
 *See:* related L13-016; L14-070; L14-069
 
 *Source:* object-world/find-object/assume-successful-grounding.soar
 
-**L13-022** (Library definition, library: object-world, capacity: grounding, status: Accepted) — object-world marks info desireds (L8-014). A state's desired (<d> ^info.unanchored-object.object-handle <h>), in ^desireds or ^termination-desireds, is achieved when the world's ^info (L13-023) has an unanchored object with handle <h> and an ^anchored-object, and unachieved otherwise. For a proposed operator the same mark is i-supported, and the anchored object is also written on the desired's ^info. In an evaluate-operator state the copy of a desired gets the original's ^info (the same identifier). agent-world counts these marks as for any desired.
+**L13-022** (Library definition, library: object-world, capacity: grounding, status: Accepted) — object-world marks info desireds (L8-014). A state's desired (&lt;d&gt; ^info.unanchored-object.object-handle &lt;h&gt;), in ^desireds or ^termination-desireds, is achieved when the world's ^info (L13-023) has an unanchored object with handle &lt;h&gt; and an ^anchored-object, and unachieved otherwise. For a proposed operator the same mark is i-supported, and the anchored object is also written on the desired's ^info. In an evaluate-operator state the copy of a desired gets the original's ^info (the same identifier). agent-world counts these marks as for any desired.
 
 *Rationale:* Grounding is object-world's; the count rules are agent-world's.
 
-*Library rules:* object-world*elaborate*state*achieved-desired*info, *unachieved-desired*info; object-world*elaborate*operator*acheived-desired*info; object-world*elaborate*evaluate-operator*copy-desired-info (object-world/elaborations/info-desireds.soar)
+*Library rules:* object-world\*elaborate\*state\*achieved-desired\*info, \*unachieved-desired\*info; object-world\*elaborate\*operator\*acheived-desired\*info; object-world\*elaborate\*evaluate-operator\*copy-desired-info (object-world/elaborations/info-desireds.soar)
 
 *See:* related L8-014; L13-008; L13-023; L8-019
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
-**L13-023** (Requirement, library: object-world, capacity: grounding, status: Accepted) — ^world.info is the record that a placeholder has been matched to a real object: (<world> ^info <i>) (<i> ^unanchored-object <the object with the placeholder handle> ^anchored-object <the anchored object found for it>). The operators in find-object's substate write it (a task-supplied search, a memory retrieval, or the library's assume-successful-grounding in look-ahead). find-object's precondition reads it (L13-008), its application rewrites the handles and removes it (L13-009), and the info-desired marks read it (L13-022). An ^info with only ^unanchored-object means the object is being searched for; proposals test that it is absent so as not to propose twice.
+**L13-023** (Requirement, library: object-world, capacity: grounding, status: Accepted) — ^world.info is the record that a placeholder has been matched to a real object: (&lt;world&gt; ^info &lt;i&gt;) (&lt;i&gt; ^unanchored-object &lt;the object with the placeholder handle&gt; ^anchored-object &lt;the anchored object found for it&gt;). The operators in find-object's substate write it (a task-supplied search, a memory retrieval, or the library's assume-successful-grounding in look-ahead). find-object's precondition reads it (L13-008), its application rewrites the handles and removes it (L13-009), and the info-desired marks read it (L13-022). An ^info with only ^unanchored-object means the object is being searched for; proposals test that it is absent so as not to propose twice.
 
 *Rationale:* The contract between find-object and whatever does the finding.
 
@@ -6602,7 +6602,7 @@ Holds when grounding (object-world) is in use.
 
 *Rationale:* The same form as task operators, so the general machinery (preconditions, output of arguments, comparison of operators by name and arguments) applies to them.
 
-*Library rules:* object-world*propose*find-object*; object-world*propose*find-object-direct*
+*Library rules:* object-world\*propose\*find-object\*; object-world\*propose\*find-object-direct\*
 
 *See:* related L13-007; L13-002; L9-004
 
@@ -6616,7 +6616,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*English form:* To find an object of class <class>: <where to look: the scene, memory, by exploring>.
+*English form:* To find an object of class &lt;class&gt;: &lt;where to look: the scene, memory, by exploring&gt;.
 
 *Domain rationale:* How to find objects is task knowledge.
 
@@ -6634,7 +6634,7 @@ Holds when grounding (object-world) is in use.
 
 *Library rules:* THOR-Soar agent 2.1.8: search-open-surfaces, search-closed-receptacles (attended candidates, look-inside), clear-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
-*English form:* If <object> is not seen, look for it: <where, in order>.
+*English form:* If &lt;object&gt; is not seen, look for it: &lt;where, in order&gt;.
 
 *Domain rationale:* If you can't see it, go and look; if it isn't anywhere, give up.
 
@@ -6650,7 +6650,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8 elaborations/reachable.soar: *reachable*memory*in-open-container, *reachable*memory*on-reachable-surface, *reachable*on-looked-at-surface, *reachable*memory*pick-up-failed. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8 elaborations/reachable.soar: \*reachable\*memory\*in-open-container, \*reachable\*memory\*on-reachable-surface, \*reachable\*on-looked-at-surface, \*reachable\*memory\*pick-up-failed. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *Domain rationale:* If you remember where you put it and you are looking there, reach for it.
 
@@ -6666,7 +6666,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: apply*search-open-surfaces, apply*search-closed-receptacles*opened-by-search, *look-inside, apply*clear-searched*surface-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8: apply\*search-open-surfaces, apply\*search-closed-receptacles\*opened-by-search, \*look-inside, apply\*clear-searched\*surface-searched. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *Domain rationale:* Remember where you have already looked.
 
@@ -6676,7 +6676,7 @@ Holds when grounding (object-world) is in use.
 
 ### Desireds/grounding
 
-**L13-015** (Library definition, library: object-world, capacity: grounding, status: Accepted) — A task may name classes whose objects are grounded only in pairs, through a world relation: (<top-state> ^grounding-paired-class <class>). find-object-direct's class-only, class-plus-one and in/on-argument proposals do not ground a world-context object of such a class; the controlled-by pairing proposal and find-object still do.
+**L13-015** (Library definition, library: object-world, capacity: grounding, status: Accepted) — A task may name classes whose objects are grounded only in pairs, through a world relation: (&lt;top-state&gt; ^grounding-paired-class &lt;class&gt;). find-object-direct's class-only, class-plus-one and in/on-argument proposals do not ground a world-context object of such a class; the controlled-by pairing proposal and find-object still do.
 
 *Rationale:* Some objects are only meaningful together (a stove knob and the burner it controls); grounding one by class alone picks an arbitrary partner. A task-supplied list keeps the library rules free of task class names.
 
@@ -6690,9 +6690,9 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* no
 
-*Library rules:* object-world*propose*find-object-direct*object-handle*class-only-one, *class-plus-one, *in*argument1, *in*argument2; thor-soar*elaborate*grounding-paired-class
+*Library rules:* object-world\*propose\*find-object-direct\*object-handle\*class-only-one, \*class-plus-one, \*in\*argument1, \*in\*argument2; thor-soar\*elaborate\*grounding-paired-class
 
-*English form:* Objects of class <class> are only used in pairs related by <relation> (a knob and the burner it controls).
+*English form:* Objects of class &lt;class&gt; are only used in pairs related by &lt;relation&gt; (a knob and the burner it controls).
 
 *Domain rationale:* Grounding one of the pair alone picks an arbitrary partner, so turning the knob may heat another burner.
 
@@ -6700,7 +6700,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* JL, 1 Dec 2026 (Thor-Soar conversion, input to world, piece 4)
 
-**L13-016** (Library definition, library: object-world, capacity: grounding, status: Accepted) — In look-ahead, assume-successful-grounding replaces the unanchored world object (in both worlds) with an anchored placeholder of the same class and handle, and adds ^info with ^unanchored-object (the placeholder) and ^anchored-object (a new anchored object whose handle is the placeholder's handle plus -fake), satisfying find-object's precondition (L13-008). Both objects carry ^fake true, ^class, ^object-handle and ^anchored true, and nothing else: the task adds the properties its operators test, in its own application rule for the same operator. A task that builds the placeholder itself for some classes lists them as (<top-state> ^grounding-task-placeholder-class <class>). The operator is proposed in look-ahead only (anchored world, ^real false, a copy), with ^action-time 2000.
+**L13-016** (Library definition, library: object-world, capacity: grounding, status: Accepted) — In look-ahead, assume-successful-grounding replaces the unanchored world object (in both worlds) with an anchored placeholder of the same class and handle, and adds ^info with ^unanchored-object (the placeholder) and ^anchored-object (a new anchored object whose handle is the placeholder's handle plus -fake), satisfying find-object's precondition (L13-008). Both objects carry ^fake true, ^class, ^object-handle and ^anchored true, and nothing else: the task adds the properties its operators test, in its own application rule for the same operator. A task that builds the placeholder itself for some classes lists them as (&lt;top-state&gt; ^grounding-task-placeholder-class &lt;class&gt;). The operator is proposed in look-ahead only (anchored world, ^real false, a copy), with ^action-time 2000.
 
 *Rationale:* The assumption that a search will find the object is generic; what such an object is like (reachable, openable, its temperature) is task knowledge.
 
@@ -6714,13 +6714,13 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* no
 
-*Library rules:* object-world*apply*assume-successful-grounding*placeholder; thor-soar*apply*assume-successful-grounding*placeholder-properties; thor-soar*elaborate*grounding-task-placeholder-class
+*Library rules:* object-world\*apply\*assume-successful-grounding\*placeholder; thor-soar\*apply\*assume-successful-grounding\*placeholder-properties; thor-soar\*elaborate\*grounding-task-placeholder-class
 
 *See:* related L13-008; L13-002; L20-028; L20-047
 
 *Source:* JL, 1 Dec 2026 (Thor-Soar conversion, input to world, piece 4)
 
-**L13-018** (Requirement, library: object-world, capacity: grounding, status: Accepted) — Placeholder handles follow one naming scheme. In task desireds: unanchored-<class>-handle, with a number when the task needs several of a class. In an operator's precondition desireds: Undefined-<class> when one object serves every use of the operator (Undefined-knife, Undefined-microwave), and Undefined-<Role> joined to the desired's identifier when each use needs its own object (a surface per desired). The class goes in ^world-context (L8-010).
+**L13-018** (Requirement, library: object-world, capacity: grounding, status: Accepted) — Placeholder handles follow one naming scheme. In task desireds: unanchored-&lt;class&gt;-handle, with a number when the task needs several of a class. In an operator's precondition desireds: Undefined-&lt;class&gt; when one object serves every use of the operator (Undefined-knife, Undefined-microwave), and Undefined-&lt;Role&gt; joined to the desired's identifier when each use needs its own object (a surface per desired). The class goes in ^world-context (L8-010).
 
 *Rationale:* Whether two placeholders may be grounded to the same object follows from the handle: the same handle means the same object (L8-037).
 
@@ -6746,7 +6746,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L13-026** (Requirement, library: object-world, capacity: grounding, status: Accepted) — A task's grounding declarations: ^grounding-relation <r> on its problem space, for every relation whose arguments are to be grounded (L7-032); ^grounding-paired-class <class> on the real top state, for classes grounded only in pairs through a declared relation (L13-015); ^grounding-task-placeholder-class <class> on the real top state, for classes whose look-ahead placeholder the task builds itself (L13-016). The library reads the two top-state declarations through ^external-top-state (L6-014).
+**L13-026** (Requirement, library: object-world, capacity: grounding, status: Accepted) — A task's grounding declarations: ^grounding-relation &lt;r&gt; on its problem space, for every relation whose arguments are to be grounded (L7-032); ^grounding-paired-class &lt;class&gt; on the real top state, for classes grounded only in pairs through a declared relation (L13-015); ^grounding-task-placeholder-class &lt;class&gt; on the real top state, for classes whose look-ahead placeholder the task builds itself (L13-016). The library reads the two top-state declarations through ^external-top-state (L6-014).
 
 *Rationale:* One list of what the task tells object-world.
 
@@ -6760,9 +6760,9 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* object-world*propose*find-object-direct*object-handle*paired-relation, *class-only-one, *class-plus-one, *in*argument1, *in*argument2; object-world*apply*assume-successful-grounding*placeholder
+*Library rules:* object-world\*propose\*find-object-direct\*object-handle\*paired-relation, \*class-only-one, \*class-plus-one, \*in\*argument1, \*in\*argument2; object-world\*apply\*assume-successful-grounding\*placeholder
 
-*English form:* The agent grounds the objects of relations <r1>, <r2>, ...; objects of class <class> only in pairs.
+*English form:* The agent grounds the objects of relations &lt;r1&gt;, &lt;r2&gt;, ...; objects of class &lt;class&gt; only in pairs.
 
 *Domain rationale:* Tells the library which relations and classes the task's grounding uses.
 
@@ -6784,7 +6784,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* yes
 
-*Library rules:* thor-soar*elaborate*state*constants*problem-space (thor-soar/elaborations/constants.soar)
+*Library rules:* thor-soar\*elaborate\*state\*constants\*problem-space (thor-soar/elaborations/constants.soar)
 
 *See:* related L7-031; L13-028; L13-029; L7-014
 
@@ -6800,7 +6800,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* no
 
-*Library rules:* thor-soar*propose*anchor-smem-source-retrieve, thor-soar*apply*anchor-smem-source-retrieve (thor-soar/anchor-smem-object-retrieve.soar)
+*Library rules:* thor-soar\*propose\*anchor-smem-source-retrieve, thor-soar\*apply\*anchor-smem-source-retrieve (thor-soar/anchor-smem-object-retrieve.soar)
 
 *See:* related L13-027; L13-029; L13-016
 
@@ -6820,7 +6820,7 @@ Holds when grounding (object-world) is in use.
 
 *Task supplies:* no
 
-*Library rules:* thor-soar*elaborate*transformed-source-known, thor-soar*compare*transformed-source-known*reject-search (thor-soar/search-closed-receptacles.soar)
+*Library rules:* thor-soar\*elaborate\*transformed-source-known, thor-soar\*compare\*transformed-source-known\*reject-search (thor-soar/search-closed-receptacles.soar)
 
 *See:* related L13-027; L13-028
 
@@ -6856,7 +6856,7 @@ Holds when the selection-world selection space is in use.
 
 *If violated:* library rules fire in task states or on task operators
 
-*Source:* selection/Operator_Tie/evaluate-operator.soar, evaluate-operator/*.soar; selection-world/Impasse__Operator_Tie/*.soar
+*Source:* selection/Operator_Tie/evaluate-operator.soar, evaluate-operator/\*.soar; selection-world/Impasse__Operator_Tie/\*.soar
 
 ### Flags and constants
 
@@ -6882,7 +6882,7 @@ Holds when the selection-world selection space is in use.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* selection/Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy/*no-copy; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy
+*Source:* selection/Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy/\*no-copy; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy
 
 ### World/state
 
@@ -6894,7 +6894,7 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*apply*goal-completed*write*success, *write*termination, *write*repeat-count, *write*failure
+*Library rules:* agent-world\*apply\*goal-completed\*write\*success, \*write\*termination, \*write\*repeat-count, \*write\*failure
 
 *English form:*
 
@@ -6922,7 +6922,7 @@ Holds when the selection-world selection space is in use.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* selection-world selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions; agent-world/elaborations/_all.soar:elaborate*substate*top-state, agent-world*elaborate*substate*external-top-state
+*Source:* selection-world selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions; agent-world/elaborations/_all.soar:elaborate\*substate\*top-state, agent-world\*elaborate\*substate\*external-top-state
 
 ### Relations
 
@@ -6934,11 +6934,11 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*English form:* These relations change with actions and must be tracked when planning ahead: <list>.
+*English form:* These relations change with actions and must be tracked when planning ahead: &lt;list&gt;.
 
 *Domain rationale:* Planning ahead copies only what actions can change.
 
-*Source:* selection-world/.../elaborations.soar:selection-world*elaborate*evaluate-operator*default-state-copy-relation*in-container*above-location/on-location/in-location, *controlled-by, *holding, *holding*none
+*Source:* selection-world/.../elaborations.soar:selection-world\*elaborate\*evaluate-operator\*default-state-copy-relation\*in-container\*above-location/on-location/in-location, \*controlled-by, \*holding, \*holding\*none
 
 ### Desireds
 
@@ -6956,27 +6956,27 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*English form:* Better outcomes have <higher | lower> <measure>.
+*English form:* Better outcomes have &lt;higher | lower&gt; &lt;measure&gt;.
 
 *Domain rationale:* The direction of a numeric score is part of the task.
 
-*Source:* selection-world*compare*selection*higher-evaluation-better, selection-world*compare*selection*prefer-lower-evaluation (both)
+*Source:* selection-world\*compare\*selection\*higher-evaluation-better, selection-world\*compare\*selection\*prefer-lower-evaluation (both)
 
 **L14-009** (Choice, library: selection-world, capacity: selection-world, formerly W-DES-019) — Two operators with equal numeric evaluations are made indifferent unless a desired of the goal set has ^equal not-indifferent.
 
 *Rationale:* Allows treating ties in value as real ties.
 
-*Source:* selection-world*compare*selection*equal-evaluation-indifferent (both)
+*Source:* selection-world\*compare\*selection\*equal-evaluation-indifferent (both)
 
 ### Desireds bookkeeping
 
-**L14-010** (Library definition, library: selection-world, capacity: selection-world, formerly W-DBK-010) — Each evaluation carries the goal it is computed for: a new ^desireds <nd> with ^duplicate-of <the task state's desireds>, the same ^desired pointers and the same ^desired-count.
+**L14-010** (Library definition, library: selection-world, capacity: selection-world, formerly W-DBK-010) — Each evaluation carries the goal it is computed for: a new ^desireds &lt;nd&gt; with ^duplicate-of &lt;the task state's desireds&gt;, the same ^desired pointers and the same ^desired-count.
 
 *Rationale:* Preferences are created only when the evaluation's goal matches the task state's goal.
 
 *If violated:* no preferences are created
 
-*Library rules:* selection-world*elaborate*selection*evaluation*desireds, *desireds*desired, *desireds*count
+*Library rules:* selection-world\*elaborate\*selection\*evaluation\*desireds, \*desireds\*desired, \*desireds\*count
 
 *Source:* selection-world/Impasse__Operator_Tie/elaborations.soar
 
@@ -6986,15 +6986,15 @@ Holds when the selection-world selection space is in use.
 
 *If violated:* success is not passed back
 
-*Library rules:* agent-world*elaborate*desired-count<N>*achieved-<N>, N = 0 to 10 (^success on the state); selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success
+*Library rules:* agent-world\*elaborate\*desired-count&lt;N&gt;\*achieved-&lt;N&gt;, N = 0 to 10 (^success on the state); selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*success
 
 *Source:* agent-world/elaborations/achieved-desireds.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
-**L14-012** (Library definition, library: selection-world, capacity: selection-world, formerly W-DBK-012) — The evaluation substate gets a new ^desireds with ^duplicate-of <the evaluation's desireds> and the same ^desired-count; agent-world copies each ^desired into it, each with ^duplicate-of.
+**L14-012** (Library definition, library: selection-world, capacity: selection-world, formerly W-DBK-012) — The evaluation substate gets a new ^desireds with ^duplicate-of &lt;the evaluation's desireds&gt; and the same ^desired-count; agent-world copies each ^desired into it, each with ^duplicate-of.
 
 *Rationale:* The look-ahead marks desireds achieved locally.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*desireds, *desired*nln; agent-world .../selection-world*elaborate*evaluate-operator*copy-desired
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*desireds, \*desired\*nln; agent-world .../selection-world\*elaborate\*evaluate-operator\*copy-desired
 
 ### Task operators
 
@@ -7022,7 +7022,7 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L16-014
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*same-symbolic-evaluations-are-indifferent
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*same-symbolic-evaluations-are-indifferent
 
 **L14-014** (Library definition, library: selection-world, capacity: selection-world, formerly W-TOP-017) — The look-ahead operator is a shallow copy of the evaluated operator (L14-044): its attribute values are those of the original, so they still point into the real world. Its parameters must therefore refer to world objects in a way that survives the world copy: by ^object-handle, or by a description matched in the copied world, not by the identifier of a real-world object.
 
@@ -7040,7 +7040,7 @@ Holds when the selection-world selection space is in use.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* inferred from selection-world copy rules and agent-world look-ahead-operator*copy
+*Source:* inferred from selection-world copy rules and agent-world look-ahead-operator\*copy
 
 **L14-015** (Requirement, library: selection-world, capacity: selection-world, formerly W-TOP-018) — Every tied operator has ^name: library rules that return and print evaluations test ^super-operator.name.
 
@@ -7058,7 +7058,7 @@ Holds when the selection-world selection space is in use.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar:selection-world*elaborate*selection*pass-back-success; selection/... same rule (^superoperator.name)
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar:selection-world\*elaborate\*selection\*pass-back-success; selection/... same rule (^superoperator.name)
 
 ### Search control
 
@@ -7074,19 +7074,19 @@ Holds when the selection-world selection space is in use.
 (<sel> ^operator-selection not-indifferent)
 ```
 
-*Library rules:* selection-world*compare*selection*select*evaluate-operator*indifferent
+*Library rules:* selection-world\*compare\*selection\*select\*evaluate-operator\*indifferent
 
-*Source:* selection-world*compare*selection*select*evaluate-operator*indifferent (both libraries)
+*Source:* selection-world\*compare\*selection\*select\*evaluate-operator\*indifferent (both libraries)
 
 ### Substates (general)
 
 **L14-017** (Library definition, library: soar-base, selection-world, capacity: selection-world, formerly W-SUB-001) — selection-world relies on the soar-base rule that names a substate after its superoperator: the evaluation substate has ^name evaluate-operator only because of it.
 
-*Rationale:* Proposal rules such as evaluate-operator*propose*copy-task-state and evaluate-operator*elaborate*evaluate-operator*internal-actions test ^name evaluate-operator.
+*Rationale:* Proposal rules such as evaluate-operator\*propose\*copy-task-state and evaluate-operator\*elaborate\*evaluate-operator\*internal-actions test ^name evaluate-operator.
 
 *If violated:* evaluation substate does nothing
 
-*Library rules:* soar-base*elaborate*state*name; selection-world*elaborate*evaluate-operator*state*name
+*Library rules:* soar-base\*elaborate\*state\*name; selection-world\*elaborate\*evaluate-operator\*state\*name
 
 *Source:* soar-base/simple.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
@@ -7098,7 +7098,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* agent-world/Impasse__Operator_Conflict/elaborations.soar; selection-world (selection naming rule)
 
-**L14-019** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-002) — selection-world is loaded after agent-world and reads agent-world's structures: ^flags, the world and its objects, ^desireds, the cost model (^path-cost, ^better, ^cost-metric) and ^pre-conditions-satisfied. It holds every look-ahead rule: the copy of the evaluated operator (^look-ahead-operator, L14-044) and of each ^desired, the path cost in look-ahead, cutoff-search, constraint-failure evaluations, random continuation, and fail-subgoal in look-ahead (moved from agent-world and soar-base in v2.50, L6-019). finish-future-event, which also acts in the real state of a task with ^environment none, is agent-world's (L18-016). It does not create ^success <desireds>: agent-world does, in every state.
+**L14-019** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-002) — selection-world is loaded after agent-world and reads agent-world's structures: ^flags, the world and its objects, ^desireds, the cost model (^path-cost, ^better, ^cost-metric) and ^pre-conditions-satisfied. It holds every look-ahead rule: the copy of the evaluated operator (^look-ahead-operator, L14-044) and of each ^desired, the path cost in look-ahead, cutoff-search, constraint-failure evaluations, random continuation, and fail-subgoal in look-ahead (moved from agent-world and soar-base in v2.50, L6-019). finish-future-event, which also acts in the real state of a task with ^environment none, is agent-world's (L18-016). It does not create ^success &lt;desireds&gt;: agent-world does, in every state.
 
 *Rationale:* selection-world leaves these steps to agent-world.
 
@@ -7106,27 +7106,27 @@ Holds when the selection-world selection space is in use.
 
 *Library rules:* agent-world rules listed in source
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy, selection-world*elaborate*evaluate-operator*copy-desired; agent-world/elaborations/achieved-desireds.soar; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*select*constraint-failure-becomes-reject
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy, selection-world\*elaborate\*evaluate-operator\*copy-desired; agent-world/elaborations/achieved-desireds.soar; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject
 
-**L14-020** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-003) — When evaluate-operator is selected and no evaluation exists for its item, an ^evaluation object with ^super-operator <item> is created on the selection state, and the operator is linked to it (^evaluation <e>, o-supported).
+**L14-020** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-003) — When evaluate-operator is selected and no evaluation exists for its item, an ^evaluation object with ^super-operator &lt;item&gt; is created on the selection state, and the operator is linked to it (^evaluation &lt;e&gt;, o-supported).
 
 *Rationale:* The evaluation holds the result for that candidate.
 
 *If violated:* selection: duplicate evaluations for one item if evaluate-operator is reselected
 
-*Library rules:* selection-world*apply*selection*state*evaluation
+*Library rules:* selection-world\*apply\*selection\*state\*evaluation
 
 *See:* related L1-011 (overlap); L5-015 (overlap)
 
-*Source:* selection-world*apply*selection*state*evaluation, selection-world*apply*selection*evaluate-operator*evaluation (both libraries)
+*Source:* selection-world\*apply\*selection\*state\*evaluation, selection-world\*apply\*selection\*evaluate-operator\*evaluation (both libraries)
 
-**L14-021** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-004) — evaluate-operator is elaborated with ^superstate <the tied state> and ^super-problem-space <that state's ^problem-space>; the tied state therefore needs a ^problem-space.
+**L14-021** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-004) — evaluate-operator is elaborated with ^superstate &lt;the tied state&gt; and ^super-problem-space &lt;that state's ^problem-space&gt;; the tied state therefore needs a ^problem-space.
 
 *Rationale:* The evaluation substate finds the task state and problem space through the operator.
 
 *If violated:* look-ahead-operator is never created
 
-*Library rules:* selection-world*apply*selection*evaluate-operator*superstate; selection-world*apply*selection*evaluate-operator*super-problem-space
+*Library rules:* selection-world\*apply\*selection\*evaluate-operator\*superstate; selection-world\*apply\*selection\*evaluate-operator\*super-problem-space
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator.soar
 
@@ -7134,27 +7134,27 @@ Holds when the selection-world selection space is in use.
 
 *Rationale:* Marks the item as evaluated.
 
-*Library rules:* selection-world*elaborate*selection*evaluation*value
+*Library rules:* selection-world\*elaborate\*selection\*evaluation\*value
 
-*Source:* selection-world*elaborate*selection*evaluation*value; selection-world*propose*selection*evaluate-operator
+*Source:* selection-world\*elaborate\*selection\*evaluation\*value; selection-world\*propose\*selection\*evaluate-operator
 
 **L14-023** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-006) — The selection state has ^not-all-operators-evaluated true while some proposed evaluate-operator has no evaluation with ^value true, and ^found-value true once an evaluation has a value other than novalue.
 
 *Rationale:* Used to tell when all candidates have been evaluated with no useful value.
 
-*Source:* selection-world*elaborate*selection*state*all-objects-evaluated, selection-world*elaborate*selection*state*found-value-true (both)
+*Source:* selection-world\*elaborate\*selection\*state\*all-objects-evaluated, selection-world\*elaborate\*selection\*state\*found-value-true (both)
 
-**L14-024** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-007) — Every substate below a selection state has ^selection-superstate <the nearest enclosing selection state>, copied down through non-selection states. A selection state that has none is a top selection and has ^top-selection true.
+**L14-024** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-007) — Every substate below a selection state has ^selection-superstate &lt;the nearest enclosing selection state&gt;, copied down through non-selection states. A selection state that has none is a top selection and has ^top-selection true.
 
 *Rationale:* Lets rules find the evaluation being computed at any depth, and the outermost search.
 
-*Source:* selection-world/.../evaluate-operator/elaborations.soar:selection-world*elaborate*selection*selection-substate, *copy; Impasse__Operator_Tie/elaborations.soar:selection-world*elaborate*selection*top-selection
+*Source:* selection-world/.../evaluate-operator/elaborations.soar:selection-world\*elaborate\*selection\*selection-substate, \*copy; Impasse__Operator_Tie/elaborations.soar:selection-world\*elaborate\*selection\*top-selection
 
 **L14-025** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-008) — When the substate of a conflict impasse reaches a state no-change (^choices none), each conflicting item is rejected in the conflicted state.
 
 *Rationale:* An unresolved conflict means none of those operators is acceptable.
 
-*Source:* selection-world/Impasse__Operator_Tie/Impasse__State_No-Change/elaborations.soar:selection-world*compare*default*select*reject*conflict
+*Source:* selection-world/Impasse__Operator_Tie/Impasse__State_No-Change/elaborations.soar:selection-world\*compare\*default\*select\*reject\*conflict
 
 **L14-026** (Library definition, library: selection-world, capacity: selection-world, formerly W-SEL-009) — The look-ahead world copy copies every attribute of every world object except ^object-handle, ^duplicate-of and ^anchored (which it sets itself) and the attributes listed as ^dont-copy-object-attribute on the state's problem space. Derived (i-supported) object attributes are not recommended (L3-031, L3-035, L3-062, L5-004). A task that uses them lists every one there, on both problem-space rules (task state and MEA substate), so that the copy derives them again and holds no stale value. A task also lists there every object attribute that no rule tests in a look-ahead state (for example an input link such as ^derived-from-input, or a size or mass used only by external actions), so the copy omits it. ^fixed is copied as a link: the copy shares the original's ^fixed structure (L7-017); it is never listed as ^dont-copy-object-attribute. An object with ^static true is not copied at all (L7-028).
 
@@ -7180,7 +7180,7 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L3-031; L3-035; L3-062; L5-004; L7-017
 
-*Source:* JEL, 12 Nov 2026 (decision on LF-19); selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar: selection-world*elaborate*evaluate-operator*default-state-copy-object-attributes
+*Source:* JEL, 12 Nov 2026 (decision on LF-19); selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar: selection-world\*elaborate\*evaluate-operator\*default-state-copy-object-attributes
 
 ### Look-ahead / evaluation
 
@@ -7192,7 +7192,7 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L14-028 (overlap)
 
-*Source:* selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal; selection*select* rules
+*Source:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal; selection\*select\* rules
 
 **L14-028** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-002) — Evaluations become preferences in the tied state as follows. required-success: require. success and partial-success: best, when the desireds have no ^better and the selection has ^unary-success-best true (set when ^flags.optimize is false, ^flags.cost-metric is none, or ^flags.iterative-step is cost); otherwise a success wins only through pairwise cost comparisons (L16-041). indifferent: indifferent. failure and lose: reject. constraint-failure: reject. prohibit-failure: prohibit. partial-failure: worst. exhaustion-failure and no-evaluation: worst, at quiescence. failed-grounding: no preference (L14-067). depth-exceeded, depth-exhaustion and random-path-failure: no preference until the maximum depth, then worst (L16-031). Pairwise: success is better than partial-success, failure and partial-failure; partial-failure, exhaustion-failure and no-evaluation are better than failure; success and partial-success are better than exhaustion-failure and no-evaluation (L14-069).
 
@@ -7200,31 +7200,31 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L14-027 (overlap); L15-028
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*select*failure-evaluation-becomes-reject-preference (creates <), selection-world*compare*selection*select*exhaustion-failure-evaluation-becomes-worst-preference, selection-world*compare*selection*success-evaluation-better-than-failure, selection-world*compare*selection*exhaustion-evaluation-better-than-failure, selection-world*compare*selection*success-evaluation-equal-failure; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*select*constraint-failure-becomes-reject
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*select\*failure-evaluation-becomes-reject-preference (creates &lt;), selection-world\*compare\*selection\*select\*exhaustion-failure-evaluation-becomes-worst-preference, selection-world\*compare\*selection\*success-evaluation-better-than-failure, selection-world\*compare\*selection\*exhaustion-evaluation-better-than-failure, selection-world\*compare\*selection\*success-evaluation-equal-failure; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject
 
 **L14-029** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-003) — Preferences from evaluations are created for the operators of the tied state (the selection state's superstate), and only when the evaluation's goal (^desireds.duplicate-of) is that state's ^desireds.
 
 *Rationale:* Results are scoped to the goal they were computed for.
 
-*Source:* all selection*select* and selection*compare* rules
+*Source:* all selection\*select\* and selection\*compare\* rules
 
 **L14-030** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-004) — A nested look-ahead that reaches required-success passes back partial-success to the operator being evaluated one selection level up.
 
 *Rationale:* Lets a deeper success support the higher-level choice; the comment calls it dangerous because it can learn a non-optimal path.
 
-*Library rules:* selection-world*elaborate*selection*pass-back-success
+*Library rules:* selection-world\*elaborate\*selection\*pass-back-success
 
-*Source:* selection/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar:selection-world*elaborate*selection*pass-back-success; selection-world same file
+*Source:* selection/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar:selection-world\*elaborate\*selection\*pass-back-success; selection-world same file
 
 **L14-031** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-005) — When, at quiescence, a nested selection still has a tie and every tied operator has been evaluated (no ^not-all-operators-evaluated) without any value (no ^found-value: no numeric, symbolic or expected value other than no-value), the enclosing evaluation gets ^numeric-value no-value. Once closed, an operator with a no-value evaluation is worse than any operator whose evaluation has a numeric value other than no-value.
 
 *Rationale:* Propagates that nothing useful was found.
 
-*Library rules:* selection-world*apply*selection*evaluate-operator*all-operators-no-value; selection-world*elaborate*selection*state*found-value-true; selection-world*elaborate*selection*state*all-objects-evaluated; selection-world*compare*selection*no-value-evaluation-always-worse
+*Library rules:* selection-world\*apply\*selection\*evaluate-operator\*all-operators-no-value; selection-world\*elaborate\*selection\*state\*found-value-true; selection-world\*elaborate\*selection\*state\*all-objects-evaluated; selection-world\*compare\*selection\*no-value-evaluation-always-worse
 
-*Source:* selection*elaborate*evaluate-operator*all-operators-novalue; selection*compare*novalue-evaluation-always-worse
+*Source:* selection\*elaborate\*evaluate-operator\*all-operators-novalue; selection\*compare\*novalue-evaluation-always-worse
 
-**L14-032** (Requirement, library: selection-world, capacity: selection-world, formerly W-LAH-006) — For a numeric evaluation the task elaborates ^numeric-value <n> on the evaluation state (the state with the copied ^desireds); the library copies it to the evaluation.
+**L14-032** (Requirement, library: selection-world, capacity: selection-world, formerly W-LAH-006) — For a numeric evaluation the task elaborates ^numeric-value &lt;n&gt; on the evaluation state (the state with the copied ^desireds); the library copies it to the evaluation.
 
 *Rationale:* Numeric values let operators be ranked rather than accepted or rejected.
 
@@ -7232,21 +7232,21 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*English form:* The score of a situation is <measure> (for example the number of points).
+*English form:* The score of a situation is &lt;measure&gt; (for example the number of points).
 
 *Domain rationale:* When outcomes are compared by a number, the task says how it is computed.
 
-*Source:* selection-world*apply*evaluate-operator*numeric-evaluation*from-subgoal (both)
+*Source:* selection-world\*apply\*evaluate-operator\*numeric-evaluation\*from-subgoal (both)
 
-**L14-033** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-007) — When the tied state's desireds have ^best <value>, the best value a numeric evaluation can have, an operator whose numeric evaluation equals <value> gets a best preference, whichever way ^better points.
+**L14-033** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-007) — When the tied state's desireds have ^best &lt;value&gt;, the best value a numeric evaluation can have, an operator whose numeric evaluation equals &lt;value&gt; gets a best preference, whichever way ^better points.
 
 *Rationale:* An operator evaluated at the best possible value cannot be improved on (e.g. zero remaining cost).
 
-*Library rules:* selection-world*compare*selection*best-value-evaluation-becomes-best-preference
+*Library rules:* selection-world\*compare\*selection\*best-value-evaluation-becomes-best-preference
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*best-value-evaluation-becomes-best-preference (was prefer-lower-evaluation*0)
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*best-value-evaluation-becomes-best-preference (was prefer-lower-evaluation\*0)
 
-**L14-034** (Requirement, library: selection-world, capacity: selection-world, formerly W-LAH-008) — When the desireds have ^better, a success is returned only with a numeric value: the state must have both ^success <ds2> and ^numeric-value <n>. Success then creates no best preference; operators are ranked by numeric value.
+**L14-034** (Requirement, library: selection-world, capacity: selection-world, formerly W-LAH-008) — When the desireds have ^better, a success is returned only with a numeric value: the state must have both ^success &lt;ds2&gt; and ^numeric-value &lt;n&gt;. Success then creates no best preference; operators are ranked by numeric value.
 
 *Rationale:* With a quality measure, all successes are compared by cost.
 
@@ -7254,35 +7254,35 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*English form:* The goal is to reach <goal> with the <highest | lowest> <measure>.
+*English form:* The goal is to reach &lt;goal&gt; with the &lt;highest | lowest&gt; &lt;measure&gt;.
 
 *Domain rationale:* Some tasks want the best outcome, not just any.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:evaluate-operator*elaborate*symbolic-evaluation*from-subgoal*success*better; Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*select*success-evaluation-becomes-best-preference
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:evaluate-operator\*elaborate\*symbolic-evaluation\*from-subgoal\*success\*better; Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*select\*success-evaluation-becomes-best-preference
 
-**L14-035** (Choice, library: selection-world, capacity: selection-world, formerly W-LAH-009) — ^expected-value <v> elaborated on the evaluation state is copied to the evaluation and becomes a numeric-indifferent preference for the tied operator, for probabilistic or RL-style selection. Expected values only steer the choice under a policy that follows them: the library's epsilon-greedy (L6-009) or Boltzmann at a low temperature; under Soar's default softmax, values as close as -1, 0 and +1 give the moves about equal probability.
+**L14-035** (Choice, library: selection-world, capacity: selection-world, formerly W-LAH-009) — ^expected-value &lt;v&gt; elaborated on the evaluation state is copied to the evaluation and becomes a numeric-indifferent preference for the tied operator, for probabilistic or RL-style selection. Expected values only steer the choice under a policy that follows them: the library's epsilon-greedy (L6-009) or Boltzmann at a low temperature; under Soar's default softmax, values as close as -1, 0 and +1 give the moves about equal probability.
 
 *Rationale:* Expected values bias selection rather than rank strictly.
 
-*Source:* selection-world*apply*evaluate-operator*expected-evaluation*from-subgoal, selection-world*compare*selection*evaluation*expected-values (both)
+*Source:* selection-world\*apply\*evaluate-operator\*expected-evaluation\*from-subgoal, selection-world\*compare\*selection\*evaluation\*expected-values (both)
 
 **L14-036** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-010) — selection-world creates no reward and does not use ^reward-link; its only numeric preference comes from ^expected-value. (agent-world has a reward rule for ^flags.rl true, L11-006.)
 
 *Rationale:* No reward conventions are defined by these libraries.
 
-*Source:* selection/*, selection-world/* (absence); agent-world/elaborations/reward.soar
+*Source:* selection/\*, selection-world/\* (absence); agent-world/elaborations/reward.soar
 
 **L14-037** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-011) — A constraint-failure impasse anywhere below the selection state (found through ^selection-superstate) counts as exhaustion-failure for the operator being evaluated.
 
 *Rationale:* No operator can be chosen, so the path is a dead end.
 
-*Source:* Operator_Constraint-Failure/elaborations.soar:selection-world*apply*evaluate-operator*evaluation*failure*constraint-failure (both)
+*Source:* Operator_Constraint-Failure/elaborations.soar:selection-world\*apply\*evaluate-operator\*evaluation\*failure\*constraint-failure (both)
 
 **L14-038** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-012) — Two stacked state no-change impasses under the evaluation substate give exhaustion-failure for the operator being evaluated.
 
 *Rationale:* Nothing more can be done from that state.
 
-*Source:* State_No-Change/State_No-Change/elaborations.soar:selection-world*apply*evaluate-operator*evaluation*failure*no-operators (both)
+*Source:* State_No-Change/State_No-Change/elaborations.soar:selection-world\*apply\*evaluate-operator\*evaluation\*failure\*no-operators (both)
 
 **L14-039** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-013) — A state no-change directly under the evaluate-operator substate, with no ^world.future-event pending, gives the evaluation ^symbolic-value failure (not exhaustion-failure).
 
@@ -7290,7 +7290,7 @@ Holds when the selection-world selection space is in use.
 
 *If violated:* look-ahead never terminates
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/Impasse__State_No-Change/elaborations.soar:selection-world*apply*state-no-change*selected*failure*during*evaluation*reject-operator; soar-base/simple.soar:soar-base*propose*top-ps*wait excludes evaluate-operator
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/Impasse__State_No-Change/elaborations.soar:selection-world\*apply\*state-no-change\*selected\*failure\*during\*evaluation\*reject-operator; soar-base/simple.soar:soar-base\*propose\*top-ps\*wait excludes evaluate-operator
 
 **L14-040** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-014) — The library does not detect a state that repeats an earlier state. ^duplicate-of only maps a copied object, operator or desired to its original.
 
@@ -7314,13 +7314,13 @@ Holds when the selection-world selection space is in use.
 
 *Rationale:* The world has a fixed structure (objects with handles, binary relations), so one generic copy works.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions, selection-world*apply*evaluate-operator*state*world-copy
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions, selection-world\*apply\*evaluate-operator\*state\*world-copy
 
-**L14-042** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-016) — The evaluate-operator substate is a hypothetical top state: ^top-state <itself>, ^real false, ^internal-actions true, ^deep-copy-world true.
+**L14-042** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-016) — The evaluate-operator substate is a hypothetical top state: ^top-state &lt;itself&gt;, ^real false, ^internal-actions true, ^deep-copy-world true.
 
 *Rationale:* The look-ahead runs the task's own rules on the copied world.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions, selection-world*elaborate*evaluate-operator*state*name
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions, selection-world\*elaborate\*evaluate-operator\*state\*name
 
 **L14-043** (Library definition, library: selection-world, capacity: selection-world, formerly W-LAH-017) — The copied world is built by elaborations (i-supported), not by an operator; look-ahead operators then change it with o-supported actions.
 
@@ -7328,17 +7328,17 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
-**L14-044** (Library definition, library: selection-world, capacity: selection-world, status: Accepted, formerly W-LAH-018) — The evaluated operator is selected first in the evaluation substate through a require preference on the operator that is both ^look-ahead-operator and ^untried-tied-operator. agent-world makes ^look-ahead-operator a copy of the tied operator: a new object with ^copied-from <the original> and every attribute of the original except ^evaluation and ^super-operator, with the same values, except that its ^desireds (the operator's preconditions) is its own: a new desireds object with ^copied-from <the original desireds> and every attribute of the original desireds (its ^desired structures shared) except the achieved and unachieved counts, which are computed for the copy; ^next-desireds is copied the same way.
+**L14-044** (Library definition, library: selection-world, capacity: selection-world, status: Accepted, formerly W-LAH-018) — The evaluated operator is selected first in the evaluation substate through a require preference on the operator that is both ^look-ahead-operator and ^untried-tied-operator. agent-world makes ^look-ahead-operator a copy of the tied operator: a new object with ^copied-from &lt;the original&gt; and every attribute of the original except ^evaluation and ^super-operator, with the same values, except that its ^desireds (the operator's preconditions) is its own: a new desireds object with ^copied-from &lt;the original desireds&gt; and every attribute of the original desireds (its ^desired structures shared) except the achieved and unachieved counts, which are computed for the copy; ^next-desireds is copied the same way.
 
 *Rationale:* The look-ahead should start with the operator being evaluated. Achievement of the copy's preconditions is decided in the look-ahead world, so it must not change the original's.
 
-*If violated:* The o-supported achievement rules for the selected operator (agent-world*apply*operator*acheived-desired*handle, *anchored-only, *info) mark the real operator's preconditions achieved from a look-ahead world; the marks stay after the look-ahead, so a later look-ahead (or the real state) treats unmet preconditions as met: illegal moves in look-ahead, a Soar crash in a gen3 Tower of Hanoi agent.
+*If violated:* The o-supported achievement rules for the selected operator (agent-world\*apply\*operator\*acheived-desired\*handle, \*anchored-only, \*info) mark the real operator's preconditions achieved from a look-ahead world; the marks stay after the look-ahead, so a later look-ahead (or the real state) treats unmet preconditions as met: illegal moves in look-ahead, a Soar crash in a gen3 Tower of Hanoi agent.
 
-*Library rules:* selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy, *copy*attributes, *copy*desireds, *copy*next-desireds, *copy*desireds*attributes
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy, \*copy\*attributes, \*copy\*desireds, \*copy\*next-desireds, \*copy\*desireds\*attributes
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world*compare*evaluate-operator*look-ahead; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world\*compare\*evaluate-operator\*look-ahead; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy
 
-**L14-070** (Choice, library: selection-world, capacity: selection-world, status: Accepted, formerly L20-025) — A task may propose the evaluated operator again in the look-ahead state (its arguments are then objects of the look-ahead world) and mark that proposal (<eval-state> ^duplicate-look-ahead-operator <op>). With the mark, selection-world neither proposes nor requires its own copy of the evaluated operator (L14-044), and applying the marked operator counts as trying the evaluated one. Without it the library's copy is used. object-world tests either one to detect that find-object itself is being evaluated (L13-020). Today only the task marks duplicates (Thor-Soar: eight rules by operator name).
+**L14-070** (Choice, library: selection-world, capacity: selection-world, status: Accepted, formerly L20-025) — A task may propose the evaluated operator again in the look-ahead state (its arguments are then objects of the look-ahead world) and mark that proposal (&lt;eval-state&gt; ^duplicate-look-ahead-operator &lt;op&gt;). With the mark, selection-world neither proposes nor requires its own copy of the evaluated operator (L14-044), and applying the marked operator counts as trying the evaluated one. Without it the library's copy is used. object-world tests either one to detect that find-object itself is being evaluated (L13-020). Today only the task marks duplicates (Thor-Soar: eight rules by operator name).
 
 *Rationale:* ID must know which proposed operator is the one being evaluated in order to force it.
 
@@ -7346,7 +7346,7 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*Library rules:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar (selection-world*apply*look-ahead*tried-tied-operator*duplicate), task-operator.soar; thor-soar/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
+*Library rules:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar (selection-world\*apply\*look-ahead\*tried-tied-operator\*duplicate), task-operator.soar; thor-soar/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
 *English form:*
 
@@ -7362,101 +7362,101 @@ Holds when the selection-world selection space is in use.
 
 ### Evaluation values
 
-**L14-058** (Library definition, library: agent-world, selection-world, capacity: selection-world) — Evaluation value success: An evaluation is success when the look-ahead reaches a state with ^success <desireds> for the evaluation's desireds: agent-world sets it when every desired is achieved (agent-world/elaborations/achieved-desireds.soar), or a task rule sets it. With no cost metric only ^symbolic-value success is returned; with a cost metric the evaluation also gets ^numeric-value (the path cost, or the net value when the task supplies ^state-value). Preference: best for a lone success when the selection has ^unary-success-best true (L14-028), better than failure and partial-failure, and compared by cost against other successes (L16-041, L15-020 to L15-023). Learned into chunks. Kept across depth increments (L16-030). After a random continuation a success is returned as usual (L4-004).
+**L14-058** (Library definition, library: agent-world, selection-world, capacity: selection-world) — Evaluation value success: An evaluation is success when the look-ahead reaches a state with ^success &lt;desireds&gt; for the evaluation's desireds: agent-world sets it when every desired is achieved (agent-world/elaborations/achieved-desireds.soar), or a task rule sets it. With no cost metric only ^symbolic-value success is returned; with a cost metric the evaluation also gets ^numeric-value (the path cost, or the net value when the task supplies ^state-value). Preference: best for a lone success when the selection has ^unary-success-best true (L14-028), better than failure and partial-failure, and compared by cost against other successes (L16-041, L15-020 to L15-023). Learned into chunks. Kept across depth increments (L16-030). After a random continuation a success is returned as usual (L4-004).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* agent-world*elaborate*desired-count<N>*achieved-<N>, N = 0 to 10; selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success, *success*state-value, *success*cost-cap; selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost, *path-cost*cost-cap, *net-value
+*Library rules:* agent-world\*elaborate\*desired-count&lt;N&gt;\*achieved-&lt;N&gt;, N = 0 to 10; selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*success, \*success\*state-value, \*success\*cost-cap; selection-world\*apply\*evaluate-operator\*numeric-evaluation-return\*path-cost, \*path-cost\*cost-cap, \*net-value
 
 *See:* related L14-013; L16-040; L16-031
 
 *Source:* agent-world/elaborations/achieved-desireds.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
-**L14-059** (Library definition, library: selection-world, capacity: selection-world) — Evaluation value failure: An evaluation is failure when (a) a task rule marks the look-ahead state ^failure <desireds> (a state from which the desireds cannot be achieved, such as an illegal missionaries-and-cannibals bank); (b) the look-ahead reaches a dead end (no operator applies: a state no-change below the task operator) and no sibling evaluation of the nearest tie is depth-limited (initialize-failure-evaluation, initialize-failure-evaluation2); (c) every operator of a nested tie failed (all-evaluations-failed); or (d) the look-ahead state has no operator to choose (a state no-change with no choices) while no future event is pending (selection-world*apply*state-no-change*selected*failure*during*evaluation*reject-operator). Preference: reject; two failures are indifferent (L16-040); success and partial-failure are better. Cases (a) and (c) are learned into chunks; cases (b) and (d) are created by rules that test ^quiescence t, so no chunk is learned from them. Kept across depth increments (L16-030). After a random continuation, or for a dead end on a random path, the evaluation is random-path-failure instead (L16-047).
+**L14-059** (Library definition, library: selection-world, capacity: selection-world) — Evaluation value failure: An evaluation is failure when (a) a task rule marks the look-ahead state ^failure &lt;desireds&gt; (a state from which the desireds cannot be achieved, such as an illegal missionaries-and-cannibals bank); (b) the look-ahead reaches a dead end (no operator applies: a state no-change below the task operator) and no sibling evaluation of the nearest tie is depth-limited (initialize-failure-evaluation, initialize-failure-evaluation2); (c) every operator of a nested tie failed (all-evaluations-failed); or (d) the look-ahead state has no operator to choose (a state no-change with no choices) while no future event is pending (selection-world\*apply\*state-no-change\*selected\*failure\*during\*evaluation\*reject-operator). Preference: reject; two failures are indifferent (L16-040); success and partial-failure are better. Cases (a) and (c) are learned into chunks; cases (b) and (d) are created by rules that test ^quiescence t, so no chunk is learned from them. Kept across depth increments (L16-030). After a random continuation, or for a dead end on a random path, the evaluation is random-path-failure instead (L16-047).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*apply*initialize-failure-evaluation, *2; selection-world*apply*all-evaluations-failed; selection-world*apply*state-no-change*selected*failure*during*evaluation*reject-operator; selection-world*compare*selection*select*failure-evaluation-becomes-reject-preference
+*Library rules:* selection-world\*apply\*initialize-failure-evaluation, \*2; selection-world\*apply\*all-evaluations-failed; selection-world\*apply\*state-no-change\*selected\*failure\*during\*evaluation\*reject-operator; selection-world\*compare\*selection\*select\*failure-evaluation-becomes-reject-preference
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-060** (Choice, library: selection-world, capacity: selection-world) — Evaluation value partial-failure: Set by a task rule: ^partial-failure <desireds> on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal copies it to the evaluation). Meaning: a state that is bad but not hopeless. Preference: worst, and better than failure. Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
+**L14-060** (Choice, library: selection-world, capacity: selection-world) — Evaluation value partial-failure: Set by a task rule: ^partial-failure &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: a state that is bad but not hopeless. Preference: worst, and better than failure. Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*compare*selection*select*partial-failure-evaluation-becomes-worst-preference; *partial-failure-evaluation-better-than-failure
+*Library rules:* selection-world\*compare\*selection\*select\*partial-failure-evaluation-becomes-worst-preference; \*partial-failure-evaluation-better-than-failure
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-061** (Choice, library: selection-world, capacity: selection-world) — Evaluation value exhaustion-failure: the look-ahead below the operator ran out of things to do without reaching a verdict. The library sets it in two cases: two stacked state no-changes below the evaluate-operator state (L14-038), and a constraint-failure impasse below the selection (L14-037). A task rule may also mark a look-ahead state ^exhaustion-failure <desireds>; the mark is copied to the evaluation. It is not used for an operator that look-ahead cannot evaluate at all: that is no-evaluation (L14-074). Preference: worst, at quiescence; better than failure; worse than success and partial-success (L14-069); two are indifferent; at the maximum depth, worst (L16-031). Not chunked (L14-045). Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
+**L14-061** (Choice, library: selection-world, capacity: selection-world) — Evaluation value exhaustion-failure: the look-ahead below the operator ran out of things to do without reaching a verdict. The library sets it in two cases: two stacked state no-changes below the evaluate-operator state (L14-038), and a constraint-failure impasse below the selection (L14-037). A task rule may also mark a look-ahead state ^exhaustion-failure &lt;desireds&gt;; the mark is copied to the evaluation. It is not used for an operator that look-ahead cannot evaluate at all: that is no-evaluation (L14-074). Preference: worst, at quiescence; better than failure; worse than success and partial-success (L14-069); two are indifferent; at the maximum depth, worst (L16-031). Not chunked (L14-045). Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*apply*evaluate-operator*evaluation*failure*no-operators; selection-world*apply*evaluate-operator*evaluation*failure*constraint-failure; selection-world*compare*selection*select*exhaustion-failure-evaluation-becomes-worst-preference
+*Library rules:* selection-world\*apply\*evaluate-operator\*evaluation\*failure\*no-operators; selection-world\*apply\*evaluate-operator\*evaluation\*failure\*constraint-failure; selection-world\*compare\*selection\*select\*exhaustion-failure-evaluation-becomes-worst-preference
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-062** (Choice, library: selection-world, capacity: selection-world) — Evaluation value prohibit-failure: Set by a task rule: ^prohibit-failure <desireds> on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal copies it to the evaluation). Meaning: the operator must never be selected in this situation. Preference: prohibit (~). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
+**L14-062** (Choice, library: selection-world, capacity: selection-world) — Evaluation value prohibit-failure: Set by a task rule: ^prohibit-failure &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the operator must never be selected in this situation. Preference: prohibit (~). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*compare*selection*select*prohibit-failure-evaluation-becomes-prohibit-preference
+*Library rules:* selection-world\*compare\*selection\*select\*prohibit-failure-evaluation-becomes-prohibit-preference
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-063** (Choice, library: selection-world, capacity: selection-world) — Evaluation value required-success: Set by a task rule: ^required-success <desireds> on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal copies it to the evaluation). Meaning: the operator must be selected. Preference: require (!). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as usual, as a success is.
+**L14-063** (Choice, library: selection-world, capacity: selection-world) — Evaluation value required-success: Set by a task rule: ^required-success &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the operator must be selected. Preference: require (!). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as usual, as a success is.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*compare*selection*select*required-success-evaluation-becomes-required-preference
+*Library rules:* selection-world\*compare\*selection\*select\*required-success-evaluation-becomes-required-preference
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-064** (Choice, library: selection-world, capacity: selection-world) — Evaluation value partial-success: Set by a task rule: ^partial-success <desireds> on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal copies it to the evaluation). Meaning: progress toward the desireds without achieving them. Preference: best, as for success (L14-028); better than failure, partial-failure, exhaustion-failure and no-evaluation; under first-success, worse than success. Iterative deepening treats it as provisional (L16-040). Learned into chunks. Recomputed after a depth increment (L16-030). After a random continuation it is returned as usual, as a success is.
+**L14-064** (Choice, library: selection-world, capacity: selection-world) — Evaluation value partial-success: Set by a task rule: ^partial-success &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: progress toward the desireds without achieving them. Preference: best, as for success (L14-028); better than failure, partial-failure, exhaustion-failure and no-evaluation; under first-success, worse than success. Iterative deepening treats it as provisional (L16-040). Learned into chunks. Recomputed after a depth increment (L16-030). After a random continuation it is returned as usual, as a success is.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*compare*selection*success-evaluation-better-than-failure; first-success: *success-evaluation-better-than-partial-success
+*Library rules:* selection-world\*compare\*selection\*success-evaluation-better-than-failure; first-success: \*success-evaluation-better-than-partial-success
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-065** (Choice, library: selection-world, capacity: selection-world) — Evaluation value indifferent: Set by a task rule: ^indifferent <desireds> on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal copies it to the evaluation). Meaning: the task states that this operator is as good as any other. Preference: indifferent (=). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as usual.
+**L14-065** (Choice, library: selection-world, capacity: selection-world) — Evaluation value indifferent: Set by a task rule: ^indifferent &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the task states that this operator is as good as any other. Preference: indifferent (=). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as usual.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*compare*selection*select*indifferent-evaluation-becomes-indifferent-preference
+*Library rules:* selection-world\*compare\*selection\*select\*indifferent-evaluation-becomes-indifferent-preference
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-066** (Library definition, library: selection-world, capacity: selection-world) — Evaluation value constraint-failure: An evaluation is constraint-failure when the look-ahead reaches an operator constraint-failure impasse (conflicting require or prohibit preferences, often from task rules) and the state has ^constraint-failure <desireds>; the evaluation also gets the ^failure-string. Preference: reject (selection-world*compare*selection*select*constraint-failure-becomes-reject, L15-018); two constraint-failures are indifferent (L16-040). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
+**L14-066** (Library definition, library: selection-world, capacity: selection-world) — Evaluation value constraint-failure: An evaluation is constraint-failure when the look-ahead reaches an operator constraint-failure impasse (conflicting require or prohibit preferences, often from task rules) and the state has ^constraint-failure &lt;desireds&gt;; the evaluation also gets the ^failure-string. Preference: reject (selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject, L15-018); two constraint-failures are indifferent (L16-040). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*constraint-failure
+*Library rules:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*constraint-failure
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-067** (Library definition, library: object-world, capacity: selection-world) — Evaluation value failed-grounding: An evaluation is failed-grounding (object-world) when the look-ahead needs an object of a class that cannot be anchored to any object in the scene (for example a knife in a drawer not yet explored); the need to find it is pushed up to the real state, which can lead to exploration. Set by object-world*apply*failed-grounding*selection with ^failed-grounding-info <info>. Preference: none. Instead the selection adds a desired carrying <info> to the tied state's desireds and marks it ^preferred-desired (object-world*elaborate*selection*failed-grounding*preferred-desired), so the state above works on grounding the object. Learned into chunks. Recomputed after a depth increment (L16-030). It is set directly on the evaluation, so it is not changed after a random continuation.
+**L14-067** (Library definition, library: object-world, capacity: selection-world) — Evaluation value failed-grounding: An evaluation is failed-grounding (object-world) when the look-ahead needs an object of a class that cannot be anchored to any object in the scene (for example a knife in a drawer not yet explored); the need to find it is pushed up to the real state, which can lead to exploration. Set by object-world\*apply\*failed-grounding\*selection with ^failed-grounding-info &lt;info&gt;. Preference: none. Instead the selection adds a desired carrying &lt;info&gt; to the tied state's desireds and marks it ^preferred-desired (object-world\*elaborate\*selection\*failed-grounding\*preferred-desired), so the state above works on grounding the object. Learned into chunks. Recomputed after a depth increment (L16-030). It is set directly on the evaluation, so it is not changed after a random continuation.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* object-world*propose*failed-grounding; object-world*apply*failed-grounding*selection
+*Library rules:* object-world\*propose\*failed-grounding; object-world\*apply\*failed-grounding\*selection
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-069** (Library definition, library: selection-world, capacity: selection-world, status: Accepted) — A success or partial-success evaluation is better than an exhaustion-failure or no-evaluation evaluation of another operator of the same tie (selection-world*compare*selection*success-evaluation-better-than-exhaustion-failure). The rule tests ^quiescence t, as the exhaustion-failure worst rule does, so no chunk is built over it.
+**L14-069** (Library definition, library: selection-world, capacity: selection-world, status: Accepted) — A success or partial-success evaluation is better than an exhaustion-failure or no-evaluation evaluation of another operator of the same tie (selection-world\*compare\*selection\*success-evaluation-better-than-exhaustion-failure). The rule tests ^quiescence t, as the exhaustion-failure worst rule does, so no chunk is built over it.
 
 *Rationale:* An exhaustion-failure becomes a worst preference; when the operator with the success also has a worst preference, nothing else ranks the two.
 
 *If violated:* The tie stays; the nested selection reaches a state no-change that no failure-evaluation rule closes and the look-ahead waits until the decision limit (Thor-Soar, make-toast-on-plate-plate-on-countertop, 4 Dec 2026).
 
-*Library rules:* selection-world*compare*selection*success-evaluation-better-than-exhaustion-failure
+*Library rules:* selection-world\*compare\*selection\*success-evaluation-better-than-exhaustion-failure
 
 *See:* related L14-013; L14-027; L14-028
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L14-074** (Library definition, library: selection-world, object-world, capacity: selection-world, status: Accepted) — Evaluation value no-evaluation: look-ahead cannot evaluate the operator, so there is no verdict on it. A rule marks the evaluate-operator state, or a state below it whose desireds are a copy of the evaluation's, ^no-evaluation <desireds>; the mark is copied to the evaluation. object-world sets it when find-object itself is the operator being evaluated (L13-020); a task may set it for an operator of its own that look-ahead cannot simulate. Preference: the same as exhaustion-failure (L14-061): worst, at quiescence; better than failure; worse than success and partial-success; two are indifferent. Not chunked. It is kept across depth increments (a deeper search does not change it). After a random continuation it is returned as random-path-failure, like the failures (L4-004, L16-047).
+**L14-074** (Library definition, library: selection-world, object-world, capacity: selection-world, status: Accepted) — Evaluation value no-evaluation: look-ahead cannot evaluate the operator, so there is no verdict on it. A rule marks the evaluate-operator state, or a state below it whose desireds are a copy of the evaluation's, ^no-evaluation &lt;desireds&gt;; the mark is copied to the evaluation. object-world sets it when find-object itself is the operator being evaluated (L13-020); a task may set it for an operator of its own that look-ahead cannot simulate. Preference: the same as exhaustion-failure (L14-061): worst, at quiescence; better than failure; worse than success and partial-success; two are indifferent. Not chunked. It is kept across depth increments (a deeper search does not change it). After a random continuation it is returned as random-path-failure, like the failures (L4-004, L16-047).
 
 *Rationale:* An operator that was never evaluated is not one whose alternatives ran out; a separate name says why the operator is a last resort. Before 4 Dec 2026 exhaustion-failure was used for this only because it gives a worst preference without a chunk.
 
@@ -7466,9 +7466,9 @@ Holds when the selection-world selection space is in use.
 (<superstate> ^no-evaluation <desireds>) in object-world*apply*assume-successful-grounding*failue-if-would-assume-ground
 ```
 
-*Task supplies:* Optional: ^no-evaluation <desireds> on a look-ahead state
+*Task supplies:* Optional: ^no-evaluation &lt;desireds&gt; on a look-ahead state
 
-*Library rules:* selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure; selection-world*compare*selection*select*exhaustion-failure-evaluation-becomes-worst-preference; object-world*apply*assume-successful-grounding*failue-if-would-assume-ground
+*Library rules:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*failure; selection-world\*compare\*selection\*select\*exhaustion-failure-evaluation-becomes-worst-preference; object-world\*apply\*assume-successful-grounding\*failue-if-would-assume-ground
 
 *English form:*
 
@@ -7482,15 +7482,15 @@ Holds when the selection-world selection space is in use.
 
 *Source:* JL, 4 Dec 2026 (selection-world review)
 
-**L14-075** (Library definition, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value lose: the loss of a two-player game. A game rule marks the evaluate-operator state, or a state below it whose desireds are a copy of the evaluation's, ^lose <desireds>; the mark is copied to the evaluation. Preference: reject, as for failure (L14-028). It is kept across depth increments. After a random continuation it is returned as random-path-failure (L16-047). There is no matching win value: a win is success or required-success. Learned into chunks.
+**L14-075** (Library definition, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value lose: the loss of a two-player game. A game rule marks the evaluate-operator state, or a state below it whose desireds are a copy of the evaluation's, ^lose &lt;desireds&gt;; the mark is copied to the evaluation. Preference: reject, as for failure (L14-028). It is kept across depth increments. After a random continuation it is returned as random-path-failure (L16-047). There is no matching win value: a win is success or required-success. Learned into chunks.
 
 *Rationale:* A loss is a property of the game position, distinct from a state from which the goal cannot be reached; the name keeps game rules readable (JL).
 
-*Task supplies:* Optional (two-player games): ^lose <desireds> on a look-ahead state
+*Task supplies:* Optional (two-player games): ^lose &lt;desireds&gt; on a look-ahead state
 
-*Library rules:* selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure; selection-world*compare*selection*select*failure-evaluation-becomes-reject-preference
+*Library rules:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*failure; selection-world\*compare\*selection\*select\*failure-evaluation-becomes-reject-preference
 
-*English form:* The game is lost when <condition>.
+*English form:* The game is lost when &lt;condition&gt;.
 
 *Domain rationale:* Two-player games have a losing condition for the agent.
 
@@ -7510,7 +7510,7 @@ Holds when the selection-world selection space is in use.
 
 *Library rules:* None
 
-*English form:* It scores a situation as <scoring rule>; higher is better.
+*English form:* It scores a situation as &lt;scoring rule&gt;; higher is better.
 
 *Domain rationale:* When goals are kept rather than reached, the task says how situations are compared.
 
@@ -7556,7 +7556,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/_flags.soar; selection-world/_flags.soar; agent-world/_flags.soar
 
-**L14-050** (Choice, library: selection-world, capacity: selection-world) — Set ^optimize true only with a cost metric, when the task needs the cheapest plan and the cheapest plan may be longer than the shortest (operator costs differ). Costs must be positive (^min-step-cost) and any ^estimated-remaining-cost must never overestimate the remaining cost. Otherwise leave it false. ^cost-quantum q (no default) makes each new cost cap the old cap plus q, instead of the smallest cut-off bound above it (IDA*).
+**L14-050** (Choice, library: selection-world, capacity: selection-world) — Set ^optimize true only with a cost metric, when the task needs the cheapest plan and the cheapest plan may be longer than the shortest (operator costs differ). Costs must be positive (^min-step-cost) and any ^estimated-remaining-cost must never overestimate the remaining cost. Otherwise leave it false. ^cost-quantum q (no default) makes each new cost cap the old cap plus q, instead of the smallest cut-off bound above it (IDA\*).
 
 *Rationale:* optimize false returns the cheapest path at the first successful depth, which is already optimal when costs are uniform; v2.34 found no better plans with optimize true on tasks without costs.
 
@@ -7614,7 +7614,7 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* Flag overrides (^flag-override) when a reason applies
 
-*English form:* The longest plan the task can need is <N> steps.
+*English form:* The longest plan the task can need is &lt;N&gt; steps.
 
 *Domain rationale:* Bounds how far the search goes.
 
@@ -7682,7 +7682,7 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* ^flag-override.cost-weight
 
-*English form:* Value of a situation: <measure>; one unit of value is worth <k> units of cost.
+*English form:* Value of a situation: &lt;measure&gt;; one unit of value is worth &lt;k&gt; units of cost.
 
 *Domain rationale:* Trading value against cost is part of the task statement.
 
@@ -7694,13 +7694,13 @@ Holds when the selection-world selection space is in use.
 
 *If violated:* events missing in look-ahead
 
-*Source:* selection-world/.../elaborations.soar:selection-world*elaborate*evaluate-operator*default-state-copy-relation*future-event, *property-change, *primary-property-change, *new-desired
+*Source:* selection-world/.../elaborations.soar:selection-world\*elaborate\*evaluate-operator\*default-state-copy-relation\*future-event, \*property-change, \*primary-property-change, \*new-desired
 
 **L14-072** (Library definition, library: selection-world, capacity: selection-world, formerly L20-036; W-TIM-015) — The copied world gets ^anchored-world from the old world (false if absent).
 
 *Rationale:* Look-ahead time starts from a fixed reference.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*time*anchored-world, *anchored-world*false, *initialize-room*false; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*time*copy*lock-in, *time*copy
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*time\*anchored-world, \*anchored-world\*false, \*initialize-room\*false; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*time\*copy\*lock-in, \*time\*copy
 
 **L14-073** (Library definition, library: selection-world, capacity: selection-world, formerly L20-018; W-SCT-012) — An evaluation with ^failure-cutoff true and no numeric value gives its operator a worst preference.
 
@@ -7708,7 +7708,7 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L16-030 (overlap)
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*worse*failure-cutoff-numeric-value2; selection-world/Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*worse\*failure-cutoff-numeric-value2; selection-world/Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar
 
 ### Learning: chunking
 
@@ -7720,15 +7720,15 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L5-024 (general form)
 
-*Source:* _firstload.soar 'Change made for Soar 9.0' (both); selection*select*exhaustion-failure-evaluation-becomes-*
+*Source:* _firstload.soar 'Change made for Soar 9.0' (both); selection\*select\*exhaustion-failure-evaluation-becomes-\*
 
 **L14-046** (Library definition, library: selection-world, capacity: selection-world, formerly W-CHK-008) — Selection states (^name selection) and evaluate-operator substates call force-learn, so selection and evaluation results are chunked also when learning is restricted to flagged states (chunk only).
 
 *Rationale:* Look-ahead results, and the preferences a selection state creates from them, should be learned.
 
-*Library rules:* selection-world*elaborate*selection*force-learn; selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions
+*Library rules:* selection-world\*elaborate\*selection\*force-learn; selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*elaborate*selection*force-learn (v2.45; was thor-soar Impasse__Operator_Tie*elaborate*state*force-learn); selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*evaluate-operator*internal-actions
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*elaborate\*selection\*force-learn (v2.45; was thor-soar Impasse__Operator_Tie\*elaborate\*state\*force-learn); selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions
 
 **L14-047** (Library definition, library: selection-world, capacity: selection-world, formerly W-CHK-009) — selection-world sets multi-attributes evaluation 5 (a matching hint for the multi-valued ^evaluation attribute).
 
@@ -7779,43 +7779,43 @@ Substates and search control in general, and look-ahead with its cost when in us
 
 *Rationale:* Internal bookkeeping (grounding, init, desireds management) runs before world actions.
 
-*Library rules:* agent-world*compare*task-operator-non-task-operator
+*Library rules:* agent-world\*compare\*task-operator-non-task-operator
 
 *See:* related L9-023 (overlap); L15-027
 
-*Source:* agent-world/elaborations/search-control.soar:agent-world*compare*task-operator-non-task-operator
+*Source:* agent-world/elaborations/search-control.soar:agent-world\*compare\*task-operator-non-task-operator
 
-**L15-002** (Choice, library: all programs, formerly W-SCT-005) — Preferences among desireds are stated on the desireds structure: ^preferred-desired <d> gives best to operators with ^super-desired <d>; ^avoid-desired <d> gives worst; ^preferred-indifferent <d> gives indifferent; ^super-preferred-desired <d1> with ^preferred-desired <d2> makes the operator for <d1> better than the one for <d2>. They apply when the structures are present and ^flags.desired-preferences is true (default true; false ignores them, so look-ahead decides).
+**L15-002** (Choice, library: all programs, formerly W-SCT-005) — Preferences among desireds are stated on the desireds structure: ^preferred-desired &lt;d&gt; gives best to operators with ^super-desired &lt;d&gt;; ^avoid-desired &lt;d&gt; gives worst; ^preferred-indifferent &lt;d&gt; gives indifferent; ^super-preferred-desired &lt;d1&gt; with ^preferred-desired &lt;d2&gt; makes the operator for &lt;d1&gt; better than the one for &lt;d2&gt;. They apply when the structures are present and ^flags.desired-preferences is true (default true; false ignores them, so look-ahead decides).
 
 *Rationale:* Declarative ordering of which desired to pursue.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*compare*preferred-desired*search-control; *avoid-desired*; *preferred-indifferent*; *superpreferred-desired*; object-world*compare*avoid-desired*search-control*failed-grounding; default agent-world*elaborate*flags*default*desired-preferences
+*Library rules:* agent-world\*compare\*preferred-desired\*search-control; \*avoid-desired\*; \*preferred-indifferent\*; \*superpreferred-desired\*; object-world\*compare\*avoid-desired\*search-control\*failed-grounding; default agent-world\*elaborate\*flags\*default\*desired-preferences
 
-*English form:* Work on <precondition> first. / Leave <precondition> for last. / Any of <preconditions> may come first.
+*English form:* Work on &lt;precondition&gt; first. / Leave &lt;precondition&gt; for last. / Any of &lt;preconditions&gt; may come first.
 
 *Domain rationale:* Some preconditions are best achieved early (opening a container before carrying things to it) and some late (moving next to it).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^avoid-desired etc.; agent-world/elaborations/search-control.soar
 
-**L15-003** (Library definition, library: all programs, formerly W-SCT-006) — ^required-desired <d> on a desireds structure makes every operator that serves an unachieved required desired better than every task operator that does not. No flag is needed.
+**L15-003** (Library definition, library: all programs, formerly W-SCT-006) — ^required-desired &lt;d&gt; on a desireds structure makes every operator that serves an unachieved required desired better than every task operator that does not. No flag is needed.
 
 *Rationale:* Force pursuit of required desireds first.
 
 *Library rules:* same
 
-*Source:* agent-world/elaborations/search-control.soar:agent-world*compare*required-desired*ordering*relations*better
+*Source:* agent-world/elaborations/search-control.soar:agent-world\*compare\*required-desired\*ordering\*relations\*better
 
-**L15-004** (Library definition, library: all programs, formerly W-SCT-007) — Each entry of ^constants.desired-orderings.desired-ordering (^relation <attr> or ^object-property <attr>, with ^value <n>) gives each matching desired ^selection-value <n>. Between two task operators, the one whose ^super-desired has the higher value is worse; equal values (without a disjunction) are indifferent. The ordering applies when the constants are present and ^flags.gps-desired-ordering is true (default true; false: no ordering, so look-ahead decides).
+**L15-004** (Library definition, library: all programs, formerly W-SCT-007) — Each entry of ^constants.desired-orderings.desired-ordering (^relation &lt;attr&gt; or ^object-property &lt;attr&gt;, with ^value &lt;n&gt;) gives each matching desired ^selection-value &lt;n&gt;. Between two task operators, the one whose ^super-desired has the higher value is worse; equal values (without a disjunction) are indifferent. The ordering applies when the constants are present and ^flags.gps-desired-ordering is true (default true; false: no ordering, so look-ahead decides).
 
 *Rationale:* Table-of-connections ordering of differences.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*apply*desired-selection-value*relation/object-property; agent-world*compare*gps-desired-ordering*ordering*relations*same/better; default agent-world*elaborate*flags*default*gps-desired-ordering
+*Library rules:* agent-world\*apply\*desired-selection-value\*relation/object-property; agent-world\*compare\*gps-desired-ordering\*ordering\*relations\*same/better; default agent-world\*elaborate\*flags\*default\*gps-desired-ordering
 
-*English form:* Achieve goals of kind <relation or property> before goals of kind <relation or property>.
+*English form:* Achieve goals of kind &lt;relation or property&gt; before goals of kind &lt;relation or property&gt;.
 
 *Domain rationale:* A fixed order between kinds of goal avoids undoing earlier work (GPS's table of connections).
 
@@ -7847,7 +7847,7 @@ Substates and search control in general, and look-ahead with its cost when in us
 
 *Task supplies:* ^flag-override.mea-operator-selection
 
-*English form:* Each action is chosen for the goal it achieves: <yes | no (for example the eight puzzle: every move changes many tiles)>.
+*English form:* Each action is chosen for the goal it achieves: &lt;yes | no (for example the eight puzzle: every move changes many tiles)&gt;.
 
 *Domain rationale:* Means-ends selection works when effects can be tied to goals.
 
@@ -7873,7 +7873,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* ^evaluate-first / ^evaluate-last marks on proposed operators, from its search-control items
 
-*Library rules:* None in v2.47 (the v2.46 rules selection-world*compare*selection*evaluate-operator*evaluate-first and *evaluate-last are removed; marks are ignored)
+*Library rules:* None in v2.47 (the v2.46 rules selection-world\*compare\*selection\*evaluate-operator\*evaluate-first and \*evaluate-last are removed; marks are ignored)
 
 *English form:*
 
@@ -7902,9 +7902,9 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* ^monotonic true on its monotonic operators, and one such operator for each kind of constraint it can propagate
 
-*Library rules:* agent-world*elaborate*monotonic-candidate, agent-world*compare*non-monotonic*worst, agent-world*compare*monotonic*indifferent (v2.48; before: agent-world*compare*monotonic-non-monotonic, one binary preference per pair)
+*Library rules:* agent-world\*elaborate\*monotonic-candidate, agent-world\*compare\*non-monotonic\*worst, agent-world\*compare\*monotonic\*indifferent (v2.48; before: agent-world\*compare\*monotonic-non-monotonic, one binary preference per pair)
 
-*English form:* <Action> follows from the situation and never needs to be undone (for example removing a candidate that a constraint rules out).
+*English form:* &lt;Action&gt; follows from the situation and never needs to be undone (for example removing a candidate that a constraint rules out).
 
 *Domain rationale:* Steps that only add information need no search.
 
@@ -7918,11 +7918,11 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *If violated:* The look-ahead finds a success but the tie stays: iterative deepening goes on to greater depths, and the real state may apply and undo moves (blocks world with prefer-ontop best on two tied moves: 573 decisions and 11 real moves instead of 3).
 
-*Example:* Instead of (<s> ^operator <o> >) for every move that puts a block on its goal destination, give such a move better than a move that does not: (<s> ^operator <o1> > <o2>).
+*Example:* Instead of (&lt;s&gt; ^operator &lt;o&gt; &gt;) for every move that puts a block on its goal destination, give such a move better than a move that does not: (&lt;s&gt; ^operator &lt;o1&gt; &gt; &lt;o2&gt;).
 
 *Task supplies:* its search-control preferences
 
-*Library rules:* selection-world*compare*selection*select*success-evaluation-becomes-best-preference (the success it must not hide)
+*Library rules:* selection-world\*compare\*selection\*select\*success-evaluation-becomes-best-preference (the success it must not hide)
 
 *English form:*
 
@@ -7944,11 +7944,11 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *If violated:* look-ahead reads hypothetical instead of real top state or vice versa
 
-*Library rules:* agent-world*elaborate*substate*external-top-state
+*Library rules:* agent-world\*elaborate\*substate\*external-top-state
 
 *See:* related L7-009 (overlap)
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*external-top-state
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*external-top-state
 
 **L15-007** (Library definition, library: all programs, formerly W-SUB-003) — ^io is copied to every substate except selection states and states under evaluate-operator. A look-ahead state therefore has no ^io.
 
@@ -7956,19 +7956,19 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *If violated:* look-ahead could write to output-link
 
-*Library rules:* agent-world*elaborate*substate*io
+*Library rules:* agent-world\*elaborate\*substate\*io
 
 *See:* related L7-003 (overlap)
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*io
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*io
 
 **L15-008** (Library definition, library: all programs, formerly W-SUB-004) — An operator no-change substate is an operator-implementation substate when the superoperator has ^pre-conditions-satisfied true. Otherwise it is an MEA subgoal, and its ^desireds is a duplicate (^duplicate-of) of the superoperator's ^desireds.
 
 *Rationale:* The same impasse type serves two roles: achieving preconditions and implementing a composite.
 
-*Library rules:* agent-world*elaborate*substate*operator*desireds
+*Library rules:* agent-world\*elaborate\*substate\*operator\*desireds
 
-*Source:* elaborations/_all.soar:agent-world*elaborate*substate*operator*desireds
+*Source:* elaborations/_all.soar:agent-world\*elaborate\*substate\*operator\*desireds
 
 **L15-009** (Library definition, library: all programs, formerly W-SUB-005) — An operator no-change substate receives every attribute of the superstate's selected operator as a state attribute, except ^desireds, ^superstate and ^current-evaluation-depth. This includes ^name, the arguments, ^task-operator, ^pre-conditions-satisfied and ^effect-desireds.
 
@@ -7980,9 +7980,9 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 (state <s> ^impasse no-change ^attribute operator ^superstate.operator.<attr> <v>) --> (<s> ^<attr> <v>)
 ```
 
-*Library rules:* agent-world*elaborate*substate*super-operator*attributes
+*Library rules:* agent-world\*elaborate\*substate\*super-operator\*attributes
 
-*Source:* agent-world/generic-operator/elaborations.soar:agent-world*elaborate*substate*super-operator*attributes
+*Source:* agent-world/generic-operator/elaborations.soar:agent-world\*elaborate\*substate\*super-operator\*attributes
 
 ### Look-ahead / evaluation
 
@@ -7998,25 +7998,25 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Rationale:* Rules for look-ahead test ^name evaluate-operator; task rules test the task name.
 
-*Source:* agent-world/generic-operator/elaborations.soar:agent-world*elaborate*substate*super-operator*attributes; selection-world selection-world*elaborate*evaluate-operator*state*name; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar (tests ^name evaluate-operator)
+*Source:* agent-world/generic-operator/elaborations.soar:agent-world\*elaborate\*substate\*super-operator\*attributes; selection-world selection-world\*elaborate\*evaluate-operator\*state\*name; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar (tests ^name evaluate-operator)
 
 **L15-012** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-021) — Look-ahead time is relative. In an evaluation state directly under the top selection the copied anchored world starts at ^time 0, and each pending future event's ^completion-time is re-based to the time remaining (completion time minus the source world's ^time, 0 if already due). A deeper evaluation copies ^time from the world of the selection's superstate and copies completion times unchanged, so events created in a look-ahead keep the same clock in nested evaluations. A numeric evaluation under cost-metric time is therefore time from the start of the top-level look-ahead.
 
 *Rationale:* The evaluated plan duration is the elapsed time.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*time*copy*lock-in, *time*copy, *time*copy-not-from-super-state
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*time\*copy\*lock-in, \*time\*copy, \*time\*copy-not-from-super-state
 
-**L15-013** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-022) — With ^flags.cost-metric unit or time, a look-ahead state that reaches ^success <its desireds> returns ^symbolic-value success together with ^numeric-value equal to the look-ahead world's ^path-cost (L15-021), so cheaper plans are preferred.
+**L15-013** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-022) — With ^flags.cost-metric unit or time, a look-ahead state that reaches ^success &lt;its desireds&gt; returns ^symbolic-value success together with ^numeric-value equal to the look-ahead world's ^path-cost (L15-021), so cheaper plans are preferred.
 
 *Rationale:* Optimises for temporally shortest plans.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost; Thor-Soar Agent Documentation (thor.txt) Flags ^cost-metric
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*apply\*evaluate-operator\*numeric-evaluation-return\*path-cost; Thor-Soar Agent Documentation (thor.txt) Flags ^cost-metric
 
 **L15-014** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-023) — cutoff-search: in a look-ahead state whose world ^path-cost exceeds the selection state's ^minimum-numeric-value (the best plan so far), when the current evaluation is not that best one, cutoff-search is proposed (best, and better than task operators and find-object). It gives the evaluation ^failure-cutoff true ^value true. It tests ^quiescence t, so no chunk is learned from it.
 
 *Rationale:* Branch-and-bound pruning of longer plans (comment: 'Did not really help').
 
-*Library rules:* selection-world*propose*evaluate-operator*cutoff-search, selection-world*apply*cutoff-search
+*Library rules:* selection-world\*propose\*evaluate-operator\*cutoff-search, selection-world\*apply\*cutoff-search
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar
 
@@ -8024,15 +8024,15 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Rationale:* Grounding (find-object) rewrites object-handles in desireds; changes must be local to the look-ahead.
 
-*Library rules:* selection-world*elaborate*evaluate-operator*copy-desired, *-selection-value, *-object, *-holding-object, *-relation, *-learn*task, *-executed-action, *-info
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*copy-desired, \*-selection-value, \*-object, \*-holding-object, \*-relation, \*-learn\*task, \*-executed-action, \*-info
 
 *See:* related L8-016 (overlap)
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*copy-desired*
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*copy-desired\*
 
-**L15-016** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-025) — The look-ahead state gets ^look-ahead-operator <a shallow copy of the evaluated operator, L14-044> when its ^problem-space.name equals the evaluate-operator's ^super-problem-space.name, and ^external-top-state from the selection's superstate.
+**L15-016** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-025) — The look-ahead state gets ^look-ahead-operator &lt;a shallow copy of the evaluated operator, L14-044&gt; when its ^problem-space.name equals the evaluate-operator's ^super-problem-space.name, and ^external-top-state from the selection's superstate.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy, *evaluate-operator*external-top-state
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy, \*evaluate-operator\*external-top-state
 
 **L15-017** (Requirement, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-026) — The task gives the look-ahead state a ^problem-space whose ^name equals the task state's problem-space name; agent-world does not create it.
 
@@ -8050,17 +8050,17 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*state*look-ahead-operator*copy; elaborations/problem-space.soar
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*state\*look-ahead-operator\*copy; elaborations/problem-space.soar
 
-**L15-018** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-027) — A look-ahead state marked ^constraint-failure <desireds> with ^failure-string gives its evaluation ^symbolic-value constraint-failure. agent-world then rejects the evaluated operator in the tied state and, at a real state, sends the failure string as a say-sentence message.
+**L15-018** (Library definition, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-027) — A look-ahead state marked ^constraint-failure &lt;desireds&gt; with ^failure-string gives its evaluation ^symbolic-value constraint-failure. agent-world then rejects the evaluated operator in the tied state and, at a real state, sends the failure string as a say-sentence message.
 
 *Rationale:* Lets task knowledge veto an operator (e.g. unsafe) and explain why.
 
-*Library rules:* selection-world*compare*selection*select*constraint-failure-becomes-reject
+*Library rules:* selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*select*constraint-failure-becomes-reject, *constraint-failure-print-out; selection-world selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*constraint-failure
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject, \*constraint-failure-print-out; selection-world selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*constraint-failure
 
-**L15-019** (Requirement, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-028) — A task rule vetoes an operator in look-ahead by adding ^constraint-failure <the state's desireds> and ^failure-string <text> to the look-ahead state.
+**L15-019** (Requirement, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-028) — A task rule vetoes an operator in look-ahead by adding ^constraint-failure &lt;the state's desireds&gt; and ^failure-string &lt;text&gt; to the look-ahead state.
 
 *Rationale:* The library turns it into a reject preference and a spoken explanation.
 
@@ -8072,7 +8072,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*English form:* When planning ahead, rule out <action> when <condition> (for example it would burn the toast).
+*English form:* When planning ahead, rule out &lt;action&gt; when &lt;condition&gt; (for example it would burn the toast).
 
 *Domain rationale:* Some actions are known in advance to be bad in a situation.
 
@@ -8092,7 +8092,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Library rules:* None
 
-*English form:* It may take <n> decisions per step to choose an action.
+*English form:* It may take &lt;n&gt; decisions per step to choose an action.
 
 *Domain rationale:* How long the agent may think before the world moves on is part of the task.
 
@@ -8110,9 +8110,9 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* agent-world/_flags.soar:agent-world*elaborate*flags*default*cost-metric
+*Library rules:* agent-world/_flags.soar:agent-world\*elaborate\*flags\*default\*cost-metric
 
-*English form:* Plans are compared by <nothing | number of steps or step costs | elapsed time>.
+*English form:* Plans are compared by &lt;nothing | number of steps or step costs | elapsed time&gt;.
 
 *Domain rationale:* How plans are compared is part of the task.
 
@@ -8126,7 +8126,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar: selection-world*elaborate*evaluate-operator*path-cost*copy*lock-in, ...copy, ...copy-not-from-super-state, ...time; agent-world*apply*operator*step-cost
+*Library rules:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar: selection-world\*elaborate\*evaluate-operator\*path-cost\*copy\*lock-in, ...copy, ...copy-not-from-super-state, ...time; agent-world\*apply\*operator\*step-cost
 
 *English form:*
 
@@ -8146,9 +8146,9 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*cost*stated; agent-world*elaborate*operator*cost*default; agent-world*apply*operator*step-cost; agent-world*apply*operator*step-cost*minimum
+*Library rules:* agent-world\*elaborate\*operator\*cost\*stated; agent-world\*elaborate\*operator\*cost\*default; agent-world\*apply\*operator\*step-cost; agent-world\*apply\*operator\*step-cost\*minimum
 
-*English form:* Each action takes <time> (when plans are compared by time).
+*English form:* Each action takes &lt;time&gt; (when plans are compared by time).
 
 *Domain rationale:* Durations matter only when plans are compared by time.
 
@@ -8162,7 +8162,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* agent-world/elaborations/cost.soar:agent-world*elaborate*desireds*better*lower*cost-metric
+*Library rules:* agent-world/elaborations/cost.soar:agent-world\*elaborate\*desireds\*better\*lower\*cost-metric
 
 *English form:*
 
@@ -8186,7 +8186,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar*propose*look-for-broken-egg, thor-soar*prefer*broken-egg-operators, thor-soar*prefer*assume-unseen-slices*over*task-operator. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*look-for-broken-egg, thor-soar\*prefer\*broken-egg-operators, thor-soar\*prefer\*assume-unseen-slices\*over\*task-operator. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *See:* related L6-015; L7-047
 
@@ -8206,7 +8206,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Task supplies:* yes
 
-*Library rules:* selection-world: selection-world*elaborate*selection*top-selection, selection-world*elaborate*selection*selection-substate(*copy), selection-world*propose*selection*evaluate-operator, selection-world*apply*selection*state*evaluation; agent-world: agent-world*elaborate*substate*flags
+*Library rules:* selection-world: selection-world\*elaborate\*selection\*top-selection, selection-world\*elaborate\*selection\*selection-substate(\*copy), selection-world\*propose\*selection\*evaluate-operator, selection-world\*apply\*selection\*state\*evaluation; agent-world: agent-world\*elaborate\*substate\*flags
 
 *English form:*
 
@@ -8242,7 +8242,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Task supplies:* yes
 
-*Library rules:* selection-world*elaborate*evaluate-operator*current-evaluate-depth, selection-world*elaborate*evaluate-operator*current-evaluate-depth*tie-impasse, selection-world*apply*operator*internal*iterative-deepening
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*current-evaluate-depth, selection-world\*elaborate\*evaluate-operator\*current-evaluate-depth\*tie-impasse, selection-world\*apply\*operator\*internal\*iterative-deepening
 
 *English form:*
 
@@ -8252,7 +8252,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Domain rationale:* Search settings follow from the task, not from the domain.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*current-evaluate-depth(*tie-impasse); selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar; selection-world/Impasse__Operator_Tie/exceed-depth.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar; JEL, 12 Nov 2026 (LF-22); selection-iterative-deepening; agent-world evaluate-operator elaborations (numeric-value from time); selection-world/Impasse__Operator_Tie/(grep ^flags.)
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*current-evaluate-depth(\*tie-impasse); selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar; selection-world/Impasse__Operator_Tie/exceed-depth.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar; JEL, 12 Nov 2026 (LF-22); selection-iterative-deepening; agent-world evaluate-operator elaborations (numeric-value from time); selection-world/Impasse__Operator_Tie/(grep ^flags.)
 
 **L16-004** (Choice, library: selection-world, capacity: iterative deepening, formerly W-FLG-006) — ^flags.init-evaluation-depth selects the starting depth: unachieved-desireds (the default since v2.45: the number of unachieved desireds of the tied state, and 2 when there are 2 or fewer) or one (depth 1).
 
@@ -8268,7 +8268,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Task supplies:* yes
 
-*Library rules:* selection-world*apply*init-current-evaluation-depth
+*Library rules:* selection-world\*apply\*init-current-evaluation-depth
 
 *English form:*
 
@@ -8278,17 +8278,17 @@ Holds when the iterative-deepening strategy is in use.
 
 *Domain rationale:* Search settings follow from the task, not from the domain.
 
-*Source:* selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar: selection-world*propose*selection*init-current-evaluation-depth*top-selection*one, *top-selection, *top-selection*1
+*Source:* selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar: selection-world\*propose\*selection\*init-current-evaluation-depth\*top-selection\*one, \*top-selection, \*top-selection\*1
 
 ### World/state
 
-**L16-005** (Library definition, library: soar-base, agent-world, selection-world, capacity: iterative deepening, formerly W-WLD-018) — The real world is marked ^world.real true (initialize-agent-world does this) and every look-ahead world copy ^world.real false (the evaluate-operator copy does this); likewise the real state and its substates have ^real true, and evaluate-operator states and the states below them ^real false (L7-004). A rule that asks whether it is in look-ahead tests the state, ^real false; a rule that already has the world in hand tests the world, (<w> ^real false). Neither uses the negation -^real true.
+**L16-005** (Library definition, library: soar-base, agent-world, selection-world, capacity: iterative deepening, formerly W-WLD-018) — The real world is marked ^world.real true (initialize-agent-world does this) and every look-ahead world copy ^world.real false (the evaluate-operator copy does this); likewise the real state and its substates have ^real true, and evaluate-operator states and the states below them ^real false (L7-004). A rule that asks whether it is in look-ahead tests the state, ^real false; a rule that already has the world in hand tests the world, (&lt;w&gt; ^real false). Neither uses the negation -^real true.
 
 *Rationale:* Separates look-ahead from real execution.
 
 *If violated:* best preferences for applicable operators would also be given in the real task state
 
-*Library rules:* selection-world*elaborate*evaluate-operator*world*real*false; state ^real false: selection-world*compare*operator*maintain-operator*preconditions-satisfied, selection-world*apply*operator*internal*iterative-deepening*tie-impasse-step, object-world*apply*failed-grounding*selection; world ^real false: selection-world*apply*world*local-version*first, selection-world*apply*world*local-version, evaluate-operator*propose*assume-successful-grounding and *in-on (Thor)
+*Library rules:* selection-world\*elaborate\*evaluate-operator\*world\*real\*false; state ^real false: selection-world\*compare\*operator\*maintain-operator\*preconditions-satisfied, selection-world\*apply\*operator\*internal\*iterative-deepening\*tie-impasse-step, object-world\*apply\*failed-grounding\*selection; world ^real false: selection-world\*apply\*world\*local-version\*first, selection-world\*apply\*world\*local-version, evaluate-operator\*propose\*assume-successful-grounding and \*in-on (Thor)
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar; agent-world/initialize-agent-world.soar
 
@@ -8300,7 +8300,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*copy-desired*
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*copy-desired\*
 
 **L16-007** (Requirement, library: agent-world, selection-world, capacity: iterative deepening, formerly W-DBK-014) — The desireds of the state above the top selection must have ^unachieved-desireds-count (agent-world computes it): the depth initialization tests it, also when ^flags.init-evaluation-depth is one.
 
@@ -8322,7 +8322,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator*pre-conditions-satisfied
+*Library rules:* agent-world\*elaborate\*operator\*pre-conditions-satisfied
 
 *English form:*
 
@@ -8332,7 +8332,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar; agent-world/elaborations/achieved-desired-operators.soar:agent-world*elaborate*operator*pre-conditions-satisfied
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar; agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*pre-conditions-satisfied
 
 ### Substates (general)
 
@@ -8346,15 +8346,15 @@ Holds when the iterative-deepening strategy is in use.
 
 ### Selection space
 
-**L16-011** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-SEL-010) — Iterative deepening works on the selection-world selection space: the selection state has ^name selection; an evaluation is (<s> ^evaluation <e>) with (<e> ^super-operator <item> ^desireds <d2>), <d2> ^duplicate-of the tied state's desireds, and ^value true once it has any value.
+**L16-011** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-SEL-010) — Iterative deepening works on the selection-world selection space: the selection state has ^name selection; an evaluation is (&lt;s&gt; ^evaluation &lt;e&gt;) with (&lt;e&gt; ^super-operator &lt;item&gt; ^desireds &lt;d2&gt;), &lt;d2&gt; ^duplicate-of the tied state's desireds, and ^value true once it has any value.
 
 *Rationale:* ID rules test exactly these selection-world structures.
 
 *If violated:* ID rules never match evaluations
 
-*Library rules:* selection-world*apply*selection*state*evaluation, selection-world*elaborate*selection*evaluation*desireds
+*Library rules:* selection-world\*apply\*selection\*state\*evaluation, selection-world\*elaborate\*selection\*evaluation\*desireds
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar: selection-world*elaborate*selection*evaluation*value, selection-world*elaborate*selection*evaluation*desireds; ID elaborations.soar
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar: selection-world\*elaborate\*selection\*evaluation\*value, selection-world\*elaborate\*selection\*evaluation\*desireds; ID elaborations.soar
 
 **L16-012** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-SEL-011) — Iterative deepening reads the architectural ^item-count of the tie substate (the number of tied operators) for ^remaining-operators and for all-evaluations-failed.
 
@@ -8378,7 +8378,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Library rules:* selection-world*propose*selection*init-remaining-operators; selection-world*apply*decrement-remaining-operators; selection-world*elaborate*selection*item-no-evaluation
+*Library rules:* selection-world\*propose\*selection\*init-remaining-operators; selection-world\*apply\*decrement-remaining-operators; selection-world\*elaborate\*selection\*item-no-evaluation
 
 *See:* related L14-013; L16-031; L16-040; L16-041; L16-042
 
@@ -8388,7 +8388,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* Equal failures give no reason to prefer one operator; a cut-off value instead leads to a deeper iteration.
 
-*Library rules:* selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*task-operators
+*Library rules:* selection-world\*compare\*selection\*same-symbolic-evaluations-are-indifferent\*task-operators
 
 *See:* related L16-014; L14-013; L16-031
 
@@ -8398,7 +8398,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* Without a cost, any success is as good as another; with a cost, or with an evaluation not yet closed under bounds, the successes must still be compared.
 
-*Library rules:* selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*success*no-better
+*Library rules:* selection-world\*compare\*selection\*same-symbolic-evaluations-are-indifferent\*success\*no-better
 
 *See:* related L16-014; L14-013; L16-031
 
@@ -8408,7 +8408,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* Lets the choice be made as soon as all evaluations exist, without waiting for the counter.
 
-*Library rules:* selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*no-eval; selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*no-eval*success*no-better
+*Library rules:* selection-world\*compare\*selection\*same-symbolic-evaluations-are-indifferent\*no-eval; selection-world\*compare\*selection\*same-symbolic-evaluations-are-indifferent\*no-eval\*success\*no-better
 
 *See:* related L16-014; L14-013; L16-031
 
@@ -8422,15 +8422,15 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*compare*selection*same-symbolic-evaluations-are-indifferent; selection-world/Impasse__Operator_Tie/achieved-max-depth.soar
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*same-symbolic-evaluations-are-indifferent; selection-world/Impasse__Operator_Tie/achieved-max-depth.soar
 
-**L16-016** (Library definition, library: agent-world, selection-world, capacity: iterative deepening, formerly W-LAH-030) — A look-ahead state with ^success <d2>, where <d2> has ^duplicate-of the evaluation's ^desireds, gives the evaluation ^symbolic-value success. A success (or partial-success) becomes a best preference for the tied operator only when the selection has ^unary-success-best true (optimize false, cost-metric none, or iterative-step cost) and the desireds have no ^better (L14-034); otherwise successes win only by pairwise comparison of their costs (L16-036, L16-041).
+**L16-016** (Library definition, library: agent-world, selection-world, capacity: iterative deepening, formerly W-LAH-030) — A look-ahead state with ^success &lt;d2&gt;, where &lt;d2&gt; has ^duplicate-of the evaluation's ^desireds, gives the evaluation ^symbolic-value success. A success (or partial-success) becomes a best preference for the tied operator only when the selection has ^unary-success-best true (optimize false, cost-metric none, or iterative-step cost) and the desireds have no ^better (L14-034); otherwise successes win only by pairwise comparison of their costs (L16-036, L16-041).
 
 *Rationale:* Standard selection-world flow, unchanged by ID.
 
 *If violated:* n/a
 
-*Library rules:* agent-world*elaborate*desired-count1*achieved-1 to *achieved-all-desired6 (^success <desireds>); selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success; selection-world*compare*selection*select*success-evaluation-becomes-best-preference; selection-world*elaborate*selection*unary-success-best*optimize, *cost-metric, *iterative-step
+*Library rules:* agent-world\*elaborate\*desired-count1\*achieved-1 to \*achieved-all-desired6 (^success &lt;desireds&gt;); selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*success; selection-world\*compare\*selection\*select\*success-evaluation-becomes-best-preference; selection-world\*elaborate\*selection\*unary-success-best\*optimize, \*cost-metric, \*iterative-step
 
 *Source:* agent-world/elaborations/achieved-desireds.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar; selection-world/Impasse__Operator_Tie/elaborations.soar; selection-world/Impasse__Operator_Tie/elaborations.soar
 
@@ -8440,7 +8440,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar (commented selection*pass-back-success*iterative, *iterative2)
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Tie/elaborations.soar (commented selection\*pass-back-success\*iterative, \*iterative2)
 
 **L16-018** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-LAH-032) — Failure is passed up from a nested selection only when it is not the top selection, has ^remaining-operators 0 and ^item-count from 2 to 10, and every one of its evaluations has ^symbolic-value failure; then all-evaluations-failed marks the parent evaluation ^symbolic-value failure. A tie of more than 10 operators only prints a warning.
 
@@ -8466,15 +8466,15 @@ Holds when the iterative-deepening strategy is in use.
 
 *See:* related L15-023
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*elaborate*selection*minimum*numeric-value(*pass-down, *remove-invalid-*)
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*elaborate\*selection\*minimum\*numeric-value(\*pass-down, \*remove-invalid-\*)
 
-**L16-021** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-LAH-035) — The ^duplicate-look-ahead-operator gets a require preference while depth remains: under iterative-step operator while ^current-evaluation-depth.value > 0, under tie-impasse while it is >= 0. Once depth is used up, exceed-depth is selected.
+**L16-021** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-LAH-035) — The ^duplicate-look-ahead-operator gets a require preference while depth remains: under iterative-step operator while ^current-evaluation-depth.value &gt; 0, under tie-impasse while it is &gt;= 0. Once depth is used up, exceed-depth is selected.
 
 *Rationale:* Ensures the evaluated operator is applied first.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world*compare*evaluate-operator*select*duplicate-look-ahead(*tie-impasse); selection-world/Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar:selection-world*compare*evaluate-operator*exceed-depth*duplicate
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world\*compare\*evaluate-operator\*select\*duplicate-look-ahead(\*tie-impasse); selection-world/Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar:selection-world\*compare\*evaluate-operator\*exceed-depth\*duplicate
 
 **L16-022** (Library definition, library: selection-world, capacity: iterative deepening, status: Accepted, formerly W-LAH-036) — Removed in v2.50 (4 Dec 2026): the failure-evaluation counting operators (count-object, count-relation, count-desired-object, count-desired-relation, count-name-finish) and the three elaborations of a state named failure-evaluation, 14 rules from the original selection-iterative-deepening library. They applied only in a state named failure-evaluation with ^feature-count, which no rule creates, so they never fired. State grounding (L16-048) replaced what they were for in v2.24. Copies are kept in selection-world/docs. A task must not use the state name failure-evaluation expecting them.
 
@@ -8482,7 +8482,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Source:* selection-world/docs/strategies__iterative-deepening__...__Impasse__State_No-Change__count-*.soar and __elaborations.soar (not sourced)
+*Source:* selection-world/docs/strategies__iterative-deepening__...__Impasse__State_No-Change__count-\*.soar and __elaborations.soar (not sourced)
 
 ### Evaluation values
 
@@ -8490,7 +8490,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*apply*evaluate-operator*symbolic-evaluation*from-tie-subgoal*depth-exceeded and *numeric, *numeric*remaining; selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*depth-exceeded*
+*Library rules:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-tie-subgoal\*depth-exceeded and \*numeric, \*numeric\*remaining; selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*depth-exceeded\*
 
 *See:* related L14-013; L16-040; L16-031; L3-062
 
@@ -8498,7 +8498,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* selection-world*apply*initialize-failure-evaluation1, *3
+*Library rules:* selection-world\*apply\*initialize-failure-evaluation1, \*3
 
 *See:* related L14-013; L16-040; L16-031
 
@@ -8506,7 +8506,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* No depth is exceeded on a random path. Until 4 Dec 2026 the result was depth-exceeded marked ^random-failure true, borrowed because depth-exceeded makes no preference and no chunk; no rule read the mark.
 
-*Library rules:* selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure*random-continuation; selection-world*apply*initialize-failure-evaluation*random-continuation
+*Library rules:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*failure\*random-continuation; selection-world\*apply\*initialize-failure-evaluation\*random-continuation
 
 *See:* related L4-004, L16-043, L16-019
 
@@ -8520,11 +8520,11 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Library rules:* selection-world*elaborate*selection*top-selection
+*Library rules:* selection-world\*elaborate\*selection\*top-selection
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar comment 'Can have multiple active iterative deepening going for different intermediate goals/states'
 
-**L16-024** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-002) — The top selection holds the current depth as an object, (<sel> ^current-evaluation-depth <ced>) (<ced> ^value <n>), created with o-support by the operator init-current-evaluation-depth. A nested selection state shares the ^current-evaluation-depth identifier of its superstate (an i-supported copy of the pointer), so it does not run init-current-evaluation-depth. Because the depth state is held on the top selection substate, it is lost when the tie is resolved: the next tie starts again from the initial depth.
+**L16-024** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-002) — The top selection holds the current depth as an object, (&lt;sel&gt; ^current-evaluation-depth &lt;ced&gt;) (&lt;ced&gt; ^value &lt;n&gt;), created with o-support by the operator init-current-evaluation-depth. A nested selection state shares the ^current-evaluation-depth identifier of its superstate (an i-supported copy of the pointer), so it does not run init-current-evaluation-depth. Because the depth state is held on the top selection substate, it is lost when the tie is resolved: the next tie starts again from the initial depth.
 
 *Rationale:* An object (not a constant) lets the value be shared and changed in place by lower states. Depth remaining is inherited from the evaluate-operator (or MEA) state containing the nested tie. Substate WMEs are removed with the impasse.
 
@@ -8536,15 +8536,15 @@ Holds when the iterative-deepening strategy is in use.
 (S5 ^current-evaluation-depth C1) (C1 ^value 3)
 ```
 
-*Source:* selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar:selection-world*apply*init-current-evaluation-depth; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world*elaborate*selection*current-evaluate-depth; selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar
+*Source:* selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar:selection-world\*apply\*init-current-evaluation-depth; selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*elaborate\*selection\*current-evaluate-depth; selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar
 
-**L16-025** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-003) — Each evaluate-operator operator is elaborated with ^current-evaluation-depth.value <v> and ^remaining-operators <r> from the selection state, unless an evaluation already has a value at this depth for the same item or for the same remaining count. When evaluate-operator is selected, its evaluation is stamped (o-support) with the same two values.
+**L16-025** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-003) — Each evaluate-operator operator is elaborated with ^current-evaluation-depth.value &lt;v&gt; and ^remaining-operators &lt;r&gt; from the selection state, unless an evaluation already has a value at this depth for the same item or for the same remaining count. When evaluate-operator is selected, its evaluation is stamped (o-support) with the same two values.
 
 *Rationale:* Tags each evaluation with the depth and slot it was computed for; decrement-remaining-operators matches evaluations by depth and remaining count.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator.soar:selection-world*elaborate*selection*evaluate-operator*current-evaluation-depth; selection-world/Impasse__Operator_Tie/evaluate-operator.soar:selection-world*apply*selection*evaluate-operator*remaining-operators*current-evaluation-depth, *2
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator.soar:selection-world\*elaborate\*selection\*evaluate-operator\*current-evaluation-depth; selection-world/Impasse__Operator_Tie/evaluate-operator.soar:selection-world\*apply\*selection\*evaluate-operator\*remaining-operators\*current-evaluation-depth, \*2
 
 **L16-026** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-004) — How depth is charged. Under iterative-step operator: the evaluate-operator state gets a new ^current-evaluation-depth object with the same value as the evaluate-operator's; applying a selected operator with ^pre-conditions-satisfied true in a state that has ^current-evaluation-depth decrements that object's ^value by 1 and marks the state ^applied-lookahead true, at most once per state. The decrement removes an i-supported ^value (created by an elaboration) with an o-supported reject, leaving the depth object with an o-supported value (confirmed with a 3-rule test agent in Soar 9.6.5). Under iterative-step tie-impasse: the evaluate-operator state gets its own ^current-evaluation-depth object whose ^value is the evaluate-operator's value minus 1; in a state whose world is not real, a proposed operator with ^pre-conditions-satisfied true gets a best preference, and applying it marks the state ^applied-lookahead true.
 
@@ -8558,7 +8558,7 @@ Holds when the iterative-deepening strategy is in use.
 (<ced> ^value <v> - (- <v> 1))
 ```
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*elaborate*evaluate-operator*current-evaluate-depth, *tie-impasse; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world*apply*operator*internal*iterative-deepening; runtime check (this extraction) of the pattern in selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world*apply*operator*internal*iterative-deepening; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world*compare*operator*maintain-operator*preconditions-satisfied, selection-world*apply*operator*internal*iterative-deepening*tie-impasse-step
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*current-evaluate-depth, \*tie-impasse; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world\*apply\*operator\*internal\*iterative-deepening; runtime check (this extraction) of the pattern in selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world\*apply\*operator\*internal\*iterative-deepening; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator.soar:selection-world\*compare\*operator\*maintain-operator\*preconditions-satisfied, selection-world\*apply\*operator\*internal\*iterative-deepening\*tie-impasse-step
 
 **L16-027** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-005) — The top selection's ^remaining-operators counts the tied items still to be evaluated at the current depth. init-remaining-operators (best) sets it to ^item-count; it is decremented once for each evaluation that gets a value at this depth, and reset to ^item-count on each depth increment.
 
@@ -8566,7 +8566,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/init-remaining-operators.soar; selection-world/Impasse__Operator_Tie/decrement-remaining-operators.soar; selection-world/Impasse__Operator_Tie/increment-current-evaluation-depth.soar:selection-world*apply*increment-current-evaluation-depth
+*Source:* selection-world/Impasse__Operator_Tie/init-remaining-operators.soar; selection-world/Impasse__Operator_Tie/decrement-remaining-operators.soar; selection-world/Impasse__Operator_Tie/increment-current-evaluation-depth.soar:selection-world\*apply\*increment-current-evaluation-depth
 
 **L16-028** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-006) — decrement-remaining-operators (best, and better than the depth increment) applies when an evaluation stamped with the current depth and remaining count has ^value true, or when a success evaluation from this or a shallower depth matches the remaining count.
 
@@ -8590,11 +8590,11 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* n/a
 
-*Library rules:* selection-world*apply*selection*state*evaluation
+*Library rules:* selection-world\*apply\*selection\*state\*evaluation
 
 *See:* related L14-073 (overlap)
 
-*Source:* selection-world/Impasse__Operator_Tie/increment-current-evaluation-depth.soar:selection-world*apply*increment-current-evaluation*clean-up-evaluations; selection-world/Impasse__Operator_Tie/evaluate-operator.soar:selection-world*apply*evaluate-operator*clean-up-evaluations; selection-world/Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar; selection-world/Impasse__Operator_Tie/increment-current-evaluation-depth.soar
+*Source:* selection-world/Impasse__Operator_Tie/increment-current-evaluation-depth.soar:selection-world\*apply\*increment-current-evaluation\*clean-up-evaluations; selection-world/Impasse__Operator_Tie/evaluate-operator.soar:selection-world\*apply\*evaluate-operator\*clean-up-evaluations; selection-world/Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar; selection-world/Impasse__Operator_Tie/increment-current-evaluation-depth.soar
 
 **L16-031** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-009) — The depth bound stops at ^flags.max-evaluation-depth (default 12). When ^current-evaluation-depth.value reaches it, achieved-max-depth is proposed (worse than evaluate-operator); applied, it gives best to tied operators with success evaluations, and worst to operators with depth-exceeded, random-path-failure, depth-exhaustion, exhaustion-failure or no-evaluation evaluations and to unevaluated items.
 
@@ -8604,13 +8604,13 @@ Holds when the iterative-deepening strategy is in use.
 
 *Source:* selection-world/Impasse__Operator_Tie/achieved-max-depth.soar; selection-world/Impasse__Operator_Tie/init-current-evaluation-depth.soar
 
-**L16-032** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-010) — When the depth is used up, exceed-depth ends the branch. Under iterative-step tie-impasse: in a selection state (^impasse tie, ^quiescence t) whose ^current-evaluation-depth.value is <= 0 and that has no ^depth-exceeded, exceed-depth is proposed with a best preference; applying it puts ^depth-exceeded <d> on the selection state, where <d> is the parent evaluation's ^desireds, and the parent evaluation (the one on the selection-superstate's selected evaluate-operator, with ^desireds <d>) gets ^symbolic-value depth-exceeded. Under iterative-step operator: in an evaluate-operator state whose ^current-evaluation-depth.value is <= 0, exceed-depth is proposed best and better than every other proposed operator; applying it puts ^depth-exceeded <desireds> on that state, and the evaluation whose ^desireds is <desireds>.duplicate-of gets ^symbolic-value depth-exceeded.
+**L16-032** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-010) — When the depth is used up, exceed-depth ends the branch. Under iterative-step tie-impasse: in a selection state (^impasse tie, ^quiescence t) whose ^current-evaluation-depth.value is &lt;= 0 and that has no ^depth-exceeded, exceed-depth is proposed with a best preference; applying it puts ^depth-exceeded &lt;d&gt; on the selection state, where &lt;d&gt; is the parent evaluation's ^desireds, and the parent evaluation (the one on the selection-superstate's selected evaluate-operator, with ^desireds &lt;d&gt;) gets ^symbolic-value depth-exceeded. Under iterative-step operator: in an evaluate-operator state whose ^current-evaluation-depth.value is &lt;= 0, exceed-depth is proposed best and better than every other proposed operator; applying it puts ^depth-exceeded &lt;desireds&gt; on that state, and the evaluation whose ^desireds is &lt;desireds&gt;.duplicate-of gets ^symbolic-value depth-exceeded.
 
 *Rationale:* A tie at zero remaining depth, or a look-ahead whose operator budget is spent, ends that branch and returns 'not decided at this depth' plus an optional lower-bound time.
 
 *If violated:* n/a
 
-*Source:* selection-world/Impasse__Operator_Tie/exceed-depth.soar:selection-world*propose*selection*exceed-depth*tie-impasse, selection-world*apply*exceed-depth*tie-impasse; selection-world/Impasse__Operator_Tie/exceed-depth.soar:selection-world*apply*evaluate-operator*symbolic-evaluation*from-tie-subgoal*depth-exceeded(*numeric); selection-world/Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*depth-exceeded
+*Source:* selection-world/Impasse__Operator_Tie/exceed-depth.soar:selection-world\*propose\*selection\*exceed-depth\*tie-impasse, selection-world\*apply\*exceed-depth\*tie-impasse; selection-world/Impasse__Operator_Tie/exceed-depth.soar:selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-tie-subgoal\*depth-exceeded(\*numeric); selection-world/Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*depth-exceeded
 
 **L16-033** (Library definition, library: selection-world, capacity: iterative deepening, formerly W-IDP-011) — Iterative deepening returns a solution with the fewest steps (of the kind selected by ^iterative-step) when ^cost-metric is none. It gives no bound on the number of states searched, with or without chunking.
 
@@ -8634,7 +8634,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Task supplies:* yes
 
-*English form:* Each action costs <cost> (default: 1 per action).
+*English form:* Each action costs &lt;cost&gt; (default: 1 per action).
 
 *Domain rationale:* Costs decide which solution is best.
 
@@ -8700,9 +8700,9 @@ Holds when the iterative-deepening strategy is in use.
 
 *Task supplies:* yes (the statement)
 
-*Library rules:* selection-world*elaborate*flags*default*max-evaluation-depth; achieved-max-depth.soar
+*Library rules:* selection-world\*elaborate\*flags\*default\*max-evaluation-depth; achieved-max-depth.soar
 
-*English form:* The solution has <N> steps.
+*English form:* The solution has &lt;N&gt; steps.
 
 *Domain rationale:* A stated solution length bounds the search from below.
 
@@ -8716,21 +8716,21 @@ Holds when the iterative-deepening strategy is in use.
 
 *If violated:* a runaway evaluation never returns
 
-*Library rules:* selection-world*propose*evaluate-operator*exceed-depth*look-ahead-steps; selection-world*apply*world*local-version (*first); selection-world*elaborate*evaluate-operator*default-state-copy-steps (*zero); selection-world*elaborate*flags*default*max-look-ahead-steps
+*Library rules:* selection-world\*propose\*evaluate-operator\*exceed-depth\*look-ahead-steps; selection-world\*apply\*world\*local-version (\*first); selection-world\*elaborate\*evaluate-operator\*default-state-copy-steps (\*zero); selection-world\*elaborate\*flags\*default\*max-look-ahead-steps
 
 *See:* related L16-045
 
 *Source:* JL, 24 Nov 2026; Soar – To-do rows 5 and 42; library v2.47 candidate
 
-**L16-048** (Library definition, library: selection-world, capacity: iterative deepening, status: Accepted) — State grounding (^flags.failure-grounding, L14-055). Two kinds of result wait for ^state-grounded true: the dead-end failure (both initialize-failure-evaluation proposals, L16-019) and the depth-limit preferences (the achieved-max-depth proposal and its worst, worst2 and best rules, L16-031). Without grounding such a result's justification tests only the operator and the desireds; an operator keeps its identifier across decisions, so the preference outlived the state it was computed for (Towers of Hanoi stale worst preference). counter (the default): the real world keeps ^applied-count, set to 0 by initialize-agent-world and increased once for each operator applied in the top state with ^pre-conditions-satisfied true. Every world has one ^stamp, elaborated only by the state that owns the world: the real world's stamp is its count; a look-ahead world's is ^parent-stamp until an operator is applied to it, then a fresh ^local-version symbol made each time an operator with ^version-tag is applied (the same rules count ^look-ahead-steps, L16-046). A state no-change substate, the state no-change of a selection state, and a selection state get ^state-grounded true by testing ^superstate.world.stamp $ <n>; the $ keeps the stamp as a constant in a chunk, so the chunk matches only that world version. With an external environment the count changes when the operator is applied, not when its action completes. explicit: operators ground-init, ground-wme and ground-finish read every WME reachable from the world and the desireds (never ^duplicate-of, nor the count and stamp attributes), then set ^state-grounded true. A task may declare ^ground-object-attribute <att> on its problem space so that only ^object-handle and the declared attributes are read of each object (the artists programs declare side). none: ^state-grounded true at once (reproduces the stale preference). Results not grounded: cutoff-search's ^failure-cutoff, and failures or other values returned from a look-ahead state's marks (exhaustion-failure, partial-failure, no-evaluation, random-path-failure after a random continuation).
+**L16-048** (Library definition, library: selection-world, capacity: iterative deepening, status: Accepted) — State grounding (^flags.failure-grounding, L14-055). Two kinds of result wait for ^state-grounded true: the dead-end failure (both initialize-failure-evaluation proposals, L16-019) and the depth-limit preferences (the achieved-max-depth proposal and its worst, worst2 and best rules, L16-031). Without grounding such a result's justification tests only the operator and the desireds; an operator keeps its identifier across decisions, so the preference outlived the state it was computed for (Towers of Hanoi stale worst preference). counter (the default): the real world keeps ^applied-count, set to 0 by initialize-agent-world and increased once for each operator applied in the top state with ^pre-conditions-satisfied true. Every world has one ^stamp, elaborated only by the state that owns the world: the real world's stamp is its count; a look-ahead world's is ^parent-stamp until an operator is applied to it, then a fresh ^local-version symbol made each time an operator with ^version-tag is applied (the same rules count ^look-ahead-steps, L16-046). A state no-change substate, the state no-change of a selection state, and a selection state get ^state-grounded true by testing ^superstate.world.stamp $ &lt;n&gt;; the $ keeps the stamp as a constant in a chunk, so the chunk matches only that world version. With an external environment the count changes when the operator is applied, not when its action completes. explicit: operators ground-init, ground-wme and ground-finish read every WME reachable from the world and the desireds (never ^duplicate-of, nor the count and stamp attributes), then set ^state-grounded true. A task may declare ^ground-object-attribute &lt;att&gt; on its problem space so that only ^object-handle and the declared attributes are read of each object (the artists programs declare side). none: ^state-grounded true at once (reproduces the stale preference). Results not grounded: cutoff-search's ^failure-cutoff, and failures or other values returned from a look-ahead state's marks (exhaustion-failure, partial-failure, no-evaluation, random-path-failure after a random continuation).
 
 *Rationale:* Grounding makes a search-limit result depend on the world version it was computed for, so its justification retracts and its chunk does not transfer when the world changes.
 
 *If violated:* With none: 78 of the 396 library test programs change (4 Dec 2026): Towers of Hanoi takes up to 25 times more decisions or does not finish, blocks world 2 to 8 times more, the blocks-world means-ends failure variant with look-ahead stops halting. Thor's 66 tests are unchanged.
 
-*Task supplies:* Optional: ^ground-object-attribute <att> on the problem space (explicit only); ^flag-override.failure-grounding
+*Task supplies:* Optional: ^ground-object-attribute &lt;att&gt; on the problem space (explicit only); ^flag-override.failure-grounding
 
-*Library rules:* selection-world/Impasse__Operator_Tie/.../Impasse__State_No-Change/ground-*.soar (grounding): selection-world*apply*world*applied-count*first, *applied-count; selection-world*elaborate*world*stamp*real, *local, *parent; selection-world*elaborate*operator*version-tag; selection-world*apply*world*local-version*first, *local-version; selection-world*elaborate*failure-evaluation*state-grounded*counter, *counter*selection, *none; selection-world*elaborate*selection*state-grounded*counter, *none; ground-init, ground-wme, ground-finish (explicit); selection-world*propose*selection*ground-init*max-depth
+*Library rules:* selection-world/Impasse__Operator_Tie/.../Impasse__State_No-Change/ground-\*.soar (grounding): selection-world\*apply\*world\*applied-count\*first, \*applied-count; selection-world\*elaborate\*world\*stamp\*real, \*local, \*parent; selection-world\*elaborate\*operator\*version-tag; selection-world\*apply\*world\*local-version\*first, \*local-version; selection-world\*elaborate\*failure-evaluation\*state-grounded\*counter, \*counter\*selection, \*none; selection-world\*elaborate\*selection\*state-grounded\*counter, \*none; ground-init, ground-wme, ground-finish (explicit); selection-world\*propose\*selection\*ground-init\*max-depth
 
 *English form:*
 
@@ -8748,19 +8748,19 @@ Holds when the iterative-deepening strategy is in use.
 
 *Rationale:* With tie-impasse depth a look-ahead path's nested choices are made on partial information, so a success on it is an upper bound on the operator's cost and a failure or cut-off does not prove the operator worse; only a closed evaluation can lose.
 
-*Library rules:* selection-world/Impasse__Operator_Tie/elaborations.soar: selection-world*elaborate*selection*bound-check*true, *bound-check*false*optimize, *false*cost-metric, *false*iterative-step, *false*nested; selection-world*elaborate*selection*evaluation*closed*no-bound-check, *closed*no-bound, *closed*bound. Impasse__Operator_Tie (lower-bound sections): selection-world*elaborate*evaluation*lower-bound*keep-lowest, *replace-none; selection-world*elaborate*evaluation*lower-bound*depth-exceeded, *depth-exceeded*lower, *pass-up*none, *pass-up*lower; selection-world*apply*increment-current-evaluation-depth*remove-open-evaluations
+*Library rules:* selection-world/Impasse__Operator_Tie/elaborations.soar: selection-world\*elaborate\*selection\*bound-check\*true, \*bound-check\*false\*optimize, \*false\*cost-metric, \*false\*iterative-step, \*false\*nested; selection-world\*elaborate\*selection\*evaluation\*closed\*no-bound-check, \*closed\*no-bound, \*closed\*bound. Impasse__Operator_Tie (lower-bound sections): selection-world\*elaborate\*evaluation\*lower-bound\*keep-lowest, \*replace-none; selection-world\*elaborate\*evaluation\*lower-bound\*depth-exceeded, \*depth-exceeded\*lower, \*pass-up\*none, \*pass-up\*lower; selection-world\*apply\*increment-current-evaluation-depth\*remove-open-evaluations
 
 *See:* related L16-036, L16-043, L16-030
 
 *Source:* Library v2.30 (lower-bound.soar); v2.40 (operator depth checks bounds); v2.45 (closed by bound only when lower is better)
 
-**L16-050** (Library definition, library: selection-world, capacity: iterative deepening, status: Accepted) — Iterative deepening on cost (^flags.iterative-step cost; IDA*). The depth counter becomes an iteration index, not decremented per operator, and iterations are not limited by depth (^max-evaluation-depth 1000). Each iteration has a cost cap, ^cost-cap on the top selection, starting at 0, so the first iteration cuts every branch and returns its bound; a nested selection takes the cap from the selection above, and each evaluate-operator gets it on its operator. In a look-ahead state the cost bound (^cost-bound) is the world's ^path-cost, plus the task's optional admissible ^estimated-remaining-cost times ^flags.heuristic-weight. When the bound passes the cap the state gets ^cost-exceeded true and exceed-depth ends the branch (depth-exceeded, with ^estimated-total-cost); otherwise it gets ^cost-within-cap true, and a success is passed back only under that mark. At the next iteration the cap becomes the smallest cut-off bound above the current cap; with ^flags.cost-quantum q it becomes the cap plus q; when no cut-off bound above the cap is known it becomes the cap plus 1. Evaluations whose ^numeric-value lies above the cap just finished are dropped and evaluated again, since a cheaper path in the same subtree may exist (the last operator of a path can pass the cap and still succeed). A success becomes a best preference (^unary-success-best true, L14-028), and bounds are not checked (^bound-check false, L16-049). Used only by the generated cost-graph test programs (32 programs in the library test set, 4 Dec 2026); no world-convention task, Rosie task or Thor-Soar uses it. When to choose it: L14-051.
+**L16-050** (Library definition, library: selection-world, capacity: iterative deepening, status: Accepted) — Iterative deepening on cost (^flags.iterative-step cost; IDA\*). The depth counter becomes an iteration index, not decremented per operator, and iterations are not limited by depth (^max-evaluation-depth 1000). Each iteration has a cost cap, ^cost-cap on the top selection, starting at 0, so the first iteration cuts every branch and returns its bound; a nested selection takes the cap from the selection above, and each evaluate-operator gets it on its operator. In a look-ahead state the cost bound (^cost-bound) is the world's ^path-cost, plus the task's optional admissible ^estimated-remaining-cost times ^flags.heuristic-weight. When the bound passes the cap the state gets ^cost-exceeded true and exceed-depth ends the branch (depth-exceeded, with ^estimated-total-cost); otherwise it gets ^cost-within-cap true, and a success is passed back only under that mark. At the next iteration the cap becomes the smallest cut-off bound above the current cap; with ^flags.cost-quantum q it becomes the cap plus q; when no cut-off bound above the cap is known it becomes the cap plus 1. Evaluations whose ^numeric-value lies above the cap just finished are dropped and evaluated again, since a cheaper path in the same subtree may exist (the last operator of a path can pass the cap and still succeed). A success becomes a best preference (^unary-success-best true, L14-028), and bounds are not checked (^bound-check false, L16-049). Used only by the generated cost-graph test programs (32 programs in the library test set, 4 Dec 2026); no world-convention task, Rosie task or Thor-Soar uses it. When to choose it: L14-051.
 
 *Rationale:* With costs that vary widely, a cap on cost reaches the cheapest plan in fewer iterations than a cap on the number of steps.
 
 *Task supplies:* Optional: ^estimated-remaining-cost on the world (admissible); ^flag-override.cost-quantum, ^flag-override.heuristic-weight
 
-*Library rules:* Impasse__Operator_Tie (cost-cap sections): selection-world*elaborate*selection*cost-cap, *selection*evaluate-operator*cost-cap, *evaluate-operator*cost-bound, *cost-bound*remaining, *cost-exceeded, *cost-within-cap; selection-world*propose*evaluate-operator*exceed-depth*cost; selection-world*apply*init-current-evaluation-depth*cost-cap, *max*cost; selection-world*apply*increment-current-evaluation-depth*cost-cap*bound, *fallback, *quantum, *drop-over-cap
+*Library rules:* Impasse__Operator_Tie (cost-cap sections): selection-world\*elaborate\*selection\*cost-cap, \*selection\*evaluate-operator\*cost-cap, \*evaluate-operator\*cost-bound, \*cost-bound\*remaining, \*cost-exceeded, \*cost-within-cap; selection-world\*propose\*evaluate-operator\*exceed-depth\*cost; selection-world\*apply\*init-current-evaluation-depth\*cost-cap, \*max\*cost; selection-world\*apply\*increment-current-evaluation-depth\*cost-cap\*bound, \*fallback, \*quantum, \*drop-over-cap
 
 *English form:*
 
@@ -8784,7 +8784,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Library rules:* task problem-space rules (L7-008, L9-022)
 
-*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/elaborations.soar:selection-world*elaborate*task*current-evaluation*depth
+*Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/elaborations.soar:selection-world\*elaborate\*task\*current-evaluation\*depth
 
 ### Learning: chunking
 
@@ -8796,7 +8796,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *See:* related L5-024 (general form)
 
-*Source:* selection-world/Impasse__Operator_Tie/exceed-depth.soar:selection-world*propose*selection*exceed-depth*tie-impasse; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/initialize-failure-evaluation.soar
+*Source:* selection-world/Impasse__Operator_Tie/exceed-depth.soar:selection-world\*propose\*selection\*exceed-depth\*tie-impasse; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/Impasse__State_No-Change/initialize-failure-evaluation.soar
 
 ## L17 MEA operator subgoaling
 
@@ -8812,7 +8812,7 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 *Task supplies:* yes
 
-*Library rules:* THOR-Soar agent 2.1.8: thor-soar*propose*close-container*open-object-in-the-way (negated test on the super-operator's target). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8: thor-soar\*propose\*close-container\*open-object-in-the-way (negated test on the super-operator's target). Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *See:* related L17-001
 
@@ -8820,35 +8820,35 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 ### MEA operator subgoaling
 
-**L17-001** (Library definition, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-002) — In an operator no-change substate whose superoperator has ^desireds and no ^pre-conditions-satisfied true, the library creates a local ^desireds with ^duplicate-of <the operator's desireds>, the same ^desired-count, the same ^desired identifiers, and ^world-context. ^preferred-desired and ^avoid-desired are copied when present.
+**L17-001** (Library definition, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-002) — In an operator no-change substate whose superoperator has ^desireds and no ^pre-conditions-satisfied true, the library creates a local ^desireds with ^duplicate-of &lt;the operator's desireds&gt;, the same ^desired-count, the same ^desired identifiers, and ^world-context. ^preferred-desired and ^avoid-desired are copied when present.
 
 *Rationale:* The substate's goal is the superoperator's preconditions; achieved marks stay local (no o-supported results on the operator).
 
 *Library rules:* same
 
-*Source:* agent-world/elaborations/_all.soar:agent-world*elaborate*substate*operator*desireds, ...*desired, ...*world-context, ...*preferred-desired, ...*avoid-desired
+*Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*operator\*desireds, ...\*desired, ...\*world-context, ...\*preferred-desired, ...\*avoid-desired
 
 **L17-002** (Library definition, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-003) — An operator selected while its preconditions are unsatisfied has no application; the resulting operator no-change substate has those preconditions as its desireds (means-ends operator subgoaling).
 
 *Rationale:* Achieves preconditions recursively.
 
-*Library rules:* agent-world*elaborate*substate*operator*desireds
+*Library rules:* agent-world\*elaborate\*substate\*operator\*desireds
 
-*Source:* Thor-Soar Agent Documentation (thor.txt) "Simple Composite Task Operators", "Task Action Operator"; agent-world/elaborations/_all.soar:agent-world*elaborate*substate*operator*desireds
+*Source:* Thor-Soar Agent Documentation (thor.txt) "Simple Composite Task Operators", "Task Action Operator"; agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*operator\*desireds
 
-**L17-003** (Library definition, library: agent-world, selection-world, capacity: MEA operator subgoaling, formerly W-MEA-004) — A failure in a means-ends subgoal rejects only the operator the subgoal serves. When an operator substate (an MEA substate, L17-001, or any operator substate declared stuck, L19-007; not a look-ahead state) has ^failure <its desireds>, the library rejects every other operator there and selects fail-subgoal, which rejects the superoperator in the state above. In a real state the rejection is a failed-operator record (L10-019, ^reason failure): it lasts until the world changes, with the same retry limit. In a look-ahead state the state above is marked ^failed-subgoal-operator <operator> and rejects it while that state exists; when the operator is the one being evaluated, the look-ahead state is marked ^failure instead, so the evaluation is a failure. On a random path (^random-path, L4-004) the operator is not rejected; the substate reaches a dead end, which iterative deepening evaluates as random-path-failure (L16-047). The failure is not passed further up. A dead end (no operator left) in a look-ahead means-ends substate is still a failure of the operator being evaluated (initialize-failure-evaluation), which is over-general.
+**L17-003** (Library definition, library: agent-world, selection-world, capacity: MEA operator subgoaling, formerly W-MEA-004) — A failure in a means-ends subgoal rejects only the operator the subgoal serves. When an operator substate (an MEA substate, L17-001, or any operator substate declared stuck, L19-007; not a look-ahead state) has ^failure &lt;its desireds&gt;, the library rejects every other operator there and selects fail-subgoal, which rejects the superoperator in the state above. In a real state the rejection is a failed-operator record (L10-019, ^reason failure): it lasts until the world changes, with the same retry limit. In a look-ahead state the state above is marked ^failed-subgoal-operator &lt;operator&gt; and rejects it while that state exists; when the operator is the one being evaluated, the look-ahead state is marked ^failure instead, so the evaluation is a failure. On a random path (^random-path, L4-004) the operator is not rejected; the substate reaches a dead end, which iterative deepening evaluates as random-path-failure (L16-047). The failure is not passed further up. A dead end (no operator left) in a look-ahead means-ends substate is still a failure of the operator being evaluated (initialize-failure-evaluation), which is over-general.
 
 *Rationale:* The failure shows only that this operator cannot be made applicable from here; the state above may still reach its goal with another operator. Passing the failure up made it a failure of every goal above, and in look-ahead a reject of the operator being evaluated, whatever alternatives remained.
 
 *If violated:* Over-general failures: an operator, or the operator being evaluated, rejected (and in look-ahead learned as a reject) although another path to its goal existed.
 
-*Library rules:* agent-world*elaborate*operator-substate*failed; agent-world*compare*operator-substate*failed*reject-others; agent-world*propose*fail-subgoal; agent-world*apply*fail-subgoal*record, *repeat; selection-world*propose*fail-subgoal*look-ahead; selection-world*apply*fail-subgoal*look-ahead, *look-ahead*evaluated-operator; selection-world*compare*failed-subgoal-operator*reject
+*Library rules:* agent-world\*elaborate\*operator-substate\*failed; agent-world\*compare\*operator-substate\*failed\*reject-others; agent-world\*propose\*fail-subgoal; agent-world\*apply\*fail-subgoal\*record, \*repeat; selection-world\*propose\*fail-subgoal\*look-ahead; selection-world\*apply\*fail-subgoal\*look-ahead, \*look-ahead\*evaluated-operator; selection-world\*compare\*failed-subgoal-operator\*reject
 
 *See:* related L17-001; L17-004; L10-019; L19-007; L4-004; L3-025
 
 *Source:* agent-world/generic-operator/fail-subgoal.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/fail-subgoal.soar; JL, 2 Dec 2026 (review of the pass-back rules)
 
-**L17-004** (Requirement, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-005) — A task rule that detects a dead end in means-ends subgoaling marks the substate with ^failure <its desireds> (L3-025); agent-world then rejects the operator that the substate serves (L17-003).
+**L17-004** (Requirement, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-005) — A task rule that detects a dead end in means-ends subgoaling marks the substate with ^failure &lt;its desireds&gt; (L3-025); agent-world then rejects the operator that the substate serves (L17-003).
 
 *Rationale:* The task knows the dead end; the library decides what it rejects.
 
@@ -8860,9 +8860,9 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*operator-substate*failed (L17-003)
+*Library rules:* agent-world\*elaborate\*operator-substate\*failed (L17-003)
 
-*English form:* <Action> cannot be achieved when <condition> (a dead end).
+*English form:* &lt;Action&gt; cannot be achieved when &lt;condition&gt; (a dead end).
 
 *Domain rationale:* Knowing a dead end saves searching it.
 
@@ -8874,15 +8874,15 @@ Holds when time, future events or idle waiting are in use.
 
 ### Desireds bookkeeping
 
-**L18-001** (Choice, library: agent-world, capacity: time and future events, formerly W-DBK-015) — A future event may carry ^new-desired <d>. At completion <d> is added to the top state's desireds as ^desired and ^required-desired, and ^desired-count is incremented (one per decision).
+**L18-001** (Choice, library: agent-world, capacity: time and future events, formerly W-DBK-015) — A future event may carry ^new-desired &lt;d&gt;. At completion &lt;d&gt; is added to the top state's desireds as ^desired and ^required-desired, and ^desired-count is incremented (one per decision).
 
 *Rationale:* Lets a process create a follow-up goal (e.g. remove the food when cooked).
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*complete*future-event*add-desired*real
+*Library rules:* agent-world\*elaborate\*complete\*future-event\*add-desired\*real
 
-*English form:* When <timed process> finishes, a new goal arises: <goal>.
+*English form:* When &lt;timed process&gt; finishes, a new goal arises: &lt;goal&gt;.
 
 *Domain rationale:* Some processes create new goals when they finish.
 
@@ -8900,7 +8900,7 @@ Holds when time, future events or idle waiting are in use.
 (<out> ^agent-event.name idle)
 ```
 
-*Library rules:* agent-world*propose*top*state-no-change*propose*dispatch-agent-event-idle, agent-world*apply*top*state-no-change*apply*wait*dispatch*agent-event*idle
+*Library rules:* agent-world\*propose\*top\*state-no-change\*propose\*dispatch-agent-event-idle, agent-world\*apply\*top\*state-no-change\*apply\*wait\*dispatch\*agent-event\*idle
 
 *Source:* agent-world/Impasse__State_No-Change/dispatch-agent-event-idle.soar
 
@@ -8910,9 +8910,9 @@ Holds when time, future events or idle waiting are in use.
 
 *Rationale:* Time-based planning needs a current time.
 
-*Library rules:* agent-world*elaborate*state*time
+*Library rules:* agent-world\*elaborate\*state\*time
 
-*Source:* agent-world/elaborations/time.soar:agent-world*elaborate*state*time; Thor-Soar Agent Documentation (thor.txt) 'World'
+*Source:* agent-world/elaborations/time.soar:agent-world\*elaborate\*state\*time; Thor-Soar Agent Documentation (thor.txt) 'World'
 
 **L18-004** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-002) — The environment supplies ^io.input-link.time.ms when its timers are on: simulated milliseconds since the run started (not wall-clock time), advanced by fixed amounts the environment's configuration sets, one per input phase and one per executed action (the Thor connector: ms_per_decision_cycle and ms_per_action). It is required only by tasks that use time (timed look-ahead, future events, appliance timers); with timers off the input-link has no ^time.
 
@@ -8922,7 +8922,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*state*time
+*Library rules:* agent-world\*elaborate\*state\*time
 
 *English form:*
 
@@ -8934,7 +8934,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/time.soar
 
-**L18-005** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-003) — A future event is (<world> ^future-event <e>) with (<e> ^type <t> ^completion-time <ms> [^property-change <pc>] [^primary-property-change <pc>] [^new-desired <d>] [^argument1 <obj>] [^argument2 <obj>] [^argument3 <obj>] [^argument-count <n>] [^property-change-count <n>]) and (<pc> ^object <obj> ^property-handle <attr> ^original-property-value <v> or no-value ^new-property-value <v2>). Every such event is copied into look-ahead (L14-007).
+**L18-005** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-003) — A future event is (&lt;world&gt; ^future-event &lt;e&gt;) with (&lt;e&gt; ^type &lt;t&gt; ^completion-time &lt;ms&gt; [^property-change &lt;pc&gt;] [^primary-property-change &lt;pc&gt;] [^new-desired &lt;d&gt;] [^argument1 &lt;obj&gt;] [^argument2 &lt;obj&gt;] [^argument3 &lt;obj&gt;] [^argument-count &lt;n&gt;] [^property-change-count &lt;n&gt;]) and (&lt;pc&gt; ^object &lt;obj&gt; ^property-handle &lt;attr&gt; ^original-property-value &lt;v&gt; or no-value ^new-property-value &lt;v2&gt;). Every such event is copied into look-ahead (L14-007).
 
 *Rationale:* agent-world completes events generically from this structure.
 
@@ -8948,9 +8948,9 @@ Holds when time, future events or idle waiting are in use.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*complete*future-event*change-property*look-ahead, *look-ahead*no-value; agent-world*elaborate*complete*future-event*change-property*real, *real*property-not-exist, *real*no-value
+*Library rules:* agent-world\*elaborate\*complete\*future-event\*change-property\*look-ahead, \*look-ahead\*no-value; agent-world\*elaborate\*complete\*future-event\*change-property\*real, \*real\*property-not-exist, \*real\*no-value
 
-*English form:* <Action> starts a process that takes <time>; when it finishes, <object> becomes <value> (for example the potato is cooked after 15 s).
+*English form:* &lt;Action&gt; starts a process that takes &lt;time&gt;; when it finishes, &lt;object&gt; becomes &lt;value&gt; (for example the potato is cooked after 15 s).
 
 *Domain rationale:* Some effects arrive later than the action that causes them.
 
@@ -8958,7 +8958,7 @@ Holds when time, future events or idle waiting are in use.
 
 **L18-006** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-004) — ^property-change.object is the identifier of the world object (in look-ahead, of the copied object) and ^property-handle is the attribute name. ^original-property-value no-value means the attribute is absent now and the change only adds the new value.
 
-*Rationale:* Completion rules match (<object> ^<property-handle> <original-property-value>) by identity.
+*Rationale:* Completion rules match (&lt;object&gt; ^&lt;property-handle&gt; &lt;original-property-value&gt;) by identity.
 
 *If violated:* the change is never applied
 
@@ -8972,19 +8972,19 @@ Holds when time, future events or idle waiting are in use.
 
 *Domain rationale:* Representation convention; no domain content.
 
-*Source:* agent-world/elaborations/future-event.soar:agent-world*elaborate*complete*future-event*change-property*look-ahead*no-value; thor-soar/elaborations/future-event.soar:thor-soar*elaborate*complete*future-event*change-property*external-not-visible*no-value
+*Source:* agent-world/elaborations/future-event.soar:agent-world\*elaborate\*complete\*future-event\*change-property\*look-ahead\*no-value; thor-soar/elaborations/future-event.soar:thor-soar\*elaborate\*complete\*future-event\*change-property\*external-not-visible\*no-value
 
 **L18-007** (Library definition, library: agent-world, capacity: time and future events, formerly W-TIM-005) — The objects a pending future event locks are its ^argument1 and ^argument2. agent-world rejects any task operator that has a locked object as an argument. An operator marked ^future-event-disruption true is made worst. Thor sets that mark on operators that use a locked object, except go-to; agent-world does not set it.
 
 *Rationale:* Objects in an ongoing process (e.g. a potato cooking in the microwave) are unavailable until it ends.
 
-*Library rules:* agent-world*compare*reject*operators*disturbing*future-event2; agent-world*compare*future-event; Thor: thor-soar*elaborate*reject*operators*disturbing*future-event; thor-soar*compare*future-event2
+*Library rules:* agent-world\*compare\*reject\*operators\*disturbing\*future-event2; agent-world\*compare\*future-event; Thor: thor-soar\*elaborate\*reject\*operators\*disturbing\*future-event; thor-soar\*compare\*future-event2
 
 *Source:* agent-world/elaborations/future-event.soar; thor-soar/elaborations/future-event.soar
 
 **L18-008** (Library definition, library: agent-world, capacity: time and future events, formerly W-TIM-006) — On a state that is its own ^top-state (the real top state and the top of a look-ahead), a ^future-event whose completion-time is not later than the world's ^time is removed, except an event with ^completed-by-task true, which the task's own operator removes (L18-014).
 
-*Library rules:* agent-world*elaborate*clear*future-event
+*Library rules:* agent-world\*elaborate\*clear\*future-event
 
 *Source:* agent-world/elaborations/future-event.soar
 
@@ -8992,7 +8992,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Rationale:* Predicts changes to objects the agent cannot see (e.g. inside a closed microwave).
 
-*Library rules:* agent-world*elaborate*complete*future-event*change-property*real, *real*property-not-exist, *real*no-value
+*Library rules:* agent-world\*elaborate\*complete\*future-event\*change-property\*real, \*real\*property-not-exist, \*real\*no-value
 
 *Source:* agent-world/elaborations/future-event.soar
 
@@ -9000,11 +9000,11 @@ Holds when time, future events or idle waiting are in use.
 
 *Rationale:* Handles processes that finished earlier than predicted.
 
-*Source:* agent-world/elaborations/future-event.soar:agent-world*elaborate*future-event*unexpected-completion
+*Source:* agent-world/elaborations/future-event.soar:agent-world\*elaborate\*future-event\*unexpected-completion
 
 **L18-011** (Library definition, library: agent-world, capacity: time and future events, formerly W-TIM-009) — In look-ahead (^internal-actions true) a completed future event's property change is applied to any object, visible or not.
 
-*Source:* agent-world/elaborations/future-event.soar:agent-world*elaborate*complete*future-event*change-property*look-ahead, *look-ahead*no-value
+*Source:* agent-world/elaborations/future-event.soar:agent-world\*elaborate\*complete\*future-event\*change-property\*look-ahead, \*look-ahead\*no-value
 
 **L18-012** (Requirement, library: agent-world, capacity: grounding, time and future events, formerly W-TIM-010) — For time-based evaluation, internal application rules (or the time model) advance the world's ^time in look-ahead; an operator may state its duration as ^action-time (in ms).
 
@@ -9016,7 +9016,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Task supplies:* yes
 
-*English form:* <Action> takes <time>.
+*English form:* &lt;Action&gt; takes &lt;time&gt;.
 
 *Domain rationale:* Durations matter when plans are compared by time.
 
@@ -9054,9 +9054,9 @@ Holds when time, future events or idle waiting are in use.
 
 *Task supplies:* yes
 
-*Library rules:* agent-world*elaborate*clear*future-event (tests -^completed-by-task true); thor-soar*apply*break-object (creates it); thor-soar*propose*finish-broken-egg
+*Library rules:* agent-world\*elaborate\*clear\*future-event (tests -^completed-by-task true); thor-soar\*apply\*break-object (creates it); thor-soar\*propose\*finish-broken-egg
 
-*English form:* When <process> finishes, <what happens> (for example the egg is broken in the microwave), done by <operator>.
+*English form:* When &lt;process&gt; finishes, &lt;what happens&gt; (for example the egg is broken in the microwave), done by &lt;operator&gt;.
 
 *Domain rationale:* Some timed effects need their own step when they complete.
 
@@ -9064,7 +9064,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* JL, 4 Dec 2026 (agent-world review)
 
-**L18-015** (Library definition, library: agent-world, capacity: time and future events, formerly L20-033; W-TIM-012) — skip-wait: in a state no-change in the real world with a ^future-event pending, skip-wait is proposed (worst, indifferent, the soonest completion preferred, better than wait). It puts ^manipulate-time (^command advance-time ^ms <completion time minus now plus 200>) on the output-link.
+**L18-015** (Library definition, library: agent-world, capacity: time and future events, formerly L20-033; W-TIM-012) — skip-wait: in a state no-change in the real world with a ^future-event pending, skip-wait is proposed (worst, indifferent, the soonest completion preferred, better than wait). It puts ^manipulate-time (^command advance-time ^ms &lt;completion time minus now plus 200&gt;) on the output-link.
 
 *Rationale:* Fast-forwards the simulator instead of idling until a machine finishes.
 
@@ -9074,7 +9074,7 @@ Holds when time, future events or idle waiting are in use.
 (<output> ^manipulate-time <mt>) (<mt> ^command advance-time ^ms 15200)
 ```
 
-*Library rules:* agent-world*propose*state-no-change*skip-wait, agent-world*apply*skip-wait
+*Library rules:* agent-world\*propose\*state-no-change\*skip-wait, agent-world\*apply\*skip-wait
 
 *Source:* agent-world/Impasse__State_No-Change/skip-wait.soar
 
@@ -9082,7 +9082,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Rationale:* Lets look-ahead simulate waiting for a temporally extended action.
 
-*Library rules:* agent-world*propose*finish-future-event; agent-world*compare*finish-future-event*sooner; agent-world*compare*finish-future-event*past-completion*best; agent-world*apply*finish-future-event*future-event*remove-future-event, *advance-time, *property, *property*no-value
+*Library rules:* agent-world\*propose\*finish-future-event; agent-world\*compare\*finish-future-event\*sooner; agent-world\*compare\*finish-future-event\*past-completion\*best; agent-world\*apply\*finish-future-event\*future-event\*remove-future-event, \*advance-time, \*property, \*property\*no-value
 
 *Source:* agent-world/finish-future-event.soar (back in agent-world, v2.50, 4 Dec 2026)
 
@@ -9100,11 +9100,11 @@ Holds when goal completion or semantic-memory storage is in use.
 
 ### Desireds bookkeeping
 
-**L19-001** (Library definition, library: agent-world, capacity: goal completion, status: Accepted, formerly W-DBK-016) — goal-completed is proposed at the top state (worst, indifferent, and better than every task operator) when the world is real and anchored and either the state has ^success or ^required-success <desireds>, the desireds have no ^next-desireds (last phase) and the state has no ^failure <desireds>; or the state's ^termination-desireds are achieved (L8-028); or its ^repeat-count is 0 (L8-029); or the state has ^failure <desireds> (then with ^result failure). Only ^failure ends a task as failed: ^partial-failure, ^prohibit-failure, ^exhaustion-failure, ^no-evaluation and ^lose are look-ahead outcomes and have no effect on a real state. The operator carries ^completed-desireds (the desireds or the termination desireds), and ^ending termination or repeat-count for those two cases. In an operator-implementation substate the same success conditions (the last phase only after a phase change) propose implementation-completed, which marks the superstate ^completed-operator <op>; the superstate then rejects that operator.
+**L19-001** (Library definition, library: agent-world, capacity: goal completion, status: Accepted, formerly W-DBK-016) — goal-completed is proposed at the top state (worst, indifferent, and better than every task operator) when the world is real and anchored and either the state has ^success or ^required-success &lt;desireds&gt;, the desireds have no ^next-desireds (last phase) and the state has no ^failure &lt;desireds&gt;; or the state's ^termination-desireds are achieved (L8-028); or its ^repeat-count is 0 (L8-029); or the state has ^failure &lt;desireds&gt; (then with ^result failure). Only ^failure ends a task as failed: ^partial-failure, ^prohibit-failure, ^exhaustion-failure, ^no-evaluation and ^lose are look-ahead outcomes and have no effect on a real state. The operator carries ^completed-desireds (the desireds or the termination desireds), and ^ending termination or repeat-count for those two cases. In an operator-implementation substate the same success conditions (the last phase only after a phase change) propose implementation-completed, which marks the superstate ^completed-operator &lt;op&gt;; the superstate then rejects that operator.
 
 *Rationale:* Ends a task in the real world.
 
-*Library rules:* agent-world*propose*goal-completed, *goal-completed*termination, *goal-completed*repeat-count, *goal-completed*failure; agent-world*compare*goal-completed*task-operator; agent-world/generic-operator/implementation-completed.soar
+*Library rules:* agent-world\*propose\*goal-completed, \*goal-completed\*termination, \*goal-completed\*repeat-count, \*goal-completed\*failure; agent-world\*compare\*goal-completed\*task-operator; agent-world/generic-operator/implementation-completed.soar
 
 *See:* related L8-028, L8-029; L19-007
 
@@ -9112,23 +9112,23 @@ Holds when goal completion or semantic-memory storage is in use.
 
 **L19-002** (Library definition, library: agent-world, object-world, capacity: goal completion, smem storage, formerly W-DBK-017) — When goal-completed is selected: with ^flags.agent-mode testing agent-world outputs ^report-test-result.result success, or failure when the operator has ^result failure (an ongoing agent whose goal failed, L8-031, L19-001). With ^flags.smem-store true, object-world's own application rules for goal-completed store the scene and the smem-storage-structure in semantic memory (L19-008, L19-009, L6-016).
 
-*Library rules:* agent-world*apply*goal-completed*report-test-result, *report-test-result*failure; object-world*apply*goal-completed*store-smem*
+*Library rules:* agent-world\*apply\*goal-completed\*report-test-result, \*report-test-result\*failure; object-world\*apply\*goal-completed\*store-smem\*
 
-*Source:* agent-world/goal-completed.soar:agent-world*apply*goal-completed*log*achievement, *report-test-result, *store-smem*
+*Source:* agent-world/goal-completed.soar:agent-world\*apply\*goal-completed\*log\*achievement, \*report-test-result, \*store-smem\*
 
 **L19-003** (Library definition, library: agent-world, capacity: goal completion, formerly W-DBK-018) — goal-completed is implemented in a substate by clean-up-topstate (best, indifferent). With ^flags.desireds-source language it removes the completed desireds from the top state; it marks the interaction's top segment satisfied when its satisfaction is achieved-desireds, and removes the task-goal learning events and all executed-action and failed-action events.
 
-*Library rules:* agent-world*propose*goal-completed*clean-up-topstate, goal-completed*apply*clean-up-topstate*
+*Library rules:* agent-world\*propose\*goal-completed\*clean-up-topstate, goal-completed\*apply\*clean-up-topstate\*
 
 *Source:* agent-world/goal-completed/clean-up-topstate.soar
 
 **L19-004** (Library definition, library: agent-world, capacity: goal completion, formerly W-DBK-019) — With ^flags.desireds-source elaboration the agent has no next task, so goal-completed halts the run in both run modes (L8-031): the last step of clean-up-topstate halts when the run is single-task or the desireds come from elaboration.
 
-*Library rules:* agent-world*apply*goal-completed*clean-up-topstate*halt*desireds-elaboration (v2.49; before: agent-world*apply*goal-completed*interrupt, an interrupt on the wait under goal-completed)
+*Library rules:* agent-world\*apply\*goal-completed\*clean-up-topstate\*halt\*desireds-elaboration (v2.49; before: agent-world\*apply\*goal-completed\*interrupt, an interrupt on the wait under goal-completed)
 
-*Source:* agent-world/goal-completed/clean-up-topstate.soar:agent-world*apply*goal-completed*clean-up-topstate*halt*desireds-elaboration
+*Source:* agent-world/goal-completed/clean-up-topstate.soar:agent-world\*apply\*goal-completed\*clean-up-topstate\*halt\*desireds-elaboration
 
-**L19-007** (Library definition, library: agent-world, capacity: goal completion) — Stuck detection. A real state (^real true) is stuck when it has a state no-change impasse, its ^desireds are not achieved (or it is an operator substate with no ^desireds, as for an operator that is not a task operator), no command is on the output-link (a command whose ^status is one of the output map's error statuses does not count: it is finished), its world has no ^future-event, and this has lasted ^flags.stuck-wait-limit decisions (default 10): while the conditions hold, the no-change substate selects stuck-wait in place of wait, and each stuck-wait adds one to its ^stuck-count. At the limit the library selects declare-stuck in the no-change substate. When the stuck state is an operator substate, declare-stuck marks the substate ^failure <its desireds> (^failure stuck when it has no ^desireds), and fail-subgoal (L17-003) adds a ^failed-operator record (L10-019, ^reason failure) for the operator that the substate implements; that operator, and only that operator, is rejected in the state above until the world changes (L10-019), which then selects another operator if it has one, and becomes stuck in turn if it has none. The subgoal is not marked ^failure and the task does not fail. When the stuck state is the top state, declare-stuck marks it ^stuck <desireds>, the top-state operator fail-task then marks it ^failure <desireds>, and goal-completed ends the task with ^result failure (L19-001, L8-031). Look-ahead states are never declared stuck; selection-world evaluates them.
+**L19-007** (Library definition, library: agent-world, capacity: goal completion) — Stuck detection. A real state (^real true) is stuck when it has a state no-change impasse, its ^desireds are not achieved (or it is an operator substate with no ^desireds, as for an operator that is not a task operator), no command is on the output-link (a command whose ^status is one of the output map's error statuses does not count: it is finished), its world has no ^future-event, and this has lasted ^flags.stuck-wait-limit decisions (default 10): while the conditions hold, the no-change substate selects stuck-wait in place of wait, and each stuck-wait adds one to its ^stuck-count. At the limit the library selects declare-stuck in the no-change substate. When the stuck state is an operator substate, declare-stuck marks the substate ^failure &lt;its desireds&gt; (^failure stuck when it has no ^desireds), and fail-subgoal (L17-003) adds a ^failed-operator record (L10-019, ^reason failure) for the operator that the substate implements; that operator, and only that operator, is rejected in the state above until the world changes (L10-019), which then selects another operator if it has one, and becomes stuck in turn if it has none. The subgoal is not marked ^failure and the task does not fail. When the stuck state is the top state, declare-stuck marks it ^stuck &lt;desireds&gt;, the top-state operator fail-task then marks it ^failure &lt;desireds&gt;, and goal-completed ends the task with ^result failure (L19-001, L8-031). Look-ahead states are never declared stuck; selection-world evaluates them.
 
 *Rationale:* A task that runs out of operators must end through goal-completed like every other task. Rejecting only the operator of the stuck subgoal lets each level above try another way before the task fails.
 
@@ -9142,7 +9142,7 @@ Holds when goal completion or semantic-memory storage is in use.
 
 *Task supplies:* no
 
-*Library rules:* agent-world/Impasse__State_No-Change/declare-stuck.soar: agent-world*elaborate*state-no-change*stuck-candidate*operator-substate, *operator-substate*no-desireds, *top-state, *stuck-count; agent-world*propose*stuck-wait, agent-world*apply*stuck-wait; agent-world*propose*declare-stuck*operator-substate, *top-state; agent-world*apply*declare-stuck*operator-substate, *operator-substate*no-desireds, *top-state; agent-world*elaborate*operator-substate*failed*no-desireds; fail-subgoal (L17-003); agent-world*propose*fail-task, agent-world*apply*fail-task
+*Library rules:* agent-world/Impasse__State_No-Change/declare-stuck.soar: agent-world\*elaborate\*state-no-change\*stuck-candidate\*operator-substate, \*operator-substate\*no-desireds, \*top-state, \*stuck-count; agent-world\*propose\*stuck-wait, agent-world\*apply\*stuck-wait; agent-world\*propose\*declare-stuck\*operator-substate, \*top-state; agent-world\*apply\*declare-stuck\*operator-substate, \*operator-substate\*no-desireds, \*top-state; agent-world\*elaborate\*operator-substate\*failed\*no-desireds; fail-subgoal (L17-003); agent-world\*propose\*fail-task, agent-world\*apply\*fail-task
 
 *See:* related L10-019; L19-001; L8-031; L3-025; L6-007; L17-003
 
@@ -9154,31 +9154,31 @@ Holds when goal completion or semantic-memory storage is in use.
 
 *Rationale:* Retrieve knowledge before acting.
 
-*Library rules:* agent-world*compare*task-operator-smem-query
+*Library rules:* agent-world\*compare\*task-operator-smem-query
 
-*Source:* agent-world/elaborations/search-control.soar:agent-world*compare*task-operator-smem-query
+*Source:* agent-world/elaborations/search-control.soar:agent-world\*compare\*task-operator-smem-query
 
 ### Other
 
-**L19-006** (Library definition, library: object-world, capacity: smem storage, formerly W-OTH-003) — object-world cleans the smem command link: a ^retrieve or ^query command is removed once ^smem.result has success or failure, and a ^store <id> once ^result.success <id> appears. It never changes the ^result structure.
+**L19-006** (Library definition, library: object-world, capacity: smem storage, formerly W-OTH-003) — object-world cleans the smem command link: a ^retrieve or ^query command is removed once ^smem.result has success or failure, and a ^store &lt;id&gt; once ^result.success &lt;id&gt; appears. It never changes the ^result structure.
 
 *Rationale:* Lets the next command be issued without per-task cleanup.
 
-*Library rules:* object-world*elaborate*smem*clean-up*retrieve, *query, *store
+*Library rules:* object-world\*elaborate\*smem\*clean-up\*retrieve, \*query, \*store
 
-*Source:* object-world/elaborations/smem.soar:object-world*elaborate*smem*clean-up*retrieve, *query, *store
+*Source:* object-world/elaborations/smem.soar:object-world\*elaborate\*smem\*clean-up\*retrieve, \*query, \*store
 
 **L19-008** (Library definition, library: object-world, capacity: smem storage, formerly W-OTH-005; L20-039) — With ^flags.smem-store true (L12-008), every top-state scene object and every relation object on the scene (any relation; an attribute of the scene whose value has an ^argument1 that is a scene object) is stored in smem once during the run (marked ^smem-stored true), and every identifier child of a stored structure is stored recursively except via ^duplicate-of, ^info, ^future-event and ^derived-from-input. At goal-completed the scene itself is stored, and so everything under it.
 
 *Rationale:* Builds a semantic memory of the environment for later retrieval.
 
-*Library rules:* object-world*elaborate*smem-store-object, object-world*elaborate*smem-store-object*in-location*first-time, object-world*elaborate*store-scene*smem*recur
+*Library rules:* object-world\*elaborate\*smem-store-object, object-world\*elaborate\*smem-store-object\*in-location\*first-time, object-world\*elaborate\*store-scene\*smem\*recur
 
-*Source:* object-world/elaborations/smem-store-object.soar, smem-store-in.soar, smem-store-scene.soar:object-world*elaborate*store-scene*smem*recur
+*Source:* object-world/elaborations/smem-store-object.soar, smem-store-in.soar, smem-store-scene.soar:object-world\*elaborate\*store-scene\*smem\*recur
 
 **L19-009** (Library definition, library: agent-world, object-world, capacity: goal completion, smem storage, formerly W-OTH-006; L20-040) — goal-completed's smem storage needs smem enabled and ^smem-storage-structure.initial-in-relations on the top state (initialize-agent-world creates it); with ^flags.explore false the scene's ^in relations are added to it.
 
-*Source:* object-world/goal-completed.soar:object-world*apply*goal-completed*store-smem*; object-world/initialize-agent-world.soar
+*Source:* object-world/goal-completed.soar:object-world\*apply\*goal-completed\*store-smem\*; object-world/initialize-agent-world.soar
 
 ## L20 Thor-Soar
 
@@ -9186,7 +9186,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Flags and constants
 
-**L20-001** (Requirement, library: thor-soar, formerly W-FLG-007) — ^constants on the top state holds values used in reasoning, not switches: ^action-time, ^decision-time, ^complex-action-time, ^food-cook-time (ms, per food class), ^brew-time, ^dishwasher-time, ^transformations (sliced class -> unsliced class), ^desired-object-states, ^desired-orderings.
+**L20-001** (Requirement, library: thor-soar, formerly W-FLG-007) — ^constants on the top state holds values used in reasoning, not switches: ^action-time, ^decision-time, ^complex-action-time, ^food-cook-time (ms, per food class), ^brew-time, ^dishwasher-time, ^transformations (sliced class -&gt; unsliced class), ^desired-object-states, ^desired-orderings.
 
 *Rationale:* Separate parameters from processing switches.
 
@@ -9194,7 +9194,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Library rules:* thor-soar/elaborations/constants.soar
 
-*English form:* Durations and orderings: <action> takes <time>; <food> cooks in <time>; ...; slicing <class> gives <sliced class>; goals are achieved in the order <order>.
+*English form:* Durations and orderings: &lt;action&gt; takes &lt;time&gt;; &lt;food&gt; cooks in &lt;time&gt;; ...; slicing &lt;class&gt; gives &lt;sliced class&gt;; goals are achieved in the order &lt;order&gt;.
 
 *Domain rationale:* Domain facts the agent reasons with, kept apart from settings.
 
@@ -9206,7 +9206,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* Settings: <clean up after success: yes | no>; <close the doors opened during the task: yes | no>; ...
+*English form:* Settings: &lt;clean up after success: yes | no&gt;; &lt;close the doors opened during the task: yes | no&gt;; ...
 
 *Domain rationale:* Experiment settings, not facts about the kitchen.
 
@@ -9214,17 +9214,17 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Flags"
 
-**L20-052** (Requirement, library: thor-soar, status: Accepted) — Thor's class sets (L7-031) are in ^constants: ^transformations (sliced class -> unsliced class; also the set of sliced classes), ^background-class floor (never attended, located, approached or treated as a surface or receptacle), ^unexplored-class soapbottle houseplant floor (skipped by explore-new-class and visit-all-objects), ^surface-class countertop shelf stoveburner sink sinkbasin plate.
+**L20-052** (Requirement, library: thor-soar, status: Accepted) — Thor's class sets (L7-031) are in ^constants: ^transformations (sliced class -&gt; unsliced class; also the set of sliced classes), ^background-class floor (never attended, located, approached or treated as a surface or receptacle), ^unexplored-class soapbottle houseplant floor (skipped by explore-new-class and visit-all-objects), ^surface-class countertop shelf stoveburner sink sinkbasin plate.
 
 *Rationale:* One place for each set.
 
-*Example:* -{(<object> ^class <c>) (<ets> ^constants.background-class <c>)}
+*Example:* -{(&lt;object&gt; ^class &lt;c&gt;) (&lt;ets&gt; ^constants.background-class &lt;c&gt;)}
 
 *Task supplies:* yes
 
-*Library rules:* thor-soar*elaborate*state*constants*problem-space; read by attended-objects.soar, sliced.soar, on-location.soar, surface.soar, open-closed.soar, go-to.soar, explore-new-class.soar, visit-all-objects.soar
+*Library rules:* thor-soar\*elaborate\*state\*constants\*problem-space; read by attended-objects.soar, sliced.soar, on-location.soar, surface.soar, open-closed.soar, go-to.soar, explore-new-class.soar, visit-all-objects.soar
 
-*English form:* Slicing <class> gives <sliced class>; <class> is never a task object (the floor); <classes> are not explored; <classes> are surfaces.
+*English form:* Slicing &lt;class&gt; gives &lt;sliced class&gt;; &lt;class&gt; is never a task object (the floor); &lt;classes&gt; are not explored; &lt;classes&gt; are surfaces.
 
 *Domain rationale:* Class facts stated once, as data.
 
@@ -9260,7 +9260,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar rules (4 Dec 2026, English-generation pilot finding 2); JL, 4 Dec 2026
 
-**L20-054** (Choice, library: thor-soar) — ^flags.view-frustum (default false) says whether the agent sees only what is in its field of view. false: every object of the scene is perceived, so the agent goes straight to an object (go-to ...*mea) and can visit all objects (visit-all-objects). true: an object not in view must be looked for, so scan-room (5 proposals) and the frustum go-to proposals (one from memory, after look-at) are used, and in- and on-relations are kept for objects out of view (in-container frustum elaborations; put-in, break-object and on-location rules that differ by the flag).
+**L20-054** (Choice, library: thor-soar) — ^flags.view-frustum (default false) says whether the agent sees only what is in its field of view. false: every object of the scene is perceived, so the agent goes straight to an object (go-to ...\*mea) and can visit all objects (visit-all-objects). true: an object not in view must be looked for, so scan-room (5 proposals) and the frustum go-to proposals (one from memory, after look-at) are used, and in- and on-relations are kept for objects out of view (in-container frustum elaborations; put-in, break-object and on-location rules that differ by the flag).
 
 *Rationale:* One agent for both a fully and a partly observable kitchen; the flag selects the rules that depend on observability.
 
@@ -9276,7 +9276,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Library rules:* thor-soar go-to (3 proposals), visit-all-objects (2), scan-room (5), elaborations/in-container (5), elaborations/on-location (1), put-in (2), break-object (3); default set in elaborations/flags-initialization.soar (21 rules test the flag)
 
-*English form:* The agent <sees everything in the kitchen | sees only what is in view and must look for the rest>.
+*English form:* The agent &lt;sees everything in the kitchen | sees only what is in view and must look for the rest&gt;.
 
 *Domain rationale:* Observability decides whether the agent must search for objects.
 
@@ -9308,7 +9308,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* The agent attends to the objects named in its goals and the tools each kind of goal needs: <tools per goal kind>.
+*English form:* The agent attends to the objects named in its goals and the tools each kind of goal needs: &lt;tools per goal kind&gt;.
 
 *Domain rationale:* The agent reasons only about the objects relevant to its goals.
 
@@ -9318,9 +9318,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Rationale:* Only those self properties matter in look-ahead.
 
-*Source:* selection-world/.../elaborations.soar:selection-world*elaborate*evaluate-operator*default-state-copy-self, *self*io*pose, *self*pose
+*Source:* selection-world/.../elaborations.soar:selection-world\*elaborate\*evaluate-operator\*default-state-copy-self, \*self\*io\*pose, \*self\*pose
 
-**L20-060** (Requirement, library: thor-soar) — thor-soar*elaborate*update-scene-object-visible*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
+**L20-060** (Requirement, library: thor-soar) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
 
 *Rationale:* The rule keeps perceived features in step with input; it cannot tell an internal mark from a stale perceived one.
 
@@ -9334,13 +9334,13 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
-**L20-062** (Library definition, library: thor-soar) — Re-identification mode (input-link ^reidentify-objects true, set by the connector): perception gives an object a new handle each time it comes back into view. The scene object keeps a permanent ^object-handle and records the current ^percept-handle; a new percept is bound to the nearest unbound scene object of the same class within a distance threshold (0.15 m fixed, 0.6 m openable, 0.5 m graspable), otherwise it becomes a new scene object. The agent sends its handle map on the output-link. Rules that join input-link and scene objects by handle have *reidentify variants.
+**L20-062** (Library definition, library: thor-soar) — Re-identification mode (input-link ^reidentify-objects true, set by the connector): perception gives an object a new handle each time it comes back into view. The scene object keeps a permanent ^object-handle and records the current ^percept-handle; a new percept is bound to the nearest unbound scene object of the same class within a distance threshold (0.15 m fixed, 0.6 m openable, 0.5 m graspable), otherwise it becomes a new scene object. The agent sends its handle map on the output-link. Rules that join input-link and scene objects by handle have \*reidentify variants.
 
 *Rationale:* A real vision system does not give stable identities; the agent must track objects itself.
 
 *If violated:* Without the mode, handles come from the simulator's ground truth and the identity problem is hidden.
 
-*Library rules:* THOR-Soar agent 2.1.8 reidentify-objects.soar (30 rules) and the *reidentify variants in reachable, smem-copy-retrieved-in, update-scene-smem-object-visible, remove-destroyed-object, attended-objects. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8 reidentify-objects.soar (30 rules) and the \*reidentify variants in reachable, smem-copy-retrieved-in, update-scene-smem-object-visible, remove-destroyed-object, attended-objects. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *See:* related L12-001; L12-010
 
@@ -9354,7 +9354,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* Objects can be <capability> (for example openable, graspable, cookable); their state is <state property: values> (for example open, dirty, cook-state raw / cooked / burnt).
+*English form:* Objects can be &lt;capability&gt; (for example openable, graspable, cookable); their state is &lt;state property: values&gt; (for example open, dirty, cook-state raw / cooked / burnt).
 
 *Domain rationale:* Capabilities say which actions apply; state properties change with actions.
 
@@ -9366,17 +9366,17 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* Objects also have a class, a type (location or container), material, mass and temperature; a running appliance stays on for <time>.
+*English form:* Objects also have a class, a type (location or container), material, mass and temperature; a running appliance stays on for &lt;time&gt;.
 
 *Domain rationale:* Further object facts the task may use.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object"
 
-**L20-045** (Requirement, library: thor-soar, status: Accepted) — Thor-Soar's type is its class (L7-029). Every world object with a ^class is also held in the set of its class, ^objects.<class>, beside ^objects.object, and so is every scene object, in ^scene.objects.<class>. The sets are elaborated from ^object (thor-soar*elaborate*world*objects*class-set, in the state that holds the world; thor-soar*elaborate*scene*objects*class-set, on the top state), because Thor objects enter and leave through ^object (scene copies, slicing, cracking, removal). The class "object" (the wildcard class of unanchored objects) has no set. A rule that needs an object of a known class finds it through the class set and leaves out the ^class test. Negated class tests, exclusions written with braces and class tests through a variable stay on ^object.
+**L20-045** (Requirement, library: thor-soar, status: Accepted) — Thor-Soar's type is its class (L7-029). Every world object with a ^class is also held in the set of its class, ^objects.&lt;class&gt;, beside ^objects.object, and so is every scene object, in ^scene.objects.&lt;class&gt;. The sets are elaborated from ^object (thor-soar\*elaborate\*world\*objects\*class-set, in the state that holds the world; thor-soar\*elaborate\*scene\*objects\*class-set, on the top state), because Thor objects enter and leave through ^object (scene copies, slicing, cracking, removal). The class "object" (the wildcard class of unanchored objects) has no set. A rule that needs an object of a known class finds it through the class set and leaves out the ^class test. Negated class tests, exclusions written with braces and class tests through a variable stay on ^object.
 
 *Rationale:* A rule matches only objects of the class it needs. The scene is not a world, so the scene sets extend L7-029 to Thor's scene. Thor objects keep ^class and get no ^type, so the library's type-set rules do not apply to them.
 
-*If violated:* A rule that tests ^objects.<class> through a variable attribute is unindexed (L7-029); a class set written by hand would go stale when objects are replaced
+*If violated:* A rule that tests ^objects.&lt;class&gt; through a variable attribute is unindexed (L7-029); a class set written by hand would go stale when objects are replaced
 
 *Example:*
 
@@ -9387,7 +9387,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes (Thor-Soar)
 
-*Library rules:* thor-soar*elaborate*world*objects*class-set; thor-soar*elaborate*scene*objects*class-set (thor-soar/elaborations/class-sets.soar)
+*Library rules:* thor-soar\*elaborate\*world\*objects\*class-set; thor-soar\*elaborate\*scene\*objects\*class-set (thor-soar/elaborations/class-sets.soar)
 
 *English form:*
 
@@ -9411,9 +9411,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes (thor-tasks)
 
-*Library rules:* thor-soar achieved-desireds.soar (container*stored, handle*object*dishes-clean ...); clean-counters, clean-dishwasher, explore-receptacles, visit-all-objects, close-doors
+*Library rules:* thor-soar achieved-desireds.soar (container\*stored, handle\*object\*dishes-clean ...); clean-counters, clean-dishwasher, explore-receptacles, visit-all-objects, close-doors
 
-*English form:* Goals: <objects> are stored; the dishes are clean; the counters are clean; the doors are closed; the receptacles are explored; every object has been visited.
+*English form:* Goals: &lt;objects&gt; are stored; the dishes are clean; the counters are clean; the doors are closed; the receptacles are explored; every object has been visited.
 
 *Domain rationale:* Thor goal kinds that are procedures rather than object states.
 
@@ -9421,7 +9421,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* JL, 30 Nov 2026 (Thor-Soar conversion, desireds item 3)
 
-**L20-047** (Requirement, library: thor-soar, status: Accepted) — A goal that an object of class X be sliced is (<d> ^object <o>) (<o> ^object-handle <h> ^sliced true), with the world-context naming the unsliced class to find, (<wc-o> ^object-handle <h> ^class X ^anchored false). The desired never carries the sliced class (L8-005). The slicing proposals take the sliced class from ^constants.transformations (Xsliced -> X). An unanchored X whose goal is ^sliced true may also anchor to an existing slice of X (class Xsliced), which is preferred to anchoring to a whole X and achieves the desired at once. A goal on a bread slice (toast) names breadsliced in the world-context, and the desired carries only its property (^cook-state cooked).
+**L20-047** (Requirement, library: thor-soar, status: Accepted) — A goal that an object of class X be sliced is (&lt;d&gt; ^object &lt;o&gt;) (&lt;o&gt; ^object-handle &lt;h&gt; ^sliced true), with the world-context naming the unsliced class to find, (&lt;wc-o&gt; ^object-handle &lt;h&gt; ^class X ^anchored false). The desired never carries the sliced class (L8-005). The slicing proposals take the sliced class from ^constants.transformations (Xsliced -&gt; X). An unanchored X whose goal is ^sliced true may also anchor to an existing slice of X (class Xsliced), which is preferred to anchoring to a whole X and achieves the desired at once. A goal on a bread slice (toast) names breadsliced in the world-context, and the desired carries only its property (^cook-state cooked).
 
 *Rationale:* One property per desired (L8-005). The world-context describes what can be found: before slicing no object of class Xsliced exists, so a world-context class Xsliced sent the agent looking for one (semantic-memory query for potatosliced failed).
 
@@ -9436,9 +9436,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes (thor-tasks)
 
-*Library rules:* thor-soar*propose*slice-object*no-knife-yet*mea, *mea-b; thor-soar*propose*toast*mea; thor-soar*propose*anchor-info-existing-object*sliced-form; thor-soar*compare*anchor-info-existing-object*sliced-form*better
+*Library rules:* thor-soar\*propose\*slice-object\*no-knife-yet\*mea, \*mea-b; thor-soar\*propose\*toast\*mea; thor-soar\*propose\*anchor-info-existing-object\*sliced-form; thor-soar\*compare\*anchor-info-existing-object\*sliced-form\*better
 
-*English form:* Goal: a <class> is sliced (any <class>; an existing slice of one also counts).
+*English form:* Goal: a &lt;class&gt; is sliced (any &lt;class&gt;; an existing slice of one also counts).
 
 *Domain rationale:* Slicing makes new objects; the goal is stated on the object to slice.
 
@@ -9454,7 +9454,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* <Action> can achieve several kinds of goal: <kind 1>; <kind 2> (for example fill with water, or with any liquid).
+*English form:* &lt;Action&gt; can achieve several kinds of goal: &lt;kind 1&gt;; &lt;kind 2&gt; (for example fill with water, or with any liquid).
 
 *Domain rationale:* One action may serve different goals.
 
@@ -9484,13 +9484,13 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* The actions are: <actions>; composite cooking actions: <list>; complex actions: <list>; navigation and search: <list>; exploration: <list>.
+*English form:* The actions are: &lt;actions&gt;; composite cooking actions: &lt;list&gt;; complex actions: &lt;list&gt;; navigation and search: &lt;list&gt;; exploration: &lt;list&gt;.
 
 *Domain rationale:* The agent's action vocabulary.
 
-*Source:* Thor-Soar Agent Documentation (thor.txt) 'Innate Task-Action Operators'; thor-soar/*.soar (operators proposed with ^task-operator true, library v2.45 candidate)
+*Source:* Thor-Soar Agent Documentation (thor.txt) 'Innate Task-Action Operators'; thor-soar/\*.soar (operators proposed with ^task-operator true, library v2.45 candidate)
 
-**L20-048** (Library definition, library: thor-soar, status: Accepted) — How long a machine runs after turn-on is not part of any desired or operator argument. Elaborations on a proposed turn-on give it ^duration from what the machine holds and the top state's ^constants: a microwave or toaster, the food-cook-time of the cookable object in it; a stove knob, the food-cook-time of the food on its burner or in a pan on it; a coffee machine, the brew-time; a dishwasher, the dishwasher-time. The future-event applications read ^duration. A composite operator's effect desired is (<o> ^object-handle <machine> ^activated true) alone. Every turn-on is sent as (<p> ^name turn-on ^argument1 <handle>).
+**L20-048** (Library definition, library: thor-soar, status: Accepted) — How long a machine runs after turn-on is not part of any desired or operator argument. Elaborations on a proposed turn-on give it ^duration from what the machine holds and the top state's ^constants: a microwave or toaster, the food-cook-time of the cookable object in it; a stove knob, the food-cook-time of the food on its burner or in a pan on it; a coffee machine, the brew-time; a dishwasher, the dishwasher-time. The future-event applications read ^duration. A composite operator's effect desired is (&lt;o&gt; ^object-handle &lt;machine&gt; ^activated true) alone. Every turn-on is sent as (&lt;p&gt; ^name turn-on ^argument1 &lt;handle&gt;).
 
 *Rationale:* One property per desired (L8-005); the run time is knowledge about the machine and its contents, found where it is needed rather than passed from the composite operator through its effect desired and the turn-on proposal. The environment ignores a time on the turn-on command (the connector toggles the object on; cooking time is simulated by the connector).
 
@@ -9498,7 +9498,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no
 
-*Library rules:* thor-soar*elaborate*operator*turn-on*duration*cook, *stove*direct, *stove*indirect, *coffee, *dishwasher; propose*turn-on*mea; thor-soar*apply*turn-on*future-event*microwave*toaster, *stove*direct, *stove*indirect, *coffee, *dishwasher
+*Library rules:* thor-soar\*elaborate\*operator\*turn-on\*duration\*cook, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher; propose\*turn-on\*mea; thor-soar\*apply\*turn-on\*future-event\*microwave\*toaster, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher
 
 *See:* related L20-013; L8-005; L20-032
 
@@ -9510,7 +9510,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* The agent opens a container it cannot see into and never finds the object inside.
 
-*Library rules:* THOR-Soar agent 2.1.8 approach-before-acting.soar; go-to.soar apply*go-to*approach-error*retry-with-bbox, *approach-bbox-error*retry-with-object, *clear*approach-retried. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8 approach-before-acting.soar; go-to.soar apply\*go-to\*approach-error\*retry-with-bbox, \*approach-bbox-error\*retry-with-object, \*clear\*approach-retried. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *See:* related L20-043
 
@@ -9522,7 +9522,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*English form:* Cooking with <machine> is done by putting the food in or on it and turning it on.
+*English form:* Cooking with &lt;machine&gt; is done by putting the food in or on it and turning it on.
 
 *Domain rationale:* Each cooking action ends by turning the machine on.
 
@@ -9550,17 +9550,17 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Rationale:* Forces grounding before acting.
 
-*Source:* thor-soar/find-object.soar:thor-soar*compare*find-object*worse2 (### BUG); object-world/find-object.soar:object-world*compare*find-object*reject-other
+*Source:* thor-soar/find-object.soar:thor-soar\*compare\*find-object\*worse2 (### BUG); object-world/find-object.soar:object-world\*compare\*find-object\*reject-other
 
 **L20-017** (Requirement, library: thor-soar, capacity: grounding, formerly W-SCT-011) — Thor's search control for find-object-direct (the library has only L13-021): all other operators are worse (select immediately); candidates with the same argument2 are indifferent; reachable, accessible and (in the real world) nearer candidates are better, the distance computed from ^external-top-state.scene.self.pose (L20-049).
 
-*Library rules:* thor-soar*compare*find-object-direct*anchored-reachable, *accessible, *distance; thor-soar*elaborate*compute-distances*find-object-direct
+*Library rules:* thor-soar\*compare\*find-object-direct\*anchored-reachable, \*accessible, \*distance; thor-soar\*elaborate\*compute-distances\*find-object-direct
 
 *See:* related L13-021
 
-*Source:* object-world/find-object-direct.soar:object-world*compare*find-object-direct*smem-query; thor-soar/find-object-direct.soar
+*Source:* object-world/find-object-direct.soar:object-world\*compare\*find-object-direct\*smem-query; thor-soar/find-object-direct.soar
 
-**L20-051** (Library definition, library: thor-soar, status: Accepted) — Keep the operator in progress. A selected task operator gets a best preference (thor-soar*elaborate*preferred-maintain*selected-op). While a task operator is selected, a competing task operator whose super-desired has a lower selection value is rejected (thor-soar*compare*maintain-selected-op*over-desired-ordering). In look-ahead (^real false), every other task operator is rejected while a task operator is selected (thor-soar*compare*maintain-selected-op*look-ahead). All three are :i-support.
+**L20-051** (Library definition, library: thor-soar, status: Accepted) — Keep the operator in progress. A selected task operator gets a best preference (thor-soar\*elaborate\*preferred-maintain\*selected-op). While a task operator is selected, a competing task operator whose super-desired has a lower selection value is rejected (thor-soar\*compare\*maintain-selected-op\*over-desired-ordering). In look-ahead (^real false), every other task operator is rejected while a task operator is selected (thor-soar\*compare\*maintain-selected-op\*look-ahead). All three are :i-support.
 
 *Rationale:* A desired that the selected operator's own subgoal undoes (the knife put down to close a drawer) otherwise takes over and the agent loops.
 
@@ -9578,9 +9578,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Rationale:* Special case for turning on the microwave.
 
-*Library rules:* thor-soar*apply*operator*external*perform-action*argument3*no-handle2 (moved from agent-world in v2.47)
+*Library rules:* thor-soar\*apply\*operator\*external\*perform-action\*argument3\*no-handle2 (moved from agent-world in v2.47)
 
-*Source:* thor-soar/external-operator-application.soar:thor-soar*apply*operator*external*perform-action*argument3*no-handle2 (marked ## BUG)
+*Source:* thor-soar/external-operator-application.soar:thor-soar\*apply\*operator\*external\*perform-action\*argument3\*no-handle2 (marked ## BUG)
 
 **L20-022** (Requirement, library: thor-soar, capacity: iterative deepening, formerly W-APP-013) — The task (or the Thor rules) supplies the look-ahead application of task operators. The search only adds depth bookkeeping to an application that tests ^operator.pre-conditions-satisfied true.
 
@@ -9614,7 +9614,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no
 
-*Library rules:* thor-soar*apply*operator*external*perform-action*argument3*no-handle3
+*Library rules:* thor-soar\*apply\*operator\*external\*perform-action\*argument3\*no-handle3
 
 *English form:*
 
@@ -9630,7 +9630,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Output and events
 
-**L20-042** (Requirement, library: thor-soar, formerly L10-012; W-OUT-003) — In Thor-Soar, the real-world output of a task-action operator is (<output-link> ^perform-action <p>) (<p> ^name <action-handle> ^argument1 <handle> [^argument2 <handle>]), with ^status success or error reported on it; an error also carries ^error-info (a message) and ^error-source AI2-THOR. Thor-Soar declares this as its output map with ^rules environment and writes the commands with its own rules (thor-soar/external-operator-application.soar, moved from agent-world in v2.47). The form is specific to Thor-Soar; it is also the library's default map, so agents that declare no map keep it (L10-018).
+**L20-042** (Requirement, library: thor-soar, formerly L10-012; W-OUT-003) — In Thor-Soar, the real-world output of a task-action operator is (&lt;output-link&gt; ^perform-action &lt;p&gt;) (&lt;p&gt; ^name &lt;action-handle&gt; ^argument1 &lt;handle&gt; [^argument2 &lt;handle&gt;]), with ^status success or error reported on it; an error also carries ^error-info (a message) and ^error-source AI2-THOR. Thor-Soar declares this as its output map with ^rules environment and writes the commands with its own rules (thor-soar/external-operator-application.soar, moved from agent-world in v2.47). The form is specific to Thor-Soar; it is also the library's default map, so agents that declare no map keep it (L10-018).
 
 *Rationale:* Generic rules translate the uniform operator structure into the environment command.
 
@@ -9640,19 +9640,19 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 (<ol> ^perform-action <p>) (<p> ^name put-in ^argument1 Apple1 ^argument2 Fridge40)
 ```
 
-*Library rules:* thor-soar*elaborate*top-state*environment-output-map; thor-soar*apply*operator*external*perform-action*argument0..3 (+ variants)
+*Library rules:* thor-soar\*elaborate\*top-state\*environment-output-map; thor-soar\*apply\*operator\*external\*perform-action\*argument0..3 (+ variants)
 
 *See:* related L10-018; L10-002
 
 *Source:* agent-world/elaborations/external-operator-application.soar; Thor-Soar Agent Documentation (thor.txt) 'Innate Task-Action Operators' (generic operator-independent rules)
 
-**L20-043** (Library definition, library: thor-soar) — Thor-Soar commands that do not follow the generic form (L10-002, L20-042), each with its own external application rule: go-to has no ^action-handle and sends approach (^object <handle>) when the object is in view or in a container, and approach-bbox (^x ^y ^z ^size-x ^size-y ^size-z) when it is not in view; look-at sends look-at-point (^object <handle> and the point); turn-on and turn-off send ^argument1 only, for every machine (how long a machine runs is ^duration on the operator, L20-048); a two-argument operator whose arguments have no ^object-handle sends them in swapped order.
+**L20-043** (Library definition, library: thor-soar) — Thor-Soar commands that do not follow the generic form (L10-002, L20-042), each with its own external application rule: go-to has no ^action-handle and sends approach (^object &lt;handle&gt;) when the object is in view or in a container, and approach-bbox (^x ^y ^z ^size-x ^size-y ^size-z) when it is not in view; look-at sends look-at-point (^object &lt;handle&gt; and the point); turn-on and turn-off send ^argument1 only, for every machine (how long a machine runs is ^duration on the operator, L20-048); a two-argument operator whose arguments have no ^object-handle sends them in swapped order.
 
 *Rationale:* The Thor interface needs commands that the generic rules cannot build from the operator's arguments (positions, bounding boxes, timed events).
 
 *If violated:* The generic rule and the special rule both fire, or the command is malformed and Thor reports error or failure.
 
-*Library rules:* thor-soar/go-to.soar: thor-soar*apply*go-to*external*in-view, *in-view*false, *in-container; thor-soar/external-operator-application.soar: thor-soar*apply*operator*external*argument1*look-at, *look-at2x, thor-soar*elaborate*operator*external*argument1*look-at2, thor-soar*apply*operator*external*perform-action*argument1*turn-on, *argument1*turn-off, thor-soar*apply*operator*external*argument2*no-handle1*no-handle2
+*Library rules:* thor-soar/go-to.soar: thor-soar\*apply\*go-to\*external\*in-view, \*in-view\*false, \*in-container; thor-soar/external-operator-application.soar: thor-soar\*apply\*operator\*external\*argument1\*look-at, \*look-at2x, thor-soar\*elaborate\*operator\*external\*argument1\*look-at2, thor-soar\*apply\*operator\*external\*perform-action\*argument1\*turn-on, \*argument1\*turn-off, thor-soar\*apply\*operator\*external\*argument2\*no-handle1\*no-handle2
 
 *See:* related L10-002, L20-042
 
@@ -9682,25 +9682,25 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 **L20-026** (Requirement, library: thor-soar, capacity: grounding, formerly W-GRD-011) — Thor grounds stove knobs and burners only in pairs: it names them with ^grounding-paired-class (L13-015), so they are excluded from class-only grounding and grounded together through an existing world ^controlled-by relation.
 
-*Source:* object-world/find-object-direct.soar:*controlled-by
+*Source:* object-world/find-object-direct.soar:\*controlled-by
 
 **L20-028** (Library definition, library: thor-soar, capacity: grounding, formerly W-GRD-013) — Thor's part of assume-successful-grounding (the operator and the placeholder are object-world's, L13-016): Thor adds the placeholder's properties (reachable, accessible, openable, open, temperature room-temp) and builds its own placeholder for slices (classes in ^constants.transformations, listed as ^grounding-task-placeholder-class).
 
 *Rationale:* Lets planning continue with an assumed grounding.
 
-*Library rules:* thor-soar*apply*assume-successful-grounding*placeholder-properties, *sliced; thor-soar*elaborate*grounding-task-placeholder-class
+*Library rules:* thor-soar\*apply\*assume-successful-grounding\*placeholder-properties, \*sliced; thor-soar\*elaborate\*grounding-task-placeholder-class
 
 *See:* related L13-016; L13-020
 
 *Source:* thor-soar/find-object/assume-successful-grounding.soar
 
-**L20-029** (Library definition, library: thor-soar, capacity: selection-world, formerly W-GRD-014) — selection-world: an evaluation with symbolic-value failed-grounding and ^failed-grounding-info <info> adds a new ^desired (with ^info <info>) to the original task desireds and marks it ^preferred-desired.
+**L20-029** (Library definition, library: thor-soar, capacity: selection-world, formerly W-GRD-014) — selection-world: an evaluation with symbolic-value failed-grounding and ^failed-grounding-info &lt;info&gt; adds a new ^desired (with ^info &lt;info&gt;) to the original task desireds and marks it ^preferred-desired.
 
 *Rationale:* A failed grounding becomes a sub-goal (e.g. explore closed receptacles).
 
 *See:* related L20-027 (overlap)
 
-*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:object-world*elaborate*selection*failed-grounding*preferred-desired; object-world/Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar
+*Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:object-world\*elaborate\*selection\*failed-grounding\*preferred-desired; object-world/Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar
 
 **L20-031** (Library definition, library: thor-soar, capacity: iterative deepening, status: Replaced, formerly W-GRD-016) — agent-world failed-grounding: in an anchored look-ahead where a desired refers to an unanchored object class not present in the scene, failed-grounding (worst, task-operator) gives the evaluation ^symbolic-value failed-grounding; selection-world then adds a ^preferred-desired to the superstate desireds. ID's depth-increment cleanup removes such evaluations.
 
@@ -9716,7 +9716,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* Desireds name a destroyed object and are never achieved.
 
-*Library rules:* thor-soar*propose*remove-destroyed-object; thor-soar*apply*remove-destroyed-object*reground*desired-object, *desired-relation, *world-context; thor-soar*apply*slice-object*internal; thor-soar/break-object.soar
+*Library rules:* thor-soar\*propose\*remove-destroyed-object; thor-soar\*apply\*remove-destroyed-object\*reground\*desired-object, \*desired-relation, \*world-context; thor-soar\*apply\*slice-object\*internal; thor-soar/break-object.soar
 
 *See:* related L7-014; L7-024; L8-037
 
@@ -9742,7 +9742,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* make-toast-slice-potato stalls after the slice.
 
-*Library rules:* THOR-Soar agent 2.1.8 remove-destroyed-object.soar: thor-soar*propose*assume-unseen-slices, apply*assume-unseen-slices*... , apply*slice*success*mark-slice-succeeded. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
+*Library rules:* THOR-Soar agent 2.1.8 remove-destroyed-object.soar: thor-soar\*propose\*assume-unseen-slices, apply\*assume-unseen-slices\*... , apply\*slice\*success\*mark-slice-succeeded. Not yet in the library (v2.51): see Conventions/Vision-Port-List-2026-12-28.md.
 
 *See:* related L20-050; L10-022; L13-031
 
@@ -9756,9 +9756,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes
 
-*Library rules:* thor-soar*apply*turn-on*future-event*microwave*toaster, *stove*direct, *stove*indirect, *coffee, *dishwasher
+*Library rules:* thor-soar\*apply\*turn-on\*future-event\*microwave\*toaster, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher
 
-*English form:* Turning on <machine> starts a process that takes <time>.
+*English form:* Turning on &lt;machine&gt; starts a process that takes &lt;time&gt;.
 
 *Domain rationale:* Timed effects start with the action that starts them.
 
@@ -9782,13 +9782,13 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) intro, "Go-to", "Attends"
 
-**L20-041** (Library definition, library: object-world, thor-soar, capacity: iterative deepening, formerly W-OTH-007) — Some shared library rules contain Thor names: object-world*propose*find-object-direct*object-handle*controlled-by grounds stoveknob and stoveburner pairs by class. Since 4 Dec 2026 the relation names in object-world's grounding rules come from ^grounding-relation (L7-032), and the failure-evaluation counting rules that tested on, in, above and under are removed (L16-022).
+**L20-041** (Library definition, library: object-world, thor-soar, capacity: iterative deepening, formerly W-OTH-007) — Some shared library rules contain Thor names: object-world\*propose\*find-object-direct\*object-handle\*controlled-by grounds stoveknob and stoveburner pairs by class. Since 4 Dec 2026 the relation names in object-world's grounding rules come from ^grounding-relation (L7-032), and the failure-evaluation counting rules that tested on, in, above and under are removed (L16-022).
 
 *Rationale:* Library not yet generalised.
 
 *If violated:* Relations other than on, in, above and under are never counted; a three-argument operator of another task named cook-microwave, make-coffee or toast gets no output command.
 
-*Library rules:* object-world*propose*find-object-direct*object-handle*controlled-by; object-world*propose*find-object*object-handle*unknown*in*mea-not-anchored and the other moved find-object proposals
+*Library rules:* object-world\*propose\*find-object-direct\*object-handle\*controlled-by; object-world\*propose\*find-object\*object-handle\*unknown\*in\*mea-not-anchored and the other moved find-object proposals
 
 *See:* related L7-032
 
@@ -9802,7 +9802,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *If violated:* In and on facts never reach the world, so desireds on them are never achieved and look-ahead plans without them.
 
-*Library rules:* object-world*elaborate*world-from-scene*attended-relation; thor-soar*elaborate*attend*container-of-world-object; thor-soar/elaborations/world-from-scene.soar (holding-object, room); anchor-relation-class.soar; smem-copy-retrieved-in.soar; anchor-epmem-retrieve.soar
+*Library rules:* object-world\*elaborate\*world-from-scene\*attended-relation; thor-soar\*elaborate\*attend\*container-of-world-object; thor-soar/elaborations/world-from-scene.soar (holding-object, room); anchor-relation-class.soar; smem-copy-retrieved-in.soar; anchor-epmem-retrieve.soar
 
 *See:* related L12-001, L12-005, L7-016, L20-004, L20-008
 
@@ -9820,7 +9820,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no
 
-*Library rules:* thor-soar*elaborate*scene-creation*self-pose, *self-pose*value; scene-creation*hidden, *not-hidden, *not-hidden*visible-again (^category)
+*Library rules:* thor-soar\*elaborate\*scene-creation\*self-pose, \*self-pose\*value; scene-creation\*hidden, \*not-hidden, \*not-hidden\*visible-again (^category)
 
 *See:* related L3-092; L1-021; L12-001; L20-007; L20-044
 
@@ -9866,7 +9866,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no
 
-*English form:* Objects in or on a <surface class> are on it; objects in any other container are in it.
+*English form:* Objects in or on a &lt;surface class&gt; are on it; objects in any other container are in it.
 
 *Domain rationale:* Whether a container is a surface is knowledge about its class.
 
@@ -9880,7 +9880,7 @@ How a task description determines which problem-solving strategies an agent uses
 
 ### Search control
 
-**L21-001** (Choice, library: task, status: Accepted) — When a task description is a set of slots that are each filled once and whose fills commute, the generators propose the fill operators only for the first unfilled slot, in the order of the objects in the initial world; the English need not state an order, and the description does not carry one. The structure is recognized from the description, never from the task's name (WorldSpec/SlotOrder.lean, Task.slots?; worldgen/spec_backend.py, slots): (1) a maintained relation M(x) holds of an unfilled slot, defined as 'x of type T lacks property p' or 'x is in no tuple of R as first argument'; (2) every operator has a slot parameter x of type T with M(x) among its preconditions, no binding condition, and exactly two effects, the fill (set x.p, or add R(x, ...)) and del M(x); (3) apart from M(x), no precondition, step cost or fill value reads p, R, M, a derived relation or a sum, so a fill stays legal whatever the other slots hold; (4) every losing condition is existential and tests neither M nor a derived relation, so (conditions are positive, Task.wellFormed's W-CHK-009 check and L11-003, and fills are never undone) a state that loses still loses after more fills; (5) the goal is universal over T and tests the fill of every slot; (6) no phases or termination desireds. The generated rules keep a static chain <M>-next(x, y) over the slots unfilled in the initial world and a relation <M>-first(x) on the first of them; each fill proposal also tests <M>-first(x), and its application moves <M>-first to the successor. All tests are positive (L11-003). A description whose English fixes an order tests the previous slot in its preconditions, fails check 3 and keeps its own order. The Task field slotOrder := false (JSON slotOrder: false) turns it off, to compare runs with and without it.
+**L21-001** (Choice, library: task, status: Accepted) — When a task description is a set of slots that are each filled once and whose fills commute, the generators propose the fill operators only for the first unfilled slot, in the order of the objects in the initial world; the English need not state an order, and the description does not carry one. The structure is recognized from the description, never from the task's name (WorldSpec/SlotOrder.lean, Task.slots?; worldgen/spec_backend.py, slots): (1) a maintained relation M(x) holds of an unfilled slot, defined as 'x of type T lacks property p' or 'x is in no tuple of R as first argument'; (2) every operator has a slot parameter x of type T with M(x) among its preconditions, no binding condition, and exactly two effects, the fill (set x.p, or add R(x, ...)) and del M(x); (3) apart from M(x), no precondition, step cost or fill value reads p, R, M, a derived relation or a sum, so a fill stays legal whatever the other slots hold; (4) every losing condition is existential and tests neither M nor a derived relation, so (conditions are positive, Task.wellFormed's W-CHK-009 check and L11-003, and fills are never undone) a state that loses still loses after more fills; (5) the goal is universal over T and tests the fill of every slot; (6) no phases or termination desireds. The generated rules keep a static chain &lt;M&gt;-next(x, y) over the slots unfilled in the initial world and a relation &lt;M&gt;-first(x) on the first of them; each fill proposal also tests &lt;M&gt;-first(x), and its application moves &lt;M&gt;-first to the successor. All tests are positive (L11-003). A description whose English fixes an order tests the previous slot in its preconditions, fails check 3 and keeps its own order. The Task field slotOrder := false (JSON slotOrder: false) turns it off, to compare runs with and without it.
 
 *Rationale:* Every order of commuting fills reaches the same states, so look-ahead over all orders repeats the same work up to k! times. By 5 a goal state has every slot filled; by 2 its fills can be made in the fixed order; by 3 each is legal when made; by 4 no state on the way loses: no solution is lost. This is not a desired order (L15-024): it removes duplicate orderings and changes no evaluation.
 
@@ -9944,7 +9944,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 *Library rules:* Planned: agent-world indifference in ^agent-model substates (Soar – To-do row 73)
 
-*English form:* When nothing else applies, <other agent> <default action>.
+*English form:* When nothing else applies, &lt;other agent&gt; &lt;default action&gt;.
 
 *Domain rationale:* How an agent represents and predicts other agents.
 
@@ -9966,7 +9966,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 *Library rules:* Planned: soar-base gives an other-agent-action substate ^real false instead of copying ^real (Soar – To-do row 73)
 
-*English form:* It predicts what <other agent> will do by putting itself in its place.
+*English form:* It predicts what &lt;other agent&gt; will do by putting itself in its place.
 
 *Domain rationale:* How an agent represents and predicts other agents.
 
@@ -9988,7 +9988,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 *Library rules:* None
 
-*English form:* <Agents> act at the same time. / <Agents> take turns.
+*English form:* &lt;Agents&gt; act at the same time. / &lt;Agents&gt; take turns.
 
 *Domain rationale:* Who acts when is part of the environment.
 

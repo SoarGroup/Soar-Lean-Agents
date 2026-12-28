@@ -18,6 +18,10 @@ the topics added since 18 November (Flags, Impasses, Evaluation values, Look-ahe
 in the development order instead of sorting last.
 
 Revision of 9 December 2026: the Multi-agent sheet (level L22) is read with the Conventions and Thor-specific sheets.
+
+Revision of 28 December 2026: prose is escaped for Markdown outside `code` spans (esc), so Soar variables such
+as <s> and <o> are shown as text instead of being read as HTML tags (<s> struck through the rest of the
+document), and rule names such as apply*x*y no longer turn into emphasis. Code blocks are unchanged.
 """
 import re
 import sys
@@ -64,13 +68,28 @@ def clean(v):
     return ' '.join(str(v).split()) if v not in (None, '') else ''
 
 
+def esc(s):
+    """Escape Markdown in prose, outside `code` spans: Soar variables such as <s> and <o>
+    are HTML tags to a Markdown renderer (<s> starts strikethrough), and rule names such
+    as apply*x*y turn into emphasis."""
+    parts = re.split(r'(`[^`]*`)', s)
+    for i in range(0, len(parts), 2):
+        parts[i] = (parts[i].replace('\\', '\\\\').replace('*', '\\*')
+                    .replace('<', '&lt;').replace('>', '&gt;'))
+    return ''.join(parts)
+
+
+def text(v):
+    return esc(clean(v))
+
+
 def block(label, v):
     if v in (None, ''):
         return []
     s = str(v).strip()
     if '\n' in s or s.startswith(('sp {', '(')):
         return [f'*{label}:*', '', '```', s, '```', '']
-    return [f'*{label}:* {clean(s)}', '']
+    return [f'*{label}:* {text(s)}', '']
 
 
 def main(src, dst, title=None):
@@ -80,7 +99,7 @@ def main(src, dst, title=None):
     if 'Levels' in wb.sheetnames:
         for r in wb['Levels'].iter_rows(min_row=2, values_only=True):
             if r[0] and r[0] != 'Total' and re.match(r'L\d+', str(r[0])):
-                meanings[r[0]] = clean(r[1])
+                meanings[r[0]] = text(r[1])
     sheets = [n for n in ('Conventions', 'Thor-specific', 'Multi-agent') if n in wb.sheetnames]
     rows = [d for n in sheets for d in rows_of(wb[n])]
     topic_col = 'Subject' if 'Subject' in rows[0] else 'Area'
@@ -131,7 +150,7 @@ def main(src, dst, title=None):
         old = clean(d.get('Old ID'))
         if old and old != 'None' and old != d['ID']:
             tags.append(f'formerly {old}')
-        out += [f'**{d["ID"]}**' + (f' ({", ".join(tags)})' if tags else '') + f' — {clean(d["Convention"])}', '']
+        out += [f'**{d["ID"]}**' + (f' ({", ".join(tags)})' if tags else '') + f' — {text(d["Convention"])}', '']
         out += block('Rationale', d.get('Rationale'))
         out += block('If violated', d.get('If violated'))
         out += block('Exceptions', d.get('Exceptions'))
@@ -141,11 +160,11 @@ def main(src, dst, title=None):
         out += block('English form', d.get('English form'))
         out += block('Domain rationale', d.get('Domain rationale'))
         refs = [x for x in (d.get('Parent') and f'parent {d["Parent"]}',
-                            d.get('Related rows') and f'related {clean(d["Related rows"])}') if x]
+                            d.get('Related rows') and f'related {text(d["Related rows"])}') if x]
         if refs:
             out += [f'*See:* {"; ".join(refs)}', '']
         if d.get('Source'):
-            out += [f'*Source:* {clean(d["Source"])}', '']
+            out += [f'*Source:* {text(d["Source"])}', '']
     for lv in empty:
         out += [f'## {lv}', '']
         if meanings.get(lv):
