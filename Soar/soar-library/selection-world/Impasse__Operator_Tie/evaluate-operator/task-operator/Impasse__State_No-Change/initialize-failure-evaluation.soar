@@ -6,6 +6,9 @@
 ## in a means-ends substate below a random choice is the end of one random path, L4-004).
 
 ## Propose initialize-fail.
+## A pending future event can still finish, so a dead end normally waits for it instead of failing. If an operator selected
+## below the evaluation has no way to apply (a state no-change below its operator no-change), waiting never ends, so the
+## evaluation fails (v2.53, from THOR-Soar 551bee72).
 sp {selection-world*propose*failure-evaluation*initialize-failure-evaluation
    :default
    (state <s> ^impasse no-change
@@ -13,9 +16,12 @@ sp {selection-world*propose*failure-evaluation*initialize-failure-evaluation
               ^attribute state
              -^feature-count
               ^state-grounded true
-             -^world.future-event
              -^superstate.selection-superstate
               ^superstate.superstate.selection-superstate <ss>)
+  -{(<s> ^world.future-event)
+    -{(<s> ^superstate <sup>)
+      (<sup> ^attribute operator
+            -^name evaluate-operator)}}
 -->
    (<s> ^operator <op> + =)
    (<op> ^name initialize-failure-evaluation)
@@ -29,8 +35,11 @@ sp {selection-world*propose*failure-evaluation*initialize-failure-evaluation2
               ^attribute state
              -^feature-count
               ^state-grounded true
-             -^world.future-event
               ^superstate.selection-superstate <ss>)
+  -{(<s> ^world.future-event)
+    -{(<s> ^superstate <sup>)
+      (<sup> ^attribute operator
+            -^name evaluate-operator)}}
 -->
    (<s> ^operator <op> + =)
    (<op> ^name initialize-failure-evaluation)
