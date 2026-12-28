@@ -1,7 +1,7 @@
 ## accessible.soar -- thor-soar: 12 elaborations.
 
 ## Elaborate scene memory-retrieved false -> sets memory-retrieved: a scene object that did not come from memory. Only on the
-## top state, where nothing is learned; look-ahead copies the value, and the rule below that uses it tests for false (v2.56,
+## top state, where nothing is learned; look-ahead copies the value, and the rule below that uses it tests for false (v2.57,
 ## 28 Dec 2026, JL; L3-052, L6-020). In look-ahead Soar drops a test for a missing mark from the rule it learns.
 sp {thor-soar*elaborate*state*scene*memory-retrieved*false
    (state <s> ^superstate nil

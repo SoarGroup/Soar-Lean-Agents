@@ -287,7 +287,7 @@ sp {thor-soar*apply*break-object*internal
                ^argument1 <object>
                ^argument3 <newer-object>
                ^pre-conditions-satisfied true)
-   (<object> ^broken false      # an object assumed in look-ahead has it too (v2.56, assume-successful-grounding.soar)
+   (<object> ^broken false      # an object assumed in look-ahead has it too (v2.57, assume-successful-grounding.soar)
          #    ^dirty <dirty>   ## BUG - not on input link
              ^class egg
              ^object-handle <orig-object-handle>)
@@ -322,7 +322,7 @@ sp {thor-soar*apply*break-object*internal*not-egg
    (<operator> ^name break-object
                ^argument1 <object>
                ^pre-conditions-satisfied true)
-   (<object> ^broken false      # an object assumed in look-ahead has it too (v2.56, assume-successful-grounding.soar)
+   (<object> ^broken false      # an object assumed in look-ahead has it too (v2.57, assume-successful-grounding.soar)
              ^class { <> egg }
              ^object-handle <object-handle>)
 -->

@@ -35,7 +35,7 @@ sp {object-world*elaborate*find-object*object*effect-desired
    (<operator> ^argument1 <desired-unanchored-object>)
 }
 
-## ---- failed-grounding: always true or false on a desired (v2.56, 28 Dec 2026, JL; L3-052, L6-020) ----
+## ---- failed-grounding: always true or false on a desired (v2.57, 28 Dec 2026, JL; L3-052, L6-020) ----
 ## A desired whose object look-ahead could not find is marked ^failed-grounding true, and find-object is then not proposed
 ## for it. Until v2.55 only the desired's object had the mark, and the proposals tested that it is missing. In look-ahead the
 ## desired is a copy, and Soar drops a test for a missing mark on a copy from the rule it learns, so a rule learned before a

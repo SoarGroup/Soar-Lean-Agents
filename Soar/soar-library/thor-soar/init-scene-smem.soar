@@ -56,7 +56,7 @@ sp {thor-soar*apply*init-scene-smem*copy-object-features
 }
 
 ## Apply init-scene-smem -> sets looked-at: the rule above copies only attributes that the scene object does not have, and
-## ^looked-at always has a value (v2.56, 28 Dec 2026).
+## ^looked-at always has a value (v2.57, 28 Dec 2026).
 sp {thor-soar*apply*init-scene-smem*copy-looked-at
    (state <s> ^problem-space.name thor-world
               ^operator.name init-scene-smem

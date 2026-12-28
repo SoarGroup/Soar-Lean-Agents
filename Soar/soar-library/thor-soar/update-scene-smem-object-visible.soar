@@ -71,7 +71,7 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
 }
 
 ## Elaborate update-scene-object-visible remove-changed-feature memory-retrieved: an object from memory that is on the
-## input-link is no longer one that the agent only remembers. ^memory-retrieved false stays (v2.56, 28 Dec 2026).
+## input-link is no longer one that the agent only remembers. ^memory-retrieved false stays (v2.57, 28 Dec 2026).
 sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*memory-retrieved
    :o-support
    (state <s> ^name thor-soar
@@ -101,6 +101,7 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*activ
 
 ## Elaborate update-scene-object-visible remove-changed-feature contains: an object that the input-link no longer lists as
 ## contained, by the handle in the scene or by the contained object's percept handle.
+## With the view frustum on, a closed container lists nothing (28 Dec 2026): the scene keeps what it listed while it was open.
 sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*contains
    :o-support
    (state <s> ^name thor-soar
@@ -111,6 +112,8 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*conta
    (<scene-object> ^derived-from-input <io-object>
                    ^contains-object-handle <handle>)
   -(<io-object> ^contains-object-handle <handle>)
+  -{(<s> ^flags.view-frustum true)
+    (<io-object> ^open false)}
   -{(<objects> ^object <contained>)
     (<contained> ^object-handle <handle>
                  ^percept-handle <percept>)
