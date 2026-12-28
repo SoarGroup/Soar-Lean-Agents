@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:13 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:28 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -1629,7 +1629,7 @@ Adopted in essentially every Soar program.
 
 ### Project/file organization
 
-**L2-001** (Requirement, library: all programs, formerly ORG-001) — Files follow the operator hierarchy (the VisualSoar layout): one file per operator, named after it, holding its proposal and application rules; general rules under elaborations/; operators usable in any substate under all/; a substate that implements an operator is a folder with the operator's name that holds its suboperators.
+**L2-001** (Requirement, library: all programs, status: Accepted, formerly ORG-001) — Files follow the operator hierarchy (the VisualSoar layout): one file per operator, named after it, holding its proposal and application rules; general rules under elaborations/; operators usable in any substate under all/; a substate that implements an operator is a folder with the operator's name that holds its suboperators.
 
 *Rationale:* VisualSoar organization; the layout mirrors the problem-space hierarchy.
 
@@ -1645,7 +1645,7 @@ Adopted in essentially every Soar program.
 
 ### Rule syntax/naming
 
-**L2-003** (Requirement, library: all programs, formerly SYN-025) — A rule name has asterisk-separated fields: &lt;task-or-state&gt;\*&lt;function&gt;\*&lt;operator-or-feature&gt;[\*detail]. The function is one of propose, apply, elaborate, compare (or select), monitor, detect, evaluate. Library rules follow L6-006.
+**L2-003** (Requirement, library: all programs, status: Accepted, formerly SYN-025) — A rule name has asterisk-separated fields: &lt;task-or-state&gt;\*&lt;function&gt;\*&lt;operator-or-feature&gt;[\*detail]. The function is one of propose, apply, elaborate, compare (or select), monitor, detect, evaluate. Library rules follow L6-006.
 
 *Rationale:* Readable traces; VisualSoar and tools rely on it; a checker can compare the declared type with the classified type.
 
@@ -1653,7 +1653,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1; Manual §3.3.1, p.50; Tutorial Part 1, 1.4.3 Initial State Creation: The initialize-water-jug Operator; Tutorial Part 1, 1.4.9 State and Operator Monitoring; Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 1, 1.4.11 Search Control
 
-**L2-004** (Requirement, library: all programs, formerly SYN-026) — The state variable is &lt;s&gt; and the operator variable is &lt;o&gt; (or &lt;op&gt;); other variable names say what they bind.
+**L2-004** (Requirement, library: all programs, status: Accepted, formerly SYN-026) — The state variable is &lt;s&gt; and the operator variable is &lt;o&gt; (or &lt;op&gt;); other variable names say what they bind.
 
 *Rationale:* Uniform variable names make rules quicker to read.
 
@@ -1669,7 +1669,7 @@ Adopted in essentially every Soar program.
 
 ### State representation
 
-**L2-005** (Requirement, library: all programs, formerly STA-006) — Every state that rules reason about has ^name. The top state gets the task name from its initialization operator; a substate gets the name of the superstate's selected operator from the default elaboration (L4-008) or from a rule specific to that substate.
+**L2-005** (Requirement, library: all programs, status: Accepted, formerly STA-006) — Every state that rules reason about has ^name. The top state gets the task name from its initialization operator; a substate gets the name of the superstate's selected operator from the default elaboration (L4-008) or from a rule specific to that substate.
 
 *Rationale:* Every rule then tests (state &lt;s&gt; ^name X), which scopes it to one problem space.
 
@@ -1685,7 +1685,7 @@ Adopted in essentially every Soar program.
 
 ### Operator WM representation
 
-**L2-006** (Requirement, library: all programs, formerly OPR-005) — Every operator has exactly one ^name, set by its proposal rule; every proposal, evaluation and application rule for the operator tests that name.
+**L2-006** (Requirement, library: all programs, status: Accepted, formerly OPR-005) — Every operator has exactly one ^name, set by its proposal rule; every proposal, evaluation and application rule for the operator tests that name.
 
 *Rationale:* Universal; default rules (substate naming, selection space) depend on it.
 
@@ -1701,7 +1701,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1; default soar-base\*elaborate\*state\*name; Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
 
-**L2-007** (Requirement, library: all programs, formerly OPR-006) — Operator parameters are attributes of the operator object, created by the proposal rule; their values are the objects or constants the operator acts on. Parameters are not encoded in the operator's name.
+**L2-007** (Requirement, library: all programs, status: Accepted, formerly OPR-006) — Operator parameters are attributes of the operator object, created by the proposal rule; their values are the objects or constants the operator acts on. Parameters are not encoded in the operator's name.
 
 *Rationale:* Applications and evaluations bind the objects through the operator.
 
@@ -1715,7 +1715,7 @@ Adopted in essentially every Soar program.
 
 ### Rule: operator proposal
 
-**L2-008** (Requirement, library: all programs, formerly PRO-002) — Every proposed operator needs an acceptable preference, including when the same rule also creates other preferences for it (indifferent, best).
+**L2-008** (Requirement, library: all programs, status: Accepted, formerly PRO-002) — Every proposed operator needs an acceptable preference, including when the same rule also creates other preferences for it (indifferent, best).
 
 *Rationale:* Operators without an acceptable preference are never selected.
 
@@ -1729,7 +1729,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals; Tutorial Part 2, 2.4.1 English Version
 
-**L2-009** (Requirement, library: all programs, formerly PRO-003) — Every operator that can be proposed has an implementation: application rules that test its ^name in the state where it is proposed, or rules that apply it in its operator no-change substate.
+**L2-009** (Requirement, library: all programs, status: Accepted, formerly PRO-003) — Every operator that can be proposed has an implementation: application rules that test its ^name in the state where it is proposed, or rules that apply it in its operator no-change substate.
 
 *Rationale:* Otherwise selecting it produces an unintended operator no-change impasse.
 
@@ -1739,7 +1739,7 @@ Adopted in essentially every Soar program.
 
 ### Rule: operator application
 
-**L2-010** (Requirement, library: all programs, formerly APP-008) — An application rule that changes the value of a single-valued attribute adds the new value and removes the old one in the same rule (^attr &lt;new&gt; ^attr &lt;old&gt; -). A WME cannot be changed in place.
+**L2-010** (Requirement, library: all programs, status: Accepted, formerly APP-008) — An application rule that changes the value of a single-valued attribute adds the new value and removes the old one in the same rule (^attr &lt;new&gt; ^attr &lt;old&gt; -). A WME cannot be changed in place.
 
 *Rationale:* Otherwise the attribute becomes multi-valued.
 
@@ -1753,7 +1753,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1; Tutorial Part 1, 1.4.8 Operator Application; Tutorial Part 4, 5. Operator Application
 
-**L2-011** (Requirement, library: all programs, formerly APP-009) — An operator that acts on an external environment changes the state indirectly: it issues a motor command and the state changes through perception. If the agent keeps an internal model of the world, the operator also updates the model.
+**L2-011** (Requirement, library: all programs, status: Accepted, formerly APP-009) — An operator that acts on an external environment changes the state indirectly: it issues a motor command and the state changes through perception. If the agent keeps an internal model of the world, the operator also updates the model.
 
 *Rationale:* External changes arrive only via input; an internal model diverges unless updated by the operator.
 
@@ -1761,7 +1761,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Manual §2.1.8, p.11
 
-**L2-012** (Requirement, library: all programs, formerly APP-010) — Structure that must outlive a substate (a remembered situation, a cached computation, a task memory) is created on a superstate that persists as long as it is needed (the top state when it must last for the whole run), not in the substate.
+**L2-012** (Requirement, library: all programs, status: Accepted, formerly APP-010) — Structure that must outlive a substate (a remembered situation, a cached computation, a task memory) is created on a superstate that persists as long as it is needed (the top state when it must last for the whole run), not in the substate.
 
 *Rationale:* Local o-supported memories would be removed whenever the substate is regenerated.
 
@@ -1777,7 +1777,7 @@ Adopted in essentially every Soar program.
 
 ### Learning: RL
 
-**L2-013** (Requirement, library: all programs, formerly RL-009) — An RL rule tests the proposed operator (^operator &lt;op&gt; +) together with the state features that define the state-action pair whose value is learned.
+**L2-013** (Requirement, library: all programs, status: Accepted, formerly RL-009) — An RL rule tests the proposed operator (^operator &lt;op&gt; +) together with the state features that define the state-action pair whose value is learned.
 
 *Rationale:* Each RL rule stands for one state-action value.
 
@@ -1793,7 +1793,7 @@ Adopted in essentially every Soar program.
 
 ### Input/output link
 
-**L2-014** (Requirement, library: all programs, formerly IO-010) — An output command is one attribute under the output-link that names the command; its value is an identifier that carries the command's parameters.
+**L2-014** (Requirement, library: all programs, status: Accepted, formerly IO-010) — An output command is one attribute under the output-link that names the command; its value is an identifier that carries the command's parameters.
 
 *Rationale:* The environment defines its commands this way and adds feedback such as ^status to the command object.
 
@@ -1813,7 +1813,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 ### Project/file organization
 
-**L3-001** (Requirement, library: all programs, formerly ORG-004) — Use VisualSoar (or another syntax-checking editor) and its datamap to check rules for syntax errors and misspelled attributes before loading them.
+**L3-001** (Requirement, library: all programs, status: Accepted, formerly ORG-004) — Use VisualSoar (or another syntax-checking editor) and its datamap to check rules for syntax errors and misspelled attributes before loading them.
 
 *Rationale:* Typos in attribute names (e.g. contant for content) produce rules that load but never match.
 
@@ -1821,7 +1821,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Tutorial Part 1, 1.2.5 Working Memory; Tutorial Part 2, 2.5.1 Syntax Errors; Tutorial Part 2, 2.5.4 Semantic Errors
 
-**L3-002** (Requirement, library: all programs, formerly ORG-006) — Formulate each task by writing, in order: state representation, initial-state creation, state elaborations, operator proposals, operator applications, monitoring rules, desired-state recognition, failure recognition (if any) and search control.
+**L3-002** (Requirement, library: all programs, status: Accepted, formerly ORG-006) — Formulate each task by writing, in order: state representation, initial-state creation, state elaborations, operator proposals, operator applications, monitoring rules, desired-state recognition, failure recognition (if any) and search control.
 
 *Rationale:* A systematic formulation covers every kind of knowledge the problem needs.
 
@@ -1831,7 +1831,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 ### Rule syntax/naming
 
-**L3-003** (Requirement, library: all programs, formerly SYN-001) — Every production plays exactly one role, fixed by what it tests and what it creates: state elaboration, operator proposal, operator evaluation, operator elaboration, operator application, or monitoring. One combination is allowed: a proposal rule may also create unary preferences (best, worst, indifferent) for the operator it proposes. Soar warns about one mix of roles: when a rule that tests the selected operator both elaborates the operator and changes the state, it prints "Operator elaborations mixed with operator applications" when the rule fires and gives all its actions i-support (L0-042, L1-011).
+**L3-003** (Requirement, library: all programs, status: Accepted, formerly SYN-001) — Every production plays exactly one role, fixed by what it tests and what it creates: state elaboration, operator proposal, operator evaluation, operator elaboration, operator application, or monitoring. One combination is allowed: a proposal rule may also create unary preferences (best, worst, indifferent) for the operator it proposes. Soar warns about one mix of roles: when a rule that tests the selected operator both elaborates the operator and changes the state, it prints "Operator elaborations mixed with operator applications" when the rule fires and gives all its actions i-support (L0-042, L1-011).
 
 *Rationale:* The rule types are what the other conventions are stated over; a checker classifies every rule first.
 
@@ -1841,7 +1841,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Manual §3.3; Tutorial Part 1; Manual §2.1.1, p.6; §2.3.2, p.18
 
-**L3-004** (Requirement, library: all programs, formerly SYN-030) — An action must not use dot notation to create several attributes of one new object: each dotted path creates a separate object. Create the object with a variable and add the attributes to that variable.
+**L3-004** (Requirement, library: all programs, status: Accepted, formerly SYN-030) — An action must not use dot notation to create several attributes of one new object: each dotted path creates a separate object. Create the object with a variable and add the attributes to that variable.
 
 *Rationale:* Each dotted action path makes a new identifier.
 
@@ -1870,13 +1870,13 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Tutorial Part 1; Tutorial Part 1, 1.4.5 Water Jug State Elaboration; Tutorial Part 3, 2.1 Move Operator
 
-**L3-006** (Requirement, library: all programs, formerly SYN-040) — Format productions with the name right after sp {, conditions aligned under it, an object's attributes aligned, the arrow aligned with conditions, and the closing brace after the last action.
+**L3-006** (Requirement, library: all programs, status: Accepted, formerly SYN-040) — Format productions with the name right after sp {, conditions aligned under it, an object's attributes aligned, the arrow aligned with conditions, and the closing brace after the last action.
 
 *Rationale:* Improves readability; not required by syntax.
 
 *Source:* Manual §3.3, p.49-50
 
-**L3-007** (Requirement, library: all programs, formerly SYN-041) — Avoid the production type flags :o-support, :i-support, :default and :chunk in user rules. Get persistence by testing a selected operator rather than with :o-support; use any of these flags only with caution. Exception: a rule that records the effect of an external action once the environment reports the output command complete (an environment-effect rule) tests no selected operator and may be flagged :o-support. It may be better to make such rules part of the operator's application.
+**L3-007** (Requirement, library: all programs, status: Accepted, formerly SYN-041) — Avoid the production type flags :o-support, :i-support, :default and :chunk in user rules. Get persistence by testing a selected operator rather than with :o-support; use any of these flags only with caution. Exception: a rule that records the effect of an external action once the environment reports the output command complete (an environment-effect rule) tests no selected operator and may be flagged :o-support. It may be better to make such rules part of the operator's application.
 
 *Rationale:* Support and rule origin should follow from rule structure and source; the flags are easy to overuse and hide the real source of persistence.
 
@@ -1890,7 +1890,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.3, p.50; Tutorial Part 3, 6.2 Updating the Map
 
-**L3-008** (Requirement, library: all programs, formerly SYN-042) — Use attribute-path notation to avoid intermediate linking variables where the path is single-valued.
+**L3-008** (Requirement, library: all programs, status: Accepted, formerly SYN-042) — Use attribute-path notation to avoid intermediate linking variables where the path is single-valued.
 
 *Rationale:* Shorter rules that are easier to read and less error prone.
 
@@ -1898,7 +1898,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.5.11, p.62
 
-**L3-009** (Requirement, library: all programs, formerly SYN-043) — Do not combine negation, attribute-path notation and multi-valued attributes in one test; write one negated path per value instead.
+**L3-009** (Requirement, library: all programs, status: Accepted, formerly SYN-043) — Do not combine negation, attribute-path notation and multi-valued attributes in one test; write one negated path per value instead.
 
 *Rationale:* The expansion tests a single object with all values, which is rarely intended.
 
@@ -1913,7 +1913,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.5.11, p.64-65
 
-**L3-010** (Requirement, library: all programs, formerly SYN-044) — Soar symbols are case sensitive (red, Red and RED differ); write all constants in a single case. Use lower case, for consistency across projects; use another case only where needed to match an environment, smem, epmem or input, quoting such names as in L1-004.
+**L3-010** (Requirement, library: all programs, status: Accepted, formerly SYN-044) — Soar symbols are case sensitive (red, Red and RED differ); write all constants in a single case. Use lower case, for consistency across projects; use another case only where needed to match an environment, smem, epmem or input, quoting such names as in L1-004.
 
 *Rationale:* Mixed case leads to silent mismatches.
 
@@ -1921,7 +1921,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.6.2, p.68
 
-**L3-011** (Requirement, library: all programs, formerly SYN-047) — For rules that implement an operator in a substate, use the substate's name (the superoperator name) as the first field of the rule name.
+**L3-011** (Requirement, library: all programs, status: Accepted, formerly SYN-047) — For rules that implement an operator in a substate, use the substate's name (the superoperator name) as the first field of the rule name.
 
 *Rationale:* Keeps track of which substate a rule belongs to.
 
@@ -1950,7 +1950,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.3 Initial State Creation: The initialize-water-jug Operator; Tutorial Part 3, 2.1 Move Operator
 
-**L3-013** (Requirement, library: all programs, formerly SYN-049) — A variable in attribute position is usually restricted with a disjunction of the attributes it may match.
+**L3-013** (Requirement, library: all programs, status: Accepted, formerly SYN-049) — A variable in attribute position is usually restricted with a disjunction of the attributes it may match.
 
 *Rationale:* An unrestricted attribute variable can bind to any attribute of the object, including unrelated ones.
 
@@ -1966,7 +1966,7 @@ sp {wander*propose*move ...}
 
 ### State representation
 
-**L3-014** (Requirement, library: all programs, formerly STA-016) — Attribute and value names have no meaning to the architecture (apart from architecture-created WMEs); choose task labels deliberately and use them consistently across all rules.
+**L3-014** (Requirement, library: all programs, status: Accepted, formerly STA-016) — Attribute and value names have no meaning to the architecture (apart from architecture-created WMEs); choose task labels deliberately and use them consistently across all rules.
 
 *Rationale:* Matching is purely symbolic, so a misspelled or inconsistent label silently fails to match.
 
@@ -1974,7 +1974,7 @@ sp {wander*propose*move ...}
 
 *Source:* Manual §2.2, p.15
 
-**L3-015** (Requirement, library: all programs, formerly STA-017) — A domain entity is an object (an identifier with attributes such as ^volume and ^contents). Entity and property are not packed into one attribute name such as ^five-gallon-jug-contents.
+**L3-015** (Requirement, library: all programs, status: Accepted, formerly STA-017) — A domain entity is an object (an identifier with attributes such as ^volume and ^contents). Entity and property are not packed into one attribute name such as ^five-gallon-jug-contents.
 
 *Rationale:* Rules cannot match parts of an attribute name, so structured objects allow general rules with variables.
 
@@ -1989,7 +1989,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.2 State Representation; Tutorial Part 4, 2. State Representation
 
-**L3-016** (Requirement, library: all programs, formerly STA-018) — A set of similar objects is a multi-valued attribute (^jug &lt;j1&gt; ^jug &lt;j2&gt;).
+**L3-016** (Requirement, library: all programs, status: Accepted, formerly STA-018) — A set of similar objects is a multi-valued attribute (^jug &lt;j1&gt; ^jug &lt;j2&gt;).
 
 *Rationale:* One set of rules can then process every member of the set.
 
@@ -2003,7 +2003,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.2 State Representation
 
-**L3-017** (Requirement, library: all programs, formerly STA-020) — A fixed lookup table (for example each direction and its opposite) is working-memory structure created either by an elaboration that tests only that the state exists, or by the initialize-&lt;task-name&gt; operator and then copied into substates.
+**L3-017** (Requirement, library: all programs, status: Accepted, formerly STA-020) — A fixed lookup table (for example each direction and its opposite) is working-memory structure created either by an elaboration that tests only that the state exists, or by the initialize-&lt;task-name&gt; operator and then copied into substates.
 
 *Rationale:* General rules can then match relations directly instead of having one rule per case.
 
@@ -2018,7 +2018,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 2, 2.7.1 Initialization: Opposite Directions; Tutorial Part 3, 5.1 Record-sound Operator
 
-**L3-018** (Requirement, library: all programs, formerly STA-021) — Encode a decision-relevant classification (e.g. low missiles or energy) once as an abstract state elaboration and have proposals test that elaboration, rather than repeating thresholds in each proposal.
+**L3-018** (Requirement, library: all programs, status: Accepted, formerly STA-021) — Encode a decision-relevant classification (e.g. low missiles or energy) once as an abstract state elaboration and have proposals test that elaboration, rather than repeating thresholds in each proposal.
 
 *Rationale:* The threshold lives in one place and multiple rules creating the same WME collapse to one element.
 
@@ -2032,7 +2032,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 3, 4.1 Chase Operator Proposal
 
-**L3-019** (Requirement, library: all programs, formerly STA-022) — Where ^io is copied into substates, a rule meant only for the top state tests ^superstate nil, not just the presence of ^io.
+**L3-019** (Requirement, library: all programs, status: Accepted, formerly STA-022) — Where ^io is copied into substates, a rule meant only for the top state tests ^superstate nil, not just the presence of ^io.
 
 *Rationale:* Otherwise the elaboration fires again in every new substate.
 
@@ -2078,7 +2078,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.11 Search Control
 
-**L3-022** (Requirement, library: all programs, formerly STA-026) — Exception to L2-010: remove an incorrect value in its own application rule only when the current value is known to be incorrect but a correct value is not yet available; add the correct value later when it is.
+**L3-022** (Requirement, library: all programs, status: Accepted, formerly STA-026) — Exception to L2-010: remove an incorrect value in its own application rule only when the current value is known to be incorrect but a correct value is not yet available; add the correct value later when it is.
 
 *Rationale:* A single rule cannot handle both the initial case (no old value) and the update case.
 
@@ -2100,7 +2100,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
-**L3-109** (Requirement, library: all programs) — Objects that nothing in the task tells apart are represented by counts. Objects are interchangeable when they have the same attributes, take part only in the same kinds of relations and only with objects that are not themselves interchangeable (on a bank, in a container), and no statement of the task refers to one of them alone. The state then keeps one count per kind on each place, and operators take a kind and change the counts.
+**L3-109** (Requirement, library: all programs, status: Accepted) — Objects that nothing in the task tells apart are represented by counts. Objects are interchangeable when they have the same attributes, take part only in the same kinds of relations and only with objects that are not themselves interchangeable (on a bank, in a container), and no statement of the task refers to one of them alone. The state then keeps one count per kind on each place, and operators take a kind and change the counts.
 
 *Rationale:* Individuals that are always treated alike multiply the operators and the states (every permutation), and every learned rule tests each of them. World-Conventions L7-027: missionaries and cannibals, 5 crossings instead of 21 and 529-576 decisions instead of 1,680-2,081.
 
@@ -2118,7 +2118,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Goal/desired representation
 
-**L3-024** (Requirement, library: all programs, formerly GOL-012) — The goal is a structure on the state, created at initialization, and success is recognized by comparing it with the current state; the goal is not hard-coded in a rule.
+**L3-024** (Requirement, library: all programs, status: Accepted, formerly GOL-012) — The goal is a structure on the state, created at initialization, and success is recognized by comparing it with the current state; the goal is not hard-coded in a rule.
 
 *Rationale:* New problems can be posed by changing working memory, and the desired state can guide search.
 
@@ -2147,7 +2147,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 4, 1. Missionaries and Cannibals Definition; Tutorial Part 4, 9. Search Control: Undoing the Last Operator
 
-**L3-110** (Requirement, library: all programs) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one.
+**L3-110** (Requirement, library: all programs, status: Accepted) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one.
 
 *Rationale:* Progress can then be counted part by part, which search control and evaluation can use; a single goal test is 0 or 1. Positive tests keep their reasons in learned rules, where a negated test is dropped (L3-100).
 
@@ -2165,7 +2165,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Operator WM representation
 
-**L3-026** (Requirement, library: all programs, formerly OPR-012) — Put on the operator any information that later selection rules need to compare it (e.g. the content of the target cell), so search control need not re-derive it.
+**L3-026** (Requirement, library: all programs, status: Accepted, formerly OPR-012) — Put on the operator any information that later selection rules need to compare it (e.g. the content of the target cell), so search control need not re-derive it.
 
 *Rationale:* Simpler selection rules that test only the proposed operators.
 
@@ -2209,7 +2209,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.8.3 Simplified Operators; Tutorial Part 3, 2. Simple Wandering Tank
 
-**L3-029** (Requirement, library: all programs, formerly OPR-015) — Each action in the world is performed by a new operator instance. One selected operator must not be expected to perform repeated actions.
+**L3-029** (Requirement, library: all programs, status: Accepted, formerly OPR-015) — Each action in the world is performed by a new operator instance. One selected operator must not be expected to perform repeated actions.
 
 *Rationale:* Each instance is selected and applied once; repetition comes from re-proposal.
 
@@ -2239,7 +2239,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: operator proposal
 
-**L3-032** (Requirement, library: all programs, formerly OPR-017) — An operator that is carried out by suboperators which change what its proposal tests is proposed through a relevance elaboration (^&lt;op&gt;-relevant), so that the same operator stays selected while its substate works. The relevance elaboration is an i-supported rule on the state that tests the situations in which the operator is relevant, including the intermediate situations its suboperators create (for example, the jug is not full, or is full and still held), and creates ^&lt;op&gt;-relevant with the object the operator applies to; the proposal rule tests ^&lt;op&gt;-relevant in place of the conditions the suboperators change.
+**L3-032** (Requirement, library: all programs, status: Accepted, formerly OPR-017) — An operator that is carried out by suboperators which change what its proposal tests is proposed through a relevance elaboration (^&lt;op&gt;-relevant), so that the same operator stays selected while its substate works. The relevance elaboration is an i-supported rule on the state that tests the situations in which the operator is relevant, including the intermediate situations its suboperators create (for example, the jug is not full, or is full and still held), and creates ^&lt;op&gt;-relevant with the object the operator applies to; the proposal rule tests ^&lt;op&gt;-relevant in place of the conditions the suboperators change.
 
 *Rationale:* Otherwise each result retracts the proposal, a new operator is made, and the substate ends and is rebuilt.
 
@@ -2247,7 +2247,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Small families (agentgen, 6 Nov 2026)
 
-**L3-033** (Requirement, library: all programs, formerly PRO-004) — An operator proposal should test WMEs that the operator's application (or its effect on input) changes, so that the proposal retracts after the application and a new decision follows.
+**L3-033** (Requirement, library: all programs, status: Accepted, formerly PRO-004) — An operator proposal should test WMEs that the operator's application (or its effect on input) changes, so that the proposal retracts after the application and a new decision follows.
 
 *Rationale:* An operator stays selected while its acceptable preference remains and no better candidate appears.
 
@@ -2261,7 +2261,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Manual §2.5, p.25; §2.7.1, p.28; §2.7.7, p.35; Tutorial Part 1, 1.4.8 Operator Application; Tutorial Part 2, 2.3.1 Operator Selection: Multiple Instances; Tutorial Part 4, 5. Operator Application
 
-**L3-034** (Requirement, library: all programs, formerly PRO-007) — An operator whose application would leave the state unchanged (for example filling a full jug) must not be proposed.
+**L3-034** (Requirement, library: all programs, status: Accepted, formerly PRO-007) — An operator whose application would leave the state unchanged (for example filling a full jug) must not be proposed.
 
 *Rationale:* If application changes nothing, the proposal never retracts and the operator never terminates.
 
@@ -2290,7 +2290,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.7.3 Advanced Move Operator Proposal
 
-**L3-036** (Requirement, library: all programs, formerly PRO-015) — A proposal's conditions state when the operator is relevant to the situation. Relevance is a design decision and may come from the goal, so an operator can be proposed before its preconditions hold.
+**L3-036** (Requirement, library: all programs, status: Accepted, formerly PRO-015) — A proposal's conditions state when the operator is relevant to the situation. Relevance is a design decision and may come from the goal, so an operator can be proposed before its preconditions hold.
 
 *Rationale:* Soar programs are organised implicitly by problem spaces via proposal conditions.
 
@@ -2304,7 +2304,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Manual §2.1.10, p.12
 
-**L3-037** (Requirement, library: all programs, formerly PRO-016) — Always write the + for acceptable preferences in actions, even though it is implicit when no other preference is given for that operator.
+**L3-037** (Requirement, library: all programs, status: Accepted, formerly PRO-016) — Always write the + for acceptable preferences in actions, even though it is implicit when no other preference is given for that operator.
 
 *Rationale:* Makes the semantics explicit; a non-acceptable preference alone does not imply acceptable.
 
@@ -2318,7 +2318,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Manual §3.3.6.4-3.3.6.5, p.69-70
 
-**L3-038** (Requirement, library: all programs, formerly PRO-017) — Precondition style: an operator is proposed if and only if its preconditions are satisfied; whether it should be chosen is left to selection knowledge. This is not the means-ends analysis (MEA) style, in which an operator is proposed when it is relevant to the goal even if its preconditions are not satisfied, and an operator no-change impasse sets up subgoals to achieve them.
+**L3-038** (Requirement, library: all programs, status: Accepted, formerly PRO-017) — Precondition style: an operator is proposed if and only if its preconditions are satisfied; whether it should be chosen is left to selection knowledge. This is not the means-ends analysis (MEA) style, in which an operator is proposed when it is relevant to the goal even if its preconditions are not satisfied, and an operator no-change impasse sets up subgoals to achieve them.
 
 *Rationale:* Separating problem-space knowledge from search control is a design goal of Soar.
 
@@ -2342,7 +2342,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 5, 1. The Water Jug Problem; Tutorial Part 1, 1.4.7 Water Jug Operator Proposals; Tutorial Part 2, 2.4 Move-To-Food Operator
 
-**L3-040** (Requirement, library: all programs, formerly PRO-020) — Do not propose two operators in a single rule. Exception: one rule may propose a fixed set of operators that differ only in a constant parameter (for example move with direction -1 and move with direction 1).
+**L3-040** (Requirement, library: all programs, status: Accepted, formerly PRO-020) — Do not propose two operators in a single rule. Exception: one rule may propose a fixed set of operators that differ only in a constant parameter (for example move with direction -1 and move with direction 1).
 
 *Rationale:* One operator per proposal rule keeps rules separate and easy to debug.
 
@@ -2350,19 +2350,19 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 3, 7.2 Final Thoughts
 
-**L3-041** (Requirement, library: all programs, formerly PRO-023) — Means-ends style: an operator is proposed when it can achieve part of the desired state, whether or not its preconditions hold. Unmet preconditions are achieved in its operator no-change substate before it applies.
+**L3-041** (Requirement, library: all programs, status: Accepted, formerly PRO-023) — Means-ends style: an operator is proposed when it can achieve part of the desired state, whether or not its preconditions hold. Unmet preconditions are achieved in its operator no-change substate before it applies.
 
 *Rationale:* Means-ends analysis: the goal, not the current state alone, determines relevance.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
-**L3-042** (Requirement, library: all programs, formerly PRO-024) — In either style, proposals may be further restricted by heuristic conditions that exclude operators that are applicable or goal-relevant but not useful in the situation.
+**L3-042** (Requirement, library: all programs, status: Accepted, formerly PRO-024) — In either style, proposals may be further restricted by heuristic conditions that exclude operators that are applicable or goal-relevant but not useful in the situation.
 
 *Rationale:* Efficiency; heuristic knowledge in proposals.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
-**L3-106** (Requirement, library: all programs) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value &gt; &lt;v1&gt;, or a numeric index); &lt;&gt; alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
+**L3-106** (Requirement, library: all programs, status: Accepted) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value &gt; &lt;v1&gt;, or a numeric index); &lt;&gt; alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
 
 *Rationale:* Each instantiation creates a new operator: k symmetric bindings give k! duplicates, every pairwise preference rule multiplies the cost, and in look-ahead this repeats in every evaluated state.
 
@@ -2378,7 +2378,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L9-026
 
-**L3-107** (Requirement, library: all programs) — Two proposal rules do not propose the same operator with the same parameters in the same state: combine them into one proposal, or give such duplicates an indifferent preference.
+**L3-107** (Requirement, library: all programs, status: Accepted) — Two proposal rules do not propose the same operator with the same parameters in the same state: combine them into one proposal, or give such duplicates an indifferent preference.
 
 *Rationale:* Duplicates across rules inflate the operator set as duplicates within one rule do (L3-106).
 
@@ -2388,7 +2388,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L9-027
 
-**L3-111** (Requirement, library: all programs) — When a task is a set of slots that are each filled once and whose fills commute (every order reaches the same states, each fill is legal when made, and no state on the way loses), the fill operators are proposed only for the first unfilled slot, in one fixed order.
+**L3-111** (Requirement, library: all programs, status: Accepted) — When a task is a set of slots that are each filled once and whose fills commute (every order reaches the same states, each fill is legal when made, and no state on the way loses), the fill operators are proposed only for the first unfilled slot, in one fixed order.
 
 *Rationale:* Search over every order of k commuting fills repeats the same work up to k! times. A fixed order removes the duplicate orderings and loses no solution; it is not a preference among fills and changes no evaluation.
 
@@ -2418,7 +2418,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: operator evaluation/selection
 
-**L3-044** (Requirement, library: all programs, formerly EVA-016) — Use require (!) rather than best (&gt;) when an operator must be selected, because a candidate that is better than a best candidate wins over it.
+**L3-044** (Requirement, library: all programs, status: Accepted, formerly EVA-016) — Use require (!) rather than best (&gt;) when an operator must be selected, because a candidate that is better than a best candidate wins over it.
 
 *Rationale:* BetterWorseFilter runs before BestFilter.
 
@@ -2426,7 +2426,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §2.4.1, p.20
 
-**L3-045** (Requirement, library: all programs, formerly EVA-017) — Use a worst (&lt;) preference as a default: a worst operator is chosen only when there are no non-worst alternatives.
+**L3-045** (Requirement, library: all programs, status: Accepted, formerly EVA-017) — Use a worst (&lt;) preference as a default: a worst operator is chosen only when there are no non-worst alternatives.
 
 *Rationale:* WorstFilter removes worst candidates unless all are worst.
 
@@ -2438,7 +2438,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §2.4.1, p.20
 
-**L3-046** (Requirement, library: all programs, formerly EVA-018) — Use a reject preference when an operator must not be selected in the current situation even if nothing else is available; use a worst preference when it may be selected but only if nothing better exists.
+**L3-046** (Requirement, library: all programs, status: Accepted, formerly EVA-018) — Use a reject preference when an operator must not be selected in the current situation even if nothing else is available; use a worst preference when it may be selected but only if nothing better exists.
 
 *Rationale:* Reject removes the option entirely, while worst only orders it last.
 
@@ -2452,7 +2452,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 2, 2.7.4 Advanced Move Operator Selection; Tutorial Part 2, 2.6.4 Summary of Preferences
 
-**L3-047** (Requirement, library: all programs, formerly EVA-019) — Use a worst preference to avoid immediately undoing the previous operator (matching the proposed operator against the ^last-operator record on the world's memory object, L3-021).
+**L3-047** (Requirement, library: all programs, status: Accepted, formerly EVA-019) — Use a worst preference to avoid immediately undoing the previous operator (matching the proposed operator against the ^last-operator record on the world's memory object, L3-021).
 
 *Rationale:* A cheap heuristic that shortens undirected search.
 
@@ -2466,7 +2466,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 1, 1.4.11 Search Control; Tutorial Part 4, 9. Search Control: Undoing the Last Operator
 
-**L3-048** (Requirement, library: all programs, formerly EVA-021) — In look-ahead, reject an operator that undoes the previous operator (matching the proposed operator against the ^last-operator record on the world's memory object, L3-021).
+**L3-048** (Requirement, library: all programs, status: Accepted, formerly EVA-021) — In look-ahead, reject an operator that undoes the previous operator (matching the proposed operator against the ^last-operator record on the world's memory object, L3-021).
 
 *Rationale:* An operator that undoes the previous one returns to the previous state, so evaluating it adds nothing; a reject removes it from the look-ahead search.
 
@@ -2488,7 +2488,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: operator application
 
-**L3-049** (Requirement, library: all programs, formerly APP-021) — Prefer modifying the attributes of existing state objects in application rules over deleting and recreating whole objects.
+**L3-049** (Requirement, library: all programs, status: Accepted, formerly APP-021) — Prefer modifying the attributes of existing state objects in application rules over deleting and recreating whole objects.
 
 *Rationale:* Fewer working-memory changes and a more natural model (the jug is the same jug); two-level state copying supports look-ahead.
 
@@ -2496,7 +2496,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 1, 1.4.8 Operator Application; Tutorial Part 5, 1.4.1 Creating the Initial State
 
-**L3-050** (Requirement, library: all programs, formerly APP-022) — When several application rules are needed for one operator (e.g. different situations for pour), make their conditions mutually exclusive.
+**L3-050** (Requirement, library: all programs, status: Accepted, formerly APP-022) — When several application rules are needed for one operator (e.g. different situations for pour), make their conditions mutually exclusive.
 
 *Rationale:* Only the rule matching the situation should fire.
 
@@ -2506,7 +2506,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 1, 1.4.8 Operator Application
 
-**L3-051** (Requirement, library: all programs, formerly APP-025) — An attribute should be maintained either by elaborations (i-support) or by operator applications (o-support), not both.
+**L3-051** (Requirement, library: all programs, status: Accepted, formerly APP-025) — An attribute should be maintained either by elaborations (i-support) or by operator applications (o-support), not both.
 
 *Rationale:* Mixed support makes values reappear or vanish unexpectedly.
 
@@ -2534,7 +2534,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: monitoring/output
 
-**L3-053** (Requirement, library: all programs, formerly MON-002) — (halt) is used only when the run must end for good. (interrupt) stops the run so that it can be examined and resumed: for debugging, and in the library when an error is detected (more than 10 desireds, L8-004; an operator-conflict impasse; an external action that reports an error, L10-016). From v2.50 an external action error without ^events interrupts only with ^flags.output-error interrupt (L10-019).
+**L3-053** (Requirement, library: all programs, status: Accepted, formerly MON-002) — (halt) is used only when the run must end for good. (interrupt) stops the run so that it can be examined and resumed: for debugging, and in the library when an error is detected (more than 10 desireds, L8-004; an operator-conflict impasse; an external action that reports an error, L10-016). From v2.50 an external action error without ^events interrupts only with ^flags.output-error interrupt (L10-019).
 
 *Rationale:* Halt terminates the run irreversibly.
 
@@ -2544,7 +2544,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §3.3.6.6, p.71
 
-**L3-054** (Requirement, library: all programs, formerly MON-003) — Avoid the (wait) RHS function.
+**L3-054** (Requirement, library: all programs, status: Accepted, formerly MON-003) — Avoid the (wait) RHS function.
 
 *Rationale:* The manual discourages it; it sleeps the Soar thread.
 
@@ -2552,7 +2552,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §3.3.6.6, p.72
 
-**L3-055** (Requirement, library: all programs, formerly MON-004) — write, crlf and log are for simple text output; extensive text input and output goes through SML.
+**L3-055** (Requirement, library: all programs, status: Accepted, formerly MON-004) — write, crlf and log are for simple text output; extensive text input and output goes through SML.
 
 *Rationale:* RHS text functions are minimal debugging output.
 
@@ -2564,7 +2564,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §3.3.6.6, p.72
 
-**L3-056** (Requirement, library: all programs, formerly MON-006) — Monitoring rules are separate from problem-solving rules: they test the state or the selected operator and only print. They fire in parallel with application and do not affect it.
+**L3-056** (Requirement, library: all programs, status: Accepted, formerly MON-006) — Monitoring rules are separate from problem-solving rules: they test the state or the selected operator and only print. They fire in parallel with application and do not affect it.
 
 *Rationale:* Printing the operator and state makes problem solving easy to follow without interfering with it.
 
@@ -2580,7 +2580,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Rule: impasse/substate handling
 
-**L3-057** (Requirement, library: all programs, formerly IMP-013) — An operator whose substate creates local o-supported structure should be implemented so that it is re-entrant: it resumes correctly after the goal dependency set regenerates its substate (L0-054). Soar does not guarantee this; it depends on how the substate is written.
+**L3-057** (Requirement, library: all programs, status: Accepted, formerly IMP-013) — An operator whose substate creates local o-supported structure should be implemented so that it is re-entrant: it resumes correctly after the goal dependency set regenerates its substate (L0-054). Soar does not guarantee this; it depends on how the substate is written.
 
 *Rationale:* The GDS may remove and recreate the substate at any time.
 
@@ -2588,13 +2588,13 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §2.7.9.2, p.40
 
-**L3-058** (Requirement, library: all programs, formerly IMP-020) — Impasses are a normal way to decompose problems and deliberate about selection, not necessarily a program error; impasses are required for chunking to learn.
+**L3-058** (Requirement, library: all programs, status: Accepted, formerly IMP-020) — Impasses are a normal way to decompose problems and deliberate about selection, not necessarily a program error; impasses are required for chunking to learn.
 
 *Rationale:* Substates are Soar's mechanism for hierarchical decomposition and learning.
 
 *Source:* Manual §2.7.7, p.34
 
-**L3-059** (Requirement, library: all programs, formerly IMP-021) — Use (or adapt) the default productions for handling impasses rather than writing ad-hoc impasse handling from scratch.
+**L3-059** (Requirement, library: all programs, status: Accepted, formerly IMP-021) — Use (or adapt) the default productions for handling impasses rather than writing ad-hoc impasse handling from scratch.
 
 *Rationale:* The default rules provide standard ways of resolving common impasses.
 
@@ -2612,7 +2612,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Substate representation
 
-**L3-061** (Requirement, library: all programs, formerly SUB-012) — Store features locally in the substate for local non-monotonic reasoning about the context (e.g. counting, projection/planning), accepting that the substate is removed when its context changes.
+**L3-061** (Requirement, library: all programs, status: Accepted, formerly SUB-012) — Store features locally in the substate for local non-monotonic reasoning about the context (e.g. counting, projection/planning), accepting that the substate is removed when its context changes.
 
 *Rationale:* Such reasoning is only valid relative to the current context.
 
@@ -2620,7 +2620,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Rule: results
 
-**L3-062** (Requirement, library: all programs, formerly RES-011) — A rule on the path to a result should not test the absence of local substate structure: the negation is dropped from the chunk or justification, which is then over-general (L0-091). Remedies: hold the tested data in the superstate, make it a result, or set chunk allow-local-negations off to reject such chunks. A result that depends on a rule not firing is the same case: an effect skipped for a zero parameter, or a depth-exceeded evaluation that rests on there being no failure or success. Remedies: a rule that tests the value (L3-075), or a ^quiescence t test on the rule that reports the result, so that no chunk is built (L0-094). A result that depends on a selection having been the only option is another such absence; the task makes the forced choice explicit with a count (L9-028).
+**L3-062** (Requirement, library: all programs, status: Accepted, formerly RES-011) — A rule on the path to a result should not test the absence of local substate structure: the negation is dropped from the chunk or justification, which is then over-general (L0-091). Remedies: hold the tested data in the superstate, make it a result, or set chunk allow-local-negations off to reject such chunks. A result that depends on a rule not firing is the same case: an effect skipped for a zero parameter, or a depth-exceeded evaluation that rests on there being no failure or success. Remedies: a rule that tests the value (L3-075), or a ^quiescence t test on the rule that reports the result, so that no chunk is built (L0-094). A result that depends on a selection having been the only option is another such absence; the task makes the forced choice explicit with a count (L9-028).
 
 *Rationale:* Only negated conditions on superstate WMEs are carried into justifications.
 
@@ -2632,7 +2632,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §2.7.4, p.32; §4.5.2.1, p.104; §4.6.10, p.112; Manual §4 (EBC: local negations)
 
-**L3-063** (Requirement, library: all programs, formerly RES-012) — A previous result is tested or changed through a path from the superstate, not through a path local to the substate. Otherwise explanation-based chunking repairs the chunk with grounding conditions that can over-specialize it.
+**L3-063** (Requirement, library: all programs, status: Accepted, formerly RES-012) — A previous result is tested or changed through a path from the superstate, not through a path local to the substate. Otherwise explanation-based chunking repairs the chunk with grounding conditions that can over-specialize it.
 
 *Rationale:* EBC cannot know where in the superstate a result lives when it is reached via a local path.
 
@@ -2640,7 +2640,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.7, p.110-111; §4.5.3.6, p.107
 
-**L3-064** (Requirement, library: all programs, formerly RES-013) — When a result depends on the impasse itself, that is, on there being nothing more to come (for example a state no-change after every operator is exhausted), the rule that creates it tests ^quiescence t. The test signals that what is computed depends on the impasse having occurred; as a consequence no chunk is learned for that result (L0-094).
+**L3-064** (Requirement, library: all programs, status: Accepted, formerly RES-013) — When a result depends on the impasse itself, that is, on there being nothing more to come (for example a state no-change after every operator is exhausted), the rule that creates it tests ^quiescence t. The test signals that what is computed depends on the impasse having occurred; as a consequence no chunk is learned for that result (L0-094).
 
 *Rationale:* Without the test, the chunk would leave out its dependence on the impasse and could fire where no impasse would have occurred.
 
@@ -2656,7 +2656,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.11, p.112-113; §4.6.17, p.118; Manual §3.4.1, p.85; §4.6.11, p.112
 
-**L3-065** (Requirement, library: all programs, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. Soar does not trace back to the cue of a semantic or episodic retrieval: conditions on knowledge recalled in the substate are local and are dropped from the chunk.
+**L3-065** (Requirement, library: all programs, status: Accepted, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. Soar does not trace back to the cue of a semantic or episodic retrieval: conditions on knowledge recalled in the substate are local and are dropped from the chunk.
 
 *Rationale:* There is no backtracing to the cue, so recalled knowledge is treated as local and its retrieval reasons are opaque.
 
@@ -2664,7 +2664,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.13, p.113-114
 
-**L3-066** (Requirement, library: all programs, formerly RES-018) — Substate structures become results indirectly when their identifier becomes linked to a superstate through another result. This gives an approach for creating all of a result at once instead of incrementally: build the structure locally in the substate, then link it to the superstate last (e.g., build an operator's structure locally, then create its acceptable preference in the superstate).
+**L3-066** (Requirement, library: all programs, status: Accepted, formerly RES-018) — Substate structures become results indirectly when their identifier becomes linked to a superstate through another result. This gives an approach for creating all of a result at once instead of incrementally: build the structure locally in the substate, then link it to the superstate last (e.g., build an operator's structure locally, then create its acceptable preference in the superstate).
 
 *Rationale:* Linking makes the entire substructure results at once.
 
@@ -2680,7 +2680,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Semantic memory
 
-**L3-067** (Requirement, library: all programs, formerly SET-010) — Keep the semantic store in memory for most runs; if using a file database, leave lazy-commit on and set path and append before initialisation (changes take effect after --init).
+**L3-067** (Requirement, library: all programs, status: Accepted, formerly SET-010) — Keep the semantic store in memory for most runs; if using a file database, leave lazy-commit on and set path and append before initialisation (changes take effect after --init).
 
 *Rationale:* Disk-based stores are costly; storage parameters apply only after init.
 
@@ -2690,7 +2690,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.3.4, p.147; §6.5.2, p.153
 
-**L3-068** (Requirement, library: all programs, formerly SMM-011) — A rule that uses a semantic-memory retrieval tests ^result.success or ^result.failure, and the retrieved structure, before it acts on ^result.retrieved.
+**L3-068** (Requirement, library: all programs, status: Accepted, formerly SMM-011) — A rule that uses a semantic-memory retrieval tests ^result.success or ^result.failure, and the retrieved structure, before it acts on ^result.retrieved.
 
 *Rationale:* Retrieval may fail and results arrive only after the command is processed.
 
@@ -2704,7 +2704,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.4.1-6.4.2, p.148-149; Tutorial Part 7, 4. Non-Cue-Based Retrieval; Tutorial Part 7, 5. Cue-Based Retrieval
 
-**L3-069** (Requirement, library: all programs, formerly SMM-017) — Use ^prohibit &lt;lti&gt; modifiers (repeatable) to exclude already-retrieved LTIs and iterate over all matches; use ^neg-query and ^math-query to constrain the cue.
+**L3-069** (Requirement, library: all programs, status: Accepted, formerly SMM-017) — Use ^prohibit &lt;lti&gt; modifiers (repeatable) to exclude already-retrieved LTIs and iterate over all matches; use ^neg-query and ^math-query to constrain the cue.
 
 *Rationale:* Ties among matching LTIs go to the most activated LTI.
 
@@ -2718,7 +2718,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.4.2, p.149-150
 
-**L3-070** (Requirement, library: all programs, formerly SMM-018) — Use ^depth &lt;n&gt; with a retrieval only when necessary, since deep retrievals can be costly.
+**L3-070** (Requirement, library: all programs, status: Accepted, formerly SMM-018) — Use ^depth &lt;n&gt; with a retrieval only when necessary, since deep retrievals can be costly.
 
 *Rationale:* Retrieves children recursively.
 
@@ -2734,7 +2734,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Episodic memory
 
-**L3-071** (Requirement, library: all programs, formerly EPM-010) — Keep episodic cues small and avoid cues that relate to every episode or include multi-valued identifiers needing graph matching, since retrieval can be linear in episodes or combinatorial in literals.
+**L3-071** (Requirement, library: all programs, status: Accepted, formerly EPM-010) — Keep episodic cues small and avoid cues that relate to every episode or include multi-valued identifiers needing graph matching, since retrieval can be linear in episodes or combinatorial in literals.
 
 *Rationale:* Cue-based search and graph match are the unbounded costs.
 
@@ -2742,7 +2742,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §7.4, p.161-162
 
-**L3-072** (Requirement, library: all programs, formerly EPM-011) — Propose an episodic query operator only when the command link is empty (-^epmem.command.&lt;cmd&gt;), and replace the previous command when issuing the next one (e.g. ^query with ^next).
+**L3-072** (Requirement, library: all programs, status: Accepted, formerly EPM-011) — Propose an episodic query operator only when the command link is empty (-^epmem.command.&lt;cmd&gt;), and replace the previous command when issuing the next one (e.g. ^query with ^next).
 
 *Rationale:* One command at a time; the agent maintains the command link.
 
@@ -2758,7 +2758,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Learning: chunking
 
-**L3-073** (Requirement, library: all programs, formerly CHK-018) — Learning should be off in a substate whose result depends on a probabilistic choice among indifferent or numeric-indifferent operators: no chunk summarizes that reasoning correctly.
+**L3-073** (Requirement, library: all programs, status: Accepted, formerly CHK-018) — Learning should be off in a substate whose result depends on a probabilistic choice among indifferent or numeric-indifferent operators: no chunk summarizes that reasoning correctly.
 
 *Rationale:* A different random choice could produce a different result.
 
@@ -2772,7 +2772,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.9, p.111
 
-**L3-074** (Requirement, library: all programs, formerly CHK-019) — Substate rules should test only what is needed to produce the result: a chunk's conditions are exactly what the substate rules tested.
+**L3-074** (Requirement, library: all programs, status: Accepted, formerly CHK-019) — Substate rules should test only what is needed to produce the result: a chunk's conditions are exactly what the substate rules tested.
 
 *Rationale:* Unneeded tests carry over into the learned rule.
 
@@ -2780,7 +2780,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Tutorial Part 5, 1.4.5 Chunking
 
-**L3-075** (Requirement, library: all programs, formerly CHK-021) — Application rules test every operator attribute that distinguishes one operator instance from another, including attributes whose value leaves the world unchanged (0, none, false). Apply a multi-part effect with one rule that tests all the parts and applies each, even when a part changes nothing (adding 0), not with one rule per part guarded by a test that the part is nonzero ({&lt;n&gt; &gt; 0}): a part that fires no rule is tested by nothing, so chunks learned from evaluations omit it.
+**L3-075** (Requirement, library: all programs, status: Accepted, formerly CHK-021) — Application rules test every operator attribute that distinguishes one operator instance from another, including attributes whose value leaves the world unchanged (0, none, false). Apply a multi-part effect with one rule that tests all the parts and applies each, even when a part changes nothing (adding 0), not with one rule per part guarded by a test that the part is nonzero ({&lt;n&gt; &gt; 0}): a part that fires no rule is tested by nothing, so chunks learned from evaluations omit it.
 
 *Rationale:* Chunking picks up only what the rules tested; untested distinguishing features yield overgeneral rejections. An effect that comes from a rule not firing is an absence, which chunking drops as it drops local negations (L3-062). gen3 missionaries-cannibals, 22 Nov 2026: the failure chunk for 'row 1 cannibal' carried no test of the missionary load and rejected 'row 1 missionary and 1 cannibal', which had never been evaluated; with one rule applying both loads the agent solves with chunk always in 418-443 decisions (11 moves).
 
@@ -2796,7 +2796,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Tutorial Part 5, 2.2 Subtle chunking problem; gen3 experiment (22 Nov 2026)
 
-**L3-076** (Requirement, library: all programs, formerly CHK-022) — With chunking, exact evaluations (success, failure) are preferred to heuristic numeric evaluations that are only partly correct: a chunk captures the heuristic's errors too.
+**L3-076** (Requirement, library: all programs, status: Accepted, formerly CHK-022) — With chunking, exact evaluations (success, failure) are preferred to heuristic numeric evaluations that are only partly correct: a chunk captures the heuristic's errors too.
 
 *Rationale:* Chunking is only as good as the problem solving it summarizes.
 
@@ -2804,7 +2804,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Tutorial Part 5, 2.3 Numeric Evaluations
 
-**L3-077** (Requirement, library: all programs, formerly CHK-026) — When several superstate structures can each produce the same local substate WME that a result depends on, put that WME on the superstate (make it a result) instead of in the substate, so that the learned rule creates one result (L0-099).
+**L3-077** (Requirement, library: all programs, status: Accepted, formerly CHK-026) — When several superstate structures can each produce the same local substate WME that a result depends on, put that WME on the superstate (make it a result) instead of in the substate, so that the learned rule creates one result (L0-099).
 
 *Rationale:* The rule learned then produces one result regardless of how many rules create the WME.
 
@@ -2812,7 +2812,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 4.6.12 Disjunctive Context Conflation
 
-**L3-078** (Requirement, library: all programs, formerly SET-005) — Do not declare chunking singletons by hand: Soar 9.6.5 creates them automatically for string attributes (chunk automatically-create-singletons, on by default). Declare one with chunk singleton only where the automatic ones do not apply.
+**L3-078** (Requirement, library: all programs, status: Accepted, formerly SET-005) — Do not declare chunking singletons by hand: Soar 9.6.5 creates them automatically for string attributes (chunk automatically-create-singletons, on by default). Declare one with chunk singleton only where the automatic ones do not apply.
 
 *Rationale:* Removes unnecessary generality and redundant conditions in chunks.
 
@@ -2822,7 +2822,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §4.4.1, p.100; §4.7.3.2, p.120; §9.4.1, p.232; Soar online CLI reference, chunk (automatically-create-singletons); Soar 9.6.5 build 9.6.50
 
-**L3-079** (Requirement, library: all programs, formerly SET-007) — Use chunk stats and the explain mechanism (rather than backtracing traces) to diagnose repaired rules, local negations, and LTM-dependent chunks.
+**L3-079** (Requirement, library: all programs, status: Accepted, formerly SET-007) — Use chunk stats and the explain mechanism (rather than backtracing traces) to diagnose repaired rules, local negations, and LTM-dependent chunks.
 
 *Rationale:* Stats report potential generality and correctness issues directly.
 
@@ -2830,7 +2830,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §4.7.3.1, p.120; §4.7.4, p.120-122
 
-**L3-080** (Requirement, library: all programs, formerly SET-015) — If chunking hits max-chunks, stop execution and investigate rather than continuing.
+**L3-080** (Requirement, library: all programs, status: Accepted, formerly SET-015) — If chunking hits max-chunks, stop execution and investigate rather than continuing.
 
 *Rationale:* The manual warns Soar cannot then guarantee consistency of its internal structures.
 
@@ -2838,7 +2838,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §9.4.1.4 chunk max-chunks, p.235
 
-**L3-099** (Requirement, library: all programs) — A rule whose result can reach a chunk tests with $ (^attr $ &lt;v&gt;) a value that must stay a constant in the chunk, such as an object's name or handle, so that the chunk does not transfer to other objects. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
+**L3-099** (Requirement, library: all programs, status: Accepted) — A rule whose result can reach a chunk tests with $ (^attr $ &lt;v&gt;) a value that must stay a constant in the chunk, such as an object's name or handle, so that the chunk does not transfer to other objects. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
 
 *Rationale:* Chunking turns such values into variables and adds no inequality between them, so a chunk learned for one object can fire for another. Cost: chunks transfer only to the same named objects.
 
@@ -2854,7 +2854,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Generalized from World-Conventions L11-005 (20 Nov 2026); FINDING-chunking-overgeneral.md; soar-dollar-bugs.zip
 
-**L3-100** (Requirement, library: all programs) — A concept defined by the absence of structure (a block is clear, a container is empty) that a rule on the path to a chunk tests is kept as a maintained attribute or relation: created and removed by the operator applications that change it, and tested with positive conditions.
+**L3-100** (Requirement, library: all programs, status: Accepted) — A concept defined by the absence of structure (a block is clear, a container is empty) that a rule on the path to a chunk tests is kept as a maintained attribute or relation: created and removed by the operator applications that change it, and tested with positive conditions.
 
 *Rationale:* A negation over substate structure is left out of the chunk (L0-091, L3-062), so the chunk is over-general; a maintained positive structure is kept.
 
@@ -2882,7 +2882,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* blocks-world-look-ahead-state-eval (world-lean), 21 Nov 2026; Soar – To-do row 4
 
-**L3-108** (Requirement, library: all programs) — When a substate result stands for an unknown outcome because a semantic or episodic retrieval found nothing (for example a default evaluation), the rule that writes it tests ^quiescence t, so no chunk is learned from it (L0-094). Results computed from what a retrieval returned are learned as usual.
+**L3-108** (Requirement, library: all programs, status: Accepted) — When a substate result stands for an unknown outcome because a semantic or episodic retrieval found nothing (for example a default evaluation), the rule that writes it tests ^quiescence t, so no chunk is learned from it (L0-094). Results computed from what a retrieval returned are learned as usual.
 
 *Rationale:* What such a result depends on is the absence of a matching memory, which is not in working memory and can change as memory grows; a chunk would turn a one-time guess into a permanent evaluation. Testing the cue does not make the chunk correct.
 
@@ -2898,7 +2898,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L11-008
 
-**L3-112** (Requirement, library: all programs) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong, each with a test case in Soar/bugs: (1) after init-soar, RL template instances bind one variable to two identifiers and never match (rl-template); (2) a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME (ebc-stale-support); (3) a rule learned through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against them before the program's rules are rewritten.
+**L3-112** (Requirement, library: all programs, status: Accepted) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong, each with a test case in Soar/bugs: (1) after init-soar, RL template instances bind one variable to two identifiers and never match (rl-template); (2) a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME (ebc-stale-support); (3) a rule learned through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against them before the program's rules are rewritten.
 
 *Rationale:* These are faults of the architecture, not of the program: rewriting the program does not remove them, and they can make correct rules look wrong.
 
@@ -2910,13 +2910,13 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 ### Learning: RL
 
-**L3-081** (Requirement, library: all programs, formerly RL-015) — For table-based RL write one RL rule per state-operator pair; more generally RL rules act as binary features of a linear Q-function approximation (e.g. tile coding), with the update divided equally among contributing rules.
+**L3-081** (Requirement, library: all programs, status: Accepted, formerly RL-015) — For table-based RL write one RL rule per state-operator pair; more generally RL rules act as binary features of a linear Q-function approximation (e.g. tile coding), with the update divided equally among contributing rules.
 
 *Rationale:* Rules matching an operator jointly define its Q-value.
 
 *Source:* Manual §5.1, p.132-133; §5.3, p.135
 
-**L3-082** (Requirement, library: all programs, formerly RL-018) — RL rules can also be learned by chunking when the state is relational and cannot be enumerated; a chunk is an RL rule when it has RL rule form.
+**L3-082** (Requirement, library: all programs, status: Accepted, formerly RL-018) — RL rules can also be learned by chunking when the state is relational and cannot be enumerated; a chunk is an RL rule when it has RL rule form.
 
 *Rationale:* RL rules are ordinary productions.
 
@@ -2936,7 +2936,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Tutorial Part 6, 2.1 RL Rules
 
-**L3-084** (Requirement, library: all programs, formerly RL-020) — Generate RL rules for an enumerable state-action space with gp (or scripting) rather than by hand or with rule templates; use rule templates only when rules cannot be enumerated in advance, since template-instance checking can become expensive in long runs.
+**L3-084** (Requirement, library: all programs, status: Accepted, formerly RL-020) — Generate RL rules for an enumerable state-action space with gp (or scripting) rather than by hand or with rule templates; use rule templates only when rules cannot be enumerated in advance, since template-instance checking can become expensive in long runs.
 
 *Rationale:* Full state-action coverage can require many rules.
 
@@ -2946,7 +2946,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Tutorial Part 6, 2.1 RL Rules; Manual §5.4.1, p.139; Manual §5.4.2, p.141
 
-**L3-085** (Requirement, library: all programs, formerly RL-021) — Numeric-indifferent preferences from non-RL rules (rules outside the L0-100 format, such as a proposal that also creates = 0.5, or a rule with a computed value) should not be mixed with RL rules for the same operators unless that is intended: all numeric-indifferent values for an operator are combined, and only RL rules are updated.
+**L3-085** (Requirement, library: all programs, status: Accepted, formerly RL-021) — Numeric-indifferent preferences from non-RL rules (rules outside the L0-100 format, such as a proposal that also creates = 0.5, or a rule with a computed value) should not be mixed with RL rules for the same operators unless that is intended: all numeric-indifferent values for an operator are combined, and only RL rules are updated.
 
 *Rationale:* Fixed values bias or mask learned ones.
 
@@ -2956,7 +2956,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Consolidation review (gap); Manual §5.1
 
-**L3-086** (Requirement, library: all programs, formerly SET-002) — With RL, numeric-indifferent-mode should be left at sum (the default): an operator's Q-value is then the sum of the numeric-indifferent values of all RL rules that match it. Soar does not enforce this.
+**L3-086** (Requirement, library: all programs, status: Accepted, formerly SET-002) — With RL, numeric-indifferent-mode should be left at sum (the default): an operator's Q-value is then the sum of the numeric-indifferent values of all RL rules that match it. Soar does not enforce this.
 
 *Rationale:* RL updates assume the summed value.
 
@@ -2966,7 +2966,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Manual §5.1, p.133 (fn. 2); §2.4.1, p.21
 
-**L3-087** (Requirement, library: all programs, formerly SET-009) — With GQ(lambda) learning policies, set the rl step-size-parameter small (e.g. 0.01).
+**L3-087** (Requirement, library: all programs, status: Accepted, formerly SET-009) — With GQ(lambda) learning policies, set the rl step-size-parameter small (e.g. 0.01).
 
 *Rationale:* Secondary weights must change slowly to converge.
 
@@ -2976,7 +2976,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Manual §5.3.4, p.139
 
-**L3-088** (Requirement, library: all programs, formerly SET-017) — Enable RL with rl --set learning on and choose an exploration policy (e.g. indifferent-selection --epsilon-greedy), for instance in the project's load file.
+**L3-088** (Requirement, library: all programs, status: Accepted, formerly SET-017) — Enable RL with rl --set learning on and choose an exploration policy (e.g. indifferent-selection --epsilon-greedy), for instance in the project's load file.
 
 *Rationale:* RL is off by default.
 
@@ -3001,7 +3001,7 @@ indifferent-selection --epsilon-greedy
 
 *Source:* Generalized from World-Conventions L11-007 (20 Nov 2026)
 
-**L3-105** (Requirement, library: all programs) — An episodic RL task ends each episode with (halt) in an operator application, not with (interrupt), so that the last operator of the episode receives the terminal reward (L0-114). Stops for errors may still interrupt (L3-053).
+**L3-105** (Requirement, library: all programs, status: Accepted) — An episodic RL task ends each episode with (halt) in an operator application, not with (interrupt), so that the last operator of the episode receives the terminal reward (L0-114). Stops for errors may still interrupt (L3-053).
 
 *Rationale:* Only halt makes the final RL update.
 
@@ -3019,7 +3019,7 @@ sp {task*apply*goal-reached (state <s> ^operator.name goal-reached) --> (halt)}
 
 ### Input/output link
 
-**L3-089** (Requirement, library: all programs, formerly IO-009) — Copy environment reward from the input-link to the reward-link with rules; the reward-link is not part of io and is not written by the environment.
+**L3-089** (Requirement, library: all programs, status: Accepted, formerly IO-009) — Copy environment reward from the input-link to the reward-link with rules; the reward-link is not part of io and is not written by the environment.
 
 *Rationale:* The environment writes only to the input-link.
 
@@ -3033,7 +3033,7 @@ sp {task*apply*goal-reached (state <s> ^operator.name goal-reached) --> (halt)}
 
 *Source:* Manual §5.2, p.134
 
-**L3-090** (Requirement, library: all programs, formerly IO-012) — Output commands are created by operator application rules, so that each command is an o-supported, deliberate action. Output functions run at the end of a cycle only if structure under the output-link changed.
+**L3-090** (Requirement, library: all programs, status: Accepted, formerly IO-012) — Output commands are created by operator application rules, so that each command is an o-supported, deliberate action. Output functions run at the end of a cycle only if structure under the output-link changed.
 
 *Rationale:* Actions are deliberate commitments made by operators.
 
@@ -3093,7 +3093,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 ### Settings/commands
 
-**L3-094** (Requirement, library: all programs, formerly SET-008) — With RL, the exploration policy is set explicitly (indifferent-selection: epsilon-greedy or boltzmann) and not left at the default softmax.
+**L3-094** (Requirement, library: all programs, status: Accepted, formerly SET-008) — With RL, the exploration policy is set explicitly (indifferent-selection: epsilon-greedy or boltzmann) and not left at the default softmax.
 
 *Rationale:* Those policies are designed for RL; softmax is default only for backward compatibility.
 
@@ -3115,7 +3115,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §9.2.3.8, p.213; L11-009 (JL, 29 Nov 2026)
 
-**L3-096** (Requirement, library: all programs, formerly SET-012) — A max-elaborations warning is treated as a sign of a fire-and-retract loop. The limit is raised only for a program that really needs that many elaboration cycles.
+**L3-096** (Requirement, library: all programs, status: Accepted, formerly SET-012) — A max-elaborations warning is treated as a sign of a fire-and-retract loop. The limit is raised only for a program that really needs that many elaboration cycles.
 
 *Rationale:* When the limit is hit, Soar moves to the next phase without quiescence.
 
@@ -3125,7 +3125,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §9.1.1 soar max-elaborations, p.188
 
-**L3-097** (Requirement, library: all programs, formerly SET-013) — Substate depth is bounded with soar max-goal-depth. Unbounded depth usually comes from a defect that repeats state no-change impasses.
+**L3-097** (Requirement, library: all programs, status: Accepted, formerly SET-013) — Substate depth is bounded with soar max-goal-depth. Unbounded depth usually comes from a defect that repeats state no-change impasses.
 
 *Rationale:* Prevents infinite recursive subgoaling.
 
@@ -3135,7 +3135,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §9.1.1 soar max-goal-depth, p.188
 
-**L3-098** (Requirement, library: all programs, formerly SET-018) — Debug with trace and inspection commands: run a full trace (watch 5) viewed collapsed, and use matches, preferences --names/--wmes, print --depth and print-stack to find why rules did or did not fire.
+**L3-098** (Requirement, library: all programs, status: Accepted, formerly SET-018) — Debug with trace and inspection commands: run a full trace (watch 5) viewed collapsed, and use matches, preferences --names/--wmes, print --depth and print-stack to find why rules did or did not fire.
 
 *Rationale:* These commands show what is about to fire, what created a preference, and why a condition failed.
 
@@ -3181,7 +3181,7 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 
 ### Naming and files
 
-**L4-001** (Requirement, library: soar-base, formerly L6-002; W-NAM-002; SYN-027) — Library (default) rules carry the :default flag; task rules do not.
+**L4-001** (Requirement, library: soar-base, status: Accepted, formerly L6-002; W-NAM-002; SYN-027) — Library (default) rules carry the :default flag; task rules do not.
 
 *Rationale:* Distinguishes library from task knowledge (chunking treats :default rules specially, and traces can hide library rules).
 
@@ -3191,7 +3191,7 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 
 ### Rule syntax/naming
 
-**L4-002** (Requirement, library: soar-base, formerly SYN-028) — Task rules do not reuse the names the default rules rely on: the operator name wait, the state attribute ^top-state, and the assignment of a substate's ^name from the superoperator.
+**L4-002** (Requirement, library: soar-base, status: Accepted, formerly SYN-028) — Task rules do not reuse the names the default rules rely on: the operator name wait, the state attribute ^top-state, and the assignment of a substate's ^name from the superoperator.
 
 *Rationale:* Collisions change default behaviour.
 
@@ -3317,7 +3317,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 *Source:* Water Jug originals; default selection copy rules
 
-**L5-025** (Requirement, library: selection-world) — In look-ahead, state structure that no operator changes is shared with the original state, not copied: it is declared with ^one-level-attributes, not ^two-level-attributes (L5-006), so the look-ahead state holds the same identifier.
+**L5-025** (Requirement, library: selection-world, status: Accepted) — In look-ahead, state structure that no operator changes is shared with the original state, not copied: it is declared with ^one-level-attributes, not ^two-level-attributes (L5-006), so the look-ahead state holds the same identifier.
 
 *Rationale:* Structure that is the same in every look-ahead state need not be copied; sharing saves the copy work in every evaluation (World-Conventions L7-028: Instant Insanity 384 to 134 s without learning, decisions unchanged).
 
@@ -3335,7 +3335,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Goal/desired representation
 
-**L5-008** (Requirement, library: selection-world, formerly GOL-002) — A state signals achievement of its goal with an elaboration (&lt;s&gt; ^success &lt;ds&gt;), or ^required-success or ^partial-success, where &lt;ds&gt; is the state's ^desireds. It signals failure with ^failure, ^partial-failure or ^prohibit-failure &lt;ds&gt;, and the loss of a two-player game with ^lose &lt;ds&gt; (L14-075). In look-ahead these replace halting. On the real top state only ^success (or ^required-success) and ^failure end the task (L19-001). L14-027 lists every evaluation value. The rules that recognize success, failure or a repeated state in look-ahead lie on the path to every evaluation chunk, so they test only positive structure (L3-100). A goal or dead end stated as 'every X is Y' or 'no X has Y' (all tiles in place, a cell with no candidate) is a maintained count, updated by the operator applications that change it and tested as a value (^tiles-in-place 8, ^cand-count 0), not a negated condition or negated conjunction.
+**L5-008** (Requirement, library: selection-world, status: Accepted, formerly GOL-002) — A state signals achievement of its goal with an elaboration (&lt;s&gt; ^success &lt;ds&gt;), or ^required-success or ^partial-success, where &lt;ds&gt; is the state's ^desireds. It signals failure with ^failure, ^partial-failure or ^prohibit-failure &lt;ds&gt;, and the loss of a two-player game with ^lose &lt;ds&gt; (L14-075). In look-ahead these replace halting. On the real top state only ^success (or ^required-success) and ^failure end the task (L19-001). L14-027 lists every evaluation value. The rules that recognize success, failure or a repeated state in look-ahead lie on the path to every evaluation chunk, so they test only positive structure (L3-100). A goal or dead end stated as 'every X is Y' or 'no X has Y' (all tiles in place, a cell with no candidate) is a maintained count, updated by the operator applications that change it and tested as a value (^tiles-in-place 8, ^cand-count 0), not a negated condition or negated conjunction.
 
 *Rationale:* The library turns these state attributes into evaluations and preferences. gen3 experiment, 22-23 Nov 2026: three writers broke this (kenken failure as ^value 0 -^cand; eight-puzzle 'tray solved' as a negated conjunction; Tower of Hanoi repeated state as a negated conjunction); under chunk only each learned an over-general chunk and reached the decision cap (kenken: the failure chunk tested only 'some cell has value 0' and rejected every assign).
 
@@ -3353,7 +3353,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Rule: state elaboration
 
-**L5-013** (Requirement, library: selection-world, formerly ELB-005) — Rules that evaluate a look-ahead state (success, failure, duplicate tests) test ^tried-tied-operator, so that they apply only after the evaluated operator has been applied in the evaluation state. For an operator applied by a sequence of rule firings, ^tried-tied-operator alone does not show that the application is complete; this is not a problem if a separate rule tests that the operator's preconditions are satisfied (^pre-conditions-satisfied, L9-007).
+**L5-013** (Requirement, library: selection-world, status: Accepted, formerly ELB-005) — Rules that evaluate a look-ahead state (success, failure, duplicate tests) test ^tried-tied-operator, so that they apply only after the evaluated operator has been applied in the evaluation state. For an operator applied by a sequence of rule firings, ^tried-tied-operator alone does not show that the application is complete; this is not a problem if a separate rule tests that the operator's preconditions are satisfied (^pre-conditions-satisfied, L9-007).
 
 *Rationale:* Before that, the copy equals its parent and would be judged a duplicate.
 
@@ -3371,7 +3371,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Rule: operator proposal
 
-**L5-014** (Requirement, library: selection-world, formerly PRO-005) — To have look-ahead decide among task operators, their proposals create only the acceptable preference: no indifferent or other preference that settles the choice. The operators then tie, and the tie impasse creates the selection substate.
+**L5-014** (Requirement, library: selection-world, status: Accepted, formerly PRO-005) — To have look-ahead decide among task operators, their proposals create only the acceptable preference: no indifferent or other preference that settles the choice. The operators then tie, and the tie impasse creates the selection substate.
 
 *Rationale:* The selection space is entered only through a tie impasse.
 
@@ -3403,7 +3403,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Rule: operator evaluation/selection
 
-**L5-023** (Requirement, library: selection-world) — In a task whose ties among operators go to look-ahead in the selection space, the program gives no best preference to operators that can tie with each other. It orders them with better/worse or indifferent preferences, or leaves the ordering to the look-ahead.
+**L5-023** (Requirement, library: selection-world, status: Accepted) — In a task whose ties among operators go to look-ahead in the selection space, the program gives no best preference to operators that can tie with each other. It orders them with better/worse or indifferent preferences, or leaves the ordering to the look-ahead.
 
 *Rationale:* The selection space returns a success as a best preference, and a best preference cannot beat another best, so a best from the program hides the success the look-ahead finds.
 
@@ -3421,7 +3421,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Rule: operator application
 
-**L5-017** (Requirement, library: selection-world, formerly APP-011) — An operator whose real effect comes from an external environment also has an internal application rule that applies it in the evaluation state, so that look-ahead can predict its effect (L10-007).
+**L5-017** (Requirement, library: selection-world, status: Accepted, formerly APP-011) — An operator whose real effect comes from an external environment also has an internal application rule that applies it in the evaluation state, so that look-ahead can predict its effect (L10-007).
 
 *Rationale:* In the look-ahead copy, nothing from the world changes the state.
 
@@ -3494,7 +3494,7 @@ chunk add-osk on
 
 *Source:* JL decision, 22 Nov 2026 (gen3 experiment: agents written from English task statements); library v2.46 candidate
 
-**L5-024** (Requirement, library: selection-world) — In the selection space, a result that reflects a limit of the search and not the task, such as a depth cut-off or the exhaustion of the alternatives, is created by rules that test ^quiescence t, so no chunk is learned from it (L0-094). Such a result still has a justification, which decides when it retracts. The dead-end failure and the depth-limit preferences therefore also wait for state grounding (L16-048), so they depend on the world version they were computed for and retract when it changes. achieved-max-depth's preferences do not test ^quiescence t: they are learned, and the chunk keeps the world's version stamp as a constant, so it matches only that version.
+**L5-024** (Requirement, library: selection-world, status: Accepted) — In the selection space, a result that reflects a limit of the search and not the task, such as a depth cut-off or the exhaustion of the alternatives, is created by rules that test ^quiescence t, so no chunk is learned from it (L0-094). Such a result still has a justification, which decides when it retracts. The dead-end failure and the depth-limit preferences therefore also wait for state grounding (L16-048), so they depend on the world version they were computed for and retract when it changes. achieved-max-depth's preferences do not test ^quiescence t: they are learned, and the chunk keeps the world's version stamp as a constant, so it matches only that version.
 
 *Rationale:* Such a result depends on how far the search went, not on the task; a chunk would cache it as a real evaluation.
 
@@ -3705,7 +3705,7 @@ Library conventions for naming, files, flags and constants.
 
 ### Flags
 
-**L6-010** (Requirement, library: all libraries) — ^smem-store, ^explore, ^agent-mode and ^desireds-source describe the run (the environment, the test harness, where desireds come from), not the task: they are set by the environment or harness setup, never chosen from the task description. The Thor scene flags (Thor-specific sheet) are the same kind.
+**L6-010** (Requirement, library: all libraries, status: Accepted) — ^smem-store, ^explore, ^agent-mode and ^desireds-source describe the run (the environment, the test harness, where desireds come from), not the task: they are set by the environment or harness setup, never chosen from the task description. The Thor scene flags (Thor-specific sheet) are the same kind.
 
 *Rationale:* Separates task design decisions from deployment settings.
 
@@ -3829,7 +3829,7 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *Source:* soar-base/simple.soar: soar-base\*elaborate\*top-state\*real, soar-base\*elaborate\*real; selection-world: evaluate-operator ^real false
 
-**L7-005** (Requirement, library: agent-world, formerly W-WLD-005) — A world is the value of ^world on a state. It holds only the task situation: objects (^objects.object and the type sets ^objects.&lt;type&gt;, L7-029), relation objects, and a few other attributes (^time, ^future-event, ^info, ^path-cost). State-control structure is not part of the world.
+**L7-005** (Requirement, library: agent-world, status: Accepted, formerly W-WLD-005) — A world is the value of ^world on a state. It holds only the task situation: objects (^objects.object and the type sets ^objects.&lt;type&gt;, L7-029), relation objects, and a few other attributes (^time, ^future-event, ^info, ^path-cost). State-control structure is not part of the world.
 
 *Rationale:* The world is the problem-space state that look-ahead copies and evaluates.
 
@@ -3853,7 +3853,7 @@ The world representation every agent-world program shares: ^world, objects and r
 
 *Source:* agent-world/initialize-agent-world.soar; elaborations/world-context.soar; Thor-Soar Agent Documentation (thor.txt) 'World'
 
-**L7-007** (Requirement, library: agent-world, object-world, formerly W-WLD-007) — A rule that grounds a desired in the world, or acts on the world, tests ^anchored-world true: a state can have several ^world values (the anchored world and world-context worlds).
+**L7-007** (Requirement, library: agent-world, object-world, status: Accepted, formerly W-WLD-007) — A rule that grounds a desired in the world, or acts on the world, tests ^anchored-world true: a state can have several ^world values (the anchored world and world-context worlds).
 
 *Rationale:* Multiple ^world augmentations coexist on a state.
 
@@ -4033,7 +4033,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 ### Objects
 
-**L7-012** (Requirement, library: agent-world, formerly W-OBJ-001) — Every object in an anchored world has ^anchored true and ^object-handle. The library's achievement tests for an operator's object desireds (the rules that add ^achieved &lt;d&gt; when a world object has the desired's handle and value, L8-008, L8-022) match only such objects.
+**L7-012** (Requirement, library: agent-world, status: Accepted, formerly W-OBJ-001) — Every object in an anchored world has ^anchored true and ^object-handle. The library's achievement tests for an operator's object desireds (the rules that add ^achieved &lt;d&gt; when a world object has the desired's handle and value, L8-008, L8-022) match only such objects.
 
 *Rationale:* Operator-desired achievement rules match only world objects with ^anchored true.
 
@@ -4140,7 +4140,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-018** (Requirement, library: agent-world) — Nothing changes the structure under ^fixed once the object is created: no rule (task or library, in the real world or in look-ahead) adds, removes or replaces a WME under ^fixed, and an object's ^fixed link is never replaced while the object exists. An attribute that must change is not fixed (L7-017).
+**L7-018** (Requirement, library: agent-world, status: Accepted) — Nothing changes the structure under ^fixed once the object is created: no rule (task or library, in the real world or in look-ahead) adds, removes or replaces a WME under ^fixed, and an object's ^fixed link is never replaced while the object exists. An attribute that must change is not fixed (L7-017).
 
 *Rationale:* Every look-ahead copy shares the real object's ^fixed structure (L7-017), so a change made under ^fixed in look-ahead would change the real world.
 
@@ -4160,7 +4160,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-019** (Requirement, library: agent-world) — Rules reach a fixed attribute through ^fixed: (&lt;o&gt; ^fixed.&lt;attr&gt; &lt;value&gt;), also through paths (^argument1.fixed.&lt;attr&gt;). A desired, an attend, a world-context or a find-object description names an attribute flat (^class mug); a desired object never has ^fixed. The library does not match desireds under ^fixed, so an attribute that any desired tests stays flat (L7-022).
+**L7-019** (Requirement, library: agent-world, status: Accepted) — Rules reach a fixed attribute through ^fixed: (&lt;o&gt; ^fixed.&lt;attr&gt; &lt;value&gt;), also through paths (^argument1.fixed.&lt;attr&gt;). A desired, an attend, a world-context or a find-object description names an attribute flat (^class mug); a desired object never has ^fixed. The library does not match desireds under ^fixed, so an attribute that any desired tests stays flat (L7-022).
 
 *Rationale:* A desired describes what must hold, not where the world keeps it.
 
@@ -4176,7 +4176,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-020** (Requirement, library: agent-world) — An object derived from another (L7-014) gets its own ^fixed; it does not share the original's, because its fixed attributes differ (a slice is not an apple).
+**L7-020** (Requirement, library: agent-world, status: Accepted) — An object derived from another (L7-014) gets its own ^fixed; it does not share the original's, because its fixed attributes differ (a slice is not an apple).
 
 *Rationale:* A shared ^fixed would give the derived object the original's class and abilities, and changing it would violate L7-018.
 
@@ -4196,7 +4196,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-021** (Requirement, library: agent-world) — An object attribute can be fixed for a task when no task operator and no environment process changes it. Such attributes are typically innate properties (type or class, material, mass, size), positions that never change (row, column), and affordances (openable, graspable, sliceable, cookable, fillable). State properties that actions or the environment change (open, dirty, cook-state, temperature, sliced, fill level) and relations are never fixed. An innate property that an operator of the task changes (color in a painting task) is not fixed for that task.
+**L7-021** (Requirement, library: agent-world, status: Accepted) — An object attribute can be fixed for a task when no task operator and no environment process changes it. Such attributes are typically innate properties (type or class, material, mass, size), positions that never change (row, column), and affordances (openable, graspable, sliceable, cookable, fillable). State properties that actions or the environment change (open, dirty, cook-state, temperature, sliced, fill level) and relations are never fixed. An innate property that an operator of the task changes (color in a painting task) is not fixed for that task.
 
 *Rationale:* Static is relative to the task's operators and environment; the categories give the default, the task's operators decide.
 
@@ -4222,7 +4222,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 and 26 Nov 2026; worldgen spec_backend.fixed_info, static_pass._fixed_props and _varattr_types; agentgen WorldSpec/Compile.lean Task.fixedProps, Family/Task.lean staticInfo and varAttrTypes
 
-**L7-023** (Requirement, library: agent-world) — A task description written from English classifies each object attribute as innate, affordance or state. The English-to-Lean step assigns the class; the generator treats innate properties and affordances as fixed candidates, and the computation of L7-022 decides the final set.
+**L7-023** (Requirement, library: agent-world, status: Accepted) — A task description written from English classifies each object attribute as innate, affordance or state. The English-to-Lean step assigns the class; the generator treats innate properties and affordances as fixed candidates, and the computation of L7-022 decides the final set.
 
 *Rationale:* English descriptions name properties without saying how they change; the class records the intent so that a disagreement with the computed set (an affordance that an operator changes) can be reported.
 
@@ -4232,7 +4232,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* JEL, 19 Nov 2026
 
-**L7-024** (Requirement, library: agent-world) — An operator that removes or changes an object's innate property or affordance (breaking an object, slicing it) replaces the object with a derived object (L7-014) that has its own ^fixed (L7-020); it does not change the original. This holds for the environment and for a generator's fixed-set analysis (L7-022). A task's internal (look-ahead) model may instead change the object in place and keep its handle, as Thor-Soar does (L20-050); attributes changed that way are then not under ^fixed.
+**L7-024** (Requirement, library: agent-world, status: Accepted) — An operator that removes or changes an object's innate property or affordance (breaking an object, slicing it) replaces the object with a derived object (L7-014) that has its own ^fixed (L7-020); it does not change the original. This holds for the environment and for a generator's fixed-set analysis (L7-022). A task's internal (look-ahead) model may instead change the object in place and keep its handle, as Thor-Soar does (L20-050); attributes changed that way are then not under ^fixed.
 
 *Rationale:* Keeps affordances fixed even when an action takes them away (a broken object can no longer be cooked or grasped), so L7-018 holds.
 
@@ -4752,7 +4752,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds"
 
-**L8-002** (Requirement, library: agent-world, formerly W-DES-002) — The task creates the top state's ^desireds (from interaction with the outside world, or in Thor by elaborations chosen by ^flags.desired-selection).
+**L8-002** (Requirement, library: agent-world, status: Accepted, formerly W-DES-002) — The task creates the top state's ^desireds (from interaction with the outside world, or in Thor by elaborations chosen by ^flags.desired-selection).
 
 *Rationale:* The library never creates task goals.
 
@@ -4860,7 +4860,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* agent-world/elaborations/achieved-desireds.soar, achieved-desired-operators.soar
 
-**L8-008** (Requirement, library: agent-world, formerly W-DES-008) — A desired object with only ^object-handle and ^anchored true means that the object must be grounded; it is achieved when an anchored world object has that handle.
+**L8-008** (Requirement, library: agent-world, status: Accepted, formerly W-DES-008) — A desired object with only ^object-handle and ^anchored true means that the object must be grounded; it is achieved when an anchored world object has that handle.
 
 *Rationale:* Expresses grounding preconditions.
 
@@ -4884,7 +4884,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^in/on
 
-**L8-010** (Requirement, library: agent-world, object-world, formerly W-DES-010) — When the specific object is not known, a desired uses a placeholder object-handle, and ^desireds.world-context (shaped like a world: ^objects.object with the same placeholder handle and the constraining properties) constrains how the placeholder is grounded.
+**L8-010** (Requirement, library: agent-world, object-world, status: Accepted, formerly W-DES-010) — When the specific object is not known, a desired uses a placeholder object-handle, and ^desireds.world-context (shaped like a world: ^objects.object with the same placeholder handle and the constraining properties) constrains how the placeholder is grounded.
 
 *Rationale:* Delay grounding until needed.
 
@@ -4914,7 +4914,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* object-world/elaborations/world-context.soar (all 4 rules)
 
-**L8-012** (Requirement, library: agent-world, selection-world, formerly W-DES-012) — Two desireds are alternatives (a disjunction) when each has ^disjunction pointing to the other; both are members of the same ^desireds and both count in ^desired-count. When one is achieved the library marks the other achieved and rejects its ^unachieved, so every desired stays in exactly one of the two (L8-019). The link must be given in both directions: the library propagates only from the achieved side. Three or more alternatives need every pair linked. Only single desireds can be alternatives: a conjunction as one alternative ((A and B) or C) cannot be expressed.
+**L8-012** (Requirement, library: agent-world, selection-world, status: Accepted, formerly W-DES-012) — Two desireds are alternatives (a disjunction) when each has ^disjunction pointing to the other; both are members of the same ^desireds and both count in ^desired-count. When one is achieved the library marks the other achieved and rejects its ^unachieved, so every desired stays in exactly one of the two (L8-019). The link must be given in both directions: the library propagates only from the achieved side. Three or more alternatives need every pair linked. Only single desireds can be alternatives: a conjunction as one alternative ((A and B) or C) cannot be expressed.
 
 *Rationale:* Either alternative satisfies the conjunction.
 
@@ -5377,7 +5377,7 @@ Task, composite and non-task operators.
 
 *Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*acheived-all-next-desireds, \*pre-conditions-satisfied
 
-**L9-003** (Requirement, library: agent-world, formerly W-TOP-003) — ^avoid-desired, ^preferred-desired and the related desired preferences affect an operator only if the operator records the desired it serves as ^super-desired, with the same identifier. Operators proposed without testing a desired (forward-search proposals under ^flags.mea-operator-selection false, exploration operators, and suboperators that implement a superoperator) have no ^super-desired, so desired preferences do not apply to them.
+**L9-003** (Requirement, library: agent-world, status: Accepted, formerly W-TOP-003) — ^avoid-desired, ^preferred-desired and the related desired preferences affect an operator only if the operator records the desired it serves as ^super-desired, with the same identifier. Operators proposed without testing a desired (forward-search proposals under ^flags.mea-operator-selection false, exploration operators, and suboperators that implement a superoperator) have no ^super-desired, so desired preferences do not apply to them.
 
 *Rationale:* Library search control joins on ^super-desired identity.
 
@@ -5572,7 +5572,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) clean-object proposal
 
-**L9-026** (Requirement, library: agent-world) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of the same multi-valued attribute in the same role (e.g. ^cand &lt;x1&gt; ^cand { &lt;x2&gt; &lt;&gt; &lt;x1&gt; }), it orders them on a value that differs between them (e.g. ^value &gt; &lt;v1&gt;, or a numeric ^index); &lt;&gt; alone is not enough. Negated conjunctions that count elements ("at least n") use the same ordering. If the elements have no distinguishing value, the task supplies one.
+**L9-026** (Requirement, library: agent-world, status: Accepted) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of the same multi-valued attribute in the same role (e.g. ^cand &lt;x1&gt; ^cand { &lt;x2&gt; &lt;&gt; &lt;x1&gt; }), it orders them on a value that differs between them (e.g. ^value &gt; &lt;v1&gt;, or a numeric ^index); &lt;&gt; alone is not enough. Negated conjunctions that count elements ("at least n") use the same ordering. If the elements have no distinguishing value, the task supplies one.
 
 *Rationale:* Each instantiation creates a new operator identifier. k symmetric bindings give k! duplicate operators, every pairwise preference rule multiplies that cost, and in look-ahead this repeats in every evaluated state.
 
@@ -5588,7 +5588,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 *Source:* KenKen world version, 20 Nov 2026 (Soar – To-do row 5)
 
-**L9-027** (Requirement, library: agent-world) — Two proposal rules must not propose the same action with the same arguments in the same state. Either combine them into one proposal, or give equal-argument duplicates an indifferent preference.
+**L9-027** (Requirement, library: agent-world, status: Accepted) — Two proposal rules must not propose the same action with the same arguments in the same state. Either combine them into one proposal, or give equal-argument duplicates an indifferent preference.
 
 *Rationale:* Duplicates across rules inflate the operator set in the same way as duplicates within one rule.
 
@@ -5841,7 +5841,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Source:* agent-world/elaborations/external-operator-application.soar:agent-world\*apply\*operator\*external\*argument0 etc.; initialize-agent-world.soar:agent-world\*apply\*init-agent-world
 
-**L10-007** (Requirement, library: agent-world, formerly W-APP-007) — The internal application rule of a task-action operator tests ^internal-actions true on the state, the operator's ^name and arguments, and ^pre-conditions-satisfied true. It changes the world model directly (objects and relation objects, replacing old values) to the action's effect.
+**L10-007** (Requirement, library: agent-world, status: Accepted, formerly W-APP-007) — The internal application rule of a task-action operator tests ^internal-actions true on the state, the operator's ^name and arguments, and ^pre-conditions-satisfied true. It changes the world model directly (objects and relation objects, replacing old values) to the action's effect.
 
 *Rationale:* Look-ahead must predict the action's effect; MEA operators apply only once preconditions are satisfied.
 
@@ -5881,7 +5881,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Source:* JEL, 12 Nov 2026
 
-**L10-017** (Requirement, library: agent-world) — Two attributes answer two questions; a rule tests the one that matches its question. ^internal-actions answers "how is an operator applied?": internal application rules test ^internal-actions true, external application rules ^internal-actions false. ^real answers "is this situation hypothetical?": rules that must act only in look-ahead test the state's ^real false (or (&lt;w&gt; ^real false) when they already match the world), and rules that must act only on the real situation test ^real true. The values: real state of a task with an environment: internal-actions false, real true; real state of an internal problem (^top-state.environment none): internal-actions true, real true; look-ahead (evaluate-operator state and below): internal-actions true, real false.
+**L10-017** (Requirement, library: agent-world, status: Accepted) — Two attributes answer two questions; a rule tests the one that matches its question. ^internal-actions answers "how is an operator applied?": internal application rules test ^internal-actions true, external application rules ^internal-actions false. ^real answers "is this situation hypothetical?": rules that must act only in look-ahead test the state's ^real false (or (&lt;w&gt; ^real false) when they already match the world), and rules that must act only on the real situation test ^real true. The values: real state of a task with an environment: internal-actions false, real true; real state of an internal problem (^top-state.environment none): internal-actions true, real true; look-ahead (evaluate-operator state and below): internal-actions true, real false.
 
 *Rationale:* An internal problem applies every operator internally yet its top state is real, so the two questions have different answers there; one internal application rule then serves both the internal problem and look-ahead, while look-ahead bookkeeping never fires in a real state.
 
@@ -5988,7 +5988,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Source:* JL, 1 Dec 2026 (review of agent-world); Proposals/Proposal-Output-Errors-and-Task-Failure.docx
 
-**L10-020** (Requirement, library: agent-world) — An operator whose own rules read the error status of its output command and remove the command (an action issued to find out whether it is possible) has ^handles-output-error true. The library's output-error rules (L10-019) do not apply to it.
+**L10-020** (Requirement, library: agent-world, status: Accepted) — An operator whose own rules read the error status of its output command and remove the command (an action issued to find out whether it is possible) has ^handles-output-error true. The library's output-error rules (L10-019) do not apply to it.
 
 *Rationale:* Exploration issues actions that are expected to fail; their errors are information, not failures.
 
@@ -6012,7 +6012,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Source:* JL, 1 Dec 2026 (review of agent-world); Proposals/Proposal-Output-Errors-and-Task-Failure.docx
 
-**L10-021** (Requirement, library: agent-world) — The description of an agent and its environment includes the environment interface: every input-link attribute the agent may test, with its values and when it is present (on every object, only on some, only in some configurations), and every output command with its arguments and the statuses it reports (L10-018). It comes with an input-link captured from the configuration the agent will run in. Input rules test no attribute the interface does not list; a property the agent needs that the input does not report is derived from reported attributes (Thor: L20-055).
+**L10-021** (Requirement, library: agent-world, status: Accepted) — The description of an agent and its environment includes the environment interface: every input-link attribute the agent may test, with its values and when it is present (on every object, only on some, only in some configurations), and every output command with its arguments and the statuses it reports (L10-018). It comes with an input-link captured from the configuration the agent will run in. Input rules test no attribute the interface does not list; a property the agent needs that the input does not report is derived from reported attributes (Thor: L20-055).
 
 *Rationale:* Agents are written against the interface as it is, not against a description that may have drifted. A captured input-link cannot be out of date.
 
@@ -6036,7 +6036,7 @@ sp {my-env*elaborate*environment-output-map
 
 ### Application/output
 
-**L10-022** (Requirement, library: thor-soar) — After an external action that creates or transforms objects (break, slice, open, cook), the agent perceives the result before it reasons about the new objects: an operator that acts on an object made by the action waits until that object is perceived, or until the agent has looked where it should be (L13-031). The object that was replaced is removed from the scene, not only from the world.
+**L10-022** (Requirement, library: thor-soar, status: Accepted) — After an external action that creates or transforms objects (break, slice, open, cook), the agent perceives the result before it reasons about the new objects: an operator that acts on an object made by the action waits until that object is perceived, or until the agent has looked where it should be (L13-031). The object that was replaced is removed from the scene, not only from the world.
 
 *Rationale:* The environment reports a new object only once perception sees it; an operator selected before that has nothing to bind to.
 
@@ -6092,7 +6092,7 @@ Chunking conventions for agent-world programs.
 
 *Source:* FINDING-chunking-overgeneral.md; World-Conventions-Spec-v5 section 3
 
-**L11-005** (Requirement, library: agent-world, formerly W-CHK-006) — Task rules test object handles with $: ^object-handle $ &lt;h&gt; (and ^argument1.object-handle $ &lt;h&gt;), so that a chunk keeps the handle as a constant. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
+**L11-005** (Requirement, library: agent-world, status: Accepted, formerly W-CHK-006) — Task rules test object handles with $: ^object-handle $ &lt;h&gt; (and ^argument1.object-handle $ &lt;h&gt;), so that a chunk keeps the handle as a constant. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
 
 *Rationale:* Chunking turns handles into variables and adds no inequality between them, so a chunk learned for one object can fire for another. Cost: chunks transfer only to the same named objects.
 
@@ -6242,7 +6242,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Source:* agent-world/initialize-agent-world.soar (creates empty ^scene.objects); Thor-Soar Agent Documentation (thor.txt) 'Scene'
 
-**L12-002** (Requirement, library: object-world, capacity: attention (attend/remove), formerly W-WLD-013) — The top state's ^attends has one ^attend &lt;object-handle&gt; for each scene object that is to be in the world. The task creates them.
+**L12-002** (Requirement, library: object-world, capacity: attention (attend/remove), status: Accepted, formerly W-WLD-013) — The top state's ^attends has one ^attend &lt;object-handle&gt; for each scene object that is to be in the world. The task creates them.
 
 *Rationale:* Keeps the world small; only attended objects are reasoned about.
 
@@ -6308,7 +6308,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
-**L12-010** (Requirement, library: object-world, capacity: attention (attend/remove)) — A scene object is not removed or changed because perception stopped reporting it. It keeps its last known position and its relations (in, on), and is marked for whether it is currently perceived (^in-view) and where the belief came from (^derived-from-input for perceived, ^memory-retrieved true for memory). Only a percept that contradicts it (seen elsewhere, or not seen where it should be after a look) changes it.
+**L12-010** (Requirement, library: object-world, capacity: attention (attend/remove), status: Accepted) — A scene object is not removed or changed because perception stopped reporting it. It keeps its last known position and its relations (in, on), and is marked for whether it is currently perceived (^in-view) and where the belief came from (^derived-from-input for perceived, ^memory-retrieved true for memory). Only a percept that contradicts it (seen elsewhere, or not seen where it should be after a look) changes it.
 
 *Rationale:* A detector misses objects from one frame to the next; a scene that follows every miss makes the agent forget and replan constantly.
 
@@ -6376,7 +6376,7 @@ Holds when grounding (object-world) is in use.
 
 ### Naming and files
 
-**L13-001** (Requirement, library: agent-world, object-world, capacity: grounding, formerly W-NAM-007) — A task's problem space carries no ^agent-world marker, including when the task uses grounding (find-object) or future-event locking: ^problem-space.agent-world true is deprecated (P-006) and no library rule tests it.
+**L13-001** (Requirement, library: agent-world, object-world, capacity: grounding, status: Accepted, formerly W-NAM-007) — A task's problem space carries no ^agent-world marker, including when the task uses grounding (find-object) or future-event locking: ^problem-space.agent-world true is deprecated (P-006) and no library rule tests it.
 
 *Rationale:* Before P-006 some library rules fired only for agent-world problem spaces; the marker is now unused.
 
@@ -6428,7 +6428,7 @@ Holds when grounding (object-world) is in use.
 
 ### Grounding
 
-**L13-005** (Requirement, library: object-world, capacity: grounding, formerly W-GRD-001) — A desired object refers to a world object only by ^object-handle. When the handle is a placeholder for an object described in ^world-context (^anchored false), the object must be grounded (its handle replaced by a real world handle) by find-object or find-object-direct before a task operator can act on it.
+**L13-005** (Requirement, library: object-world, capacity: grounding, status: Accepted, formerly W-GRD-001) — A desired object refers to a world object only by ^object-handle. When the handle is a placeholder for an object described in ^world-context (^anchored false), the object must be grounded (its handle replaced by a real world handle) by find-object or find-object-direct before a task operator can act on it.
 
 *Rationale:* Delays grounding until needed; desired and world are connected only by shared handles.
 
@@ -6624,7 +6624,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* JL, 4 Dec 2026 (object-world review; project doc claude/object-world-conventions-review-2026-12-04.md)
 
-**L13-030** (Requirement, library: object-world, capacity: grounding) — No operator waits on perception without a fallback. When an object to be grounded is not perceived, find-object's substate has search operators to propose (look at where it should be, scan, go to unsearched surfaces, open unsearched receptacles), and when they are exhausted, failed-grounding or failure ends the attempt. A state in which only wait can be selected while an object is missing is an error in the task.
+**L13-030** (Requirement, library: object-world, capacity: grounding, status: Accepted) — No operator waits on perception without a fallback. When an object to be grounded is not perceived, find-object's substate has search operators to propose (look at where it should be, scan, go to unsearched surfaces, open unsearched receptacles), and when they are exhausted, failed-grounding or failure ends the attempt. A state in which only wait can be selected while an object is missing is an error in the task.
 
 *Rationale:* Perception can miss an object at any distance; without a search the agent idles forever.
 
@@ -6642,7 +6642,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
-**L13-031** (Requirement, library: object-world, capacity: grounding) — Once the agent has looked, memory counts as perception. An object that memory places in an open, reachable container or on a reachable surface, where the agent has looked (^looked-at true on the object), is treated as present and reachable although perception does not report it. The action that uses it confirms or refutes it: if the action fails, the object is marked (for example ^pick-up-failed) and searched for again.
+**L13-031** (Requirement, library: object-world, capacity: grounding, status: Accepted) — Once the agent has looked, memory counts as perception. An object that memory places in an open, reachable container or on a reachable surface, where the agent has looked (^looked-at true on the object), is treated as present and reachable although perception does not report it. The action that uses it confirms or refutes it: if the action fails, the object is marked (for example ^pick-up-failed) and searched for again.
 
 *Rationale:* Some objects are real but invisible to the detector (a knife at the back of a drawer under the counter lip, a knife standing upright, a cracked egg, small slices).
 
@@ -6658,7 +6658,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
-**L13-032** (Requirement, library: object-world, capacity: grounding) — Search marks (^searched, ^surface-searched, ^looked-inside, ^opened-by-search) are kept on the real top state's scene object, reached through ^external-top-state.scene (L6-014), not on a substate, a ^world copy of the object or an operator. One operator (clear-searched) clears them when a search must start again. A task that adds such a mark also adds it to the scene's list of internal attributes (L20-060).
+**L13-032** (Requirement, library: object-world, capacity: grounding, status: Accepted) — Search marks (^searched, ^surface-searched, ^looked-inside, ^opened-by-search) are kept on the real top state's scene object, reached through ^external-top-state.scene (L6-014), not on a substate, a ^world copy of the object or an operator. One operator (clear-searched) clears them when a search must start again. A task that adds such a mark also adds it to the scene's list of internal attributes (L20-060).
 
 *Rationale:* Substates are rebuilt during search and operator augmentations are i-supported, so marks kept there are lost.
 
@@ -6886,7 +6886,7 @@ Holds when the selection-world selection space is in use.
 
 ### World/state
 
-**L14-005** (Requirement, library: agent-world, capacity: selection-world, formerly W-WLD-016) — The top state must have ^name: goal-completed's end messages (L8-031) and the task's own rules test it.
+**L14-005** (Requirement, library: agent-world, capacity: selection-world, status: Accepted, formerly W-WLD-016) — The top state must have ^name: goal-completed's end messages (L8-031) and the task's own rules test it.
 
 *Rationale:* The rules bind and print the name.
 
@@ -7246,7 +7246,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*best-value-evaluation-becomes-best-preference (was prefer-lower-evaluation\*0)
 
-**L14-034** (Requirement, library: selection-world, capacity: selection-world, formerly W-LAH-008) — When the desireds have ^better, a success is returned only with a numeric value: the state must have both ^success &lt;ds2&gt; and ^numeric-value &lt;n&gt;. Success then creates no best preference; operators are ranked by numeric value.
+**L14-034** (Requirement, library: selection-world, capacity: selection-world, status: Accepted, formerly W-LAH-008) — When the desireds have ^better, a success is returned only with a numeric value: the state must have both ^success &lt;ds2&gt; and ^numeric-value &lt;n&gt;. Success then creates no best preference; operators are ranked by numeric value.
 
 *Rationale:* With a quality measure, all successes are compared by cost.
 
@@ -7938,7 +7938,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 ### Substates (general)
 
-**L15-006** (Requirement, library: all programs, formerly W-SUB-002) — A rule that must reach the real top state from a look-ahead state uses ^external-top-state, not ^top-state.
+**L15-006** (Requirement, library: all programs, status: Accepted, formerly W-SUB-002) — A rule that must reach the real top state from a look-ahead state uses ^external-top-state, not ^top-state.
 
 *Rationale:* ^top-state is a copy during look-ahead.
 
@@ -8060,7 +8060,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 *Source:* selection-world/Impasse__Operator_Tie/elaborations.soar:selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject, \*constraint-failure-print-out; selection-world selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*constraint-failure
 
-**L15-019** (Requirement, library: selection-world, capacity: look-ahead (agent-world), formerly W-LAH-028) — A task rule vetoes an operator in look-ahead by adding ^constraint-failure &lt;the state's desireds&gt; and ^failure-string &lt;text&gt; to the look-ahead state.
+**L15-019** (Requirement, library: selection-world, capacity: look-ahead (agent-world), status: Accepted, formerly W-LAH-028) — A task rule vetoes an operator in look-ahead by adding ^constraint-failure &lt;the state's desireds&gt; and ^failure-string &lt;text&gt; to the look-ahead state.
 
 *Rationale:* The library turns it into a reject preference and a spoken explanation.
 
@@ -8178,7 +8178,7 @@ sp {eight-puzzle*elaborate*move-tile*evaluate-first
 
 ### Substates/search control
 
-**L15-030** (Requirement, library: all programs) — An operator that recovers from or reacts to an event in the real world (look-for, retry, assume-unseen) is proposed only in the real top state (^superstate nil, L6-015) and is preferred over task operators while it applies.
+**L15-030** (Requirement, library: all programs, status: Accepted) — An operator that recovers from or reacts to an event in the real world (look-for, retry, assume-unseen) is proposed only in the real top state (^superstate nil, L6-015) and is preferred over task operators while it applies.
 
 *Rationale:* Proposed in every state, it is re-proposed inside the substates of the operators it should interrupt.
 
@@ -8302,7 +8302,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Source:* selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar:selection-world\*elaborate\*evaluate-operator\*copy-desired\*
 
-**L16-007** (Requirement, library: agent-world, selection-world, capacity: iterative deepening, formerly W-DBK-014) — The desireds of the state above the top selection must have ^unachieved-desireds-count (agent-world computes it): the depth initialization tests it, also when ^flags.init-evaluation-depth is one.
+**L16-007** (Requirement, library: agent-world, selection-world, capacity: iterative deepening, status: Accepted, formerly W-DBK-014) — The desireds of the state above the top selection must have ^unachieved-desireds-count (agent-world computes it): the depth initialization tests it, also when ^flags.init-evaluation-depth is one.
 
 *Rationale:* Initial depth heuristic = number of unachieved goals.
 
@@ -8314,7 +8314,7 @@ Holds when the iterative-deepening strategy is in use.
 
 ### Task operators
 
-**L16-008** (Requirement, library: agent-world, selection-world, capacity: iterative deepening, formerly W-TOP-019) — A task operator must have ^pre-conditions-satisfied true when it is applicable (agent-world adds it when the operator's ^desireds are all achieved): the depth decrement and the tie-impasse bookkeeping test it.
+**L16-008** (Requirement, library: agent-world, selection-world, capacity: iterative deepening, status: Accepted, formerly W-TOP-019) — A task operator must have ^pre-conditions-satisfied true when it is applicable (agent-world adds it when the operator's ^desireds are all achieved): the depth decrement and the tie-impasse bookkeeping test it.
 
 *Rationale:* Distinguishes applying an operator from subgoaling on its preconditions (MEA).
 
@@ -8804,7 +8804,7 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 ### Task operators
 
-**L17-005** (Requirement, library: thor-soar, capacity: MEA operator subgoaling) — A means-ends subgoal that restores a general condition (for example mobility: close open containers before moving) does not undo a condition that the super-operator's target depends on: it does not close the container that holds the object the super-operator is going to.
+**L17-005** (Requirement, library: thor-soar, capacity: MEA operator subgoaling, status: Accepted) — A means-ends subgoal that restores a general condition (for example mobility: close open containers before moving) does not undo a condition that the super-operator's target depends on: it does not close the container that holds the object the super-operator is going to.
 
 *Rationale:* The super-operator re-achieves the condition at once, and the two alternate forever.
 
@@ -8848,7 +8848,7 @@ Holds when means-ends (MEA) operator subgoaling is in use.
 
 *Source:* agent-world/generic-operator/fail-subgoal.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/task-operator/fail-subgoal.soar; JL, 2 Dec 2026 (review of the pass-back rules)
 
-**L17-004** (Requirement, library: agent-world, capacity: MEA operator subgoaling, formerly W-MEA-005) — A task rule that detects a dead end in means-ends subgoaling marks the substate with ^failure &lt;its desireds&gt; (L3-025); agent-world then rejects the operator that the substate serves (L17-003).
+**L17-004** (Requirement, library: agent-world, capacity: MEA operator subgoaling, status: Accepted, formerly W-MEA-005) — A task rule that detects a dead end in means-ends subgoaling marks the substate with ^failure &lt;its desireds&gt; (L3-025); agent-world then rejects the operator that the substate serves (L17-003).
 
 *Rationale:* The task knows the dead end; the library decides what it rejects.
 
@@ -8914,7 +8914,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/time.soar:agent-world\*elaborate\*state\*time; Thor-Soar Agent Documentation (thor.txt) 'World'
 
-**L18-004** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-002) — The environment supplies ^io.input-link.time.ms when its timers are on: simulated milliseconds since the run started (not wall-clock time), advanced by fixed amounts the environment's configuration sets, one per input phase and one per executed action (the Thor connector: ms_per_decision_cycle and ms_per_action). It is required only by tasks that use time (timed look-ahead, future events, appliance timers); with timers off the input-link has no ^time.
+**L18-004** (Requirement, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-002) — The environment supplies ^io.input-link.time.ms when its timers are on: simulated milliseconds since the run started (not wall-clock time), advanced by fixed amounts the environment's configuration sets, one per input phase and one per executed action (the Thor connector: ms_per_decision_cycle and ms_per_action). It is required only by tasks that use time (timed look-ahead, future events, appliance timers); with timers off the input-link has no ^time.
 
 *Rationale:* Source of world time.
 
@@ -8934,7 +8934,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/time.soar
 
-**L18-005** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-003) — A future event is (&lt;world&gt; ^future-event &lt;e&gt;) with (&lt;e&gt; ^type &lt;t&gt; ^completion-time &lt;ms&gt; [^property-change &lt;pc&gt;] [^primary-property-change &lt;pc&gt;] [^new-desired &lt;d&gt;] [^argument1 &lt;obj&gt;] [^argument2 &lt;obj&gt;] [^argument3 &lt;obj&gt;] [^argument-count &lt;n&gt;] [^property-change-count &lt;n&gt;]) and (&lt;pc&gt; ^object &lt;obj&gt; ^property-handle &lt;attr&gt; ^original-property-value &lt;v&gt; or no-value ^new-property-value &lt;v2&gt;). Every such event is copied into look-ahead (L14-007).
+**L18-005** (Requirement, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-003) — A future event is (&lt;world&gt; ^future-event &lt;e&gt;) with (&lt;e&gt; ^type &lt;t&gt; ^completion-time &lt;ms&gt; [^property-change &lt;pc&gt;] [^primary-property-change &lt;pc&gt;] [^new-desired &lt;d&gt;] [^argument1 &lt;obj&gt;] [^argument2 &lt;obj&gt;] [^argument3 &lt;obj&gt;] [^argument-count &lt;n&gt;] [^property-change-count &lt;n&gt;]) and (&lt;pc&gt; ^object &lt;obj&gt; ^property-handle &lt;attr&gt; ^original-property-value &lt;v&gt; or no-value ^new-property-value &lt;v2&gt;). Every such event is copied into look-ahead (L14-007).
 
 *Rationale:* agent-world completes events generically from this structure.
 
@@ -8956,7 +8956,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/future-event.soar; agent-world/finish-future-event.soar; Thor-Soar Agent Documentation (thor.txt) 'Turn-on', 'cCTO' (future-event)
 
-**L18-006** (Requirement, library: agent-world, capacity: time and future events, formerly W-TIM-004) — ^property-change.object is the identifier of the world object (in look-ahead, of the copied object) and ^property-handle is the attribute name. ^original-property-value no-value means the attribute is absent now and the change only adds the new value.
+**L18-006** (Requirement, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-004) — ^property-change.object is the identifier of the world object (in look-ahead, of the copied object) and ^property-handle is the attribute name. ^original-property-value no-value means the attribute is absent now and the change only adds the new value.
 
 *Rationale:* Completion rules match (&lt;object&gt; ^&lt;property-handle&gt; &lt;original-property-value&gt;) by identity.
 
@@ -9006,7 +9006,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/future-event.soar:agent-world\*elaborate\*complete\*future-event\*change-property\*look-ahead, \*look-ahead\*no-value
 
-**L18-012** (Requirement, library: agent-world, capacity: grounding, time and future events, formerly W-TIM-010) — For time-based evaluation, internal application rules (or the time model) advance the world's ^time in look-ahead; an operator may state its duration as ^action-time (in ms).
+**L18-012** (Requirement, library: agent-world, capacity: grounding, time and future events, status: Accepted, formerly W-TIM-010) — For time-based evaluation, internal application rules (or the time model) advance the world's ^time in look-ahead; an operator may state its duration as ^action-time (in ms).
 
 *Rationale:* The numeric evaluation is the world time at success.
 
@@ -9284,7 +9284,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar rules (4 Dec 2026, English-generation pilot finding 2); JL, 4 Dec 2026
 
-**L20-059** (Requirement, library: thor-soar) — With a detector (any vision parser other than perfect simulator perception), ^flags.hide-in-container-objects is true, so that the agent opens containers to find what is inside instead of expecting to see through their doors.
+**L20-059** (Requirement, library: thor-soar, status: Accepted) — With a detector (any vision parser other than perfect simulator perception), ^flags.hide-in-container-objects is true, so that the agent opens containers to find what is inside instead of expecting to see through their doors.
 
 *Rationale:* The detector sees only what is in the camera image; THOR metadata reports contained objects whether or not they are visible.
 
@@ -9320,7 +9320,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* selection-world/.../elaborations.soar:selection-world\*elaborate\*evaluate-operator\*default-state-copy-self, \*self\*io\*pose, \*self\*pose
 
-**L20-060** (Requirement, library: thor-soar) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
+**L20-060** (Requirement, library: thor-soar, status: Accepted) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
 
 *Rationale:* The rule keeps perceived features in step with input; it cannot tell an internal mark from a stale perceived one.
 
@@ -9348,7 +9348,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Objects
 
-**L20-006** (Requirement, library: thor-soar, formerly W-OBJ-005) — Object capability properties (activatable, breakable, cookable, cooks, dirtyable, fillable, graspable, openable, receptacle, sliceable) are tested as true; state properties (activated, broken, dirty, open, reachable, sliced, cook-state raw/cooked/burnt, fill-amount empty/full, liquid-contents water/coffee/wine) hold the current value.
+**L20-006** (Requirement, library: thor-soar, status: Accepted, formerly W-OBJ-005) — Object capability properties (activatable, breakable, cookable, cooks, dirtyable, fillable, graspable, openable, receptacle, sliceable) are tested as true; state properties (activated, broken, dirty, open, reachable, sliced, cook-state raw/cooked/burnt, fill-amount empty/full, liquid-contents water/coffee/wine) hold the current value.
 
 *Rationale:* Thor's object vocabulary derived from input by task elaborations.
 
@@ -9360,7 +9360,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Objects.object"
 
-**L20-007** (Requirement, library: thor-soar, formerly W-OBJ-006) — Objects may also have ^class, ^type (location/container), ^receptacle, ^material, ^mass, ^temperature, ^ms-remaining (ms an activated object stays on), ^derived-from-input (the link from a scene object to its input object, used only by the input-interpretation rules, L20-049) and ^duplicate-of (original in look-ahead).
+**L20-007** (Requirement, library: thor-soar, status: Accepted, formerly W-OBJ-006) — Objects may also have ^class, ^type (location/container), ^receptacle, ^material, ^mass, ^temperature, ^ms-remaining (ms an activated object stays on), ^derived-from-input (the link from a scene object to its input object, used only by the input-interpretation rules, L20-049) and ^duplicate-of (original in look-ahead).
 
 *Rationale:* Descriptive object attributes.
 
@@ -9448,7 +9448,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Task operators
 
-**L20-010** (Requirement, library: thor-soar, formerly W-TOP-020) — An operator may have several MEA proposal rules when it achieves different kinds of desireds (for example toggle on and off, or fill with a named liquid or any liquid).
+**L20-010** (Requirement, library: thor-soar, status: Accepted, formerly W-TOP-020) — An operator may have several MEA proposal rules when it achieves different kinds of desireds (for example toggle on and off, or fill with a named liquid or any liquid).
 
 *Rationale:* Different differences reduced by the same action.
 
@@ -9552,7 +9552,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar/find-object.soar:thor-soar\*compare\*find-object\*worse2 (### BUG); object-world/find-object.soar:object-world\*compare\*find-object\*reject-other
 
-**L20-017** (Requirement, library: thor-soar, capacity: grounding, formerly W-SCT-011) — Thor's search control for find-object-direct (the library has only L13-021): all other operators are worse (select immediately); candidates with the same argument2 are indifferent; reachable, accessible and (in the real world) nearer candidates are better, the distance computed from ^external-top-state.scene.self.pose (L20-049).
+**L20-017** (Requirement, library: thor-soar, capacity: grounding, status: Accepted, formerly W-SCT-011) — Thor's search control for find-object-direct (the library has only L13-021): all other operators are worse (select immediately); candidates with the same argument2 are indifferent; reachable, accessible and (in the real world) nearer candidates are better, the distance computed from ^external-top-state.scene.self.pose (L20-049).
 
 *Library rules:* thor-soar\*compare\*find-object-direct\*anchored-reachable, \*accessible, \*distance; thor-soar\*elaborate\*compute-distances\*find-object-direct
 
@@ -9582,7 +9582,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar/external-operator-application.soar:thor-soar\*apply\*operator\*external\*perform-action\*argument3\*no-handle2 (marked ## BUG)
 
-**L20-022** (Requirement, library: thor-soar, capacity: iterative deepening, formerly W-APP-013) — The task (or the Thor rules) supplies the look-ahead application of task operators. The search only adds depth bookkeeping to an application that tests ^operator.pre-conditions-satisfied true.
+**L20-022** (Requirement, library: thor-soar, capacity: iterative deepening, status: Accepted, formerly W-APP-013) — The task (or the Thor rules) supplies the look-ahead application of task operators. The search only adds depth bookkeeping to an application that tests ^operator.pre-conditions-satisfied true.
 
 *Rationale:* agent-world has only external application rules; the internal ones are 'in thor-soar for now'.
 
@@ -9680,7 +9680,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Grounding
 
-**L20-026** (Requirement, library: thor-soar, capacity: grounding, formerly W-GRD-011) — Thor grounds stove knobs and burners only in pairs: it names them with ^grounding-paired-class (L13-015), so they are excluded from class-only grounding and grounded together through an existing world ^controlled-by relation.
+**L20-026** (Requirement, library: thor-soar, capacity: grounding, status: Accepted, formerly W-GRD-011) — Thor grounds stove knobs and burners only in pairs: it names them with ^grounding-paired-class (L13-015), so they are excluded from class-only grounding and grounded together through an existing world ^controlled-by relation.
 
 *Source:* object-world/find-object-direct.soar:\*controlled-by
 
@@ -9750,7 +9750,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Time and future events
 
-**L20-032** (Requirement, library: thor-soar, capacity: time and future events, formerly W-TIM-011) — A temporally extended action creates a ^future-event on the world only in the implementation of the operator that starts it (in Thor, turn-on). A composite operator learned by instruction needs to know only that the machine must be activated.
+**L20-032** (Requirement, library: thor-soar, capacity: time and future events, status: Accepted, formerly W-TIM-011) — A temporally extended action creates a ^future-event on the world only in the implementation of the operator that starts it (in Thor, turn-on). A composite operator learned by instruction needs to know only that the machine must be activated.
 
 *Rationale:* Keeps timing knowledge out of learned operators.
 
@@ -9796,7 +9796,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Scene
 
-**L20-044** (Requirement, library: object-world, thor-soar) — Thor's scene relations (L12-007): ^in, ^on and ^controlled-by, created from input or retrieved from smem or epmem, and ^room-name. Thor attends the container, surface or controller of every world object so that the library puts these relations on the world (L12-005, L20-004), and never attends background classes (the floor, L20-052), so relations to the floor stay on the scene.
+**L20-044** (Requirement, library: object-world, thor-soar, status: Accepted) — Thor's scene relations (L12-007): ^in, ^on and ^controlled-by, created from input or retrieved from smem or epmem, and ^room-name. Thor attends the container, surface or controller of every world object so that the library puts these relations on the world (L12-005, L20-004), and never attends background classes (the floor, L20-052), so relations to the floor stay on the scene.
 
 *Rationale:* The world is built from the scene (L12-001); Thor perceives containment and support, not only objects.
 
@@ -9852,7 +9852,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
-**L20-056** (Requirement, library: thor-soar) — The Thor connector reports containment as ^contains-object-handle on the container (AI2-THOR's receptacleObjectIds), without saying on or in. The input-interpretation rules write the scene relation (L12-007, L20-044) as ^on when the container's class is in the surface class set in ^constants (L7-031), and as ^in otherwise.
+**L20-056** (Requirement, library: thor-soar, status: Accepted) — The Thor connector reports containment as ^contains-object-handle on the container (AI2-THOR's receptacleObjectIds), without saying on or in. The input-interpretation rules write the scene relation (L12-007, L20-044) as ^on when the container's class is in the surface class set in ^constants (L7-031), and as ^in otherwise.
 
 *Rationale:* Thor-Soar and the generated stage 1 agent both make this split; one row keeps them the same.
 
