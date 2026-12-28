@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 20:21 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:36 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -6290,7 +6290,7 @@ Holds when attention (attend/remove) over the scene is in use.
 
 *Source:* object-world/elaborations/scene.soar:object-world\*elaborate\*substate\*scene
 
-**L12-009** (Requirement, library: object-world, capacity: scene and attention) — When the input names an object by handle that is not itself on the input-link (a container's ^contains-object-handle for an object inside it or out of view), the task's input rules create a scene object with that ^object-handle, marked as not perceived (L12-001), and write the relation to it (L12-007). When the object is perceived, its input attributes go on that same scene object and the mark is removed; no second scene object is made for the handle.
+**L12-009** (Requirement, library: object-world, capacity: scene and attention, status: Accepted) — When the input names an object by handle that is not itself on the input-link (a container's ^contains-object-handle for an object inside it or out of view), the task's input rules create a scene object with that ^object-handle, marked as not perceived (L12-001), and write the relation to it (L12-007). When the object is perceived, its input attributes go on that same scene object and the mark is removed; no second scene object is made for the handle.
 
 *Rationale:* A scene relation needs scene objects for its arguments (L12-005, L12-007). Without a placeholder, the knowledge that the carrot is in the fridge is lost until the fridge is opened.
 
