@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 20:20 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:21 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3771,11 +3771,7 @@ Library conventions for naming, files, flags and constants.
 
 *If violated:* With a negation, a rule can fire before the flag is set, and a typo silently selects the off behavior. Without a default, neither the true rules nor the false rules can fire.
 
-*Library rules:*
-
-```
-(warning rule planned)
-```
+*Library rules:* agent-world\*elaborate\*flags\*boolean-flag\*warn\*other-value, \*both-values, \*no-value (agent-world/_flags.soar)
 
 *Domain rationale:* A misspelled setting should be noticed, not silently ignored.
 
