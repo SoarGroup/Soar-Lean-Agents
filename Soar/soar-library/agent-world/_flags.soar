@@ -1,4 +1,4 @@
-## _flags.soar -- agent-world: 13 elaborations.
+## _flags.soar -- agent-world: 17 elaborations.
 
 ## Elaborate top-state flags -> sets flags.
 sp {agent-world*elaborate*top-state*flags
@@ -149,4 +149,63 @@ sp {agent-world*elaborate*flags*default*stuck-wait-limit
              -^flag-override.stuck-wait-limit <any>)
 -->
    (<f> ^stuck-wait-limit 10)
+}
+
+## ---- Boolean flags are always true or false (L6-020; JL, 28 Dec 2026) ----
+## Rules test ^flags.<flag> true or ^flags.<flag> false, never -^flags.<flag> true, so a boolean flag must have exactly one
+## of the two values. Each layer (and each task) names its boolean flags as ^boolean-flag <name> on the top state; the
+## three rules below report, once the first top-state operator is selected, a flag that has another value, both values or none.
+
+## Elaborate the boolean flags of agent-world.
+sp {agent-world*elaborate*top-state*boolean-flag
+   :default
+   (state <s> ^superstate nil)
+-->
+   (<s> ^boolean-flag rl gps-desired-ordering desired-preferences)
+}
+
+## Report a boolean flag whose value is not true or false.
+sp {agent-world*elaborate*flags*boolean-flag*warn*other-value
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^operator
+              ^boolean-flag <flag>
+              ^flags <f>)
+   (<f> ^<flag> { <> true <> false <value> })
+  -(<s> ^boolean-flag-warned <flag>)
+-->
+   (log 1 (crlf) |WARNING: flag | <flag> | is | <value> |; it must be true or false.|)
+   (<s> ^boolean-flag-warned <flag>)
+}
+
+## Report a boolean flag that is both true and false.
+sp {agent-world*elaborate*flags*boolean-flag*warn*both-values
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^operator
+              ^boolean-flag <flag>
+              ^flags <f>)
+   (<f> ^<flag> true
+        ^<flag> false)
+  -(<s> ^boolean-flag-warned <flag>)
+-->
+   (log 1 (crlf) |WARNING: flag | <flag> | is both true and false.|)
+   (<s> ^boolean-flag-warned <flag>)
+}
+
+## Report a boolean flag that has no value.
+sp {agent-world*elaborate*flags*boolean-flag*warn*no-value
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^operator
+              ^boolean-flag <flag>
+              ^flags <f>)
+  -(<f> ^<flag> <value>)
+  -(<s> ^boolean-flag-warned <flag>)
+-->
+   (log 1 (crlf) |WARNING: flag | <flag> | has no value; it must be true or false.|)
+   (<s> ^boolean-flag-warned <flag>)
 }

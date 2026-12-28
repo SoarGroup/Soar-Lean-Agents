@@ -10,7 +10,7 @@
 # Loaded by: soar-library.soar
 #
 # Contents (375 rules; rules per file)
-#     13  _flags.soar: Flags: creates ^flags, copies ^flag-override values into it, and gives defaults to the flags agent-world reads (below).
+#     17  _flags.soar: Flags: creates ^flags, copies ^flag-override values into it, gives defaults to the flags agent-world reads (below), and warns about a boolean flag (^boolean-flag) that isn't true or false (v2.53).
 #      2  fail-task.soar: A stuck top state fails its desireds; goal-completed ends the task with ^result failure (L19-007).
 #      7  finish-future-event.soar: Completes a pending future event and advances the world clock, in any state with ^internal-actions true (look-ahead, and the real state of a task with ^environment none) (L18-016; back from selection-world, v2.50).
 #     14  goal-completed.soar: Ends every task, on success and on failure (L8-031, L19-001): RL value 0 (the last move gets its reward), end messages, test report (agent-mode testing), clean-up; object-world adds semantic-memory storage.
@@ -59,7 +59,7 @@
 #
 # Datamap
 #   agent-world.vsa.json holds this project's state attributes plus those of the projects it requires.
-#   Top-state attributes owned by this project: ^completed-operator, ^deep-copy-world, ^depth-exceeded,
+#   Top-state attributes owned by this project: ^boolean-flag, ^boolean-flag-warned, ^standing-output, ^completed-operator, ^deep-copy-world, ^depth-exceeded,
 #     ^effect-desireds, ^environment, ^environment-output-map, ^events, ^external-top-state, ^failed-check,
 #     ^failed-operators, ^failed-subgoal, ^failed-subgoal-operator, ^failure, ^interaction-stack, ^monotonic-candidate,
 #     ^operator-progress, ^output-map, ^repeat-count, ^reward-link, ^smem, ^stuck, ^stuck-candidate, ^stuck-count,

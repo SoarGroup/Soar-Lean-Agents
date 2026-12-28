@@ -9,7 +9,7 @@
 # Loaded by: soar-library.soar
 #
 # Contents (105 rules; rules per file)
-#      2  _flags.soar: Defaults of the flags object-world reads: smem-store, explore (v2.50, from agent-world).
+#      3  _flags.soar: Defaults of the flags object-world reads: smem-store, explore (v2.50, from agent-world); names its boolean flags.
 #     26  find-object-direct.soar: Grounds objects by handle or class directly, including the objects of a relation, as soon as the information is available; hooks ^grounding-paired-class (L13-015).
 #     34  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location).
 #      7  goal-completed.soar: Applications of agent-world's goal-completed: semantic-memory storage of the scene (^flags.smem-store true; v2.50, from agent-world).
@@ -25,7 +25,7 @@
 #      2  elaborations/world-from-scene.soar: Builds world objects, and the relations between them, from the scene (L12-003, L12-005).
 #      1  Impasse__Operator_Tie/elaborations.soar: ==== failed grounding (from selection-world, v2.50) ====
 #      7  Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar: In look-ahead, fails an evaluation when grounding fails and marks ^failed-grounding-desired.
-#      6  find-object/assume-successful-grounding.soar: In look-ahead, assumes a find-object succeeds with a placeholder object; hook ^grounding-task-placeholder-class (L13-016).
+#      7  find-object/assume-successful-grounding.soar: In look-ahead, assumes a find-object succeeds with a placeholder object; hook ^grounding-task-placeholder-class (L13-016).
 #
 # What a task supplies (hooks), on the real top state, read through ^external-top-state (L6-014): ^grounding-paired-class <class> (L13-015) and
 #   ^grounding-task-placeholder-class <class> (L13-016); the properties of placeholder objects (^fake true).
