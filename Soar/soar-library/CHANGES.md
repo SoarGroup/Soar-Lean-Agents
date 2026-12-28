@@ -3,6 +3,14 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.60 — The mark of look-ahead's placeholder objects always has a value (candidate, 28 December 2026)
+
+- **Why** (JL, 28 Dec 2026: "require initialization if possible. Go and fix the ones that can affect learning"; L3-052, L6-020). v2.57 did this for looked-at, broken, sliced, memory-retrieved and failed-grounding, and missed `^fake`. Two rules that apply find-object tested that `^fake true` is missing. Soar drops that test from a learned rule when the object was made in look-ahead.
+- **fake** (object-world/find-object.soar): false comes from two new rules, object-world*elaborate*state*scene*fake*false and *state*info*anchored-object*fake*false, on the top state only. Look-ahead copies it with the object's other attributes. object-world*apply*find-object*object-found and *object-found-arg1 test for false. The cracked egg that look-ahead makes has it too (thor-soar/break-object.soar).
+- **For a task's own rules**: a rule that makes an object in look-ahead which find-object can end with gives it `^fake false`; without it the two rules above don't match.
+- **Scene upkeep**: update-scene-smem-object-visible.soar and assume-unseen-slices leave `^fake` alone, as they do looked-at.
+- **Tests**: @@T@@
+
 ## v2.58 — the burner that the pan is on is the one that is lit (candidate, 28 December 2026)
 
 - **Why** (JL, 28 Dec 2026; the same change is in THOR-Soar agents 2.2.1 and 2.2.2). In cook-potato-stove-class the agent put the pan on one burner, turned on another, and reported success.

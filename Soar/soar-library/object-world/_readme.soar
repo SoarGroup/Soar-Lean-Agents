@@ -8,10 +8,10 @@
 # Requires: soar-base, agent-world, selection-world.
 # Loaded by: soar-library.soar
 #
-# Contents (113 rules; rules per file)
+# Contents (115 rules; rules per file)
 #      3  _flags.soar: Defaults of the flags object-world reads: smem-store, explore (v2.50, from agent-world); names its boolean flags.
 #     28  find-object-direct.soar: Grounds objects by handle or class directly, including the objects of a relation, as soon as the information is available; hooks ^grounding-paired-class (L13-015).
-#     40  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location); gives ^failed-grounding on a desired its starting value (v2.57).
+#     42  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location); gives ^failed-grounding on a desired its starting value (v2.57), and ^fake on a real object (v2.60).
 #      7  goal-completed.soar: Applications of agent-world's goal-completed: semantic-memory storage of the scene (^flags.smem-store true; v2.50, from agent-world).
 #      1  initialize-agent-world.soar: Application of agent-world's initialize-agent-world: ^scene, ^attends, ^smem-storage-structure (v2.50, from agent-world).
 #      4  elaborations/info-desireds.soar: Info desireds (L8-014): achieved when grounding has found the object; state and operator marks and the look-ahead copy (v2.50, from agent-world).
@@ -28,7 +28,7 @@
 #      7  find-object/assume-successful-grounding.soar: In look-ahead, assumes a find-object succeeds with a placeholder object; hook ^grounding-task-placeholder-class (L13-016).
 #
 # What a task supplies (hooks), on the real top state, read through ^external-top-state (L6-014): ^grounding-paired-class <class> (L13-015) and
-#   ^grounding-task-placeholder-class <class> (L13-016); the properties of placeholder objects (^fake true).
+#   ^grounding-task-placeholder-class <class> (L13-016); the properties of placeholder objects (^fake true). An object that the task makes in look-ahead gets ^fake false (v2.60).
 #
 # Datamap
 #   object-world.vsa.json holds this project's state attributes plus those of the projects it requires.
