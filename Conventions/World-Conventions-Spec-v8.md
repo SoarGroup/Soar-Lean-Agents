@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:39 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:43 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3077,7 +3077,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
-**L3-093** (Requirement, library: all programs, formerly IO-022) — An agent in an environment halts on the environment's input-link signal that the task instance has ended (for example ^game-over true), by an operator application; the agent's own goal is not the end of the task instance unless the environment says so. The halting operator is proposed only once the agent's world holds every effect it has been told of: each opponent move reported, and the effect of each of its own commands that the environment has completed (no completed command without ^effect-applied), since the environment may report the end in the same input as the completion of the last move.
+**L3-093** (Requirement, library: all programs, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. In an environment that sends no such signal, this row does not apply: the run ends when the agent's goal is completed (L8-031). The halting operator is proposed only once the agent's world holds every effect it has been told of: each opponent move reported, and the effect of each of its own commands that the environment has completed (no completed command without ^effect-applied), since the environment may report the end in the same input as the completion of the last move.
 
 *Rationale:* The environment owns the task instance. In the task language Goal is terminal, so a goal reached before the environment's signal stops the agent too early.
 
@@ -3088,6 +3088,8 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 ```
 (state <s> ^operator <o>) (<o> ^name stop) --> (halt)   with stop proposed on ^game-over true
 ```
+
+*See:* related L8-031
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
@@ -5084,7 +5086,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Domain rationale:* Whether a run ends with the task is a setting of the agent.
 
-*See:* related L8-025, L8-028, L8-029, L14-005, L19-001, L3-053; L0-114 (general form); L3-105 (general form)
+*See:* related L8-025, L8-028, L8-029, L14-005, L19-001, L3-053; L0-114 (general form); L3-105 (general form); L3-093 (environments that signal the end)
 
 *Source:* JL, 29 Nov 2026
 

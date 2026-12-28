@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 28 December 2026, 16:39 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:43 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3369,7 +3369,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
-**L3-093** (Requirement, Must, convention, formerly IO-022) — An agent in an environment halts on the environment's input-link signal that the task instance has ended (for example ^game-over true), by an operator application; the agent's own goal is not the end of the task instance unless the environment says so. The halting operator is proposed only once the agent's state holds every effect it has been told of: each report from the environment, and the effect of each of its own commands that the environment has completed, since the environment may report the end in the same input as the completion of the last command.
+**L3-093** (Requirement, Must, convention, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. In an environment that sends no such signal, this row does not apply: the run ends when the agent's goal is completed (World-Conventions L8-031). The halting operator is proposed only once the agent's state holds every effect it has been told of: each report from the environment, and the effect of each of its own commands that the environment has completed, since the environment may report the end in the same input as the completion of the last command.
 
 *Rationale:* The environment owns the task instance. In the task language Goal is terminal, so a goal reached before the environment's signal stops the agent too early.
 
