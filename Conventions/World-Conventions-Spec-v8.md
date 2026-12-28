@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 20:40 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:41 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2179,17 +2179,19 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.6.1 Move Operator Proposal
 
-**L3-027** (Requirement, library: all programs, formerly OPR-013) — Where practical, make the operator representation describe the change it makes (e.g. entity type as attribute and count as value) so that a single general application rule can apply all instances.
+**L3-027** (Requirement, library: all programs, status: Accepted, formerly OPR-013) — Where practical, make the operator representation describe the change it makes (for example entity type as attribute and count as value), so that a general application rule can apply all instances. The operator carries every count, zeros included, and the application rule tests them all (L3-075). Correctness comes before fewer rules: when one general rule would leave untested something that distinguishes two instances, write more rules.
 
-*Rationale:* General application rules replace many operator-specific ones.
+*Rationale:* General application rules replace many operator-specific ones, but a count that is missing from the operator, or that no rule tests, is missing from the chunks too, and an over-general chunk can reject a correct operator (L3-075).
 
-*If violated:* Many near-duplicate application rules
+*If violated:* Many near-duplicate application rules; or, with a count left out, an over-general chunk rejects an operator on the solution path
 
 *Example:*
 
 ```
-(<o> ^name move-mac-boat ^bank <b> ^cannibals 1 ^boat 1 ^types 1)
+(<o> ^name move-mac-boat ^bank <b> ^missionaries 0 ^cannibals 1 ^boat 1)
 ```
+
+*See:* related L3-075; L3-030
 
 *Source:* Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 4, 4. Operator Proposal; Tutorial Part 4, 5. Operator Application
 
@@ -2217,13 +2219,13 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.3.1 Operator Selection: Multiple Instances
 
-**L3-030** (Requirement, library: all programs, formerly OPR-016) — A parameter that ranges over a small set of constants (for example move 1 or 2 missionaries) gets one proposal rule per value, with the value as a constant on the operator; application rules read it from the operator. Related: L3-075: the application rules then test every parameter, zero values included.
+**L3-030** (Requirement, library: all programs, status: Accepted, formerly OPR-016) — A parameter that ranges over a small set of constants (for example move 1 or 2 missionaries) gives one operator per value, with the value as a constant on the operator. Write one proposal rule per value, or one rule that proposes the fixed set when the operators differ only in that constant and have the same conditions (L3-040). When the values need different conditions (moving 2 needs at least 2 there), write one rule per value. Application rules read the value from the operator and test every parameter, zero values included (L3-075).
 
 *Rationale:* Operator instances are distinguishable for preferences, chunking and RL.
 
-*If violated:* Instances indistinguishable
+*If violated:* Instances indistinguishable; or, with one rule for values that need different conditions, illegal operators are proposed
 
-*See:* related L3-075
+*See:* related L3-075; L3-040; L3-027
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
