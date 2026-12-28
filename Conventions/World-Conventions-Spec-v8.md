@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 21:01 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 21:12 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -5359,7 +5359,7 @@ Task, composite and non-task operators.
 
 ### Task operators
 
-**L9-001** (Requirement, library: agent-world, formerly W-TOP-001) — Every operator a task proposes has ^task-operator true or ^task-operator false. Task operators (those that change the task situation and that look-ahead compares) have true; initialization and other internal operators have false. Library operators have one or the other, except the five listed in L13-002, which carry neither. Operators whose effect follows from the current state are task operators marked ^monotonic true (L15-027), not non-task operators.
+**L9-001** (Requirement, library: agent-world, status: Accepted, formerly W-TOP-001) — Every operator a task proposes has ^task-operator true or ^task-operator false. Task operators (those that change the task situation and that look-ahead compares) have true; initialization and other internal operators have false. The library's existing operators, including those of its thor-soar, may omit it, and most of its internal operators do. Operators whose effect follows from the current state are task operators marked ^monotonic true (L15-027), not non-task operators.
 
 *Rationale:* Library search control prefers non-task operators over task operators and look-ahead treats task operators specially.
 
@@ -5742,7 +5742,7 @@ sp {apply*clean-object*internal (state <s> ^operator <o> ^internal-actions true)
 
 ### Non-task operators
 
-**L9-023** (Requirement, library: agent-world, formerly W-NOP-001) — An internal (non-task) operator performs internal reasoning only, issues no output command, and has ^task-operator false. Examples: initialize-&lt;task&gt;, next-desireds, attend-object. Monotonic inference operators that change the world (e.g. candidate elimination) are not internal operators: they are task operators marked ^monotonic true (L15-027).
+**L9-023** (Requirement, library: agent-world, status: Accepted, formerly W-NOP-001) — An internal (non-task) operator performs internal reasoning only, issues no output command, and has ^task-operator false (the library's existing operators may omit it, L9-001). Example: initialize-&lt;task&gt;. Monotonic inference operators that change the world (e.g. candidate elimination) are not internal operators: they are task operators marked ^monotonic true (L15-027).
 
 *Rationale:* Internal bookkeeping operators are preferred over task operators.
 
@@ -5978,7 +5978,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Source:* JL decision, 23 Nov 2026; library v2.47 candidate
 
-**L10-019** (Library definition, library: agent-world) — Output errors. When the selected operator's own output command (the one that carries its action handle and arguments) reports one of the output map's ^error-status values, agent-world adds a record to the top state, (&lt;top&gt; ^failed-operators.failed-operator &lt;f&gt;) with ^operator-name, ^argument1 to ^argument3 (object handles, or the values), ^reason output-error and ^error-info, and removes the command from the output-link. In every state, real or look-ahead, a proposed operator with the same name and argument handles as a record is rejected until the world changes. A record is made with ^rejecting true and rejects only while it has it; a rule that matches only when a rejecting record exists removes ^rejecting when an external command reports one of the output map's done statuses, so a run without failures does no bookkeeping. A record that no longer rejects is kept and counts the operator's failures (^failure-count); the operator may be retried each time the world changes, and when it has failed on more retries than ^flags.failed-operator-retries allows (default 2, so on its third failure), the record gets ^permanent true and rejects until the task ends. goal-completed removes all records. ^flags.output-error selects the behaviour: reject (the default: record, remove, reject until the world changes, and the run continues), interrupt (record, then interrupt, for debugging) or fail (record, then mark the top state ^failure &lt;desireds&gt;, so the task ends at once). The record does not depend on ^events; with ^events present the failed-action event of L10-016 is still added. In a task with no external environment (^environment none) the world has changed when a task operator with its preconditions satisfied is applied in a real state.
+**L10-019** (Library definition, library: agent-world, status: Accepted) — Output errors. When the selected operator's own output command (the one that carries its action handle and arguments) reports one of the output map's ^error-status values, agent-world adds a record to the top state, (&lt;top&gt; ^failed-operators.failed-operator &lt;f&gt;) with ^operator-name, ^argument1 to ^argument7 (object handles, or the values), ^reason output-error and ^error-info, and removes the command from the output-link. In every state, real or look-ahead, a proposed operator with the same name and argument handles as a record is rejected until the world changes. A record is made with ^rejecting true and rejects only while it has it; a rule that matches only when a rejecting record exists removes ^rejecting when an external command reports one of the output map's done statuses, so a run without failures does no bookkeeping. A record that no longer rejects is kept and counts the operator's failures (^failure-count); the operator may be retried each time the world changes, and when it has failed on more retries than ^flags.failed-operator-retries allows (default 2, so on its third failure), the record gets ^permanent true and rejects until the task ends. goal-completed removes all records. ^flags.output-error selects the behaviour: reject (the default: record, remove, reject until the world changes, and the run continues), interrupt (record, then interrupt, for debugging) or fail (record, then mark the top state ^failure &lt;desireds&gt;, so the task ends at once). The record does not depend on ^events; with ^events present the failed-action event of L10-016 is still added. In a task with no external environment (^environment none) the world has changed when a task operator with its preconditions satisfied is applied in a real state.
 
 *Rationale:* An action the environment refuses must not leave the agent waiting on an operator that can never finish, and planning must stop choosing it. The language layer (^events) is not always loaded.
 
@@ -9246,7 +9246,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L20-053** (Choice, library: thor-soar) — ^flags.task-search-control (default true) switches on Thor-Soar's hand-written search control for its task operators: four elaborations that give a proposed operator ^expected-distance from the agent's pose to its target (real state only), and 16 comparisons that use reachability, distance and order between particular operators (put-on, put-in, dirty-object, cook-microwave, cook-stove, open-container, toast, close-container). With false, these 20 rules do not fire and selection among task operators is left to the libraries' search control and look-ahead.
+**L20-053** (Choice, library: thor-soar, status: Accepted) — ^flags.task-search-control (default true) switches on Thor-Soar's hand-written search control for its task operators: four elaborations that give a proposed operator ^expected-distance from the agent's pose to its target (real state only), and 16 comparisons that use reachability, distance and order between particular operators (put-on, put-in, dirty-object, cook-microwave, cook-stove, open-container, toast, close-container). With false, these 20 rules do not fire and selection among task operators is left to the libraries' search control and look-ahead. The flag is for testing and comparisons. The rules that keep the selected operator (thor-soar\*compare\*maintain-selected-op\*over-desired-ordering and \*look-ahead, thor-soar\*elaborate\*preferred-maintain\*selected-op) do not test it.
 
 *Rationale:* Keeps search control that is not derived from the problem space apart from it and switchable, so runs with and without it can be compared (L9-004).
 
@@ -9780,7 +9780,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Other
 
-**L20-038** (Library definition, library: thor-soar, capacity: attention (attend/remove), formerly W-OTH-004) — Shortcomings acknowledged in the Thor-Soar documentation: task knowledge (achievement elaborations, attention rules) is spread over elaborations; navigation may leave the agent not facing an object; reachability after go-to may miss unattended objects.
+**L20-038** (Library definition, library: thor-soar, capacity: attention (attend/remove), status: Rejected, formerly W-OTH-004) — Shortcomings acknowledged in the Thor-Soar documentation: task knowledge (achievement elaborations, attention rules) is spread over elaborations; navigation may leave the agent not facing an object; reachability after go-to may miss unattended objects.
 
 *Rationale:* Known limitations.
 
