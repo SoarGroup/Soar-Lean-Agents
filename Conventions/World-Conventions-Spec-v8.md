@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 20:41 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:44 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2520,19 +2520,23 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Consolidation review (gap); Manual §2.3.3
 
-**L3-052** (Requirement, library: all programs, formerly APP-026) — When an operator may apply to an attribute that has no current value, provide a separate application rule that adds the value only when none exists (tests -^attr); the rule of L2-010 changes the value when one exists. Together they cover both cases. It is preferred that the attribute is initialized when its object is created, so that this rule is not needed.
+**L3-052** (Requirement, library: all programs, status: Accepted, formerly APP-026) — Every attribute that an operator changes gets a value when its object is created, wherever possible (for example none, 0 or false), so that the rule of L2-010 always has a value to replace. When an attribute can't be given a starting value, a separate application rule adds the value when none exists (it tests -^attr). Use such a rule only where nothing is learned through it, for example a rule that fires only in the real world: in a substate such as look-ahead, chunking drops the -^attr test and the chunk is over-general (L3-062).
 
-*Rationale:* L2-010's rule needs an old value to match; without one it does not fire.
+*Rationale:* L2-010's rule needs an old value to match; without one it does not fire. A starting value removes the need to test for absence, which chunks do not keep (L3-035).
 
-*If violated:* Attribute never set when it starts with no value
+*If violated:* An attribute that starts with no value is never set; or, with a -^attr rule in look-ahead, over-general chunks.
 
 *Example:*
 
 ```
+# when the object is created: (<s> ^attr none)
+# only where nothing is learned through it:
 (state <s> ^operator <o>) (<o> ^name set ^value <v>)
 -(<s> ^attr)
 --> (<s> ^attr <v>)
 ```
+
+*See:* related L2-010; L3-035; L3-062
 
 *Source:* Decided 6 Nov 2026 (JL)
 
