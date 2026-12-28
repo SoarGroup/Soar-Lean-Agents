@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:47 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 16:50 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3759,11 +3759,11 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* agent-world/elaborations/_all.soar:agent-world\*elaborate\*substate\*flags ('the flags should not be changed in substates')
 
-**L6-020** (Requirement, library: all libraries) — A boolean flag is tested only against one value, true (a rule that wants the flag off tests -^flag true). A misspelled value then means off, as the flag's default intends. The library warns at start-up when a flag that is meant to be boolean has a value other than true or false.
+**L6-020** (Requirement, library: all libraries, status: Accepted) — A rule tests a boolean flag for a value, true or false (^flags.x true, ^flags.x false), never with a negation (-^flags.x true). Every boolean flag is therefore given a value, true or false, by default, because an absent or misspelled value matches neither test. The library warns at start-up when a flag that is meant to be boolean has any other value. Flags with other kinds of values, such as run-mode, are outside this row.
 
-*Rationale:* A value such as fasle matches neither a test for true nor a test for false, so rules that test both silently disagree.
+*Rationale:* Negations can cause problems: -^flags.x true also matches before the flag has been set, and it takes a misspelled value such as fasle to mean off. A test for a value matches only when the flag has that value.
 
-*If violated:* A typo in a flag value silently turns a behavior off, or leaves both the on and the off rules unable to fire.
+*If violated:* With a negation, a rule can fire before the flag is set, and a typo silently selects the off behavior. Without a default, neither the true rules nor the false rules can fire.
 
 *Library rules:*
 
