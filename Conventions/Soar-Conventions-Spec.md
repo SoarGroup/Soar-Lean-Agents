@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 28 December 2026, 16:43 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:20 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2323,7 +2323,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 4, 3. Initial State Creation: Initialize-mac
 
-**L3-025** (Requirement, Should, convention, shared with World-Conventions, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
+**L3-025** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
 
 *Rationale:* An i-supported mark retracts automatically when the state is no longer a failure. Failure knowledge in a proposal is correct only where it is known in advance, and it moves problem knowledge into the problem space.
 
@@ -2387,7 +2387,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 4, 4. Operator Proposal; Tutorial Part 4, 5. Operator Application
 
-**L3-028** (Requirement, Should, convention, formerly OPR-014) — For operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
+**L3-028** (Requirement, Should, convention, status: Accepted, formerly OPR-014) — In programs that do not use agent-world (agent-world writes commands from its output map, World-Conventions L10-018), for operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
 
 *Rationale:* A single generic rule then performs output for every operator without copying unrelated operator augmentations.
 
@@ -2425,7 +2425,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: state elaboration
 
-**L3-031** (Requirement, Should, convention, shared with World-Conventions, formerly ELB-011) — A feature that is entailed by core state features (a block is clear, a jug's free space) may be an i-supported elaboration, so that operator applications change only the core features, provided that both its presence and its absence are computed by rules and those rules use no local negations (negations over structure in a substate such as a look-ahead state). A feature that cannot be computed that way is maintained by the operator applications that change it.
+**L3-031** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly ELB-011) — A feature that is entailed by core state features (a jug's free space) may be an i-supported elaboration, so that operator applications change only the core features, provided that both its presence and its absence are computed by rules and those rules use no local negations (negations over structure in a substate such as a look-ahead state). A feature that cannot be computed that way is maintained by the operator applications that change it.
 
 *Rationale:* Elaborations retract and re-derive automatically, which simplifies operator encoding. A rule that tests the absence of structure leaves a local negation out of any chunk built from it, so the chunk is over-general.
 
@@ -2479,7 +2479,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals
 
-**L3-035** (Requirement, Must, convention, shared with World-Conventions, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
+**L3-035** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
 
 *Rationale:* A negated test on state structure is a local negation in a substate and is left out of the chunk. A presence test is a positive condition that chunking keeps, but it fails when no record exists yet, so the record must exist from the first decision.
 
@@ -2616,7 +2616,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: operator elaboration
 
-**L3-043** (Requirement, Should, convention, formerly OEL-004) — Issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
+**L3-043** (Requirement, Should, convention, status: Accepted, formerly OEL-004) — In programs that do not use agent-world (agent-world writes commands from its output map, World-Conventions L10-018), issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
 
 *Rationale:* Direct writes produce output early and can preempt other output in environments that run the agent until output appears.
 
@@ -2840,7 +2840,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §3.4.1, p.85
 
-**L3-060** (Requirement, May, convention, formerly SET-014) — When a state no-change should mean waiting rather than impassing (e.g. expert models waiting on the world), enable soar wait-snc so no substate is created.
+**L3-060** (Requirement, May, convention, status: Accepted, formerly SET-014) — In a program that does not use the library, when a state no-change should mean waiting rather than impassing (e.g. expert models waiting on the world), enable soar wait-snc so no substate is created. The library leaves wait-snc off: it has its own wait operator (L4-006) and stuck detection (World-Conventions L19-007).
 
 *Rationale:* A wait state repeats the decision cycle without creating a substate.
 
@@ -3335,7 +3335,7 @@ sp {apply*move-north (state <s> ^operator.name move-north ^io.output-link <out>)
 
 *Source:* Tutorial Part 2, 2.2.2 Soar Version; Tutorial Part 2, 2.3.2 Operator Application: Persistence; Manual §3.5.1, p.87; §3.5.2, p.88-89; §3.5.3, p.90
 
-**L3-091** (Requirement, Should, convention, shared with World-Conventions, formerly IO-016) — One generic application rule copies the selected operator's command to the output-link and another removes each command, by rejecting its link on the output-link, after the environment marks it ^status complete, so that an operator with an external action needs only a proposal rule.
+**L3-091** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly IO-016) — In programs that do not use agent-world (agent-world writes commands from its output map, World-Conventions L10-018), one generic application rule copies the selected operator's command to the output-link and another removes each command, by rejecting its link on the output-link, after the environment marks it ^status complete, so that an operator with an external action needs only a proposal rule.
 
 *Rationale:* Removes duplicated per-operator output rules.
 
@@ -3542,7 +3542,7 @@ sp {selection*... :default ...}
 
 ### State representation
 
-**L4-003** (Requirement, Should, convention, shared with World-Conventions, formerly STA-007) — Every state has ^top-state, which points to the top state. Rules reach top-level structure through ^top-state, not through a chain of ^superstate. In a look-ahead state ^top-state is the look-ahead state itself (L7-009).
+**L4-003** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-007) — Every state has ^top-state, which points to the top state. Rules reach top-level structure through ^top-state, not through a chain of ^superstate. In a look-ahead state ^top-state is the look-ahead state itself (L7-009). In a program that uses agent-world, anything kept only on the real top state is reached through ^external-top-state (World-Conventions L6-014).
 
 *Rationale:* Uniform access from any depth.
 

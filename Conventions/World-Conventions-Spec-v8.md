@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 16:50 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 20:20 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2133,7 +2133,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 4, 3. Initial State Creation: Initialize-mac
 
-**L3-025** (Requirement, library: all programs, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
+**L3-025** (Requirement, library: all programs, status: Accepted, formerly GOL-015) — A losing or failure state is recognized by a separate i-supported rule that marks the state (^failure &lt;desireds&gt;). Operator proposals may also encode failure avoidance when that knowledge is available, but it rarely is, so the failure mark is the general mechanism.
 
 *Rationale:* An i-supported mark retracts automatically when the state is no longer a failure. Failure knowledge in a proposal is correct only where it is known in advance, and it moves problem knowledge into the problem space.
 
@@ -2193,7 +2193,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 4, 4. Operator Proposal; Tutorial Part 4, 5. Operator Application
 
-**L3-028** (Requirement, library: all programs, formerly OPR-014) — For operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
+**L3-028** (Requirement, library: all programs, status: Accepted, formerly OPR-014) — In programs that do not use agent-world (agent-world writes commands from its output map, L10-018), for operators that perform external actions, place the output commands on the operator under an ^actions object (^actions.&lt;command&gt;.&lt;param&gt; &lt;value&gt;), so generic rules can copy them to the output-link.
 
 *Rationale:* A single generic rule then performs output for every operator without copying unrelated operator augmentations.
 
@@ -2229,11 +2229,13 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: state elaboration
 
-**L3-031** (Requirement, library: all programs, formerly ELB-011) — A feature that is entailed by core state features (a block is clear, a jug's free space) may be an i-supported elaboration, so that operator applications change only the core features, provided that both its presence and its absence are computed by rules and those rules use no local negations (negations over structure in a substate such as a look-ahead state). A feature that cannot be computed that way is maintained by the operator applications that change it.
+**L3-031** (Requirement, library: all programs, status: Accepted, formerly ELB-011) — A feature that is entailed by core state features (a jug's free space) may be an i-supported elaboration, so that operator applications change only the core features, provided that both its presence and its absence are computed by rules and those rules use no local negations (negations over structure in a substate such as a look-ahead state). A feature that cannot be computed that way is maintained by the operator applications that change it.
 
 *Rationale:* Elaborations retract and re-derive automatically, which simplifies operator encoding. A rule that tests the absence of structure leaves a local negation out of any chunk built from it, so the chunk is over-general.
 
 *If violated:* Application rules that must maintain every derived feature by hand; or chunks that are over-general because a derived feature is computed with a local negation.
+
+*See:* related L3-100
 
 *Source:* Manual §2.1.9, p.12; Tutorial Part 1, 1.4.5 Water Jug State Elaboration; Tutorial Part 1, 1.4.13 Summary of Problem Formulation in Soar; JL review 18 Nov 2026
 
@@ -2275,7 +2277,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals
 
-**L3-035** (Requirement, library: all programs, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
+**L3-035** (Requirement, library: all programs, status: Accepted, formerly PRO-010) — To exclude an option, a proposal does not test the absence of a record (-^last-direction &lt;dir&gt;): the negated test is dropped from chunks learned in a substate, such as a look-ahead, and the chunk is over-general (L3-062). The record always exists (it is initialized, for example ^last-direction none) and the proposal tests the presence of a record with a different value (^last-direction &lt;&gt; &lt;dir&gt;).
 
 *Rationale:* A negated test on state structure is a local negation in a substate and is left out of the chunk. A presence test is a positive condition that chunking keeps, but it fails when no record exists yet, so the record must exist from the first decision.
 
@@ -2400,7 +2402,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: operator elaboration
 
-**L3-043** (Requirement, library: all programs, formerly OEL-004) — Issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
+**L3-043** (Requirement, library: all programs, status: Accepted, formerly OEL-004) — In programs that do not use agent-world (agent-world writes commands from its output map, L10-018), issue reflex-like commands (e.g. shields on/off) by adding them to the ^actions of whatever operator is selected, not by writing directly to the output-link from a non-operator rule.
 
 *Rationale:* Direct writes produce output early and can preempt other output in environments that run the agent until output appears.
 
@@ -2600,13 +2602,15 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §3.4.1, p.85
 
-**L3-060** (Requirement, library: all programs, formerly SET-014) — When a state no-change should mean waiting rather than impassing (e.g. expert models waiting on the world), enable soar wait-snc so no substate is created.
+**L3-060** (Requirement, library: all programs, status: Accepted, formerly SET-014) — In a program that does not use the library, when a state no-change should mean waiting rather than impassing (e.g. expert models waiting on the world), enable soar wait-snc so no substate is created. The library leaves wait-snc off: it has its own wait operator (L4-006) and stuck detection (L19-007).
 
 *Rationale:* A wait state repeats the decision cycle without creating a substate.
 
 *If violated:* Spurious substates while waiting.
 
 *Example:* soar wait-snc on
+
+*See:* related L4-006; L19-007
 
 *Source:* Manual §9.1.1 soar wait-snc, p.190
 
@@ -3047,7 +3051,7 @@ sp {apply*move-north (state <s> ^operator.name move-north ^io.output-link <out>)
 
 *Source:* Tutorial Part 2, 2.2.2 Soar Version; Tutorial Part 2, 2.3.2 Operator Application: Persistence; Manual §3.5.1, p.87; §3.5.2, p.88-89; §3.5.3, p.90
 
-**L3-091** (Requirement, library: all programs, formerly IO-016) — One generic application rule copies the selected operator's command to the output-link and another removes each command, by rejecting its link on the output-link, after the environment marks it ^status complete, so that an operator with an external action needs only a proposal rule.
+**L3-091** (Requirement, library: all programs, status: Accepted, formerly IO-016) — In programs that do not use agent-world (agent-world writes commands from its output map, L10-018), one generic application rule copies the selected operator's command to the output-link and another removes each command, by rejecting its link on the output-link, after the environment marks it ^status complete, so that an operator with an external action needs only a proposal rule.
 
 *Rationale:* Removes duplicated per-operator output rules.
 
@@ -3203,7 +3207,7 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 
 ### State representation
 
-**L4-003** (Requirement, library: soar-base, formerly STA-007) — Every state has ^top-state, which points to the top state. Rules reach top-level structure through ^top-state, not through a chain of ^superstate. In a look-ahead state ^top-state is the look-ahead state itself (L7-009).
+**L4-003** (Requirement, library: soar-base, status: Accepted, formerly STA-007) — Every state has ^top-state, which points to the top state. Rules reach top-level structure through ^top-state, not through a chain of ^superstate. In a look-ahead state ^top-state is the look-ahead state itself (L7-009). In a program that uses agent-world, anything kept only on the real top state is reached through ^external-top-state (L6-014).
 
 *Rationale:* Uniform access from any depth.
 
@@ -3214,6 +3218,8 @@ Conventions set by the default rules of soar-base (loaded with the shared librar
 ```
 (state <s> ^top-state <ts>)
 ```
+
+*See:* related L6-014; L7-009
 
 *Source:* Default: elaborations/top-state.soar; selection/elaborations/top-state.soar
 
@@ -6908,7 +6914,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* agent-world/goal-completed.soar (until v2.49 the halt rules of selection-world/elaborations/top-state.soar)
 
-**L14-006** (Requirement, library: selection-world, capacity: selection-world, formerly W-WLD-017) — A task rule that reaches the top state through ^top-state also works in look-ahead, because the evaluation state is its own ^top-state.
+**L14-006** (Requirement, library: selection-world, capacity: selection-world, status: Accepted, formerly W-WLD-017) — A task rule that reaches the top state through ^top-state also works in look-ahead, because the evaluation state is its own ^top-state. What is kept only on the real top state is reached through ^external-top-state (L6-014).
 
 *Rationale:* Keeps hypothetical reasoning off the real top state.
 
@@ -6923,6 +6929,8 @@ Holds when the selection-world selection space is in use.
 ```
 
 *Domain rationale:* Representation convention; no domain content.
+
+*See:* related L6-014
 
 *Source:* selection-world selection-world\*elaborate\*evaluate-operator\*evaluate-operator\*internal-actions; agent-world/elaborations/_all.soar:elaborate\*substate\*top-state, agent-world\*elaborate\*substate\*external-top-state
 
@@ -9188,7 +9196,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Flags and constants
 
-**L20-001** (Requirement, library: thor-soar, formerly W-FLG-007) — ^constants on the top state holds values used in reasoning, not switches: ^action-time, ^decision-time, ^complex-action-time, ^food-cook-time (ms, per food class), ^brew-time, ^dishwasher-time, ^transformations (sliced class -&gt; unsliced class), ^desired-object-states, ^desired-orderings.
+**L20-001** (Requirement, library: thor-soar, status: Accepted, formerly W-FLG-007) — ^constants holds values used in reasoning, not switches. thor-soar builds it on every state whose problem space is thor-world, so that chunks need fewer conditions. Times are in ms: ^action-time, ^complex-action-time, ^move-time, ^food-cook-time (one value per food class), ^brew-time, ^dishwasher-time. Class maps and sets: ^transformations (sliced class -&gt; source class), ^break-transformations (broken class -&gt; source class), ^background-class, ^unexplored-class, ^surface-class (L20-052). Goals: ^desired-object-states, ^desired-orderings.
 
 *Rationale:* Separate parameters from processing switches.
 
@@ -9199,6 +9207,8 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *English form:* Durations and orderings: &lt;action&gt; takes &lt;time&gt;; &lt;food&gt; cooks in &lt;time&gt;; ...; slicing &lt;class&gt; gives &lt;sliced class&gt;; goals are achieved in the order &lt;order&gt;.
 
 *Domain rationale:* Domain facts the agent reasons with, kept apart from settings.
+
+*See:* related L20-052; L13-027
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Constants"
 
