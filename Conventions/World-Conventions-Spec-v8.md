@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 21:15 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 22:08 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9274,7 +9274,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* thor-soar rules (4 Dec 2026, English-generation pilot finding 2); JL, 4 Dec 2026
 
-**L20-054** (Choice, library: thor-soar, status: Accepted) — ^flags.view-frustum says whether the agent sees only what is in its field of view. Thor-Soar sets it from ^io.input-link.view-frustum, which the connector takes from its configuration (use_frustum_culling); without that input it is false. false: every object of the scene is perceived, so the agent goes straight to an object (go-to ...\*mea) and can visit all objects (visit-all-objects). true: an object not in view must be looked for, so scan-room and the frustum go-to proposals (one from memory, after look-at) are used, and in- and on-relations are kept for objects out of view (in-container frustum elaborations; put-in, break-object, broken-egg, on-location and reachability rules that differ by the flag).
+**L20-054** (Choice, library: thor-soar, status: Accepted) — ^flags.view-frustum says whether the agent sees only what is in its field of view. Thor-Soar sets it from ^io.input-link.view-frustum, which the connector takes from its configuration (use_frustum_culling); without that input it is false. false: every object of the scene is perceived, so the agent goes straight to an object (go-to ...\*mea) and can visit all objects (visit-all-objects). true: an object not in view must be looked for, so scan-room and the frustum go-to proposals (one from memory, after look-at) are used, closed receptacles are searched, because the connector does not list what is in them (L20-059), and in- and on-relations are kept for objects out of view (in-container frustum elaborations; put-in, break-object, broken-egg, on-location and reachability rules that differ by the flag).
 
 *Rationale:* One agent for both a fully and a partly observable kitchen; the flag selects the rules that depend on observability.
 
@@ -9288,7 +9288,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no (thor-soar; set by the experiment)
 
-*Library rules:* thor-soar\*elaborate\*init-thor-soar\*flags\*view-frustum\*from\*input-link, \*view-frustum\*default (elaborations/flags-initialization.soar); rules that test the flag are in go-to, visit-all-objects, scan-room, put-in, break-object, finish-broken-egg, elaborations/in-container, elaborations/on-location and elaborations/reachable
+*Library rules:* thor-soar\*elaborate\*init-thor-soar\*flags\*view-frustum\*from\*input-link, \*view-frustum\*default (elaborations/flags-initialization.soar); rules that test the flag are in go-to, visit-all-objects, scan-room, put-in, break-object, finish-broken-egg, search-closed-receptacles, find-object/clear-searched, find-object/clear-searched-hidden, scene-creation, scene-update, update-scene-smem-object-visible, elaborations/in-container, elaborations/on-location and elaborations/reachable
 
 *English form:* The agent &lt;sees everything in the kitchen | sees only what is in view and must look for the rest&gt;.
 
@@ -9334,7 +9334,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* selection-world/.../elaborations.soar:selection-world\*elaborate\*evaluate-operator\*default-state-copy-self, \*self\*io\*pose, \*self\*pose
 
-**L20-060** (Requirement, library: thor-soar, status: Accepted) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
+**L20-060** (Requirement, library: thor-soar, status: Accepted) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. ^contains-object-handle has a variant of its own: with the view frustum on, a closed container keeps what it listed while it was open (L20-059). Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
 
 *Rationale:* The rule keeps perceived features in step with input; it cannot tell an internal mark from a stale perceived one.
 
@@ -9866,7 +9866,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
 
-**L20-056** (Requirement, library: thor-soar, status: Accepted) — The Thor connector reports containment as ^contains-object-handle on the container (AI2-THOR's receptacleObjectIds), without saying on or in. The input-interpretation rules write the scene relation (L12-007, L20-044) as ^on when the container's class is in the surface class set in ^constants (L7-031), and as ^in otherwise.
+**L20-056** (Requirement, library: thor-soar, status: Accepted) — The Thor connector reports containment as ^contains-object-handle on the container (AI2-THOR's receptacleObjectIds), without saying on or in. With the view frustum on it does not list the contents of a closed container (L20-059). The input-interpretation rules write the scene relation (L12-007, L20-044) as ^on when the container's class is in the surface class set in ^constants (L7-031), and as ^in otherwise.
 
 *Rationale:* Thor-Soar and the generated stage 1 agent both make this split; one row keeps them the same.
 
