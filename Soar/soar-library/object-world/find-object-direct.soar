@@ -1,4 +1,4 @@
-## find-object-direct.soar -- object-world: 6 proposals, 3 compares, 17 applications.
+## find-object-direct.soar -- object-world: 8 proposals, 3 compares, 17 applications.
 
 ## ---- operator proposal ----
 
@@ -7,6 +7,7 @@
 ## ^grounding-relation (L7-032), whose world relation holds two anchored objects of classes the task declares as
 ## ^grounding-paired-class (L13-015), grounds both desired arguments at once. The world objects are bound through the
 ## relation's arguments, not through ^objects (L3-104), so there is no join over pairs of world objects.
+## Only when neither desired argument is anchored (v2.58); the two rules below ground the other argument of an anchored one.
 sp {object-world*propose*find-object-direct*object-handle*paired-relation
    :default
    (state <s> ^desireds <desireds>
@@ -17,8 +18,10 @@ sp {object-world*propose*find-object-direct*object-handle*paired-relation
    (<desired> ^<relation> <desired-relation>)
    (<desired-relation> ^argument1 <desired-unanchored-object1>
                        ^argument2 <desired-unanchored-object2>)
-   (<desired-unanchored-object1> ^object-handle <unanchored-object-handle1>)
-   (<desired-unanchored-object2> ^object-handle <unanchored-object-handle2>)
+   (<desired-unanchored-object1> ^object-handle <unanchored-object-handle1>
+                                 ^anchored false)
+   (<desired-unanchored-object2> ^object-handle <unanchored-object-handle2>
+                                 ^anchored false)
    (<world> ^<relation> <world-relation>)
   -(<world> ^<relation> < <world-relation>)
    (<world-relation> ^argument1 <anchored-object1>
@@ -39,6 +42,76 @@ sp {object-world*propose*find-object-direct*object-handle*paired-relation
                 ^argument3 <desired-unanchored-object2>
                 ^argument4 <anchored-object2>
                 ^argument-count 4)
+}
+
+## Propose find-object-direct for the other object of a paired relation, when the first is already anchored: only the
+## object that the world relates to it will do.
+sp {object-world*propose*find-object-direct*object-handle*paired-relation*argument1-anchored
+   :default
+   (state <s> ^desireds <desireds>
+              ^problem-space.grounding-relation <relation>
+              ^world <world>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument1 <desired-anchored-object>
+                       ^argument2 <desired-unanchored-object>)
+   (<desired-anchored-object> ^object-handle <handle>
+                              ^anchored true)
+   (<desired-unanchored-object> ^object-handle <unanchored-object-handle>
+                                ^anchored false)
+   (<world> ^<relation> <world-relation>)
+   (<world-relation> ^argument1 <anchored-object1>
+                     ^argument2 <anchored-object2>)
+   (<anchored-object1> ^class <class1>
+                       ^object-handle <handle>)
+   (<anchored-object2> ^class <class2>
+                       ^anchored true)
+   (<s> ^external-top-state <ets>)
+   (<ets> ^grounding-paired-class <class1>
+          ^grounding-paired-class <class2>)
+-->
+   (<s> ^operator <operator> +, >, =)
+   (<operator> ^name find-object-direct
+               ^pre-conditions-satisfied true
+               ^argument1 <desired-unanchored-object>
+               ^argument2 <anchored-object2>
+               ^argument-count 2)
+}
+
+## Propose find-object-direct for the other object of a paired relation, when the second is already anchored: only the
+## object that the world relates to it will do.
+sp {object-world*propose*find-object-direct*object-handle*paired-relation*argument2-anchored
+   :default
+   (state <s> ^desireds <desireds>
+              ^problem-space.grounding-relation <relation>
+              ^world <world>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument2 <desired-anchored-object>
+                       ^argument1 <desired-unanchored-object>)
+   (<desired-anchored-object> ^object-handle <handle>
+                              ^anchored true)
+   (<desired-unanchored-object> ^object-handle <unanchored-object-handle>
+                                ^anchored false)
+   (<world> ^<relation> <world-relation>)
+   (<world-relation> ^argument2 <anchored-object1>
+                     ^argument1 <anchored-object2>)
+   (<anchored-object1> ^class <class1>
+                       ^object-handle <handle>)
+   (<anchored-object2> ^class <class2>
+                       ^anchored true)
+   (<s> ^external-top-state <ets>)
+   (<ets> ^grounding-paired-class <class1>
+          ^grounding-paired-class <class2>)
+-->
+   (<s> ^operator <operator> +, >, =)
+   (<operator> ^name find-object-direct
+               ^pre-conditions-satisfied true
+               ^argument1 <desired-unanchored-object>
+               ^argument2 <anchored-object2>
+               ^argument-count 2)
 }
 
 ## Propose find-object-direct.
@@ -148,7 +221,8 @@ sp {object-world*apply*find-object-direct*world-object
               ^world <world>)
    (<world> ^anchored-world true  # was false - but for direct anchor, must be true
             ^objects.object <object>)
-   (<object> ^object-handle <unanchored-object-handle>)
+   (<object> ^object-handle <unanchored-object-handle>
+             ^anchored false)      # a placeholder; an object the agent knows is never renamed (v2.58)
    (<operator> ^name find-object-direct
                ^pre-conditions-satisfied true
                ^argument1.object-handle <unanchored-object-handle>
