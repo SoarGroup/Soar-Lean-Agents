@@ -878,7 +878,8 @@ sp {thor-soar*apply*go-to*internal*looked-at
                ^pre-conditions-satisfied true)
    (<object> ^looked-at true)
 -->
-   (<object> ^looked-at true -)
+   (<object> ^looked-at true -
+                        false)
 }
 
 ## Apply go-to -> sets looked-at.
@@ -895,7 +896,8 @@ sp {thor-soar*apply*go-to*flush*looked-at
     (<relation> ^argument1 <argument1>          # target has no position (28 Dec 2026)
                 ^argument2 <object>)}
 -->
-   (<object> ^looked-at true -)
+   (<object> ^looked-at true -
+                        false)
 }
 
 ## Propose go-to.

@@ -1,10 +1,18 @@
 # Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
-.failed-check.argument-ok enumeration value argument4 <- agent-world/elaborations/failed-operators.soar
-.failed-check.argument-ok enumeration value argument5 <- agent-world/elaborations/failed-operators.soar
-.failed-check.argument-ok enumeration value argument6 <- agent-world/elaborations/failed-operators.soar
-.failed-check.argument-ok enumeration value argument7 <- agent-world/elaborations/failed-operators.soar
-.failed-check.slot enumeration value argument4 <- agent-world/elaborations/failed-operators.soar
-.failed-check.slot enumeration value argument5 <- agent-world/elaborations/failed-operators.soar
-.failed-check.slot enumeration value argument6 <- agent-world/elaborations/failed-operators.soar
-.failed-check.slot enumeration value argument7 <- agent-world/elaborations/failed-operators.soar
-.flags.agent-version enumeration value 2.2.0+lib2.56 <- thor-soar//version.soar
+.desireds.failed-grounding enumeration value false <- object-world//find-object.soar
+.desireds.failed-grounding enumeration value false <- object-world/Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar
+.desireds.failed-grounding enumeration value false <- thor-soar//remove-destroyed-object.soar
+.desireds.failed-grounding enumeration value false <- thor-soar//slice-object.soar
+.flags.agent-version enumeration value 2.2.0+lib2.57 <- thor-soar//version.soar
+.operator ^later-desireds (STRING; object-world) <- object-world/find-object.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//break-object.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//close-container.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//external-operator-application.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//finish-broken-egg.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//go-to.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//init-scene-smem.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar//look-at.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar/find-object/assume-successful-grounding.soar
+.retrieved-in.looked-at enumeration value false <- thor-soar/go-to/Impasse__State_No-Change/look-at.soar
+.world.duplicate-of ^moved-in-look-ahead (ENUMERATION; thor-soar) <- thor-soar/look-at.soar
+.world.moved-in-look-ahead enumeration value false <- thor-soar//look-at.soar

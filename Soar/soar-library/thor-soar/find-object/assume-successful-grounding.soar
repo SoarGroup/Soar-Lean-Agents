@@ -35,6 +35,8 @@ sp {thor-soar*apply*assume-successful-grounding*sliced
                         ^reachable true  # are these necessary?
                         ^accessible true  # are these necessary?
                         ^fake true
+                        ^looked-at false
+                        ^memory-retrieved false
                         ^sliced true
                         ^cookable true
                         ^cook-state raw
@@ -46,6 +48,8 @@ sp {thor-soar*apply*assume-successful-grounding*sliced
                            ^reachable true
                            ^accessible true
                            ^fake true
+                           ^looked-at false
+                           ^memory-retrieved false
                            ^class <class>
                            ^sliced true
                            ^cookable true
@@ -73,6 +77,10 @@ sp {thor-soar*apply*assume-successful-grounding*placeholder-properties
              ^accessible true
              ^openable true
              ^open true
+             ^broken false              # marks and states that look-ahead rules test for false (v2.57, 28 Dec 2026)
+             ^sliced false
+             ^looked-at false
+             ^memory-retrieved false
              ^temperature room-temp)
 }
 
@@ -105,6 +113,8 @@ sp {thor-soar*apply*assume-successful-grounding*sliced*not-in-world
                         ^reachable true
                         ^accessible true
                         ^fake true
+                        ^looked-at false
+                        ^memory-retrieved false
                         ^sliced true
                         ^cookable true
                         ^cook-state raw
@@ -113,6 +123,8 @@ sp {thor-soar*apply*assume-successful-grounding*sliced*not-in-world
                            ^reachable true
                            ^accessible true
                            ^fake true
+                           ^looked-at false
+                           ^memory-retrieved false
                            ^class <class>
                            ^sliced true
                            ^cookable true

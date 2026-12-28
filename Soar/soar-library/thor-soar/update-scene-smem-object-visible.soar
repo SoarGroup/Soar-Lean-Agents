@@ -1,4 +1,4 @@
-## update-scene-smem-object-visible.soar -- thor-soar: 3 elaborations.
+## update-scene-smem-object-visible.soar -- thor-soar: 4 elaborations.
 
 ## Elaborate update-scene-object-visible remove-changed-feature.
 ## 28 Dec 2026: the attributes that only the agent sets (marks of searching, approaching, reaching, slicing and
@@ -52,6 +52,7 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
                      <> graspable
                      <> in-view
                      <> looked-at
+                     <> memory-retrieved   # its own rule, below
                      <> ms-remaining
                      <> open
                      <> openable
@@ -67,6 +68,20 @@ sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature
                     <value>)
 -->
    (<scene-object> ^<attribute> <value> -)
+}
+
+## Elaborate update-scene-object-visible remove-changed-feature memory-retrieved: an object from memory that is on the
+## input-link is no longer one that the agent only remembers. ^memory-retrieved false stays (v2.57, 28 Dec 2026).
+sp {thor-soar*elaborate*update-scene-object-visible*remove-changed-feature*memory-retrieved
+   :o-support
+   (state <s> ^name thor-soar
+              ^superstate nil
+              ^scene.objects.object <scene-object>
+              ^io.input-link.objects.object <io-object>)
+   (<scene-object> ^derived-from-input <io-object>
+                   ^memory-retrieved true)
+-->
+   (<scene-object> ^memory-retrieved true -)
 }
 
 ## Elaborate update-scene-object-visible remove-changed-feature activated.

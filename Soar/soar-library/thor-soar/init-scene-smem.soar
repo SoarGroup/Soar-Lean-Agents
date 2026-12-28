@@ -1,4 +1,4 @@
-## init-scene-smem.soar -- thor-soar: 1 proposal, 1 compare, 3 applications.
+## init-scene-smem.soar -- thor-soar: 1 proposal, 1 compare, 4 applications.
 
 ## Propose init-scene-smem.
 sp {thor-soar*propose*init-scene-smem
@@ -50,9 +50,26 @@ sp {thor-soar*apply*init-scene-smem*copy-object-features
    (<scene-object> ^object-handle <object-handle>
                   -^<attribute>)
    (<object> ^object-handle <object-handle>
-             ^{<> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
+             ^{<> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <> memory-retrieved <attribute> } <value>)
 -->
    (<scene-object> ^<attribute> <value>)
+}
+
+## Apply init-scene-smem -> sets looked-at: the rule above copies only attributes that the scene object does not have, and
+## ^looked-at always has a value (v2.57, 28 Dec 2026).
+sp {thor-soar*apply*init-scene-smem*copy-looked-at
+   (state <s> ^problem-space.name thor-world
+              ^operator.name init-scene-smem
+              ^scene-smem.objects.object <object>
+              ^flags.initialize-scene-with-smem true
+              ^scene.objects.object <scene-object>)
+   (<scene-object> ^object-handle <object-handle>
+                   ^looked-at false)
+   (<object> ^object-handle <object-handle>
+             ^looked-at true)
+-->
+   (<scene-object> ^looked-at false -
+                              true)
 }
 
 ## Apply init-scene-smem -> sets argument1, argument2, initialize-scene-with-smem.

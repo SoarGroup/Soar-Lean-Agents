@@ -42,7 +42,8 @@ sp {thor-soar*elaborate*operator*external*argument1*look-at2
               ^object <argument1-handle>
               ^status success)
 -->
-   (<object> ^looked-at true)
+   (<object> ^looked-at false -
+                        true)
 }
 
 ## Apply look-at for an object without a position (for example from semantic memory) that is known to be on or in another:
@@ -90,7 +91,8 @@ sp {thor-soar*elaborate*operator*external*argument1*look-at*support*looked-at
               ^for-object <argument1-handle>
               ^status success)
 -->
-   (<object> ^looked-at true)
+   (<object> ^looked-at false -
+                        true)
 }
 
 ## Apply operator task create completed-task world -> sets completed-task.

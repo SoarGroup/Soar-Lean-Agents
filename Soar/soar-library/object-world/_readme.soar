@@ -8,10 +8,10 @@
 # Requires: soar-base, agent-world, selection-world.
 # Loaded by: soar-library.soar
 #
-# Contents (105 rules; rules per file)
+# Contents (111 rules; rules per file)
 #      3  _flags.soar: Defaults of the flags object-world reads: smem-store, explore (v2.50, from agent-world); names its boolean flags.
 #     26  find-object-direct.soar: Grounds objects by handle or class directly, including the objects of a relation, as soon as the information is available; hooks ^grounding-paired-class (L13-015).
-#     34  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location).
+#     40  find-object.soar: Proposes finding an object that a desired needs but that is not grounded yet (known handle, unknown location); gives ^failed-grounding on a desired its starting value (v2.57).
 #      7  goal-completed.soar: Applications of agent-world's goal-completed: semantic-memory storage of the scene (^flags.smem-store true; v2.50, from agent-world).
 #      1  initialize-agent-world.soar: Application of agent-world's initialize-agent-world: ^scene, ^attends, ^smem-storage-structure (v2.50, from agent-world).
 #      4  elaborations/info-desireds.soar: Info desireds (L8-014): achieved when grounding has found the object; state and operator marks and the look-ahead copy (v2.50, from agent-world).

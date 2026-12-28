@@ -1,4 +1,4 @@
-## find-object.soar -- object-world: 2 elaborations, 14 proposals, 9 compares, 9 applications.
+## find-object.soar -- object-world: 8 elaborations, 14 proposals, 9 compares, 9 applications.
 
 ## ---- elaborations ----
 
@@ -35,6 +35,83 @@ sp {object-world*elaborate*find-object*object*effect-desired
    (<operator> ^argument1 <desired-unanchored-object>)
 }
 
+## ---- failed-grounding: always true or false on a desired (v2.57, 28 Dec 2026, JL; L3-052, L6-020) ----
+## A desired whose object look-ahead could not find is marked ^failed-grounding true, and find-object is then not proposed
+## for it. Until v2.55 only the desired's object had the mark, and the proposals tested that it is missing. In look-ahead the
+## desired is a copy, and Soar drops a test for a missing mark on a copy from the rule it learns, so a rule learned before a
+## failure also applied after it. Now every desired with an ^object or ^holding-object starts with false, and the proposals for
+## those test for false. The value is on the desired, not on its object: a task's rules can read every attribute of a
+## desired object as a property to achieve.
+
+## Elaborate state desired failed-grounding false -> sets failed-grounding: the desireds of the top state, where nothing is
+## learned.
+sp {object-world*elaborate*state*desired*failed-grounding*false
+   :default
+   (state <s> ^superstate nil
+              ^desireds.desired <desired>)
+   (<desired> ^<< object holding-object >>
+             -^failed-grounding true)
+-->
+   (<desired> ^failed-grounding false)
+}
+
+## Elaborate operator desired failed-grounding false -> sets failed-grounding: the desireds that a proposal creates. Not
+## the copy of an operator in look-ahead (^copied-from), whose desireds hold the original's.
+sp {object-world*elaborate*operator*desired*failed-grounding*false
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> -^copied-from
+                ^desireds.desired <desired>)
+   (<desired> ^<< object holding-object >>)
+-->
+   (<desired> ^failed-grounding false)
+}
+
+## Elaborate operator later-desireds -> sets later-desireds: the phases after the first, for the rule below.
+sp {object-world*elaborate*operator*later-desireds
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> -^copied-from
+                ^desireds.next-desireds <next>)
+-->
+   (<operator> ^later-desireds <next>)
+}
+
+## Elaborate operator later-desireds next -> sets later-desireds.
+sp {object-world*elaborate*operator*later-desireds*next
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> -^copied-from
+                ^later-desireds.next-desireds <next>)
+-->
+   (<operator> ^later-desireds <next>)
+}
+
+## Elaborate operator later-desireds desired failed-grounding false -> sets failed-grounding.
+sp {object-world*elaborate*operator*later-desireds*desired*failed-grounding*false
+   :default
+   (state <s> ^operator <operator> +)
+   (<operator> -^copied-from
+                ^later-desireds.desired <desired>)
+   (<desired> ^<< object holding-object >>)
+-->
+   (<desired> ^failed-grounding false)
+}
+
+## Elaborate evaluate-operator copy-desired failed-grounding -> sets failed-grounding: a look-ahead copy of a desired
+## starts with the value of the original.
+sp {object-world*elaborate*evaluate-operator*copy-desired*failed-grounding
+   :default
+   (state <s> ^name evaluate-operator
+              ^desireds <desireds>)
+   (<desireds> ^duplicate-of <duplicate-desireds>
+               ^desired <desired>)
+   (<desired> ^duplicate-of <duplicate-desired>)
+   (<duplicate-desired> ^failed-grounding <value>)
+-->
+   (<desired> ^failed-grounding <value>)
+}
+
 ## ---- operator proposal ----
 
 ## Propose find-object.
@@ -47,9 +124,9 @@ sp {object-world*propose*find-object*object-handle*unknown*mea
   -(<s> ^world.future-event.argument1.object-handle <anchored-object-handle>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
-   (<desired> ^object <desired-anchored-object>)  ## In the desired
-   (<desired-anchored-object> ^object-handle <anchored-object-handle>
-                             -^failed-grounding true)
+   (<desired> ^failed-grounding false
+              ^object <desired-anchored-object>)  ## In the desired
+   (<desired-anchored-object> ^object-handle <anchored-object-handle>)
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name find-object
@@ -72,9 +149,9 @@ sp {object-world*propose*find-object*object-handle*unknown*holding-object*mea
     (<world1> ^objects.object.object-handle <anchored-object-handle>)}
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
-   (<desired> ^holding-object <desired-anchored-object>)  ## In the desired
-   (<desired-anchored-object> ^object-handle { <> none <anchored-object-handle> }
-                             -^failed-grounding true)
+   (<desired> ^failed-grounding false
+              ^holding-object <desired-anchored-object>)  ## In the desired
+   (<desired-anchored-object> ^object-handle { <> none <anchored-object-handle> })
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name find-object
@@ -97,9 +174,9 @@ sp {object-world*propose*find-object*object*mea
                             )#^anchored-world true)     ## Bug? does it have to be anchored?
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
-   (<desired> ^object <desired-unanchored-object>)  ## In the desired
-   (<desired-unanchored-object> ^object-handle <unanchored-object-handle>
-                               -^failed-grounding true)
+   (<desired> ^failed-grounding false
+              ^object <desired-unanchored-object>)  ## In the desired
+   (<desired-unanchored-object> ^object-handle <unanchored-object-handle>)
    (<unanchored-object> ^object-handle <unanchored-object-handle>  ## is not anchored
                         ^anchored false)
 -->
@@ -123,9 +200,9 @@ sp {object-world*propose*find-object*holding*mea
    (<world> ^objects.object <unanchored-object>)
    (<desireds> ^desired <desired>
                ^unachieved <desired>)
-   (<desired> ^holding-object <desired-unanchored-object>)  ## In the desired
-   (<desired-unanchored-object> ^object-handle <unachored-object-handle>
-                               -^failed-grounding true)
+   (<desired> ^failed-grounding false
+              ^holding-object <desired-unanchored-object>)  ## In the desired
+   (<desired-unanchored-object> ^object-handle <unachored-object-handle>)
    (<unanchored-object> ^<< object-handle discarded >> <unachored-object-handle>  ## is not anchored
                         ^anchored false)
 -->
@@ -615,7 +692,7 @@ sp {object-world*propose*find-object*object-handle*known*location*unknown
             -^anchored true
             -^x)
    (<desired> ^<< holding-object object >> <desired-anchored-object>
-             -^failed-grounding true)  ## In the desired
+              ^failed-grounding false)  ## In the desired
    (<desired-anchored-object> ^object-handle <anchored-object-handle>)
 -->
    (<s> ^operator <operator> +)
