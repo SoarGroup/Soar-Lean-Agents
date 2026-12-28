@@ -1,4 +1,4 @@
-## smem-copy-retrieved-in.soar -- thor-soar: 2 elaborations, 1 proposal, 1 compare, 8 applications.
+## smem-copy-retrieved-in.soar -- thor-soar: 4 elaborations, 1 proposal, 1 compare, 8 applications.
 
 ## Propose smem-copy-retrieved-in.
 sp {thor-soar*propose*smem-copy-retrieved-in
@@ -186,7 +186,9 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-argument2
 
 ## ---- With re-identification (port from THOR-Soar, agent 2.1.0; 28 Dec 2026) ----
 ## The remembered container has the handle of semantic memory (Fridge40), which the scene object can lack. It is the
-## nearest scene object of its class within 0.6 m of the remembered position.
+## nearest scene object of its class within 0.15 m of the remembered position, or within 0.6 m when one of the two is open
+## and the other closed. Otherwise the remembered container hasn't been seen yet and gets its own scene object. (v2.54: with
+## 0.6 m for all, the agent took Drawer29 for the drawer 0.4 m away that it had seen, and looked for the knife there.)
 
 ## Elaborate smem-copy-retrieved-in container-candidate.
 sp {thor-soar*elaborate*smem-copy-retrieved-in*container-candidate*reidentify
@@ -210,7 +212,33 @@ sp {thor-soar*elaborate*smem-copy-retrieved-in*container-candidate*reidentify
                 (* (- <z> <z2>) (- <z> <z2>))))
 }
 
-## Elaborate smem-copy-retrieved-in existing-container: the nearest candidate.
+## Elaborate container-candidate within: at the remembered position.
+sp {thor-soar*elaborate*smem-copy-retrieved-in*container-candidate*within*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^flags.reidentify-objects true)
+   (<op> ^name smem-copy-retrieved-in
+         ^container-candidate <cc>)
+   (<cc> ^d2 < 0.0225)              # 0.15 m
+-->
+   (<cc> ^within true)
+}
+
+## Elaborate container-candidate within open-changed: opened or closed since it was remembered.
+sp {thor-soar*elaborate*smem-copy-retrieved-in*container-candidate*within*open-changed*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^flags.reidentify-objects true)
+   (<op> ^name smem-copy-retrieved-in
+         ^argument1.argument2.open <open>
+         ^container-candidate <cc>)
+   (<cc> ^object.open { <> <open> << true false >> }
+         ^d2 < 0.36)                # 0.6 m: an open door or drawer moves the box center
+-->
+   (<cc> ^within true)
+}
+
+## Elaborate smem-copy-retrieved-in existing-container: the nearest candidate that is within its distance.
 sp {thor-soar*elaborate*smem-copy-retrieved-in*existing-container*reidentify
    (state <s> ^problem-space.name thor-world
               ^operator <op> +
@@ -218,9 +246,11 @@ sp {thor-soar*elaborate*smem-copy-retrieved-in*existing-container*reidentify
    (<op> ^name smem-copy-retrieved-in
          ^container-candidate <cc>)
    (<cc> ^object <scene-object>
-         ^d2 { <d> < 0.36 })
+         ^within true
+         ^d2 <d>)
   -{(<op> ^container-candidate { <> <cc> <cc2> })
-    (<cc2> ^d2 < <d>)}
+    (<cc2> ^within true
+           ^d2 < <d>)}
 -->
    (<op> ^existing-container <scene-object>)
 }
