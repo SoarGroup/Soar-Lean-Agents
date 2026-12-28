@@ -1,4 +1,4 @@
-## sliced.soar -- thor-soar: 1 elaboration.
+## sliced.soar -- thor-soar: 3 elaborations.
 
 ## Elaborate state scene sliced -> sets sliced.
 sp {thor-soar*elaborate*state*scene*sliced
@@ -9,4 +9,28 @@ sp {thor-soar*elaborate*state*scene*sliced
    (<s> ^constants.transformations.<sliced-class>)
 -->
    (<object-int> ^sliced true)
+}
+
+## Elaborate scene broken false -> sets broken: an object that can be broken and isn't known to be. Perception gives the value for
+## an object that is seen, but a record in semantic memory can lack it, and the look-ahead rules test for false
+## (v2.57, 28 Dec 2026, JL; L3-052). Only on the top state, where nothing is learned; look-ahead copies the value.
+sp {thor-soar*elaborate*state*scene*broken*false
+   (state <s> ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> ^breakable true
+            -^broken true)
+-->
+   (<object> ^broken false)
+}
+
+## Elaborate scene sliced false -> sets sliced: an object that can be sliced and isn't known to be. Perception gives the value for
+## an object that is seen, but a record in semantic memory can lack it, and the look-ahead rules test for false
+## (v2.57, 28 Dec 2026, JL; L3-052). Only on the top state, where nothing is learned; look-ahead copies the value.
+sp {thor-soar*elaborate*state*scene*sliced*false
+   (state <s> ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> ^sliceable true
+            -^sliced true)
+-->
+   (<object> ^sliced false)
 }
