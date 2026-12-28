@@ -1,10 +1,14 @@
 ## scene-creation.soar -- thor-soar: 12 elaborations.
 
+## The rules that join input-link and scene objects by handle test ^flags.reidentify-objects false; with re-identification
+## the handles change and reidentify-objects.soar binds them (28 Dec 2026).
+
 ## Elaborate scene-creation reattach -> sets derived-from-input.
 sp {thor-soar*elaborate*scene-creation*reattach
    :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
+              ^flags.reidentify-objects false
               ^scene.objects.object <object2>
               ^io.input-link.objects.object <object>)
    (<object> ^object-handle <object-handle>)
@@ -18,6 +22,7 @@ sp {thor-soar*elaborate*scene-creation*attach
    :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
+              ^flags.reidentify-objects false
               ^scene.objects.object <object2>
               ^io.input-link.objects.object <object>)
    (<object> ^object-handle <object-handle>)
@@ -42,6 +47,7 @@ sp {thor-soar*elaborate*scene-creation*reattach*remove-stale-distance
    :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
+              ^flags.reidentify-objects false
               ^scene.objects.object <object2>
               ^io.input-link.objects.object <object>)
    (<object> ^object-handle <object-handle>)
@@ -55,6 +61,7 @@ sp {thor-soar*elaborate*scene-creation*reattach*remove-stale-distance
 sp {thor-soar*elaborate*scene-creation*hidden
    :o-support
    (state <s> ^superstate nil
+              ^flags.reidentify-objects false
               ^scene.objects <objects>
               ^flags.hide-in-container-objects true
               ^io.input-link.objects <io-objects>)
@@ -83,6 +90,7 @@ sp {thor-soar*elaborate*scene-creation*not-hidden
    :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
+              ^flags.reidentify-objects false
               ^scene.objects <objects>
               ^flags.hide-in-container-objects false
               ^io.input-link.objects <io-objects>)
@@ -107,6 +115,7 @@ sp {thor-soar*elaborate*scene-creation*not-hidden*visible-again
    :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
+              ^flags.reidentify-objects false
               ^scene.objects.object <object>
               ^flags.hide-in-container-objects false
               ^io.input-link.objects.object <io-object>)

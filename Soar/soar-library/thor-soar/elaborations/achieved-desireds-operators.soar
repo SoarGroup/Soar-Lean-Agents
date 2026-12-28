@@ -20,6 +20,8 @@ sp {thor-soar*elaborate*operator*achieved-desired*disjunction
 }
 
 ## Elaborate operator unacheived-desired -> sets unachieved, achieved.
+## ^failed-grounding is a mark on the desired object, not a property the world's object can have, so it isn't compared
+## (v2.53: with it, a desired whose grounding had failed once could never be achieved, and the agent waited forever).
 sp {thor-soar*elaborate*operator*unacheived-desired
    :i-support
    (state <s> ^problem-space.name thor-world
@@ -27,7 +29,7 @@ sp {thor-soar*elaborate*operator*unacheived-desired
    (<ad-operator> ^desireds <desireds>)
    (<desireds> ^desired <desired>)
    (<desired> ^object <desired-object>)
-   (<desired-object> ^{ <> object-handle <> duplicate-of <> anchored <> origin-object-handle <desired-attribute>} <desired-value>
+   (<desired-object> ^{ <> object-handle <> duplicate-of <> anchored <> origin-object-handle <> failed-grounding <desired-attribute>} <desired-value>
                      ^object-handle <handle>)
   -{(<s> ^world.objects.object <object>)
     (<object> ^<desired-attribute> <desired-value>

@@ -1,4 +1,4 @@
-## go-to.soar -- thor-soar: 5 proposals, 1 compare, 24 applications.
+## go-to.soar -- thor-soar: 1 elaboration, 5 proposals, 2 compares, 29 applications.
 
 ## Propose go-to.
 ## MEA Selection
@@ -205,6 +205,7 @@ sp {thor-soar*apply*go-to*external*in-view*false
                ^argument1 <object>
                ^pre-conditions-satisfied true)
    (<object> ^object-handle <object-handle>
+             ^class <class>
              ^in-view false
              ^x <x>
              ^y <y>
@@ -216,6 +217,7 @@ sp {thor-soar*apply*go-to*external*in-view*false
    (log 1 (crlf) |Apply Approach-BBOX: | <object-handle> | external.|)
    (<output> ^perform-action <perform>)
    (<perform> ^name approach-bbox
+              ^class <class>      # the connector chooses the side to stand at by class (fridge: only the front)
               ^x <x>
               ^y <y>
               ^z <z>
@@ -228,6 +230,7 @@ sp {thor-soar*apply*go-to*external*in-view*false
 sp {thor-soar*apply*go-to*external*in-container
    (state <s> ^problem-space.name thor-world
               ^operator <operator>
+              ^flags.reidentify-objects false
               ^internal-actions false
               ^io.output-link <output>
               ^world.in <in>
@@ -249,6 +252,189 @@ sp {thor-soar*apply*go-to*external*in-container
    (<output> ^perform-action <perform>)
    (<perform> ^name approach
               ^object <object-handle>)  # when go to container and when go to object?
+}
+
+## Apply approach -> sets perform-action, object. With re-identification only an object on the input-link can be
+## approached by its handle; for the others see *not-perceived below (28 Dec 2026).
+sp {thor-soar*apply*go-to*external*in-container*perceived
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^flags.reidentify-objects true
+              ^internal-actions false
+              ^io.output-link <output>
+              ^world.in <in>
+              ^world.objects.object <container-object>)
+   (<in> ^argument1.object-handle <object-handle>
+         ^argument2 <argument2>)
+   (<argument2> ^object-handle <container-object-handle>)
+  -{(<argument2> ^class <background-class>)
+    (<s> ^constants.background-class <background-class>)}
+  -{(<s> ^restore-held <held-r>           # 8 Dec 2026: not while an object put down for an in-the-way close is
+         ^world.holding-object.object-handle <> <held-r>)}  # ...to be picked up again (get-object*restore-held)
+   (<operator> ^name go-to
+               ^argument1 <object>
+               ^pre-conditions-satisfied true)
+   (<object> ^object-handle <object-handle>
+             ^derived-from-input)
+   (<container-object> ^object-handle <container-object-handle>)
+-->
+   (log 1 (crlf) |Apply Approach to Object | <object-handle> | in Container: | <container-object-handle> | external.|)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name approach
+              ^object <object-handle>)  # when go to container and when go to object?
+}
+
+## Apply go-to for an object without a position (from semantic memory) that is on another: approach that object (port from
+## THOR-Soar PR 22, 28 Dec 2026).
+sp {thor-soar*apply*go-to*external*on-support*no-position
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^internal-actions false
+              ^io.output-link <output>
+              ^world.on <on>)
+   (<operator> ^name go-to
+               ^argument1 <object>
+               ^pre-conditions-satisfied true)
+   (<object> ^object-handle <object-handle>
+            -^x)
+   (<on> ^argument1 <object>
+         ^argument2 <support>)
+   (<support> ^class <support-class>
+               ^object-handle <support-handle>
+               ^x <x>
+               ^y <y>
+               ^z <z>
+               ^size-x <size-x>
+               ^size-y <size-y>
+               ^size-z <size-z>)
+  -(<s> ^constants.background-class <support-class>)
+  -{(<s> ^restore-held <held-r>           # not while an object put down for an in-the-way close is
+         ^world.holding-object.object-handle <> <held-r>)}  # to be picked up again (get-object*restore-held)
+-->
+   (log 1 (crlf) |Apply Approach-BBOX: | <support-handle> | to look for | <object-handle> | external.|)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name approach-bbox
+              ^class <support-class>
+              ^x <x>
+              ^y <y>
+              ^z <z>
+              ^size-x <size-x>
+              ^size-y <size-y>
+              ^size-z <size-z>)
+}
+
+## Apply go-to with re-identification, object in a container and not on the input-link: approach the container.
+sp {thor-soar*apply*go-to*external*in-container*not-perceived
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^flags.reidentify-objects true
+              ^internal-actions false
+              ^io.output-link <output>
+              ^world.in <in>)
+   (<in> ^argument1 <object>
+         ^argument2 <container>)
+   (<container> ^object-handle <container-handle>
+                 ^class <class>
+                 ^x <x> ^y <y> ^z <z>
+                 ^size-x <size-x> ^size-y <size-y> ^size-z <size-z>)
+   (<operator> ^name go-to
+               ^argument1 <object>
+               ^pre-conditions-satisfied true)
+   (<object> ^object-handle <object-handle>
+            -^derived-from-input)
+  -(<s> ^constants.background-class <class>)
+  -{(<s> ^restore-held <held-r>           # not while an object put down for an in-the-way close is
+         ^world.holding-object.object-handle <> <held-r>)}  # to be picked up again (get-object*restore-held)
+-->
+   (log 1 (crlf) |Apply Approach-BBOX: | <container-handle> | holding | <object-handle> | external.|)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name approach-bbox
+              ^class <class>
+              ^x <x>
+              ^y <y>
+              ^z <z>
+              ^size-x <size-x>
+              ^size-y <size-y>
+              ^size-z <size-z>)
+}
+
+## ---- An approach that failed is tried once more with the other planner (port from THOR-Soar, agent 2.0.1, 28 Dec 2026) ----
+## approach plans to an object by its handle, approach-bbox to its box. When one reports an error the other often succeeds.
+
+## Apply go-to: approach failed, try approach-bbox.
+sp {thor-soar*apply*go-to*approach-error*retry-with-bbox
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^io.output-link <output>)
+   (<operator> ^name go-to
+               ^argument1 <object>
+               ^pre-conditions-satisfied true)
+   (<object> ^object-handle <object-handle>
+             ^class <class>
+            -^approach-retried true
+             ^x <x>
+             ^y <y>
+             ^z <z>
+             ^size-x <size-x>
+             ^size-y <size-y>
+             ^size-z <size-z>)
+   (<output> ^perform-action <failed>)
+   (<failed> ^name approach
+             ^object <object-handle>
+             ^status error)
+-->
+   (log 1 (crlf) |Approach | <object-handle> | failed; retrying with approach-bbox.|)
+   (<output> ^perform-action <failed> -
+             ^perform-action <perform>)
+   (<perform> ^name approach-bbox
+              ^class <class>
+              ^x <x>
+              ^y <y>
+              ^z <z>
+              ^size-x <size-x>
+              ^size-y <size-y>
+              ^size-z <size-z>)
+   (<object> ^approach-retried true)
+}
+
+## Apply go-to: approach-bbox failed, try approach.
+sp {thor-soar*apply*go-to*approach-bbox-error*retry-with-object
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^io.output-link <output>)
+   (<operator> ^name go-to
+               ^argument1 <object>
+               ^pre-conditions-satisfied true)
+   (<object> ^object-handle <object-handle>
+            -^approach-retried true
+             ^x <x>
+             ^y <y>)
+   (<output> ^perform-action <failed>)
+   (<failed> ^name approach-bbox
+             ^x <x>
+             ^y <y>
+             ^status error)
+-->
+   (log 1 (crlf) |Approach-BBOX | <object-handle> | failed; retrying with approach.|)
+   (<output> ^perform-action <failed> -
+             ^perform-action <perform>)
+   (<perform> ^name approach
+              ^object <object-handle>)
+   (<object> ^approach-retried true)
+}
+
+## Elaborate approach-retried: cleared once the object is reachable.
+sp {thor-soar*elaborate*go-to*clear*approach-retried
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> ^approach-retried true
+             ^reachable true)
+-->
+   (<object> ^approach-retried true -)
 }
 
 ## Note that the object marked restore-held has been put down (8 Dec 2026; close-container*open-object-in-the-way*
@@ -702,9 +888,12 @@ sp {thor-soar*apply*go-to*flush*looked-at
               ^operator <operator>
               ^world.objects.object <object>)
    (<operator> ^name go-to
-               ^argument1 <> <object>
+               ^argument1 { <argument1> <> <object> }
                ^pre-conditions-satisfied true)
    (<object> ^looked-at true)
+  -{(<s> ^world.<< on in >> <relation>)       # but not for what the target is on or in: the agent looks at that when the
+    (<relation> ^argument1 <argument1>          # target has no position (28 Dec 2026)
+                ^argument2 <object>)}
 -->
    (<object> ^looked-at true -)
 }

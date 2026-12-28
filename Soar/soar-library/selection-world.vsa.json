@@ -341,6 +341,18 @@
      {
       "name": "desired-handle",
       "toId": "f37ed45bd4c056c0bca8de990c2f7c70"
+     },
+     {
+      "name": "boolean-flag",
+      "toId": "d1c47242453b59fe89938b4a8aa56186"
+     },
+     {
+      "name": "boolean-flag-warned",
+      "toId": "5cddaa7b13b553e583be3e271524b7ea"
+     },
+     {
+      "name": "standing-output",
+      "toId": "d84a6c8c3c655d7888397aacaed36f3a"
      }
     ]
    },
@@ -2459,6 +2471,38 @@
      {
       "name": "desireds-copy",
       "toId": "6500f76e1976567b92674a53c45d0793"
+     },
+     {
+      "name": "argument5",
+      "toId": "8a4b317d54bf5671946fabe6203a564b"
+     },
+     {
+      "name": "argument6",
+      "toId": "62b36b3bc88456c598a612a731e5edfd"
+     },
+     {
+      "name": "argument7",
+      "toId": "460d72ec7ecc50b1990e7de7b0edc016"
+     },
+     {
+      "name": "output-argument4",
+      "toId": "0cb22b4df6994f19a64b1b5cf3729daa"
+     },
+     {
+      "name": "output-argument4",
+      "toId": "a6c80c1259795252aadb63d0dbadbf3d"
+     },
+     {
+      "name": "output-argument5",
+      "toId": "f43c39b8e04751599c061ce9cbc0cbca"
+     },
+     {
+      "name": "output-argument6",
+      "toId": "f61eb8ec7981520c81d535c5e9462987"
+     },
+     {
+      "name": "output-argument7",
+      "toId": "6d8fb88d645656d1bdd1469eb44bac74"
      }
     ]
    },
@@ -3041,6 +3085,22 @@
      {
       "name": "rules",
       "toId": "b19c9d7575eb5b2b902f96aca360c06b"
+     },
+     {
+      "name": "argument4",
+      "toId": "0ca800a4de225856918e27a731e37528"
+     },
+     {
+      "name": "argument5",
+      "toId": "5b1f8576f4445c2b891957ab09cd2d58"
+     },
+     {
+      "name": "argument6",
+      "toId": "3c12fbc7a13b5648b0bdea51d83da287"
+     },
+     {
+      "name": "argument7",
+      "toId": "63c8335c6f7a5643adf8b301baf0cb69"
      }
     ]
    },
@@ -3082,6 +3142,22 @@
     "choices": [
      "environment"
     ]
+   },
+   {
+    "id": "0ca800a4de225856918e27a731e37528",
+    "type": "STRING"
+   },
+   {
+    "id": "5b1f8576f4445c2b891957ab09cd2d58",
+    "type": "STRING"
+   },
+   {
+    "id": "3c12fbc7a13b5648b0bdea51d83da287",
+    "type": "STRING"
+   },
+   {
+    "id": "63c8335c6f7a5643adf8b301baf0cb69",
+    "type": "STRING"
    },
    {
     "id": "454fc576c0e65bd6a5f22bc5eb112d98",
@@ -3329,6 +3405,102 @@
    {
     "id": "79dd80fcee9b5241a49448afcc832913",
     "type": "STRING"
+   },
+   {
+    "id": "8a4b317d54bf5671946fabe6203a564b",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "f9657f75207a527cac2ff1fc7a0b3a89"
+     },
+     {
+      "name": "object-handle",
+      "toId": "e0ef3ff2809e57c3a220271caad17857"
+     }
+    ]
+   },
+   {
+    "id": "f9657f75207a527cac2ff1fc7a0b3a89",
+    "type": "STRING"
+   },
+   {
+    "id": "e0ef3ff2809e57c3a220271caad17857",
+    "type": "INTEGER"
+   },
+   {
+    "id": "62b36b3bc88456c598a612a731e5edfd",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "e86bc931bb445cd5907bd2c5447200d9"
+     },
+     {
+      "name": "object-handle",
+      "toId": "60fa06276f51573d83a13f29bab97dcc"
+     }
+    ]
+   },
+   {
+    "id": "e86bc931bb445cd5907bd2c5447200d9",
+    "type": "STRING"
+   },
+   {
+    "id": "60fa06276f51573d83a13f29bab97dcc",
+    "type": "INTEGER"
+   },
+   {
+    "id": "460d72ec7ecc50b1990e7de7b0edc016",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "67ab25aeac8a5dcd92ed80bc9d6ff582"
+     },
+     {
+      "name": "object-handle",
+      "toId": "937b1037610256098aa4e6f8203dc4fd"
+     }
+    ]
+   },
+   {
+    "id": "67ab25aeac8a5dcd92ed80bc9d6ff582",
+    "type": "STRING"
+   },
+   {
+    "id": "937b1037610256098aa4e6f8203dc4fd",
+    "type": "INTEGER"
+   },
+   {
+    "id": "f43c39b8e04751599c061ce9cbc0cbca",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "e0ef3ff2809e57c3a220271caad17857"
+     }
+    ]
+   },
+   {
+    "id": "f61eb8ec7981520c81d535c5e9462987",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "60fa06276f51573d83a13f29bab97dcc"
+     }
+    ]
+   },
+   {
+    "id": "6d8fb88d645656d1bdd1469eb44bac74",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "937b1037610256098aa4e6f8203dc4fd"
+     }
+    ]
    },
    {
     "id": "7c26b3e3b75a576984ca4c82c2972d49",
@@ -5290,6 +5462,22 @@
      {
       "name": "success-status",
       "toId": "98f6954bbb89555f92ea763afcfb81f5"
+     },
+     {
+      "name": "argument4",
+      "toId": "0bc9af70869d5f3b8a3f2192a6e45aa3"
+     },
+     {
+      "name": "argument5",
+      "toId": "013cca8c0db652b88b9764cfe43db09c"
+     },
+     {
+      "name": "argument6",
+      "toId": "ad629b2ebe575b06ba61225b6fdba121"
+     },
+     {
+      "name": "argument7",
+      "toId": "15b4fc77c10052fa88ed1ff8cd43e572"
      }
     ]
    },
@@ -5349,6 +5537,34 @@
     "type": "ENUMERATION",
     "choices": [
      "success"
+    ]
+   },
+   {
+    "id": "0bc9af70869d5f3b8a3f2192a6e45aa3",
+    "type": "ENUMERATION",
+    "choices": [
+     "argument4"
+    ]
+   },
+   {
+    "id": "013cca8c0db652b88b9764cfe43db09c",
+    "type": "ENUMERATION",
+    "choices": [
+     "argument5"
+    ]
+   },
+   {
+    "id": "ad629b2ebe575b06ba61225b6fdba121",
+    "type": "ENUMERATION",
+    "choices": [
+     "argument6"
+    ]
+   },
+   {
+    "id": "15b4fc77c10052fa88ed1ff8cd43e572",
+    "type": "ENUMERATION",
+    "choices": [
+     "argument7"
     ]
    },
    {
@@ -5563,6 +5779,43 @@
       "name": "original",
       "toId": "65ad60fd0f5343a0a87fa5a8f70f7180"
      }
+    ]
+   },
+   {
+    "id": "d1c47242453b59fe89938b4a8aa56186",
+    "type": "ENUMERATION",
+    "choices": [
+     "above-computed",
+     "clean-up-on-success",
+     "close-doors-desired",
+     "desired-preferences",
+     "epmem-retrieve",
+     "explore",
+     "explore-receptacles",
+     "gps-desired-ordering",
+     "hide-in-container-objects",
+     "initialize-scene-with-smem",
+     "mea-operator-selection",
+     "optimize",
+     "reidentify-objects",
+     "rl",
+     "search-open-surfaces",
+     "smem-retrieve",
+     "smem-store",
+     "task-search-control",
+     "view-frustum"
+    ]
+   },
+   {
+    "id": "5cddaa7b13b553e583be3e271524b7ea",
+    "type": "STRING"
+   },
+   {
+    "id": "d84a6c8c3c655d7888397aacaed36f3a",
+    "type": "ENUMERATION",
+    "choices": [
+     "agent-version",
+     "handle-map"
     ]
    },
    {
@@ -8464,6 +8717,10 @@
      {
       "name": "real",
       "toId": "4f17d4f09e2043a2a8b088bb28a1c9f0"
+     },
+     {
+      "name": "attribute",
+      "toId": "a53e05bfb5af4b2d91156baecdf834ad"
      }
     ]
    },

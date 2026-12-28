@@ -1,4 +1,4 @@
-## flags-initialization.soar -- thor-soar: 7 elaborations.
+## flags-initialization.soar -- thor-soar: 10 elaborations.
 
 ## Elaborate init-thor-soar flags -> sets flag-override ....
 ## additional flags in agent-world/elaborations/flag-initialization.soar
@@ -22,7 +22,8 @@ sp {thor-soar*elaborate*init-thor-soar*flags
             ^cost-metric time                 # none/unit/time. time recommended: the cost of a look-ahead path is the elapsed time (action times), which makes iterative-step tie-impasse meaningful.
             ^explore false                    # Will explore room looking for objects - only needed if view-frustum true (scan-room is proposed when view-frustum is true)
             ^explore-receptacles false        # Will open all closed receptacles and look to see what is inside
-            # ^hide-in-container-objects and ^view-frustum: set from the input-link (rules below, 6 Dec 2026)
+            ^search-open-surfaces false       # If true (view-frustum true), walks to open surfaces to look for an object of a class it has not seen (search-open-surfaces.soar).
+            # ^reidentify-objects, ^hide-in-container-objects and ^view-frustum: set from the input-link (rules below, 6 Dec 2026)
             ^run-mode ongoing)       # ongoing / single-task         # Thor-Soar takes task after task: the library neither halts nor interrupts at the end of a task (L8-031); with desireds from elaboration it halts after goal-completed (L19-004).
 }
 
@@ -48,6 +49,35 @@ sp {thor-soar*elaborate*init-thor-soar*flags*view-frustum*default
 -->
    (<flags> ^view-frustum false
             ^hide-in-container-objects false)
+}
+
+## Elaborate flag-override reidentify-objects from input-link -> sets reidentify-objects (port from THOR-Soar, 28 Dec 2026).
+## The connector puts ^reidentify-objects true|false on the input-link from the configuration's reidentify_objects: true when
+## an object gets a new handle each time it comes back into view (reidentify-objects.soar).
+sp {thor-soar*elaborate*init-thor-soar*flags*reidentify-objects*from*input-link
+   (state <s> ^superstate nil
+              ^flag-override <flags>
+              ^io.input-link.reidentify-objects { << true false >> <reidentify-objects> })
+-->
+   (<flags> ^reidentify-objects <reidentify-objects>)
+}
+
+## Elaborate flag-override reidentify-objects default -> false when the input-link does not say (an older connector).
+sp {thor-soar*elaborate*init-thor-soar*flags*reidentify-objects*default
+   (state <s> ^superstate nil
+              ^flag-override <flags>
+             -^io.input-link.reidentify-objects << true false >>)
+-->
+   (<flags> ^reidentify-objects false)
+}
+
+## Elaborate the boolean flags of Thor-Soar: always true or false (L6-020; checked in agent-world/_flags.soar, 28 Dec 2026).
+sp {thor-soar*elaborate*init-thor-soar*boolean-flag
+   (state <s> ^superstate nil)
+-->
+   (<s> ^boolean-flag task-search-control initialize-scene-with-smem smem-retrieve epmem-retrieve clean-up-on-success
+                      close-doors-desired above-computed mea-operator-selection explore-receptacles view-frustum
+                      hide-in-container-objects reidentify-objects search-open-surfaces)
 }
 
 ## Elaborate top-state flags agent-mode from input-link -> sets agent-mode.
@@ -81,8 +111,8 @@ sp {thor-soar*elaborate*init-thor-soar*flags*desired*from-run-file
               ^external-top-state <s>
               ^flags <flags>)
    (<flags> ^desireds-source elaboration
-           -^explore true
-           -^explore-receptacles true)
+            ^explore false
+            ^explore-receptacles false)
 -->
    (<flags> ^desired-selection <task>)
 }
@@ -98,8 +128,8 @@ sp {thor-soar*elaborate*init-thor-soar*flags*desired
               ^flags <flags>)
   -(<input-link> ^task-name)
    (<flags> ^desireds-source elaboration
-           -^explore true
-           -^explore-receptacles true)
+            ^explore false
+            ^explore-receptacles false)
 -->
    (<flags> ^desired-selection
 #                              reachable-potato55

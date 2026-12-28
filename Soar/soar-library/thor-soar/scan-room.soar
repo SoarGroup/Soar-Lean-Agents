@@ -1,4 +1,4 @@
-## scan-room.soar -- thor-soar: 5 proposals, 2 compares, 6 applications.
+## scan-room.soar -- thor-soar: 6 proposals, 3 compares, 6 applications.
 
 ## Propose scan-room.
 ## Scan room if  view-frustum true don't know anything about object
@@ -50,8 +50,41 @@ sp {thor-soar*propose*scan-room*object-anchored*class
     (<scan-record> ^x <x>
                    ^y <y>
                    ^complete true)}
-  -(<s> ^flags.smem-retrieve true               ### don't look for a sliced object
-        ^constants.transformations.<class>)
+  -(<s> ^constants.transformations.<class>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name scan-room
+         ^task-operator false
+         ^scan-record <sr>)
+   (<sr> ^x <x>
+         ^y <y>
+         ^scanned-90 false)
+}
+
+## Propose scan-room for an object of a transformed class (a slice): only when semantic memory is not used. With it, a slice
+## is made from its remembered source object. Split from the rule above so that no flag is tested under a negation (L6-020,
+## 28 Dec 2026).
+sp {thor-soar*propose*scan-room*object-anchored*transformed-class
+   (state <s> ^problem-space.name thor-world
+              ^world.real true
+              ^flags.view-frustum true  # should only be an issue if the view-frustum is enabled - nothing should be hiddent from the agent.
+              ^flags.smem-retrieve false
+              ^constants.transformations.<class>
+              ^top-state <top-state>
+              ^desireds.desired.info.unanchored-object <unanchored-object>)
+   (<top-state> ^external-top-state.scene.self.pose <pose>)
+   (<pose> ^x <x>
+           ^y <y>)
+   (<unanchored-object> ^object-handle <object-handle>
+                        ^anchored false
+                        ^class <class>)
+  -{(<top-state> ^scene.objects.object <anchored-objectx>)  # object is not known at all
+    (<anchored-objectx> ^anchored true
+                        ^class <class>)}
+  -{(<top-state> ^scan-record <scan-record>)
+    (<scan-record> ^x <x>
+                   ^y <y>
+                   ^complete true)}
 -->
    (<s> ^operator <op> + =)
    (<op> ^name scan-room

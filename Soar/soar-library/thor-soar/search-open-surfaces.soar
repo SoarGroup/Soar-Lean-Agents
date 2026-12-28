@@ -1,0 +1,144 @@
+## search-open-surfaces.soar -- thor-soar: 2 elaborations, 1 proposal, 4 compares, 1 application.
+## Port from THOR-Soar (agent 1.0.0), 28 Dec 2026. Off by default: ^flags.search-open-surfaces false.
+## The sibling of search-closed-receptacles for objects that lie in the open. When the agent wants an object of a class
+## that it has not perceived, it walks to an open surface (countertop, table, shelf, stove burner ...) that it has not
+## searched yet and looks at it. With a camera, a small object across the room can be a few pixels and go undetected; from
+## close by it is seen. Moving also gives scan-room a new position to scan from.
+## The candidates come from ^world.objects, so the attend rule below brings every open surface into the world while no
+## object of the wanted class is known. A searched surface is marked ^surface-searched true on its scene object (a mark on
+## the find-object substate was lost with the substate, and the agent went round the surfaces for ever); clear-searched
+## removes the marks. An object of a transformed class whose source is known is not searched for (search-closed-
+## receptacles.soar, thor-soar*compare*transformed-source-known*reject-search).
+
+## Attend the open surfaces while no object of the wanted class is known, so that they are candidates.
+sp {thor-soar*elaborate*attend*search-open-surfaces*candidate
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired <desired>
+              ^quiescence t
+              ^world.real true
+              ^flags.search-open-surfaces true
+              ^external-top-state <ets>)
+   (<ets> ^attends <attends>
+          ^scene.objects.object <object>)
+   (<desired> ^info.unanchored-object.class <value>)
+   (<object> ^surface true
+             ^anchored true
+            -^openable true
+            -^graspable true
+             ^object-handle <h>)
+  -{(<ets> ^scene.objects.object <wo>)     # object of the wanted class already known
+    (<wo> ^anchored true
+          ^class <value>)}
+  -(<ets> ^world.objects.object.object-handle <h>)
+-->
+   (<attends> ^attend <h>)
+}
+
+## Propose search-open-surfaces.
+sp {thor-soar*propose*search-open-surfaces*info
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired <desired>
+              ^quiescence t
+              ^world.real true
+              ^flags.search-open-surfaces true
+              ^world.objects.object <object>)
+   (<desired> ^info.unanchored-object <unanchored-object>)
+   (<unanchored-object> ^class <value>)
+   (<object> ^surface true
+             ^anchored true
+            -^openable true
+            -^graspable true
+             ^object-handle <surface-handle>)
+  -{(<s> ^external-top-state.scene.objects.object <searched>)
+    (<searched> ^object-handle <surface-handle>
+                ^surface-searched true)}
+  -{(<s> ^external-top-state.scene.objects.object <world-object>)   # object of that class already known
+    (<world-object> ^anchored true
+                    ^class <value>)}
+  -(<s> ^superstate.superstate.operator.name go-to)
+-->
+   (<s> ^operator <operator> +, =)
+   (<operator> ^name search-open-surfaces
+               ^task-operator true
+               ^super-desired <desired>
+               ^argument1 <object>
+               ^argument-count 1
+               ^desireds <desireds1>)
+   (<desireds1> ^desired-count 1
+                ^desired.object <desired-object1>)
+   (<desired-object1> ^reachable true          # go-to it (go-to also looks at it)
+                      ^object-handle <surface-handle>)
+}
+
+## Mark the surface searched once its desireds (go there, look) are achieved.
+sp {thor-soar*apply*search-open-surfaces
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^external-top-state.scene.objects.object <scene-object>)
+   (<operator> ^name search-open-surfaces
+               ^pre-conditions-satisfied true
+               ^argument1.object-handle <h>)
+   (<scene-object> ^object-handle <h>)
+-->
+   (log 1 (crlf) |Apply search-open-surfaces: searched | <h>)
+   (<scene-object> ^surface-searched true)
+}
+
+## Search control
+## Scan from where we stand before walking anywhere.
+sp {thor-soar*compare*scan-room*search-open-surfaces
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> } +)
+   (<op1> ^name scan-room)
+   (<op2> ^name search-open-surfaces)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Looking on open surfaces is cheaper than opening containers.
+sp {thor-soar*compare*search-open-surfaces*search-closed-receptacles
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> } +)
+   (<op1> ^name search-open-surfaces)
+   (<op2> ^name search-closed-receptacles)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Unreachable surfaces last.
+sp {thor-soar*compare*search-open-surfaces*unreachable
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +)
+   (<op1> ^name search-open-surfaces
+          ^argument1.reachable false)
+-->
+   (<s> ^operator <op1> <)
+}
+
+## Nearest surface first.
+sp {thor-soar*elaborate*search-open-surfaces*expected-distance
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+              ^real true
+              ^io.input-link.self.pose <pos>)
+   (<op1> ^name search-open-surfaces
+          ^argument1 <arg1>)
+   (<pos> ^x <x> ^y <y>)
+   (<arg1> ^x <x1> ^y <y1>)
+-->
+   (<op1> ^expected-distance (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x1>) (* 100.0 <y1>)))
+}
+
+sp {thor-soar*compare*search-open-surfaces*distance
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +)
+   (<op1> ^expected-distance <ed1>
+          ^name search-open-surfaces)
+  -{(<s> ^operator <op2> +)
+    (<op2> ^expected-distance < <ed1>
+           ^name search-open-surfaces)}
+-->
+   (<s> ^operator <op1> >)
+}

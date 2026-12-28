@@ -1,4 +1,4 @@
-## _flags.soar -- selection-world: 8 elaborations.
+## _flags.soar -- selection-world: 9 elaborations.
 
 ## ==== selection ====
 
@@ -102,4 +102,12 @@ sp {selection-world*elaborate*flags*default*max-look-ahead-steps
              -^flag-override.max-look-ahead-steps <any>)
 -->
    (<f> ^max-look-ahead-steps 1000)
+}
+
+## Elaborate the boolean flags of selection-world (checked in agent-world/_flags.soar; L6-020, 28 Dec 2026).
+sp {selection-world*elaborate*top-state*boolean-flag
+   :default
+   (state <s> ^superstate nil)
+-->
+   (<s> ^boolean-flag optimize)
 }

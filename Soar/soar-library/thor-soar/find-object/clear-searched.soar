@@ -1,4 +1,4 @@
-## clear-searched.soar -- thor-soar: 1 proposal, 1 application.
+## clear-searched.soar -- thor-soar: 2 proposals, 3 applications.
 
 ## Propose clear-searched.
 sp {thor-soar*propose*find-object*clear-searched
@@ -29,4 +29,54 @@ sp {thor-soar*apply*clear-searched
    (<object> ^searched true)
 -->
    (<object> ^searched true -)
+}
+
+## When find-object gives up on its searches and starts over, forget searched surfaces too.
+sp {thor-soar*apply*clear-searched*surface-searched
+   (state <s> ^problem-space.name thor-world
+              ^operator.name clear-searched
+              ^external-top-state.scene.objects.object <object>)
+   (<object> ^surface-searched true)
+-->
+   (<object> ^surface-searched true -)
+}
+
+## Propose clear-searched for an object of a class (port from THOR-Soar, agent 2.1.6; L13-032; 28 Dec 2026). The proposal
+## above is for a known object. Vision can miss an object when its receptacle is searched (the egg, when the fridge was
+## opened in the search for the knife), and the search for it then skipped that receptacle and gave up. Once every
+## receptacle has been searched and no object of the class is known, the marks are cleared, once for each class.
+sp {thor-soar*propose*find-object*clear-searched*class
+   (state <s> ^problem-space.name thor-world
+              ^desireds.desired.info.unanchored-object <unanchored-object>
+              ^quiescence t
+              ^world.real true
+              ^flags.hide-in-container-objects true
+              ^external-top-state <ets>)
+   (<ets> ^scene.objects <objects>)
+   (<unanchored-object> ^class <class>)
+  -(<ets> ^searches-cleared-class <class>)
+  -{(<objects> ^object <object>)
+    (<object> ^receptacle true
+              ^openable true
+             -^searched true)}
+  -{(<objects> ^object <anchored-object>)
+    (<anchored-object> ^anchored true
+                       ^class <class>)}
+  -(<s> ^superstate.superstate.operator.name go-to)
+-->
+   (log 1 (crlf) |*********** Proposed clear-searched: no | <class> | found in any receptacle, search again once ************|)
+   (<s> ^operator <op> + =)
+   (<op> ^name clear-searched
+         ^class <class>)
+}
+
+## Apply clear-searched for a class: only once.
+sp {thor-soar*apply*clear-searched*class*once
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^external-top-state <ets>)
+   (<op> ^name clear-searched
+         ^class <class>)
+-->
+   (<ets> ^searches-cleared-class <class>)
 }

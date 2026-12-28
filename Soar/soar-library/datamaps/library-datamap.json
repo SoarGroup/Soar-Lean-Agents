@@ -259,6 +259,21 @@
 "name": "close-doors-desired",
 "toId": "d799a60794a6523ab77a3c3aebb6d085",
 "layer": 4
+},
+{
+"name": "agent-version",
+"toId": "4fd89d2f54b55ceaa8913ef0fbc5c5a5",
+"layer": 4
+},
+{
+"name": "reidentify-objects",
+"toId": "d85b76f1ecfb54c1b90b4692b3572fa2",
+"layer": 4
+},
+{
+"name": "search-open-surfaces",
+"toId": "b1cfa62b0fef5d2bbe0fde615f7a2202",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -831,6 +846,56 @@
 "name": "source-class",
 "toId": "507cb11b785c5ba38ef67fafc35ee972",
 "layer": 4
+},
+{
+"name": "argument5",
+"toId": "8a4b317d54bf5671946fabe6203a564b",
+"layer": 1
+},
+{
+"name": "argument6",
+"toId": "62b36b3bc88456c598a612a731e5edfd",
+"layer": 1
+},
+{
+"name": "argument7",
+"toId": "460d72ec7ecc50b1990e7de7b0edc016",
+"layer": 1
+},
+{
+"name": "container-candidate",
+"toId": "abf18b3712765cea89ee4dbad9b26288",
+"layer": 4
+},
+{
+"name": "existing-container",
+"toId": "33ae5f55f3e1589d9d5e2463a346e9b6",
+"layer": 4
+},
+{
+"name": "output-argument4",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 1
+},
+{
+"name": "output-argument4",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 1
+},
+{
+"name": "output-argument5",
+"toId": "f43c39b8e04751599c061ce9cbc0cbca",
+"layer": 1
+},
+{
+"name": "output-argument6",
+"toId": "f61eb8ec7981520c81d535c5e9462987",
+"layer": 1
+},
+{
+"name": "output-argument7",
+"toId": "6d8fb88d645656d1bdd1469eb44bac74",
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -1450,6 +1515,146 @@
 "name": "visited-all-objects",
 "toId": "9ee668c93e49571e820d6e1017f38c37",
 "layer": 4
+},
+{
+"name": "approach-retried",
+"toId": "277a89705d005715813ff46fa5363b97",
+"layer": 4
+},
+{
+"name": "approach-retried",
+"toId": "8c7935a898e655ecaa04e253e34ce136",
+"layer": 4
+},
+{
+"name": "approached-for-action",
+"toId": "a2bcfe7215485d5daed90987a87fc446",
+"layer": 4
+},
+{
+"name": "approached-for-action",
+"toId": "647d55fdd9455706b5583f3e9c427cc7",
+"layer": 4
+},
+{
+"name": "assumed-slice",
+"toId": "2470077fb92a522bb20c79c93f872c7d",
+"layer": 4
+},
+{
+"name": "last-x",
+"toId": "24536343743640fdbda25a7d09539ac1",
+"layer": 4
+},
+{
+"name": "last-y",
+"toId": "bf0edd657a564fb397ea85b14b567c07",
+"layer": 4
+},
+{
+"name": "last-z",
+"toId": "3f8173e6a45a5a4bbde0263d0ff1e693",
+"layer": 4
+},
+{
+"name": "location-unknown",
+"toId": "28607a5acd0f53f9ac24bdd78b610c8c",
+"layer": 4
+},
+{
+"name": "memory-reach-failed",
+"toId": "3ffe74e45cf25a0fa9de0d03909b6c31",
+"layer": 4
+},
+{
+"name": "memory-reach-retried",
+"toId": "200836ade3a753268f573d08f726ded8",
+"layer": 4
+},
+{
+"name": "merged-into",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "not-seen-where-expected",
+"toId": "6d0b442c79715305ab12d796de6fcdac",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "37b9afdb9b2e56979f5532be3d6a01b0",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "361eb21b58c1579597e0265b73411862",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "690a3b0be29055a6a3003e079b798090",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "a6f910a986065c758cbe4e83850c0ad1",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "percept-handle",
+"toId": "6989fa46303c567581a49f5e82c38dff",
+"layer": 4
+},
+{
+"name": "reach-failed",
+"toId": "1f38f6488eed5dd68917c81875bfe87c",
+"layer": 4
+},
+{
+"name": "reach-retried",
+"toId": "bd21dda299ef552ab7e0c8d7fc60b8cb",
+"layer": 4
+},
+{
+"name": "slice-succeeded",
+"toId": "53cc8f94cea65af591ce3dd9b7083549",
+"layer": 4
+},
+{
+"name": "slice-succeeded",
+"toId": "244afa38ed5158a4a215d3f9c1c9b69c",
+"layer": 4
+},
+{
+"name": "surface-searched",
+"toId": "96e68e47d3d25f1192a7b4180424997d",
+"layer": 4
+},
+{
+"name": "well-positioned",
+"toId": "ea442e00b7ac5c0d88c9339d02a0751f",
+"layer": 4
+},
+{
+"name": "well-positioned",
+"toId": "c4a243172be551ffa28fea5436574af2",
+"layer": 4
+},
+{
+"name": "percept-id",
+"toId": "e262c4632dd85b9d980b0423d003d4bb",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -1881,6 +2086,21 @@
 "name": "completed-by-task",
 "toId": "ace1d35888ab5cce86ae4839677a53bb",
 "layer": 1
+},
+{
+"name": "looked",
+"toId": "e701aa68c58954be9b6f01ca5004e6d3",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "307a827c066253bf93e42ddba20f8626",
+"layer": 4
+},
+{
+"name": "relation",
+"toId": "f4a8026230565b2fbcd86a1f7f7c9c5a",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -4028,6 +4248,26 @@
 "name": "random-path",
 "toId": "cae00584b86e52239952323ac2f9872c",
 "layer": 2
+},
+{
+"name": "restore-held",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
 }
 ]
 },
@@ -4977,6 +5217,16 @@
 {
 "name": "task-completed",
 "toId": "32747f8e2e785008a23f7660794db720",
+"layer": 4
+},
+{
+"name": "agent-version",
+"toId": "561568a276f65cd69dce1f3015f18ca9",
+"layer": 4
+},
+{
+"name": "handle-map",
+"toId": "aabfd1a508a057908286701de03e40ec",
 "layer": 4
 }
 ],
@@ -7603,6 +7853,121 @@
 "name": "transformed-source-known",
 "toId": "0cb22b4df6994f19a64b1b5cf3729daa",
 "layer": 4
+},
+{
+"name": "boolean-flag",
+"toId": "d1c47242453b59fe89938b4a8aa56186",
+"layer": 1
+},
+{
+"name": "boolean-flag-warned",
+"toId": "5cddaa7b13b553e583be3e271524b7ea",
+"layer": 1
+},
+{
+"name": "memory-exhausted",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "memory-exhausted",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 4
+},
+{
+"name": "reid",
+"toId": "e790c654485557e39d39fc580c6d6c65",
+"layer": 4
+},
+{
+"name": "remembered-object-range",
+"toId": "0f03616858305273a4a1299e54f544eb",
+"layer": 4
+},
+{
+"name": "remembered-reachable",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 4
+},
+{
+"name": "restore-held",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "restore-held-put-down",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "restore-held-put-down",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "searches-cleared-class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "507cb11b785c5ba38ef67fafc35ee972",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "b007ced8b2cd50aa9376513a02b6d9ac",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "4fd40f3dcf5e5e7d9c19e5b605a74659",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "smem-retrieval-failed",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": 4
+},
+{
+"name": "standing-output",
+"toId": "d84a6c8c3c655d7888397aacaed36f3a",
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -7751,6 +8116,46 @@
 {
 "name": "z",
 "toId": "a506c7100731502a962117672babb39a",
+"layer": 4
+},
+{
+"name": "class",
+"toId": "b007ced8b2cd50aa9376513a02b6d9ac",
+"layer": 4
+},
+{
+"name": "class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "class",
+"toId": "4fd40f3dcf5e5e7d9c19e5b605a74659",
+"layer": 4
+},
+{
+"name": "for-object",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 4
+},
+{
+"name": "for-object",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "for-object",
+"toId": "0750f1980a005feeaba20589e0ed2636",
+"layer": 4
+},
+{
+"name": "for-object",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "for-object",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
 "layer": 4
 }
 ],
@@ -9252,6 +9657,11 @@
 {
 "name": "view-frustum",
 "toId": "d12cc0f416e35e84ba6d7ac7c0637c5a",
+"layer": 4
+},
+{
+"name": "reidentify-objects",
+"toId": "b4d5f649f50c55b98706419529c7c1e7",
 "layer": 4
 }
 ],
@@ -12318,6 +12728,41 @@
 "name": "info",
 "toId": "fc797e7d923950959249e79736e5f566",
 "layer": 2
+},
+{
+"name": "approach-retried",
+"toId": "277a89705d005715813ff46fa5363b97",
+"layer": 4
+},
+{
+"name": "approached-for-action",
+"toId": "a2bcfe7215485d5daed90987a87fc446",
+"layer": 4
+},
+{
+"name": "class-handle",
+"toId": "b007ced8b2cd50aa9376513a02b6d9ac",
+"layer": 4
+},
+{
+"name": "class-handle",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "class-handle",
+"toId": "4fd40f3dcf5e5e7d9c19e5b605a74659",
+"layer": 4
+},
+{
+"name": "slice-succeeded",
+"toId": "244afa38ed5158a4a215d3f9c1c9b69c",
+"layer": 4
+},
+{
+"name": "well-positioned",
+"toId": "ea442e00b7ac5c0d88c9339d02a0751f",
+"layer": 4
 }
 ]
 },
@@ -13241,6 +13686,21 @@
 {
 "name": "z",
 "toId": "4a1b31c1ea805c5e8280e5eb8026e395",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "307a827c066253bf93e42ddba20f8626",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "b4d1e18836d452e88b5e56cf32d678da",
+"layer": 4
+},
+{
+"name": "relation",
+"toId": "f5fb7fb8435152188624fbd505c0aead",
 "layer": 4
 }
 ]
@@ -17856,6 +18316,16 @@
 "name": "close-doors-desired",
 "toId": "a4b0fae5cf425e91a8aab53711624604",
 "layer": 4
+},
+{
+"name": "reidentify-objects",
+"toId": "f2836e3941c75f6bb30a3899e291c542",
+"layer": 4
+},
+{
+"name": "search-open-surfaces",
+"toId": "1eaf6a76af5353dd9b0ddfd3701dfdfc",
+"layer": 4
 }
 ]
 },
@@ -20054,6 +20524,11 @@
 {
 "name": "real",
 "toId": "4f17d4f09e2043a2a8b088bb28a1c9f0",
+"layer": null
+},
+{
+"name": "attribute",
+"toId": "a53e05bfb5af4b2d91156baecdf834ad",
 "layer": null
 }
 ]
@@ -23787,6 +24262,11 @@
 "name": "name",
 "toId": "374805e3d77b5bffb666600ed73346aa",
 "layer": null
+},
+{
+"name": "class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": null
 }
 ]
 },
@@ -23810,6 +24290,11 @@
 {
 "name": "name",
 "toId": "40ddb325759e5f429b8666ba75133376",
+"layer": null
+},
+{
+"name": "class",
+"toId": "4f842caf4b734775876d197f5df486dd",
 "layer": null
 }
 ]
@@ -26122,6 +26607,26 @@
 "name": "rules",
 "toId": "b19c9d7575eb5b2b902f96aca360c06b",
 "layer": 1
+},
+{
+"name": "argument4",
+"toId": "0ca800a4de225856918e27a731e37528",
+"layer": 1
+},
+{
+"name": "argument5",
+"toId": "5b1f8576f4445c2b891957ab09cd2d58",
+"layer": 1
+},
+{
+"name": "argument6",
+"toId": "3c12fbc7a13b5648b0bdea51d83da287",
+"layer": 1
+},
+{
+"name": "argument7",
+"toId": "63c8335c6f7a5643adf8b301baf0cb69",
+"layer": 1
 }
 ]
 },
@@ -26187,6 +26692,26 @@
 {
 "name": "success-status",
 "toId": "98f6954bbb89555f92ea763afcfb81f5",
+"layer": 1
+},
+{
+"name": "argument4",
+"toId": "0bc9af70869d5f3b8a3f2192a6e45aa3",
+"layer": 1
+},
+{
+"name": "argument5",
+"toId": "013cca8c0db652b88b9764cfe43db09c",
+"layer": 1
+},
+{
+"name": "argument6",
+"toId": "ad629b2ebe575b06ba61225b6fdba121",
+"layer": 1
+},
+{
+"name": "argument7",
+"toId": "15b4fc77c10052fa88ed1ff8cd43e572",
 "layer": 1
 }
 ]
@@ -27490,7 +28015,8 @@
 "id": "a4b0fae5cf425e91a8aab53711624604",
 "type": "ENUMERATION",
 "choices": [
-"false"
+"false",
+"true"
 ]
 },
 {
@@ -27668,6 +28194,655 @@
 "type": "ENUMERATION",
 "choices": [
 "egg"
+]
+},
+{
+"id": "4fd89d2f54b55ceaa8913ef0fbc5c5a5",
+"type": "ENUMERATION",
+"choices": [
+"2.1.8+lib2.53"
+]
+},
+{
+"id": "561568a276f65cd69dce1f3015f18ca9",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "version",
+"toId": "4fd89d2f54b55ceaa8913ef0fbc5c5a5",
+"layer": 4
+}
+]
+},
+{
+"id": "277a89705d005715813ff46fa5363b97",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "8c7935a898e655ecaa04e253e34ce136",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "a2bcfe7215485d5daed90987a87fc446",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "647d55fdd9455706b5583f3e9c427cc7",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "0ca800a4de225856918e27a731e37528",
+"type": "STRING"
+},
+{
+"id": "0bc9af70869d5f3b8a3f2192a6e45aa3",
+"type": "ENUMERATION",
+"choices": [
+"argument4"
+]
+},
+{
+"id": "8a4b317d54bf5671946fabe6203a564b",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "f9657f75207a527cac2ff1fc7a0b3a89",
+"layer": 1
+},
+{
+"name": "object-handle",
+"toId": "e0ef3ff2809e57c3a220271caad17857",
+"layer": 1
+}
+]
+},
+{
+"id": "5b1f8576f4445c2b891957ab09cd2d58",
+"type": "STRING"
+},
+{
+"id": "013cca8c0db652b88b9764cfe43db09c",
+"type": "ENUMERATION",
+"choices": [
+"argument5"
+]
+},
+{
+"id": "62b36b3bc88456c598a612a731e5edfd",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "e86bc931bb445cd5907bd2c5447200d9",
+"layer": 1
+},
+{
+"name": "object-handle",
+"toId": "60fa06276f51573d83a13f29bab97dcc",
+"layer": 1
+}
+]
+},
+{
+"id": "3c12fbc7a13b5648b0bdea51d83da287",
+"type": "STRING"
+},
+{
+"id": "ad629b2ebe575b06ba61225b6fdba121",
+"type": "ENUMERATION",
+"choices": [
+"argument6"
+]
+},
+{
+"id": "460d72ec7ecc50b1990e7de7b0edc016",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "67ab25aeac8a5dcd92ed80bc9d6ff582",
+"layer": 1
+},
+{
+"name": "object-handle",
+"toId": "937b1037610256098aa4e6f8203dc4fd",
+"layer": 1
+}
+]
+},
+{
+"id": "63c8335c6f7a5643adf8b301baf0cb69",
+"type": "STRING"
+},
+{
+"id": "15b4fc77c10052fa88ed1ff8cd43e572",
+"type": "ENUMERATION",
+"choices": [
+"argument7"
+]
+},
+{
+"id": "2470077fb92a522bb20c79c93f872c7d",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "d1c47242453b59fe89938b4a8aa56186",
+"type": "ENUMERATION",
+"choices": [
+"above-computed",
+"clean-up-on-success",
+"close-doors-desired",
+"desired-preferences",
+"epmem-retrieve",
+"explore",
+"explore-receptacles",
+"gps-desired-ordering",
+"hide-in-container-objects",
+"initialize-scene-with-smem",
+"mea-operator-selection",
+"optimize",
+"reidentify-objects",
+"rl",
+"search-open-surfaces",
+"smem-retrieve",
+"smem-store",
+"task-search-control",
+"view-frustum"
+]
+},
+{
+"id": "5cddaa7b13b553e583be3e271524b7ea",
+"type": "STRING"
+},
+{
+"id": "abf18b3712765cea89ee4dbad9b26288",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "d2",
+"toId": "da2a3fdadf1f5e0799de656c725b6714",
+"layer": 4
+},
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+}
+]
+},
+{
+"id": "33ae5f55f3e1589d9d5e2463a346e9b6",
+"type": "STRING"
+},
+{
+"id": "aabfd1a508a057908286701de03e40ec",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "entry",
+"toId": "07e002ddb4a35b54a552e12470189847",
+"layer": 4
+}
+]
+},
+{
+"id": "28607a5acd0f53f9ac24bdd78b610c8c",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "e701aa68c58954be9b6f01ca5004e6d3",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "307a827c066253bf93e42ddba20f8626",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "b4d1e18836d452e88b5e56cf32d678da",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "3ffe74e45cf25a0fa9de0d03909b6c31",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "200836ade3a753268f573d08f726ded8",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "6d0b442c79715305ab12d796de6fcdac",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "f43c39b8e04751599c061ce9cbc0cbca",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "e0ef3ff2809e57c3a220271caad17857",
+"layer": 1
+}
+]
+},
+{
+"id": "f61eb8ec7981520c81d535c5e9462987",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "60fa06276f51573d83a13f29bab97dcc",
+"layer": 1
+}
+]
+},
+{
+"id": "6d8fb88d645656d1bdd1469eb44bac74",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "937b1037610256098aa4e6f8203dc4fd",
+"layer": 1
+}
+]
+},
+{
+"id": "1f38f6488eed5dd68917c81875bfe87c",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "bd21dda299ef552ab7e0c8d7fc60b8cb",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "e790c654485557e39d39fc580c6d6c65",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "percept",
+"toId": "d9257f10480b5238bd198a6c22b096cb",
+"layer": 4
+}
+]
+},
+{
+"id": "d85b76f1ecfb54c1b90b4692b3572fa2",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "b4d5f649f50c55b98706419529c7c1e7",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "f2836e3941c75f6bb30a3899e291c542",
+"type": "ENUMERATION",
+"choices": [
+"false"
+]
+},
+{
+"id": "f4a8026230565b2fbcd86a1f7f7c9c5a",
+"type": "ENUMERATION",
+"choices": [
+"in",
+"on"
+]
+},
+{
+"id": "f5fb7fb8435152188624fbd505c0aead",
+"type": "STRING"
+},
+{
+"id": "0f03616858305273a4a1299e54f544eb",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "cm",
+"toId": "cb77377987df5a99b35213d4dd9fe8c2",
+"layer": 4
+},
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+}
+]
+},
+{
+"id": "b1cfa62b0fef5d2bbe0fde615f7a2202",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "1eaf6a76af5353dd9b0ddfd3701dfdfc",
+"type": "ENUMERATION",
+"choices": [
+"false"
+]
+},
+{
+"id": "53cc8f94cea65af591ce3dd9b7083549",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "244afa38ed5158a4a215d3f9c1c9b69c",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "d84a6c8c3c655d7888397aacaed36f3a",
+"type": "ENUMERATION",
+"choices": [
+"agent-version",
+"handle-map"
+]
+},
+{
+"id": "96e68e47d3d25f1192a7b4180424997d",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "ea442e00b7ac5c0d88c9339d02a0751f",
+"type": "ENUMERATION",
+"choices": [
+"false"
+]
+},
+{
+"id": "c4a243172be551ffa28fea5436574af2",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "cb77377987df5a99b35213d4dd9fe8c2",
+"type": "INTEGER"
+},
+{
+"id": "da2a3fdadf1f5e0799de656c725b6714",
+"type": "STRING"
+},
+{
+"id": "07e002ddb4a35b54a552e12470189847",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "object",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "percept",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "percept",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+}
+]
+},
+{
+"id": "f9657f75207a527cac2ff1fc7a0b3a89",
+"type": "STRING"
+},
+{
+"id": "e0ef3ff2809e57c3a220271caad17857",
+"type": "INTEGER"
+},
+{
+"id": "e86bc931bb445cd5907bd2c5447200d9",
+"type": "STRING"
+},
+{
+"id": "60fa06276f51573d83a13f29bab97dcc",
+"type": "INTEGER"
+},
+{
+"id": "67ab25aeac8a5dcd92ed80bc9d6ff582",
+"type": "STRING"
+},
+{
+"id": "937b1037610256098aa4e6f8203dc4fd",
+"type": "INTEGER"
+},
+{
+"id": "d9257f10480b5238bd198a6c22b096cb",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "candidate",
+"toId": "abc3541da40a5ef5a5cea152bd71934e",
+"layer": 4
+},
+{
+"name": "class",
+"toId": "4f842caf4b734775876d197f5df486dd",
+"layer": 4
+},
+{
+"name": "class",
+"toId": "b0899d4b4c185fcc92745aba601838b1",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "37b9afdb9b2e56979f5532be3d6a01b0",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "361eb21b58c1579597e0265b73411862",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "690a3b0be29055a6a3003e079b798090",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "a6f910a986065c758cbe4e83850c0ad1",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "handle",
+"toId": "6989fa46303c567581a49f5e82c38dff",
+"layer": 4
+},
+{
+"name": "io",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "max-d2",
+"toId": "3ca21c0132b2548d92f983cd8a4bf3ff",
+"layer": 4
+}
+]
+},
+{
+"id": "abc3541da40a5ef5a5cea152bd71934e",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "best-for-object",
+"toId": "69f6f26d7a0a5f77ac8c67642103c9fd",
+"layer": 4
+},
+{
+"name": "best-for-percept",
+"toId": "a0115549e42c55e68a8c577144241f8f",
+"layer": 4
+},
+{
+"name": "by",
+"toId": "e5a497b028a456099754f839fef3c23a",
+"layer": 4
+},
+{
+"name": "d2",
+"toId": "55cebf2212bd5b81b6034bf7637488c6",
+"layer": 4
+},
+{
+"name": "object",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "ratio-x",
+"toId": "21fec2dbc6c4586db31116b13282ea22",
+"layer": 4
+},
+{
+"name": "ratio-y",
+"toId": "10d1d718789e53e4a83a23bef83b4f07",
+"layer": 4
+},
+{
+"name": "ratio-z",
+"toId": "0a6ed77a645f584f9a9deccc272f1bb1",
+"layer": 4
+},
+{
+"name": "within",
+"toId": "5f10e1c35aa85d1492dacbf6b4293d71",
+"layer": 4
+}
+]
+},
+{
+"id": "3ca21c0132b2548d92f983cd8a4bf3ff",
+"type": "FLOAT"
+},
+{
+"id": "69f6f26d7a0a5f77ac8c67642103c9fd",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "a0115549e42c55e68a8c577144241f8f",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "e5a497b028a456099754f839fef3c23a",
+"type": "ENUMERATION",
+"choices": [
+"features",
+"holding",
+"location"
+]
+},
+{
+"id": "55cebf2212bd5b81b6034bf7637488c6",
+"type": "FLOAT"
+},
+{
+"id": "e262c4632dd85b9d980b0423d003d4bb",
+"type": "STRING"
+},
+{
+"id": "21fec2dbc6c4586db31116b13282ea22",
+"type": "INTEGER"
+},
+{
+"id": "10d1d718789e53e4a83a23bef83b4f07",
+"type": "INTEGER"
+},
+{
+"id": "0a6ed77a645f584f9a9deccc272f1bb1",
+"type": "INTEGER"
+},
+{
+"id": "5f10e1c35aa85d1492dacbf6b4293d71",
+"type": "ENUMERATION",
+"choices": [
+"true"
 ]
 }
 ],

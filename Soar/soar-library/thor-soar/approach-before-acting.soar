@@ -1,0 +1,89 @@
+## approach-before-acting.soar -- thor-soar: 4 elaborations, 1 application.
+## Port from THOR-Soar (agent 2.0.0; L20-063), 28 Dec 2026.
+## Before open or close, walk up to the object unless the input-link says that the agent is well positioned for it
+## (^well-positioned true: in front of its usable side, object in view). Being within reach is not enough: from the side of
+## a fridge the agent cannot see inside it once it is open. The external rules (thor-soar*apply*operator*external*
+## perform-action*argument1 and *argument2*no-handle2) wait while argument 1 is ^well-positioned false and not
+## ^approached-for-action. An object without ^well-positioned (an older connector, or an object from memory) is not held up.
+
+## Apply open or close, not well positioned -> an approach command.
+sp {thor-soar*apply*approach-before-acting*approach
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^action-handle << open close >>
+               ^pre-conditions-satisfied true
+               ^argument1 <object>)
+   (<object> ^object-handle <handle>
+             ^well-positioned false
+            -^approached-for-action true)
+  -{(<output> ^perform-action <pending>)            # an approach already under way
+    (<pending> ^for-object <handle>
+              -^status)}
+-->
+   (log 1 (crlf) |Approach | <handle> | before acting on it.|)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name approach
+              ^object <handle>
+              ^for-object <handle>)
+}
+
+## Elaborate approached-for-action: the motor system has reported back. An error also ends the approach, so an object that
+## cannot be approached is still acted on from where the agent is.
+## This must match on the top state: agent-world*elaborate*output-link*remove-command (top state) removes a successful
+## command in the same elaboration cycle, and Soar fires top-state rules before rules of the substate where open or close is
+## selected, so a substate version never saw the success and approached for ever.
+sp {thor-soar*elaborate*approach-before-acting*approached
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action <perform>
+              ^scene.objects.object <object>)
+   (<object> ^object-handle <handle>)
+   (<perform> ^name approach
+              ^for-object <handle>
+              ^status { << success complete error failure >> <status> })
+-->
+   (log 1 (crlf) |Approached | <handle> | (| <status> |).|)
+   (<object> ^approached-for-action true)
+}
+
+## Elaborate approached-for-action removal. The mark only means "approached since the agent last went somewhere else".
+sp {thor-soar*elaborate*approach-before-acting*clear*approach-other
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action <perform>
+              ^scene.objects.object <object>)
+   (<perform> ^name approach
+              ^object <> <handle>)
+   (<object> ^object-handle <handle>
+             ^approached-for-action true)
+-->
+   (<object> ^approached-for-action true -)
+}
+
+sp {thor-soar*elaborate*approach-before-acting*clear*approach-bbox
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action.name approach-bbox
+              ^scene.objects.object <object>)
+   (<object> ^approached-for-action true)
+-->
+   (<object> ^approached-for-action true -)
+}
+
+## With the frustum on, an object out of view leaves the input-link, and its scene copy would keep a stale ^well-positioned
+## true after the agent moves.
+sp {thor-soar*elaborate*approach-before-acting*forget-well-positioned
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> ^well-positioned true
+            -^derived-from-input)
+-->
+   (<object> ^well-positioned true -)
+}

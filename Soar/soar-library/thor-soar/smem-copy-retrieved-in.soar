@@ -1,4 +1,4 @@
-## smem-copy-retrieved-in.soar -- thor-soar: 1 proposal, 1 compare, 6 applications.
+## smem-copy-retrieved-in.soar -- thor-soar: 2 elaborations, 1 proposal, 1 compare, 8 applications.
 
 ## Propose smem-copy-retrieved-in.
 sp {thor-soar*propose*smem-copy-retrieved-in
@@ -45,6 +45,7 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-in
          ^argument4 <new-arg2>)
   -{(<scene-objects> ^object <scene-object>)
     (<scene-object> ^object-handle <smem-container-handle>)}  # any scene object with this handle, not only one from input
+  -(<op> ^existing-container)   # with re-identification: a scene object where the container should be (below)
 -->
    (<scene> ^in <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -75,6 +76,7 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on
          ^argument4 <new-arg2>)
   -{(<scene-objects> ^object <scene-object>)
     (<scene-object> ^object-handle <smem-container-handle>)}  # any scene object with this handle, not only one from input
+  -(<op> ^existing-container)   # with re-identification: a scene object where the container should be (below)
 -->
    (<scene> ^on <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -93,6 +95,7 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on
 sp {thor-soar*apply*smem-copy-retrieved-in*create-in*argument2-exist
    (state <s> ^problem-space.name thor-world
               ^operator <op>
+              ^flags.reidentify-objects false
               ^external-top-state.scene <scene>
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
@@ -120,6 +123,7 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-in*argument2-exist
 sp {thor-soar*apply*smem-copy-retrieved-in*create-on*argument2-exist
    (state <s> ^problem-space.name thor-world
               ^operator <op>
+              ^flags.reidentify-objects false
               ^external-top-state.scene <scene>
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
@@ -178,4 +182,95 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-argument2
    (<argument2> ^{ <> smem-stored <> derived-from-input <> category <> contains-object-handle <> visible <> reachable  <> in-view <> anchored  <> accessible  <> confirmed <attribute> } <value>)
 -->
    (<new-arg2> ^<attribute> <value>)
+}
+
+## ---- With re-identification (port from THOR-Soar, agent 2.1.0; 28 Dec 2026) ----
+## The remembered container has the handle of semantic memory (Fridge40), which the scene object can lack. It is the
+## nearest scene object of its class within 0.6 m of the remembered position.
+
+## Elaborate smem-copy-retrieved-in container-candidate.
+sp {thor-soar*elaborate*smem-copy-retrieved-in*container-candidate*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^flags.reidentify-objects true
+              ^external-top-state.scene.objects.object <scene-object>)
+   (<op> ^name smem-copy-retrieved-in
+         ^argument1 <in>)
+   (<in> ^argument2 <container>)
+   (<container> ^class <class>
+                ^x <x> ^y <y> ^z <z>)
+   (<scene-object> ^class <class>
+                  -^location-unknown true
+                   ^x <x2> ^y <y2> ^z <z2>)
+-->
+   (<op> ^container-candidate <cc>)
+   (<cc> ^object <scene-object>
+         ^d2 (+ (* (- <x> <x2>) (- <x> <x2>))
+                (* (- <y> <y2>) (- <y> <y2>))
+                (* (- <z> <z2>) (- <z> <z2>))))
+}
+
+## Elaborate smem-copy-retrieved-in existing-container: the nearest candidate.
+sp {thor-soar*elaborate*smem-copy-retrieved-in*existing-container*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +
+              ^flags.reidentify-objects true)
+   (<op> ^name smem-copy-retrieved-in
+         ^container-candidate <cc>)
+   (<cc> ^object <scene-object>
+         ^d2 { <d> < 0.36 })
+  -{(<op> ^container-candidate { <> <cc> <cc2> })
+    (<cc2> ^d2 < <d>)}
+-->
+   (<op> ^existing-container <scene-object>)
+}
+
+## Apply smem-copy-retrieved-in, existing container -> sets in.
+sp {thor-soar*apply*smem-copy-retrieved-in*create-in*argument2-exist*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^flags.reidentify-objects true
+              ^external-top-state.scene <scene>
+              ^retrieved-in <in>)
+   (<scene> ^objects <scene-objects>)
+   (<op> ^name smem-copy-retrieved-in
+         ^existing-container <scene-object>
+         ^argument1 <in>
+         ^argument2 <new-in>
+         ^argument3 <new-arg1>)
+   (<in> ^argument1.class <class>
+         ^argument1-class <class>)
+-->
+   (<scene> ^in <new-in>)
+   (<new-in> ^argument1 <new-arg1>
+             ^argument2 <scene-object>
+             ^argument1-class <class>)
+   (<scene-objects> ^object <new-arg1>)
+   (<new-arg1> ^memory-retrieved true
+               ^anchored true)
+}
+
+## Apply smem-copy-retrieved-in, existing container -> sets on.
+sp {thor-soar*apply*smem-copy-retrieved-in*create-on*argument2-exist*reidentify
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^flags.reidentify-objects true
+              ^external-top-state.scene <scene>
+              ^retrieved-in <in>)
+   (<scene> ^objects <scene-objects>)
+   (<op> ^name smem-copy-retrieved-in
+         ^existing-container <scene-object>
+         ^argument1 <in>
+         ^argument2 <new-in>
+         ^argument3 <new-arg1>)
+   (<in> ^argument1.class <class>
+        -^argument1-class <class>)
+-->
+   (<scene> ^on <new-in>)
+   (<new-in> ^argument1 <new-arg1>
+             ^argument2 <scene-object>
+             ^argument1-class <class>)
+   (<scene-objects> ^object <new-arg1>)
+   (<new-arg1> ^memory-retrieved true
+               ^anchored true)
 }
