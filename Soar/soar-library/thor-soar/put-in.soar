@@ -1,4 +1,4 @@
-## put-in.soar -- thor-soar: 2 proposals, 3 compares, 5 applications.
+## put-in.soar -- thor-soar: 1 proposal, 3 compares, 5 applications.
 
 ## Propose put-in.
 ## MEA Proposal
@@ -248,25 +248,3 @@ sp {thor-soar*apply*put-in*internal*on
                            false -)
 }
 
-## Propose put-in.
-## Non MEA Selection
-sp {thor-soar*propose*put-in
-   (state <s> ^problem-space.name << thor-world store >>
-              ^flags <flags>
-              ^world.objects.object <container-object>
-              ^world.holding-object <holding-object>)
-   (<flags> ^mea-operator-selection false)
-   (<container-object> ^reachable true
-                       ^open true
-                       ^receptacle true)
-   (<holding-object> ^object-handle <> none)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name put-in
-               ^task-operator true
-               ^action-handle put-down
-               ^argument2 <holding-object>  ## Not really necessary as always puts down what it is holding.
-               ^argument1 <container-object>  ## allows for automatic application rule for external execution
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}

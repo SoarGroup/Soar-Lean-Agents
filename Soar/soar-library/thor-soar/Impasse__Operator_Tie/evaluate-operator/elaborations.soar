@@ -38,7 +38,7 @@ sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*tw
              -^applied-lookahead true
               ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
-   (<operator> ^name { << discard put-on put-in store cook cook-stove cook-microwave make-coffee >> <name> }
+   (<operator> ^name { << discard put-on put-in store cook-stove cook-microwave make-coffee >> <name> }
                ^argument2.object-handle <container-object-handle>
                ^argument1.object-handle <object-handle>)
    (<look-ahead-operator> ^name <name>
@@ -75,7 +75,7 @@ sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*tw
              -^applied-lookahead true
               ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
-   (<operator> ^name { << discard put-on put-in store cook cook-stove cook-microwave make-coffee >> <name> }
+   (<operator> ^name { << discard put-on put-in store cook-stove cook-microwave make-coffee >> <name> }
                ^desireds.world-context.objects.object <unbound-object>
                ^argument1.object-handle <unbound-object-handle1>
                ^argument2.object-handle <container-object-handle>)
@@ -96,7 +96,7 @@ sp {thor-soar*elaborate*evaluate-operator*state*look-ahead-operator*duplicate*tw
              -^applied-lookahead true
               ^operator { <operator> <> <look-ahead-operator> } +
               ^look-ahead-operator <look-ahead-operator>)
-   (<operator> ^name { << discard put-on put-in store cook cook-stove cook-microwave make-coffee >> <name> }
+   (<operator> ^name { << discard put-on put-in store cook-stove cook-microwave make-coffee >> <name> }
                ^argument1.anchored true
                ^argument2.object-handle <container-object-handle>)
    (<look-ahead-operator> ^name <name>

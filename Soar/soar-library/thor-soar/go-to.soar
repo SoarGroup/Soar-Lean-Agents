@@ -1,4 +1,4 @@
-## go-to.soar -- thor-soar: 1 elaboration, 5 proposals, 2 compares, 29 applications.
+## go-to.soar -- thor-soar: 1 elaboration, 4 proposals, 2 compares, 29 applications.
 
 ## Propose go-to.
 ## MEA Selection
@@ -898,24 +898,6 @@ sp {thor-soar*apply*go-to*flush*looked-at
 -->
    (<object> ^looked-at true -
                         false)
-}
-
-## Propose go-to.
-## Non MEA Selection
-sp {thor-soar*propose*go-reachable-object
-   (state <s> ^problem-space.name << move thor-world >>
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>
-             -^world.holding-object.object-handle <object-handle>)
-   (<object> ^object-handle <object-handle>
-             ^reachable false)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name go-to
-               ^task-operator true
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
 }
 
 ## Moved from from-agent-world (30 Nov 2026).

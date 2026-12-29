@@ -1,4 +1,4 @@
-## open-container.soar -- thor-soar: 4 proposals, 4 compares, 2 applications.
+## open-container.soar -- thor-soar: 2 proposals, 4 compares, 2 applications.
 
 ## Propose open-container.
 ## MEA Selection
@@ -206,44 +206,3 @@ sp {thor-soar*apply*open-container*internal*reachable*visible
                                   true)
 }
 
-## Propose open-container.
-## Non MEA Selection
-sp {thor-soar*propose*open-container*activatable
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.holding-object.object-handle none
-              ^world.objects.object <container-object>)
-   (<container-object> ^reachable true
-                       ^open false
-                       ^activated false
-                       ^activatable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name open-container
-               ^task-operator true
-               ^action-handle open
-               ^argument1 <container-object>
-               ^argument2 1.0
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}
-
-## Propose open-container.
-sp {thor-soar*propose*open-container*not-activatable
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.holding-object.object-handle none
-              ^world.objects.object <container-object>)
-   (<container-object> ^reachable true
-                       ^open false
-                       ^activatable false)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name open-container
-               ^task-operator true
-               ^action-handle open
-               ^argument1 <container-object>
-               ^argument2 1.0
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}

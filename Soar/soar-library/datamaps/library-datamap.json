@@ -2317,6 +2317,26 @@
 "name": "visited-all-objects",
 "toId": "9ee668c93e49571e820d6e1017f38c37",
 "layer": 4
+},
+{
+"name": "storage-counter",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": 4
+},
+{
+"name": "storage-counter",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "storage-counter",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": 4
+},
+{
+"name": "storage-counter",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -25601,6 +25621,11 @@
 "name": "world",
 "toId": "c09feb3b702b540c925afa2ff65f9505",
 "layer": null
+},
+{
+"name": "counter-item",
+"toId": "1329a45118ad5f8eb040b3c547f4b063",
+"layer": null
 }
 ]
 },
@@ -25688,6 +25713,21 @@
 "name": "name",
 "toId": "8d91e3c7249b59f7aed2bc1d80640842",
 "layer": null
+},
+{
+"name": "counter-handle",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": null
+},
+{
+"name": "counter-handle",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": null
+},
+{
+"name": "desired",
+"toId": "241dc5ffe7694167ae4ae5fecb6ce3a5",
+"layer": null
 }
 ]
 },
@@ -25695,6 +25735,7 @@
 "id": "8d91e3c7249b59f7aed2bc1d80640842",
 "type": "ENUMERATION",
 "choices": [
+"choose-storage-counter",
 "clean-surface"
 ]
 },
@@ -29122,6 +29163,41 @@
 "false",
 "true"
 ]
+},
+{
+"id": "1329a45118ad5f8eb040b3c547f4b063",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "counter-handle",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": null
+},
+{
+"name": "counter-handle",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": null
+},
+{
+"name": "object-handle",
+"toId": "afc4e7afffe25c508cb6b120028f9da0",
+"layer": null
+},
+{
+"name": "object-handle",
+"toId": "41604c7f97a257f08bf81ce561d086c9",
+"layer": null
+},
+{
+"name": "rank",
+"toId": "ffeb07a8f0965d98bb88ff880990d282",
+"layer": null
+}
+]
+},
+{
+"id": "ffeb07a8f0965d98bb88ff880990d282",
+"type": "INTEGER"
 }
 ],
 "substates": {

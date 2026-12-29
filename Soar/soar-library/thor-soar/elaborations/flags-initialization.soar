@@ -18,7 +18,7 @@ sp {thor-soar*elaborate*init-thor-soar*flags
             ^clean-up-on-success false        # If true, will clean up after a top-state successful desireds (close doors, turn off the faucet). Haven't tested recently.
             ^close-doors-desired true         # (true for the v2.50 release, 6 Dec 2026, JL) If true, a ^close-doors true desired is added to the task's desireds before it is attempted (add-close-doors-desired.soar).
             ^above-computed false             # If true, will compute above relationships automatically
-            ^mea-operator-selection true      # If true use means-ends analysis to propose operators instead of pure forward search (preconditions satisfied). Not kept up to date. Always true.
+            ^mea-operator-selection true      # If true use means-ends analysis to propose operators. Always true: the forward-search proposals for false were removed in v2.66.
             ^cost-metric time                 # none/unit/time. time recommended: the cost of a look-ahead path is the elapsed time (action times), which makes iterative-step tie-impasse meaningful.
             ^explore false                    # Will explore room looking for objects - only needed if view-frustum true (scan-room is proposed when view-frustum is true)
             ^explore-receptacles false        # Will open all closed receptacles and look to see what is inside
@@ -84,7 +84,7 @@ sp {thor-soar*elaborate*init-thor-soar*boolean-flag
 sp {thor-soar*elaborate*top-state*flags*agent-mode*from*input-link
    (state <s> ^superstate nil
               ^io.input-link.agent-mode <agent-mode>
-              ^flags <flags>)
+              ^flag-override <flags>)
 -->
    (<flags> ^agent-mode <agent-mode>)
 }
@@ -95,8 +95,8 @@ sp {thor-soar*elaborate*top-state*flags*agent-mode*from*input-link
 sp {thor-soar*elaborate*init-thor-soar*flags*desireds-source*profile*jel
    (state <s> ^superstate nil
               ^top-state <s>
-              ^flags <flags>)
-   (<flags> ^profile JEL)
+              ^flags.profile JEL
+              ^flag-override <flags>)
 -->
    (<flags> ^desireds-source elaboration)
 }
@@ -107,12 +107,13 @@ sp {thor-soar*elaborate*init-thor-soar*flags*desired*from-run-file
    (state <s> ^superstate nil
               ^io.input-link.task-name <task>
               ^external-top-state <s>
-              ^flags <flags>)
+              ^flags <flags>
+              ^flag-override <flag-override>)
    (<flags> ^desireds-source elaboration
             ^explore false
             ^explore-receptacles false)
 -->
-   (<flags> ^desired-selection <task>)
+   (<flag-override> ^desired-selection <task>)
 }
 
 ## Elaborate init-thor-soar flags desired -> sets desired-selection.
@@ -123,13 +124,14 @@ sp {thor-soar*elaborate*init-thor-soar*flags*desired
    (state <s> ^superstate nil
               ^io.input-link <input-link>
               ^external-top-state <s>
-              ^flags <flags>)
+              ^flags <flags>
+              ^flag-override <flag-override>)
   -(<input-link> ^task-name)
    (<flags> ^desireds-source elaboration
             ^explore false
             ^explore-receptacles false)
 -->
-   (<flags> ^desired-selection
+   (<flag-override> ^desired-selection
 #                              reachable-potato55
 #                               reachable-potato-class
 #                               holding-potato55

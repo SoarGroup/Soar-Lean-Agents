@@ -1,4 +1,4 @@
-## turn-on.soar -- thor-soar: 3 proposals, 6 applications.
+## turn-on.soar -- thor-soar: 2 proposals, 6 applications.
 
 ## Propose turn-on.
 ## MEA Selection. How long a machine runs is not part of the desired: it is found by the duration elaborations below
@@ -280,26 +280,6 @@ sp {thor-soar*apply*turn-on*internal*activate*on
    (log 1 (crlf) |Apply Turn-on: | <object-handle> | internal.|)
    (<object> ^activated false -
                         true)
-}
-
-## Propose turn-on.
-## Non MEA Selection
-sp {thor-soar*propose*turn-on
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>
-              ^world.holding-object.object-handle none)
-   (<object> ^reachable true
-             ^activatable true
-             ^activated false)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name turn-on
-               ^task-operator true
-               ^action-handle turn-on
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
 }
 
 ## Duration of a turn-on (JL, 30 Nov 2026). How long a machine runs is found from what it holds and the constants, not

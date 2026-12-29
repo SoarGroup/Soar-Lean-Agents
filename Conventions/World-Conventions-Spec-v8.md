@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 02:58 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 14:17 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -5401,7 +5401,7 @@ Task, composite and non-task operators.
 
 *Source:* agent-world/elaborations/achieved-desired-operators.soar:agent-world\*elaborate\*operator\*acheived-all-next-desireds, \*pre-conditions-satisfied
 
-**L9-003** (Requirement, library: agent-world, status: Accepted, formerly W-TOP-003) — ^avoid-desired, ^preferred-desired and the related desired preferences affect an operator only if the operator records the desired it serves as ^super-desired, with the same identifier. Operators proposed without testing a desired (forward-search proposals under ^flags.mea-operator-selection false, exploration operators, and suboperators that implement a superoperator) have no ^super-desired, so desired preferences do not apply to them.
+**L9-003** (Requirement, library: agent-world, status: Accepted, formerly W-TOP-003) — ^avoid-desired, ^preferred-desired and the related desired preferences affect an operator only if the operator records the desired it serves as ^super-desired, with the same identifier. Operators proposed without testing a desired (forward-search proposals, exploration operators, and suboperators that implement a superoperator) have no ^super-desired, so desired preferences do not apply to them.
 
 *Rationale:* Library search control joins on ^super-desired identity.
 
@@ -6666,7 +6666,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
-**L13-031** (Requirement, library: object-world, capacity: grounding, status: Accepted) — Once the agent has looked, memory counts as perception. An object that memory places in an open, reachable container or on a reachable surface, where the agent has looked (^looked-at true on the object), is treated as present and reachable although perception does not report it. The action that uses it confirms or refutes it: if the action fails, the object is marked (for example ^pick-up-failed) and searched for again.
+**L13-031** (Requirement, library: object-world, capacity: grounding, status: Accepted) — Once the agent has looked, memory counts as perception. An object that memory places in an open, reachable container or on a reachable surface, where the agent has looked (^looked-at true on the object), is treated as present and reachable although perception does not report it. The action that uses it confirms or refutes it: if the action fails, the object is marked (in Thor-Soar, ^memory-reach-failed) and searched for again.
 
 *Rationale:* Some objects are real but invisible to the detector (a knife at the back of a drawer under the counter lip, a knife standing upright, a cracked egg, small slices).
 
@@ -9228,7 +9228,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Constants"
 
-**L20-002** (Choice, library: thor-soar, status: Accepted, formerly W-FLG-008) — Thor flags also include clean-up-on-success, desireds-source, desired-selection, mea-operator-selection, cost-metric and close-doors-desired (default true: add a desired that every container opened during the task is closed, through add-close-doors-desired, L8-003).
+**L20-002** (Choice, library: thor-soar, status: Accepted, formerly W-FLG-008) — Thor flags also include clean-up-on-success, desireds-source, desired-selection, mea-operator-selection (always true: thor-soar has no forward-search proposals since library v2.66), cost-metric and close-doors-desired (default true: add a desired that every container opened during the task is closed, through add-close-doors-desired, L8-003).
 
 *Rationale:* Experiment configuration.
 
@@ -9348,7 +9348,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* selection-world/.../elaborations.soar:selection-world\*elaborate\*evaluate-operator\*default-state-copy-self, \*self\*io\*pose, \*self\*pose
 
-**L20-060** (Requirement, library: thor-soar, status: Accepted) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. ^contains-object-handle has a variant of its own: with the view frustum on, a closed container keeps what it listed while it was open (L20-059). Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^pick-up-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
+**L20-060** (Requirement, library: thor-soar, status: Accepted) — thor-soar\*elaborate\*update-scene-object-visible\*remove-changed-feature (and its variants) removes any scene-object attribute that the input-link object lacks, unless it is on the rule's list of internal attributes. ^contains-object-handle has a variant of its own: with the view frustum on, a closed container keeps what it listed while it was open (L20-059). Every attribute the agent adds to a scene object itself (a search mark, ^looked-at, ^memory-reach-failed, ^approached-for-action ...) is added to that list in every variant of the rule.
 
 *Rationale:* The rule keeps perceived features in step with input; it cannot tell an internal mark from a stale perceived one.
 

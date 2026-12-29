@@ -1,4 +1,4 @@
-## put-on.soar -- thor-soar: 1 elaboration, 3 proposals, 4 compares, 1 application.
+## put-on.soar -- thor-soar: 1 elaboration, 2 proposals, 4 compares, 1 application.
 
 ## Propose put-on.
 sp {thor-soar*propose*put-on*mea1
@@ -187,23 +187,3 @@ sp {thor-soar*elaborate*put-on*external*x-y-x
                      ^z <z> -)
 }
 
-## Propose put-on.
-## Non MEA
-sp {thor-soar*propose*put-on
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.holding-object <holding-object>
-              ^world.objects.object <location-object>)
-   (<holding-object> ^object-handle <> none)
-   (<location-object> ^surface true
-                      ^reachable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name put-on
-               ^task-operator true
-               ^action-handle put-down
-               ^argument2 <holding-object>
-               ^argument1 <location-object>
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}

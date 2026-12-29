@@ -1,4 +1,4 @@
-## turn-off.soar -- thor-soar: 2 proposals, 1 application.
+## turn-off.soar -- thor-soar: 1 proposal, 1 application.
 
 ## Propose turn-off.
 sp {thor-soar*propose*turn-off*mea
@@ -49,23 +49,3 @@ sp {thor-soar*apply*turn-off*internal
                         true -)
 }
 
-## Propose turn-off.
-## Non MEA Selection
-sp {thor-soar*propose*turn-off-object
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world <world>)
-   (<world> ^objects.object <object>
-            ^holding-object.object-handle none)
-   (<object> ^reachable true
-             ^activatable true
-             ^activated true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name turn-off
-               ^task-operator true
-               ^action-handle turn-off
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}

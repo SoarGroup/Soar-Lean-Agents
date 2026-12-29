@@ -1,4 +1,4 @@
-## clean-object.soar -- thor-soar: 2 proposals, 1 compare, 1 application.
+## clean-object.soar -- thor-soar: 1 proposal, 1 compare, 1 application.
 
 ## Propose clean-object.
 ## MEA Selection
@@ -69,22 +69,3 @@ sp {thor-soar*apply*clean-object*internal
                            false)
 }
 
-## Propose clean-object.
-## Non MEA Selection
-sp {thor-soar*propose*clean-object
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>)
-   (<object> ^dirty true
-             ^cook-state raw
-             ^reachable true
-             ^dirtyable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name clean-object
-               ^task-operator true
-               ^action-handle clean
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}

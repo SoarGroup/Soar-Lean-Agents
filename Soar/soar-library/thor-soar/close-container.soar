@@ -1,4 +1,4 @@
-## close-container.soar -- thor-soar: 5 proposals, 10 compares, 5 applications.
+## close-container.soar -- thor-soar: 4 proposals, 10 compares, 5 applications.
 
 ## Propose close-container.
 ## MEA Selection
@@ -333,25 +333,6 @@ sp {thor-soar*apply*close-container*internal*distance
 -->
    (<object> ^looked-at true -
                         false)
-}
-
-## Propose close-container.
-## Non MEA Selection
-sp {thor-soar*propose*close-container
-   (state <s> ^problem-space.name << move thor-world store >>
-              ^flags.mea-operator-selection false
-              ^world.objects.object <container-object>)
-   (<container-object> ^reachable true
-                       ^open true
-                       ^openable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name close-container
-               ^task-operator true
-               ^action-handle close
-               ^argument1 <container-object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
 }
 
 ## Preference for close-container-reject-desired-open super-desireds-open.
