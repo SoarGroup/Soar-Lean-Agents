@@ -1,4 +1,4 @@
-## open-container.soar -- thor-soar: 2 proposals, 4 compares, 2 applications.
+## open-container.soar -- thor-soar: 3 proposals, 6 compares, 2 applications.
 
 ## Propose open-container.
 ## MEA Selection
@@ -102,6 +102,92 @@ sp {thor-soar*compare*open-container*indifferent
 -->
    (<s> ^operator <op1> = <op2>
         ^indifferent-operator <op1> <op2>)
+}
+
+## Preference for reject put-down before-container-reached (v2.71, 29 Dec 2026).
+## The hand has to be empty to open a container. When it holds what goes into the container, carry it to the container
+## first, and put it down there (not where it was picked up).
+sp {thor-soar*compare*open-container*reject*put-down*before-container-reached
+   (state <s> ^problem-space.name thor-world
+              ^real true
+              ^superstate <ss>
+              ^world <world>
+              ^operator <operator> +)
+   (<ss> ^operator <so>
+         ^superstate.operator <sso>)
+   (<so> ^name open-container
+         ^argument1.object-handle <container-object-handle>)
+   (<sso> ^name put-in
+          ^argument1.object-handle <container-object-handle>
+          ^argument2.object-handle <object-handle>)
+   (<world> ^holding-object.object-handle <object-handle>
+            ^objects.object <container-object>)
+   (<container-object> ^object-handle <container-object-handle>
+                       ^class << drawer fridge cabinet >>
+                       ^z < 1.5
+                       ^reachable false)
+  -(<container-object> ^class << drawer fridge >>
+                       ^z >= 0.9)
+   (<operator> ^name << put-on put-in >>)
+-->
+   (<s> ^operator <operator> -)
+}
+
+## Propose look-at for the surface where the object was put down by the container (v2.71, 29 Dec 2026).
+## The object was put down on a surface within reach and is not in view: look at the surface before walking to it, because
+## walking would leave the container again.
+sp {thor-soar*propose*look-at*surface-by-container
+   (state <s> ^problem-space.name thor-world
+              ^real true
+              ^superstate <ss>
+              ^world <world>)
+   (<ss> ^operator <so>
+         ^superstate.operator <sso>)
+   (<so> ^name get-object
+         ^argument1.object-handle <object-handle>)
+   (<sso> ^name put-in
+          ^argument1.object-handle <container-object-handle>
+          ^argument2.object-handle <object-handle>)
+   (<world> ^anchored-world true
+            ^objects.object <container-object> <object>
+            ^on <on>)
+   (<container-object> ^object-handle <container-object-handle>
+                       ^class << drawer fridge cabinet >>
+                       ^z < 1.5
+                       ^reachable true)
+  -(<container-object> ^class << drawer fridge >>
+                       ^z >= 0.9)
+   (<object> ^object-handle <object-handle>
+             ^in-view false
+             ^reachable false
+            -^x)
+   (<on> ^argument1 <object>
+         ^argument2 <surface>)
+   (<surface> ^object-handle <surface-handle>
+              ^reachable true
+              ^looked-at false
+              ^x <x>)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name look-at
+               ^by-container true
+               ^pre-conditions-satisfied true
+               ^task-operator true
+               ^action-handle look-at
+               ^argument1 <surface>
+               ^argument-count 1)
+}
+
+## Preference for look-at surface-by-container over go-to (v2.71, 29 Dec 2026).
+sp {thor-soar*compare*look-at*surface-by-container*reject*go-to
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> } +)
+   (<op1> ^name look-at
+          ^by-container true)
+   (<op2> ^name go-to)
+-->
+   (<s> ^operator <op2> -)
 }
 
 ## Preference for open-container better-than go-to: open the container that holds an object before going to the object.
