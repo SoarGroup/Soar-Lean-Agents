@@ -3,6 +3,31 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.69 — run mode environment-end, a limit on waiting for a command, a failure reward (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026: answers to the review of the conventions, C8, C9, G2, G5, G7, G8 and the smaller contradiction on L18-007).
+- **Run mode environment-end** (C8: "add a run mode for it"; L8-031, L3-093, L19-001, L19-007). For an environment that signals that the task instance has ended. The task turns the signal into ^environment-ended true on the top state. Until then goal-completed is rejected; when the task has succeeded or failed, the task operators are rejected too, so the agent waits and does not undo its goal. At the signal the run ends as usual, or, when the task has neither succeeded nor failed, with ^ending environment and ^result failure. The top state is not declared stuck in this mode. single-task (the default) and ongoing are unchanged.
+- **An interrupt only when asked for** (C9; L10-016). agent-world*apply*operator*external*report*failed-action*event interrupted the run at every output error while the language layer was in use, whatever ^flags.output-error said. It now only records the event; output-error interrupt still interrupts (failed-operators.soar).
+- **Optional limit on waiting for a command** (G2: "optional limit"; new row L10-023). With ^flags.output-wait-limit <n>, a command without a final status after n decisions of waiting gets the status no-response and is then handled as any other output error (L10-019). The flag has no default, so nothing changes without it. New operator output-wait (Impasse__State_No-Change/output-wait.soar) counts the decisions, as stuck-wait does.
+- **Reward for failure** (G8: "add it to the library as -1.0"; L11-006, L11-007). With ^flags.rl true a state whose ^failure is its ^desireds gets reward -1.0, and then no success reward. The mac-rl agent gave this reward itself; its rule is removed.
+- **go-to with a locked object** (L18-007). agent-world no longer rejects go-to when a pending event uses the object. Thor-Soar's own rule already excepted go-to, but agent-world's rule rejected it anyway.
+- **List of reserved attributes** (G7; L6-004). state-attributes.md lists every state attribute that the library's rules use (128 that an operator must not have, 19 that the library also uses on operators). tools/state_attributes.py makes it from the rules; the release checklist has a line to run it again.
+- **Goal limit** (G5; new row L16-051). Generators that raise ^max-evaluation-depth above 20 also raise Soar's max-goal-depth to twice the depth plus 10 (the library sets 50): solution_length.py for the Rosie tasks, and both SoarLean paths (SoarLean-2026-12-29-candidate.zip). Only 8-men-on-a-raft (24 steps) changes; it is regenerated.
+- **Rules that no task can use, removed** (thor-soar, 14 rules; L20-046). Nothing makes ^desired.dishes-clean or ^desired.explore-in-receptacle-handle. Removed for the first: the four rules that mark it achieved or unachieved, and its attention rule. Removed for the second: explore-in-receptacle-object.soar (9 rules). The legacy FloorPlan1 task clean-dishes, which is not loaded, used ^dishes-clean.
+- **clean-dishwasher stays** (JL, 29 Dec 2026), although nothing proposes it now. A task that uses it makes the desired ^dishes-clean and marks it achieved and unachieved itself.
+- **Rules that wait for the language layer, kept.** The readmes of agent-world, object-world and thor-soar now say that ^events, ^interaction-stack and ^completed-task are created by instruction processing, which the library does not load.
+- **What a task supplies** (selection-world/_readme.soar): the list written in v2.66 now has ^indifferent-operator (v2.68).
+- **Readmes and file headers**: rule counts of the achieved-desireds files corrected (v2.67 added 10 rules).
+- **C4, a win in a game is a success** (L14-063): no task marks a win ^required-success, so no rule changes; the text of the rows follows.
+- Datamaps: ^environment-ended, ^output-wait, ^waiting-command, ^output-wait-limit; projects reassembled, 0 missing attributes.
+- **Tests** (29 Dec 2026). Compared with v2.68; soar-sml 9.6.5 for the library test set, Soar 9.6.6a2 otherwise.
+  - New cases (Soar-library-dev/testset/run-end-and-output/case.py): 14, each with learning off and on, all 28 pass; v2.68 fails 18.
+  - Library test set v1.54: the 396 tests are identical, rule firings included.
+  - Thor internal simulator, 84 tasks in 3 settings: outcomes and decisions are the same in all 252 runs, and in 80 repeats with other seeds. These were run without clean-dishwasher; with it back, 168 of the runs were repeated, with the same result.
+  - 8-men-on-a-raft, seeds 1 and 2, with the old and the new goal limit: the same 24-step solution after the same number of decisions, so the old limit did not stop it.
+  - SoarLean: all four programs build. The Python path gives the same output as before for the 26 stored JSON tasks, and at depth 24 both paths write the new limit.
+- **Release steps not done**: baselines and test set zip, release zip, families, web and PDDL tasks, the other Rosie tasks, AI2-THOR.
+
 ## v2.68 — nothing is learned from a look-ahead result that depends on a random pick (candidate, 29 December 2026)
 
 - **Why** (JL, 29 Dec 2026: "let's not learn from a success on a random path"; "C2 should cover random picks in look-ahead"; World-Conventions L3-073). A learned rule could promise a success that depends on a later random pick it doesn't state. There are two kinds of random pick: when look-ahead cannot resolve a tie and has no cost metric, it goes on with any operator (a random continuation, L4-004); and Soar picks at random among operators that rules have made indifferent.

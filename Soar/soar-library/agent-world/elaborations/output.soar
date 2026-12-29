@@ -1,4 +1,4 @@
-## output.soar -- agent-world: 5 elaborations.
+## output.soar -- agent-world: 8 elaborations.
 ## v2.47: the output map (World-Conventions L10-002, L10-014). The top state's ^output-map says how a task operator's
 ## action is written to the output-link and which ^status values the environment reports. An environment declares its
 ## own map as ^environment-output-map on the top state; without one, the default map below applies. The default is the
@@ -80,4 +80,50 @@ sp {agent-world*elaborate*output-link*error
                      ^error-info <string>)
 -->
    (log 1 (crlf) |Output Error: | <string>)
+}
+
+## ---- Optional limit on how long a command may wait (L10-023, v2.69) ----
+## ^flags.output-wait-limit <n>: a command to which the environment gives no final status for n decisions gets the status
+## no-response, which is then one of the map's error statuses, so it is handled as any other output error (L10-019). The
+## flag has no default: without it a command may wait without end. The decisions are counted by the operator output-wait
+## (Impasse__State_No-Change/output-wait.soar) in ^output-wait on the top state.
+
+## Elaborate output-map error-status no-response, when the limit is set.
+sp {agent-world*elaborate*top-state*output-map*no-response
+   :default
+   (state <s> ^superstate nil
+              ^flags.output-wait-limit
+              ^output-map <m>)
+-->
+   (<m> ^error-status no-response)
+}
+
+## Apply the limit -> the command gets ^status no-response.
+sp {agent-world*elaborate*output-link*no-response
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^flags.output-wait-limit <limit>
+              ^output-map <m>
+              ^output-wait <w>)
+   (<w> ^command <c>
+        ^count >= <limit>)
+  -{(<c> ^status <status>)
+    (<m> ^<< done-status error-status >> <status>)}
+-->
+   (<c> ^status no-response
+        ^error-info |no response within the output wait limit|)
+}
+
+## Remove the count of a command that is no longer on the output-link.
+sp {agent-world*elaborate*output-wait*remove
+   :default
+   :o-support
+   (state <s> ^superstate nil
+              ^io.output-link <ol>
+              ^output-wait <w>)
+   (<w> ^command <c>)
+  -(<ol> ^<command> <c>)
+-->
+   (<s> ^output-wait <w> -)
 }

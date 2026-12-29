@@ -11,12 +11,12 @@
 #     63  Anchoring objects from memory and the scene (epmem/smem retrieval, existing objects, object and relation classes): anchor-epmem-retrieve, anchor-info-existing-object, anchor-relation-class, anchor-smem-in-retrieve, anchor-smem-object-retrieve
 #      0  smem-knowledge/: Thor-Soar's semantic memory (smem --add files; moved from THOR-Soar/agent 1 Dec 2026; regenerate with the tool in THOR-Soar/agent/smem-knowledge)
 #     85  Scene creation and update, re-identification, scene semantic memory, svs extraction: init-scene-smem, reidentify-objects, scene-creation, scene-update, search-smem, smem-copy-retrieved-in, smem-copy-retrieved-object, svs-extract-distance, svs-extract, update-scene-smem-object-visible
-#     91  Exploration, room scanning and searching: explore-clean-up-lost-object, explore-clean-up-undo, explore-finished, explore-go-to-incomplete-category, explore-goto-untested-category, explore-in-receptacle-finished, explore-in-receptacle-object, explore-new-class, explore-receptacles, explore-test-action-complete, explore-test-action-success-undo, explore-test-action, scan-room, search-closed-receptacles, search-open-surfaces, visit-all-objects
+#     82  Exploration, room scanning and searching: explore-clean-up-lost-object, explore-clean-up-undo, explore-finished, explore-go-to-incomplete-category, explore-goto-untested-category, explore-in-receptacle-finished, explore-new-class, explore-receptacles, explore-test-action-complete, explore-test-action-success-undo, explore-test-action, scan-room, search-closed-receptacles, search-open-surfaces, visit-all-objects
 #     66  Movement and perception operators: approach-before-acting, drive, go-to, look-at, look, turn, look-at, turn-180, turn-270, turn-360, turn-90
 #    153  Object manipulation operators (open/close, put in/on, cook, clean, slice, fill, break ...): break-object, check-unseen-food, clean-counters, clean-dishwasher, clean-object, close-container, cook-microwave, cook-stove, dirty-object, discard, empty-object, fill-object, finish-broken-egg, get-object, make-coffee, open-container, put-in, put-on, slice-object, store, toast, turn-off, turn-on, clean-surface, choose-storage-counter, clean-up-topstate
 #     54  Task and desired handling, initialization, cleanup: add-close-doors-desired, create-object-state-desired, find-object, find-object-direct, initialize-thor-soar, next-desireds, remove-destroyed-object, report-task-complete (next-desireds keeps only its Thor preference; the operator moved to agent-world in v2.47)
 #     20  Thor external action application and action times: external-operator-application
-#    177  elaborations/: Thor state vocabulary (properties such as accessible, reachable, holding), achieved-desireds, future events, search control, flags initialization, svs, world-from-scene
+#    172  elaborations/: Thor state vocabulary (properties such as accessible, reachable, holding), achieved-desireds, future events, search control, flags initialization, svs, world-from-scene
 #     11  Impasse__Operator_Tie/: Thor tie handling and constraint-failure detection
 #     17  other: version, clean-dishwasher/elaborations.soar, find-object/assume-successful-grounding.soar, find-object/clear-searched-hidden.soar, find-object/clear-searched.soar
 #
@@ -32,6 +32,9 @@
 # Flags read: reidentify-objects, search-open-surfaces, above-computed, clean-up-on-success, close-doors-desired, desireds-source, epmem-retrieve, explore, explore-receptacles, initialize-scene-with-smem, mea-operator-selection, profile, smem-retrieve, task-search-control, cost-metric, view-frustum, desired-preferences (agent-world default)
 # Flags written: reidentify-objects (from ^io.input-link.reidentify-objects, else false), search-open-surfaces (default false), above-computed, agent-mode, clean-up-on-success, close-doors-desired, desired-selection, desireds-source, epmem-retrieve, explore, explore-receptacles, init-evaluation-depth, initialize-scene-with-smem, iterative-step, mea-operator-selection, rl, smem-retrieve, smem-store, task-search-control, cost-metric, view-frustum (from ^io.input-link.view-frustum since 6 Dec 2026)
 # Hooks: not yet defined (see the refactoring proposal, Section 4); this file will list them.
+# From other projects: ^world.completed-task (report-task-complete, external-operator-application, goal-completed, achieved-desireds)
+#   and ^interaction-stack (achieved-desireds) are created by the language layer (instruction processing), which the library does
+#   not load. Without it the rules that test them do not fire.
 # Conventions: rules are task rules, not :default (JL, 30 Nov 2026); no rule name is defined twice among the sourced files; do not excise rules to override them.
 # Notes: docs/ holds comment-only notes from the old projects (not sourced).
 

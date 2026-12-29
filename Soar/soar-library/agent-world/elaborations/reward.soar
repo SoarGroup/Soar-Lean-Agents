@@ -1,7 +1,6 @@
-## reward.soar -- agent-world: 1 elaboration.
+## reward.soar -- agent-world: 2 elaborations.
 
-## Elaborate state reward -> sets reward.
-## reward
+## Elaborate state reward -> 1.0 when the state's desireds are achieved (L11-006).
 ## Created 2024/01/13
 sp {agent-world*elaborate*state*reward
    :default
@@ -9,6 +8,19 @@ sp {agent-world*elaborate*state*reward
                ^flags.rl true
                ^desireds <desireds>
                ^reward-link <r>
-               ^success <desireds>)
+               ^success <desireds>
+              -^failure <desireds>)
 -->
    (<r> ^reward.value 1.0)}
+
+## Elaborate state reward failure -> -1.0 when the state ends in failure (L11-006, v2.69). ^failure ends the state also when
+## its desireds hold (L19-001), so the success reward tests that there is none. A task must not add its own reward for ^failure.
+sp {agent-world*elaborate*state*reward*failure
+   :default
+   (state <s>
+               ^flags.rl true
+               ^desireds <desireds>
+               ^reward-link <r>
+               ^failure <desireds>)
+-->
+   (<r> ^reward.value -1.0)}

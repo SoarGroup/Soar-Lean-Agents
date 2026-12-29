@@ -1,0 +1,113 @@
+## output-wait.soar -- agent-world: 2 elaborations, 2 proposals, 2 applications.
+## Optional limit on how long a command may wait on the output-link (L10-023, v2.69): only with ^flags.output-wait-limit.
+## While the selected operator's own command has no final status, the state no-change below the operator's substate selects
+## output-wait in place of wait; each output-wait adds one to the command's count on the top state (^output-wait). At the
+## limit elaborations/output.soar gives the command ^status no-response. It does not count while a future event is pending
+## (skip-wait handles that). ^quiescence t: no chunk.
+
+## Elaborate state-no-change waiting-command: the selected operator's own command, written with the action as a name.
+sp {agent-world*elaborate*state-no-change*waiting-command*named
+   :default
+   (state <s> ^attribute state
+              ^impasse no-change
+              ^quiescence t
+              ^superstate <ss>)
+   (<ss> ^real true
+         ^impasse no-change
+         ^attribute operator
+         ^superstate.operator.action-handle <action-handle>
+         ^external-top-state <top>
+        -^world.future-event)
+   (<top> ^flags.output-wait-limit <limit>
+          ^io.output-link <ol>
+          ^output-map <m>)
+   (<m> ^command <command>
+        ^name-attribute <name-attribute>)
+   (<ol> ^<command> <c>)
+   (<c> ^<name-attribute> <action-handle>)
+  -{(<c> ^status <status>)
+    (<m> ^<< done-status error-status >> <status>)}
+-->
+   (<s> ^waiting-command <c>)
+}
+
+## Elaborate state-no-change waiting-command: the selected operator's own command, whose attribute is the action handle.
+sp {agent-world*elaborate*state-no-change*waiting-command*action-handle
+   :default
+   (state <s> ^attribute state
+              ^impasse no-change
+              ^quiescence t
+              ^superstate <ss>)
+   (<ss> ^real true
+         ^impasse no-change
+         ^attribute operator
+         ^superstate.operator.action-handle <action-handle>
+         ^external-top-state <top>
+        -^world.future-event)
+   (<top> ^flags.output-wait-limit <limit>
+          ^io.output-link <ol>
+          ^output-map <m>)
+   (<m> ^command-is-action-handle true)
+   (<ol> ^<action-handle> <c>)
+  -{(<c> ^status <status>)
+    (<m> ^<< done-status error-status >> <status>)}
+-->
+   (<s> ^waiting-command <c>)
+}
+
+## Propose output-wait: the command has not been counted yet.
+sp {agent-world*propose*output-wait*first
+   :default
+   (state <s> ^waiting-command <c>
+              ^superstate.external-top-state <top>)
+  -{(<top> ^output-wait <w>)
+    (<w> ^command <c>)}
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name output-wait
+         ^command <c>)
+}
+
+## Propose output-wait: one more decision of waiting.
+sp {agent-world*propose*output-wait
+   :default
+   (state <s> ^waiting-command <c>
+              ^superstate.external-top-state.output-wait <w>)
+   (<w> ^command <c>
+        ^count <n>)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name output-wait
+         ^command <c>
+         ^wait-record <w>
+         ^count <n>)
+}
+
+## Apply output-wait, first decision -> the count starts at 1.
+sp {agent-world*apply*output-wait*first
+   :default
+   (state <s> ^operator <op>
+              ^quiescence t
+              ^superstate.external-top-state <top>)
+   (<op> ^name output-wait
+         ^command <c>
+        -^wait-record)
+-->
+   (<top> ^output-wait <w>)
+   (<w> ^command <c>
+        ^count 1)
+}
+
+## Apply output-wait -> adds one to the count (the proposal then makes a new output-wait).
+sp {agent-world*apply*output-wait
+   :default
+   (state <s> ^operator <op>
+              ^quiescence t)
+   (<op> ^name output-wait
+         ^wait-record <w>
+         ^count <n>)
+   (<w> ^count <n>)
+-->
+   (<w> ^count <n> -
+               (+ <n> 1))
+}

@@ -179,7 +179,7 @@ sp {thor-soar*compare*scan-room*search-closed-receptacles
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<op1> ^name scan-room)
-   (<op2> ^name << search-closed-receptacles explore-in-receptacle-object explore-receptacles >>)
+   (<op2> ^name << search-closed-receptacles explore-receptacles >>)
 -->
    (<s> ^operator <op1> > <op2>)
 }

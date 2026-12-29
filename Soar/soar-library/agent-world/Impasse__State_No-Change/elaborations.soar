@@ -62,7 +62,7 @@ sp {agent-world*elaborate*state-no-change*stuck-candidate*operator-substate*no-d
 }
 
 ## Elaborate state-no-change stuck-candidate: the state above is the top state with unachieved desireds and
-## nothing pending.
+## nothing pending. Not with ^flags.run-mode environment-end: there the environment ends the task (L8-031, v2.69).
 sp {agent-world*elaborate*state-no-change*stuck-candidate*top-state
    :default
    (state <s> ^attribute state
@@ -73,6 +73,7 @@ sp {agent-world*elaborate*state-no-change*stuck-candidate*top-state
          ^desireds <desireds>
          ^io.output-link <ol>)
   -(<ss> ^<< success required-success failure >> <desireds>)
+  -(<ss> ^flags.run-mode environment-end)
   -(<ss> ^world.future-event)
   -{(<ol> ^<command> <c>)
     -{(<c> ^status <status>)

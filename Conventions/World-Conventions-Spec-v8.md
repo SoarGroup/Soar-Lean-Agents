@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 15:24 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 16:43 by `gen_spec.py` from `World-Conventions-v6.xlsx` (721 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -16,13 +16,13 @@ Generated 29 December 2026, 15:24 by `gen_spec.py` from `World-Conventions-v6.xl
 | [L7 World state](#l7-world-state) | 47 | The world representation every agent-world program shares: ^world, objects and relations. |
 | [L8 Desireds](#l8-desireds) | 37 | How goals are represented as desireds, and the library's bookkeeping for them. |
 | [L9 Operators](#l9-operators) | 28 | Task, composite and non-task operators. |
-| [L10 Application and output](#l10-application-and-output) | 16 | Internal and external operator application, output commands and events. |
+| [L10 Application and output](#l10-application-and-output) | 17 | Internal and external operator application, output commands and events. |
 | [L11 Learning](#l11-learning) | 8 | Chunking conventions for agent-world programs. |
 | [L12 Scene and attention](#l12-scene-and-attention) | 10 | Holds when attention (attend/remove) over the scene is in use. |
 | [L13 Grounding](#l13-grounding) | 32 | Holds when grounding (object-world) is in use. |
 | [L14 Selection space](#l14-selection-space) | 75 | Holds when the selection-world selection space is in use. |
 | [L15 Substates, search and look-ahead](#l15-substates-search-and-look-ahead) | 29 | Substates and search control in general, and look-ahead with its cost when in use. |
-| [L16 Iterative deepening](#l16-iterative-deepening) | 49 | Holds when the iterative-deepening strategy is in use. |
+| [L16 Iterative deepening](#l16-iterative-deepening) | 50 | Holds when the iterative-deepening strategy is in use. |
 | [L17 MEA operator subgoaling](#l17-mea-operator-subgoaling) | 5 | Holds when means-ends (MEA) operator subgoaling is in use. |
 | [L18 Time and future events](#l18-time-and-future-events) | 17 | Holds when time, future events or idle waiting are in use. |
 | [L19 Goal completion and memory storage](#l19-goal-completion-and-memory-storage) | 9 | Holds when goal completion or semantic-memory storage is in use. |
@@ -3103,7 +3103,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
-**L3-093** (Requirement, library: all programs, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. In an environment that sends no such signal, this row does not apply: L8-031 says how the run ends (by default, when the agent's goal is completed). The halting operator is proposed only once the agent's world holds every effect it has been told of: each opponent move reported, and the effect of each of its own commands that the environment has completed (no completed command without ^effect-applied), since the environment may report the end in the same input as the completion of the last move.
+**L3-093** (Requirement, library: all programs, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. An agent that uses agent-world sets ^flag-override.run-mode environment-end and makes ^environment-ended true from the signal; the library then does this (L8-031). In an environment that sends no such signal, this row does not apply: L8-031 says how the run ends (by default, when the agent's goal is completed). The halting operator is proposed (with agent-world: ^environment-ended is made true) only once the agent's world holds every effect it has been told of: each opponent move reported, and the effect of each of its own commands that the environment has completed (no completed command without ^effect-applied), since the environment may report the end in the same input as the completion of the last move.
 
 *Rationale:* The environment owns the task instance. In the task language Goal is terminal, so a goal reached before the environment's signal stops the agent too early.
 
@@ -3115,7 +3115,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 (state <s> ^operator <o>) (<o> ^name stop) --> (halt)   with stop proposed on ^game-over true
 ```
 
-*See:* related L8-031
+*See:* related L8-031; L8-031
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
@@ -3570,7 +3570,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Problem-space"
 
-**L6-004** (Requirement, library: all libraries, status: Accepted, formerly W-NAM-004) — An operator attribute must not have the name of a state attribute the library uses (^world, ^io, ^flags, ^real, ^problem-space, ^top-state, ^scene, ^type, ^success, ^failure, ^path-cost and the like): every operator attribute is copied onto the operator's no-change substate (L15-009).
+**L6-004** (Requirement, library: all libraries, status: Accepted, formerly W-NAM-004) — An operator attribute must not have the name of a state attribute the library uses, such as ^world, ^flags, ^type or ^failure: every operator attribute is copied onto the operator's no-change substate (L15-009). Soar/soar-library/state-attributes.md lists these names. The list is made from the library's rules by tools/state_attributes.py, and is made again for each release (Soar-library-dev/RELEASE-CHECKLIST.md). It also lists the names that the library itself uses on operators; an operator may have those, with the library's meaning.
 
 *Rationale:* elaborate\*substate\*super-operator\*attributes copies all operator attributes blindly.
 
@@ -3588,7 +3588,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* agent-world/generic-operator/elaborations.soar:agent-world\*elaborate\*substate\*super-operator\*attributes
 
-**L6-005** (Reserved, library: all libraries, status: Accepted, formerly W-NAM-005) — Task rules must not use the operator names reserved by the libraries: wait, smem-query, smem-retrieve, smem-store (soar-base); skip-wait, dispatch-agent-event-idle, stuck-wait, declare-stuck, fail-task, goal-completed, clean-up-topstate, initialize-agent-world, next-desireds, finish-future-event, fail-subgoal, implementation-completed (agent-world); evaluate-operator, cutoff-search, exceed-depth, achieved-max-depth, decrement-remaining-operators, increment-current-evaluation-depth, init-current-evaluation-depth, init-remaining-operators, remove-evaluation, all-evaluations-failed, initialize-failure-evaluation, ground-init, ground-wme, ground-finish (selection-world); find-object, find-object-direct, failed-grounding, assume-successful-grounding (object-world). worldcheck checks the list, except the three ground- names (agentgen/World/Check.lean, reservedOps).
+**L6-005** (Reserved, library: all libraries, status: Accepted, formerly W-NAM-005) — Task rules must not use the operator names reserved by the libraries: wait, smem-query, smem-retrieve, smem-store (soar-base); skip-wait, dispatch-agent-event-idle, stuck-wait, declare-stuck, fail-task, goal-completed, clean-up-topstate, initialize-agent-world, next-desireds, finish-future-event, fail-subgoal, implementation-completed, output-wait (agent-world); evaluate-operator, cutoff-search, exceed-depth, achieved-max-depth, decrement-remaining-operators, increment-current-evaluation-depth, init-current-evaluation-depth, init-remaining-operators, remove-evaluation, all-evaluations-failed, initialize-failure-evaluation, ground-init, ground-wme, ground-finish (selection-world); find-object, find-object-direct, failed-grounding, assume-successful-grounding (object-world). worldcheck checks the list, except output-wait and the three ground- names (agentgen/World/Check.lean, reservedOps).
 
 *Rationale:* Library rules key on these names.
 
@@ -5096,7 +5096,7 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Source:* JL, 24 Nov 2026
 
-**L8-031** (Choice, library: agent-world, status: Accepted) — Run mode. ^flags.run-mode on the top state says how the agent's run ends: single-task (the default, also when the flag is absent) or ongoing. Every task ends through goal-completed, on success and on failure (with ^result failure), in both modes (L19-001): it writes the end message, reports in testing mode, stores in semantic memory and cleans up the top state (L19-002, L19-003). Its last step ends a single-task run with (halt), so Soar makes its final RL update; an ongoing agent goes on to its next task, except when its desireds come from elaboration (L19-004), which also halts. Error stops (L3-053) still interrupt in both modes.
+**L8-031** (Choice, library: agent-world, status: Accepted) — Run mode. ^flags.run-mode on the top state says how the agent's run ends: single-task (the default, also when the flag is absent), ongoing or environment-end. Every task ends through goal-completed, on success and on failure (with ^result failure), in every mode (L19-001): it writes the end message, reports in testing mode, stores in semantic memory and cleans up the top state (L19-002, L19-003). Its last step ends a single-task run with (halt), so Soar makes its final RL update; an ongoing agent goes on to its next task, except when its desireds come from elaboration (L19-004), which also halts. environment-end is for an environment that signals that the task instance has ended (L3-093): the run ends on that signal and not on the agent's own goal. The task turns the signal into ^environment-ended true on the top state. Until then goal-completed is rejected; when the task has succeeded or failed, the task operators are rejected too, so the agent waits and does not undo its goal, and it goes on if the goal stops holding. At the signal goal-completed ends the task as usual when it has succeeded or failed; when it has done neither, it ends the task with ^ending environment and ^result failure (a success when the desireds are standing and hold, L8-038). The top state is not declared stuck in this mode (L19-007), so use it only where the environment always sends the signal. Error stops (L3-053) still interrupt in every mode.
 
 *Rationale:* Soar makes the last RL update of an episode only on halt; interrupt skips it, so with interrupt the move that ends a task is never credited with the terminal reward. An ongoing agent must not stop when one task ends.
 
@@ -5104,11 +5104,11 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Example:* single-task: no flag needed; ongoing: (&lt;s&gt; ^flags &lt;f&gt;) (&lt;f&gt; ^run-mode ongoing) on the top state, written by the task's initialization or copied from the input link
 
-*Task supplies:* yes (ongoing agents only)
+*Task supplies:* ^flag-override.run-mode for ongoing and environment-end; for environment-end also a rule that makes ^environment-ended true from the signal
 
-*Library rules:* agent-world\*propose\*goal-completed\*failure; agent-world\*compare\*goal-completed\*task-operator; agent-world\*apply\*goal-completed\*write\*success, \*termination, \*repeat-count, \*failure; agent-world\*apply\*goal-completed\*clean-up-topstate\*halt\*single-task, \*halt\*desireds-elaboration (v2.49; before: five halt rules in selection-world/elaborations/top-state.soar, removed)
+*Library rules:* agent-world\*propose\*goal-completed\*failure; agent-world\*compare\*goal-completed\*task-operator; agent-world\*apply\*goal-completed\*write\*success, \*termination, \*repeat-count, \*failure; agent-world\*apply\*goal-completed\*clean-up-topstate\*halt\*single-task, \*halt\*desireds-elaboration (v2.49; before: five halt rules in selection-world/elaborations/top-state.soar, removed); agent-world\*propose\*goal-completed\*environment\*failure, \*environment\*standing; agent-world\*compare\*goal-completed\*environment-end\*reject, \*environment-end\*task-operator\*reject; agent-world\*apply\*goal-completed\*write\*environment, \*write\*environment\*failure (v2.69)
 
-*English form:* The agent &lt;does one task and stops | takes task after task&gt;.
+*English form:* The agent &lt;does one task and stops | takes task after task | stops when the environment says that the task has ended&gt;.
 
 *Domain rationale:* Whether a run ends with the task is a setting of the agent.
 
@@ -5945,7 +5945,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Source:* agent-world/elaborations/output.soar:agent-world\*elaborate\*top-state\*any\*remove\*completed\*agent-event
 
-**L10-016** (Library definition, library: agent-world, status: Accepted, formerly W-OUT-007) — When the selected operator's output command reports one of the output map's ^success-status values during an active interaction segment, agent-world adds ^events.executed-action.action-handle &lt;h&gt;; when an output command reports one of its ^error-status values it adds ^events.failed-action.action-handle &lt;h&gt; and interrupts.
+**L10-016** (Library definition, library: agent-world, status: Accepted, formerly W-OUT-007) — When the selected operator's output command reports one of the output map's ^success-status values during an active interaction segment, agent-world adds ^events.executed-action.action-handle &lt;h&gt;; when an output command reports one of its ^error-status values it adds ^events.failed-action.action-handle &lt;h&gt;. Whether the run is then interrupted is up to ^flags.output-error (L10-019): only its value interrupt does so.
 
 *Rationale:* Reports action outcomes to the interaction/learning layer.
 
@@ -5963,7 +5963,7 @@ Map with ^command-is-action-handle true ^argument1 block ^argument2 destination:
 
 *Domain rationale:* Some goals are about actions done, not states reached.
 
-*See:* related L10-018; L10-019
+*See:* related L10-018; L10-019; L10-019
 
 *Source:* agent-world/elaborations/external-operator-application.soar:agent-world\*apply\*operator\*external\*report\*action-event\*success, \*report\*failed-action\*event
 
@@ -6012,7 +6012,7 @@ sp {my-env*elaborate*environment-output-map
 
 *Library rules:* agent-world/elaborations/failed-operators.soar: agent-world\*apply\*operator\*external\*output-error\*record, \*repeat; agent-world\*elaborate\*state\*failed-check, agent-world\*elaborate\*failed-check\*argument-ok\*none|handle|value, \*match; agent-world\*compare\*failed-operator\*reject; agent-world\*elaborate\*failed-operator\*world-changed, \*world-changed\*internal, \*argument\*handle|value, \*error-info, \*output-error\*interrupt, \*output-error\*fail; agent-world\*elaborate\*failed-operator\*permanent; agent-world\*apply\*goal-completed\*clean-up-topstate\*remove\*failed-operator
 
-*See:* related L10-014; L10-016; L3-053; L6-007; L10-020; L19-007; L17-003
+*See:* related L10-014; L10-016; L3-053; L6-007; L10-020; L19-007; L17-003; L10-023
 
 *Source:* JL, 1 Dec 2026 (review of agent-world); Proposals/Proposal-Output-Errors-and-Task-Failure.docx
 
@@ -6061,6 +6061,30 @@ sp {my-env*elaborate*environment-output-map
 *See:* related L10-018; L12-001; L18-004; L20-042; L20-055
 
 *Source:* JL, 7 Dec 2026 (evaluation of the stage 1 clean-room agent)
+
+**L10-023** (Library definition, library: agent-world, status: Accepted) — Optional limit on how long a command may wait. An environment that never gives a command a final status leaves the agent waiting, since the command stays on the output-link (L10-014) and a state with a pending command is not stuck (L19-007). ^flags.output-wait-limit &lt;n&gt; sets a limit: when the selected operator's own command has waited n decisions without one of the output map's done or error statuses, agent-world gives the command ^status no-response, which is then one of the map's error statuses, so the command is handled as any other output error (L10-019). The flag has no default, so by default there is no limit. Decisions are counted only while the operator's substate has nothing else to do and no future event is pending.
+
+*Rationale:* Some environments lose a command or never answer it; others are slow on purpose, so only the agent's designer can say how long is too long.
+
+*If violated:* Without a limit, an agent whose environment loses a command waits until it is stopped. With a limit that is too low, a slow command is taken as failed while the environment still carries it out.
+
+*Example:*
+
+```
+(<s> ^flag-override <f>) (<f> ^output-wait-limit 50)
+```
+
+*Task supplies:* ^flag-override.output-wait-limit, only when the environment can fail to answer
+
+*Library rules:* agent-world/Impasse__State_No-Change/output-wait.soar: agent-world\*elaborate\*state-no-change\*waiting-command\*named, \*action-handle; agent-world\*propose\*output-wait, \*first; agent-world\*apply\*output-wait, \*first; agent-world/elaborations/output.soar: agent-world\*elaborate\*top-state\*output-map\*no-response; agent-world\*elaborate\*output-link\*no-response; agent-world\*elaborate\*output-wait\*remove (v2.69)
+
+*English form:* If the environment does not answer an action within &lt;n&gt; decisions, the action has failed.
+
+*Domain rationale:* An action that nobody answers is given up after a while.
+
+*See:* related L10-014; L10-019; L10-018; L19-007; L6-007
+
+*Source:* JL, 29 Dec 2026 (review of the conventions, gap G2: "optional limit")
 
 ### Application/output
 
@@ -6210,15 +6234,17 @@ production optimize-attribute placed 2
 
 ### Learning: RL
 
-**L11-006** (Library definition, library: agent-world, status: Accepted, formerly W-CHK-001) — With ^flags.rl true, a state that has a ^reward-link and whose ^success is its ^desireds gets reward 1.0 on its reward-link. RL is otherwise unsupported by the library.
+**L11-006** (Library definition, library: agent-world, status: Accepted, formerly W-CHK-001) — With ^flags.rl true, a state that has a ^reward-link and whose ^success is its ^desireds gets reward 1.0 on its reward-link, and a state whose ^failure is its ^desireds gets -1.0 (no success reward then). A task does not add its own reward for ^failure. RL is otherwise unsupported by the library.
 
 *Rationale:* Placeholder RL support.
 
-*Library rules:* agent-world\*elaborate\*state\*reward
+*Library rules:* agent-world\*elaborate\*state\*reward; agent-world\*elaborate\*state\*reward\*failure
+
+*See:* related L6P-007
 
 *Source:* agent-world/elaborations/reward.soar; Thor-Soar Agent Documentation (thor.txt) 'Flags' ^rl
 
-**L11-007** (Choice, library: agent-world, status: Accepted) — Set ^rl true only for tasks run over repeated episodes, where values learned in one episode help the next. The library gives only a success reward (L11-006); any other reward comes from the task. A single-problem run gains nothing from it.
+**L11-007** (Choice, library: agent-world, status: Accepted) — Set ^rl true only for tasks run over repeated episodes, where values learned in one episode help the next. The library gives a reward for success and for failure (L11-006); any other reward comes from the task. A single-problem run gains nothing from it.
 
 *Rationale:* RL learns across episodes; within one problem it only adds rules and updates.
 
@@ -7650,7 +7676,7 @@ Holds when the selection-world selection space is in use.
 
 *Domain rationale:* Bounds how far the search goes.
 
-*See:* related L16-031
+*See:* related L16-031; L16-051
 
 *Source:* selection-world/_flags.soar; selection-world/_flags.soar; agent-world/_flags.soar
 
@@ -8738,7 +8764,7 @@ Holds when the iterative-deepening strategy is in use.
 
 *Domain rationale:* A stated solution length bounds the search from below.
 
-*See:* related L16-001
+*See:* related L16-001; L16-051
 
 *Source:* JL, 24 Nov 2026; Soar – To-do row 7. Generator: Tasks/From-English/rosie-teaching/tools/solution_length.py (through RosieTask.write)
 
@@ -8805,6 +8831,28 @@ Holds when the iterative-deepening strategy is in use.
 *See:* related L14-050, L14-051, L16-049, L16-043
 
 *Source:* Library v2.16 (14 Nov 2026, plan Phase 3); v2.20 and v2.22 (cap iteration returns the optimum)
+
+**L16-051** (Requirement, library: selection-world, capacity: iterative deepening, status: Accepted) — Soar's goal limit (soar max-goal-depth) is at least twice the look-ahead depth (^flags.max-evaluation-depth) plus 10. The library sets 50, enough for a depth of 20. A task that sets a greater depth also raises max-goal-depth in its own files, loaded after the library; generators write the command when they write the depth (L16-045).
+
+*Rationale:* Look-ahead adds about two states for each step: the evaluate-operator state and the selection state of the next tie. At the goal limit Soar adds no more states, so the search stops short of the depth it was given.
+
+*If violated:* Look-ahead fails at a depth that the depth flag allows, and nothing in the agent's rules shows why.
+
+*Example:* ^max-evaluation-depth 24: soar max-goal-depth 58
+
+*Task supplies:* yes, when it sets ^max-evaluation-depth above 20
+
+*English form:*
+
+```
+(no English: the generator writes this)
+```
+
+*Domain rationale:* Representation convention; no domain content.
+
+*See:* related L16-045; L14-053; L16-001
+
+*Source:* JL, 29 Dec 2026 (review of the conventions, gap G5). Generators: Tasks/From-English/rosie-teaching/tools/solution_length.py; SoarLean worldgen/spec_backend.py and agentgen/WorldSpec/Compile.lean
 
 ### MEA operator subgoaling
 
@@ -9006,7 +9054,7 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/future-event.soar:agent-world\*elaborate\*complete\*future-event\*change-property\*look-ahead\*no-value; thor-soar/elaborations/future-event.soar:thor-soar\*elaborate\*complete\*future-event\*change-property\*external-not-visible\*no-value
 
-**L18-007** (Library definition, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-005) — The objects a pending future event locks are its ^argument1 and ^argument2. agent-world rejects any task operator that has a locked object as an argument. An operator marked ^future-event-disruption true is made worst. Thor sets that mark on operators that use a locked object, except go-to; agent-world does not set it.
+**L18-007** (Library definition, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-005) — The objects a pending future event locks are its ^argument1 and ^argument2. agent-world rejects any task operator that has a locked object as an argument, except go-to: moving to the object does not disturb the event. An operator marked ^future-event-disruption true is made worst. Thor sets that mark on operators that use a locked object, except go-to; agent-world does not set it.
 
 *Rationale:* Objects in an ongoing process (e.g. a potato cooking in the microwave) are unavailable until it ends.
 
@@ -9132,13 +9180,13 @@ Holds when goal completion or semantic-memory storage is in use.
 
 ### Desireds bookkeeping
 
-**L19-001** (Library definition, library: agent-world, capacity: goal completion, status: Accepted, formerly W-DBK-016) — goal-completed is proposed at the top state (worst, indifferent, and better than every task operator) when the world is real and anchored and either the state has ^success or ^required-success &lt;desireds&gt;, the desireds have no ^next-desireds (last phase) and the state has no ^failure &lt;desireds&gt;; or the state's ^termination-desireds are achieved (L8-028); or its ^repeat-count is 0 (L8-029); or the state has ^failure &lt;desireds&gt; (then with ^result failure). Only ^failure ends a task as failed: ^partial-failure, ^prohibit-failure, ^exhaustion-failure, ^no-evaluation and ^lose are look-ahead outcomes and have no effect on a real state. The operator carries ^completed-desireds (the desireds or the termination desireds), and ^ending termination or repeat-count for those two cases. In an operator-implementation substate the same success conditions (the last phase only after a phase change) propose implementation-completed, which marks the superstate ^completed-operator &lt;op&gt;; the superstate then rejects that operator.
+**L19-001** (Library definition, library: agent-world, capacity: goal completion, status: Accepted, formerly W-DBK-016) — goal-completed is proposed at the top state (worst, indifferent, and better than every task operator) when the world is real and anchored and either the state has ^success or ^required-success &lt;desireds&gt;, the desireds have no ^next-desireds (last phase) and the state has no ^failure &lt;desireds&gt;; or the state's ^termination-desireds are achieved (L8-028); or its ^repeat-count is 0 (L8-029); or the state has ^failure &lt;desireds&gt; (then with ^result failure). With ^flags.run-mode environment-end it is rejected until the environment's end signal, and that signal proposes it too when the task has neither succeeded nor failed (L8-031). Only ^failure ends a task as failed: ^partial-failure, ^prohibit-failure, ^exhaustion-failure, ^no-evaluation and ^lose are look-ahead outcomes and have no effect on a real state. The operator carries ^completed-desireds (the desireds or the termination desireds), and ^ending termination or repeat-count for those two cases (environment when the environment's signal ends the task). In an operator-implementation substate the same success conditions (the last phase only after a phase change) propose implementation-completed, which marks the superstate ^completed-operator &lt;op&gt;; the superstate then rejects that operator.
 
 *Rationale:* Ends a task in the real world.
 
 *Library rules:* agent-world\*propose\*goal-completed, \*goal-completed\*termination, \*goal-completed\*repeat-count, \*goal-completed\*failure; agent-world\*compare\*goal-completed\*task-operator; agent-world/generic-operator/implementation-completed.soar
 
-*See:* related L8-028, L8-029; L19-007
+*See:* related L8-028, L8-029; L19-007; L3-093
 
 *Source:* agent-world/goal-completed.soar; agent-world/generic-operator/implementation-completed.soar
 
@@ -9160,7 +9208,7 @@ Holds when goal completion or semantic-memory storage is in use.
 
 *Source:* agent-world/goal-completed/clean-up-topstate.soar:agent-world\*apply\*goal-completed\*clean-up-topstate\*halt\*desireds-elaboration
 
-**L19-007** (Library definition, library: agent-world, capacity: goal completion, status: Accepted) — Stuck detection. A real state (^real true) is stuck when it has a state no-change impasse, its ^desireds are not achieved (or it is an operator substate with no ^desireds, as for an operator that is not a task operator), no command is on the output-link (a command whose ^status is one of the output map's error statuses does not count: it is finished; nor does an attribute that the top state names as ^standing-output, such as Thor-Soar's agent-version), its world has no ^future-event, and this has lasted ^flags.stuck-wait-limit decisions (default 10): while the conditions hold, the no-change substate selects stuck-wait in place of wait, and each stuck-wait adds one to its ^stuck-count. At the limit the library selects declare-stuck in the no-change substate. When the stuck state is an operator substate, declare-stuck marks the substate ^failure &lt;its desireds&gt; (^failure stuck when it has no ^desireds), and fail-subgoal (L17-003) adds a ^failed-operator record (L10-019, ^reason failure) for the operator that the substate implements; that operator, and only that operator, is rejected in the state above until the world changes (L10-019), which then selects another operator if it has one, and becomes stuck in turn if it has none. The subgoal is not marked ^failure and the task does not fail. When the stuck state is the top state, declare-stuck marks it ^stuck &lt;desireds&gt;, the top-state operator fail-task then marks it ^failure &lt;desireds&gt;, and goal-completed ends the task with ^result failure (L19-001, L8-031). Look-ahead states are never declared stuck; selection-world evaluates them.
+**L19-007** (Library definition, library: agent-world, capacity: goal completion, status: Accepted) — Stuck detection. A real state (^real true) is stuck when it has a state no-change impasse, its ^desireds are not achieved (or it is an operator substate with no ^desireds, as for an operator that is not a task operator), no command is on the output-link (a command whose ^status is one of the output map's error statuses does not count: it is finished; nor does an attribute that the top state names as ^standing-output, such as Thor-Soar's agent-version), its world has no ^future-event, and this has lasted ^flags.stuck-wait-limit decisions (default 10): while the conditions hold, the no-change substate selects stuck-wait in place of wait, and each stuck-wait adds one to its ^stuck-count. At the limit the library selects declare-stuck in the no-change substate. When the stuck state is an operator substate, declare-stuck marks the substate ^failure &lt;its desireds&gt; (^failure stuck when it has no ^desireds), and fail-subgoal (L17-003) adds a ^failed-operator record (L10-019, ^reason failure) for the operator that the substate implements; that operator, and only that operator, is rejected in the state above until the world changes (L10-019), which then selects another operator if it has one, and becomes stuck in turn if it has none. The subgoal is not marked ^failure and the task does not fail. When the stuck state is the top state, declare-stuck marks it ^stuck &lt;desireds&gt;, the top-state operator fail-task then marks it ^failure &lt;desireds&gt;, and goal-completed ends the task with ^result failure (L19-001, L8-031). Look-ahead states are never declared stuck; selection-world evaluates them. With ^flags.run-mode environment-end the top state is not declared stuck either: the environment ends the task (L8-031).
 
 *Rationale:* A task that runs out of operators must end through goal-completed like every other task. Rejecting only the operator of the stuck subgoal lets each level above try another way before the task fails.
 
@@ -9437,7 +9485,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Desireds
 
-**L20-046** (Library definition, library: thor-soar, status: Accepted) — Thor-specific desired kinds: ^stored, ^dishes-clean, ^clean-counters, ^close-doors, ^explore-receptacles and ^visited-all-objects. Each is pursued by its own Thor operator or attention rules and achieved by Thor achievement rules. They are not among the forms the look-ahead copy preserves (L8-016), so a task that uses them is not planned by look-ahead for that desired.
+**L20-046** (Library definition, library: thor-soar, status: Accepted) — Thor-specific desired kinds: ^stored, ^clean-counters, ^close-doors, ^explore-receptacles and ^visited-all-objects. Each is pursued by its own Thor operator or attention rules and achieved by Thor achievement rules. They are not among the forms the look-ahead copy preserves (L8-016), so a task that uses them is not planned by look-ahead for that desired. The operator clean-dishwasher is proposed for an unachieved ^dishes-clean, which no task makes. A task that uses it makes the desired and marks it achieved and unachieved itself.
 
 *Rationale:* Thor tasks that are procedures (store, clean the counters, close the doors, explore) rather than object states.
 
@@ -9445,9 +9493,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes (thor-tasks)
 
-*Library rules:* thor-soar achieved-desireds.soar (container\*stored, handle\*object\*dishes-clean ...); clean-counters, clean-dishwasher, explore-receptacles, visit-all-objects, close-doors
+*Library rules:* thor-soar achieved-desireds.soar (container\*stored ...); clean-counters, explore-receptacles, visit-all-objects, close-doors
 
-*English form:* Goals: &lt;objects&gt; are stored; the dishes are clean; the counters are clean; the doors are closed; the receptacles are explored; every object has been visited.
+*English form:* Goals: &lt;objects&gt; are stored; the counters are clean; the doors are closed; the receptacles are explored; every object has been visited.
 
 *Domain rationale:* Thor goal kinds that are procedures rather than object states.
 
@@ -9512,7 +9560,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) 'Go-to', 'Break'; agent-world/elaborations/external-operator-application.soar header comment ('Will not work for operators not in the constant-map')
 
-**L20-012** (Library definition, library: thor-soar, status: Accepted, formerly W-TOP-022) — Thor-Soar's task operators (proposed with ^task-operator true): actions: break-object, clean-object, close-container, dirty-object, empty-object, fill-object, get-object, go-to, look-at, open-container, put-in, put-on, slice-object, turn-on, turn-off; composite cooking operators (L20-013): cook-microwave, cook-stove, make-coffee, toast; complex actions (timed with ^constants.complex-action-time): clean-dishwasher, discard, store; navigation and search: drive, turn, turn-90, turn-180, turn-270, turn-360, look, search-closed-receptacles, search-open-surfaces (L20-058), visit-all-objects; exploration: explore-new-class, explore-receptacles, explore-test-action-success-undo; grounding in look-ahead: assume-successful-grounding (proposed by object-world, L13-016). toggle-object, named in thor.txt, does not exist.
+**L20-012** (Library definition, library: thor-soar, status: Accepted, formerly W-TOP-022) — Thor-Soar's task operators (proposed with ^task-operator true): actions: break-object, clean-object, close-container, dirty-object, empty-object, fill-object, get-object, go-to, look-at, open-container, put-in, put-on, slice-object, turn-on, turn-off; composite cooking operators (L20-013): cook-microwave, cook-stove, make-coffee, toast; complex actions (timed with ^constants.complex-action-time): clean-dishwasher (kept, but nothing proposes it now: L20-046), discard, store; navigation and search: drive, turn, turn-90, turn-180, turn-270, turn-360, look, search-closed-receptacles, search-open-surfaces (L20-058), visit-all-objects; exploration: explore-new-class, explore-receptacles, explore-test-action-success-undo; grounding in look-ahead: assume-successful-grounding (proposed by object-world, L13-016). toggle-object, named in thor.txt, does not exist.
 
 *Rationale:* Defines the innate Thor action vocabulary.
 

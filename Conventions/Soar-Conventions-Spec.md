@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 28 December 2026, 20:44 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 16:43 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3371,7 +3371,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Soar-Lean-Agents issue 5; Tasks/Reference/io-guess (15 Nov 2026)
 
-**L3-093** (Requirement, Must, convention, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. In an environment that sends no such signal, this row does not apply: World-Conventions L8-031 says how the run ends (by default, when the agent's goal is completed). The halting operator is proposed only once the agent's state holds every effect it has been told of: each report from the environment, and the effect of each of its own commands that the environment has completed, since the environment may report the end in the same input as the completion of the last command.
+**L3-093** (Requirement, Must, convention, status: Accepted, formerly IO-022) — In an environment that signals on the input-link that the task instance has ended (for example ^game-over true), an agent halts on that signal, by an operator application, and not on reaching its own goal. In an environment that sends no such signal, this row does not apply: World-Conventions L8-031 says how the run ends (by default, when the agent's goal is completed). An agent that uses agent-world sets run mode environment-end for this (World-Conventions L8-031). The halting operator is proposed only once the agent's state holds every effect it has been told of: each report from the environment, and the effect of each of its own commands that the environment has completed, since the environment may report the end in the same input as the completion of the last command.
 
 *Rationale:* The environment owns the task instance. In the task language Goal is terminal, so a goal reached before the environment's signal stops the agent too early.
 
@@ -4093,7 +4093,7 @@ This project's stricter conventions for generated agents (plan of 5 Nov 2026; Wa
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
-**L6P-007** (Requirement, Must, convention, formerly ELB-008) — A failure state violates a task constraint. Moves into it are still proposed (the constraint is not built into the proposals); entering a failure state at the top state is a task failure and halts. In a look-ahead substate it is a failure evaluation; with RL it is a terminal (negative) reward.
+**L6P-007** (Requirement, Must, convention, formerly ELB-008) — A failure state violates a task constraint. Moves into it are still proposed (the constraint is not built into the proposals); entering a failure state at the top state is a task failure and halts. In a look-ahead substate it is a failure evaluation; with RL it is a terminal (negative) reward; agent-world gives -1.0 (World-Conventions L11-006).
 
 *Rationale:* Building the constraint into the proposals gives the agent too much knowledge; treating the state as recoverable (undo) misstates the task.
 

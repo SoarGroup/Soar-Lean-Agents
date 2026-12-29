@@ -1,4 +1,4 @@
-## achieved-desireds-operators.soar -- thor-soar: 14 elaborations.
+## achieved-desireds-operators.soar -- thor-soar: 15 elaborations.
 ## i-supported elaborations of every proposed operator in thor-world (v2.50, JL 1 Dec 2026; L8-019): each mark holds
 ## exactly while its condition holds. Until v2.50 the rules tested the selected operator and their marks were o-supported.
 ## An object property of an operator desired is marked achieved by the library rule
@@ -339,30 +339,3 @@ sp {thor-soar*elaborate*operator*unacheived-desired*sliced*unachieved2
    (<desireds> ^unachieved <desired>)
 }
 
-## Elaborate operator achieved-desired handle object dishes-clean -> sets achieved, unachieved.
-sp {thor-soar*elaborate*operator*achieved-desired*handle*object*dishes-clean
-   :i-support
-   (state <s> ^problem-space.name thor-world
-              ^operator <ad-operator> +
-             -^world.objects.object.dirty true)
-   (<ad-operator> ^desireds <desireds>)
-   (<desireds> ^desired <desired>)
-   (<desired> ^dishes-clean true)
--->
-   (<desireds> ^achieved <desired>
-               ^unachieved <desired> -)
-}
-
-## Elaborate operator achieved-desired handle object dishes-not-clean -> sets unachieved, achieved.
-sp {thor-soar*elaborate*operator*achieved-desired*handle*object*dishes-not-clean
-   :i-support
-   (state <s> ^problem-space.name thor-world
-              ^operator <ad-operator> +
-              ^world.objects.object.dirty true)
-   (<ad-operator> ^desireds <desireds>)
-   (<desireds> ^desired <desired>)
-   (<desired> ^dishes-clean true)
--->
-   (<desireds> ^unachieved <desired>
-               ^achieved <desired> -)
-}

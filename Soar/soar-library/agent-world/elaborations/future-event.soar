@@ -178,14 +178,16 @@ sp {agent-world*elaborate*complete*future-event*add-desired*real
 
 ## ---- evaluate / compare ----
 
-## Preference for reject operators disturbing future-event2.
+## Preference for reject operators disturbing future-event2 (L18-007). go-to may use a locked object: moving to it does not
+## disturb the event (v2.69).
 sp {agent-world*compare*reject*operators*disturbing*future-event2
    :default
    (state <s>
               ^operator <op1> +
               ^world.future-event.<< argument1 argument2 >> <argument>)
    (<op1> ^<< argument1 argument2 argument3 >> <argument>
-          ^task-operator true)
+          ^task-operator true
+          ^name <> go-to)
 -->
    (<s> ^operator <op1> -)
 }

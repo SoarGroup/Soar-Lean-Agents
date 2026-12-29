@@ -269,6 +269,11 @@
 "name": "search-open-surfaces",
 "toId": "b1cfa62b0fef5d2bbe0fde615f7a2202",
 "layer": 4
+},
+{
+"name": "output-wait-limit",
+"toId": "5c9f67bc3d145dbdb2fd94d75cac22ec",
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -1502,11 +1507,6 @@
 "layer": 4
 },
 {
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": 4
-},
-{
 "name": "explore-receptacles",
 "toId": "c38aa98736af56f8b7e59dc1ce8390ea",
 "layer": 4
@@ -2284,11 +2284,6 @@
 "layer": 4
 },
 {
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": 4
-},
-{
 "name": "explore-receptacles",
 "toId": "c38aa98736af56f8b7e59dc1ce8390ea",
 "layer": 4
@@ -2867,11 +2862,6 @@
 {
 "name": "dishes-clean",
 "toId": "c4b2ee8188a354df9bf160fb41ce52bc",
-"layer": 4
-},
-{
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
 "layer": 4
 },
 {
@@ -3634,7 +3624,6 @@
 "explore-go-to-incomplete-category",
 "explore-goto-untested-category",
 "explore-in-receptacle-finished",
-"explore-in-receptacle-object",
 "explore-new-class",
 "explore-receptacles",
 "explore-test-action",
@@ -4508,6 +4497,16 @@
 {
 "name": "stuck-operator",
 "toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": null
+},
+{
+"name": "command",
+"toId": "4c68d9f8045d51069527cec82fe317a0",
+"layer": null
+},
+{
+"name": "wait-record",
+"toId": "776425f7142350049718ce0e5c6d16ac",
 "layer": null
 }
 ],
@@ -5500,11 +5499,6 @@
 "name": "executed-action",
 "toId": "85e90471d0d85c4aaa15e6a3112e14c3",
 "layer": 1
-},
-{
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": 4
 },
 {
 "name": "explore-receptacles",
@@ -6627,6 +6621,11 @@
 {
 "name": "stuck-count",
 "toId": "9028408bbf59567f835474f2b5bebc19",
+"layer": null
+},
+{
+"name": "waiting-command",
+"toId": "cf22283b141e50efb7c13a71b97dbeda",
 "layer": null
 }
 ],
@@ -8052,6 +8051,16 @@
 {
 "name": "indifferent-operator",
 "toId": "7886f8025ea05244abde7fd89245dcbe",
+"layer": 1
+},
+{
+"name": "environment-ended",
+"toId": "7a898d8d2d9b56fbb7dd8cdd1e380f97",
+"layer": 1
+},
+{
+"name": "output-wait",
+"toId": "a8bbb7d909f05fab9f22873f79868110",
 "layer": 1
 }
 ],
@@ -9541,11 +9550,6 @@
 "layer": null
 },
 {
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": null
-},
-{
 "name": "explore-receptacles",
 "toId": "c38aa98736af56f8b7e59dc1ce8390ea",
 "layer": null
@@ -10646,11 +10650,6 @@
 "layer": 1
 },
 {
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": 4
-},
-{
 "name": "explore-receptacles",
 "toId": "c38aa98736af56f8b7e59dc1ce8390ea",
 "layer": 4
@@ -11262,11 +11261,6 @@
 {
 "name": "dishes-clean",
 "toId": "c4b2ee8188a354df9bf160fb41ce52bc",
-"layer": 4
-},
-{
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
 "layer": 4
 },
 {
@@ -14235,11 +14229,6 @@
 "name": "executed-action",
 "toId": "85e90471d0d85c4aaa15e6a3112e14c3",
 "layer": 1
-},
-{
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": 4
 },
 {
 "name": "explore-receptacles",
@@ -19885,11 +19874,6 @@
 "name": "executed-action",
 "toId": "85e90471d0d85c4aaa15e6a3112e14c3",
 "layer": 1
-},
-{
-"name": "explore-in-receptacle-handle",
-"toId": "faa5105f481e58e88b26e2d8756bb7f2",
-"layer": 4
 },
 {
 "name": "explore-receptacles",
@@ -26357,6 +26341,7 @@
 "id": "ce0c0a913b565441ba591f789492871d",
 "type": "ENUMERATION",
 "choices": [
+"environment",
 "repeat-count",
 "termination"
 ]
@@ -26831,6 +26816,11 @@
 "name": "argument7",
 "toId": "15b4fc77c10052fa88ed1ff8cd43e572",
 "layer": 1
+},
+{
+"name": "command-is-action-handle",
+"toId": "65693699f941549a8cd75dffd73e46b0",
+"layer": 1
 }
 ]
 },
@@ -27029,6 +27019,7 @@
 "id": "d79c6e274bba5a3793609d5cb06eac70",
 "type": "ENUMERATION",
 "choices": [
+"environment-end",
 "ongoing"
 ]
 },
@@ -27373,7 +27364,8 @@
 "type": "ENUMERATION",
 "choices": [
 "error",
-"failure"
+"failure",
+"no-response"
 ]
 },
 {
@@ -29260,6 +29252,102 @@
 "choices": [
 "false",
 "true"
+]
+},
+{
+"id": "4c68d9f8045d51069527cec82fe317a0",
+"type": "STRING"
+},
+{
+"id": "65693699f941549a8cd75dffd73e46b0",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "7a898d8d2d9b56fbb7dd8cdd1e380f97",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "a8bbb7d909f05fab9f22873f79868110",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "command",
+"toId": "cf22283b141e50efb7c13a71b97dbeda",
+"layer": 1
+},
+{
+"name": "command",
+"toId": "4c68d9f8045d51069527cec82fe317a0",
+"layer": 1
+},
+{
+"name": "count",
+"toId": "2156efcaa51a55f5aa1bd88d11a78401",
+"layer": 1
+},
+{
+"name": "count",
+"toId": "6a7a789b3b525ca2ac6d7c73046afb41",
+"layer": 1
+}
+]
+},
+{
+"id": "5c9f67bc3d145dbdb2fd94d75cac22ec",
+"type": "STRING"
+},
+{
+"id": "776425f7142350049718ce0e5c6d16ac",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "command",
+"toId": "4c68d9f8045d51069527cec82fe317a0",
+"layer": null
+},
+{
+"name": "count",
+"toId": "6a7a789b3b525ca2ac6d7c73046afb41",
+"layer": null
+}
+]
+},
+{
+"id": "cf22283b141e50efb7c13a71b97dbeda",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "status",
+"toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61",
+"layer": 1
+},
+{
+"name": "status",
+"toId": "5ca74e074efe55489bb95168bd57869d",
+"layer": 1
+},
+{
+"name": "error-info",
+"toId": "afa1db04254c5a01ad564857bbf8a630",
+"layer": 1
+}
+]
+},
+{
+"id": "2156efcaa51a55f5aa1bd88d11a78401",
+"type": "INTEGER"
+},
+{
+"id": "afa1db04254c5a01ad564857bbf8a630",
+"type": "ENUMERATION",
+"choices": [
+"no response within the output wait limit"
 ]
 }
 ],

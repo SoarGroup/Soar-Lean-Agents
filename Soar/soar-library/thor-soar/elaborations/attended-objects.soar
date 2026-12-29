@@ -1,4 +1,4 @@
-## attended-objects.soar -- thor-soar: 22 elaborations.
+## attended-objects.soar -- thor-soar: 21 elaborations.
 
 ## Elaborate attend desireds -> sets attend.
 ## Real states only (v2.50, JL 6 Dec 2026): in look-ahead it brought in the same objects, but each firing built a
@@ -207,21 +207,6 @@ sp {thor-soar*elaborate*state*desired*garbagecan
           ^attends <attends>)
    (<object> ^object-handle <object-handle>
             -^anchored false)
-  -(<s> ^external-top-state.world.objects.object.object-handle <object-handle>)
-  -(<s> ^world.objects.object.object-handle <object-handle>)
--->
-   (<attends> ^attend <object-handle>)
-}
-
-## Elaborate state desired dishwasher -> sets attend.
-sp {thor-soar*elaborate*state*desired*dishwasher
-   (state <s> ^problem-space.name thor-world
-              ^desireds.desired.dishes-clean true
-              ^quiescence t
-              ^external-top-state <ets>)
-   (<ets> ^scene.objects.dishwasher <object>
-          ^attends <attends>)
-   (<object> ^object-handle <object-handle>)
   -(<s> ^external-top-state.world.objects.object.object-handle <object-handle>)
   -(<s> ^world.objects.object.object-handle <object-handle>)
 -->

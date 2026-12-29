@@ -1,4 +1,4 @@
-## goal-completed.soar -- agent-world: 1 elaboration, 4 proposals, 2 compares (one for RL), 8 applications (the semantic-memory storage is in object-world/goal-completed.soar, v2.50).
+## goal-completed.soar -- agent-world: 1 elaboration, 6 proposals, 4 compares (one for RL), 10 applications (the semantic-memory storage is in object-world/goal-completed.soar, v2.50).
 ## v2.49 (JL, 29 Nov 2026; World-Conventions L8-031, L19-001 to L19-004): every task ends through goal-completed, on
 ## success and on failure, in both run modes. It writes the end message, reports (agent-mode testing), stores in smem
 ## (smem-store) and cleans up the top state; its last step (clean-up-topstate.soar) halts a single-task run and a run
@@ -9,6 +9,10 @@
 ## run (a TankSoar tank keeps its health, energy and missiles up), not a goal to reach. Achieving them all does not end the
 ## task; termination desireds, a repeat count of 0 and ^failure still do. From the separate v2.52 candidate (8 Dec 2026),
 ## which tested that the mark is missing; now it is always true or false (L3-052, L6-020).
+
+## v2.69 (JL, 29 Dec 2026; World-Conventions L8-031, L3-093): ^flags.run-mode environment-end, for an environment that signals
+## that the task instance has ended. The run ends on that signal and not on the agent's own goal. A rule of the task or the
+## environment turns the signal into ^environment-ended true on the top state, once the world holds every effect reported.
 
 ## ---- elaborations ----
 
@@ -97,6 +101,77 @@ sp {agent-world*propose*goal-completed*failure
          ^completed-desireds <desireds>)
 }
 
+## Propose goal-completed: the environment has ended the task instance and the desireds are not achieved (^flags.run-mode
+## environment-end). The ending counts as a failure, but the state gets no ^failure mark, so no failure reward (L11-006).
+sp {agent-world*propose*goal-completed*environment*failure
+   :default
+   (state <s> ^superstate nil
+              ^flags.run-mode environment-end
+              ^environment-ended true
+              ^desireds <desireds>
+             -^<< required-success success failure >> <desireds>
+             -^repeat-count 0
+              ^world <world>)
+  -{(<s> ^termination-desireds <termination>
+         ^<< required-success success >> <termination>)}
+   (<world> ^anchored-world true
+            ^real true)
+-->
+   (<s> ^operator <op> + =, <)
+   (<op> ^name goal-completed
+         ^ending environment
+         ^result failure
+         ^completed-desireds <desireds>)
+}
+
+## Propose goal-completed: the environment has ended the task instance while standing desireds hold (L8-038).
+sp {agent-world*propose*goal-completed*environment*standing
+   :default
+   (state <s> ^superstate nil
+              ^flags.run-mode environment-end
+              ^environment-ended true
+              ^desireds <desireds>
+              ^<< required-success success >> <desireds>
+             -^failure <desireds>
+              ^world <world>)
+   (<desireds> ^standing true)
+   (<world> ^anchored-world true
+            ^real true)
+-->
+   (<s> ^operator <op> + =, <)
+   (<op> ^name goal-completed
+         ^ending environment
+         ^completed-desireds <desireds>)
+}
+
+## ---- evaluate / compare ----
+
+## Reject goal-completed until the environment's end signal (^flags.run-mode environment-end, L3-093).
+sp {agent-world*compare*goal-completed*environment-end*reject
+   :default
+   (state <s> ^superstate nil
+              ^flags.run-mode environment-end
+             -^environment-ended true
+              ^operator <g> +)
+   (<g> ^name goal-completed)
+-->
+   (<s> ^operator <g> -)
+}
+
+## Reject the task operators too while a finished task waits for that signal, so that the agent does not undo its goal.
+sp {agent-world*compare*goal-completed*environment-end*task-operator*reject
+   :default
+   (state <s> ^superstate nil
+              ^flags.run-mode environment-end
+             -^environment-ended true
+              ^operator <g> +
+              ^operator <o> +)
+   (<g> ^name goal-completed)
+   (<o> ^task-operator true)
+-->
+   (<s> ^operator <o> -)
+}
+
 ## goal-completed is better than every task operator, so a task operator still proposed after the task has ended (one a
 ## look-ahead success made best, for example) is not chosen first. Other non-task operators still come first (worst).
 sp {agent-world*compare*goal-completed*task-operator
@@ -150,6 +225,22 @@ sp {agent-world*apply*goal-completed*write*repeat-count
    (<op> ^name goal-completed ^ending repeat-count)
 -->
    (log 1 (crlf) <name> | completed its repeat count - success|)
+}
+
+sp {agent-world*apply*goal-completed*write*environment
+   :default
+   (state <s> ^operator <op> ^name <name>)
+   (<op> ^name goal-completed ^ending environment -^result failure)
+-->
+   (log 1 (crlf) <name> | ended by the environment, desireds held - success|)
+}
+
+sp {agent-world*apply*goal-completed*write*environment*failure
+   :default
+   (state <s> ^operator <op> ^name <name>)
+   (<op> ^name goal-completed ^ending environment ^result failure)
+-->
+   (log 1 (crlf) <name> | ended by the environment before its desireds were achieved|)
 }
 
 sp {agent-world*apply*goal-completed*write*failure
