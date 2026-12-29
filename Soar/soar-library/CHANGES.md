@@ -3,6 +3,14 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.60 — The mark of look-ahead's placeholder objects always has a value (candidate, 28 December 2026)
+
+- **Why** (JL, 28 Dec 2026: "require initialization if possible. Go and fix the ones that can affect learning"; L3-052, L6-020). v2.57 did this for looked-at, broken, sliced, memory-retrieved and failed-grounding, and missed `^fake`. Two rules that apply find-object tested that `^fake true` is missing. Soar drops that test from a learned rule when the object was made in look-ahead.
+- **fake** (object-world/find-object.soar): false comes from two new rules, object-world*elaborate*state*scene*fake*false and *state*info*anchored-object*fake*false, on the top state only. Look-ahead copies it with the object's other attributes. object-world*apply*find-object*object-found and *object-found-arg1 test for false. The cracked egg that look-ahead makes has it too (thor-soar/break-object.soar).
+- **For a task's own rules**: a rule that makes an object in look-ahead which find-object can end with gives it `^fake false`; without it the two rules above don't match.
+- **Scene upkeep**: update-scene-smem-object-visible.soar and assume-unseen-slices leave `^fake` alone, as they do looked-at.
+- **Tests**: the 84 Thor tasks in the internal simulator have the same results and decision counts, against v2.58 in four settings (view frustum on, 81 succeed; frustum off, 82; smem-retrieve off, 81; re-identification on, 81), and against v2.59 with v2.59 merged in, in two (frustum on, and re-identification on as well). The 396 library tests are identical, rule firings included, against both. 91 Rosie, web and From-English agents, with two seeds, have the same outcomes, decisions and actions (2 pass the 90-second time limit in both versions). Of the 58 rules learned in 32 Thor tasks, none loses a test for fake. AI2-THOR was run only with THOR-Soar's own agent, which has the same change (2.2.4).
+
 ## v2.59 — food that is seen to be raw is not reported as cooked (candidate, 28 December 2026)
 
 - **Why** (JL, 28 Dec 2026). When cooking never worked, the agent still reported success: on the stove after the second try, in the toaster after the first.

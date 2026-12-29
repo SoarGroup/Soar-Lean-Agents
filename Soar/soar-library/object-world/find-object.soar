@@ -1,4 +1,4 @@
-## find-object.soar -- object-world: 8 elaborations, 14 proposals, 9 compares, 9 applications.
+## find-object.soar -- object-world: 10 elaborations, 14 proposals, 9 compares, 9 applications.
 
 ## ---- elaborations ----
 
@@ -338,6 +338,30 @@ sp {object-world*compare*reject*find-object*future-event
    (<s> ^operator <op1> -)
 }
 
+## ---- fake: always true or false on an object that find-object can end with (v2.60, 28 Dec 2026, JL; L3-052, L6-020) ----
+## Look-ahead marks its placeholder objects ^fake true. A real object starts with false, on the top state only, where nothing
+## is learned; look-ahead copies the value. The rules that apply find-object test for false, because Soar drops a test for a
+## missing mark on an object made in look-ahead from the rule it learns. A rule that makes an object in look-ahead gives it
+## the value too.
+sp {object-world*elaborate*state*scene*fake*false
+   :default
+   (state <s> ^superstate nil
+              ^scene.objects.object <object>)
+   (<object> -^fake true)
+-->
+   (<object> ^fake false)
+}
+
+## Elaborate state info fake false -> sets fake: a grounded object that is not in the scene.
+sp {object-world*elaborate*state*info*anchored-object*fake*false
+   :default
+   (state <s> ^superstate nil
+              ^world.info.anchored-object <object>)
+   (<object> -^fake true)
+-->
+   (<object> ^fake false)
+}
+
 ## ---- operator application ----
 
 ## Apply find-object -> sets processed, info, object-handle ....
@@ -351,7 +375,7 @@ sp {object-world*apply*find-object*object-found
    (<info> ^unanchored-object <unanchored-object2>
            ^anchored-object <anchored-object>)
    (<anchored-object> ^object-handle $ <new-object-handle>  ## new
-                     -^fake true
+                      ^fake false
                       ^anchored true)
    (<operator> ^name find-object
                ^pre-conditions-satisfied true
@@ -381,7 +405,7 @@ sp {object-world*apply*find-object*object-found-arg1
    (<info> ^unanchored-object <unanchored-object>
            ^anchored-object <anchored-object>)
    (<anchored-object> ^object-handle $ <new-object-handle> ## new
-                     -^fake true
+                      ^fake false
                       ^anchored true)
    (<operator> ^name find-object
                ^pre-conditions-satisfied true
