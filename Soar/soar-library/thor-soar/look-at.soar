@@ -1,4 +1,4 @@
-## look-at.soar -- thor-soar: 3 elaborations, 4 proposals, 2 compares, 3 applications.
+## look-at.soar -- thor-soar: 3 elaborations, 5 proposals, 2 compares, 3 applications.
 ## ^looked-at and ^moved-in-look-ahead always have a value, true or false, and the proposals test for false (v2.57,
 ## 28 Dec 2026, JL; L3-052, L6-020). They are proposed in look-ahead, where Soar drops a test for a missing mark from the
 ## rule it learns: the learned rule then also applied to an object that the agent had already looked at.
@@ -111,6 +111,47 @@ sp {thor-soar*propose*look-at*mea*within-reach
              ^looked-at false)
    (<filter> ^name reachable-objects
              ^result.record.value <object-handle>)
+-->
+   (<s> ^operator <operator> +)
+   (<operator> ^name look-at
+               ^within-reach true
+               ^pre-conditions-satisfied true
+               ^task-operator true
+               ^action-handle look-at
+               ^super-desired <desired>
+               ^argument1 <object>
+               ^argument-count 1)
+}
+
+## Propose look-at for a counter that has to be reachable, is out of view, and is beside the agent (v2.75, 29 Dec 2026).
+## The proposal above needs the counter in the SVS result, but SVS has no record of an object that is out of view. The agent
+## stood at an open drawer with a knife in its hand and no counter in view: go-to wanted the agent mobile, so
+## close-container wanted an empty hand, so put-on wanted a counter reachable, so go-to was proposed for the counter, and
+## so on, ever deeper (make-toast-cook-egg-make-coffee, internal simulator). Only when the agent cannot move and holds
+## something; otherwise it can walk to the counter, or close the container first. The distance comes from the counter's
+## remembered position and size (elaborations/reachable.soar); 200 cm is the limit used there for remembered objects.
+sp {thor-soar*propose*look-at*mea*counter-out-of-view
+   (state <s> ^problem-space.name thor-world
+              ^flags.mea-operator-selection true
+              ^external-top-state.remembered-counter-range <range>
+              ^world <world>
+              ^desireds <desireds>)
+   (<world> ^anchored-world true
+            ^moved-in-look-ahead false
+            ^self.mobile false
+            ^holding-object.object-handle <> none
+            ^objects.object <object>)
+   (<desireds> ^desired <desired>
+               ^unachieved <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^reachable true
+                     ^object-handle <object-handle>)
+   (<object> ^object-handle <object-handle>
+             ^in-view false
+             ^reachable false
+             ^looked-at false)
+   (<range> ^object-handle <object-handle>
+            ^cm <= 200)
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name look-at

@@ -4,7 +4,7 @@ Written by `tools/state_attributes.py` from the rules of this library; do not ed
 attribute of an operator is copied onto the operator's substate, so an operator must not have an attribute with one of
 these names. Run the script again for each release.
 
-## Names an operator must not use (129)
+## Names an operator must not use (130)
 
 | State attribute | Projects whose rules use it |
 |---|---|
@@ -100,6 +100,7 @@ these names. Run the script again for each release.
 | `^random-tie-candidate` | selection-world |
 | `^real` | agent-world, object-world, selection-world, soar-base, thor-soar |
 | `^reid` | thor-soar |
+| `^remembered-counter-range` | thor-soar |
 | `^remembered-object-range` | thor-soar |
 | `^remembered-reachable` | thor-soar |
 | `^required-success` | agent-world, selection-world, thor-soar |

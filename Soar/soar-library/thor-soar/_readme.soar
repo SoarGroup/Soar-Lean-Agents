@@ -12,11 +12,11 @@
 #      0  smem-knowledge/: Thor-Soar's semantic memory (smem --add files; moved from THOR-Soar/agent 1 Dec 2026; regenerate with the tool in THOR-Soar/agent/smem-knowledge)
 #     86  Scene creation and update, re-identification, scene semantic memory, svs extraction: init-scene-smem, reidentify-objects, scene-creation, scene-update, search-smem, smem-copy-retrieved-in, smem-copy-retrieved-object, svs-extract-distance, svs-extract, update-scene-smem-object-visible
 #     82  Exploration, room scanning and searching: explore-clean-up-lost-object, explore-clean-up-undo, explore-finished, explore-go-to-incomplete-category, explore-goto-untested-category, explore-in-receptacle-finished, explore-new-class, explore-receptacles, explore-test-action-complete, explore-test-action-success-undo, explore-test-action, scan-room, search-closed-receptacles, search-open-surfaces, visit-all-objects
-#     66  Movement and perception operators: approach-before-acting, drive, go-to, look-at, look, turn, look-at, turn-180, turn-270, turn-360, turn-90
+#     67  Movement and perception operators: approach-before-acting, drive, go-to, look-at, look, turn, look-at, turn-180, turn-270, turn-360, turn-90
 #    158  Object manipulation operators (open/close, put in/on, cook, clean, slice, fill, break ...): break-object, check-unseen-food, clean-counters, clean-dishwasher, clean-object, close-container, cook-microwave, cook-stove, dirty-object, discard, empty-object, fill-object, finish-broken-egg, get-object, make-coffee, open-container, put-in, put-on, slice-object, store, toast, turn-off, turn-on, clean-surface, choose-storage-counter, clean-up-topstate
 #     54  Task and desired handling, initialization, cleanup: add-close-doors-desired, create-object-state-desired, find-object, find-object-direct, initialize-thor-soar, next-desireds, remove-destroyed-object, report-task-complete (next-desireds keeps only its Thor preference; the operator moved to agent-world in v2.47)
 #     20  Thor external action application and action times: external-operator-application
-#    177  elaborations/: Thor state vocabulary (properties such as accessible, reachable, holding), achieved-desireds, future events, search control, flags initialization, svs, world-from-scene
+#    178  elaborations/: Thor state vocabulary (properties such as accessible, reachable, holding), achieved-desireds, future events, search control, flags initialization, svs, world-from-scene
 #     11  Impasse__Operator_Tie/: Thor tie handling and constraint-failure detection
 #     16  other: version, clean-dishwasher/elaborations.soar, find-object/assume-successful-grounding.soar, find-object/clear-searched-hidden.soar, find-object/clear-searched.soar
 #
@@ -25,7 +25,7 @@
 #
 # Datamap
 #   thor-soar.vsa.json holds this project's state attributes plus those of the projects it requires.
-#   Top-state attributes owned by this project: ^copy-destination, ^memory-exhausted, ^reid, ^remembered-object-range, ^remembered-reachable, ^searches-cleared-class, ^smem-retrieval-failed, ^copy-name, ^epmem, ^explore-structure, ^perception-monitor, ^retrieved-in, ^retrieved-object, ^scan-record, ^scene-smem, ^scene-smem-relations, ^smem-query, ^svs, ^thor-soar-classes
+#   Top-state attributes owned by this project: ^copy-destination, ^memory-exhausted, ^reid, ^remembered-counter-range, ^remembered-object-range, ^remembered-reachable, ^searches-cleared-class, ^smem-retrieval-failed, ^copy-name, ^epmem, ^explore-structure, ^perception-monitor, ^retrieved-in, ^retrieved-object, ^scan-record, ^scene-smem, ^scene-smem-relations, ^smem-query, ^svs, ^thor-soar-classes
 #   Single source: datamaps/library-datamap.json (each edge tagged with its owning project). Regenerate the
 #   project files with: python3 tools/datamaps.py <this-directory> --assemble
 #

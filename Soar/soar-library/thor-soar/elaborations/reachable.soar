@@ -1,4 +1,4 @@
-## reachable.soar -- thor-soar: 13 elaborations.
+## reachable.soar -- thor-soar: 14 elaborations.
 
 ## Elaborate extract reachable-objects -> sets extract, type, a ....
 ## reachable
@@ -156,6 +156,33 @@ sp {thor-soar*elaborate*state*world*remembered-reachable*on-looked-at-surface
              ^cm > 200)}
 -->
    (<s> ^remembered-reachable <object>)
+}
+
+## Elaborate remembered-counter-range: how far the agent is from the nearest edge of a counter that is not in view (cm; v2.75,
+## 29 Dec 2026). SVS has no record of an object that is out of view, so the distance comes from the counter's position and
+## size on the scene. thor-soar*propose*look-at*mea*counter-out-of-view (look-at.soar) uses it.
+sp {thor-soar*elaborate*state*world*remembered-counter-range
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^scene <scene>)
+   (<scene> ^self.pose <pose>
+            ^objects.object <counter>)
+   (<pose> ^x <x>
+           ^y <y>)
+   (<counter> ^class countertop
+              ^object-handle <handle>
+              ^in-view false
+              ^x <x1>
+              ^y <y1>
+              ^size-x <size-x>
+              ^size-y <size-y>)
+-->
+   (<s> ^remembered-counter-range <range>)
+   (<range> ^object-handle <handle>
+            ^cm (compute-range 0.0 0.0
+                   (* 100.0 (max 0.0 (- (abs (- <x> <x1>)) (/ <size-x> 2.0))))
+                   (* 100.0 (max 0.0 (- (abs (- <y> <y1>)) (/ <size-y> 2.0))))))
 }
 
 ## Elaborate state world reachable from memory -> sets reachable.
