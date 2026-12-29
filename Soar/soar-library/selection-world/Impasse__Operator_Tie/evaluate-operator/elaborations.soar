@@ -1,4 +1,4 @@
-## elaborations.soar -- selection-world: 85 elaborations, 1 proposal, 1 compare, 23 applications.
+## elaborations.soar -- selection-world: 87 elaborations, 1 proposal, 1 compare, 23 applications.
 
 ## ==== selection space ====
 
@@ -631,11 +631,13 @@ sp {selection-world*apply*look-ahead*tried-tied-operator
 ## look-ahead state ^lose <desireds>. Before, the reject rule read lose but nothing returned it.
 ## v2.47: a failure (partial-failure, exhaustion-failure, failure, prohibit-failure) is not passed back from a look-ahead state
 ## that continued at random (^random-continuation true, soar-base/simple.soar): it shows only that one random path failed, not
-## that the evaluated operator fails; it is passed back as random-path-failure (rule below). Successes are passed back as before.
+## that the evaluated operator fails; it is passed back as random-path-failure (rule below). Successes are passed back as before,
+## but not learned (v2.68).
 ## (Soar - To-do row 6: water-jug-look-ahead-rl learned 'pour 3->5 from (3,0) is partial-failure' after a random pour back.)
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^ { << required-success partial-success indifferent >> <svalue> } <desireds2>)
    (<desireds2> ^duplicate-of <desireds>)
    (<superstate> ^operator <super-operator>
@@ -650,7 +652,8 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*failure
    :default
    (state <s> ^superstate <superstate>
-             -^random-continuation true
+              ^random-continuation false
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^ { << partial-failure exhaustion-failure no-evaluation failure lose prohibit-failure >> <svalue> } <desireds2>)
    (<desireds2> ^duplicate-of <desireds>)
    (<superstate> ^operator <super-operator>
@@ -689,6 +692,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*fai
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^success <desireds2>
               ^flags.cost-metric none
              -^flags.iterative-step cost
@@ -710,6 +714,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*suc
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success*state-value
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^success <desireds2>
               ^flags.cost-metric << unit time >>
               ^state-value <state-value>
@@ -730,6 +735,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*suc
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success*cost-cap
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^success <desireds2>
               ^flags.iterative-step cost
               ^cost-within-cap true
@@ -749,6 +755,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*suc
 sp {selection-world*apply*evaluate-operator*numeric-evaluation*from-subgoal
    :default
    (state <superstate> ^superstate <s>
+                       ^random-pick <random-pick>   # after a random pick the result is not learned
                        ^desireds <desireds2>
                        ^numeric-value <v>)
    (<desireds2> ^duplicate-of <desireds>)
@@ -765,6 +772,7 @@ sp {selection-world*apply*evaluate-operator*numeric-evaluation*from-subgoal
 sp {selection-world*apply*evaluate-operator*expected-evaluation*from-subgoal
    :default
    (state <superstate> ^superstate <s>
+                       ^random-pick <random-pick>   # after a random pick the result is not learned
                        ^desireds <desireds2>
                        ^expected-value <v>)
    (<desireds2> ^duplicate-of <desireds>)
@@ -796,7 +804,8 @@ sp {selection-world*apply*evaluate-operator*state*world-copy
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*constraint-failure
    :default
    (state <s> ^superstate <superstate>
-             -^random-continuation true
+              ^random-continuation false
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^constraint-failure <desireds2>
               ^failure-string <failure-string>)
    (<desireds2> ^duplicate-of <desireds>)
@@ -1226,6 +1235,7 @@ sp {selection-world*elaborate*evaluate-operator*time*copy
 sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^success.duplicate-of <desireds>
               ^world.path-cost $ <time>
              -^state-value
@@ -1249,6 +1259,7 @@ sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost
 sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost*cost-cap
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^success.duplicate-of <desireds>
               ^world.path-cost $ <time>
              -^state-value
@@ -1274,6 +1285,7 @@ sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost*
 sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*net-value
    :default
    (state <s> ^superstate <superstate>
+              ^random-pick <random-pick>   # after a random pick the result is not learned
               ^success.duplicate-of <desireds>
               ^world.path-cost <cost>
               ^state-value <value>
@@ -1587,13 +1599,50 @@ sp {selection-world*elaborate*look-ahead*random-tie-candidate
    -->
    (<s1> ^random-tie-candidate <o>)}
 
+## v2.68 (JL, 29 Dec 2026; L3-073): what the agent finds after a random choice is used for the current decision, but no rule is
+## learned from it: the success may depend on later choices that a learned rule doesn't state. The mark is made by a rule that
+## tests ^quiescence t, and Soar learns nothing from a result that depends on such a rule. So each rule that returns a result from
+## a look-ahead state tests ^random-pick, whatever its value. No setting of Soar 9.6.5 does this.
 sp {selection-world*apply*look-ahead*random-continuation
    :default
    (state <s1> ^operator <o>
                ^random-tie-candidate <o>
-               ^real false)
+               ^quiescence t      # no chunk from what follows
+               ^real false
+               ^random-continuation false)
    -->
-   (<s1> ^random-continuation true)}
+   (<s1> ^random-continuation false -
+         ^random-continuation true
+         ^random-pick false -
+         ^random-pick true)}
+
+## Mark a random pick (v2.68, JL 29 Dec 2026; L3-073): the look-ahead state applies an operator that Soar chose at random among
+## indifferent ones. A rule can't test an indifferent preference, so the library's rules that make operators indifferent also mark
+## them ^indifferent-operator on the state, and so does a task's rule (L3-073). Only learning changes: unlike a random
+## continuation, a pick among indifferent operators leaves a failure a failure. Tests ^quiescence t for the same reason as above.
+sp {selection-world*apply*look-ahead*random-pick
+   :default
+   (state <s1> ^operator <o>
+               ^operator { <> <o> <o2> } +
+               ^indifferent-operator <o> <o2>
+               ^quiescence t      # no chunk from what follows
+               ^real false
+               ^random-pick false)
+   -->
+   (<s1> ^random-pick false -
+         ^random-pick true)}
+
+## ^random-continuation is always true or false (L3-052, L6-020): false when the look-ahead state is created. It is o-supported,
+## so that no rule has to test the absence of true.
+sp {selection-world*elaborate*look-ahead*random-continuation*initial
+   :default
+   :o-support
+   (state <s> ^impasse no-change
+              ^attribute operator
+              ^superstate.operator.name evaluate-operator)
+   -->
+   (<s> ^random-continuation false
+        ^random-pick false)}
 
 ## Random path (v2.50, JL 2 Dec 2026; L4-004, L17-003): a look-ahead state that continued at random, and every no-change substate
 ## below it, is marked ^random-path true, so that a failure or dead end found in a means-ends substate below a random choice is

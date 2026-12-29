@@ -1,4 +1,4 @@
-## elaborations.soar -- selection-world: 41 elaborations, 44 compares.
+## elaborations.soar -- selection-world: 42 elaborations, 44 compares.
 
 ## ==== selection space ====
 
@@ -199,6 +199,21 @@ sp {selection-world*compare*selection*evaluation*expected-values
 -->
    (<superstate> ^operator <x> = <v>)}
 
+## Mark the operators that get a numeric-indifferent preference above. A rule of its own, because a rule learned from the
+## preference is an RL rule only if the preference is its only action.
+sp {selection-world*elaborate*selection*evaluation*expected-values*indifferent-operator
+   :default
+   (state <s> ^name selection
+              ^superstate <superstate>
+              ^evaluation <evaluation>)
+   (<superstate> ^desireds <desireds>
+                 ^real false)
+   (<evaluation> ^super-operator <x>
+                 ^expected-value
+                 ^desireds.duplicate-of <desireds>)
+-->
+   (<superstate> ^indifferent-operator <x>)}
+
 ## Preference for selection equal-evaluation-indifferent.
 sp {selection-world*compare*selection*equal-evaluation-indifferent
    :default
@@ -216,7 +231,8 @@ sp {selection-world*compare*selection*equal-evaluation-indifferent
    (<evaluation1> ^closed true)
    (<evaluation2> ^closed true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection higher-evaluation-better.
 sp {selection-world*compare*selection*higher-evaluation-better
@@ -291,7 +307,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
   (<y> ^task-operator true)
   (<x> ^task-operator true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection same-symbolic-evaluations-are-indifferent success no-better no-remoaining.
 sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*success*no-better*no-remaining
@@ -312,7 +329,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
    (<evaluation1> ^closed true)
    (<evaluation2> ^closed true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection same-symbolic-evaluations-are-indifferent exhaustion-failure.
 sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*exhaustion-failure
@@ -330,7 +348,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
                   ^symbolic-value << exhaustion-failure no-evaluation >>
                   ^desireds.duplicate-of <desireds>)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection partial-failure-evaluation-better-than-failure.
 sp {selection-world*compare*selection*partial-failure-evaluation-better-than-failure
@@ -419,7 +438,8 @@ sp {selection-world*compare*selection*success-evaluation-equal-failure
   # (<y> ^task-operator true)  ## Why was this task-operator true
   # (<x> ^task-operator true)
 -->
-   (<ss> ^operator <x> = <y>)}
+   (<ss> ^operator <x> = <y>
+         ^indifferent-operator <x> <y>)}
 
 ## Preference for selection select failure-evaluation-becomes-reject-preference.
 ## v2.38: a reject again (v2.36 renamed it ...-becomes-worst-preference when it made a worst preference). An operator whose
@@ -484,7 +504,8 @@ sp {selection-world*compare*selection*select*indifferent-evaluation-becomes-indi
                  ^desireds.duplicate-of <desireds>
                  ^super-operator <operator>)
 -->
-   (<superstate> ^operator <operator> =)}
+   (<superstate> ^operator <operator> =
+                 ^indifferent-operator <operator>)}
 
 ## Preference for selection select partial-failure-evaluation-becomes-worst-preference.
 sp {selection-world*compare*selection*select*partial-failure-evaluation-becomes-worst-preference
@@ -696,7 +717,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
                   ^desireds.duplicate-of <desireds>)
    (<y> ^task-operator true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection same-symbolic-evaluations-are-indifferent success no-better.
 sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*success*no-better
@@ -718,7 +740,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
    (<evaluation1> ^closed true)
    (<evaluation2> ^closed true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection same-symbolic-evaluations-are-indifferent success no-better nested (v2.45).
 ## A nested selection never counts its ^remaining-operators down (only the top selection does), so the rule above never applies to it;
@@ -743,7 +766,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
    (<evaluation1> ^closed true)
    (<evaluation2> ^closed true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection same-symbolic-evaluations-are-indifferent no-eval.
 ## Every tied operator already has an evaluation (^remaining-operators 1, no item without one). Success is left to the rule below
@@ -765,7 +789,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
                   ^desireds.duplicate-of <desireds>)
    (<y> ^task-operator true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection same-symbolic-evaluations-are-indifferent no-eval success no-better (v2.48, L16-042).
 ## Two successes are indifferent when every tied operator has an evaluation only if both are closed and the desireds have no
@@ -790,7 +815,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent*
    (<evaluation1> ^closed true)
    (<evaluation2> ^closed true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection reject high-estimated-total-cost (optimize true only).
 ## A branch whose cost bound exceeds the best numeric value found so far cannot improve on it. The evaluation must be closed (v2.40):
@@ -1073,7 +1099,8 @@ sp {selection-world*compare*selection*same-symbolic-evaluations-are-indifferent
    (<y> ^task-operator true)
    (<x> ^task-operator true)
 -->
-   (<superstate> ^operator <x> = <y>)}
+   (<superstate> ^operator <x> = <y>
+                 ^indifferent-operator <x> <y>)}
 
 ## Preference for selection success-evaluation-better-than-partial-success.
 sp {selection-world*compare*selection*success-evaluation-better-than-partial-success

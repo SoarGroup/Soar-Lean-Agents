@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 15:02 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 15:24 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2780,7 +2780,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Learning: chunking
 
-**L3-073** (Requirement, library: all programs, status: Accepted, formerly CHK-018) — Learning should be off in a substate whose result depends on a probabilistic choice among indifferent or numeric-indifferent operators: no chunk summarizes that reasoning correctly.
+**L3-073** (Requirement, library: all programs, status: Accepted, formerly CHK-018) — Learning should be off in a substate whose result depends on a probabilistic choice among indifferent or numeric-indifferent operators: no chunk summarizes that reasoning correctly. In look-ahead the library does this (selection-world): once a look-ahead state applies an operator picked at random, it has ^random-pick true, and nothing is learned from the results it returns; they are still used for the current decision. This covers a random continuation (L4-004) and a pick among operators marked (&lt;s&gt; ^indifferent-operator &lt;op&gt;). A rule cannot test an indifferent preference, so each library rule that gives one also adds the mark, and so does a task rule that gives operators an indifferent or numeric-indifferent preference in a task with look-ahead (for a numeric preference in a rule of its own, so that the rule stays an RL rule). Not covered: a pick in a substate below the look-ahead state, such as one that achieves an operator's preconditions. Monotonic operators (L15-027) are not marked, because their order does not change the result.
 
 *Rationale:* A different random choice could produce a different result.
 
@@ -2791,6 +2791,10 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 ```
 (dont-learn <s>) with chunk except
 ```
+
+*Library rules:* selection-world\*apply\*look-ahead\*random-pick, \*random-continuation, selection-world\*elaborate\*look-ahead\*random-continuation\*initial
+
+*See:* related L4-004; L14-058; L22-003; L5-021; L15-027
 
 *Source:* Manual §4.6.9, p.111
 
@@ -3297,13 +3301,13 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 
 ### Selection space
 
-**L4-004** (Library definition, library: soar-base, selection-world, status: Accepted, formerly EVA-011) — With the default rules (simple.soar), an operator whose tie substate reaches a state no-change with nothing proposed gets indifferent and worst preferences; one whose conflict substate does gets rejected. In the world library the tie rule applies in real states (^real true) and, in look-ahead states (^real false), only when the task has no cost metric and does not optimize (^flags.cost-metric none, ^flags.optimize false): there the look-ahead goes on past the depth limit with a random choice. With a cost metric or optimize true, a look-ahead tie that cannot be resolved returns depth-exhaustion instead (iterative deepening). A look-ahead state that continues at random is marked (^random-continuation true); a failure found in it afterwards (partial-failure, exhaustion-failure, failure, prohibit-failure, constraint-failure) is passed back as random-path-failure (L16-047), since it shows only that one random path failed; a success is passed back as usual. The mark is kept on the look-ahead state itself (v2.49: the substate marks the tied operators as candidates, and the state records the random continuation when it applies one, with o-support; before, the mark was a justification and was lost), and a dead end reached after it (a state no-change with nothing proposed) is likewise random-path-failure, not failure (a preference against such evaluations was tried and dropped, 28 Nov 2026). The look-ahead state that continued at random and every no-change substate below it are marked ^random-path true (soar-base, v2.50), and a dead end or a failure in a means-ends substate below a random choice is treated like one in that state: random-path-failure, not a failure.
+**L4-004** (Library definition, library: soar-base, selection-world, status: Accepted, formerly EVA-011) — With the default rules (simple.soar), an operator whose tie substate reaches a state no-change with nothing proposed gets indifferent and worst preferences; one whose conflict substate does gets rejected. In the world library the tie rule applies in real states (^real true) and, in look-ahead states (^real false), only when the task has no cost metric and does not optimize (^flags.cost-metric none, ^flags.optimize false): there the look-ahead goes on past the depth limit with a random choice. With a cost metric or optimize true, a look-ahead tie that cannot be resolved returns depth-exhaustion instead (iterative deepening). A look-ahead state that continues at random is marked (^random-continuation true); a failure found in it afterwards (partial-failure, exhaustion-failure, failure, prohibit-failure, constraint-failure) is passed back as random-path-failure (L16-047), since it shows only that one random path failed; a success (also partial-success, required-success, indifferent, and a numeric or expected value) is passed back and used for the current decision, but nothing is learned from it (L3-073): the rule that sets the mark tests ^quiescence t, and every rule that returns a result tests ^random-pick, which the same rule sets to true. Both marks are false until then. The mark is kept on the look-ahead state itself (v2.49: the substate marks the tied operators as candidates, and the state records the random continuation when it applies one, with o-support; before, the mark was a justification and was lost), and a dead end reached after it (a state no-change with nothing proposed) is likewise random-path-failure, not failure (a preference against such evaluations was tried and dropped, 28 Nov 2026). The look-ahead state that continued at random and every no-change substate below it are marked ^random-path true (soar-base, v2.50), and a dead end or a failure in a means-ends substate below a random choice is treated like one in that state: random-path-failure, not a failure.
 
 *Rationale:* Breaks ties and conflicts the agent has no knowledge for. In look-ahead, random continuation finds some plan quickly where any plan is acceptable; where cost matters it would charge a random path to the evaluated operator.
 
-*Library rules:* soar-base\*compare\*default\*select\*indifferent-and-worst\*tied; selection-world\*compare\*default\*select\*indifferent-and-worst\*tied\*look-ahead\*no-cost; selection-world\*compare\*default\*select\*reject\*conflict (L14-025); selection-world\*elaborate\*look-ahead\*random-path, \*random-path\*substate
+*Library rules:* soar-base\*compare\*default\*select\*indifferent-and-worst\*tied; selection-world\*compare\*default\*select\*indifferent-and-worst\*tied\*look-ahead\*no-cost; selection-world\*compare\*default\*select\*reject\*conflict (L14-025); selection-world\*elaborate\*look-ahead\*random-path, \*random-path\*substate; selection-world\*apply\*look-ahead\*random-continuation, selection-world\*elaborate\*look-ahead\*random-continuation\*initial
 
-*See:* related L14-025
+*See:* related L14-025; L3-073
 
 *Source:* soar-base/simple.soar; selection-world/Impasse__Operator_Tie/Impasse__State_No-Change/elaborations.soar
 
@@ -3481,7 +3485,7 @@ Conventions of the classic selection space that selection-world keeps.
 
 ### Learning: chunking
 
-**L5-021** (Choice, library: selection-world, status: Accepted, formerly SET-016) — Learning from look-ahead is the default: the library sets chunk only (soar-base/_settings.soar, library v2.46), so selection and evaluation results are chunked (force-learn, L14-046) and other substates (operator no-change subgoals, means-ends subgoaling) are not. A task turns learning off only for a stated reason, with chunk never in its own files and a comment giving the reason; a task that should also learn in other substates sets chunk always, or chunk all-except with dont-learn on the states that must not learn. add-osk stays on (L5-022). Rules on the path to look-ahead chunks follow the chunk-safety rows (L3-062, L3-075, L3-100, L5-008, L14-068); the library keeps depth-exceeded results out of chunks (L16-043). An agent generated from English gets the setting from its English statement: a line 'Learning: do not learn from look-ahead. &lt;reason&gt;' (before any Search control section) is turned into chunk never and the reason by the generators (Rosie: tools/learning.py; WorldSpec: Task.learning, both paths A and B; English world agents: gen.py), so the setting reaches the Soar agent through the same path as the task.
+**L5-021** (Choice, library: selection-world, status: Accepted, formerly SET-016) — Learning from look-ahead is the default: the library sets chunk only (soar-base/_settings.soar, library v2.46), so selection and evaluation results are chunked (force-learn, L14-046) and other substates (operator no-change subgoals, means-ends subgoaling) are not. A task turns learning off only for a stated reason, with chunk never in its own files and a comment giving the reason; a task that should also learn in other substates sets chunk always, or chunk all-except with dont-learn on the states that must not learn. add-osk stays on (L5-022). Rules on the path to look-ahead chunks follow the chunk-safety rows (L3-062, L3-075, L3-100, L5-008, L14-068); the library keeps depth-exceeded results (L16-043) and every result found after a random continuation or another random pick (L3-073, L4-004) out of chunks. An agent generated from English gets the setting from its English statement: a line 'Learning: do not learn from look-ahead. &lt;reason&gt;' (before any Search control section) is turned into chunk never and the reason by the generators (Rosie: tools/learning.py; WorldSpec: Task.learning, both paths A and B; English world agents: gen.py), so the setting reaches the Soar agent through the same path as the task.
 
 *Rationale:* Learning what look-ahead found avoids repeating the search, within the episode and in later ones. gen3 agents written without chunking, after the chunk-safety fixes, chunk only vs none (decisions in episode 1, seeds 1-3; 22-23 Nov 2026): missionaries-cannibals 418-443 vs 4,999-6,476; eight-puzzle 603-727 vs 911-1,213; Tower of Hanoi 213-224 vs 333-374; blocks-world 29-120 vs 76-283; water-jug 183-338 vs 420-528; episode 2 7-130. chunk only gave the same results as chunk always for these agents (their only substates are selection and evaluation) and keeps learning out of task substates where results may rest on local reasoning. Before the chunk-safety fixes, chunking broke five of nine of these agents, so the default depends on those rows. (JL, 23 Nov 2026: the default lives in the library.)
 
@@ -3495,7 +3499,7 @@ chunk always
 # or: chunk all-except, with dont-learn on the other states
 ```
 
-*See:* related L5-022; L14-046; L3-062; L3-075; L3-100; L5-008; L14-068; L16-043
+*See:* related L5-022; L14-046; L3-062; L3-075; L3-100; L5-008; L14-068; L16-043; L3-073
 
 *Source:* Tutorial Part 5, 1.4.5 Chunking
 
@@ -7250,7 +7254,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* selection\*elaborate\*evaluate-operator\*all-operators-novalue; selection\*compare\*novalue-evaluation-always-worse
 
-**L14-032** (Requirement, library: selection-world, capacity: selection-world, status: Accepted, formerly W-LAH-006) — For a numeric evaluation the task elaborates ^numeric-value &lt;n&gt; on the evaluation state (the state with the copied ^desireds); the library copies it to the evaluation.
+**L14-032** (Requirement, library: selection-world, capacity: selection-world, status: Accepted, formerly W-LAH-006) — For a numeric evaluation the task elaborates ^numeric-value &lt;n&gt; on the evaluation state (the state with the copied ^desireds); the library copies it to the evaluation. After a random continuation or another random pick it is copied too, but nothing is learned from it (L3-073, L4-004).
 
 *Rationale:* Numeric values let operators be ranked rather than accepted or rejected.
 
@@ -7261,6 +7265,8 @@ Holds when the selection-world selection space is in use.
 *English form:* The score of a situation is &lt;measure&gt; (for example the number of points).
 
 *Domain rationale:* When outcomes are compared by a number, the task says how it is computed.
+
+*See:* related L3-073
 
 *Source:* selection-world\*apply\*evaluate-operator\*numeric-evaluation\*from-subgoal (both)
 
@@ -7388,13 +7394,13 @@ Holds when the selection-world selection space is in use.
 
 ### Evaluation values
 
-**L14-058** (Library definition, library: agent-world, selection-world, capacity: selection-world, status: Accepted) — Evaluation value success: An evaluation is success when the look-ahead reaches a state with ^success &lt;desireds&gt; for the evaluation's desireds: agent-world sets it when every desired is achieved (agent-world/elaborations/achieved-desireds.soar), or a task rule sets it. With no cost metric only ^symbolic-value success is returned; with a cost metric the evaluation also gets ^numeric-value (the path cost, or the net value when the task supplies ^state-value). Preference: best for a lone success when the selection has ^unary-success-best true (L14-028), better than failure and partial-failure, and compared by cost against other successes (L16-041, L15-020 to L15-023). Learned into chunks. Kept across depth increments (L16-030). After a random continuation a success is returned as usual (L4-004).
+**L14-058** (Library definition, library: agent-world, selection-world, capacity: selection-world, status: Accepted) — Evaluation value success: An evaluation is success when the look-ahead reaches a state with ^success &lt;desireds&gt; for the evaluation's desireds: agent-world sets it when every desired is achieved (agent-world/elaborations/achieved-desireds.soar), or a task rule sets it. With no cost metric only ^symbolic-value success is returned; with a cost metric the evaluation also gets ^numeric-value (the path cost, or the net value when the task supplies ^state-value). Preference: best for a lone success when the selection has ^unary-success-best true (L14-028), better than failure and partial-failure, and compared by cost against other successes (L16-041, L15-020 to L15-023). Learned into chunks, except after a random continuation or another random pick (L3-073). Kept across depth increments (L16-030). After a random continuation a success is returned and used for the current decision, but nothing is learned from it (L3-073, L4-004).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
 *Library rules:* agent-world\*elaborate\*desired-count&lt;N&gt;\*achieved-&lt;N&gt;, N = 0 to 10; selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*success, \*success\*state-value, \*success\*cost-cap; selection-world\*apply\*evaluate-operator\*numeric-evaluation-return\*path-cost, \*path-cost\*cost-cap, \*net-value
 
-*See:* related L14-013; L16-040; L16-031
+*See:* related L14-013; L16-040; L16-031; L3-073
 
 *Source:* agent-world/elaborations/achieved-desireds.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar; selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
 
@@ -7430,29 +7436,29 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-063** (Choice, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value required-success: Set by a task rule: ^required-success &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the operator must be selected. Preference: require (!). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as usual, as a success is.
+**L14-063** (Choice, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value required-success: Set by a task rule: ^required-success &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the operator must be selected. Preference: require (!). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as a success is; it is not learned then (L3-073, L4-004).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
 *Library rules:* selection-world\*compare\*selection\*select\*required-success-evaluation-becomes-required-preference
 
-*See:* related L14-013; L16-040; L16-031
+*See:* related L14-013; L16-040; L16-031; L3-073
 
-**L14-064** (Choice, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value partial-success: Set by a task rule: ^partial-success &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: progress toward the desireds without achieving them. Preference: best, as for success (L14-028); better than failure, partial-failure, exhaustion-failure and no-evaluation; under first-success, worse than success. Iterative deepening treats it as provisional (L16-040). Learned into chunks. Recomputed after a depth increment (L16-030). After a random continuation it is returned as usual, as a success is.
+**L14-064** (Choice, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value partial-success: Set by a task rule: ^partial-success &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: progress toward the desireds without achieving them. Preference: best, as for success (L14-028); better than failure, partial-failure, exhaustion-failure and no-evaluation; under first-success, worse than success. Iterative deepening treats it as provisional (L16-040). Learned into chunks. Recomputed after a depth increment (L16-030). After a random continuation it is returned as a success is; it is not learned then (L3-073, L4-004).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
 *Library rules:* selection-world\*compare\*selection\*success-evaluation-better-than-failure; first-success: \*success-evaluation-better-than-partial-success
 
-*See:* related L14-013; L16-040; L16-031
+*See:* related L14-013; L16-040; L16-031; L3-073
 
-**L14-065** (Choice, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value indifferent: Set by a task rule: ^indifferent &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the task states that this operator is as good as any other. Preference: indifferent (=). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as usual.
+**L14-065** (Choice, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value indifferent: Set by a task rule: ^indifferent &lt;desireds&gt; on the evaluate-operator state, or on a state below it whose desireds are a copy of the evaluation's (selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal copies it to the evaluation). Meaning: the task states that this operator is as good as any other. Preference: indifferent (=). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as a success is; it is not learned then (L3-073, L4-004).
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
 *Library rules:* selection-world\*compare\*selection\*select\*indifferent-evaluation-becomes-indifferent-preference
 
-*See:* related L14-013; L16-040; L16-031
+*See:* related L14-013; L16-040; L16-031; L3-073
 
 **L14-066** (Library definition, library: selection-world, capacity: selection-world, status: Accepted) — Evaluation value constraint-failure: An evaluation is constraint-failure when the look-ahead reaches an operator constraint-failure impasse (conflicting require or prohibit preferences, often from task rules) and the state has ^constraint-failure &lt;desireds&gt;; the evaluation also gets the ^failure-string. Preference: reject (selection-world\*compare\*selection\*select\*constraint-failure-becomes-reject, L15-018); two constraint-failures are indifferent (L16-040). Learned into chunks. Kept across depth increments (L16-030). After a random continuation it is returned as random-path-failure (L16-047).
 
@@ -9960,7 +9966,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 ### Rule: operator evaluation/selection
 
-**L22-003** (Requirement, library: agent-world, status: Accepted) — A model can always act and never looks ahead itself. In a substate with ^agent-model true every proposal is made indifferent (a library rule), so the model chooses at random among the actions the agent's own preferences leave best, and never ties. The task declares the other agent's default action, which the model proposes with a worst preference; the English states it. Models that look ahead themselves are a possible later extension, not part of this row.
+**L22-003** (Requirement, library: agent-world, status: Accepted) — A model can always act and never looks ahead itself. In a substate with ^agent-model true every proposal is made indifferent (a library rule), so the model chooses at random among the actions the agent's own preferences leave best, and never ties. Nothing is learned from a result that depends on such a random choice (L3-073). The task declares the other agent's default action, which the model proposes with a worst preference; the English states it. Models that look ahead themselves are a possible later extension, not part of this row.
 
 *Rationale:* Without a default action a model with nothing to do falls into nested state no-changes; a tie in a model would start a look-ahead within the look-ahead.
 
@@ -9976,7 +9982,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 *Domain rationale:* How an agent represents and predicts other agents.
 
-*See:* related L22-002; L15-029
+*See:* related L22-002; L15-029; L3-073
 
 *Source:* JL, 9 Dec 2026 (TankSoar look-ahead-bot; SoarGroup/tank-soar docs/opponent-model-conventions-proposal.md)
 

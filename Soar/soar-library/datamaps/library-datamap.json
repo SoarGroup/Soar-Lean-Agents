@@ -8013,6 +8013,46 @@
 "name": "unseen-food",
 "toId": "fd845ba0db745256a6ac209e9da95f5c",
 "layer": 4
+},
+{
+"name": "indifferent-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 1
+},
+{
+"name": "indifferent-operator",
+"toId": "7886f8025ea05244abde7fd89245dcbe",
+"layer": 1
 }
 ],
 "type": "SOAR_ID"
@@ -19594,6 +19634,16 @@
 "name": "random-path",
 "toId": "cae00584b86e52239952323ac2f9872c",
 "layer": null
+},
+{
+"name": "indifferent-operator",
+"toId": "feab99b654bb5eb390a8fcdefc5c2977",
+"layer": null
+},
+{
+"name": "random-pick",
+"toId": "7a8b911c3ced5a788d05077ba90796a9",
+"layer": null
 }
 ]
 },
@@ -26848,6 +26898,7 @@
 "id": "f7507d5abc0057edbb04944ffebf18fc",
 "type": "ENUMERATION",
 "choices": [
+"false",
 "true"
 ]
 },
@@ -29198,6 +29249,18 @@
 {
 "id": "ffeb07a8f0965d98bb88ff880990d282",
 "type": "INTEGER"
+},
+{
+"id": "feab99b654bb5eb390a8fcdefc5c2977",
+"type": "STRING"
+},
+{
+"id": "7a8b911c3ced5a788d05077ba90796a9",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
 }
 ],
 "substates": {

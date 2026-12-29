@@ -558,6 +558,38 @@
      {
       "name": "unseen-food",
       "toId": "fd845ba0db745256a6ac209e9da95f5c"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "5204023e6871451088c3167277d6fd97"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "bca5d101b3734f998ef3c1501eb544ea"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "e3cbaee3fb6f4260942e7a012dd46949"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "5fab42ae48b84ca2895e16368c5bca95"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "071ce7cb634e4bc7b9b72193a7520305"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "59e69c99d32d4542a7ccd60c2b877eb6"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "31f357dedaf74b4493bb69f39c1a40b6"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "7886f8025ea05244abde7fd89245dcbe"
      }
     ]
    },
@@ -13627,6 +13659,7 @@
     "id": "f7507d5abc0057edbb04944ffebf18fc",
     "type": "ENUMERATION",
     "choices": [
+     "false",
      "true"
     ]
    },
@@ -14055,6 +14088,82 @@
      "false",
      "true"
     ]
+   },
+   {
+    "id": "7886f8025ea05244abde7fd89245dcbe",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "name",
+      "toId": "9f2bc70dbb3b5dcfb69485277ec3911d"
+     },
+     {
+      "name": "task-operator",
+      "toId": "fed7327831535f19991e4accea7bfca0"
+     },
+     {
+      "name": "duplicate-of",
+      "toId": "5ef2ef9b70d5512780d6f41ae8ac8c00"
+     },
+     {
+      "name": "copied-from",
+      "toId": "7b4ad2e45c504371bef6827cb83f64e1"
+     },
+     {
+      "name": "desireds",
+      "toId": "f109d07ddb4b580a9885c431c73915a4"
+     },
+     {
+      "name": "desireds-copy",
+      "toId": "6500f76e1976567b92674a53c45d0793"
+     }
+    ]
+   },
+   {
+    "id": "9f2bc70dbb3b5dcfb69485277ec3911d",
+    "type": "STRING"
+   },
+   {
+    "id": "fed7327831535f19991e4accea7bfca0",
+    "type": "ENUMERATION",
+    "choices": [
+     "true",
+     "false"
+    ]
+   },
+   {
+    "id": "5ef2ef9b70d5512780d6f41ae8ac8c00",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "duplicate-of",
+      "toId": "5ef2ef9b70d5512780d6f41ae8ac8c00"
+     },
+     {
+      "name": "name",
+      "toId": "5f8bf50eeafc596fbf206ea6fca74cf1"
+     },
+     {
+      "name": "task-operator",
+      "toId": "7212798c9cef51ceaeebb90efc23f3a4"
+     },
+     {
+      "name": "copied-from",
+      "toId": "7b4ad2e45c504371bef6827cb83f64e1"
+     },
+     {
+      "name": "desireds",
+      "toId": "f109d07ddb4b580a9885c431c73915a4"
+     },
+     {
+      "name": "desireds-copy",
+      "toId": "6500f76e1976567b92674a53c45d0793"
+     }
+    ]
+   },
+   {
+    "id": "5f8bf50eeafc596fbf206ea6fca74cf1",
+    "type": "STRING"
    },
    {
     "id": "b26bebd82e735b0d99a39af953796549",

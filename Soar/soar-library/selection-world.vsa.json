@@ -353,6 +353,38 @@
      {
       "name": "standing-output",
       "toId": "d84a6c8c3c655d7888397aacaed36f3a"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "5204023e6871451088c3167277d6fd97"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "bca5d101b3734f998ef3c1501eb544ea"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "e3cbaee3fb6f4260942e7a012dd46949"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "5fab42ae48b84ca2895e16368c5bca95"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "071ce7cb634e4bc7b9b72193a7520305"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "59e69c99d32d4542a7ccd60c2b877eb6"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "31f357dedaf74b4493bb69f39c1a40b6"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "7886f8025ea05244abde7fd89245dcbe"
      }
     ]
    },
@@ -5671,6 +5703,7 @@
     "id": "f7507d5abc0057edbb04944ffebf18fc",
     "type": "ENUMERATION",
     "choices": [
+     "false",
      "true"
     ]
    },
@@ -5916,6 +5949,82 @@
      "agent-version",
      "handle-map"
     ]
+   },
+   {
+    "id": "7886f8025ea05244abde7fd89245dcbe",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "name",
+      "toId": "9f2bc70dbb3b5dcfb69485277ec3911d"
+     },
+     {
+      "name": "task-operator",
+      "toId": "fed7327831535f19991e4accea7bfca0"
+     },
+     {
+      "name": "duplicate-of",
+      "toId": "5ef2ef9b70d5512780d6f41ae8ac8c00"
+     },
+     {
+      "name": "copied-from",
+      "toId": "7b4ad2e45c504371bef6827cb83f64e1"
+     },
+     {
+      "name": "desireds",
+      "toId": "f109d07ddb4b580a9885c431c73915a4"
+     },
+     {
+      "name": "desireds-copy",
+      "toId": "6500f76e1976567b92674a53c45d0793"
+     }
+    ]
+   },
+   {
+    "id": "9f2bc70dbb3b5dcfb69485277ec3911d",
+    "type": "STRING"
+   },
+   {
+    "id": "fed7327831535f19991e4accea7bfca0",
+    "type": "ENUMERATION",
+    "choices": [
+     "true",
+     "false"
+    ]
+   },
+   {
+    "id": "5ef2ef9b70d5512780d6f41ae8ac8c00",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "duplicate-of",
+      "toId": "5ef2ef9b70d5512780d6f41ae8ac8c00"
+     },
+     {
+      "name": "name",
+      "toId": "5f8bf50eeafc596fbf206ea6fca74cf1"
+     },
+     {
+      "name": "task-operator",
+      "toId": "7212798c9cef51ceaeebb90efc23f3a4"
+     },
+     {
+      "name": "copied-from",
+      "toId": "7b4ad2e45c504371bef6827cb83f64e1"
+     },
+     {
+      "name": "desireds",
+      "toId": "f109d07ddb4b580a9885c431c73915a4"
+     },
+     {
+      "name": "desireds-copy",
+      "toId": "6500f76e1976567b92674a53c45d0793"
+     }
+    ]
+   },
+   {
+    "id": "5f8bf50eeafc596fbf206ea6fca74cf1",
+    "type": "STRING"
    },
    {
     "id": "47d71431d9625fe19ae1896d504688a2",
@@ -6268,267 +6377,6 @@
     "id": "cdb5c465af295272acc22f52100a31b9",
     "type": "INTEGER",
     "min": 0
-   },
-   {
-    "id": "7886f8025ea05244abde7fd89245dcbe",
-    "type": "SOAR_ID",
-    "outEdges": [
-     {
-      "name": "name",
-      "toId": "9f2bc70dbb3b5dcfb69485277ec3911d"
-     },
-     {
-      "name": "task-operator",
-      "toId": "fed7327831535f19991e4accea7bfca0"
-     },
-     {
-      "name": "desired-object",
-      "toId": "047c3a2ed5a1535cb07eeb48a4241637"
-     },
-     {
-      "name": "duplicate-of",
-      "toId": "5ef2ef9b70d5512780d6f41ae8ac8c00"
-     },
-     {
-      "name": "copied-from",
-      "toId": "7b4ad2e45c504371bef6827cb83f64e1"
-     },
-     {
-      "name": "desireds",
-      "toId": "f109d07ddb4b580a9885c431c73915a4"
-     },
-     {
-      "name": "desireds-copy",
-      "toId": "6500f76e1976567b92674a53c45d0793"
-     }
-    ]
-   },
-   {
-    "id": "9f2bc70dbb3b5dcfb69485277ec3911d",
-    "type": "STRING"
-   },
-   {
-    "id": "fed7327831535f19991e4accea7bfca0",
-    "type": "ENUMERATION",
-    "choices": [
-     "true",
-     "false"
-    ]
-   },
-   {
-    "id": "047c3a2ed5a1535cb07eeb48a4241637",
-    "type": "SOAR_ID",
-    "outEdges": [
-     {
-      "name": "achieved",
-      "toId": "1f7559c655695ad9bb3b32cf9a3d848b"
-     },
-     {
-      "name": "better",
-      "toId": "99cf2efcc5075c208f06107a831f6e1b"
-     },
-     {
-      "name": "duplicate-of",
-      "toId": "047c3a2ed5a1535cb07eeb48a4241637"
-     },
-     {
-      "name": "equal",
-      "toId": "9a6bf44c95a250eb865f66b85685d72f"
-     },
-     {
-      "name": "info",
-      "toId": "fc797e7d923950959249e79736e5f566"
-     },
-     {
-      "name": "object",
-      "toId": "e3e49702fbdd5cfa925a29bd81d53120"
-     },
-     {
-      "name": "achieved-desireds-count",
-      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
-     },
-     {
-      "name": "avoid-desired",
-      "toId": "617ad6fadc334e18bed5d22196da76b0"
-     },
-     {
-      "name": "copied-from",
-      "toId": "617ad6fadc334e18bed5d22196da76b0"
-     },
-     {
-      "name": "desired",
-      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
-     },
-     {
-      "name": "desired-count",
-      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
-     },
-     {
-      "name": "failed-grounding-desired",
-      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
-     },
-     {
-      "name": "next-desireds",
-      "toId": "617ad6fadc334e18bed5d22196da76b0"
-     },
-     {
-      "name": "object-state-desireds",
-      "toId": "25b254d201ba4668a24d352166c10aca"
-     },
-     {
-      "name": "preferred-desired",
-      "toId": "617ad6fadc334e18bed5d22196da76b0"
-     },
-     {
-      "name": "preferred-indifferent",
-      "toId": "617ad6fadc334e18bed5d22196da76b0"
-     },
-     {
-      "name": "required-desired",
-      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
-     },
-     {
-      "name": "super-preferred-desired",
-      "toId": "617ad6fadc334e18bed5d22196da76b0"
-     },
-     {
-      "name": "unachieved",
-      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
-     },
-     {
-      "name": "unachieved-desireds",
-      "toId": "b3e8c99c77444110951ea52ec8c32972"
-     },
-     {
-      "name": "unachieved-desireds-count",
-      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
-     },
-     {
-      "name": "achieved-at-least",
-      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
-     },
-     {
-      "name": "unachieved-at-least",
-      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
-     },
-     {
-      "name": "world-context",
-      "toId": "38eff57613884d79a4ab341f3ee4cd12"
-     },
-     {
-      "name": "best",
-      "toId": "acb058e65de3588ea3fa91764eb82201"
-     },
-     {
-      "name": "count",
-      "toId": "1f2c500130515719a195499965c1ed49"
-     },
-     {
-      "name": "above",
-      "toId": "d0de8ea9636955839218162dc1397bd9"
-     },
-     {
-      "name": "in",
-      "toId": "d0de8ea9636955839218162dc1397bd9"
-     },
-     {
-      "name": "on",
-      "toId": "d0de8ea9636955839218162dc1397bd9"
-     },
-     {
-      "name": "action-handle",
-      "toId": "1aa0099bd4105a5c9ce29edee35659df"
-     },
-     {
-      "name": "controlled-by",
-      "toId": "a20be020139c5fa8bade26420ca3ac0d"
-     },
-     {
-      "name": "disjunction",
-      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
-     },
-     {
-      "name": "executed-action",
-      "toId": "85e90471d0d85c4aaa15e6a3112e14c3"
-     },
-     {
-      "name": "holding-object",
-      "toId": "0cb22b4df6994f19a64b1b5cf3729daa"
-     },
-     {
-      "name": "learn",
-      "toId": "1810f43aae37507684059a373f922833"
-     },
-     {
-      "name": "selection-value",
-      "toId": "e640ac5bd47a5331b637266071980a3a"
-     },
-     {
-      "name": "self",
-      "toId": "b42e5b5e4bf25b0abe812a238967d30d"
-     },
-     {
-      "name": "task",
-      "toId": "3080914bf03c5880ba7e9c3e4da6ba91"
-     },
-     {
-      "name": "loop-start",
-      "toId": "e2a05141ebe95f5d8665efc497545a8f"
-     },
-     {
-      "name": "pass",
-      "toId": "b9400cc21ddd58acabe7e5980f5df7b3"
-     },
-     {
-      "name": "phase-copy",
-      "toId": "c2089395cc7a58e69ef8e85f4097f6ef"
-     }
-    ]
-   },
-   {
-    "choices": [
-     "true"
-    ],
-    "id": "25b254d201ba4668a24d352166c10aca",
-    "type": "ENUMERATION"
-   },
-   {
-    "id": "5ef2ef9b70d5512780d6f41ae8ac8c00",
-    "type": "SOAR_ID",
-    "outEdges": [
-     {
-      "name": "desired-object",
-      "toId": "047c3a2ed5a1535cb07eeb48a4241637"
-     },
-     {
-      "name": "duplicate-of",
-      "toId": "5ef2ef9b70d5512780d6f41ae8ac8c00"
-     },
-     {
-      "name": "name",
-      "toId": "5f8bf50eeafc596fbf206ea6fca74cf1"
-     },
-     {
-      "name": "task-operator",
-      "toId": "7212798c9cef51ceaeebb90efc23f3a4"
-     },
-     {
-      "name": "copied-from",
-      "toId": "7b4ad2e45c504371bef6827cb83f64e1"
-     },
-     {
-      "name": "desireds",
-      "toId": "f109d07ddb4b580a9885c431c73915a4"
-     },
-     {
-      "name": "desireds-copy",
-      "toId": "6500f76e1976567b92674a53c45d0793"
-     }
-    ]
-   },
-   {
-    "id": "5f8bf50eeafc596fbf206ea6fca74cf1",
-    "type": "STRING"
    },
    {
     "id": "0c8c2030299358eb841f447a35a3619f",
@@ -7724,6 +7572,14 @@
      {
       "name": "random-path",
       "toId": "cae00584b86e52239952323ac2f9872c"
+     },
+     {
+      "name": "indifferent-operator",
+      "toId": "feab99b654bb5eb390a8fcdefc5c2977"
+     },
+     {
+      "name": "random-pick",
+      "toId": "7a8b911c3ced5a788d05077ba90796a9"
      }
     ]
    },
@@ -7925,6 +7781,13 @@
      "true"
     ],
     "id": "7915777e500941e8be3adc69c1c5cbc8",
+    "type": "ENUMERATION"
+   },
+   {
+    "choices": [
+     "true"
+    ],
+    "id": "25b254d201ba4668a24d352166c10aca",
     "type": "ENUMERATION"
    },
    {
@@ -8435,6 +8298,176 @@
     "outEdges": []
    },
    {
+    "id": "047c3a2ed5a1535cb07eeb48a4241637",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "achieved",
+      "toId": "1f7559c655695ad9bb3b32cf9a3d848b"
+     },
+     {
+      "name": "better",
+      "toId": "99cf2efcc5075c208f06107a831f6e1b"
+     },
+     {
+      "name": "duplicate-of",
+      "toId": "047c3a2ed5a1535cb07eeb48a4241637"
+     },
+     {
+      "name": "equal",
+      "toId": "9a6bf44c95a250eb865f66b85685d72f"
+     },
+     {
+      "name": "info",
+      "toId": "fc797e7d923950959249e79736e5f566"
+     },
+     {
+      "name": "object",
+      "toId": "e3e49702fbdd5cfa925a29bd81d53120"
+     },
+     {
+      "name": "achieved-desireds-count",
+      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
+     },
+     {
+      "name": "avoid-desired",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "copied-from",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "desired",
+      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
+     },
+     {
+      "name": "desired-count",
+      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
+     },
+     {
+      "name": "failed-grounding-desired",
+      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
+     },
+     {
+      "name": "next-desireds",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "object-state-desireds",
+      "toId": "25b254d201ba4668a24d352166c10aca"
+     },
+     {
+      "name": "preferred-desired",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "preferred-indifferent",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "required-desired",
+      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
+     },
+     {
+      "name": "super-preferred-desired",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "unachieved",
+      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
+     },
+     {
+      "name": "unachieved-desireds",
+      "toId": "b3e8c99c77444110951ea52ec8c32972"
+     },
+     {
+      "name": "unachieved-desireds-count",
+      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
+     },
+     {
+      "name": "achieved-at-least",
+      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
+     },
+     {
+      "name": "unachieved-at-least",
+      "toId": "dd5e88b0b20748cfb0cbcf2b74fe875d"
+     },
+     {
+      "name": "world-context",
+      "toId": "38eff57613884d79a4ab341f3ee4cd12"
+     },
+     {
+      "name": "best",
+      "toId": "acb058e65de3588ea3fa91764eb82201"
+     },
+     {
+      "name": "count",
+      "toId": "1f2c500130515719a195499965c1ed49"
+     },
+     {
+      "name": "above",
+      "toId": "d0de8ea9636955839218162dc1397bd9"
+     },
+     {
+      "name": "in",
+      "toId": "d0de8ea9636955839218162dc1397bd9"
+     },
+     {
+      "name": "on",
+      "toId": "d0de8ea9636955839218162dc1397bd9"
+     },
+     {
+      "name": "action-handle",
+      "toId": "1aa0099bd4105a5c9ce29edee35659df"
+     },
+     {
+      "name": "controlled-by",
+      "toId": "a20be020139c5fa8bade26420ca3ac0d"
+     },
+     {
+      "name": "disjunction",
+      "toId": "241dc5ffe7694167ae4ae5fecb6ce3a5"
+     },
+     {
+      "name": "executed-action",
+      "toId": "85e90471d0d85c4aaa15e6a3112e14c3"
+     },
+     {
+      "name": "holding-object",
+      "toId": "0cb22b4df6994f19a64b1b5cf3729daa"
+     },
+     {
+      "name": "learn",
+      "toId": "1810f43aae37507684059a373f922833"
+     },
+     {
+      "name": "selection-value",
+      "toId": "e640ac5bd47a5331b637266071980a3a"
+     },
+     {
+      "name": "self",
+      "toId": "b42e5b5e4bf25b0abe812a238967d30d"
+     },
+     {
+      "name": "task",
+      "toId": "3080914bf03c5880ba7e9c3e4da6ba91"
+     },
+     {
+      "name": "loop-start",
+      "toId": "e2a05141ebe95f5d8665efc497545a8f"
+     },
+     {
+      "name": "pass",
+      "toId": "b9400cc21ddd58acabe7e5980f5df7b3"
+     },
+     {
+      "name": "phase-copy",
+      "toId": "c2089395cc7a58e69ef8e85f4097f6ef"
+     }
+    ]
+   },
+   {
     "id": "7537d41bdb705b5c9293f00fc043a087",
     "type": "INTEGER"
    },
@@ -8544,6 +8577,18 @@
    {
     "id": "803614d4fa0f55ef9b35ed3557084a4d",
     "type": "INTEGER"
+   },
+   {
+    "id": "feab99b654bb5eb390a8fcdefc5c2977",
+    "type": "STRING"
+   },
+   {
+    "id": "7a8b911c3ced5a788d05077ba90796a9",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
    },
    {
     "id": "d0727c46b45c580cbfc9b6d29ad43d0d",

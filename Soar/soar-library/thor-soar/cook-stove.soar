@@ -124,7 +124,8 @@ sp {thor-soar*compare*cook-stove*indifferent
    (<op2> ^name cook-stove
           ^argument2 <> <ooh>)
 -->
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 
 ## Preference for cook-stove better-than-turn-off.

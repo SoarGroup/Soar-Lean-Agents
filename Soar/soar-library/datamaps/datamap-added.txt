@@ -1,15 +1,12 @@
 # Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
-(substate 1329a451) ^counter-handle (STRING; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 1329a451) ^counter-handle (STRING; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 1329a451) ^object-handle (STRING; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 1329a451) ^object-handle (STRING; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 1329a451) ^rank (INTEGER; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 25e01775) ^counter-handle (STRING; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 25e01775) ^counter-handle (STRING; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 25e01775) ^desired (SOAR_ID; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 8d91e3c7) enumeration value choose-storage-counter <- thor-soar/clean-counters/choose-storage-counter.soar
-(substate 946f03b7) ^counter-item (SOAR_ID; thor-soar) <- thor-soar/clean-counters/choose-storage-counter.soar
-.desireds.achieved ^storage-counter (ENUMERATION; thor-soar) <- thor-soar/clean-counters.soar, thor-soar/clean-counters/choose-storage-counter.soar, thor-soar/clean-counters/clean-surface.soar
-.desireds.achieved ^storage-counter (STRING; thor-soar) <- thor-soar/clean-counters.soar, thor-soar/clean-counters/choose-storage-counter.soar, thor-soar/clean-counters/clean-surface.soar
-.desireds.achieved ^storage-counter (STRING; thor-soar) <- thor-soar/clean-counters.soar, thor-soar/clean-counters/choose-storage-counter.soar, thor-soar/clean-counters/clean-surface.soar
-.desireds.achieved ^storage-counter (STRING; thor-soar) <- thor-soar/clean-counters.soar, thor-soar/clean-counters/choose-storage-counter.soar, thor-soar/clean-counters/clean-surface.soar
+(substate 33d440f5) ^indifferent-operator (STRING; selection-world) <- selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
+(substate 33d440f5) ^random-pick (ENUMERATION; selection-world) <- selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
+.random-continuation enumeration value false <- selection-world/Impasse__Operator_Tie/evaluate-operator/elaborations.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar
+<state> ^indifferent-operator (SOAR_ID; agent-world) <- agent-world/elaborations/search-control.soar, object-world/find-object-direct.soar, object-world/find-object.soar

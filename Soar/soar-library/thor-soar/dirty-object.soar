@@ -77,6 +77,7 @@ sp {thor-soar*compare*dirty-object*reachable2
    (<op2> ^name dirty-object
           ^argument1.reachable <value>)
 -->#  (log 1 (crlf) |**********thor-soar*compare*dirty-object2|)
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 

@@ -10,13 +10,13 @@
 # Requires: soar-base, agent-world.
 # Loaded by: soar-library.soar
 #
-# Contents (325 rules; rules per file)
+# Contents (328 rules; rules per file)
 #      9  _flags.soar: Defaults for the flags the selection rules read (optimize, aspiration-step, progress-threshold, failure-grounding); names its boolean flag.
 #      1  elaborations/_all.soar: ==== progress termination ====
 #      3  elaborations/top-state.soar: empty since v2.49 (the halt rules were replaced by agent-world's goal-completed messages).
 #      5  Impasse__Operator_Tie/achieved-max-depth.soar: Propose achi.
 #      4  Impasse__Operator_Tie/decrement-remaining-operators.soar: Propose decrement-remai.
-#     85  Impasse__Operator_Tie/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#     86  Impasse__Operator_Tie/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
 #     12  Impasse__Operator_Tie/evaluate-operator.soar: The evaluate-operator operator: proposed per tied operator, creates the evaluation when selected.
 #      5  Impasse__Operator_Tie/exceed-depth.soar: Propose selection exceed-depth tie-impasse.
 #      2  Impasse__Operator_Tie/ground-init.soar: Grounding (L16-048, explicit method): ground-init starts the read of the world and desireds.
@@ -26,7 +26,7 @@
 #      3  Impasse__Operator_Tie/remove-evaluation.soar: Propose remove-evaluation: the evaluated operator is no longer proposed in the superstate (v2.30).
 #      2  Impasse__Operator_Tie/Impasse__State_No-Change/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
 #      3  Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar: Cuts off a look-ahead branch whose path cost exceeds the best value found (cost metric only; from agent-world, v2.50).
-#    110  Impasse__Operator_Tie/evaluate-operator/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#    112  Impasse__Operator_Tie/evaluate-operator/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
 #      7  Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar: ==== depth ====
 #      8  Impasse__Operator_Tie/evaluate-operator/task-operator.soar: Applying the task operator being evaluated inside the evaluation substate.
 #      1  Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Constraint-Failure/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.

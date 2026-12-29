@@ -90,7 +90,8 @@ sp {thor-soar*compare*put-on*reachable-indifferent
    (<op2> ^name  << put-in put-on >>
           ^argument2.reachable true)
 -->
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 
 ## Preference for put-on reachable-indifferent3.
@@ -119,7 +120,8 @@ sp {thor-soar*compare*put-on*reachable-indifferent2
    (<op2> ^name  << put-in put-on >> # <put>
          -^argument2.reachable true)
 -->
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 
 ## Preference for put-on reachable-distance.
