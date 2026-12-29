@@ -44,6 +44,7 @@ sp {agent-world*elaborate*state*achieved-desired*object*property
 }
 
 ## Elaborate state unachieved-desired, object property -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {agent-world*elaborate*state*unachieved-desired*object*property
    :default
    (state <s> ^problem-space.desired-property-unachieved <property>
@@ -57,6 +58,32 @@ sp {agent-world*elaborate*state*unachieved-desired*object*property
               ^object-handle <handle>
               ^anchored true)}
   -{(<desireds> ^achieved <desired>)}
+   (<s> ^world.objects.object <other-object>)
+   (<other-object> ^object-handle <handle>
+                   ^anchored true
+                   ^<property> { <> <desired-value> })
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {agent-world*elaborate*state*unachieved-desired*object*property*no-value
+   :default
+   (state <s> ^problem-space.desired-property-unachieved <property>
+              ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^<property> <desired-value>
+                     ^object-handle <handle>)
+  -{(<s> ^world.objects.object <object>)
+    (<object> ^<property> <desired-value>
+              ^object-handle <handle>
+              ^anchored true)}
+  -{(<desireds> ^achieved <desired>)}
+  -{(<s> ^world.objects.object <other-object>)
+    (<other-object> ^object-handle <handle>
+                    ^anchored true
+                    ^<property> { <> <desired-value> })}
 -->
    (<desireds> ^unachieved <desired>)
 }
@@ -74,6 +101,8 @@ sp {agent-world*elaborate*state*achieved-desired*holding-object
 }
 
 ## Elaborate state unachieved-desired, held object -> sets unachieved; rejects achieved.
+## Stays a test for absence (L8-035): a test of the object that is held instead puts it in the substate's goal dependency
+## set, so each pick-up and put-down removes the substate that asked for it, and the agent repeats them forever.
 sp {agent-world*elaborate*state*unachieved-desired*holding-object
    :default
    (state <s> ^problem-space.desired-holding-object true
@@ -110,6 +139,7 @@ sp {agent-world*elaborate*state*achieved-desired*relation
 }
 
 ## Elaborate state unachieved-desired, relation between two objects -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {agent-world*elaborate*state*unachieved-desired*relation
    :default
    (state <s> ^problem-space.desired-relation <relation>
@@ -127,6 +157,38 @@ sp {agent-world*elaborate*state*unachieved-desired*relation
     (<argument2> ^object-handle <handle2>
                  ^anchored true)}
   -{(<desireds> ^achieved <desired>)}
+   (<s> ^world.<relation> <other-relation>)
+   (<other-relation> ^argument1 <other-argument1>
+                     ^argument2.object-handle { <> <handle2> })
+   (<other-argument1> ^object-handle <handle1>
+                      ^anchored true)
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {agent-world*elaborate*state*unachieved-desired*relation*no-value
+   :default
+   (state <s> ^problem-space.desired-relation <relation>
+              ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument1.object-handle <handle1>
+                       ^argument2.object-handle <handle2>)
+  -{(<s> ^world <world>)
+    (<world> ^<relation> <world-relation>)
+    (<world-relation> ^argument1 <argument1>
+                      ^argument2 <argument2>)
+    (<argument1> ^object-handle <handle1>
+                 ^anchored true)
+    (<argument2> ^object-handle <handle2>
+                 ^anchored true)}
+  -{(<desireds> ^achieved <desired>)}
+  -{(<s> ^world.<relation> <other-relation>)
+    (<other-relation> ^argument1 <other-argument1>
+                      ^argument2.object-handle { <> <handle2> })
+    (<other-argument1> ^object-handle <handle1>
+                       ^anchored true)}
 -->
    (<desireds> ^unachieved <desired>)
 }

@@ -9,7 +9,7 @@
 # Requires: soar-base.
 # Loaded by: soar-library.soar
 #
-# Contents (396 rules; rules per file)
+# Contents (398 rules; rules per file)
 #     17  _flags.soar: Flags: creates ^flags, copies ^flag-override values into it, gives defaults to the flags agent-world reads (below), and warns about a boolean flag (^boolean-flag) that isn't true or false (v2.53).
 #      2  fail-task.soar: A stuck top state fails its desireds; goal-completed ends the task with ^result failure (L19-007).
 #      7  finish-future-event.soar: Completes a pending future event and advances the world clock, in any state with ^internal-actions true (look-ahead, and the real state of a task with ^environment none) (L18-016; back from selection-world, v2.50).
@@ -18,7 +18,7 @@
 #     15  next-desireds.soar: Phases and loops of desireds: moves to the next phase (a fresh copy), counts passes, records a substate's progress on the superstate.
 #     11  elaborations/_all.soar: Every substate: pointers to the external top state, world, io and flags; ^real; the copy of an operator's desireds and their search-control markers.
 #     71  elaborations/achieved-desired-operators.soar: Operator desireds: achieved marks for object properties (i-supported, on every proposed operator, v2.50), counts 0 to 10, ^pre-conditions-satisfied, next desireds.
-#    101  elaborations/achieved-desireds.soar: State desireds: disjunctions; object properties, a held object and two-argument relations for a task that declares them on its problem space (^desired-property-achieved, ^desired-property-unachieved, ^desired-holding-object, ^desired-relation; v2.50); learn and executed-action desireds; the counts 0 to 10 (L8-004) and ^success.
+#    103  elaborations/achieved-desireds.soar: State desireds: disjunctions; object properties, a held object and two-argument relations for a task that declares them on its problem space (^desired-property-achieved, ^desired-property-unachieved, ^desired-holding-object, ^desired-relation; v2.50); learn and executed-action desireds; the counts 0 to 10 (L8-004) and ^success.
 #      2  elaborations/completed-operator.soar: Rejects an operator whose implementation substate completed it (^completed-operator).
 #      5  elaborations/cost.soar: Path cost in look-ahead (cost-metric none, unit, time).
 #      5  elaborations/desireds-list.soar: ^desireds-list (the current phase and every later one) and propagation of grounded object handles to all phases.
