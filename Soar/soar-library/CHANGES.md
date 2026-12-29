@@ -3,6 +3,17 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.63 — standing desireds (candidate, 29 December 2026)
+
+- **Why** (JL, 8 and 29 Dec 2026; World-Conventions L8-038). A desireds structure marked ^standing true holds conditions to keep for the whole run (a TankSoar tank keeps its health, energy and missiles up), not a goal to reach. The convention was accepted, but its rule was only in the separate v2.52 candidate.
+- **agent-world/goal-completed.soar**. agent-world*propose*goal-completed tests (<desireds> ^standing false), so achieving every standing desired does not end the task; achievement stays elaborated, so a lost condition is unachieved again and the agent works on it. Termination desireds (L8-028), a repeat count of 0 (L8-029) and ^failure (L19-001) still end the task.
+- **^standing is always true or false** (L3-052, L6-020). The new rule agent-world*elaborate*state*desireds*standing*false gives false to the top state's desireds that are not marked true. v2.52 tested -^standing true. The value is on the desireds structure, not on a desired or its object, whose attributes a task's rules can read as properties to achieve. No rule in Tasks/ reads every attribute of a desireds structure.
+- **Phases** (L8-026). The mark is per phase: the copy that next-desireds makes of a phase takes the phase's ^standing, so ordinary phases can lead to a standing one.
+- Datamaps: ^standing on the top state's desireds; projects reassembled, 0 missing attributes.
+- **Tests** (29 Dec 2026, compared with v2.62 run the same way). New case (Soar-library-dev/testset/standing-desireds/case.py): 8 agents, in which the environment undoes the achieved condition twice; all pass, and the 5 with a standing mark fail in v2.62, which ends the task the first time. Library test set v1.54 on soar-sml 9.6.5: the 396 tests that load the library have the same decisions, elaboration cycles, halting, operator traces and outputs; all differ in firings and WME changes, from the new rule. 91 Rosie, web and From-English agents, seed 1: 89 have the same outcomes, decisions and actions; the test runner gives no output for the other 2 in either version. Thor internal simulator, 84 tasks: the same results and decision counts with the view frustum on (81 succeed) and off (82).
+- **Known limit, also in v2.52.** Only the end of the task tests ^standing. A state whose standing desireds are all achieved still gets ^success, so look-ahead still evaluates it as a success, and with ^flags.rl true it still gives the reward of 1. L14-076 asks a task with standing desireds that uses look-ahead for a numeric evaluation, because "standing desireds never succeed or fail".
+- **Release steps not done**: baselines and test set zip, release zip, families, PDDL tasks, SoarLean builds, AI2-THOR.
+
 ## v2.62 — food in a closed microwave is looked at before the task ends (candidate, 29 December 2026)
 
 - **Why** (JL, 29 Dec 2026). With the view frustum on, the agent cannot see into a closed microwave. When the time was up it took the prediction that the food was cooked as fact, and reported success also when the food was still raw. JL chose that the agent opens the microwave and looks before it finishes.
