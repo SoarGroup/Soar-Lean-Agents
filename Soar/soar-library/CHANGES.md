@@ -3,6 +3,14 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.61 — a failed try on the stove is followed by another (candidate, 28 December 2026)
+
+- **Why** (JL, 28 Dec 2026). When the food was still raw after the stove had run, the agent sometimes waited to the decision limit with the stove on.
+- **cook-stove no longer beats a required turn-off** (thor-soar*compare*cook-stove*better-than-turn-off, thor-soar/cook-stove.soar). A finished stove event adds the required desired "knob off". agent-world*compare*required-desired*ordering*relations*better then prefers turn-off to cook-stove, and this rule preferred cook-stove to turn-off. Look-ahead cannot settle an operator conflict when both are possible, so it went to its maximum depth and waited. The rule now does not apply when the turn-off is for an unachieved required desired: the stove is turned off, and cook-stove is selected again.
+- **Tests** (28 Dec 2026, compared with v2.60 run the same way). AI2-THOR 5.0.0, cook-potato-stove-class with the first try made to fail: succeeds in 82 decisions with the seed that waited to the decision limit in v2.60, and in 70 with another; no operator conflict. With cooking turned off altogether it keeps trying and never reports success. Thor internal simulator, 84 tasks in three settings: identical outcomes and decision counts. The library test set was not rerun: it does not load thor-soar, the only project changed.
+- **Known limit.** The agent does not give up: when cooking never works it tries until the decision limit.
+- **Release steps not done**: baselines and test set zip, release zip, families, Rosie, web and PDDL tasks, SoarLean builds.
+
 ## v2.60 — The mark of look-ahead's placeholder objects always has a value (candidate, 28 December 2026)
 
 - **Why** (JL, 28 Dec 2026: "require initialization if possible. Go and fix the ones that can affect learning"; L3-052, L6-020). v2.57 did this for looked-at, broken, sliced, memory-retrieved and failed-grounding, and missed `^fake`. Two rules that apply find-object tested that `^fake true` is missing. Soar drops that test from a learned rule when the object was made in look-ahead.
