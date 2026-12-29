@@ -1,9 +1,12 @@
-## clean-surface.soar -- thor-soar: 3 proposals.
+## clean-surface.soar -- thor-soar: 4 proposals.
+## Shakers, sponge and paper towels go into a cabinet, food into the fridge, dishes and books onto the storage counter. The
+## cabinet and the fridge are given by class and found by find-object (v2.66; before, by the handles of one kitchen).
 
-## Propose clean-surface.
-sp {thor-soar*propose*clean-counters*cabinet3
+## Propose clean-surface cabinet: any cabinet, for the first of these things.
+sp {thor-soar*propose*clean-counters*cabinet
    (state <s> ^name clean-counters
               ^superstate.operator.name clean-counters
+              ^superstate.desireds.desired.storage-counter <storage-counter>
               ^world <world>)
    (<world> ^objects.object <object>)
    (<object> ^graspable true
@@ -13,6 +16,46 @@ sp {thor-soar*propose*clean-counters*cabinet3
              ^object-handle <object-handle>)
   -{(<world> ^in <in>)
     (<in> ^argument1.object-handle <object-handle>)}
+  -{(<world> ^in <in2>)
+    (<in2> ^argument1.class << papertowelroll peppershaker saltshaker dishsponge >>
+           ^argument2 <cabinet>)
+    (<cabinet> ^class cabinet
+               ^anchored true)}
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name clean-surface
+               ^desireds <desireds>)
+   (<desireds> ^desired-count 1
+                ^desired <desired>
+                ^world-context.objects.object <container>)
+   (<desired> ^in <desired-in-container>)
+   (<desired-in-container> ^argument1.object-handle <object-handle>
+                           ^argument2.object-handle |Undefined-cabinet|)
+   (<container> ^class cabinet
+                ^object-handle |Undefined-cabinet|
+                ^anchored false)
+}
+
+## Propose clean-surface cabinet used: the cabinet that already holds one of these things.
+sp {thor-soar*propose*clean-counters*cabinet*used
+   (state <s> ^name clean-counters
+              ^superstate.operator.name clean-counters
+              ^superstate.desireds.desired.storage-counter <storage-counter>
+              ^world <world>)
+   (<world> ^objects.object <object>)
+   (<object> ^graspable true
+             ^class << papertowelroll peppershaker saltshaker dishsponge >> # soapbottle
+            -^broken true
+            -^sliced true
+             ^object-handle <object-handle>)
+  -{(<world> ^in <in>)
+    (<in> ^argument1.object-handle <object-handle>)}
+   (<world> ^in <in2>)
+   (<in2> ^argument1.class << papertowelroll peppershaker saltshaker dishsponge >>
+          ^argument2 <cabinet>)
+   (<cabinet> ^class cabinet
+              ^anchored true
+              ^object-handle <cabinet-handle>)
 -->
    (<s> ^operator <operator> + =)
    (<operator> ^name clean-surface
@@ -21,13 +64,14 @@ sp {thor-soar*propose*clean-counters*cabinet3
                 ^desired <desired>)
    (<desired> ^in <desired-in-container>)
    (<desired-in-container> ^argument1.object-handle <object-handle>
-                           ^argument2.object-handle Cabinet13)
+                           ^argument2.object-handle <cabinet-handle>)
 }
 
 ## Propose clean-surface.
-sp {thor-soar*propose*clean-counters*fridge40
+sp {thor-soar*propose*clean-counters*fridge
    (state <s> ^name clean-counters
               ^superstate.operator.name clean-counters
+              ^superstate.desireds.desired.storage-counter <storage-counter>
               ^world <world>)
    (<world> ^objects.object <object>)
    (<object> ^graspable true
@@ -42,16 +86,21 @@ sp {thor-soar*propose*clean-counters*fridge40
    (<operator> ^name clean-surface
                ^desireds <desireds>)
    (<desireds> ^desired-count 1
-                ^desired <desired>)
+                ^desired <desired>
+                ^world-context.objects.object <container>)
    (<desired> ^in <desired-in-container>)
    (<desired-in-container> ^argument1.object-handle <object-handle>
-                           ^argument2.object-handle Fridge40)
+                           ^argument2.object-handle |Undefined-fridge|)
+   (<container> ^class fridge
+                ^object-handle |Undefined-fridge|
+                ^anchored false)
 }
 
 ## Propose clean-surface.
-sp {thor-soar*propose*clean-counters*countertop21
+sp {thor-soar*propose*clean-counters*storage-counter
    (state <s> ^name clean-counters
               ^superstate.operator.name clean-counters
+              ^superstate.desireds.desired.storage-counter <storage-counter>
               ^world <world>)
    (<world> ^objects.object <object>)
    (<object> ^graspable true
@@ -63,7 +112,7 @@ sp {thor-soar*propose*clean-counters*countertop21
     (<in> ^argument1.object-handle <object-handle>)}
   -{(<world> ^on <on>)
     (<on> ^argument1.object-handle <object-handle>
-          ^argument2.object-handle CounterTop21)}
+          ^argument2.object-handle <storage-counter>)}
 -->
    (<s> ^operator <operator> + =)
    (<operator> ^name clean-surface
@@ -72,5 +121,5 @@ sp {thor-soar*propose*clean-counters*countertop21
                 ^desired <desired>)
    (<desired> ^on <desired-in-container>)
    (<desired-in-container> ^argument1.object-handle <object-handle>
-                           ^argument2.object-handle CounterTop21)
+                           ^argument2.object-handle <storage-counter>)
 }

@@ -1,4 +1,4 @@
-## slice-object.soar -- thor-soar: 4 proposals, 2 elaborations, 5 applications.
+## slice-object.soar -- thor-soar: 3 proposals, 2 elaborations, 5 applications.
 ## v2.50 (3 Dec 2026): the three means-ends proposals only name the object to slice; the operator's desireds (the object on
 ## a surface, the knife held, the object reachable) are built by one elaboration, and a second one adds the world contexts
 ## for an object that is not anchored yet. Before, each proposal carried the same 40 lines.
@@ -244,22 +244,3 @@ sp {thor-soar*apply*slice-object*internal*failed-grounding-try-again*relation
    (<d> ^failed-grounding true -)
 }
 
-## Propose slice-object.
-## Non MEA Selection
-sp {thor-soar*propose*slice-object
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>)
-   (<object> ^sliced false
-             ^cook-state raw
-             ^reachable true
-             ^sliceable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name slice-object
-               ^task-operator true
-               ^action-handle slice
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}

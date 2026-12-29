@@ -22,6 +22,8 @@ desireds.above ^argument2-class
 desireds.above ^grounded
 desireds.above.argument1 ^cleaned-by
 desireds.above.argument1 ^contains-liquid
+desireds.above.argument1 ^cooks
+desireds.above.argument1 ^dirtyable
 desireds.above.argument1 ^event-time
 desireds.above.argument1 ^grounded-object-handle
 desireds.above.argument1 ^mass
@@ -35,6 +37,8 @@ desireds.achieved ^under
 desireds.info ^epmem-retrieval
 desireds.object ^cleaned-by
 desireds.object ^contains-liquid
+desireds.object ^cooks
+desireds.object ^dirtyable
 desireds.object ^event-time
 desireds.object ^grounded-object-handle
 desireds.object ^imagined
@@ -47,6 +51,8 @@ duplicate-look-ahead-operator ^desired-object
 duplicate-look-ahead-operator ^world-object
 epmem-anchor-cue ^cleaned-by
 epmem-anchor-cue ^contains-liquid
+epmem-anchor-cue ^cooks
+epmem-anchor-cue ^dirtyable
 epmem-anchor-cue ^event-time
 epmem-anchor-cue ^grounded-object-handle
 epmem-anchor-cue ^imagined
@@ -57,6 +63,8 @@ epmem-anchor-cue ^run-time-grounding
 epmem-anchor-cue ^under
 epmem-anchor-cue.duplicate-of ^cleaned-by
 epmem-anchor-cue.duplicate-of ^contains-liquid
+epmem-anchor-cue.duplicate-of ^cooks
+epmem-anchor-cue.duplicate-of ^dirtyable
 epmem-anchor-cue.duplicate-of ^event-time
 epmem-anchor-cue.duplicate-of ^grounded-object-handle
 epmem-anchor-cue.duplicate-of ^imagined
@@ -102,6 +110,8 @@ operator.argument2 ^argument2-class
 operator.argument2 ^cleaned-by
 operator.argument2 ^contains
 operator.argument2 ^contains-liquid
+operator.argument2 ^cooks
+operator.argument2 ^dirtyable
 operator.argument2 ^epmem-retrieval
 operator.argument2 ^event-time
 operator.argument2 ^grounded-object-handle
@@ -123,6 +133,8 @@ problem-space ^two-level-attributes
 retrieved-in ^argument2-class
 retrieved-in ^cleaned-by
 retrieved-in ^contains-liquid
+retrieved-in ^cooks
+retrieved-in ^dirtyable
 retrieved-in ^event-time
 retrieved-in ^grounded-object-handle
 retrieved-in ^mass
@@ -131,6 +143,8 @@ retrieved-in ^recyclable
 retrieved-in ^run-time-grounding
 retrieved-in.argument1 ^cleaned-by
 retrieved-in.argument1 ^contains-liquid
+retrieved-in.argument1 ^cooks
+retrieved-in.argument1 ^dirtyable
 retrieved-in.argument1 ^event-time
 retrieved-in.argument1 ^grounded-object-handle
 retrieved-in.argument1 ^mass
@@ -140,6 +154,8 @@ retrieved-in.argument1 ^run-time-grounding
 retrieved-object ^argument2-class
 retrieved-object ^cleaned-by
 retrieved-object ^contains-liquid
+retrieved-object ^cooks
+retrieved-object ^dirtyable
 retrieved-object ^epmem-retrieval
 retrieved-object ^event-time
 retrieved-object ^grounded-object-handle
@@ -150,6 +166,8 @@ retrieved-object ^run-time-grounding
 scene-smem ^cleaned-by
 scene-smem ^contains
 scene-smem ^contains-liquid
+scene-smem ^cooks
+scene-smem ^dirtyable
 scene-smem ^estimated-total-time
 scene-smem ^event-time
 scene-smem ^grounded-object-handle

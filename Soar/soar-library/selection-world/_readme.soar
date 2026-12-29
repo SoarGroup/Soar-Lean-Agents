@@ -10,7 +10,7 @@
 # Requires: soar-base, agent-world.
 # Loaded by: soar-library.soar
 #
-# Contents (324 rules; rules per file)
+# Contents (325 rules; rules per file)
 #      9  _flags.soar: Defaults for the flags the selection rules read (optimize, aspiration-step, progress-threshold, failure-grounding); names its boolean flag.
 #      1  elaborations/_all.soar: ==== progress termination ====
 #      3  elaborations/top-state.soar: empty since v2.49 (the halt rules were replaced by agent-world's goal-completed messages).
@@ -53,7 +53,24 @@
 #
 # Flags read: run-mode, aspiration, aspiration-step, progress-score, progress-threshold, termination, cost-quantum, failure-grounding, init-evaluation-depth, iterative-step (operator | tie-impasse | cost), max-evaluation-depth, optimize
 # Flags written: (none recorded)
-# Hooks: not yet defined (see the refactoring proposal, Section 4); this file will list them.
+# What a task supplies (hooks)
+#   Required for any look-ahead: ^name on every operator that can tie (L14-015); ^pre-conditions-satisfied true on an
+#     applicable task operator (agent-world adds it when its ^desireds are achieved, L16-008); a ^problem-space with the
+#     task state's ^name on the look-ahead state (L15-017).
+#   On the task's problem space: ^copy-relation for each relation of the world that look-ahead has to copy besides on, in,
+#     above, controlled-by and future-event (L14-007); ^dont-copy-object-attribute (L14-026); ^ground-object-attribute, the
+#     object attributes that determine the state (used only with ^flags.failure-grounding explicit).
+#   Marks on the evaluate-operator state, or on a state below it, whose value is that state's ^desireds: ^success,
+#     ^required-success, ^partial-success, ^indifferent, ^failure, ^partial-failure, ^prohibit-failure, ^lose (L14-075),
+#     ^exhaustion-failure, ^no-evaluation (L14-074); ^constraint-failure together with ^failure-string <text> (L15-019).
+#     ^success comes from agent-world when all desireds are achieved, and is not returned when they are standing (L14-076).
+#   Values on the evaluate-operator state: ^numeric-value (L14-032; needed for standing desireds, L14-076);
+#     ^expected-value; ^state-value for a net value, state value minus weighted path cost, with a cost metric (L14-057).
+#   On the desireds: ^better higher or lower (L14-008; agent-world adds lower under a cost metric, L15-023).
+#   With a cost metric: ^step-cost on operators (L16-034); ^world.estimated-remaining-cost, never above the true remaining
+#     cost (L14-050, L14-054).
+#   Optional: ^duplicate-look-ahead-operator when the task proposes the evaluated operator itself in look-ahead (L14-070);
+#     ^progress-score on the task state and the evaluate-operator state, with ^flags.progress-score task (L14-056).
 # Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.
 # Notes: docs/ holds comment-only notes from the old projects (not sourced).
 

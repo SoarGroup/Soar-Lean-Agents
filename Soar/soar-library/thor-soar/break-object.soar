@@ -1,4 +1,4 @@
-## break-object.soar -- thor-soar: 1 elaboration, 4 proposals, 9 applications.
+## break-object.soar -- thor-soar: 1 elaboration, 3 proposals, 9 applications.
 
 ## Propose break-object.
 ## Nothing that is cut can be broken...
@@ -403,21 +403,3 @@ sp {thor-soar*apply*break-object*internal-on
           ^argument2 <object-surface>)
 }
 
-## Propose break-object.
-## Non MEA Selection
-sp {thor-soar*propose*break-object*not-mea
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>)
-   (<object> ^broken false
-             ^reachable true
-             ^breakable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name break-object
-               ^task-operator true
-               ^action-handle break
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}

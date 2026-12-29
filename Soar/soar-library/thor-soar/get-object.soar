@@ -1,4 +1,4 @@
-## get-object.soar -- thor-soar: 4 proposals, 1 compare, 2 applications.
+## get-object.soar -- thor-soar: 2 proposals, 1 compare, 2 applications.
 
 ## Propose get-object.
 sp {thor-soar*propose*get-object*mea
@@ -145,47 +145,3 @@ sp {thor-soar*apply*get-object*internal*not-on
                         false)
 }
 
-## Propose get-object.
-sp {thor-soar*propose*get-object*on-location
-   (state <s> ^problem-space.name << move thor-world >>
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>
-              ^world.on <on>
-              ^world.holding-object.object-handle none)
-   (<object> ^reachable true
-             ^graspable true)
-   (<on> ^argument1 <object>
-         ^argument2 <location-object>)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name get-object
-               ^task-operator true
-               ^action-handle pick-up
-               ^in false
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}
-
-## Propose get-object.
-sp {thor-soar*propose*get-object*in-container
-   (state <s> ^problem-space.name << move thor-world >>
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>
-              ^world.in <in>
-              ^world.holding-object.object-handle none)
-   (<object> ^reachable true
-             ^graspable true)
-   (<in> ^argument1 { <> none <object> }
-         ^argument2 <container-object>)
-   (<container-object> ^open true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name get-object
-               ^task-operator true
-               ^action-handle pick-up
-               ^in true
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}

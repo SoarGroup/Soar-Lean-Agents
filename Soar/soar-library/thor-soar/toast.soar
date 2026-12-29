@@ -1,4 +1,4 @@
-## toast.soar -- thor-soar: 3 proposals, 1 compare.
+## toast.soar -- thor-soar: 2 proposals, 1 compare.
 
 ## Propose toast.
 ## Assume only one thing that toasts and it is known.
@@ -129,31 +129,3 @@ sp {thor-soar*compare*toast2
    (<s> ^operator <op1> > <op2>)
 }
 
-## Propose toast.
-## 5 Dec 2026 (JL): the class test read breadslice, which is not a Thor class (breadsliced), so this proposal could never
-## fire. It is the forward-search proposal (^flags.mea-operator-selection false), which Thor-Soar does not use.
-sp {thor-soar*propose*toast
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^constants.food-cook-time <fct>
-              ^world.in <in>)
-   (<in> ^argument2 <cooking-toaster-object>
-         ^argument1 <toast-object>)
-   (<cooking-toaster-object> ^cooks true
-                             ^class toaster
-                             ^reachable true
-                             ^open false)
-   (<toast-object> ^cookable true
-                   ^class breadsliced
-                   ^cook-state raw)
-   (<fct> ^breadsliced <food-cook-time>)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name toast
-               ^task-operator true
-               ^argument1 <toast-object>
-               ^argument2 <cooking-toaster-object>
-               ^argument3 <food-cook-time>
-               ^argument-count 3
-               ^pre-conditions-satisfied true)
-}

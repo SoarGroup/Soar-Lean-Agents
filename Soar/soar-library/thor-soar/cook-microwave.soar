@@ -1,4 +1,4 @@
-## cook-microwave.soar -- thor-soar: 2 proposals, 2 compares.
+## cook-microwave.soar -- thor-soar: 1 proposal, 2 compares.
 
 ## Propose cook-microwave.
 sp {thor-soar*propose*cook-microwave*mea
@@ -83,28 +83,3 @@ sp {thor-soar*compare*cook-microwave*prefer*one*with*in*microwave
    (<s> ^operator <op1> >)
 }
 
-## Propose cook-microwave.
-sp {thor-soar*propose*cook-microwave
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^constants.food-cook-time <food-cook-time>
-              ^world.in <in>)
-   (<in> ^argument1 <food-object>
-         ^argument2 <microwave-object>)
-   (<microwave-object> ^cooks true
-                       ^class <food-type>
-                       ^reachable true
-                       ^open false)
-   (<food-object> ^cookable true
-                  ^cook-state raw)
-   (<food-cook-time> ^<food-type> <food-cook-time>)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name cook-microwave
-               ^task-operator true
-               ^argument1 <food-object>
-               ^argument2 <microwave-object>
-               ^argument3 <food-cook-time>
-               ^argument-count 3
-               ^pre-conditions-satisfied true)
-}

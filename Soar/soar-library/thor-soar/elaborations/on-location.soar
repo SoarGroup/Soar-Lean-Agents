@@ -26,7 +26,7 @@ sp {thor-soar*elaborate*on-location
          ^argument2 <container-object>)
 }
 
-## Elaborate on-location plate -> sets not-contain.
+## Elaborate on-location plate -> sets not-contain. Any plate (v2.66; before, only the handle of one kitchen's plate).
 sp {thor-soar*elaborate*on-location*plate
    (state <s> ^problem-space.name thor-world
               ^superstate nil
@@ -34,10 +34,11 @@ sp {thor-soar*elaborate*on-location*plate
    (<scene> ^objects.object <plate-object>
                             <container-object>
                             <contained-object>)
-   (<plate-object> ^object-handle Plate52
+   (<plate-object> ^class plate
+                   ^object-handle <plate-handle>
                    ^derived-from-input.contains-object-handle <contained-object-handle>)
    (<contained-object> ^object-handle <contained-object-handle>) # bug in simulator interface says if egg on plate it is on the countertop
-   (<container-object> ^derived-from-input.contains-object-handle Plate52)
+   (<container-object> ^derived-from-input.contains-object-handle <plate-handle>)
 -->
    (<container-object> ^not-contain <contained-object>)
 }

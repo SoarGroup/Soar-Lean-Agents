@@ -1,4 +1,4 @@
-## fill-object.soar -- thor-soar: 5 proposals, 2 applications.
+## fill-object.soar -- thor-soar: 2 proposals, 2 applications.
 
 ## Propose fill-object.
 ## MEA Selection
@@ -111,60 +111,3 @@ sp {thor-soar*apply*fill-object*internal*no-known-contents
                   ^fill-amount full)
 }
 
-## Propose fill-object.
-## Non MEA Selection
-sp {thor-soar*propose*fill-object*coffee
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <not-filled-object>)
-   (<not-filled-object> ^fillable true
-                        ^liquid-contents none
-                        ^reachable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name fill-object
-               ^task-operator true
-               ^action-handle fill
-               ^argument1 <not-filled-object>
-               ^argument2 coffee
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}
-
-## Propose fill-object.
-sp {thor-soar*propose*fill-object*wine
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <not-filled-object>)
-   (<not-filled-object> ^fillable true
-                        ^liquid-contents none
-                        ^reachable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name fill-object
-               ^task-operator true
-               ^action-handle fill
-               ^argument1 <not-filled-object>
-               ^argument2 wine
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}
-
-## Propose fill-object.
-sp {thor-soar*propose*fill-object*water
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <not-filled-object>)
-   (<not-filled-object> ^fillable true
-                        ^liquid-contents none
-                        ^reachable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name fill-object
-               ^task-operator true
-               ^action-handle fill
-               ^argument1 <not-filled-object>
-               ^argument2 water
-               ^argument-count 2
-               ^pre-conditions-satisfied true)
-}

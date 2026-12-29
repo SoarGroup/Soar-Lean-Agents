@@ -1,0 +1,89 @@
+## choose-storage-counter.soar -- thor-soar: 2 elaborations, 1 proposal, 1 compare, 1 application.
+## Chooses the countertop that clean-counters does not clear: the one that already holds the most things that belong
+## neither in a cabinet nor in the fridge and are not fixtures of a counter, so the fewest things have to be moved. The
+## choice is kept on the desired as ^storage-counter, so it does not change while things are moved (v2.66).
+
+## Elaborate clean-counters counter-item -> sets counter-item: one per thing that would stay on a counter.
+sp {thor-soar*elaborate*clean-counters*counter-item
+   (state <s> ^name clean-counters
+              ^superstate.operator.name clean-counters
+              ^world <world>)
+   (<world> ^on <on>)
+   (<on> ^argument1 <object>
+         ^argument2 <counter>)
+   (<counter> ^class countertop
+              ^anchored true
+              ^object-handle <counter-handle>)
+   (<object> ^object-handle <object-handle>
+             ^class { <class> <> spatula <> potato <> pan <> soapbottle <> toaster <> papertowelroll <> houseplant
+                      <> coffeemachine <> peppershaker <> saltshaker <> dishsponge <> bread <> apple <> lettuce
+                      <> tomato <> carrot })
+-->
+   (<s> ^counter-item <item>)
+   (<item> ^counter-handle <counter-handle>
+           ^object-handle <object-handle>
+           ^rank 1)
+}
+
+## Elaborate clean-counters counter-item rank -> adds a rank for each lower rank of an item earlier in name order, so the
+## highest rank on a counter is the number of its items.
+sp {thor-soar*elaborate*clean-counters*counter-item*rank
+   (state <s> ^name clean-counters
+              ^counter-item <item1>
+                            { <> <item1> <item2> })
+   (<item1> ^counter-handle <counter-handle>
+            ^object-handle <object-handle>
+            ^rank <rank>)
+   (<item2> ^counter-handle <counter-handle>
+            ^object-handle > <object-handle>)
+-->
+   (<item2> ^rank (+ <rank> 1))
+}
+
+## Propose choose-storage-counter for each countertop, before anything is moved.
+sp {thor-soar*propose*choose-storage-counter
+   (state <s> ^name clean-counters
+              ^superstate <ss>
+              ^world.objects.object <counter>)
+   (<ss> ^operator.name clean-counters
+         ^desireds.desired <desired>)
+   (<desired> ^clean-counters true
+             -^storage-counter)
+   (<counter> ^class countertop
+              ^anchored true
+              ^object-handle <counter-handle>)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name choose-storage-counter
+               ^desired <desired>
+               ^counter-handle <counter-handle>)
+}
+
+## Preference for choose-storage-counter more-items.
+sp {thor-soar*compare*choose-storage-counter*more-items
+   (state <s> ^name clean-counters
+              ^operator <op1> +
+                        { <> <op1> <op2> } +
+              ^counter-item <item1>)
+   (<op1> ^name choose-storage-counter
+          ^counter-handle <counter-handle1>)
+   (<op2> ^name choose-storage-counter
+          ^counter-handle <counter-handle2>)
+   (<item1> ^counter-handle <counter-handle1>
+            ^rank <rank>)
+  -{(<s> ^counter-item <item2>)
+    (<item2> ^counter-handle <counter-handle2>
+             ^rank <rank>)}
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## Apply choose-storage-counter -> sets storage-counter on the desired.
+sp {thor-soar*apply*choose-storage-counter
+   (state <s> ^operator <operator>)
+   (<operator> ^name choose-storage-counter
+               ^desired <desired>
+               ^counter-handle <counter-handle>)
+-->
+   (<desired> ^storage-counter <counter-handle>)
+}

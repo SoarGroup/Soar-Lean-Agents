@@ -1,4 +1,6 @@
-## clean-counters.soar -- thor-soar: 3 elaborations, 1 proposal.
+## clean-counters.soar -- thor-soar: 4 elaborations, 1 proposal.
+## Every countertop but one is cleared. ^storage-counter on the desired is the handle of the one that keeps the dishes and
+## books; choose-storage-counter sets it (v2.66; before, the rules named CounterTop21, the counter of one kitchen).
 
 ## Propose clean-counters.
 sp {thor-soar*propose*clean-counters
@@ -20,16 +22,29 @@ sp {thor-soar*elaborate*clean-counters*achieved
               ^world <world>
               ^desireds <desireds>)
    (<desireds> ^desired <clean-desired>)
-   (<clean-desired> ^clean-counters true)
+   (<clean-desired> ^clean-counters true
+                    ^storage-counter <storage-counter>)
    (<world> ^anchored-world true)
   -{(<world> ^on <on>)
     (<on> ^argument2 <argument2>
          -^argument1.class << spatula potato pan soapbottle toaster papertowelroll houseplant coffeemachine >> )
     (<argument2> ^class countertop
                  ^anchored true
-                -^object-handle CounterTop21)}
+                -^object-handle <storage-counter>)}
 -->
    (<desireds> ^achieved <clean-desired>)
+}
+
+## Elaborate clean-counters unachieved no-storage-counter -> sets unachieved.
+sp {thor-soar*elaborate*clean-counters*unachieved*no-storage-counter
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desireds <desireds>)
+   (<desireds> ^desired <clean-desired>)
+   (<clean-desired> ^clean-counters true
+                   -^storage-counter)
+-->
+   (<desireds> ^unachieved <clean-desired>)
 }
 
 ## Elaborate clean-counters unachieved -> sets unachieved.
@@ -39,14 +54,15 @@ sp {thor-soar*elaborate*clean-counters*unachieved
               ^world <world>
               ^desireds <desireds>)
    (<desireds> ^desired <clean-desired>)
-   (<clean-desired> ^clean-counters true)
+   (<clean-desired> ^clean-counters true
+                    ^storage-counter <storage-counter>)
    (<world> ^anchored-world true)
    (<world> ^on <on>)
    (<on> ^argument2 <argument2>
         -^argument1.class << spatula potato pan soapbottle toaster papertowelroll houseplant coffeemachine >> )
    (<argument2> ^class countertop
                 ^anchored true
-               -^object-handle CounterTop21)
+               -^object-handle <storage-counter>)
 -->
    (<desireds> ^unachieved <clean-desired>)
 }

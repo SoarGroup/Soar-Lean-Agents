@@ -1,4 +1,4 @@
-## dirty-object.soar -- thor-soar: 2 proposals, 2 compares, 1 application.
+## dirty-object.soar -- thor-soar: 1 proposal, 2 compares, 1 application.
 
 ## Propose dirty-object.
 ## dirty-object
@@ -80,21 +80,3 @@ sp {thor-soar*compare*dirty-object*reachable2
    (<s> ^operator <op1> = <op2>)
 }
 
-## Propose dirty-object.
-## Non MEA Selection
-sp {thor-soar*propose*dirty
-   (state <s> ^problem-space.name thor-world
-              ^flags.mea-operator-selection false
-              ^world.objects.object <object>)
-   (<object> ^dirty false
-             ^reachable true
-             ^dirtyable true)
--->
-   (<s> ^operator <operator> +)
-   (<operator> ^name dirty-object
-               ^task-operator true
-               ^action-handle dirty
-               ^argument1 <object>
-               ^argument-count 1
-               ^pre-conditions-satisfied true)
-}
