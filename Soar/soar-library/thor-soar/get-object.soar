@@ -92,7 +92,8 @@ sp {thor-soar*compare*get-object*same
    (<op1> ^name get-object)
    (<op2> ^name get-object)
 -->
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 
 ## Apply get-object -> sets holding-object, reachable.

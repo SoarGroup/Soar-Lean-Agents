@@ -439,7 +439,8 @@ sp {thor-soar*compare*close-container6
    (<op1> ^name close-container)
    (<op2> ^name close-container)
 -->
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 
 ## Preference for close-container2.

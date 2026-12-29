@@ -240,7 +240,8 @@ sp {object-world*compare*find-object2
    (<op1> ^name find-object)
    (<op2> ^name find-object)
 -->
-   (<s> ^operator <op1> = <op2>)
+   (<s> ^operator <op1> = <op2>
+        ^indifferent-operator <op1> <op2>)
 }
 
 ## Preference for find-object worse.
