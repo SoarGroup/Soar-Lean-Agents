@@ -40,7 +40,7 @@ The `Load init-*` world is the agent's initial world. The other loaded worlds (`
 
 ## 4. What is generated per task, and what is shared
 
-- Shared (`tools/rosie_gen.py`): world-file reading, objects and relations, maintained-relation initialization, task object, problem space, flags, achievement rules (through worldgen v19 `wg.py`), the loader, and the example-state variants. `tools/run_agent.py` runs an agent or checks an example state; `tools/check_plan.py` replays a plan in Python using the statements directly.
+- Shared (`tools/rosie_gen.py`): world-file reading, objects and relations, maintained-relation initialization, task object, problem space with the properties the library marks achieved and unachieved, flags (through worldgen `wg.py`), the rules that give each goal mark false (`goal_pass.py`, World-Conventions L8-032), the loader, and the example-state variants. `tools/run_agent.py` runs an agent or checks an example state; `tools/check_goal_values.py` checks in a running agent that every goal mark is true or false; `tools/check_plan.py` replays a plan in Python using the statements directly.
 - Per task (`gen.py`, or for the block puzzles `tools/rosie_tasks.py` with the operators in `tools/rosie_blocks.py`): proposals, applications (look-ahead and real world), maintenance of each maintained concept by each action, the goal and failure elaborations, and the statement each comes from. In the pilot these were written by Claude from the statements. A parser from statements to these parts is the next step if the remaining dialogs are to be done at scale.
 
 ## 5. Forms added by the block puzzles (16 November 2026, afternoon)

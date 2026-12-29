@@ -252,12 +252,12 @@ sp {push-maze*apply*initialize-push-maze
    (log 1 (crlf) |Initialize push-maze.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {push-maze*elaborate*problem-space
    (state <s> ^name push-maze)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name push-maze ^copy-relation below ^share-relation adjacent ^share-relation step-1 ^share-relation step-2 ^share-relation step-3 ^share-relation step-4 ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name push-maze ^copy-relation below ^share-relation adjacent ^share-relation step-1 ^share-relation step-2 ^share-relation step-3 ^share-relation step-4 ^copy-relation clear ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {push-maze*elaborate*problem-space*mea-substate
@@ -266,7 +266,7 @@ sp {push-maze*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name push-maze ^dont-copy-object-attribute goal-met)
+   (<p> ^name push-maze ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -277,29 +277,6 @@ sp {push-maze*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {push-maze*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name push-maze ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {push-maze*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name push-maze ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose block-step in problem space push-maze when its conditions below hold (adjacent clear).
 sp {push-maze*propose*block-step*adjacent-clear
    (state <s> ^problem-space.name push-maze ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -695,4 +672,17 @@ sp {push-maze*elaborate*goal*blue-matched
    (<on-0> ^argument1 <b0> ^argument2 <l0>)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {push-maze*elaborate*goal*blue-matched*unmet
+   (state <s> ^problem-space.name push-maze ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b0> ^location <l0>)
+   (<b0> ^color blue)
+   (<l0> ^color blue)
+   (<w> ^on <on-0>)
+   (<on-0> ^argument1 <b0> ^argument2 <> <l0>)
+-->
+   (<t> ^goal-met false)
 }

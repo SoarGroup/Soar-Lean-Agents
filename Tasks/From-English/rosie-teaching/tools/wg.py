@@ -38,7 +38,7 @@ def literalize_handles(text):
         out.append(lhs + '-->' + rhs)
     return ''.join(out)
 
-DEFAULT_OUTPUT = {'command': 'perform-action', 'nameAttribute': 'name', 'arguments': ['argument1', 'argument2', 'argument3'],
+DEFAULT_OUTPUT = {'command': 'perform-action', 'nameAttribute': 'name', 'arguments': ['argument1', 'argument2', 'argument3', 'argument4', 'argument5', 'argument6', 'argument7'],
                   'done': ['interrupted', 'complete', 'success'], 'success': ['success'], 'error': ['error', 'failure'],
                   'applied': 'complete'}   # the same fields as WorldSpec's OutputForm (spec_backend.py)
 
@@ -190,6 +190,8 @@ def finish(text):
     t = static_pass.mark_static({'rules': t})[0]['rules']
     import type_pass     # L7-029 candidate: objects held under their type
     t = type_pass.apply(t)
+    import convpass      # the goal marks are true or false (L8-032)
+    t = convpass.goal_values(t)
     m = re.match(r'(?:#[^\n]*\n|\s*\n)*', t)
     return t[:m.end()] + match_hints(t) + t[m.end():]
 
@@ -301,7 +303,7 @@ sp {{{n}*elaborate*problem-space
    (state <s> ^name {n})
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name {n}{''.join(' ^copy-relation '+r for r in getattr(s,'copy_relations',[]))}{dc})
+   (<p> ^name {n}{''.join(' ^copy-relation '+r for r in getattr(s,'copy_relations',[]))}{dc}{s.declarations()})
 }}
 
 sp {{{n}*elaborate*problem-space*mea-substate
@@ -310,7 +312,7 @@ sp {{{n}*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name {n}{dc})
+   (<p> ^name {n}{dc}{s.declarations()})
 }}
 
 {s.flags_comment_line()}sp {{{n}*elaborate*flags
@@ -325,79 +327,23 @@ sp {{{n}*elaborate*problem-space*mea-substate
         # convention pass writes the group comment (L3-012).
         c = getattr(s, 'flags_comment', None)
         return f'## {c}\n' if c else ''
-    def achievement(s):
-        n = s.name
-        t = ''
-        STATIC_NEG = ('  -{(<w> ^objects.object <ob>)\n    (<ob> ^object-handle <h> ^static.<a> <v>)}\n' if s.layout == 'static' else '')
-        t += f'''
-## Achievement of object-property desireds (supplied by the task).
-sp {{{n}*elaborate*state*achieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{{ <> object-handle <a> }} <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}}
-
-sp {{{n}*elaborate*state*unachieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{{ <> object-handle <a> }} <v>)
-   (<w> ^anchored-world true)
-  -{{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}}
-{STATIC_NEG}-->
-   (<ds> ^unachieved <d>)
-}}
-'''
-        if s.layout == 'static':
-            t += f'''
-## Layout static: desired properties may also be held under ^static.
-sp {{{n}*elaborate*state*achieved*object-property*static
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{{ <> object-handle <a> }} <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^static.<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}}
-'''
-            s.static_achieved_warning = True
-        return t
-    def achievement_relation(s, nargs):
-        n = s.name
-        a = ' '.join(f'^argument{k}.object-handle <h{k}>' for k in range(1, nargs+1))
-        return f'''
-## Achievement of relation desireds ({nargs} arguments): the world has the relation between objects with these handles.
-sp {{{n}*elaborate*state*achieved*relation{nargs}
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^<rel> <dr>)
-   (<dr> {a})
-   (<w> ^anchored-world true ^<rel> <wr>)
-   (<wr> {a})
--->
-   (<ds> ^achieved <d>)
-}}
-
-sp {{{n}*elaborate*state*unachieved*relation{nargs}
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^<rel> <dr>)
-   (<dr> {a})
-   (<w> ^anchored-world true)
-  -{{(<w> ^<rel> <wr>)
-    (<wr> {a})}}
--->
-   (<ds> ^unachieved <d>)
-}}
-'''
+    def desired_attrs(s):
+        """The object properties that the task's desireds name, in order: the state's, each phase's and the termination's."""
+        out = []
+        for dd in [d for g in [s.desired] + list(s.phases or []) + [s.termination or []] for d in g]:
+            if dd[0] != 'rel': out += [a for a in dd[1] if a not in out]
+        return out
+    def desired_relations(s):
+        out = []
+        for dd in [d for g in [s.desired] + list(s.phases or []) + [s.termination or []] for d in g]:
+            if dd[0] == 'rel' and dd[1] not in out: out.append(dd[1])
+        return out
+    def declarations(s):
+        """The library marks the task's desireds achieved and unachieved (World-Conventions L8-018, L8-034, L8-035; 29 Dec 2026):
+        the problem space names the properties and relations they use. Until then the generated agents had their own two
+        rules, and the one for unachieved tested that the property was absent, which a learned rule loses (L3-110)."""
+        return ''.join(f' ^desired-property-achieved {a} ^desired-property-unachieved {a}' for a in s.desired_attrs()) + \
+               ''.join(f' ^desired-relation {r}' for r in s.desired_relations())
     def copy_relation(s, rel):
         """Look-ahead substates copy only the relations the library names (on, above, in, ...); any other canonical relation
         needs its own copy rule, generated here (same shape as the library's relation-copy rules)."""
@@ -456,8 +402,6 @@ sp {{{n}*propose*{opname}
 '''
     def text(s):
         t = s.header() + s.init() + s.space_and_flags() + '\n' + ''.join(s.parts)
-        if s.termination:   # the task's achievement rules also mark the termination desireds (L8-028)
-            t = t.replace('(state <s> ^desireds <ds> ^world <w>)', '(state <s> ^<< desireds termination-desireds >> <ds> ^world <w>)')
         if s.output: t = apply_output_form(t, s.name, s.output)
         if s.literal_handles: t = literalize_handles(t)
         import convpass   # 18 Nov 2026 conventions: problem-space test (L3-005), group comments (L3-012)
@@ -472,6 +416,7 @@ sp {{{n}*propose*{opname}
         if s.type_attribute:
             import type_pass     # L7-029 candidate: objects held under their type
             t = type_pass.apply(t)
+        t = convpass.goal_values(t)
         h = s.header()
         if s.match_hints and t.startswith(h): t = h + match_hints(t) + t[len(h):]
         return t

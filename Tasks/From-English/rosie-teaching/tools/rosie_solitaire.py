@@ -53,8 +53,11 @@ def peg_solitaire(name, world, default_world, nums, garbage):
   (statement 7) is checked against the plans, not used.'''
     desc = _desc(f'Peg solitaire ({name})', nums, f'{default_world} (a triangle of ten locations, nine pegs)', trans)
     objs, rels, _ = R.read_world(world)
+    # the number of covered locations, which each jump lowers by one (the goal needs a count, not the absence of a second
+    # covered location: World-Conventions L8-032, L3-100)
+    covered = len({a for a, b in rels.get('below', []) if objs[a].get('category') == 'location'})
     t = R.RosieTask(name, desc, world, lambda i, a: f"{a['category']}-{i}", maintained=['clear'], concept=clear_concept,
-                    static_relations=steps(objs, rels, DIRS8))
+                    static_relations=steps(objs, rels, DIRS8), task_props={'covered-count': covered})
     for k in range(1, 9):
         t.add(t.t.propose(f'jump*dir-{k}', '''   (<objs> ^object <q> <l> <c> <o> <p>)
    (<q> ^type block ^object-handle <qh>)
@@ -63,7 +66,8 @@ def peg_solitaire(name, world, default_world, nums, garbage):
 ''' + on('<p>', '<c>', 'p') + '\n' + on('<q>', '<o>', 'q') + '\n' + rel(f'step-{k}', '<l>', '<c>', 'lc') + '\n'
             + rel(f'step-{k}', '<c>', '<o>', 'co') + '\n' + clear('<l>', 'l'), ['<q>', '<l>'], attrs=f'^direction {k}'))
         cond = f'''   (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^object <q> <l> <c> <o> <p>{' <g>' if garbage else ''})
+   (<objs> ^object <q> <l> <c> <o> <p> <t>{' <g>' if garbage else ''})
+   (<t> ^type task ^covered-count <n>)
    (<q> ^object-handle <qh>)
    (<l> ^object-handle <lh>)
    (<p> ^type block){chr(10) + '   (<g> ^name garbage)' if garbage else ''}
@@ -80,22 +84,17 @@ def peg_solitaire(name, world, default_world, nums, garbage):
    (<bq> ^argument1 <o> - <l>)
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
-   (<nc2> ^argument1 <o>)'''
+   (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))'''
         _effect2(t, 'jump', k, cond, rhs, '''
    (write |Jump | <qh> | onto | <lh> (crlf))''', extra_op=f' ^direction {k}')
     t.add(f'''
 ## Goal: the number of covered locations is one (a covered location and no other; A-P2).
 sp {{{name}*elaborate*goal*one-covered
    (state <s> ^world <w>)
-   (<w> ^objects <objs> ^below <b1>)
-   (<objs> ^object <t> <l1>)
-   (<t> ^type task)
-   (<l1> ^type location)
-   (<b1> ^argument1 <l1>)
-  -{{(<w> ^below <b2>)
-    (<b2> ^argument1 {{ <> <l1> <l2> }})
-    (<objs> ^object <l2>)
-    (<l2> ^type location)}}
+   (<w> ^objects <objs>)
+   (<objs> ^object <t>)
+   (<t> ^type task ^covered-count 1)
 -->
    (<t> ^goal-met true)
 }}
@@ -235,6 +234,9 @@ def golf_solitaire(name, world, default_world, title, nums=(4, 5, 6, 8, 9, 10, 1
   is checked against the plans, not used.'''
     desc = _desc(f'{title} ({name})', nums, f'{default_world} (nine numbered blocks in three piles; a garbage location)', trans)
     objs, rels, _ = R.read_world(world)
+    # the number of covered locations, which each jump lowers by one (the goal needs a count, not the absence of a second
+    # covered location: World-Conventions L8-032, L3-100)
+    covered = len({a for a, b in rels.get('below', []) if objs[a].get('category') == 'location'})
     t = R.RosieTask(name, desc, world, lambda i, a: f"{a['category']}-{i}", maintained=['clear'], concept=clear_concept,
                     extra_props=lambda i, a, rels: ({'position': _pile_position(i, objs, rels), 'value-plus-1': a['value'] + 1,
                                                      'value-minus-1': a['value'] - 1} if a['category'] == 'block' else {}))

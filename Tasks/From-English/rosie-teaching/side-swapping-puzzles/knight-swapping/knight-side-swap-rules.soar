@@ -260,12 +260,12 @@ sp {knight-side-swap*apply*initialize-knight-side-swap
    (log 1 (crlf) |Initialize knight-side-swap.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {knight-side-swap*elaborate*problem-space
    (state <s> ^name knight-side-swap)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name knight-side-swap ^copy-relation below ^share-relation jumpable ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name knight-side-swap ^copy-relation below ^share-relation jumpable ^copy-relation clear ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {knight-side-swap*elaborate*problem-space*mea-substate
@@ -274,7 +274,7 @@ sp {knight-side-swap*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name knight-side-swap ^dont-copy-object-attribute goal-met)
+   (<p> ^name knight-side-swap ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -285,29 +285,6 @@ sp {knight-side-swap*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {knight-side-swap*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name knight-side-swap ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {knight-side-swap*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name knight-side-swap ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space knight-side-swap when its conditions below hold (jump).
 sp {knight-side-swap*propose*move*jump
    (state <s> ^problem-space.name knight-side-swap ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -429,4 +406,30 @@ sp {knight-side-swap*elaborate*goal*colors-matched
    (<on-block-30> ^argument1 <b-block-30> ^argument2 <l-block-30>)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^color fails (World-Conventions L8-032).
+sp {knight-side-swap*elaborate*goal*colors-matched*unmet*color
+   (state <s> ^problem-space.name knight-side-swap ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-17 block-18 block-19 block-20 block-21 block-22 block-23 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^color <> red)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^color fails (World-Conventions L8-032).
+sp {knight-side-swap*elaborate*goal*colors-matched*unmet*color-2
+   (state <s> ^problem-space.name knight-side-swap ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-24 block-25 block-26 block-27 block-28 block-29 block-30 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^color <> blue)
+-->
+   (<t> ^goal-met false)
 }

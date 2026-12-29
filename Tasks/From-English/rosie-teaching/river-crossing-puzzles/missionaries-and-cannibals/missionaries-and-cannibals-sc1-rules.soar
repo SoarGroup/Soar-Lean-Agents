@@ -76,12 +76,12 @@ sp {missionaries-and-cannibals*apply*initialize-missionaries-and-cannibals
    (log 1 (crlf) |Initialize missionaries-and-cannibals.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {missionaries-and-cannibals*elaborate*problem-space
    (state <s> ^name missionaries-and-cannibals)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name missionaries-and-cannibals ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation)
+   (<p> ^name missionaries-and-cannibals ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {missionaries-and-cannibals*elaborate*problem-space*mea-substate
@@ -90,7 +90,7 @@ sp {missionaries-and-cannibals*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name missionaries-and-cannibals ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation)
+   (<p> ^name missionaries-and-cannibals ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -101,29 +101,6 @@ sp {missionaries-and-cannibals*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {missionaries-and-cannibals*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name missionaries-and-cannibals ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {missionaries-and-cannibals*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name missionaries-and-cannibals ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose ferry-one in problem space missionaries-and-cannibals when its conditions below hold (cannibal).
 sp {missionaries-and-cannibals*propose*ferry-one*cannibal
    (state <s> ^problem-space.name missionaries-and-cannibals ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -546,7 +523,7 @@ sp {missionaries-and-cannibals*compare*operator*real-repeated-situation
 }
 
 ## The look-ahead application records the situation it leaves and the one it produces (only for an operator whose
-## pre-conditions hold, as every internal application, worldcheck W-APP-010; 7 Dec 2026).
+## pre-conditions hold, as every internal application, worldcheck L10-007; 7 Dec 2026).
 sp {missionaries-and-cannibals*apply*operator*record-path
    (state <s> ^problem-space.name missionaries-and-cannibals ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^pre-conditions-satisfied true ^result <r>)
@@ -566,6 +543,41 @@ sp {missionaries-and-cannibals*elaborate*goal*all-crossed
    (<rb> ^argument1 <boat> ^argument2 <dest>)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^cannibal-count fails (World-Conventions L8-032).
+sp {missionaries-and-cannibals*elaborate*goal*all-crossed*unmet*cannibal-count
+   (state <s> ^problem-space.name missionaries-and-cannibals ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <dest>)
+   (<dest> ^type location ^name destination)
+   (<dest> ^cannibal-count <> 3)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^missionary-count fails (World-Conventions L8-032).
+sp {missionaries-and-cannibals*elaborate*goal*all-crossed*unmet*missionary-count
+   (state <s> ^problem-space.name missionaries-and-cannibals ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <dest>)
+   (<dest> ^type location ^name destination)
+   (<dest> ^missionary-count <> 3)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {missionaries-and-cannibals*elaborate*goal*all-crossed*unmet*on
+   (state <s> ^problem-space.name missionaries-and-cannibals ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <dest> ^block <boat>)
+   (<dest> ^type location ^name destination)
+   (<boat> ^type block ^shape boat)
+   (<w> ^on <rb>)
+   (<rb> ^argument1 <boat> ^argument2 <> <dest>)
+-->
+   (<t> ^goal-met false)
 }
 ## ---- Search control SC-1 [evaluation] (added, not taught; World-Conventions L15-026): evaluate first a crossing that
 ## carries two blocks to the destination bank, and last one that carries two back. Only the order of evaluation changes.

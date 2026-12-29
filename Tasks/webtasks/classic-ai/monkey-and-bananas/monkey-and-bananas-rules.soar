@@ -62,6 +62,8 @@ sp {monkey-and-bananas*apply*initialize-monkey-and-bananas
    (<rel-3> ^argument1 <k-bananas> ^argument2 <k-place-b>)
    (<w> ^on <rel-4>)
    (<rel-4> ^argument1 <k-monkey> ^argument2 <k-floor>)
+   (<w> ^no-holds <no-holds-1>)
+   (<no-holds-1> ^argument1 <k-monkey> ^argument2 <k-bananas>)
    (log 1 (crlf) |Initialize monkey-and-bananas.|)
 }
 
@@ -70,7 +72,7 @@ sp {monkey-and-bananas*elaborate*problem-space
    (state <s> ^name monkey-and-bananas)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name monkey-and-bananas ^copy-relation at ^copy-relation holds ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
+   (<p> ^name monkey-and-bananas ^copy-relation no-holds ^copy-relation at ^copy-relation holds ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {monkey-and-bananas*elaborate*problem-space*mea-substate
@@ -336,6 +338,20 @@ sp {monkey-and-bananas*apply*grasp*internal
    (<new-1> ^argument1 <m> ^argument2 <fd>)
 }
 
+## ... and it no longer has none: ^no-holds (World-Conventions L8-032, L11-003).
+sp {monkey-and-bananas*apply*grasp*internal*no-holds
+   (state <s> ^problem-space.name monkey-and-bananas ^operator <op> ^internal-actions true ^world <w>)
+   (<op> ^task-operator true ^name grasp ^pre-conditions-satisfied true ^argument1.object-handle $ <fd-h>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^food <fd>)
+   (<fd> ^object-handle $ <fd-h>)
+   (<objs> ^animal <m>)
+   (<w> ^no-holds <no-holds>)
+   (<no-holds> ^argument1 <m> ^argument2 <fd>)
+-->
+   (<w> ^no-holds <no-holds> -)
+}
+
 ## Effect of a completed grasp command on the real world (once per command).
 sp {monkey-and-bananas*apply*grasp*environment-effect
    :o-support
@@ -352,6 +368,21 @@ sp {monkey-and-bananas*apply*grasp*environment-effect
    (write |Grasp | <fd-h> (crlf))
 }
 
+## ... and it no longer has none: ^no-holds (World-Conventions L8-032, L11-003).
+sp {monkey-and-bananas*apply*grasp*environment-effect*no-holds
+   :o-support
+   (state <s> ^problem-space.name monkey-and-bananas ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
+   (<pa> ^name grasp ^status complete ^argument1 <fd-h> -^effect-applied true)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^food <fd>)
+   (<fd> ^object-handle $ <fd-h>)
+   (<objs> ^animal <m>)
+   (<w> ^no-holds <no-holds>)
+   (<no-holds> ^argument1 <m> ^argument2 <fd>)
+-->
+   (<w> ^no-holds <no-holds> -)
+}
+
 ## Goal (statement 9): ^goal-met true on the task object.
 sp {monkey-and-bananas*elaborate*goal
    (state <s> ^problem-space.name monkey-and-bananas ^world <w>)
@@ -363,4 +394,15 @@ sp {monkey-and-bananas*elaborate*goal
    (<r1> ^argument1 <m> ^argument2 <fd>)
 -->
    (<task> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^holds fails (World-Conventions L8-032).
+sp {monkey-and-bananas*elaborate*goal*unmet
+   (state <s> ^problem-space.name monkey-and-bananas ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^animal <m> ^food <fd>)
+   (<w> ^no-holds <unmet>)
+   (<unmet> ^argument1 <m> ^argument2 <fd>)
+-->
+   (<task> ^goal-met false)
 }

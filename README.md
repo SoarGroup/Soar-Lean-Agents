@@ -44,7 +44,7 @@ Development of the shared library (formerly `Default-conversion`, the conversion
 - `testset/`: numbered regression test sets; current `soar-library-testset-v1.53.zip` (521 tests, for v2.50). Each zip's `README.md` records the baseline changes of every version.
 - `docs/`: `Soar-Library-Refactoring-Proposal-v3.docx`, `Restructure-Build-Report-v1.md`, `Cost-Aware-Evaluation-Plan-v2.docx`, `Option-Selection-Guide-v1.md`, `Search-Settings-Intake-Checklist-v1.md` (choosing a task's search settings), `History-verify-guardrails-force-conflict.md` (removed in v2.38, kept for reintroduction).
 - The former `findings/` folder is in `OLD/findings/` (7 Dec 2026); library defects and limitations are now rows of the Soar – To-do list.
-- `tools/`: `worldgen-v27.zip` (generators for the generated test tasks, the shared copies of the SoarLean releases), `restructure-tools-v2.22.zip`, `option-selection/` (option-selection tools, unpacked, including `probe_settings.py`), `soar-lint/` (the linter with its step-0 report and baseline), `staticize/`.
+- `tools/`: `worldgen-v28.zip` (generators for the generated test tasks, the shared copies of the SoarLean releases), `restructure-tools-v2.22.zip`, `option-selection/` (option-selection tools, unpacked, including `probe_settings.py`), `soar-lint/` (the linter with its step-0 report and baseline), `staticize/`.
 
 ### `SoarLean/`
 - `SoarLean-2026-12-07-release.zip`: one Lean package with agentgen (task-design language and generator), the World library and worldcheck, WorldSpec and rosiegen, familygen, plus the Python world-rule back end; release of 7 December 2026, for library v2.50. `README.md` says how to build and use it and records every release.

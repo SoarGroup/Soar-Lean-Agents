@@ -110,3 +110,14 @@ sp {counting*elaborate*goal
 -->
    (<task> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^count fails (World-Conventions L8-032).
+sp {counting*elaborate*goal*unmet
+   (state <s> ^problem-space.name counting ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^counter <c>)
+   (<c> ^target <c-target>)
+   (<c> ^count <> <c-target>)
+-->
+   (<task> ^goal-met false)
+}

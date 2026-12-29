@@ -174,12 +174,12 @@ sp {suko*apply*initialize-suko
    (log 1 (crlf) |Initialize suko.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {suko*elaborate*problem-space
    (state <s> ^name suko)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name suko ^copy-relation below ^copy-relation empty ^copy-relation member ^copy-relation sum-target ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled)
+   (<p> ^name suko ^copy-relation below ^copy-relation empty ^copy-relation member ^copy-relation sum-target ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled ^desired-property-achieved filled ^desired-property-unachieved filled)
 }
 
 sp {suko*elaborate*problem-space*mea-substate
@@ -188,7 +188,7 @@ sp {suko*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name suko ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled)
+   (<p> ^name suko ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled ^desired-property-achieved filled ^desired-property-unachieved filled)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -199,29 +199,6 @@ sp {suko*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {suko*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name suko ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {suko*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name suko ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose write in problem space suko when its conditions below hold.
 sp {suko*propose*write
    (state <s> ^problem-space.name suko ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -353,6 +330,18 @@ sp {suko*elaborate*goal*all-filled
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {suko*elaborate*goal*all-filled*unmet
+   (state <s> ^problem-space.name suko ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <l>)
+   (<l> ^object-handle << loc-2-1 loc-3-1 loc-1-2 loc-2-2 >>)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per location (L8-032): a location with a value more than zero is filled.
 sp {suko*elaborate*location*filled*loc-1-1
    (state <s> ^problem-space.name suko ^world <w>)
@@ -374,6 +363,18 @@ sp {suko*elaborate*location*filled*loc-2-1
    (<l> ^filled true)
 }
 
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {suko*elaborate*location*filled*loc-2-1*unmet
+   (state <s> ^problem-space.name suko ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-2-1)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
+}
+
 sp {suko*elaborate*location*filled*loc-3-1
    (state <s> ^problem-space.name suko ^world <w>)
    (<w> ^anchored-world true ^objects <objs>)
@@ -382,6 +383,18 @@ sp {suko*elaborate*location*filled*loc-3-1
    (<l> ^object-handle loc-3-1)
 -->
    (<l> ^filled true)
+}
+
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {suko*elaborate*location*filled*loc-3-1*unmet
+   (state <s> ^problem-space.name suko ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-3-1)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
 }
 
 sp {suko*elaborate*location*filled*loc-1-2
@@ -394,6 +407,18 @@ sp {suko*elaborate*location*filled*loc-1-2
    (<l> ^filled true)
 }
 
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {suko*elaborate*location*filled*loc-1-2*unmet
+   (state <s> ^problem-space.name suko ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-1-2)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
+}
+
 sp {suko*elaborate*location*filled*loc-2-2
    (state <s> ^problem-space.name suko ^world <w>)
    (<w> ^anchored-world true ^objects <objs>)
@@ -402,6 +427,18 @@ sp {suko*elaborate*location*filled*loc-2-2
    (<l> ^object-handle loc-2-2)
 -->
    (<l> ^filled true)
+}
+
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {suko*elaborate*location*filled*loc-2-2*unmet
+   (state <s> ^problem-space.name suko ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-2-2)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
 }
 
 sp {suko*elaborate*location*filled*loc-3-2

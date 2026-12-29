@@ -121,12 +121,12 @@ sp {jealous-husbands*apply*initialize-jealous-husbands
    (log 1 (crlf) |Initialize jealous-husbands.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {jealous-husbands*elaborate*problem-space
    (state <s> ^name jealous-husbands)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name jealous-husbands ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^dont-copy-object-attribute crossed)
+   (<p> ^name jealous-husbands ^copy-relation below ^copy-relation opposite ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^dont-copy-object-attribute crossed ^desired-property-achieved crossed ^desired-property-unachieved crossed)
 }
 
 sp {jealous-husbands*elaborate*problem-space*mea-substate
@@ -135,7 +135,7 @@ sp {jealous-husbands*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name jealous-husbands ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^dont-copy-object-attribute crossed)
+   (<p> ^name jealous-husbands ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute situation ^dont-copy-object-attribute crossed ^desired-property-achieved crossed ^desired-property-unachieved crossed)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -146,29 +146,6 @@ sp {jealous-husbands*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {jealous-husbands*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name jealous-husbands ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {jealous-husbands*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name jealous-husbands ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose ferry-one in problem space jealous-husbands when its conditions below hold.
 sp {jealous-husbands*propose*ferry-one
    (state <s> ^problem-space.name jealous-husbands ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -446,7 +423,7 @@ sp {jealous-husbands*compare*operator*real-repeated-situation
 }
 
 ## The look-ahead application records the situation it leaves and the one it produces (only for an operator whose
-## pre-conditions hold, as every internal application, worldcheck W-APP-010; 7 Dec 2026).
+## pre-conditions hold, as every internal application, worldcheck L10-007; 7 Dec 2026).
 sp {jealous-husbands*apply*operator*record-path
    (state <s> ^problem-space.name jealous-husbands ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^pre-conditions-satisfied true ^result <r>)
@@ -486,6 +463,19 @@ sp {jealous-husbands*elaborate*goal*all-crossed
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*goal*all-crossed*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <dest> ^block <b>)
+   (<dest> ^name destination)
+   (<b> ^object-handle << woman-smith-3 woman-bale-4 woman-rogers-5 man-smith-6 man-bale-7 man-rogers-8 boat-9 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on the destination bank has crossed.
 sp {jealous-husbands*elaborate*block*crossed*woman-smith-3
    (state <s> ^problem-space.name jealous-husbands ^world <w>)
@@ -496,6 +486,19 @@ sp {jealous-husbands*elaborate*block*crossed*woman-smith-3
    (<b> ^object-handle woman-smith-3)
 -->
    (<b> ^crossed true)
+}
+
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*woman-smith-3*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle woman-smith-3)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
 }
 
 sp {jealous-husbands*elaborate*block*crossed*woman-bale-4
@@ -509,6 +512,19 @@ sp {jealous-husbands*elaborate*block*crossed*woman-bale-4
    (<b> ^crossed true)
 }
 
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*woman-bale-4*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle woman-bale-4)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
+}
+
 sp {jealous-husbands*elaborate*block*crossed*woman-rogers-5
    (state <s> ^problem-space.name jealous-husbands ^world <w>)
    (<w> ^anchored-world true ^objects <objs> ^on <on>)
@@ -518,6 +534,19 @@ sp {jealous-husbands*elaborate*block*crossed*woman-rogers-5
    (<b> ^object-handle woman-rogers-5)
 -->
    (<b> ^crossed true)
+}
+
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*woman-rogers-5*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle woman-rogers-5)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
 }
 
 sp {jealous-husbands*elaborate*block*crossed*man-smith-6
@@ -531,6 +560,19 @@ sp {jealous-husbands*elaborate*block*crossed*man-smith-6
    (<b> ^crossed true)
 }
 
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*man-smith-6*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle man-smith-6)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
+}
+
 sp {jealous-husbands*elaborate*block*crossed*man-bale-7
    (state <s> ^problem-space.name jealous-husbands ^world <w>)
    (<w> ^anchored-world true ^objects <objs> ^on <on>)
@@ -540,6 +582,19 @@ sp {jealous-husbands*elaborate*block*crossed*man-bale-7
    (<b> ^object-handle man-bale-7)
 -->
    (<b> ^crossed true)
+}
+
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*man-bale-7*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle man-bale-7)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
 }
 
 sp {jealous-husbands*elaborate*block*crossed*man-rogers-8
@@ -553,6 +608,19 @@ sp {jealous-husbands*elaborate*block*crossed*man-rogers-8
    (<b> ^crossed true)
 }
 
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*man-rogers-8*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle man-rogers-8)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
+}
+
 sp {jealous-husbands*elaborate*block*crossed*boat-9
    (state <s> ^problem-space.name jealous-husbands ^world <w>)
    (<w> ^anchored-world true ^objects <objs> ^on <on>)
@@ -562,6 +630,19 @@ sp {jealous-husbands*elaborate*block*crossed*boat-9
    (<b> ^object-handle boat-9)
 -->
    (<b> ^crossed true)
+}
+
+## ^crossed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {jealous-husbands*elaborate*block*crossed*boat-9*unmet
+   (state <s> ^problem-space.name jealous-husbands ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^block <b> ^location <dest>)
+   (<b> ^object-handle boat-9)
+   (<dest> ^name destination)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <dest>)
+-->
+   (<b> ^crossed false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

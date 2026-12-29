@@ -84,12 +84,12 @@ sp {sorting-puzzle*apply*initialize-sorting-puzzle
    (log 1 (crlf) |Initialize sorting-puzzle.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {sorting-puzzle*elaborate*problem-space
    (state <s> ^name sorting-puzzle)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name sorting-puzzle ^copy-relation below ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sorted)
+   (<p> ^name sorting-puzzle ^copy-relation below ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sorted ^desired-property-achieved sorted ^desired-property-unachieved sorted)
 }
 
 sp {sorting-puzzle*elaborate*problem-space*mea-substate
@@ -98,7 +98,7 @@ sp {sorting-puzzle*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name sorting-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sorted)
+   (<p> ^name sorting-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sorted ^desired-property-achieved sorted ^desired-property-unachieved sorted)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -109,29 +109,6 @@ sp {sorting-puzzle*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {sorting-puzzle*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name sorting-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {sorting-puzzle*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name sorting-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space sorting-puzzle when its conditions below hold.
 sp {sorting-puzzle*propose*move
    (state <s> ^problem-space.name sorting-puzzle ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -212,6 +189,45 @@ sp {sorting-puzzle*elaborate*goal*sorted
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*goal*sorted*unmet*on
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b> ^location <l>)
+   (<b> ^object-handle << red-block-4 red-block-7 >>)
+   (<l> ^color red)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*goal*sorted*unmet*on-2
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b> ^location <l>)
+   (<b> ^object-handle << green-block-5 green-block-8 >>)
+   (<l> ^color green)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*goal*sorted*unmet*on-3
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b> ^location <l>)
+   (<b> ^object-handle << blue-block-6 blue-block-9 >>)
+   (<l> ^color blue)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on a location of its own color is sorted.
 sp {sorting-puzzle*elaborate*block*sorted*red-block-4
    (state <s> ^problem-space.name sorting-puzzle ^world <w>)
@@ -223,6 +239,19 @@ sp {sorting-puzzle*elaborate*block*sorted*red-block-4
    (<b> ^object-handle red-block-4)
 -->
    (<b> ^sorted true)
+}
+
+## ^sorted false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*block*sorted*red-block-4*unmet
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c> ^object-handle red-block-4)
+   (<l> ^color <c>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^sorted false)
 }
 
 sp {sorting-puzzle*elaborate*block*sorted*green-block-5
@@ -237,6 +266,19 @@ sp {sorting-puzzle*elaborate*block*sorted*green-block-5
    (<b> ^sorted true)
 }
 
+## ^sorted false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*block*sorted*green-block-5*unmet
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c> ^object-handle green-block-5)
+   (<l> ^color <c>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^sorted false)
+}
+
 sp {sorting-puzzle*elaborate*block*sorted*blue-block-6
    (state <s> ^problem-space.name sorting-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -247,6 +289,19 @@ sp {sorting-puzzle*elaborate*block*sorted*blue-block-6
    (<b> ^object-handle blue-block-6)
 -->
    (<b> ^sorted true)
+}
+
+## ^sorted false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*block*sorted*blue-block-6*unmet
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c> ^object-handle blue-block-6)
+   (<l> ^color <c>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^sorted false)
 }
 
 sp {sorting-puzzle*elaborate*block*sorted*red-block-7
@@ -261,6 +316,19 @@ sp {sorting-puzzle*elaborate*block*sorted*red-block-7
    (<b> ^sorted true)
 }
 
+## ^sorted false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*block*sorted*red-block-7*unmet
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c> ^object-handle red-block-7)
+   (<l> ^color <c>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^sorted false)
+}
+
 sp {sorting-puzzle*elaborate*block*sorted*green-block-8
    (state <s> ^problem-space.name sorting-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -273,6 +341,19 @@ sp {sorting-puzzle*elaborate*block*sorted*green-block-8
    (<b> ^sorted true)
 }
 
+## ^sorted false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*block*sorted*green-block-8*unmet
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c> ^object-handle green-block-8)
+   (<l> ^color <c>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^sorted false)
+}
+
 sp {sorting-puzzle*elaborate*block*sorted*blue-block-9
    (state <s> ^problem-space.name sorting-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -283,4 +364,17 @@ sp {sorting-puzzle*elaborate*block*sorted*blue-block-9
    (<b> ^object-handle blue-block-9)
 -->
    (<b> ^sorted true)
+}
+
+## ^sorted false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {sorting-puzzle*elaborate*block*sorted*blue-block-9*unmet
+   (state <s> ^problem-space.name sorting-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <c> ^object-handle blue-block-9)
+   (<l> ^color <c>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^sorted false)
 }

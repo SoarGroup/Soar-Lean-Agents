@@ -51,7 +51,8 @@ sp {missionaries-cannibals*elaborate*problem-space
    (state <s> ^name missionaries-cannibals)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name missionaries-cannibals ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state)
+   (<p> ^name missionaries-cannibals ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state
+        ^dont-copy-object-attribute empty ^desired-property-achieved empty ^desired-property-unachieved empty)
 }
 
 sp {missionaries-cannibals*elaborate*problem-space*mea-substate
@@ -60,7 +61,8 @@ sp {missionaries-cannibals*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name missionaries-cannibals ^agent-world true)
+   (<p> ^name missionaries-cannibals ^agent-world true
+        ^dont-copy-object-attribute empty ^desired-property-achieved empty ^desired-property-unachieved empty)
 }
 
 ## Search setting measured with probe_settings.py (16 Nov 2026, library v2.34): tie-impasse 367 decisions against 1,451 with operator depth (seeds 1-3), same 11 crossings.
@@ -71,7 +73,8 @@ sp {missionaries-cannibals*elaborate*flags
    (<f> ^mea-operator-selection true ^iterative-step tie-impasse)
 }
 
-## World elaboration: a bank with no one on it is empty.
+## World elaboration: a bank with no one on it is empty. convpass (goal_pass.py) adds the rules that give ^empty false, and
+## the library marks the desired achieved or unachieved by its value (World-Conventions L8-032, L8-034).
 sp {missionaries-cannibals*elaborate*world*empty
    (state <s> ^world <w>)
    (<w> ^objects.object <b>)
@@ -79,35 +82,11 @@ sp {missionaries-cannibals*elaborate*world*empty
 -->
    (<b> ^empty true)
 }
-
-## Achievement of object-property desireds (supplied by the task).
-sp {missionaries-cannibals*elaborate*state*achieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {missionaries-cannibals*elaborate*state*unachieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 """]
 for n,m,c in LOADS:
     R.append(f"""
 ## A crossing serves no single desired: proposed on ^unachieved-desireds true, without ^super-desired (World-Conventions
-## L9-029, worldcheck W-TOP-022; 7 Dec 2026; one desired, so behaviour is unchanged).
+## L9-029, checked by worldcheck; 7 Dec 2026; one desired, so behaviour is unchanged).
 sp {{missionaries-cannibals*propose*{n}*mea
    (state <s> ^problem-space.name missionaries-cannibals ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
    (<w> ^anchored-world true ^objects <objs>)

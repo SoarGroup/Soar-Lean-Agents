@@ -134,12 +134,12 @@ sp {killer-sudoku*apply*initialize-killer-sudoku
    (log 1 (crlf) |Initialize killer-sudoku.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {killer-sudoku*elaborate*problem-space
    (state <s> ^name killer-sudoku)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name killer-sudoku ^copy-relation below ^copy-relation empty ^copy-relation member ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum)
+   (<p> ^name killer-sudoku ^copy-relation below ^copy-relation empty ^copy-relation member ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {killer-sudoku*elaborate*problem-space*mea-substate
@@ -148,7 +148,7 @@ sp {killer-sudoku*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name killer-sudoku ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum)
+   (<p> ^name killer-sudoku ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -159,29 +159,6 @@ sp {killer-sudoku*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {killer-sudoku*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name killer-sudoku ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {killer-sudoku*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name killer-sudoku ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose write in problem space killer-sudoku when its conditions below hold.
 sp {killer-sudoku*propose*write
    (state <s> ^problem-space.name killer-sudoku ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -303,4 +280,16 @@ sp {killer-sudoku*elaborate*goal*all-filled
    (<l-loc-4-4> ^object-handle loc-4-4 ^value > 0)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {killer-sudoku*elaborate*goal*all-filled*unmet
+   (state <s> ^problem-space.name killer-sudoku ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <l>)
+   (<l> ^object-handle << loc-2-2 loc-2-3 loc-1-4 loc-2-4 >>)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<t> ^goal-met false)
 }

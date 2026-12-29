@@ -160,12 +160,12 @@ sp {number-map-color*apply*initialize-number-map-color
    (log 1 (crlf) |Initialize number-map-color.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {number-map-color*elaborate*problem-space
    (state <s> ^name number-map-color)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name number-map-color ^copy-relation below ^copy-relation near ^copy-relation empty ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled)
+   (<p> ^name number-map-color ^copy-relation below ^copy-relation near ^copy-relation empty ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled ^desired-property-achieved filled ^desired-property-unachieved filled)
 }
 
 sp {number-map-color*elaborate*problem-space*mea-substate
@@ -174,7 +174,7 @@ sp {number-map-color*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name number-map-color ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled)
+   (<p> ^name number-map-color ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute sum ^dont-copy-object-attribute filled ^desired-property-achieved filled ^desired-property-unachieved filled)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -185,29 +185,6 @@ sp {number-map-color*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {number-map-color*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name number-map-color ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {number-map-color*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name number-map-color ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose write in problem space number-map-color when its conditions below hold.
 sp {number-map-color*propose*write
    (state <s> ^problem-space.name number-map-color ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -279,6 +256,18 @@ sp {number-map-color*elaborate*goal*all-filled
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {number-map-color*elaborate*goal*all-filled*unmet
+   (state <s> ^problem-space.name number-map-color ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^location <l>)
+   (<l> ^object-handle << loc-1-1 loc-3-2 loc-3-3 >>)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per location (L8-032): a location with a value more than zero is filled.
 sp {number-map-color*elaborate*location*filled*loc-1-1
    (state <s> ^problem-space.name number-map-color ^world <w>)
@@ -288,6 +277,18 @@ sp {number-map-color*elaborate*location*filled*loc-1-1
    (<l> ^object-handle loc-1-1)
 -->
    (<l> ^filled true)
+}
+
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {number-map-color*elaborate*location*filled*loc-1-1*unmet
+   (state <s> ^problem-space.name number-map-color ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-1-1)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
 }
 
 sp {number-map-color*elaborate*location*filled*loc-1-2
@@ -360,6 +361,18 @@ sp {number-map-color*elaborate*location*filled*loc-3-2
    (<l> ^filled true)
 }
 
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {number-map-color*elaborate*location*filled*loc-3-2*unmet
+   (state <s> ^problem-space.name number-map-color ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-3-2)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
+}
+
 sp {number-map-color*elaborate*location*filled*loc-3-3
    (state <s> ^problem-space.name number-map-color ^world <w>)
    (<w> ^anchored-world true ^objects <objs>)
@@ -368,4 +381,16 @@ sp {number-map-color*elaborate*location*filled*loc-3-3
    (<l> ^object-handle loc-3-3)
 -->
    (<l> ^filled true)
+}
+
+## ^filled false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {number-map-color*elaborate*location*filled*loc-3-3*unmet
+   (state <s> ^problem-space.name number-map-color ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <l>)
+   (<l> ^object-handle loc-3-3)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<l> ^filled false)
 }

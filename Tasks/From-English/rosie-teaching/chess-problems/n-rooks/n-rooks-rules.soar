@@ -131,12 +131,12 @@ sp {n-rooks*apply*initialize-n-rooks
    (log 1 (crlf) |Initialize n-rooks.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {n-rooks*elaborate*problem-space
    (state <s> ^name n-rooks)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name n-rooks ^copy-relation below ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed)
+   (<p> ^name n-rooks ^copy-relation below ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed ^desired-property-achieved placed ^desired-property-unachieved placed)
 }
 
 sp {n-rooks*elaborate*problem-space*mea-substate
@@ -145,7 +145,7 @@ sp {n-rooks*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name n-rooks ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed)
+   (<p> ^name n-rooks ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed ^desired-property-achieved placed ^desired-property-unachieved placed)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -156,29 +156,6 @@ sp {n-rooks*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {n-rooks*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name n-rooks ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {n-rooks*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name n-rooks ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose place-block in problem space n-rooks when its conditions below hold.
 sp {n-rooks*propose*place-block
    (state <s> ^problem-space.name n-rooks ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -333,6 +310,18 @@ sp {n-rooks*elaborate*goal*all-placed
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-rooks*elaborate*goal*all-placed*unmet
+   (state <s> ^problem-space.name n-rooks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-17 block-18 block-19 block-20 >>)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on a location is placed.
 sp {n-rooks*elaborate*block*placed*block-17
    (state <s> ^problem-space.name n-rooks ^world <w>)
@@ -342,6 +331,18 @@ sp {n-rooks*elaborate*block*placed*block-17
    (<b> ^object-handle block-17)
 -->
    (<b> ^placed true)
+}
+
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-rooks*elaborate*block*placed*block-17*unmet
+   (state <s> ^problem-space.name n-rooks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-17)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
 }
 
 sp {n-rooks*elaborate*block*placed*block-18
@@ -354,6 +355,18 @@ sp {n-rooks*elaborate*block*placed*block-18
    (<b> ^placed true)
 }
 
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-rooks*elaborate*block*placed*block-18*unmet
+   (state <s> ^problem-space.name n-rooks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-18)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
+}
+
 sp {n-rooks*elaborate*block*placed*block-19
    (state <s> ^problem-space.name n-rooks ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -364,6 +377,18 @@ sp {n-rooks*elaborate*block*placed*block-19
    (<b> ^placed true)
 }
 
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-rooks*elaborate*block*placed*block-19*unmet
+   (state <s> ^problem-space.name n-rooks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-19)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
+}
+
 sp {n-rooks*elaborate*block*placed*block-20
    (state <s> ^problem-space.name n-rooks ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -372,6 +397,18 @@ sp {n-rooks*elaborate*block*placed*block-20
    (<b> ^object-handle block-20)
 -->
    (<b> ^placed true)
+}
+
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-rooks*elaborate*block*placed*block-20*unmet
+   (state <s> ^problem-space.name n-rooks ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-20)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

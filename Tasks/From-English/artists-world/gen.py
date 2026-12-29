@@ -117,7 +117,8 @@ sp {{artists*elaborate*problem-space
 -->
    (<s> ^problem-space <p>)
    (<p> ^name artists ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state
-        ^dont-copy-object-attribute empty ^ground-object-attribute side)
+        ^dont-copy-object-attribute empty ^desired-property-achieved empty ^desired-property-unachieved empty
+        ^ground-object-attribute side)
 }}
 
 sp {{artists*elaborate*flags
@@ -127,40 +128,26 @@ sp {{artists*elaborate*flags
    (<f> ^mea-operator-selection true ^iterative-step {STEP})
 }}
 
-## A bank with nobody on it is empty.
+## The bank that the goal is about is empty when each person is on the other bank, and not empty when somebody is on it: both
+## from what is true, not from nobody being there (World-Conventions L8-032). The library marks the desired by the value (L8-034).
 sp {{artists*elaborate*world*bank*empty
    (state <s> ^world <w>)
    (<w> ^objects <objs>)
    (<objs> ^object <b>)
-   (<b> ^type bank ^object-handle <h>)
-  -{{(<objs> ^object <p>)
-    (<p> ^type person ^side <h>)}}
+   (<b> ^type bank ^object-handle left)
+""" + "\n".join(f"   (<objs> ^object <{p}>)\n   (<{p}> ^type person ^object-handle {p} ^side right)" for p in people) + f"""
 -->
    (<b> ^empty true)
 }}
 
-## Achievement of object-property desireds (supplied by the task).
-sp {{artists*elaborate*state*achieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{{ <> object-handle <a> }} <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
+sp {{artists*elaborate*world*bank*not-empty
+   (state <s> ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^object <b> <p>)
+   (<b> ^type bank ^object-handle left)
+   (<p> ^type person ^side left)
 -->
-   (<ds> ^achieved <d>)
-}}
-
-sp {{artists*elaborate*state*unachieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{{ <> object-handle <a> }} <v>)
-   (<w> ^anchored-world true)
-  -{{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}}
--->
-   (<ds> ^unachieved <d>)
+   (<b> ^empty false)
 }}
 
 ### cross: one or two people on the boat's side row to the other bank
@@ -362,7 +349,10 @@ def learning_block():
             return ('\n## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead"'
                     ' (World-Conventions L5-021).\n' + (f'## Reason given: {m.group(1)}\n' if m.group(1) else '') + 'chunk never\n')
     return ''
-open('artists-rules.soar', 'w').write(wg.finish(convpass.apply(''.join(R))) + learning_block())
+# Goal limit (World-Conventions L16-051): Soar stops adding states at max-goal-depth, 50 in the library; a search deeper than 20
+# needs twice the depth plus 10 (more than five pairs here).
+limit = f'\n## Goal limit for a look-ahead {MAXD} deep (World-Conventions L16-051): twice the depth plus 10. The library sets 50.\nsoar max-goal-depth {2 * MAXD + 10}\n' if MAXD > 20 else ''
+open('artists-rules.soar', 'w').write(wg.finish(convpass.apply(''.join(R))) + limit + learning_block())
 open('artists.soar', 'w').write("""# Loads the shared Soar library from the repository (Soar/soar-library), then the task rules.
 # The path assumes this folder is unpacked in its place in Soar-Lean-Agents; set SOAR_LIBRARY
 # when running gen.py to write another path.

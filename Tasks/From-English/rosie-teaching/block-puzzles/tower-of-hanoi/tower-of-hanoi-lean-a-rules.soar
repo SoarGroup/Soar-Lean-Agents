@@ -181,6 +181,18 @@ sp {tower-of-hanoi*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^clear fails (World-Conventions L8-032).
+sp {tower-of-hanoi*elaborate*goal*unmet
+   (state <s> ^problem-space.name tower-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^location <l1>)
+   (<l1> ^type location ^color green)
+   (<w> ^below <unmet>)
+   (<unmet> ^argument1 <l1>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Many proposals (generated search control): the library's four comparisons of two acceptable operators are replaced
 ## by versions that first mark the operator compared, so their matching grows with the number of proposals, not its square.
 ## Mark a proposed smem-query operator.

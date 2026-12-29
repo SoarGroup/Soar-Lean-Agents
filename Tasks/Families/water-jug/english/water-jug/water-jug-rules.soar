@@ -290,6 +290,17 @@ sp {water-jug*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^amount fails (World-Conventions L8-032).
+sp {water-jug*elaborate*goal*unmet
+   (state <s> ^problem-space.name water-jug ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^jug <j>)
+   (<j> ^capacity 3)
+   (<j> ^amount <> 1)
+-->
+   (<task> ^goal-met false)
+}
+
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
 ## its look-ahead path fails (L14-068). Situation: the values of five-gallon.amount, three-gallon.amount.
 sp {water-jug*elaborate*ancestor-world*parent

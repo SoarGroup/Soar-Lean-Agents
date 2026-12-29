@@ -38,7 +38,7 @@ def play(seed, cap):
     il = a.GetInputLink()
     turn = a.CreateStringWME(il, 'turn', 'red'); blue_n = a.CreateIntWME(il, 'blue-moves', 0); om = None; over = None
     a.Commit()
-    log, result = [], None
+    log, result, agent_view = [], None, 'none'
     for step in range(cap):
         a.RunSelf(1)
         for i in range(a.GetNumberCommands()):
@@ -63,10 +63,11 @@ def play(seed, cap):
             if result and over is None: over = a.CreateStringWME(il, 'game-over', result.replace(' ', '-'))
         a.Commit(); a.ClearOutputLinkChanges()
         if result == 'illegal red move': break
-        if a.GetRunState() == S.sml_RUNSTATE_HALTED or 'Game over' in ''.join(out) or 'success' in a.ExecuteCommandLine('print (s1 ^success *)'):
-            break
-    txt = ''.join(out)
-    agent_view = 'success' if 'success' in a.ExecuteCommandLine('print (s1 ^success *)') else ('failure' if re.search(r'\^failure', a.ExecuteCommandLine('print s1')) else 'none')
+        # what the agent holds of its own goal, until the library's goal-completed clears the top state (run mode environment-end, L8-031)
+        s1 = a.ExecuteCommandLine('print s1')
+        if re.search(r'\^desireds ', s1):
+            agent_view = 'success' if 'success' in a.ExecuteCommandLine('print (s1 ^success *)') else 'failure' if re.search(r'\^failure', s1) else 'none'
+        if a.GetRunState() == S.sml_RUNSTATE_HALTED: break
     k.Shutdown()
     return dict(seed=seed, result=result or 'unfinished', decisions=step + 1, moves=log, agent=agent_view)
 

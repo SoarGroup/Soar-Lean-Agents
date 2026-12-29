@@ -67,7 +67,7 @@ sp {peg-solitaire*apply*initialize-peg-solitaire
    (<o-block-18> ^object-handle block-18 ^anchored true ^type block ^static true)
    (<o-block-19> ^object-handle block-19 ^anchored true ^type block ^static true)
    (<o-object-20> ^object-handle object-20 ^anchored true ^type object ^name garbage ^static true)
-   (<o-task> ^object-handle task ^anchored true ^type task)
+   (<o-task> ^object-handle task ^anchored true ^type task ^covered-count 9)
    (<ds> ^desired-count 1 ^desired <d1>)
    (<d1> ^object <d1-o>)
    (<d1-o> ^object-handle task ^goal-met true)
@@ -216,12 +216,12 @@ sp {peg-solitaire*apply*initialize-peg-solitaire
    (log 1 (crlf) |Initialize peg-solitaire.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {peg-solitaire*elaborate*problem-space
    (state <s> ^name peg-solitaire)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name peg-solitaire ^copy-relation below ^share-relation step-1 ^share-relation step-2 ^share-relation step-3 ^share-relation step-4 ^share-relation step-5 ^share-relation step-6 ^share-relation step-7 ^share-relation step-8 ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name peg-solitaire ^copy-relation below ^share-relation step-1 ^share-relation step-2 ^share-relation step-3 ^share-relation step-4 ^share-relation step-5 ^share-relation step-6 ^share-relation step-7 ^share-relation step-8 ^copy-relation clear ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {peg-solitaire*elaborate*problem-space*mea-substate
@@ -230,7 +230,7 @@ sp {peg-solitaire*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name peg-solitaire ^dont-copy-object-attribute goal-met)
+   (<p> ^name peg-solitaire ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -241,29 +241,6 @@ sp {peg-solitaire*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {peg-solitaire*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name peg-solitaire ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {peg-solitaire*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name peg-solitaire ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose jump in problem space peg-solitaire when its conditions below hold (dir 1).
 sp {peg-solitaire*propose*jump*dir-1
    (state <s> ^problem-space.name peg-solitaire ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -291,7 +268,8 @@ sp {peg-solitaire*apply*jump*internal*dir-1
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 1 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -313,6 +291,7 @@ sp {peg-solitaire*apply*jump*internal*dir-1
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 1 on the real world (once per command).
@@ -321,7 +300,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-1
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -343,6 +323,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-1
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -372,7 +353,8 @@ sp {peg-solitaire*apply*jump*internal*dir-2
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 2 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -394,6 +376,7 @@ sp {peg-solitaire*apply*jump*internal*dir-2
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 2 on the real world (once per command).
@@ -402,7 +385,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-2
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -424,6 +408,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-2
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -453,7 +438,8 @@ sp {peg-solitaire*apply*jump*internal*dir-3
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 3 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -475,6 +461,7 @@ sp {peg-solitaire*apply*jump*internal*dir-3
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 3 on the real world (once per command).
@@ -483,7 +470,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-3
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -505,6 +493,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-3
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -534,7 +523,8 @@ sp {peg-solitaire*apply*jump*internal*dir-4
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 4 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -556,6 +546,7 @@ sp {peg-solitaire*apply*jump*internal*dir-4
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 4 on the real world (once per command).
@@ -564,7 +555,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-4
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -586,6 +578,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-4
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -615,7 +608,8 @@ sp {peg-solitaire*apply*jump*internal*dir-5
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 5 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -637,6 +631,7 @@ sp {peg-solitaire*apply*jump*internal*dir-5
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 5 on the real world (once per command).
@@ -645,7 +640,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-5
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -667,6 +663,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-5
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -696,7 +693,8 @@ sp {peg-solitaire*apply*jump*internal*dir-6
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 6 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -718,6 +716,7 @@ sp {peg-solitaire*apply*jump*internal*dir-6
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 6 on the real world (once per command).
@@ -726,7 +725,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-6
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -748,6 +748,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-6
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -777,7 +778,8 @@ sp {peg-solitaire*apply*jump*internal*dir-7
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 7 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -799,6 +801,7 @@ sp {peg-solitaire*apply*jump*internal*dir-7
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 7 on the real world (once per command).
@@ -807,7 +810,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-7
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -829,6 +833,7 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-7
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
@@ -858,7 +863,8 @@ sp {peg-solitaire*apply*jump*internal*dir-8
    (state <s> ^problem-space.name peg-solitaire ^operator <op> ^internal-actions true ^world <w>)
    (<op> ^task-operator true ^name jump ^direction 8 ^pre-conditions-satisfied true ^argument1.object-handle $ <qh> ^argument2.object-handle $ <lh>)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -880,6 +886,7 @@ sp {peg-solitaire*apply*jump*internal*dir-8
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
 }
 
 ## Effect of a completed jump command in direction 8 on the real world (once per command).
@@ -888,7 +895,8 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-8
    (state <s> ^problem-space.name peg-solitaire ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
    (<pa> ^name jump ^status complete ^argument1 <qh> ^argument2 <lh> -^effect-applied true)
    (<w> ^anchored-world true ^objects <objs>)
-   (<objs> ^block <q> ^location <l> ^block <p> ^object <g>)
+   (<objs> ^block <q> ^location <l> ^block <p> ^task <t> ^object <g>)
+   (<t> ^covered-count <n>)
    (<q> ^object-handle $ <qh>)
    (<l> ^object-handle $ <lh>)
    (<g> ^name garbage)
@@ -910,18 +918,26 @@ sp {peg-solitaire*apply*jump*environment-effect*dir-8
    (<w> ^clear <cl> - <nc1> <nc2>)
    (<nc1> ^argument1 <c>)
    (<nc2> ^argument1 <o>)
+   (<t> ^covered-count <n> - (- <n> 1))
    (<pa> ^effect-applied true)
    (write |Jump | <qh> | onto | <lh> (crlf))
 }
 ## Goal: the number of covered locations is one (a covered location and no other; A-P2).
 sp {peg-solitaire*elaborate*goal*one-covered
    (state <s> ^problem-space.name peg-solitaire ^world <w>)
-   (<w> ^objects <objs> ^below <b1>)
-   (<objs> ^task <t> ^location <l1>)
-   (<b1> ^argument1 <l1>)
-  -{(<w> ^below <b2>)
-    (<b2> ^argument1 { <> <l1> <l2> })
-    (<objs> ^location <l2>)}
+   (<w> ^objects <objs>)
+   (<objs> ^task <t>)
+   (<t> ^covered-count 1)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^covered-count fails (World-Conventions L8-032).
+sp {peg-solitaire*elaborate*goal*one-covered*unmet
+   (state <s> ^problem-space.name peg-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t>)
+   (<t> ^covered-count <> 1)
+-->
+   (<t> ^goal-met false)
 }

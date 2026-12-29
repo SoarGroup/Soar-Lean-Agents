@@ -121,12 +121,12 @@ sp {golf-solitaire*apply*initialize-golf-solitaire
    (log 1 (crlf) |Initialize golf-solitaire.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {golf-solitaire*elaborate*problem-space
    (state <s> ^name golf-solitaire)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name golf-solitaire ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute trashed)
+   (<p> ^name golf-solitaire ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute trashed ^desired-property-achieved trashed ^desired-property-unachieved trashed)
 }
 
 sp {golf-solitaire*elaborate*problem-space*mea-substate
@@ -135,7 +135,7 @@ sp {golf-solitaire*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name golf-solitaire ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute trashed)
+   (<p> ^name golf-solitaire ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute trashed ^desired-property-achieved trashed ^desired-property-unachieved trashed)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -146,29 +146,6 @@ sp {golf-solitaire*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {golf-solitaire*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name golf-solitaire ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {golf-solitaire*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name golf-solitaire ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space golf-solitaire when its conditions below hold (onto garbage).
 sp {golf-solitaire*propose*move*onto-garbage
    (state <s> ^problem-space.name golf-solitaire ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -364,6 +341,17 @@ sp {golf-solitaire*elaborate*goal*all-trashed
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*goal*all-trashed*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-1 block-2 block-3 block-4 block-5 block-6 block-7 block-8 block-9 >>)
+   (<b> ^position <> 1)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block in position one is trashed.
 sp {golf-solitaire*elaborate*block*trashed*block-1
    (state <s> ^problem-space.name golf-solitaire ^world <w>)
@@ -373,6 +361,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-1
    (<b> ^object-handle block-1)
 -->
    (<b> ^trashed true)
+}
+
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-1*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-1)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
 }
 
 sp {golf-solitaire*elaborate*block*trashed*block-2
@@ -385,6 +384,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-2
    (<b> ^trashed true)
 }
 
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-2*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-2)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
+}
+
 sp {golf-solitaire*elaborate*block*trashed*block-3
    (state <s> ^problem-space.name golf-solitaire ^world <w>)
    (<w> ^objects <objs>)
@@ -393,6 +403,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-3
    (<b> ^object-handle block-3)
 -->
    (<b> ^trashed true)
+}
+
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-3*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-3)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
 }
 
 sp {golf-solitaire*elaborate*block*trashed*block-4
@@ -405,6 +426,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-4
    (<b> ^trashed true)
 }
 
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-4*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-4)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
+}
+
 sp {golf-solitaire*elaborate*block*trashed*block-5
    (state <s> ^problem-space.name golf-solitaire ^world <w>)
    (<w> ^objects <objs>)
@@ -413,6 +445,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-5
    (<b> ^object-handle block-5)
 -->
    (<b> ^trashed true)
+}
+
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-5*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-5)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
 }
 
 sp {golf-solitaire*elaborate*block*trashed*block-6
@@ -425,6 +468,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-6
    (<b> ^trashed true)
 }
 
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-6*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-6)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
+}
+
 sp {golf-solitaire*elaborate*block*trashed*block-7
    (state <s> ^problem-space.name golf-solitaire ^world <w>)
    (<w> ^objects <objs>)
@@ -433,6 +487,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-7
    (<b> ^object-handle block-7)
 -->
    (<b> ^trashed true)
+}
+
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-7*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-7)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
 }
 
 sp {golf-solitaire*elaborate*block*trashed*block-8
@@ -445,6 +510,17 @@ sp {golf-solitaire*elaborate*block*trashed*block-8
    (<b> ^trashed true)
 }
 
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-8*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-8)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
+}
+
 sp {golf-solitaire*elaborate*block*trashed*block-9
    (state <s> ^problem-space.name golf-solitaire ^world <w>)
    (<w> ^objects <objs>)
@@ -453,4 +529,15 @@ sp {golf-solitaire*elaborate*block*trashed*block-9
    (<b> ^object-handle block-9)
 -->
    (<b> ^trashed true)
+}
+
+## ^trashed false: the goal's condition on ^position fails (World-Conventions L8-032).
+sp {golf-solitaire*elaborate*block*trashed*block-9*unmet
+   (state <s> ^problem-space.name golf-solitaire ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-9)
+   (<b> ^position <> 1)
+-->
+   (<b> ^trashed false)
 }

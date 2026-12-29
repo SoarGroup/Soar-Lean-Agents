@@ -199,6 +199,18 @@ sp {vacuum-world*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^clean fails (World-Conventions L8-032).
+sp {vacuum-world*elaborate*goal*unmet
+   (state <s> ^problem-space.name vacuum-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^square <x>)
+   (<x> ^object-handle << left right >>)
+   (<w> ^dirty <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Goal (statement 6), one desired per square (World-Conventions L8-032): ^goal-part true on left when it meets its part.
 sp {vacuum-world*elaborate*goal*part*left
    (state <s> ^problem-space.name vacuum-world ^world <w>)
@@ -211,6 +223,18 @@ sp {vacuum-world*elaborate*goal*part*left
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^clean fails (World-Conventions L8-032).
+sp {vacuum-world*elaborate*goal*part*left*unmet
+   (state <s> ^problem-space.name vacuum-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^square <x>)
+   (<x> ^object-handle left)
+   (<w> ^dirty <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 6), one desired per square (World-Conventions L8-032): ^goal-part true on right when it meets its part.
 sp {vacuum-world*elaborate*goal*part*right
    (state <s> ^problem-space.name vacuum-world ^world <w>)
@@ -221,4 +245,16 @@ sp {vacuum-world*elaborate*goal*part*right
    (<r1> ^argument1 <x>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^clean fails (World-Conventions L8-032).
+sp {vacuum-world*elaborate*goal*part*right*unmet
+   (state <s> ^problem-space.name vacuum-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^square <x>)
+   (<x> ^object-handle right)
+   (<w> ^dirty <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<x> ^goal-part false)
 }

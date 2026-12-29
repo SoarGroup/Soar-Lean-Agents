@@ -403,3 +403,15 @@ sp {color-ken-ken*elaborate*goal
 -->
    (<task> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {color-ken-ken*elaborate*goal*unmet
+   (state <s> ^problem-space.name color-ken-ken ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^location <x>)
+   (<x> ^object-handle << loc-2-2 loc-2-3 loc-1-4 loc-2-4 >>)
+   (<w> ^empty <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<task> ^goal-met false)
+}

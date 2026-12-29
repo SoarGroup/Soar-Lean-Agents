@@ -264,12 +264,12 @@ sp {n-knights*apply*initialize-n-knights
    (log 1 (crlf) |Initialize n-knights.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {n-knights*elaborate*problem-space
    (state <s> ^name n-knights)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name n-knights ^copy-relation below ^share-relation jumpable ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed)
+   (<p> ^name n-knights ^copy-relation below ^share-relation jumpable ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed ^desired-property-achieved placed ^desired-property-unachieved placed)
 }
 
 sp {n-knights*elaborate*problem-space*mea-substate
@@ -278,7 +278,7 @@ sp {n-knights*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name n-knights ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed)
+   (<p> ^name n-knights ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute placed ^desired-property-achieved placed ^desired-property-unachieved placed)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -289,29 +289,6 @@ sp {n-knights*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {n-knights*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name n-knights ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {n-knights*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name n-knights ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose place-block in problem space n-knights when its conditions below hold.
 sp {n-knights*propose*place-block
    (state <s> ^problem-space.name n-knights ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -462,6 +439,18 @@ sp {n-knights*elaborate*goal*all-placed
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*goal*all-placed*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-17 block-18 block-19 block-20 block-21 block-22 block-23 block-24 >>)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on a location is placed.
 sp {n-knights*elaborate*block*placed*block-17
    (state <s> ^problem-space.name n-knights ^world <w>)
@@ -471,6 +460,18 @@ sp {n-knights*elaborate*block*placed*block-17
    (<b> ^object-handle block-17)
 -->
    (<b> ^placed true)
+}
+
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-17*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-17)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
 }
 
 sp {n-knights*elaborate*block*placed*block-18
@@ -483,6 +484,18 @@ sp {n-knights*elaborate*block*placed*block-18
    (<b> ^placed true)
 }
 
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-18*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-18)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
+}
+
 sp {n-knights*elaborate*block*placed*block-19
    (state <s> ^problem-space.name n-knights ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -491,6 +504,18 @@ sp {n-knights*elaborate*block*placed*block-19
    (<b> ^object-handle block-19)
 -->
    (<b> ^placed true)
+}
+
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-19*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-19)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
 }
 
 sp {n-knights*elaborate*block*placed*block-20
@@ -503,6 +528,18 @@ sp {n-knights*elaborate*block*placed*block-20
    (<b> ^placed true)
 }
 
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-20*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-20)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
+}
+
 sp {n-knights*elaborate*block*placed*block-21
    (state <s> ^problem-space.name n-knights ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -511,6 +548,18 @@ sp {n-knights*elaborate*block*placed*block-21
    (<b> ^object-handle block-21)
 -->
    (<b> ^placed true)
+}
+
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-21*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-21)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
 }
 
 sp {n-knights*elaborate*block*placed*block-22
@@ -523,6 +572,18 @@ sp {n-knights*elaborate*block*placed*block-22
    (<b> ^placed true)
 }
 
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-22*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-22)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
+}
+
 sp {n-knights*elaborate*block*placed*block-23
    (state <s> ^problem-space.name n-knights ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -533,6 +594,18 @@ sp {n-knights*elaborate*block*placed*block-23
    (<b> ^placed true)
 }
 
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-23*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-23)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
+}
+
 sp {n-knights*elaborate*block*placed*block-24
    (state <s> ^problem-space.name n-knights ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -541,6 +614,18 @@ sp {n-knights*elaborate*block*placed*block-24
    (<b> ^object-handle block-24)
 -->
    (<b> ^placed true)
+}
+
+## ^placed false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {n-knights*elaborate*block*placed*block-24*unmet
+   (state <s> ^problem-space.name n-knights ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-24)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^placed false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

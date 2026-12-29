@@ -111,7 +111,7 @@ sp {tictactoe*elaborate*problem-space
    (state <s> ^name tictactoe)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tictactoe ^copy-relation in-line ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
+   (<p> ^name tictactoe ^copy-relation in-line ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute unmet-way ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {tictactoe*elaborate*problem-space*mea-substate
@@ -120,7 +120,7 @@ sp {tictactoe*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tictactoe ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
+   (<p> ^name tictactoe ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute unmet-way ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -253,4 +253,27 @@ sp {tictactoe*elaborate*goal
    (<c> ^mark x)
 -->
    (<task> ^goal-met true)
+}
+
+## ^unmet-way: a way to meet the goal whose condition on ^mark fails (World-Conventions L8-032).
+sp {tictactoe*elaborate*goal*unmet*mark
+   (state <s> ^problem-space.name tictactoe ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^line <l> ^square <a>)
+   (<l> ^object-handle <way>)
+   (<w> ^in-line <r1>)
+   (<r1> ^argument1 <a> ^argument2 <l>)
+   (<a> ^mark <> x)
+-->
+   (<task> ^unmet-way <way>)
+}
+
+## ^goal-met false: no way to meet it is left (World-Conventions L8-032).
+sp {tictactoe*elaborate*goal*unmet*all-ways
+   (state <s> ^problem-space.name tictactoe ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task>)
+   (<task> ^unmet-way column-a ^unmet-way column-b ^unmet-way column-c ^unmet-way diagonal-down ^unmet-way diagonal-up ^unmet-way row-a ^unmet-way row-b ^unmet-way row-c)
+-->
+   (<task> ^goal-met false)
 }
