@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 29 December 2026, 16:43 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 16:47 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -21,7 +21,7 @@ Describes what Soar is or does: definitions, syntax and architectural mechanisms
 
 ### Rule syntax/naming
 
-**L0-001** (Definition, Must, convention, shared with World-Conventions, formerly SYN-002) — A production never contains a literal identifier (S1, O22). Every identifier is matched by a variable; conditions are linked by shared variables.
+**L0-001** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-002) — A production never contains a literal identifier (S1, O22). Every identifier is matched by a variable; conditions are linked by shared variables.
 
 *Rationale:* Identifiers are created at runtime and cannot be known when the rule is written.
 
@@ -37,7 +37,7 @@ Describes what Soar is or does: definitions, syntax and architectural mechanisms
 
 *Source:* Manual §2.2, p.15; §2.3.1.1, p.17; §3.3.5.2, p.53; Tutorial Part 1, 1.2.6 Hello-World Rule: Soar Details; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
 
-**L0-002** (Definition, Must, fact, shared with World-Conventions, formerly SYN-003) — The first condition of every rule begins with the keyword state and matches a state. Every other condition and every action is linked to that state, directly or through other conditions.
+**L0-002** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-003) — The first condition of every rule begins with the keyword state and matches a state. Every other condition and every action is linked to that state, directly or through other conditions.
 
 *Rationale:* Matching is rooted in states; unlinked actions make the rule fail to load.
 
@@ -51,7 +51,7 @@ sp {x (state <s> ^thing <t>) (<t> ^clear yes) --> ...}
 
 *Source:* Manual §2.3.1, p.17-18; §3.3.5.1, p.52; Manual §3.3.1; Tutorial Part 1, 1.2.6 Hello-World Rule: Soar Details; Tutorial Part 2, 2.2.2 Soar Version; Tutorial Part 2, 2.5.1 Syntax Errors
 
-**L0-003** (Definition, Must, fact, shared with World-Conventions, formerly SYN-004) — A rule must have at least one positive condition that references a state; a rule whose conditions are all negated fails to load. The first condition as written must be that positive test of the state, for example (state &lt;s&gt; ...) (L0-002). After it, negated conditions may be written in any order: the reorderer places each one after the positive conditions that bind its variables.
+**L0-003** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-004) — A rule must have at least one positive condition that references a state; a rule whose conditions are all negated fails to load. The first condition as written must be that positive test of the state, for example (state &lt;s&gt; ...) (L0-002). After it, negated conditions may be written in any order: the reorderer places each one after the positive conditions that bind its variables.
 
 *Rationale:* Matching starts from a positively matched state; negated conditions can only test the absence of structure relative to bound variables.
 
@@ -67,7 +67,7 @@ sp {x (state <s> ^thing <t>) (<t> ^clear yes) --> ...}
 
 *Source:* Manual §3.3.5.6, p.57-58
 
-**L0-004** (Definition, Must, fact, shared with World-Conventions, formerly SYN-005) — A production consists of sp {name ["doc"] [:type] conditions --&gt; actions}; the name, conditions and actions are required, the documentation string and type optional.
+**L0-004** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-005) — A production consists of sp {name ["doc"] [:type] conditions --&gt; actions}; the name, conditions and actions are required, the documentation string and type optional.
 
 *Rationale:* Defined syntax.
 
@@ -81,7 +81,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3, p.49
 
-**L0-005** (Definition, Must, convention, shared with World-Conventions, formerly SYN-006) — A production name must contain no whitespace and must not have the form of an identifier (one letter followed by digits). Symbolic constants must not have that form either.
+**L0-005** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-006) — A production name must contain no whitespace and must not have the form of an identifier (one letter followed by digits). Symbolic constants must not have that form either.
 
 *Rationale:* Whitespace ends the name; letter-digit names are confusable with identifiers.
 
@@ -91,7 +91,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.1.1, p.44; §3.3.1, p.50; Tutorial Part 1, 1.2.4 Loading and Running Hello-World
 
-**L0-006** (Definition, Must, convention, shared with World-Conventions, formerly SYN-007) — Everything after a # on a line is a comment, up to the end of that line. When commenting out conditions or actions, keep the parentheses balanced in the text that remains.
+**L0-006** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-007) — Everything after a # on a line is a comment, up to the end of that line. When commenting out conditions or actions, keep the parentheses balanced in the text that remains.
 
 *Rationale:* A # comment ends at the end of its line, so a multi-line comment needs a # on each line.
 
@@ -103,7 +103,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.4, p.51
 
-**L0-007** (Definition, Must, fact, shared with World-Conventions, formerly SYN-008) — Variables are written &lt;name&gt; with at least one non-pipe character; predicates &lt;&gt;, &lt;=&gt;, &lt;, &lt;=, &gt;=, &gt; precede a single value, and LTI predicates @, !@, @+, @- test long-term identifier links.
+**L0-007** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-008) — Variables are written &lt;name&gt; with at least one non-pipe character; predicates &lt;&gt;, &lt;=&gt;, &lt;, &lt;=, &gt;=, &gt; precede a single value, and LTI predicates @, !@, @+, @- test long-term identifier links.
 
 *Rationale:* Defined syntax.
 
@@ -119,7 +119,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.2-3.3.5.3, p.53-54
 
-**L0-008** (Definition, Must, fact, shared with World-Conventions, formerly SYN-009) — Disjunctive tests &lt;&lt; ... &gt;&gt; may contain only constants (no variables or predicates) and need spaces inside the brackets; disjunctions of whole conditions are not allowed, so write separate rules instead.
+**L0-008** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-009) — Disjunctive tests &lt;&lt; ... &gt;&gt; may contain only constants (no variables or predicates) and need spaces inside the brackets; disjunctions of whole conditions are not allowed, so write separate rules instead.
 
 *Rationale:* Defined syntax.
 
@@ -135,7 +135,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.4, p.55
 
-**L0-009** (Definition, Must, fact, shared with World-Conventions, formerly SYN-010) — A conjunctive test {...} must not equate two variables (e.g. { &lt;a&gt; &lt;b&gt; }); use one variable throughout instead.
+**L0-009** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-010) — A conjunctive test {...} must not equate two variables (e.g. { &lt;a&gt; &lt;b&gt; }); use one variable throughout instead.
 
 *Rationale:* Illegal syntax.
 
@@ -145,7 +145,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.5, p.56
 
-**L0-010** (Definition, Must, fact, shared with World-Conventions, formerly SYN-011) — A negated condition -(...) matches when no WME satisfies it under the current bindings. A negated conjunction -{...} matches when no single set of bindings satisfies all of its conditions together.
+**L0-010** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-011) — A negated condition -(...) matches when no WME satisfies it under the current bindings. A negated conjunction -{...} matches when no single set of bindings satisfies all of its conditions together.
 
 *Rationale:* Defined semantics.
 
@@ -157,7 +157,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.6-3.3.5.7, p.56-58
 
-**L0-011** (Definition, Must, fact, shared with World-Conventions, formerly SYN-012) — A negation in front of an attribute with multiple values negates their conjunction (it matches if any one is absent), not each value separately.
+**L0-011** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-012) — A negation in front of an attribute with multiple values negates their conjunction (it matches if any one is absent), not each value separately.
 
 *Rationale:* Defined expansion to a negated conjunction.
 
@@ -173,7 +173,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.8, p.59
 
-**L0-012** (Definition, Must, fact, shared with World-Conventions, formerly SYN-013) — A WME is identified by its timetag; a rule instantiation fires only once per set of matched timetags, so removing and recreating an identical WME lets the rule fire again.
+**L0-012** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-013) — A WME is identified by its timetag; a rule instantiation fires only once per set of matched timetags, so removing and recreating an identical WME lets the rule fire again.
 
 *Rationale:* Instantiations are determined by timetags, not triples.
 
@@ -181,7 +181,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.1.3, p.45
 
-**L0-013** (Definition, Must, convention, shared with World-Conventions, formerly SYN-014) — Attributes that will be used in attribute-path notation must not begin with a digit (^foo.3.bar parses .3 as a float).
+**L0-013** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-014) — Attributes that will be used in attribute-path notation must not begin with a digit (^foo.3.bar parses .3 as a float).
 
 *Rationale:* Parser ambiguity with floating-point numbers.
 
@@ -193,7 +193,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.11, p.65; §3.3.6.2, p.68
 
-**L0-014** (Definition, Must, fact, shared with World-Conventions, formerly SYN-015) — Structured-value notation (^attr (^a v ...)) may be used in conditions only, never in actions.
+**L0-014** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-015) — Structured-value notation (^attr (^a v ...)) may be used in conditions only, never in actions.
 
 *Rationale:* Defined syntax.
 
@@ -205,7 +205,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.5.12, p.67; §3.3.6.5, p.70
 
-**L0-015** (Definition, Must, fact, shared with World-Conventions, formerly SYN-016) — A variable that appears only in a rule's actions is bound to a new, unique identifier, shared by all of its occurrences in that firing; use this to create new objects.
+**L0-015** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-016) — A variable that appears only in a rule's actions is bound to a new, unique identifier, shared by all of its occurrences in that firing; use this to create new objects.
 
 *Rationale:* Unbound RHS variables generate fresh identifiers.
 
@@ -217,7 +217,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.6.1, p.67-68
 
-**L0-016** (Definition, Must, fact, shared with World-Conventions, formerly SYN-017) — Operator preferences on the RHS use the forms + ! ~ - &gt; &lt; = with an optional second value or number for binary forms; identifier and value are always variables, and predicates cannot be used on the RHS. = followed by a number creates a numeric-indifferent preference, (&lt;s&gt; ^operator &lt;o&gt; = 0.5); this is the form RL rules use, with a constant number (L0-100).
+**L0-016** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-017) — Operator preferences on the RHS use the forms + ! ~ - &gt; &lt; = with an optional second value or number for binary forms; identifier and value are always variables, and predicates cannot be used on the RHS. = followed by a number creates a numeric-indifferent preference, (&lt;s&gt; ^operator &lt;o&gt; = 0.5); this is the form RL rules use, with a constant number (L0-100).
 
 *Rationale:* Defined syntax; RHS creates, conditions restrict.
 
@@ -234,7 +234,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.6.4, p.69
 
-**L0-017** (Definition, Must, fact, shared with World-Conventions, formerly SYN-018) — In RHS preference lists, &gt; &lt; = followed by a value are read as binary; use a comma (or ^, ) or another preference) after a unary &gt; &lt; = to keep it unary.
+**L0-017** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-018) — In RHS preference lists, &gt; &lt; = followed by a value are read as binary; use a comma (or ^, ) or another preference) after a unary &gt; &lt; = to keep it unary.
 
 *Rationale:* Defined disambiguation rule.
 
@@ -250,7 +250,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §3.3.6.5, p.70
 
-**L0-018** (Definition, Must, fact, shared with World-Conventions, formerly SYN-019) — LTI names such as @6 may not appear in rule actions; use the LTI predicates (@, !@, @+, @-) in conditions to test LTI links.
+**L0-018** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-019) — LTI names such as @6 may not appear in rule actions; use the LTI predicates (@, !@, @+, @-) in conditions to test LTI links.
 
 *Rationale:* LTI labels are runtime artefacts.
 
@@ -264,7 +264,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §6.2.1.2, p.145; §3.3.5.3, p.54
 
-**L0-019** (Definition, Must, fact, shared with World-Conventions, formerly SYN-020) — The order of conditions does not matter to Soar except that the first must test the state; Soar reorders conditions internally for matching efficiency.
+**L0-019** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-020) — The order of conditions does not matter to Soar except that the first must test the state; Soar reorders conditions internally for matching efficiency.
 
 *Rationale:* The Rete matcher reorders conditions.
 
@@ -274,7 +274,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.3.1, p.17
 
-**L0-020** (Definition, Must, fact, shared with World-Conventions, formerly SYN-021) — Every variable used in an action must be bound in the conditions or be a new variable linked into working memory by another action in the same rule.
+**L0-020** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-021) — Every variable used in an action must be bound in the conditions or be a new variable linked into working memory by another action in the same rule.
 
 *Rationale:* Unlinked action variables create disconnected structure.
 
@@ -284,7 +284,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Tutorial Part 2, 2.5.1 Syntax Errors
 
-**L0-021** (Definition, Must, fact, shared with World-Conventions, formerly SYN-051) — Actions may call right-hand-side functions, written (name args ...); a function's value can be the value of a created WME. They are: stopping and pausing (halt, interrupt, wait); text output (write, crlf, log); mathematics (+ - \* /, div, mod, abs, atan2, sqrt, sin, cos, min, max, the set- functions, int, float, ifeq); generating and manipulating symbols (capitalize-symbol, compute-heading, compute-range, concat, dc, deep-copy, @, link-stm-to-ltm, make-constant-symbol, rand-float, rand-int, round-off, round-off-heading, size, strlen, timestamp, trim); and interface calls (exec for registered user functions, cmd for Soar commands).
+**L0-021** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SYN-051) — Actions may call right-hand-side functions, written (name args ...); a function's value can be the value of a created WME. They are: stopping and pausing (halt, interrupt, wait); text output (write, crlf, log); mathematics (+ - \* /, div, mod, abs, atan2, sqrt, sin, cos, min, max, the set- functions, int, float, ifeq); generating and manipulating symbols (capitalize-symbol, compute-heading, compute-range, concat, dc, deep-copy, @, link-stm-to-ltm, make-constant-symbol, rand-float, rand-int, round-off, round-off-heading, size, strlen, timestamp, trim); and interface calls (exec for registered user functions, cmd for Soar commands).
 
 *Rationale:* These are the only computations a rule can perform; everything else is matching and WME creation.
 
@@ -304,13 +304,13 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### State representation
 
-**L0-022** (Definition, Must, fact, shared with World-Conventions, formerly STA-001) — The top state has ^superstate nil and ^io with ^input-link and ^output-link; it is the only state with ^superstate nil.
+**L0-022** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly STA-001) — The top state has ^superstate nil and ^io with ^input-link and ^output-link; it is the only state with ^superstate nil.
 
 *Rationale:* Architecture-created.
 
 *Source:* Manual §3.1, §3.5
 
-**L0-023** (Definition, Must, fact, shared with World-Conventions, formerly STA-002) — Working memory is a set: no two WMEs share the same identifier-attribute-value triple, but one identifier and attribute may have several values (a multi-valued attribute).
+**L0-023** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly STA-002) — Working memory is a set: no two WMEs share the same identifier-attribute-value triple, but one identifier and attribute may have several values (a multi-valued attribute).
 
 *Rationale:* The architecture prevents duplicate triples.
 
@@ -324,7 +324,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.2, p.14-15; §3.1.2, p.45
 
-**L0-024** (Definition, Must, fact, shared with World-Conventions, formerly STA-003) — Every WME must be linked directly or indirectly to a state; when a WME is removed, all structure that thereby becomes unlinked is removed automatically and recursively.
+**L0-024** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly STA-003) — Every WME must be linked directly or indirectly to a state; when a WME is removed, all structure that thereby becomes unlinked is removed automatically and recursively.
 
 *Rationale:* Working memory is a graph rooted in the states.
 
@@ -334,7 +334,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Operator WM representation
 
-**L0-025** (Definition, Must, convention, shared with World-Conventions, formerly OPR-001) — An operator is an identifier that is the value of ^operator on a state. Only the decision procedure creates the selected-operator WME (&lt;s&gt; ^operator &lt;o&gt;); a rule action written (&lt;s&gt; ^operator &lt;o&gt;) with no preference creates an acceptable preference.
+**L0-025** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly OPR-001) — An operator is an identifier that is the value of ^operator on a state. Only the decision procedure creates the selected-operator WME (&lt;s&gt; ^operator &lt;o&gt;); a rule action written (&lt;s&gt; ^operator &lt;o&gt;) with no preference creates an acceptable preference.
 
 *Rationale:* Only the decision procedure selects operators.
 
@@ -342,7 +342,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4, §3.2; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
 
-**L0-026** (Definition, Must, fact, shared with World-Conventions, formerly OPR-002) — A state has at most one selected operator. It may have any number of proposed (acceptable) operators.
+**L0-026** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly OPR-002) — A state has at most one selected operator. It may have any number of proposed (acceptable) operators.
 
 *Rationale:* The decision procedure selects a single value for each state's operator slot.
 
@@ -352,7 +352,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.1.4, p.8; §2.4.1, p.19; Manual §2.4
 
-**L0-027** (Definition, Must, fact, shared with World-Conventions, formerly OPR-003) — Testing (&lt;s&gt; ^operator &lt;o&gt; +) matches a candidate operator, whereas (&lt;s&gt; ^operator &lt;o&gt;) matches only the selected operator; selection rules test the former and application rules the latter.
+**L0-027** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly OPR-003) — Testing (&lt;s&gt; ^operator &lt;o&gt; +) matches a candidate operator, whereas (&lt;s&gt; ^operator &lt;o&gt;) matches only the selected operator; selection rules test the former and application rules the latter.
 
 *Rationale:* Acceptable preferences and the selected-operator WME are distinct WMEs.
 
@@ -364,7 +364,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: state elaboration
 
-**L0-028** (Definition, Must, convention, shared with World-Conventions, formerly ELB-001) — A state elaboration tests state structure only (no selected operator, no acceptable preference) and adds structure to that state. Its WMEs are i-supported: they are removed when the rule no longer matches and no other instantiation (of the same or a different rule) supports them. A rule flagged :i-support is i-supported whatever its conditions test.
+**L0-028** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly ELB-001) — A state elaboration tests state structure only (no selected operator, no acceptable preference) and adds structure to that state. Its WMEs are i-supported: they are removed when the rule no longer matches and no other instantiation (of the same or a different rule) supports them. A rule flagged :i-support is i-supported whatever its conditions test.
 
 *Rationale:* Definition; elaborations compute entailments of the current state.
 
@@ -376,7 +376,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator proposal
 
-**L0-029** (Definition, Must, convention, shared with World-Conventions, formerly PRO-001) — An operator proposal tests a state (not its selected operator) and creates an acceptable preference (^operator &lt;o&gt; +) for a new operator object, and may add attributes to that object. The preference and the attributes are i-supported: they are removed when the proposal no longer matches. That an operator has a ^name is a practice (L2-006), not part of the definition.
+**L0-029** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly PRO-001) — An operator proposal tests a state (not its selected operator) and creates an acceptable preference (^operator &lt;o&gt; +) for a new operator object, and may add attributes to that object. The preference and the attributes are i-supported: they are removed when the proposal no longer matches. That an operator has a ^name is a practice (L2-006), not part of the definition.
 
 *Rationale:* Definition of proposal.
 
@@ -394,7 +394,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator elaboration
 
-**L0-030** (Definition, Must, convention, shared with World-Conventions, formerly OEL-001) — An operator elaboration tests an operator (proposed or selected) and adds attributes to that operator object only. Its WMEs are i-supported, also when it tests the selected operator (L0-042).
+**L0-030** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly OEL-001) — An operator elaboration tests an operator (proposed or selected) and adds attributes to that operator object only. Its WMEs are i-supported, also when it tests the selected operator (L0-042).
 
 *Rationale:* Definition; computes derived features of operators used by evaluation or application.
 
@@ -413,7 +413,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator evaluation/selection
 
-**L0-031** (Definition, Must, convention, shared with World-Conventions, formerly EVA-001) — An operator evaluation (selection) rule tests a state and the acceptable preferences of proposed operators, and creates only preferences (=, &gt;, &lt;, !, ~, -, numeric) for those operators. It creates no operator and no other structure. Its preferences are i-supported. Preferences are not created by rules that test the selected operator: such a rule's preferences are o-supported and persist.
+**L0-031** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly EVA-001) — An operator evaluation (selection) rule tests a state and the acceptable preferences of proposed operators, and creates only preferences (=, &gt;, &lt;, !, ~, -, numeric) for those operators. It creates no operator and no other structure. Its preferences are i-supported. Preferences are not created by rules that test the selected operator: such a rule's preferences are o-supported and persist.
 
 *Rationale:* Definition of selection knowledge.
 
@@ -429,7 +429,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4, §3.3.6; Manual §2.1.6, p.9; §2.3.3, p.18; Tutorial Part 1, 1.4.11 Search Control; Tutorial Part 2, 2.6.3 Move Operator Selection
 
-**L0-032** (Definition, Must, fact, shared with World-Conventions, formerly EVA-002) — Of all preferences, only acceptable operator preferences appear in working memory, so they are the only preferences that conditions can test (written (&lt;s&gt; ^operator &lt;o&gt; +)).
+**L0-032** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-002) — Of all preferences, only acceptable operator preferences appear in working memory, so they are the only preferences that conditions can test (written (&lt;s&gt; ^operator &lt;o&gt; +)).
 
 *Rationale:* Preference memory is separate and not matchable except for acceptable operator preferences.
 
@@ -443,7 +443,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.2, p.16; §3.1.4, p.46; §3.3.5.9, p.59
 
-**L0-033** (Definition, Must, fact, shared with World-Conventions, formerly EVA-003) — An operator is selectable only if it has an acceptable (+) or require (!) preference.
+**L0-033** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-003) — An operator is selectable only if it has an acceptable (+) or require (!) preference.
 
 *Rationale:* AcceptableCollect builds candidates from acceptable preferences; require short-circuits.
 
@@ -453,7 +453,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4, p.19; §2.4.1, p.20
 
-**L0-034** (Definition, Must, fact, shared with World-Conventions, formerly EVA-004) — Preferences are not transitive: indifference or betterness between A-B and B-C implies nothing about A-C unless stated.
+**L0-034** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-004) — Preferences are not transitive: indifference or betterness between A-B and B-C implies nothing about A-C unless stated.
 
 *Rationale:* Preference semantics evaluate only the preferences that exist.
 
@@ -463,7 +463,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4.1, p.20
 
-**L0-035** (Definition, Must, fact, shared with World-Conventions, formerly EVA-005) — When every remaining candidate is indifferent to every other (unary =, numeric =, or pairwise binary =), the indifferent-selection policy chooses one. If any pair of candidates is not indifferent, a tie impasse results.
+**L0-035** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-005) — When every remaining candidate is indifferent to every other (unary =, numeric =, or pairwise binary =), the indifferent-selection policy chooses one. If any pair of candidates is not indifferent, a tie impasse results.
 
 *Rationale:* IndifferentFilter is the last step of preference resolution.
 
@@ -479,7 +479,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4.1, p.20; §2.4.2, p.24
 
-**L0-036** (Definition, Must, fact, shared with World-Conventions, formerly EVA-006) — Numeric-indifferent preferences (= number) bias selection among indifferent candidates via the exploration policy; multiple numeric values for one operator are summed or averaged per numeric-indifferent-mode.
+**L0-036** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-006) — Numeric-indifferent preferences (= number) bias selection among indifferent candidates via the exploration policy; multiple numeric values for one operator are summed or averaged per numeric-indifferent-mode.
 
 *Rationale:* Numeric values are combined before the exploration policy is applied.
 
@@ -493,7 +493,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4.1, p.20-21
 
-**L0-037** (Definition, Must, fact, shared with World-Conventions, formerly EVA-007) — Two candidates that both have best (or both worst) preferences tie unless further preferences distinguish them.
+**L0-037** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-007) — Two candidates that both have best (or both worst) preferences tie unless further preferences distinguish them.
 
 *Rationale:* BestFilter leaves all best candidates in the set.
 
@@ -503,19 +503,19 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.4.1, p.20; §2.7.1, p.28
 
-**L0-038** (Definition, Must, fact, shared with World-Conventions, formerly EVA-008) — Preferences are resolved in this order: require, acceptable, prohibit, reject, better/worse, best, worst, indifferent.
+**L0-038** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-008) — Preferences are resolved in this order: require, acceptable, prohibit, reject, better/worse, best, worst, indifferent.
 
 *Rationale:* Fixed decision procedure; later filters see only survivors of earlier ones.
 
 *Source:* Manual §2.4.2, p.21-24, Fig. 2.8
 
-**L0-039** (Definition, Must, fact, shared with World-Conventions, formerly EVA-009) — Preference memory is not a set: several instantiations may create identical preferences, which coexist.
+**L0-039** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-009) — Preference memory is not a set: several instantiations may create identical preferences, which coexist.
 
 *Rationale:* Each preference is tied to its creating instantiation.
 
 *Source:* Manual §3.2, p.48
 
-**L0-040** (Definition, Must, fact, shared with World-Conventions, formerly EVA-010) — Only acceptable and reject preferences have meaning for non-operator attributes; all other preference types apply only to ^operator.
+**L0-040** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EVA-010) — Only acceptable and reject preferences have meaning for non-operator attributes; all other preference types apply only to ^operator.
 
 *Rationale:* Definition of preference semantics.
 
@@ -525,7 +525,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: operator application
 
-**L0-041** (Definition, Must, convention, shared with World-Conventions, formerly APP-001) — An operator application rule tests a state and that state's selected operator (^operator &lt;o&gt;, without +), normally by ^name, and changes that state or structure linked to it, but not the operator object (L0-042). Its changes are o-supported: they persist after the rule or the operator is removed.
+**L0-041** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly APP-001) — An operator application rule tests a state and that state's selected operator (^operator &lt;o&gt;, without +), normally by ^name, and changes that state or structure linked to it, but not the operator object (L0-042). Its changes are o-supported: they persist after the rule or the operator is removed.
 
 *Rationale:* Definition of operator application.
 
@@ -543,7 +543,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.3, §3.3.x (o-support); Manual §2.1.8, p.11; §2.3.3, p.18-19; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version; Tutorial Part 1, 1.4.4 Persistence of Working Memory Elements; Tutorial Part 2, 2.3.2 Operator Application: Persistence
 
-**L0-042** (Definition, Must, fact, shared with World-Conventions, formerly APP-002) — A rule's actions are o-supported if and only if its RHS proposes no operator, its LHS tests the selected operator of the most recent (deepest) state the rule matches, and no action adds to that operator object; otherwise they are i-supported. A rule that tests the selected operator and adds to the operator object is an operator elaboration (L0-030): all of its actions are i-supported, including any that change the state. A :o-support or :i-support flag on the rule overrides this test. Persistent changes to a state are therefore made only by operator application rules or by rules that carry the flag.
+**L0-042** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly APP-002) — A rule's actions are o-supported if and only if its RHS proposes no operator, its LHS tests the selected operator of the most recent (deepest) state the rule matches, and no action adds to that operator object; otherwise they are i-supported. A rule that tests the selected operator and adds to the operator object is an operator elaboration (L0-030): all of its actions are i-supported, including any that change the state. A :o-support or :i-support flag on the rule overrides this test. Persistent changes to a state are therefore made only by operator application rules or by rules that carry the flag.
 
 *Rationale:* Since 9.6 the single support mode is computed per instantiation from rule structure. In Soar 9.6, o-support comes only from testing the selected operator unless the rule carries :o-support; other rules' results retract.
 
@@ -557,7 +557,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.7.6, p.32-33
 
-**L0-043** (Definition, Must, fact, shared with World-Conventions, formerly APP-003) — All actions of one rule instantiation receive the same support; a rule cannot give o-support to some actions and i-support to others.
+**L0-043** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly APP-003) — All actions of one rule instantiation receive the same support; a rule cannot give o-support to some actions and i-support to others.
 
 *Rationale:* Support is assigned per instantiation, not per action.
 
@@ -565,7 +565,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.7.6, p.33
 
-**L0-044** (Definition, Must, fact, shared with World-Conventions, formerly APP-004) — O-supported WMEs remain until removed explicitly by a reject action in an operator application rule, or until they become unlinked or their state is removed.
+**L0-044** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly APP-004) — O-supported WMEs remain until removed explicitly by a reject action in an operator application rule, or until they become unlinked or their state is removed.
 
 *Rationale:* Persistence means the architecture never retracts them on its own.
 
@@ -581,7 +581,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.2, p.15; §2.3.3, p.19
 
-**L0-045** (Definition, Must, fact, shared with World-Conventions, formerly APP-005) — When the preferences that selected the current operator change so that it would no longer be chosen (for example its proposal retracts), the selected-operator WME is removed at once and the application phase ends. The next operator is chosen at the next decision.
+**L0-045** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly APP-005) — When the preferences that selected the current operator change so that it would no longer be chosen (for example its proposal retracts), the selected-operator WME is removed at once and the application phase ends. The next operator is chosen at the next decision.
 
 *Rationale:* Selection is continuously monitored against current preferences.
 
@@ -591,7 +591,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 *Source:* Manual §2.5, p.25
 
-**L0-046** (Definition, Must, fact, shared with World-Conventions, formerly APP-006) — A decision cycle runs five phases in order: input, proposal, decision, application, output. Within a phase, rules fire in waves; all instantiations in one wave fire in parallel. The proposal phase fires only i-supported instantiations and retractions, wave after wave, until quiescence; o-supported matches wait for the application phase. The application phase alternates two kinds of wave and never mixes them: i-waves (i-supported instantiations plus all retractions) repeat until minor quiescence (none of these left), then one o-wave fires the o-supported instantiations (operator application rules); this repeats until neither kind is ready. With substates, each wave is at the highest goal with activity. Monitor rules (rules that test the selected operator and whose actions are only RHS functions such as write, with no WME actions) are classed with i-supported rules, so they fire in i-waves, in the first wave after the operator is selected and before any application rule, not in waves of their own.
+**L0-046** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly APP-006) — A decision cycle runs five phases in order: input, proposal, decision, application, output. Within a phase, rules fire in waves; all instantiations in one wave fire in parallel. The proposal phase fires only i-supported instantiations and retractions, wave after wave, until quiescence; o-supported matches wait for the application phase. The application phase alternates two kinds of wave and never mixes them: i-waves (i-supported instantiations plus all retractions) repeat until minor quiescence (none of these left), then one o-wave fires the o-supported instantiations (operator application rules); this repeats until neither kind is ready. With substates, each wave is at the highest goal with activity. Monitor rules (rules that test the selected operator and whose actions are only RHS functions such as write, with no WME actions) are classed with i-supported rules, so they fire in i-waves, in the first wave after the operator is selected and before any application rule, not in waves of their own.
 
 *Rationale:* Fixed architectural cycle.
 
@@ -599,7 +599,7 @@ sp {task*propose*op (state <s> ...) --> (<s> ^operator <o> +)}
 
 ### Rule: monitoring/output
 
-**L0-047** (Definition, Must, convention, shared with World-Conventions, formerly MON-001) — A monitoring rule tests the state, the selected operator, or both, and has only printing actions (write, crlf, log). It changes no working memory.
+**L0-047** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly MON-001) — A monitoring rule tests the state, the selected operator, or both, and has only printing actions (write, crlf, log). It changes no working memory.
 
 *Rationale:* Monitoring must not affect behaviour.
 
@@ -617,7 +617,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 ### Rule: impasse/substate handling
 
-**L0-048** (Definition, Must, fact, shared with World-Conventions, formerly IMP-001) — A substate rule that tests the superstate's selected operator but writes only to the substate gets i-support, because the operator tested is not on the deepest matched state.
+**L0-048** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-001) — A substate rule that tests the superstate's selected operator but writes only to the substate gets i-support, because the operator tested is not on the deepest matched state.
 
 *Rationale:* O-support requires testing the operator of the lowest state matched.
 
@@ -634,13 +634,13 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.6, p.33
 
-**L0-049** (Definition, Must, fact, shared with World-Conventions, formerly IMP-002) — A tie impasse arises when acceptable candidates are not distinguished by preferences; it is resolved by preferences that pick one (better, best, require), eliminate others (worse, worst, reject, prohibit), or make all indifferent. It can also be resolved when the substate creates an acceptable preference for a new candidate together with other preferences that make the new candidate the choice (for example best, or better than each tied candidate).
+**L0-049** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-002) — A tie impasse arises when acceptable candidates are not distinguished by preferences; it is resolved by preferences that pick one (better, best, require), eliminate others (worse, worst, reject, prohibit), or make all indifferent. It can also be resolved when the substate creates an acceptable preference for a new candidate together with other preferences that make the new candidate the choice (for example best, or better than each tied candidate).
 
 *Rationale:* Defined by the preference scheme.
 
 *Source:* Manual §2.7.1, p.28; §2.7.7, p.34
 
-**L0-050** (Definition, Must, fact, shared with World-Conventions, formerly IMP-003) — A conflict impasse arises from contradictory better/worse preferences (A&gt;B and B&gt;A). Among the existing candidates it can be resolved only by require, reject or prohibit preferences. It can also be resolved when the substate creates an acceptable preference for a new candidate together with other preferences that make the new candidate the choice (for example better than each conflicting candidate).
+**L0-050** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-003) — A conflict impasse arises from contradictory better/worse preferences (A&gt;B and B&gt;A). Among the existing candidates it can be resolved only by require, reject or prohibit preferences. It can also be resolved when the substate creates an acceptable preference for a new candidate together with other preferences that make the new candidate the choice (for example better than each conflicting candidate).
 
 *Rationale:* Additional better/worse preferences cannot undo a cycle.
 
@@ -648,19 +648,19 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.1, p.28; §2.7.7, p.34
 
-**L0-051** (Definition, Must, fact, shared with World-Conventions, formerly IMP-004) — A state no-change impasse arises when a state has no selectable operator: none is proposed, or every proposed operator is rejected or prohibited. It is resolved when a rule creates an acceptable or require preference for an operator that is not rejected or prohibited, or when a reject or prohibit preference on a proposed operator retracts.
+**L0-051** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-004) — A state no-change impasse arises when a state has no selectable operator: none is proposed, or every proposed operator is rejected or prohibited. It is resolved when a rule creates an acceptable or require preference for an operator that is not rejected or prohibited, or when a reject or prohibit preference on a proposed operator retracts.
 
 *Rationale:* Defined by the decision procedure.
 
 *Source:* Manual §2.7.1, p.28; §2.7.7, p.35
 
-**L0-052** (Definition, Must, fact, shared with World-Conventions, formerly IMP-005) — An operator no-change impasse arises when the selected operator stays selected across a decision: no rule changed the state so that its proposal retracts, and no other operator displaced it. It is resolved by applying the operator, by changing the state so that the proposal retracts, or by preferences that select another operator.
+**L0-052** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-005) — An operator no-change impasse arises when the selected operator stays selected across a decision: no rule changed the state so that its proposal retracts, and no other operator displaced it. It is resolved by applying the operator, by changing the state so that the proposal retracts, or by preferences that select another operator.
 
 *Rationale:* Defined by the decision procedure; substate processing is how complex operators are implemented.
 
 *Source:* Manual §2.7.1, p.28; §2.7.7, p.35
 
-**L0-053** (Definition, Must, fact, shared with World-Conventions, formerly IMP-006) — Rules can match at every level of the goal stack, but they fire one level at a time: within each phase, each wave fires at the oldest (highest) state with activity before any newer state, so higher-level changes may remove lower states before their rules fire.
+**L0-053** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-006) — Rules can match at every level of the goal stack, but they fire one level at a time: within each phase, each wave fires at the oldest (highest) state with activity before any newer state, so higher-level changes may remove lower states before their rules fire.
 
 *Rationale:* Ensures lower-level activity is consistent with higher levels.
 
@@ -668,7 +668,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.2, p.29; §2.7.8, p.36
 
-**L0-054** (Definition, Must, fact, shared with World-Conventions, formerly IMP-007) — If a superstate WME that was tested (directly or via local i-supported WMEs) in creating a local o-supported substate WME changes, the substate is regenerated (removed and recreated) by the goal dependency set.
+**L0-054** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-007) — If a superstate WME that was tested (directly or via local i-supported WMEs) in creating a local o-supported substate WME changes, the substate is regenerated (removed and recreated) by the goal dependency set.
 
 *Rationale:* GDS keeps persistent substate structures consistent with their context.
 
@@ -676,7 +676,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.7, p.35-36; §2.7.9.2, p.38-40
 
-**L0-055** (Definition, Must, fact, shared with World-Conventions, formerly IMP-008) — Only local o-supported WMEs add to the goal dependency set; local i-supported WMEs and o-supported results do not.
+**L0-055** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-008) — Only local o-supported WMEs add to the goal dependency set; local i-supported WMEs and o-supported results do not.
 
 *Rationale:* GDS tracks only dependencies of persistent local structures.
 
@@ -684,7 +684,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.7, p.36; §2.7.9.2, p.39-40
 
-**L0-056** (Definition, Must, fact, shared with World-Conventions, formerly IMP-022) — An impasse can be eliminated without being resolved: its substate is removed when a higher-level impasse is resolved, eliminated or regenerated, or when input changes working memory so that an operator can be selected. A regenerated substate (L0-054) is likewise removed and recreated. Elimination and regeneration produce no results, so nothing is learned from them; only results created before the substate was removed are learned from (L0-085).
+**L0-056** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IMP-022) — An impasse can be eliminated without being resolved: its substate is removed when a higher-level impasse is resolved, eliminated or regenerated, or when input changes working memory so that an operator can be selected. A regenerated substate (L0-054) is likewise removed and recreated. Elimination and regeneration produce no results, so nothing is learned from them; only results created before the substate was removed are learned from (L0-085).
 
 *Rationale:* Substate processing becomes irrelevant when the situation above it changes.
 
@@ -696,13 +696,13 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 ### Substate representation
 
-**L0-057** (Definition, Must, fact, shared with World-Conventions, formerly SUB-001) — Only one impasse can exist at a given level; when a tie or conflict coexists with a constraint failure, only the constraint-failure impasse is created.
+**L0-057** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SUB-001) — Only one impasse can exist at a given level; when a tie or conflict coexists with a constraint failure, only the constraint-failure impasse is created.
 
 *Rationale:* Architectural precedence.
 
 *Source:* Manual §2.7.1, p.28
 
-**L0-058** (Definition, Must, fact, shared with World-Conventions, formerly SUB-002) — Each state has exactly one superstate (the top state has ^superstate nil) and at most one substate, forming a goal stack.
+**L0-058** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SUB-002) — Each state has exactly one superstate (the top state has ^superstate nil) and at most one substate, forming a goal stack.
 
 *Rationale:* Impasses create substates one level at a time.
 
@@ -714,7 +714,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.2, p.29
 
-**L0-059** (Definition, Must, fact, shared with World-Conventions, formerly SUB-003) — When a substate is removed, all WMEs and preferences in it are removed. Results are not removed with it: they are WMEs of a superstate and persist according to their own support.
+**L0-059** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SUB-003) — When a substate is removed, all WMEs and preferences in it are removed. Results are not removed with it: they are WMEs of a superstate and persist according to their own support.
 
 *Rationale:* They are no longer linked to the goal stack.
 
@@ -722,7 +722,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.7, p.36
 
-**L0-060** (Definition, Must, fact, shared with World-Conventions, formerly SUB-004) — Only an impasse creates a substate. Each substate has ^type state, ^superstate, ^impasse (tie, conflict, constraint-failure, no-change), ^choices (multiple, constraint-failure, none), ^attribute (operator or state) and ^quiescence t. Tie, conflict and constraint-failure substates also have ^item and ^item-count; tie substates also have ^non-numeric and ^non-numeric-count. Every state has ^reward-link, ^smem and ^epmem. The kind of impasse is identified by ^impasse together with ^attribute (operator no-change: ^impasse no-change ^attribute operator; state no-change: ^impasse no-change ^attribute state).
+**L0-060** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SUB-004) — Only an impasse creates a substate. Each substate has ^type state, ^superstate, ^impasse (tie, conflict, constraint-failure, no-change), ^choices (multiple, constraint-failure, none), ^attribute (operator or state) and ^quiescence t. Tie, conflict and constraint-failure substates also have ^item and ^item-count; tie substates also have ^non-numeric and ^non-numeric-count. Every state has ^reward-link, ^smem and ^epmem. The kind of impasse is identified by ^impasse together with ^attribute (operator no-change: ^impasse no-change ^attribute operator; state no-change: ^impasse no-change ^attribute state).
 
 *Rationale:* Created by the architecture to describe the impasse.
 
@@ -738,7 +738,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 ### Rule: results
 
-**L0-061** (Definition, Must, fact, shared with World-Conventions, formerly RES-001) — A result's lasting support is set by its justification, not by how the substate rule created it: the result is o-supported if the justification tests the superstate and the superstate's selected operator (for example through the substate's ^name), and i-supported otherwise.
+**L0-061** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RES-001) — A result's lasting support is set by its justification, not by how the substate rule created it: the result is o-supported if the justification tests the superstate and the superstate's selected operator (for example through the substate's ^name), and i-supported otherwise.
 
 *Rationale:* The rule is an operator application in the substate whose actions are linked to the superstate.
 
@@ -755,7 +755,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.6, p.33
 
-**L0-062** (Definition, Must, fact, shared with World-Conventions, formerly RES-002) — A result is a WME or preference created in a substate that is linked, directly or indirectly, to a superstate (rules reach the superstate through ^superstate); a WME counts as created in the most recent (lowest) state that its rule tested.
+**L0-062** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RES-002) — A result is a WME or preference created in a substate that is linked, directly or indirectly, to a superstate (rules reach the superstate through ^superstate); a WME counts as created in the most recent (lowest) state that its rule tested.
 
 *Rationale:* Results survive substate removal because they remain linked to a superstate.
 
@@ -769,7 +769,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.3, p.29; Tutorial Part 3, 3.2 Impasses and State Creation; Tutorial Part 3, 5.2 Remove-sound Operator
 
-**L0-063** (Definition, Must, fact, shared with World-Conventions, formerly RES-003) — A justification's conditions are the superstate WMEs tested, through the chain of substate firings, in producing the result; an i-supported result retracts when those conditions no longer match and no other support exists.
+**L0-063** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RES-003) — A justification's conditions are the superstate WMEs tested, through the chain of substate firings, in producing the result; an i-supported result retracts when those conditions no longer match and no other support exists.
 
 *Rationale:* Justifications are the instantiated summaries of substate reasoning.
 
@@ -779,7 +779,7 @@ sp {blocks-world*monitor*move-block ... --> (write ...)}
 
 *Source:* Manual §2.7.4, p.31-32
 
-**L0-064** (Definition, Must, fact, shared with World-Conventions, formerly RES-004) — If substate reasoning tests no superstate knowledge, no chunk or justification is built, and the results lose all support and are removed when the substate is removed.
+**L0-064** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RES-004) — If substate reasoning tests no superstate knowledge, no chunk or justification is built, and the results lose all support and are removed when the substate is removed.
 
 *Rationale:* No rule exists in the superstate to support the results.
 
@@ -799,7 +799,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.6.17, p.118
 
-**L0-065** (Definition, Must, fact, shared with World-Conventions, formerly RES-005) — A justification is built for a result whenever no chunk is learned for it: when learning is off, and also when learning is on but a chunk is not learned (for example, the reasoning tested ^quiescence t). Justifications contain only literal values and no value constraints, and are removed as soon as their conditions stop matching; they exist to determine result support.
+**L0-065** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RES-005) — A justification is built for a result whenever no chunk is learned for it: when learning is off, and also when learning is on but a chunk is not learned (for example, the reasoning tested ^quiescence t). Justifications contain only literal values and no value constraints, and are removed as soon as their conditions stop matching; they exist to determine result support.
 
 *Rationale:* They are a limited form of chunking used for support calculation.
 
@@ -809,7 +809,7 @@ sp {sub*mark-superstate
 
 ### Semantic memory
 
-**L0-066** (Definition, Must, fact, shared with World-Conventions, formerly SMM-001) — Every state receives architecture-created ^smem structures (&lt;s&gt; ^smem &lt;m&gt;) (&lt;m&gt; ^command &lt;c&gt; ^result &lt;r&gt;); semantic memory commands are written under ^smem.command of a state and results appear under that state's ^smem.result.
+**L0-066** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SMM-001) — Every state receives architecture-created ^smem structures (&lt;s&gt; ^smem &lt;m&gt;) (&lt;m&gt; ^command &lt;c&gt; ^result &lt;r&gt;); semantic memory commands are written under ^smem.command of a state and results appear under that state's ^smem.result.
 
 *Rationale:* Created by the architecture for each new state.
 
@@ -823,7 +823,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.1, p.143
 
-**L0-067** (Definition, Must, convention, shared with World-Conventions, formerly SMM-002) — Store a WM object in semantic memory with (&lt;cmd&gt; ^store &lt;id&gt;); only the object's direct attributes are stored, so deeper substructure needs further store commands, and success is reported as ^result.success &lt;id&gt;.
+**L0-067** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SMM-002) — Store a WM object in semantic memory with (&lt;cmd&gt; ^store &lt;id&gt;); only the object's direct attributes are stored, so deeper substructure needs further store commands, and success is reported as ^result.success &lt;id&gt;.
 
 *Rationale:* Agent storage is not recursive.
 
@@ -841,7 +841,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.3.1, p.145-146; Tutorial Part 7, 3. Agent Storage and Modification
 
-**L0-068** (Definition, Must, fact, shared with World-Conventions, formerly SMM-003) — Storing an identifier already linked to an LTI overwrites that LTI's attributes with the current ones; use ^store-new to always create a new LTI.
+**L0-068** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SMM-003) — Storing an identifier already linked to an LTI overwrites that LTI's attributes with the current ones; use ^store-new to always create a new LTI.
 
 *Rationale:* Defined store semantics.
 
@@ -857,7 +857,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.3.1-6.3.2, p.146
 
-**L0-069** (Definition, Must, fact, shared with World-Conventions, formerly SMM-004) — LTIs never appear in working memory; each retrieval creates a new short-term identifier linked to the LTI, and changes to it do not affect semantic memory until stored.
+**L0-069** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SMM-004) — LTIs never appear in working memory; each retrieval creates a new short-term identifier linked to the LTI, and changes to it do not affect semantic memory until stored.
 
 *Rationale:* Since 9.6, LTIs exist only in semantic memory.
 
@@ -865,7 +865,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.2, p.144; §6.2.1.1, p.145
 
-**L0-070** (Definition, Must, convention, shared with World-Conventions, formerly SMM-005) — Semantic memory supports only constant attributes; do not store objects whose attributes are identifiers.
+**L0-070** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SMM-005) — Semantic memory supports only constant attributes; do not store objects whose attributes are identifiers.
 
 *Rationale:* Representation restriction.
 
@@ -875,7 +875,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.2, p.144
 
-**L0-071** (Definition, Must, convention, shared with World-Conventions, formerly SMM-006) — A state issues at most one semantic-memory retrieval (^retrieve or ^query, with optional modifiers) per decision cycle; retrievals are processed in the output phase. A malformed command, or more than one retrieval, gives ^result.bad-cmd. Any number of ^store commands may be issued together. The limit is per memory: an episodic-memory retrieval can be issued on the same state in the same decision cycle.
+**L0-071** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SMM-006) — A state issues at most one semantic-memory retrieval (^retrieve or ^query, with optional modifiers) per decision cycle; retrievals are processed in the output phase. A malformed command, or more than one retrieval, gives ^result.bad-cmd. Any number of ^store commands may be issued together. The limit is per memory: an episodic-memory retrieval can be issued on the same state in the same decision cycle.
 
 *Rationale:* Defined command processing.
 
@@ -887,7 +887,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.4, p.147-148; Tutorial Part 7, 4. Non-Cue-Based Retrieval; Tutorial Part 7, 5. Cue-Based Retrieval
 
-**L0-072** (Definition, Must, fact, shared with World-Conventions, formerly SMM-007) — A non-cue-based retrieval uses ^retrieve &lt;lti-linked-id&gt; and yields ^result.success and ^result.retrieved; a non-LTI value yields ^result.failure.
+**L0-072** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SMM-007) — A non-cue-based retrieval uses ^retrieve &lt;lti-linked-id&gt; and yields ^result.success and ^result.retrieved; a non-LTI value yields ^result.failure.
 
 *Rationale:* Defined command format.
 
@@ -903,7 +903,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.4.1, p.148
 
-**L0-073** (Definition, Must, fact, shared with World-Conventions, formerly SMM-008) — A cue-based query uses ^query &lt;cue&gt;: constant values must match exactly, LTI-linked identifier values must match that LTI, and short-term identifier values match any value; results appear as ^result.success &lt;cue&gt; and ^result.retrieved &lt;new-sti&gt;, or ^result.failure &lt;cue&gt;. When several LTIs match, the one with the highest activation is retrieved; by default activation is recency (the most recently stored or retrieved).
+**L0-073** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SMM-008) — A cue-based query uses ^query &lt;cue&gt;: constant values must match exactly, LTI-linked identifier values must match that LTI, and short-term identifier values match any value; results appear as ^result.success &lt;cue&gt; and ^result.retrieved &lt;new-sti&gt;, or ^result.failure &lt;cue&gt;. When several LTIs match, the one with the highest activation is retrieved; by default activation is recency (the most recently stored or retrieved).
 
 *Rationale:* Defined query semantics.
 
@@ -919,7 +919,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.4.2, p.148-149; Soar manual (online, soargroup.github.io, 6 Oct 2026): 6.4.2.1 Activation
 
-**L0-074** (Definition, Must, convention, shared with World-Conventions, formerly SMM-009) — A processed smem or epmem command is ignored until its command structure changes. A new retrieval is issued by changing or replacing the command WMEs, which also clears the result.
+**L0-074** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SMM-009) — A processed smem or epmem command is ignored until its command structure changes. A new retrieval is issued by changing or replacing the command WMEs, which also clears the result.
 
 *Rationale:* Commands are processed only on change.
 
@@ -929,7 +929,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §6.4, p.148; §7.3, p.157
 
-**L0-075** (Definition, Should, convention, shared with World-Conventions, formerly SMM-010) — In a cue, a value that must match exactly is a constant or a long-term identifier; a value that only requires the attribute to be present is a new short-term identifier.
+**L0-075** (Definition, Should, convention, status: Accepted, shared with World-Conventions, formerly SMM-010) — In a cue, a value that must match exactly is a constant or a long-term identifier; a value that only requires the attribute to be present is a new short-term identifier.
 
 *Rationale:* Cue values are hard constraints, except short-term identifiers, which match any value.
 
@@ -947,7 +947,7 @@ sp {sub*mark-superstate
 
 ### Episodic memory
 
-**L0-076** (Definition, Must, fact, shared with World-Conventions, formerly EPM-001) — Every state receives architecture-created ^epmem structures with ^command, ^result and ^present-id; episodic commands go under the state's ^epmem.command and results appear under ^epmem.result.
+**L0-076** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-001) — Every state receives architecture-created ^epmem structures with ^command, ^result and ^present-id; episodic commands go under the state's ^epmem.command and results appear under ^epmem.result.
 
 *Rationale:* Created by the architecture for each new state.
 
@@ -961,7 +961,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.1, p.155
 
-**L0-077** (Definition, Must, fact, shared with World-Conventions, formerly EPM-002) — By default an episode is recorded when a new attribute is added to the output-link; set the epmem trigger to dc to record every decision.
+**L0-077** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-002) — By default an episode is recorded when a new attribute is added to the output-link; set the epmem trigger to dc to record every decision.
 
 *Rationale:* Default trigger is output.
 
@@ -971,7 +971,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.2, p.156
 
-**L0-078** (Definition, Must, fact, shared with World-Conventions, formerly EPM-003) — An episode captures the whole top state except structure under excluded attributes; ^epmem and ^smem are excluded by default. What is stored is controlled by excluding specific attributes (epmem --set exclusions &lt;attribute&gt;): keep information that should be recorded episodically on the top state, and exclude attributes not worth recording. WMEs with identifier attributes are not supported.
+**L0-078** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-003) — An episode captures the whole top state except structure under excluded attributes; ^epmem and ^smem are excluded by default. What is stored is controlled by excluding specific attributes (epmem --set exclusions &lt;attribute&gt;): keep information that should be recorded episodically on the top state, and exclude attributes not worth recording. WMEs with identifier attributes are not supported.
 
 *Rationale:* Episodic storage captures only the top state, minus excluded attributes.
 
@@ -981,7 +981,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.2.1, p.156
 
-**L0-079** (Definition, Must, convention, shared with World-Conventions, formerly EPM-004) — A cue-based episodic retrieval requires exactly one ^query cue and optionally one ^neg-query cue, with optional ^before, ^after and repeatable ^prohibit time modifiers; only one retrieval type per state per decision.
+**L0-079** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly EPM-004) — A cue-based episodic retrieval requires exactly one ^query cue and optionally one ^neg-query cue, with optional ^before, ^after and repeatable ^prohibit time modifiers; only one retrieval type per state per decision.
 
 *Rationale:* Defined command format.
 
@@ -997,7 +997,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.3, p.157; §7.3.1, p.158-159
 
-**L0-080** (Definition, Must, fact, shared with World-Conventions, formerly EPM-005) — Absolute retrieval uses ^retrieve &lt;time&gt;; relative retrieval uses ^next or ^previous with an arbitrary identifier value.
+**L0-080** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-005) — Absolute retrieval uses ^retrieve &lt;time&gt;; relative retrieval uses ^next or ^previous with an arbitrary identifier value.
 
 *Rationale:* Defined command format.
 
@@ -1013,7 +1013,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.3.2-7.3.3, p.159-160
 
-**L0-081** (Definition, Must, fact, shared with World-Conventions, formerly EPM-006) — Retrieved episodes are recreated under ^result.retrieved, with acceptable operator preferences renamed ^operator\*; rules must test ^operator\* to see past candidate operators.
+**L0-081** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-006) — Retrieved episodes are recreated under ^result.retrieved, with acceptable operator preferences renamed ^operator\*; rules must test ^operator\* to see past candidate operators.
 
 *Rationale:* Avoids creating real acceptable preferences from memories.
 
@@ -1029,7 +1029,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.3, p.157; §7.3.4, p.160
 
-**L0-082** (Definition, Must, fact, shared with World-Conventions, formerly EPM-007) — In episodic cues, short-term identifiers match any structurally consistent identifier, while LTI-linked identifiers are treated as constants matching only the same LTI.
+**L0-082** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-007) — In episodic cues, short-term identifiers match any structurally consistent identifier, while LTI-linked identifiers are treated as constants matching only the same LTI.
 
 *Rationale:* Defined cue semantics.
 
@@ -1039,7 +1039,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §7.3.1, p.159
 
-**L0-083** (Definition, Must, convention, shared with World-Conventions, formerly EPM-008) — Episodic-memory commands (^query, ^retrieve, ^next, ^previous) are created under the state's ^epmem.command, at most one per state per decision; results are read under ^epmem.result.
+**L0-083** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly EPM-008) — Episodic-memory commands (^query, ^retrieve, ^next, ^previous) are created under the state's ^epmem.command, at most one per state per decision; results are read under ^epmem.result.
 
 *Rationale:* The architecture processes one command per state per decision, in the output phase by default.
 
@@ -1055,7 +1055,7 @@ sp {sub*mark-superstate
 
 *Source:* Tutorial Part 8, 3. Agent Interaction; Tutorial Part 8, 4. Cue-Based Retrieval; Tutorial Part 8, 5. Temporal Progression
 
-**L0-084** (Definition, Must, fact, shared with World-Conventions, formerly EPM-012) — A cue-based retrieval returns the episode that best matches the cue: the most recent episode with the greatest match score (by default the number of cue leaf elements matched, the cardinality; with graph-match on, an episode whose identifiers bind consistently is preferred). The result carries metadata such as ^match-score, ^normalized-match-score, ^match-cardinality, ^memory-id and, with graph-match, ^graph-match.
+**L0-084** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly EPM-012) — A cue-based retrieval returns the episode that best matches the cue: the most recent episode with the greatest match score (by default the number of cue leaf elements matched, the cardinality; with graph-match on, an episode whose identifiers bind consistently is preferred). The result carries metadata such as ^match-score, ^normalized-match-score, ^match-cardinality, ^memory-id and, with graph-match, ^graph-match.
 
 *Rationale:* Retrieval is a partial match: the best match may not contain every cue element.
 
@@ -1067,7 +1067,7 @@ sp {sub*mark-superstate
 
 ### Learning: chunking
 
-**L0-085** (Definition, Must, fact, shared with World-Conventions, formerly CHK-001) — A chunk or justification is built at the moment a substate rule creates a result, whether or not the result resolves the impasse (L0-065). Its conditions are the superstate-linked WMEs tested on the path to the result; its actions are the results. A substate that is removed or regenerated before it creates a result produces no chunk or justification.
+**L0-085** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-001) — A chunk or justification is built at the moment a substate rule creates a result, whether or not the result resolves the impasse (L0-065). Its conditions are the superstate-linked WMEs tested on the path to the result; its actions are the results. A substate that is removed or regenerated before it creates a result produces no chunk or justification.
 
 *Rationale:* Chunks and justifications summarise the substate processing that produced each result.
 
@@ -1075,7 +1075,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §2.7.7, p.34-35
 
-**L0-086** (Definition, Must, fact, shared with World-Conventions, formerly CHK-002) — The dont-learn and force-learn RHS actions are development tools that work only with chunk except or chunk only respectively (dont-learn in except mode, force-learn in only mode); they control chunking for a given state.
+**L0-086** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-002) — The dont-learn and force-learn RHS actions are development tools that work only with chunk except or chunk only respectively (dont-learn in except mode, force-learn in only mode); they control chunking for a given state.
 
 *Rationale:* Each action only has effect under the matching chunk setting.
 
@@ -1091,7 +1091,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §3.3.6.7, p.82
 
-**L0-087** (Definition, Must, fact, shared with World-Conventions, formerly CHK-003) — Some elements of a chunk stay constants instead of becoming variables: (1) a constant that a substate rule tests in its conditions; (2) a value that one substate rule creates as a constant in its actions and a later substate rule tests; (3) a value that a substate rule creates from a variable in its actions when a later substate rule tests it against a specific constant.
+**L0-087** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-003) — Some elements of a chunk stay constants instead of becoming variables: (1) a constant that a substate rule tests in its conditions; (2) a value that one substate rule creates as a constant in its actions and a later substate rule tests; (3) a value that a substate rule creates from a variable in its actions when a later substate rule tests it against a specific constant.
 
 *Rationale:* Explanation-based chunking variablizes an element only when the substate rules that tested or created it matched it with variables throughout; if any rule in that chain fixes it as a constant, it gets the NULL identity and the chunk keeps it as a constant.
 
@@ -1101,7 +1101,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.3.1, p.96-97; §4.5.2.2, p.104-105
 
-**L0-088** (Definition, Must, fact, shared with World-Conventions, formerly CHK-004) — Conditions that test the same superstate WME are merged into one chunk condition when that WME matches a singleton pattern: an architectural singleton (such as ^superstate), a user singleton (chunk singleton &lt;type&gt; &lt;attribute&gt; &lt;type&gt;), or one Soar creates automatically for string attributes (chunk automatically-create-singletons, on by default). A pattern stops applying when it is removed (chunk singleton -r), when automatic singletons are turned off (automatically-create-singletons off), or when user singletons are turned off (user-singletons off). Conditions on a WME that matches no singleton pattern each become their own chunk condition.
+**L0-088** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-004) — Conditions that test the same superstate WME are merged into one chunk condition when that WME matches a singleton pattern: an architectural singleton (such as ^superstate), a user singleton (chunk singleton &lt;type&gt; &lt;attribute&gt; &lt;type&gt;), or one Soar creates automatically for string attributes (chunk automatically-create-singletons, on by default). A pattern stops applying when it is removed (chunk singleton -r), when automatic singletons are turned off (automatically-create-singletons off), or when user singletons are turned off (user-singletons off). Conditions on a WME that matches no singleton pattern each become their own chunk condition.
 
 *Rationale:* A singleton WME can have only one value in a state, so conditions that match it are given the same identity and merge; otherwise EBC keeps the reasoning of each original condition.
 
@@ -1111,7 +1111,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.4.1, p.100; §4.5.2.1, p.103-104; §4.7.3.2, p.120
 
-**L0-089** (Definition, Must, fact, shared with World-Conventions, formerly CHK-005) — The local ^superstate WME is an architectural singleton: all conditions testing (&lt;s&gt; ^superstate &lt;ss&gt;) share one identity during chunking.
+**L0-089** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-005) — The local ^superstate WME is an architectural singleton: all conditions testing (&lt;s&gt; ^superstate &lt;ss&gt;) share one identity during chunking.
 
 *Rationale:* A state can have only one superstate.
 
@@ -1119,7 +1119,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.4.1, p.100
 
-**L0-090** (Definition, Must, fact, shared with World-Conventions, formerly CHK-006) — Architectural WMEs such as a tie impasse's ^item are explained by architectural instantiations: each ^item &lt;o&gt; is backtraced to the superstate's acceptable preference for that operator, (&lt;ss&gt; ^operator &lt;o&gt; +), so a chunk whose reasoning tests ^item has a condition on that acceptable preference.
+**L0-090** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-006) — Architectural WMEs such as a tie impasse's ^item are explained by architectural instantiations: each ^item &lt;o&gt; is backtraced to the superstate's acceptable preference for that operator, (&lt;ss&gt; ^operator &lt;o&gt; +), so a chunk whose reasoning tests ^item has a condition on that acceptable preference.
 
 *Rationale:* The architecture creates ^item &lt;o&gt; because the superstate has an acceptable preference for &lt;o&gt;; that preference is what the item depends on.
 
@@ -1127,7 +1127,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.2, p.93
 
-**L0-091** (Definition, Must, fact, shared with World-Conventions, formerly CHK-007) — Negated conditions are included in a chunk only when they test the absence of WMEs on superstate-linked identifiers; negations of local substate structures are dropped.
+**L0-091** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-007) — Negated conditions are included in a chunk only when they test the absence of WMEs on superstate-linked identifiers; negations of local substate structures are dropped.
 
 *Rationale:* Chunking cannot describe why a local WME was not produced.
 
@@ -1137,7 +1137,7 @@ sp {sub*mark-superstate
 
 *Source:* Manual §4.5.2.1, p.104; §4.6.10, p.112
 
-**L0-092** (Definition, Must, fact, shared with World-Conventions, formerly CHK-008) — Constraints (e.g. &lt;&gt; &lt;x&gt;, &gt;= 0) that a condition on local substate structure places on a value that came from the superstate are carried into the chunk as tests on that superstate value.
+**L0-092** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-008) — Constraints (e.g. &lt;&gt; &lt;x&gt;, &gt;= 0) that a condition on local substate structure places on a value that came from the superstate are carried into the chunk as tests on that superstate value.
 
 *Rationale:* Constraint tracking prevents over-generality.
 
@@ -1153,7 +1153,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Manual §4.5.2.3, p.105; §4.5.3.2, p.106
 
-**L0-093** (Definition, Must, fact, shared with World-Conventions, formerly CHK-009) — Intermediate RHS functions (math etc.) used in substate reasoning cause their argument identities and any tests of their outputs to be literalized in the chunk; only a RHS function in the result-creating rule is generalised.
+**L0-093** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-009) — Intermediate RHS functions (math etc.) used in substate reasoning cause their argument identities and any tests of their outputs to be literalized in the chunk; only a RHS function in the result-creating rule is generalised.
 
 *Rationale:* Constraints on intermediate RHS outputs cannot be expressed in a single rule's conditions.
 
@@ -1169,7 +1169,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Manual §4.6.16, p.116
 
-**L0-094** (Definition, Must, fact, shared with World-Conventions, formerly CHK-010) — No chunk is learned when any of these holds: chunking is off for the state; the chunk duplicates an existing rule; a correctness filter rejects it; bottom-only is on and a lower chunk exists; the reasoning tested ^quiescence t; the reasoning tested the absence of local substate structure (a negated condition on a substate WME) and chunk allow-local-negations is off; no superstate WME was tested.
+**L0-094** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-010) — No chunk is learned when any of these holds: chunking is off for the state; the chunk duplicates an existing rule; a correctness filter rejects it; bottom-only is on and a lower chunk exists; the reasoning tested ^quiescence t; the reasoning tested the absence of local substate structure (a negated condition on a substate WME) and chunk allow-local-negations is off; no superstate WME was tested.
 
 *Rationale:* Enumerated architectural conditions.
 
@@ -1179,7 +1179,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Manual §4.6.17, p.117-118
 
-**L0-095** (Definition, Must, fact, shared with World-Conventions, formerly CHK-011) — A newly learned chunk is inhibited from firing on the exact WMEs that created it, but it may fire immediately on other matching WMEs.
+**L0-095** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-011) — A newly learned chunk is inhibited from firing on the exact WMEs that created it, but it may fire immediately on other matching WMEs.
 
 *Rationale:* Prevents duplication of the original result.
 
@@ -1187,7 +1187,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Manual §4.6.2, p.108-109
 
-**L0-096** (Definition, Must, fact, shared with World-Conventions, formerly CHK-012) — With multi-level substates a single result can yield bottom-up chunks at each level until a chunk creates WMEs only in the state it matches; bottom-only restricts learning to the lowest level.
+**L0-096** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-012) — With multi-level substates a single result can yield bottom-up chunks at each level until a chunk creates WMEs only in the state it matches; bottom-only restricts learning to the lowest level.
 
 *Rationale:* Chunks in higher spaces are learned from implicit matches of lower chunks.
 
@@ -1197,7 +1197,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Manual §4.6.3, p.109; §4.6.17, p.117
 
-**L0-097** (Definition, Must, fact, shared with World-Conventions, formerly CHK-023) — chunk add-osk is off by default. When it is on, the operator selection knowledge relevant to choosing the substate operators that led to a result (the preferences that selected them) is backtraced, and its conditions are added to the chunk.
+**L0-097** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-023) — chunk add-osk is off by default. When it is on, the operator selection knowledge relevant to choosing the substate operators that led to a result (the preferences that selected them) is backtraced, and its conditions are added to the chunk.
 
 *Rationale:* Without it, a chunk can leave out conditions that the substate's choice of operators depended on.
 
@@ -1207,7 +1207,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 4.4.1 Operator Selection Knowledge Analysis; 4.6.8 Missing Operator Selection Knowledge
 
-**L0-098** (Definition, Must, fact, shared with World-Conventions, formerly CHK-024) — A previous result is a WME created locally in a substate that later became a result. When substate rules then test or add to it through a path from the local substate, the chunk has unconnected conditions; chunking repairs it by adding grounding conditions along the shortest path it finds in working memory, which can make the chunk over-specialized. chunk stats reports repaired rules (L3-063).
+**L0-098** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-024) — A previous result is a WME created locally in a substate that later became a result. When substate rules then test or add to it through a path from the local substate, the chunk has unconnected conditions; chunking repairs it by adding grounding conditions along the shortest path it finds in working memory, which can make the chunk over-specialized. chunk stats reports repaired rules (L3-063).
 
 *Rationale:* The explanation does not say where in the superstate the previous result lies.
 
@@ -1217,7 +1217,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 4.5.3.6 Rule Validation and Repair; 4.6.7 Previous Results and Rule Repair
 
-**L0-099** (Definition, Must, fact, shared with World-Conventions, formerly CHK-025) — When several substate rule instantiations that test different superstate structures create the same substate WME, the WME exists once and a result that tests it is created once; but the chunk learned from that result matches once for each of those superstate structures and creates a separate result for each (disjunctive context conflation), so it does not reproduce the substate's behaviour.
+**L0-099** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly CHK-025) — When several substate rule instantiations that test different superstate structures create the same substate WME, the WME exists once and a result that tests it is created once; but the chunk learned from that result matches once for each of those superstate structures and creates a separate result for each (disjunctive context conflation), so it does not reproduce the substate's behaviour.
 
 *Rationale:* A chunk cannot express a disjunction of the superstate conditions that each produced the collapsed WME.
 
@@ -1229,7 +1229,7 @@ Chunk condition: (<ss> ^count {<c> > 0})
 
 ### Learning: RL
 
-**L0-100** (Definition, Must, fact, shared with World-Conventions, formerly RL-001) — A rule is an RL rule if and only if its LHS tests a proposed operator (^operator &lt;o&gt; +), it is not a :template rule, and its RHS has exactly one action: a numeric-indifferent preference with a constant value for that operator, (&lt;s&gt; ^operator &lt;o&gt; = &lt;number&gt;). Any other action (another preference, an RHS function, a variable value) makes the rule a non-RL rule; put such actions in separate rules.
+**L0-100** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-001) — A rule is an RL rule if and only if its LHS tests a proposed operator (^operator &lt;o&gt; +), it is not a :template rule, and its RHS has exactly one action: a numeric-indifferent preference with a constant value for that operator, (&lt;s&gt; ^operator &lt;o&gt; = &lt;number&gt;). Any other action (another preference, an RHS function, a variable value) makes the rule a non-RL rule; put such actions in separate rules.
 
 *Rationale:* RL rules are identified purely by syntax; the format permits exactly one constant numeric-indifferent action.
 
@@ -1246,7 +1246,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.1, p.131-132; Manual §5.1
 
-**L0-101** (Definition, Must, fact, shared with World-Conventions, formerly RL-002) — Reward is given via the state's architecture-created ^reward-link as (&lt;rl&gt; ^reward &lt;r&gt;) (&lt;r&gt; ^value number); structures not matching this pattern are ignored, and multiple valid rewards are summed.
+**L0-101** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-002) — Reward is given via the state's architecture-created ^reward-link as (&lt;rl&gt; ^reward &lt;r&gt;) (&lt;r&gt; ^value number); structures not matching this pattern are ignored, and multiple valid rewards are summed.
 
 *Rationale:* Defined reward representation; the intermediate identifier allows equal-valued rewards and annotations.
 
@@ -1260,7 +1260,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.2, p.133-134
 
-**L0-102** (Definition, Must, fact, shared with World-Conventions, formerly RL-003) — Every state (including substates) has its own reward-link; rewards for an operator are read only from the reward-link of the state where it was selected.
+**L0-102** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-003) — Every state (including substates) has its own reward-link; rewards for an operator are read only from the reward-link of the state where it was selected.
 
 *Rationale:* RL treats each state independently.
 
@@ -1272,7 +1272,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.2, p.133; §5.3.2, p.137
 
-**L0-103** (Definition, Must, fact, shared with World-Conventions, formerly RL-004) — RL updates occur when an RL operator is selected, using the reward collected and the next RL operator's Q-value (Sarsa) or the maximum over proposed RL operators (Q-learning), per rl learning-policy.
+**L0-103** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-004) — RL updates occur when an RL operator is selected, using the reward collected and the next RL operator's Q-value (Sarsa) or the maximum over proposed RL operators (Q-learning), per rl learning-policy.
 
 *Rationale:* Defined temporal-difference update.
 
@@ -1280,7 +1280,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.3, p.134-135
 
-**L0-104** (Definition, Must, fact, shared with World-Conventions, formerly RL-005) — Decisions in which no RL operator is selected (e.g. maintenance operators such as cleaning output-link) form gaps that are bridged by temporal-extension; disabling it updates pre-gap rules with zero future value.
+**L0-104** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-005) — Decisions in which no RL operator is selected (e.g. maintenance operators such as cleaning output-link) form gaps that are bridged by temporal-extension; disabling it updates pre-gap rules with zero future value.
 
 *Rationale:* Defined gap-propagation behaviour.
 
@@ -1292,7 +1292,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.3.1, p.136
 
-**L0-105** (Definition, Must, fact, shared with World-Conventions, formerly RL-006) — An RL operator that leads to an operator no-change impasse remains selected while its substate works; its update discounts superstate rewards over that period only when hrl-discount is on (default off).
+**L0-105** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-006) — An RL operator that leads to an operator no-change impasse remains selected while its substate works; its update discounts superstate rewards over that period only when hrl-discount is on (default off).
 
 *Rationale:* Defined hierarchical RL behaviour.
 
@@ -1300,7 +1300,7 @@ sp {rl*3*12*left (state <s> ^x 3 ^operator <o> +) (<o> ^name move)
 
 *Source:* Manual §5.3.2, p.137; Manual rl parameter table (hrl-discount default off)
 
-**L0-106** (Definition, Must, fact, shared with World-Conventions, formerly RL-007) — A rule template is marked :template and otherwise follows the RL rule format, except that its numeric value may be a variable; it generates rules named rl\*&lt;template&gt;\*&lt;n&gt; for each novel combination of matched constants.
+**L0-106** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-007) — A rule template is marked :template and otherwise follows the RL rule format, except that its numeric value may be a variable; it generates rules named rl\*&lt;template&gt;\*&lt;n&gt; for each novel combination of matched constants.
 
 *Rationale:* Defined template mechanism.
 
@@ -1316,7 +1316,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Manual §5.4.2, p.140-141
 
-**L0-107** (Definition, Must, fact, shared with World-Conventions, formerly RL-022) — The default indifferent-selection policy is softmax. epsilon-greedy and boltzmann are the policies designed for RL; one of them is set when RL is enabled (L3-088).
+**L0-107** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-022) — The default indifferent-selection policy is softmax. epsilon-greedy and boltzmann are the policies designed for RL; one of them is set when RL is enabled (L3-088).
 
 *Rationale:* The default is kept for backward compatibility, not for RL.
 
@@ -1326,7 +1326,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 5.3.3.1 Exploration
 
-**L0-108** (Definition, Must, fact, shared with World-Conventions, formerly RL-023) — Eligibility traces are off by default (rl eligibility-trace-decay-rate 0). With a positive decay rate, Sarsa becomes Sarsa(lambda) and Q-learning becomes Watkins Q(lambda); eligibility-trace-tolerance is the smallest trace value not treated as 0.
+**L0-108** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly RL-023) — Eligibility traces are off by default (rl eligibility-trace-decay-rate 0). With a positive decay rate, Sarsa becomes Sarsa(lambda) and Q-learning becomes Watkins Q(lambda); eligibility-trace-tolerance is the smallest trace value not treated as 0.
 
 *Rationale:* Traces update RL rules across several sequential steps, speeding credit assignment.
 
@@ -1336,7 +1336,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 5.3.3 Eligibility Traces
 
-**L0-114** (Definition, Must, fact, shared with World-Conventions) — Soar makes the last reinforcement-learning update of an episode when the agent halts: the operator selected last is updated with the reward it received, with no next operator. A run stopped by (interrupt) or by the run limit makes no such update.
+**L0-114** (Definition, Must, fact, status: Accepted, shared with World-Conventions) — Soar makes the last reinforcement-learning update of an episode when the agent halts: the operator selected last is updated with the reward it received, with no next operator. A run stopped by (interrupt) or by the run limit makes no such update.
 
 *Rationale:* With an interrupt the operator that ends an episode is never credited with the terminal reward.
 
@@ -1346,7 +1346,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 ### Input/output link
 
-**L0-109** (Definition, Must, fact, shared with World-Conventions, formerly IO-001) — Input functions add and remove WMEs at the start of each decision cycle, and output functions process the output-link commands at the end of each cycle. The environment may apply the action then or together with the next input (as in a gym step).
+**L0-109** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IO-001) — Input functions add and remove WMEs at the start of each decision cycle, and output functions process the output-link commands at the end of each cycle. The environment may apply the action then or together with the next input (as in a gym step).
 
 *Rationale:* I/O is synchronised with the decision cycle.
 
@@ -1356,7 +1356,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Manual §2.6, p.26; §2.5, p.25
 
-**L0-110** (Definition, Must, fact, shared with World-Conventions, formerly IO-002) — Input and output through the I/O system is represented as substructure of the top state's ^io attribute: ^io.input-link for perception and ^io.output-link for motor commands, both created by the architecture. Input can also come through SVS (the spatial visual system), whose scene graph the environment updates and the agent reaches through the state's ^svs structure.
+**L0-110** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IO-002) — Input and output through the I/O system is represented as substructure of the top state's ^io attribute: ^io.input-link for perception and ^io.output-link for motor commands, both created by the architecture. Input can also come through SVS (the spatial visual system), whose scene graph the environment updates and the agent reaches through the state's ^svs structure.
 
 *Rationale:* Apart from SVS, I/O occurs only through the top state's io attribute.
 
@@ -1374,7 +1374,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Manual §3.5.1-3.5.2, p.87-89
 
-**L0-111** (Definition, Must, fact, shared with World-Conventions, formerly IO-003) — A WME on the input-link stays until the input function removes it and supports matching rules meanwhile; a rule does not refire on unchanged input, only when the input is removed and re-added.
+**L0-111** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IO-003) — A WME on the input-link stays until the input function removes it and supports matching rules meanwhile; a rule does not refire on unchanged input, only when the input is removed and re-added.
 
 *Rationale:* Instantiations are tied to WME timetags.
 
@@ -1384,7 +1384,7 @@ sp {t :template (state <s> ^operator <o> + ^value <v>) --> (<s> ^operator <o> = 
 
 *Source:* Manual §3.5.2, p.89-90
 
-**L0-112** (Definition, Must, fact, shared with World-Conventions, formerly IO-004) — Rules that interpret input test attributes and values under ^io.input-link; rules that produce output create structure under ^io.output-link.
+**L0-112** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly IO-004) — Rules that interpret input test attributes and values under ^io.input-link; rules that produce output create structure under ^io.output-link.
 
 *Rationale:* I/O rule roles as defined.
 
@@ -1400,7 +1400,7 @@ sp {blocks-world*elaborate*input (state <s> ^io.input-link <in>) ...}
 
 ### Settings/commands
 
-**L0-113** (Definition, Must, fact, shared with World-Conventions, formerly SET-001) — Chunking is off by default. It is enabled with chunk always, or selectively with chunk only (plus force-learn) or chunk except (plus dont-learn).
+**L0-113** (Definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SET-001) — Chunking is off by default. It is enabled with chunk always, or selectively with chunk only (plus force-learn) or chunk except (plus dont-learn).
 
 *Rationale:* Default chunk setting is never.
 
@@ -1416,7 +1416,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Rule syntax/naming
 
-**L1-001** (Definition, Must, convention, shared with World-Conventions, formerly SYN-022) — Different variables may bind to the same symbol; when two conditions must bind distinct objects or values (e.g. two jugs, two values of a multi-valued attribute), add an explicit test that excludes equality: not-equal (&lt;j2&gt; &lt;&gt; &lt;j1&gt;), or &gt; or &lt; ({&lt;j2&gt; &gt; &lt;j1&gt;}). &gt; and &lt; work on numbers, strings and identifiers and give a canonical ordering, so the rule matches each pair only once instead of in both orders.
+**L1-001** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-022) — Different variables may bind to the same symbol; when two conditions must bind distinct objects or values (e.g. two jugs, two values of a multi-valued attribute), add an explicit test that excludes equality: not-equal (&lt;j2&gt; &lt;&gt; &lt;j1&gt;), or &gt; or &lt; ({&lt;j2&gt; &gt; &lt;j1&gt;}). &gt; and &lt; work on numbers, strings and identifiers and give a canonical ordering, so the rule matches each pair only once instead of in both orders.
 
 *Rationale:* Variable bindings are not unique unless forced.
 
@@ -1432,7 +1432,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §3.3.5.2, p.53; §3.3.5.8, p.59; Tutorial Part 1, 1.4.7 Water Jug Operator Proposals
 
-**L1-002** (Definition, Must, convention, shared with World-Conventions, formerly SYN-023) — In rule conditions, attribute-path notation (^a.b.c) introduces a new variable for each step. Two paths through a multi-valued attribute therefore need not bind the same intermediate object; where the same object is meant, bind it with an explicit variable.
+**L1-002** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-023) — In rule conditions, attribute-path notation (^a.b.c) introduces a new variable for each step. Two paths through a multi-valued attribute therefore need not bind the same intermediate object; where the same object is meant, bind it with an explicit variable.
 
 *Rationale:* In conditions, each dotted path expands into its own conditions with new variables.
 
@@ -1442,7 +1442,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §3.3.5.11, p.62-64
 
-**L1-003** (Definition, Must, convention, shared with World-Conventions, formerly SYN-024) — Conditions contain no arithmetic. A derived value is computed in the action of an elaboration, and conditions test the elaborated attribute.
+**L1-003** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-024) — Conditions contain no arithmetic. A derived value is computed in the action of an elaboration, and conditions test the elaborated attribute.
 
 *Rationale:* Soar allows math functions only in actions.
 
@@ -1458,7 +1458,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals; Tutorial Part 1, 1.4.5 Water Jug State Elaboration
 
-**L1-004** (Definition, Must, convention, shared with World-Conventions, formerly SYN-050) — An attribute or constant written unquoted as a letter followed by digits (d1, c11) is read as the upper-case symbol (D1, C11). Where it must match smem, epmem or input content stored in lower case, write it between vertical bars: ^|d1|, |c11|. Check every such attribute in conditions, in actions and in the text of smem --add commands.
+**L1-004** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-050) — An attribute or constant written unquoted as a letter followed by digits (d1, c11) is read as the upper-case symbol (D1, C11). Where it must match smem, epmem or input content stored in lower case, write it between vertical bars: ^|d1|, |c11|. Check every such attribute in conditions, in actions and in the text of smem --add commands.
 
 *Rationale:* Soar upper-cases an unquoted symbol that is a letter followed by digits, so ^d1 never equals the string |d1| stored in smem. Nothing is reported.
 
@@ -1479,7 +1479,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### State representation
 
-**L1-005** (Definition, Must, convention, shared with World-Conventions, formerly STA-004) — An object is defined by its attributes and values, not by its identifier; programs must not depend on particular identifier names, which differ between runs.
+**L1-005** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly STA-004) — An object is defined by its attributes and values, not by its identifier; programs must not depend on particular identifier names, which differ between runs.
 
 *Rationale:* Identifiers are runtime-generated labels.
 
@@ -1487,7 +1487,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §2.2, p.15; §3.1.1, p.44
 
-**L1-006** (Definition, Must, convention, shared with World-Conventions, formerly STA-005) — Rules must not create, remove or change the state attributes the architecture creates (^type, ^superstate, ^impasse, ^attribute, ^choices, ^item, ^item-count, ^quiescence, ^io, ^reward-link, ^smem, ^epmem) or the selected-operator WME.
+**L1-006** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly STA-005) — Rules must not create, remove or change the state attributes the architecture creates (^type, ^superstate, ^impasse, ^attribute, ^choices, ^item, ^item-count, ^quiescence, ^io, ^reward-link, ^smem, ^epmem) or the selected-operator WME. Exception: ^quiescence t on the top state, where the architecture makes none, is made by agent-world (L7-002).
 
 *Rationale:* These WMEs are owned by the decision procedure.
 
@@ -1499,7 +1499,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Operator WM representation
 
-**L1-007** (Definition, Must, convention, shared with World-Conventions, formerly OPR-004) — An operator proposal must not test the acceptable preference of the operator it proposes.
+**L1-007** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly OPR-004) — An operator proposal must not test the acceptable preference of the operator it proposes.
 
 *Rationale:* A proposal that tests its own preference never fires.
 
@@ -1511,7 +1511,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Rule: state elaboration
 
-**L1-008** (Definition, Must, convention, shared with World-Conventions, formerly ELB-002) — Elaboration, proposal and comparison rules must reach quiescence before the decision phase: no cycle of rules that keeps adding and retracting (e.g. a rule that tests the absence of what it creates).
+**L1-008** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly ELB-002) — Elaboration, proposal and comparison rules must reach quiescence before the decision phase: no cycle of rules that keeps adding and retracting (e.g. a rule that tests the absence of what it creates).
 
 *Rationale:* Elaboration runs to quiescence before each decision.
 
@@ -1519,7 +1519,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §2.5; Manual §2.5, p.24-25
 
-**L1-009** (Definition, Must, convention, shared with World-Conventions, formerly ELB-003) — Within one elaboration cycle all matched rules fire and all unmatched instantiations retract in parallel. A rule's correctness must not depend on the order of firing.
+**L1-009** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly ELB-003) — Within one elaboration cycle all matched rules fire and all unmatched instantiations retract in parallel. A rule's correctness must not depend on the order of firing.
 
 *Rationale:* Soar has no conflict resolution among matched rules; order is functionally parallel.
 
@@ -1527,7 +1527,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §2.3.3, p.19; §2.5, p.25
 
-**L1-010** (Definition, Must, convention, shared with World-Conventions, formerly ELB-004) — An i-supported rule must not test the absence of the WME it creates: the rule would fire and retract without end.
+**L1-010** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly ELB-004) — An i-supported rule must not test the absence of the WME it creates: the rule would fire and retract without end.
 
 *Rationale:* The action falsifies the rule's own condition, which retracts the action, which re-enables the rule.
 
@@ -1548,7 +1548,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Rule: operator elaboration
 
-**L1-011** (Definition, Should, convention, shared with World-Conventions, formerly OEL-002) — Operator attributes are i-supported. A rule that tests the selected operator does not add both operator attributes and state attributes: every action of such a rule is i-supported (L0-042), so the state change would not persist. Exception: a rule flagged :o-support may add a persistent bookkeeping link to an operator (for example ^evaluation on evaluate-operator, L14-020).
+**L1-011** (Definition, Should, convention, status: Accepted, shared with World-Conventions, formerly OEL-002) — Operator attributes are i-supported. A rule that tests the selected operator does not add both operator attributes and state attributes: every action of such a rule is i-supported (L0-042), so the state change would not persist. Exception: a rule flagged :o-support may add a persistent bookkeeping link to an operator (for example ^evaluation on evaluate-operator, L14-020).
 
 *Rationale:* Operator augmentations define the operator and must track it; mixing them with state changes defeats o-support, and o-supported operator elaborations would add GDS dependencies.
 
@@ -1566,7 +1566,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Rule: operator application
 
-**L1-012** (Definition, Must, convention, shared with World-Conventions, formerly APP-007) — A reject action (^attr value -) that is meant to remove a WME permanently must be in an o-supported rule; with i-support the WME returns when the rejecting instantiation retracts.
+**L1-012** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly APP-007) — A reject action (^attr value -) that is meant to remove a WME permanently must be in an o-supported rule; with i-support the WME returns when the rejecting instantiation retracts.
 
 *Rationale:* Removal under i-support is not persistent.
 
@@ -1582,7 +1582,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §3.3.6.3, p.68-69; Tutorial Part 2, 2.3.2 Operator Application: Persistence
 
-**L1-013** (Definition, Must, convention, shared with World-Conventions, formerly APP-027) — Operator preferences are created only by rules whose actions are i-supported (proposal and evaluation rules), never by operator application rules. Preferences are never removed by rules: they retract when the rule that created them no longer matches.
+**L1-013** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly APP-027) — Operator preferences are created only by rules whose actions are i-supported (proposal and evaluation rules), never by operator application rules. Preferences are never removed by rules: they retract when the rule that created them no longer matches.
 
 *Rationale:* A rule that creates an operator preference while testing the selected operator gets i-support for all its actions (L0-042), so a state change in the same rule does not persist; preferences are meant to track the current situation.
 
@@ -1594,7 +1594,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Rule: impasse/substate handling
 
-**L1-014** (Definition, Must, convention, shared with World-Conventions, formerly IMP-009) — The ^item set of a tie or conflict substate can change during the impasse without ending it. Substate rules must not assume that the set of candidates is fixed.
+**L1-014** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly IMP-009) — The ^item set of a tie or conflict substate can change during the impasse without ending it. Substate rules must not assume that the set of candidates is fixed.
 
 *Rationale:* The architecture adds and removes ^item WMEs in place.
 
@@ -1604,7 +1604,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §3.4.1, p.85
 
-**L1-015** (Definition, Must, convention, shared with World-Conventions, formerly IMP-010) — At most one operator has a require (!) preference at a time, and no operator has both require and prohibit. Otherwise a constraint-failure impasse results, which no further preference resolves; one of the conflicting preferences must retract.
+**L1-015** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly IMP-010) — At most one operator has a require (!) preference at a time, and no operator has both require and prohibit. Otherwise a constraint-failure impasse results, which no further preference resolves; one of the conflicting preferences must retract.
 
 *Rationale:* Require and prohibit are hard constraints.
 
@@ -1614,7 +1614,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Semantic memory
 
-**L1-016** (Definition, Must, convention, shared with World-Conventions, formerly SMM-012) — Rules must not remove attributes of the ^smem.result (or ^epmem.result) structure; the memory system maintains them.
+**L1-016** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SMM-012) — Rules must not remove attributes of the ^smem.result (or ^epmem.result) structure; the memory system maintains them.
 
 *Rationale:* The memory module adds and clears result WMEs itself.
 
@@ -1624,7 +1624,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 *Source:* Manual §6.1, p.143; §7.1, p.155
 
-**L1-017** (Definition, Should, convention, shared with World-Conventions, formerly SMM-019) — Semantic-memory commands are created under the state's ^smem.command by operator application rules, and exactly one smem command is on the command link at a time. The agent removes the previous command before it issues the next (for example ^retrieve replaced by ^query).
+**L1-017** (Definition, Should, convention, status: Accepted, shared with World-Conventions, formerly SMM-019) — Semantic-memory commands are created under the state's ^smem.command by operator application rules, and at most one retrieval command (^retrieve or ^query) is on the command link at a time; any number of ^store commands may be with it (L0-071). The agent removes the previous retrieval command before it issues the next (for example ^retrieve replaced by ^query).
 
 *Rationale:* smem reads the command link and does not clear it; an operator application rule (o-support) keeps the command in place until the agent removes it, so the agent is responsible for maintaining the command link.
 
@@ -1642,7 +1642,7 @@ Tells the programmer what to do or avoid, where the architecture makes a violati
 
 ### Learning: RL
 
-**L1-018** (Definition, Should, convention, shared with World-Conventions, formerly RL-008) — A reward WME exists for exactly the decision cycles it applies to: make reward rules i-supported, or remove the reward after it is collected. Soar never clears the reward-link, and a reward that persists is counted again in every cycle.
+**L1-018** (Definition, Should, convention, status: Accepted, shared with World-Conventions, formerly RL-008) — A reward WME exists for exactly the decision cycles it applies to: make reward rules i-supported, or remove the reward after it is collected. Soar never clears the reward-link, and a reward that persists is counted again in every cycle.
 
 *Rationale:* Reward collection scans the link every decision phase without bookkeeping.
 
@@ -1662,7 +1662,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 ### Input/output link
 
-**L1-019** (Definition, Must, convention, shared with World-Conventions, formerly IO-005) — Rules must reach the io, input-link and output-link objects through variables bound by ^io.input-link and ^io.output-link; their identifiers are assigned at run time.
+**L1-019** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly IO-005) — Rules must reach the io, input-link and output-link objects through variables bound by ^io.input-link and ^io.output-link; their identifiers are assigned at run time.
 
 *Rationale:* Identifiers differ across runs.
 
@@ -1676,7 +1676,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 *Source:* Manual §3.5.2, p.87; Tutorial Part 2, 2.3.3 Running and Tracing
 
-**L1-020** (Definition, Must, convention, shared with World-Conventions, formerly IO-006) — Rules never create, remove or change structure under ^io.input-link; the environment owns it.
+**L1-020** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly IO-006) — Rules never create, remove or change structure under ^io.input-link; the environment owns it.
 
 *Rationale:* Input changes are made by the I/O system each input phase.
 
@@ -1686,7 +1686,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 *Source:* Manual §3.5
 
-**L1-021** (Definition, Should, convention, shared with World-Conventions, formerly IO-007) — A rule that copies an input-link object onto the state uses a new variable for the copy on the RHS, so that a new identifier is created. Reusing the input-link variable links the state to the input structure and copies nothing: when the environment changes or removes that structure on the input-link, what the state reaches through the link changes or is removed with it.
+**L1-021** (Definition, Should, convention, status: Accepted, shared with World-Conventions, formerly IO-007) — A rule that copies an input-link object onto the state uses a new variable for the copy on the RHS, so that a new identifier is created. Reusing the input-link variable links the state to the input structure and copies nothing: when the environment changes or removes that structure on the input-link, what the state reaches through the link changes or is removed with it.
 
 *Rationale:* Unbound RHS variables create new objects; bound ones create links.
 
@@ -1704,7 +1704,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 *Source:* Manual §3.5.3, p.90
 
-**L1-022** (Definition, Must, convention, shared with World-Conventions, formerly IO-008) — Every external action is issued as a command structure under ^io.output-link. The attribute used for the command is set by the environment interface: the tutorial environments use the command name itself (^move.direction north), many systems use ^command, and Thor-Soar (agent-world) uses ^perform-action with ^name &lt;action-handle&gt; and ^argument1, ^argument2, on which the environment reports ^status success, error or failure.
+**L1-022** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly IO-008) — Every external action is issued as a command structure under ^io.output-link. The attribute used for the command is set by the environment interface: the tutorial environments use the command name itself (^move.direction north), many systems use ^command, and Thor-Soar (agent-world) uses ^perform-action with ^name &lt;action-handle&gt; and ^argument1, ^argument2, on which the environment reports ^status success, error or failure.
 
 *Rationale:* The output-link is the only channel for motor commands.
 
@@ -1723,7 +1723,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 ### Settings/commands
 
-**L1-023** (Definition, Must, convention, shared with World-Conventions, formerly SET-003) — Semantic memory is enabled (smem --enable) before an agent uses it.
+**L1-023** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SET-003) — Semantic memory is enabled (smem --enable) before an agent uses it.
 
 *Rationale:* Memory mechanisms are disabled by default.
 
@@ -1733,7 +1733,7 @@ sp {elaborate*reward (state <s> ^name left-right ^reward-link <r> ...) --> (<r> 
 
 *Source:* Tutorial Part 7, 2. Agent Interaction
 
-**L1-024** (Definition, Must, convention, shared with World-Conventions, formerly SET-004) — Episodic memory is enabled (epmem --set learning on) and its storage trigger chosen (output, the default, or dc for every decision) before an agent depends on it.
+**L1-024** (Definition, Must, convention, status: Accepted, shared with World-Conventions, formerly SET-004) — Episodic memory is enabled (epmem --set learning on) and its storage trigger chosen (output, the default, or dc for every decision) before an agent depends on it.
 
 *Rationale:* Episodic memory is disabled by default; the trigger determines which moments are recorded.
 
@@ -1754,7 +1754,7 @@ Adopted in essentially every Soar program.
 
 ### Project/file organization
 
-**L2-001** (Requirement, Should, convention, shared with World-Conventions, formerly ORG-001) — Files follow the operator hierarchy (the VisualSoar layout): one file per operator, named after it, holding its proposal and application rules; general rules under elaborations/; operators usable in any substate under all/; a substate that implements an operator is a folder with the operator's name that holds its suboperators.
+**L2-001** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly ORG-001) — Files follow the operator hierarchy (the VisualSoar layout): one file per operator, named after it, holding its proposal and application rules; general rules under elaborations/; operators usable in any substate under all/; a substate that implements an operator is a folder with the operator's name that holds its suboperators.
 
 *Rationale:* VisualSoar organization; the layout mirrors the problem-space hierarchy.
 
@@ -1774,7 +1774,7 @@ Adopted in essentially every Soar program.
 
 ### Rule syntax/naming
 
-**L2-003** (Requirement, Should, convention, shared with World-Conventions, formerly SYN-025) — A rule name has asterisk-separated fields: &lt;task-or-state&gt;\*&lt;function&gt;\*&lt;operator-or-feature&gt;[\*detail]. The function is one of propose, apply, elaborate, compare (or select), monitor, detect, evaluate. Library rules follow L6-006.
+**L2-003** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SYN-025) — A rule name has asterisk-separated fields: &lt;task-or-state&gt;\*&lt;function&gt;\*&lt;operator-or-feature&gt;[\*detail]. The function is one of propose, apply, elaborate, compare (or select), monitor, detect, evaluate. Library rules follow L6-006.
 
 *Rationale:* Readable traces; VisualSoar and tools rely on it; a checker can compare the declared type with the classified type.
 
@@ -1784,7 +1784,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1; Manual §3.3.1, p.50; Tutorial Part 1, 1.4.3 Initial State Creation: The initialize-water-jug Operator; Tutorial Part 1, 1.4.9 State and Operator Monitoring; Tutorial Part 1, 1.4.10 Desired State Recognition; Tutorial Part 1, 1.4.11 Search Control
 
-**L2-004** (Requirement, Should, convention, shared with World-Conventions, formerly SYN-026) — The state variable is &lt;s&gt; and the operator variable is &lt;o&gt; (or &lt;op&gt;); other variable names say what they bind.
+**L2-004** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SYN-026) — The state variable is &lt;s&gt; and the operator variable is &lt;o&gt; (or &lt;op&gt;); other variable names say what they bind.
 
 *Rationale:* Uniform variable names make rules quicker to read.
 
@@ -1802,7 +1802,7 @@ Adopted in essentially every Soar program.
 
 ### State representation
 
-**L2-005** (Requirement, Should, convention, shared with World-Conventions, formerly STA-006) — Every state that rules reason about has ^name. The top state gets the task name from its initialization operator; a substate gets the name of the superstate's selected operator from the default elaboration (L4-008) or from a rule specific to that substate.
+**L2-005** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-006) — Every state that rules reason about has ^name. The top state gets the task name from its initialization operator; a substate gets the name of the superstate's selected operator from the default elaboration (L4-008) or from a rule specific to that substate.
 
 *Rationale:* Every rule then tests (state &lt;s&gt; ^name X), which scopes it to one problem space.
 
@@ -1820,7 +1820,7 @@ Adopted in essentially every Soar program.
 
 ### Operator WM representation
 
-**L2-006** (Requirement, Should, convention, shared with World-Conventions, formerly OPR-005) — Every operator has exactly one ^name, set by its proposal rule; every proposal, evaluation and application rule for the operator tests that name.
+**L2-006** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly OPR-005) — Every operator has exactly one ^name, set by its proposal rule; every proposal, evaluation and application rule for the operator tests that name.
 
 *Rationale:* Universal; default rules (substate naming, selection space) depend on it.
 
@@ -1834,7 +1834,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1; default elaborate\*state\*name; Tutorial Part 1, 1.3 Building a Simple Hello-World Agent Using an Operator; Tutorial Part 1, 1.3.2 Hello-World Operator: Soar Version
 
-**L2-007** (Requirement, Should, convention, shared with World-Conventions, formerly OPR-006) — Operator parameters are attributes of the operator object, created by the proposal rule; their values are the objects or constants the operator acts on. Parameters are not encoded in the operator's name.
+**L2-007** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly OPR-006) — Operator parameters are attributes of the operator object, created by the proposal rule; their values are the objects or constants the operator acts on. Parameters are not encoded in the operator's name. Exception: Thor-Soar's turn-90, turn-180, turn-270 and turn-360 (L20-012), which name the angle.
 
 *Rationale:* Applications and evaluations bind the objects through the operator.
 
@@ -1850,7 +1850,7 @@ Adopted in essentially every Soar program.
 
 ### Rule: operator proposal
 
-**L2-008** (Requirement, Must, convention, shared with World-Conventions, formerly PRO-002) — Every proposed operator needs an acceptable preference, including when the same rule also creates other preferences for it (indifferent, best).
+**L2-008** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly PRO-002) — Every proposed operator needs an acceptable preference, including when the same rule also creates other preferences for it (indifferent, best).
 
 *Rationale:* Operators without an acceptable preference are never selected.
 
@@ -1866,7 +1866,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1, 1.4.7 Water Jug Operator Proposals; Tutorial Part 2, 2.4.1 English Version
 
-**L2-009** (Requirement, Must, convention, shared with World-Conventions, formerly PRO-003) — Every operator that can be proposed has an implementation: application rules that test its ^name in the state where it is proposed, or rules that apply it in its operator no-change substate.
+**L2-009** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly PRO-003) — Every operator that can be proposed has an implementation: application rules that test its ^name in the state where it is proposed, or rules that apply it in its operator no-change substate. Exception: a simple composite task operator (L9-016), which other operators carry out.
 
 *Rationale:* Otherwise selecting it produces an unintended operator no-change impasse.
 
@@ -1878,7 +1878,7 @@ Adopted in essentially every Soar program.
 
 ### Rule: operator application
 
-**L2-010** (Requirement, Should, convention, shared with World-Conventions, formerly APP-008) — An application rule that changes the value of a single-valued attribute adds the new value and removes the old one in the same rule (^attr &lt;new&gt; ^attr &lt;old&gt; -). A WME cannot be changed in place.
+**L2-010** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly APP-008) — An application rule that changes the value of a single-valued attribute adds the new value and removes the old one in the same rule (^attr &lt;new&gt; ^attr &lt;old&gt; -). A WME cannot be changed in place.
 
 *Rationale:* Otherwise the attribute becomes multi-valued.
 
@@ -1896,7 +1896,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Tutorial Part 1; Tutorial Part 1, 1.4.8 Operator Application; Tutorial Part 4, 5. Operator Application
 
-**L2-011** (Requirement, Should, convention, shared with World-Conventions, formerly APP-009) — An operator that acts on an external environment changes the state indirectly: it issues a motor command and the state changes through perception. If the agent keeps an internal model of the world, the operator also updates the model.
+**L2-011** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly APP-009) — An operator that acts on an external environment changes the state indirectly: it issues a motor command and the state changes through perception. If the agent keeps an internal model of the world, the operator also updates the model.
 
 *Rationale:* External changes arrive only via input; an internal model diverges unless updated by the operator.
 
@@ -1906,7 +1906,7 @@ Adopted in essentially every Soar program.
 
 *Source:* Manual §2.1.8, p.11
 
-**L2-012** (Requirement, Should, convention, shared with World-Conventions, formerly APP-010) — Structure that must outlive a substate (a remembered situation, a cached computation, a task memory) is created on a superstate that persists as long as it is needed (the top state when it must last for the whole run), not in the substate.
+**L2-012** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly APP-010) — Structure that must outlive a substate (a remembered situation, a cached computation, a task memory) is created on a superstate that persists as long as it is needed (the top state when it must last for the whole run), not in the substate.
 
 *Rationale:* Local o-supported memories would be removed whenever the substate is regenerated.
 
@@ -1924,7 +1924,7 @@ Adopted in essentially every Soar program.
 
 ### Learning: RL
 
-**L2-013** (Requirement, Should, convention, shared with World-Conventions, formerly RL-009) — An RL rule tests the proposed operator (^operator &lt;op&gt; +) together with the state features that define the state-action pair whose value is learned.
+**L2-013** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RL-009) — An RL rule tests the proposed operator (^operator &lt;op&gt; +) together with the state features that define the state-action pair whose value is learned.
 
 *Rationale:* Each RL rule stands for one state-action value.
 
@@ -1942,7 +1942,7 @@ Adopted in essentially every Soar program.
 
 ### Input/output link
 
-**L2-014** (Requirement, Should, convention, shared with World-Conventions, formerly IO-010) — An output command is one attribute under the output-link that names the command; its value is an identifier that carries the command's parameters.
+**L2-014** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly IO-010) — An output command is one attribute under the output-link that names the command; its value is an identifier that carries the command's parameters.
 
 *Rationale:* The environment defines its commands this way and adds feedback such as ^status to the command object.
 
@@ -1964,7 +1964,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 ### Project/file organization
 
-**L3-001** (Requirement, Should, convention, formerly ORG-004) — Use VisualSoar (or another syntax-checking editor) and its datamap to check rules for syntax errors and misspelled attributes before loading them.
+**L3-001** (Requirement, Should, convention, status: Accepted, formerly ORG-004) — Use VisualSoar (or another syntax-checking editor) and its datamap to check rules for syntax errors and misspelled attributes before loading them.
 
 *Rationale:* Typos in attribute names (e.g. contant for content) produce rules that load but never match.
 
@@ -1972,7 +1972,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Tutorial Part 1, 1.2.5 Working Memory; Tutorial Part 2, 2.5.1 Syntax Errors; Tutorial Part 2, 2.5.4 Semantic Errors
 
-**L3-002** (Requirement, Should, convention, formerly ORG-006) — Formulate each task by writing, in order: state representation, initial-state creation, state elaborations, operator proposals, operator applications, monitoring rules, desired-state recognition, failure recognition (if any) and search control.
+**L3-002** (Requirement, Should, convention, status: Accepted, formerly ORG-006) — Formulate each task by writing, in order: state representation, initial-state creation, state elaborations, operator proposals, operator applications, monitoring rules, desired-state recognition, failure recognition (if any) and search control.
 
 *Rationale:* A systematic formulation covers every kind of knowledge the problem needs.
 
@@ -1982,7 +1982,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 ### Rule syntax/naming
 
-**L3-003** (Requirement, Must, convention, shared with World-Conventions, formerly SYN-001) — Every production plays exactly one role, fixed by what it tests and what it creates: state elaboration, operator proposal, operator evaluation, operator elaboration, operator application, or monitoring. One combination is allowed: a proposal rule may also create unary preferences (best, worst, indifferent) for the operator it proposes. Soar warns about one mix of roles: when a rule that tests the selected operator both elaborates the operator and changes the state, it prints "Operator elaborations mixed with operator applications" when the rule fires and gives all its actions i-support (L0-042, L1-011).
+**L3-003** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-001) — Every production plays exactly one role, fixed by what it tests and what it creates: state elaboration, operator proposal, operator evaluation, operator elaboration, operator application, or monitoring. One combination is allowed: a proposal rule may also create unary preferences (best, worst, indifferent) for the operator it proposes. Soar warns about one mix of roles: when a rule that tests the selected operator both elaborates the operator and changes the state, it prints "Operator elaborations mixed with operator applications" when the rule fires and gives all its actions i-support (L0-042, L1-011).
 
 *Rationale:* The rule types are what the other conventions are stated over; a checker classifies every rule first.
 
@@ -1992,7 +1992,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Manual §3.3; Tutorial Part 1; Manual §2.1.1, p.6; §2.3.2, p.18
 
-**L3-004** (Requirement, Must, convention, shared with World-Conventions, formerly SYN-030) — An action must not use dot notation to create several attributes of one new object: each dotted path creates a separate object. Create the object with a variable and add the attributes to that variable.
+**L3-004** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-030) — An action must not use dot notation to create several attributes of one new object: each dotted path creates a separate object. Create the object with a variable and add the attributes to that variable.
 
 *Rationale:* Each dotted action path makes a new identifier.
 
@@ -2009,7 +2009,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Tutorial Part 2, 2.2.3 Shortcuts
 
-**L3-005** (Requirement, Should, convention, formerly SYN-033) — Every non-default rule tests, in its first condition, the name of the state it matches or of the problem space that state belongs to. This includes rules that fire in every state that holds a world (world and desired elaborations, internal operator applications). The exceptions are the rules that create a state's name or problem space: initialization (which tests ^superstate nil or the initialization operator) and the elaborations that give an operator no-change substate its problem space (which test the superstate's problem space).
+**L3-005** (Requirement, Should, convention, status: Accepted, formerly SYN-033) — Every non-default rule tests, in its first condition, the name of the state it matches or of the problem space that state belongs to. This includes rules that fire in every state that holds a world (world and desired elaborations, internal operator applications). The exceptions are the rules that create a state's name or problem space: initialization (which tests ^superstate nil or the initialization operator) and the elaborations that give an operator no-change substate its problem space (which test the superstate's problem space).
 
 *Rationale:* Scopes rules to their problem space; prevents firing in look-ahead copies or unrelated substates by accident.
 
@@ -2027,7 +2027,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Tutorial Part 1; Tutorial Part 1, 1.4.5 Water Jug State Elaboration; Tutorial Part 3, 2.1 Move Operator
 
-**L3-006** (Requirement, May, convention, formerly SYN-040) — Format productions with the name right after sp {, conditions aligned under it, an object's attributes aligned, the arrow aligned with conditions, and the closing brace after the last action.
+**L3-006** (Requirement, May, convention, status: Accepted, formerly SYN-040) — Format productions with the name right after sp {, conditions aligned under it, an object's attributes aligned, the arrow aligned with conditions, and the closing brace after the last action.
 
 *Rationale:* Improves readability; not required by syntax.
 
@@ -2035,7 +2035,7 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Manual §3.3, p.49-50
 
-**L3-007** (Requirement, Should, convention, formerly SYN-041) — Avoid the production type flags :o-support, :i-support, :default and :chunk in user rules. Get persistence by testing a selected operator rather than with :o-support; use any of these flags only with caution. Exception: a rule that records the effect of an external action once the environment reports the output command complete (an environment-effect rule) tests no selected operator and may be flagged :o-support. It may be better to make such rules part of the operator's application.
+**L3-007** (Requirement, Should, convention, status: Accepted, formerly SYN-041) — Avoid the production type flags :o-support, :i-support, :default and :chunk in user rules. Get persistence by testing a selected operator rather than with :o-support; use any of these flags only with caution. Exception: a rule that records the effect of an external action once the environment reports the output command complete (an environment-effect rule) tests no selected operator and may be flagged :o-support. It may be better to make such rules part of the operator's application.
 
 *Rationale:* Support and rule origin should follow from rule structure and source; the flags are easy to overuse and hide the real source of persistence.
 
@@ -2051,7 +2051,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.3, p.50; Tutorial Part 3, 6.2 Updating the Map
 
-**L3-008** (Requirement, May, convention, formerly SYN-042) — Use attribute-path notation to avoid intermediate linking variables where the path is single-valued.
+**L3-008** (Requirement, May, convention, status: Accepted, formerly SYN-042) — Use attribute-path notation to avoid intermediate linking variables where the path is single-valued.
 
 *Rationale:* Shorter rules that are easier to read and less error prone.
 
@@ -2063,7 +2063,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.5.11, p.62
 
-**L3-009** (Requirement, Should, convention, formerly SYN-043) — Do not combine negation, attribute-path notation and multi-valued attributes in one test; write one negated path per value instead.
+**L3-009** (Requirement, Should, convention, status: Accepted, formerly SYN-043) — Do not combine negation, attribute-path notation and multi-valued attributes in one test; write one negated path per value instead.
 
 *Rationale:* The expansion tests a single object with all values, which is rarely intended.
 
@@ -2080,7 +2080,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.5.11, p.64-65
 
-**L3-010** (Requirement, Should, convention, formerly SYN-044) — Soar symbols are case sensitive (red, Red and RED differ); write all constants in a single case. Use lower case, for consistency across projects; use another case only where needed to match an environment, smem, epmem or input, quoting such names as in L1-004.
+**L3-010** (Requirement, Should, convention, status: Accepted, formerly SYN-044) — Soar symbols are case sensitive (red, Red and RED differ); write all constants in a single case. Use lower case, for consistency across projects; use another case only where needed to match an environment, smem, epmem or input, quoting such names as in L1-004.
 
 *Rationale:* Mixed case leads to silent mismatches.
 
@@ -2088,7 +2088,7 @@ sp {map*record-object :o-support ...}
 
 *Source:* Manual §3.3.6.2, p.68
 
-**L3-011** (Requirement, Should, convention, formerly SYN-047) — For rules that implement an operator in a substate, use the substate's name (the superoperator name) as the first field of the rule name.
+**L3-011** (Requirement, Should, convention, status: Accepted, formerly SYN-047) — For rules that implement an operator in a substate, use the substate's name (the superoperator name) as the first field of the rule name.
 
 *Rationale:* Keeps track of which substate a rule belongs to.
 
@@ -2106,7 +2106,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 3, 3.3 Wander Operator Suboperators
 
-**L3-012** (Requirement, Should, convention, formerly SYN-048) — Precede each rule, or each group of rules for the same operator or purpose, with a #-comment giving an English version of its conditions and actions, written before the Soar version.
+**L3-012** (Requirement, Should, convention, status: Accepted, formerly SYN-048) — Precede each rule, or each group of rules for the same operator or purpose, with a #-comment giving an English version of its conditions and actions, written before the Soar version.
 
 *Rationale:* The English version is documentation and helps design the rule.
 
@@ -2121,7 +2121,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.3 Initial State Creation: The initialize-water-jug Operator; Tutorial Part 3, 2.1 Move Operator
 
-**L3-013** (Requirement, Should, convention, shared with World-Conventions, formerly SYN-049) — A variable in attribute position is usually restricted with a disjunction of the attributes it may match.
+**L3-013** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SYN-049) — A variable in attribute position is usually restricted with a disjunction of the attributes it may match.
 
 *Rationale:* An unrestricted attribute variable can bind to any attribute of the object, including unrelated ones.
 
@@ -2139,7 +2139,7 @@ sp {wander*propose*move ...}
 
 ### State representation
 
-**L3-014** (Requirement, Should, convention, formerly STA-016) — Attribute and value names have no meaning to the architecture (apart from architecture-created WMEs); choose task labels deliberately and use them consistently across all rules.
+**L3-014** (Requirement, Should, convention, status: Accepted, formerly STA-016) — Attribute and value names have no meaning to the architecture (apart from architecture-created WMEs); choose task labels deliberately and use them consistently across all rules.
 
 *Rationale:* Matching is purely symbolic, so a misspelled or inconsistent label silently fails to match.
 
@@ -2147,7 +2147,7 @@ sp {wander*propose*move ...}
 
 *Source:* Manual §2.2, p.15
 
-**L3-015** (Requirement, Should, convention, shared with World-Conventions, formerly STA-017) — A domain entity is an object (an identifier with attributes such as ^volume and ^contents). Entity and property are not packed into one attribute name such as ^five-gallon-jug-contents.
+**L3-015** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-017) — A domain entity is an object (an identifier with attributes such as ^volume and ^contents). Entity and property are not packed into one attribute name such as ^five-gallon-jug-contents.
 
 *Rationale:* Rules cannot match parts of an attribute name, so structured objects allow general rules with variables.
 
@@ -2164,7 +2164,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.2 State Representation; Tutorial Part 4, 2. State Representation
 
-**L3-016** (Requirement, Should, convention, shared with World-Conventions, formerly STA-018) — A set of similar objects is a multi-valued attribute (^jug &lt;j1&gt; ^jug &lt;j2&gt;).
+**L3-016** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-018) — A set of similar objects is a multi-valued attribute (^jug &lt;j1&gt; ^jug &lt;j2&gt;).
 
 *Rationale:* One set of rules can then process every member of the set.
 
@@ -2180,7 +2180,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 1, 1.4.2 State Representation
 
-**L3-017** (Requirement, Should, convention, shared with World-Conventions, formerly STA-020) — A fixed lookup table (for example each direction and its opposite) is working-memory structure created either by an elaboration that tests only that the state exists, or by the initialize-&lt;task-name&gt; operator and then copied into substates.
+**L3-017** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-020) — A fixed lookup table (for example each direction and its opposite) is working-memory structure created either by an elaboration that tests only that the state exists, or by the initialize-&lt;task-name&gt; operator and then copied into substates.
 
 *Rationale:* General rules can then match relations directly instead of having one rule per case.
 
@@ -2197,7 +2197,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 2, 2.7.1 Initialization: Opposite Directions; Tutorial Part 3, 5.1 Record-sound Operator
 
-**L3-018** (Requirement, Should, convention, formerly STA-021) — Encode a decision-relevant classification (e.g. low missiles or energy) once as an abstract state elaboration and have proposals test that elaboration, rather than repeating thresholds in each proposal.
+**L3-018** (Requirement, Should, convention, status: Accepted, formerly STA-021) — Encode a decision-relevant classification (e.g. low missiles or energy) once as an abstract state elaboration and have proposals test that elaboration, rather than repeating thresholds in each proposal.
 
 *Rationale:* The threshold lives in one place and multiple rules creating the same WME collapse to one element.
 
@@ -2213,7 +2213,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 3, 4.1 Chase Operator Proposal
 
-**L3-019** (Requirement, Should, convention, shared with World-Conventions, formerly STA-022) — Where ^io is copied into substates, a rule meant only for the top state tests ^superstate nil, not just the presence of ^io.
+**L3-019** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-022) — Where ^io is copied into substates, a rule meant only for the top state tests ^superstate nil, not just the presence of ^io.
 
 *Rationale:* Otherwise the elaboration fires again in every new substate.
 
@@ -2229,7 +2229,7 @@ sp {wander*propose*move ...}
 
 *Source:* Tutorial Part 3, 4.1 Chase Operator Proposal; default simple.soar default\*elaborate\*state\*io
 
-**L3-020** (Requirement, Should, convention, formerly STA-023) — Copy or derive input-link values needed by a substate onto that substate with an elaboration (e.g. ^sound-direction), or copy the whole ^io structure down to the substate, and have the substate's rules test the local copy.
+**L3-020** (Requirement, Should, convention, formerly STA-023) — In a program without a world, copy or derive input-link values needed by a substate onto that substate with an elaboration (e.g. ^sound-direction), or copy the whole ^io structure down to the substate, and have the substate's rules test the local copy. A program with a world reads them from the world or the scene (World-Conventions L3-020).
 
 *Rationale:* If the source of the value later changes (e.g. to a remembered value), only the elaboration has to change.
 
@@ -2262,7 +2262,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 1, 1.4.11 Search Control
 
-**L3-022** (Requirement, May, convention, formerly STA-026) — Exception to L2-010: remove an incorrect value in its own application rule only when the current value is known to be incorrect but a correct value is not yet available; add the correct value later when it is.
+**L3-022** (Requirement, May, convention, status: Accepted, formerly STA-026) — Exception to L2-010: remove an incorrect value in its own application rule only when the current value is known to be incorrect but a correct value is not yet available; add the correct value later when it is.
 
 *Rationale:* A single rule cannot handle both the initial case (no old value) and the update case.
 
@@ -2280,7 +2280,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.7.2 Advanced Move Operator Application; Tutorial Part 1, 1.4.11 Search Control
 
-**L3-023** (Requirement, Should, convention, shared with World-Conventions, formerly STA-029) — Attributes that link task objects to each other and never change (for example ^other-bank) are left out of duplicate-state tests and RL templates.
+**L3-023** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-029) — Attributes that link task objects to each other and never change (for example ^other-bank) are left out of duplicate-state tests and RL templates.
 
 *Rationale:* Identifiers differ between a state and its look-ahead copies, so comparing links never matches.
 
@@ -2288,7 +2288,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Missionaries & Cannibals family (agentgen, 6 Nov 2026)
 
-**L3-109** (Requirement, Should, convention, shared with World-Conventions) — Objects that nothing in the task tells apart are represented by counts. Objects are interchangeable when they have the same attributes, take part only in the same kinds of relations and only with objects that are not themselves interchangeable (on a bank, in a container), and no statement of the task refers to one of them alone. The state then keeps one count per kind on each place, and operators take a kind and change the counts.
+**L3-109** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — Objects that nothing in the task tells apart are represented by counts. Objects are interchangeable when they have the same attributes, take part only in the same kinds of relations and only with objects that are not themselves interchangeable (on a bank, in a container), and no statement of the task refers to one of them alone. The state then keeps one count per kind on each place, and operators take a kind and change the counts.
 
 *Rationale:* Individuals that are always treated alike multiply the operators and the states (every permutation), and every learned rule tests each of them. World-Conventions L7-027: missionaries and cannibals, 5 crossings instead of 21 and 529-576 decisions instead of 1,680-2,081.
 
@@ -2304,7 +2304,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Goal/desired representation
 
-**L3-024** (Requirement, Should, convention, shared with World-Conventions, formerly GOL-012) — The goal is a structure on the state, created at initialization, and success is recognized by comparing it with the current state; the goal is not hard-coded in a rule.
+**L3-024** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly GOL-012) — The goal is a structure on the state, created at initialization, and success is recognized by comparing it with the current state; the goal is not hard-coded in a rule.
 
 *Rationale:* New problems can be posed by changing working memory, and the desired state can guide search.
 
@@ -2339,7 +2339,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 4, 1. Missionaries and Cannibals Definition; Tutorial Part 4, 9. Search Control: Undoing the Last Operator
 
-**L3-110** (Requirement, Should, convention, shared with World-Conventions) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one.
+**L3-110** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one. Where the situation has a different value, the positive structure is a test of that value. Exceptions for marks made by a library are in L8-035.
 
 *Rationale:* Progress can then be counted part by part, which search control and evaluation can use; a single goal test is 0 or 1. Positive tests keep their reasons in learned rules, where a negated test is dropped (L3-100).
 
@@ -2355,7 +2355,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Operator WM representation
 
-**L3-026** (Requirement, Should, convention, formerly OPR-012) — Put on the operator any information that later selection rules need to compare it (e.g. the content of the target cell), so search control need not re-derive it.
+**L3-026** (Requirement, Should, convention, status: Accepted, formerly OPR-012) — Put on the operator any information that later selection rules need to compare it (e.g. the content of the target cell), so search control need not re-derive it.
 
 *Rationale:* Simpler selection rules that test only the proposed operators.
 
@@ -2405,7 +2405,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.8.3 Simplified Operators; Tutorial Part 3, 2. Simple Wandering Tank
 
-**L3-029** (Requirement, Must, convention, shared with World-Conventions, formerly OPR-015) — Each action in the world is performed by a new operator instance. One selected operator must not be expected to perform repeated actions.
+**L3-029** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly OPR-015) — Each action in the world is performed by a new operator instance. One selected operator must not be expected to perform repeated actions.
 
 *Rationale:* Each instance is selected and applied once; repetition comes from re-proposal.
 
@@ -2437,7 +2437,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 ### Rule: operator proposal
 
-**L3-032** (Requirement, Must, convention, shared with World-Conventions, formerly OPR-017) — An operator that is carried out by suboperators which change what its proposal tests is proposed through a relevance elaboration (^&lt;op&gt;-relevant), so that the same operator stays selected while its substate works. The relevance elaboration is an i-supported rule on the state that tests the situations in which the operator is relevant, including the intermediate situations its suboperators create (for example, the jug is not full, or is full and still held), and creates ^&lt;op&gt;-relevant with the object the operator applies to; the proposal rule tests ^&lt;op&gt;-relevant in place of the conditions the suboperators change.
+**L3-032** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly OPR-017) — An operator that is carried out by suboperators which change what its proposal tests is proposed through a relevance elaboration (^&lt;op&gt;-relevant), so that the same operator stays selected while its substate works. The relevance elaboration is an i-supported rule on the state that tests the situations in which the operator is relevant, including the intermediate situations its suboperators create (for example, the jug is not full, or is full and still held), and creates ^&lt;op&gt;-relevant with the object the operator applies to; the proposal rule tests ^&lt;op&gt;-relevant in place of the conditions the suboperators change.
 
 *Rationale:* Otherwise each result retracts the proposal, a new operator is made, and the substate ends and is rebuilt.
 
@@ -2445,7 +2445,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Small families (agentgen, 6 Nov 2026)
 
-**L3-033** (Requirement, Should, convention, shared with World-Conventions, formerly PRO-004) — An operator proposal should test WMEs that the operator's application (or its effect on input) changes, so that the proposal retracts after the application and a new decision follows.
+**L3-033** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly PRO-004) — An operator proposal should test WMEs that the operator's application (or its effect on input) changes, so that the proposal retracts after the application and a new decision follows.
 
 *Rationale:* An operator stays selected while its acceptable preference remains and no better candidate appears.
 
@@ -2463,7 +2463,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Manual §2.5, p.25; §2.7.1, p.28; §2.7.7, p.35; Tutorial Part 1, 1.4.8 Operator Application; Tutorial Part 2, 2.3.1 Operator Selection: Multiple Instances; Tutorial Part 4, 5. Operator Application
 
-**L3-034** (Requirement, Must, convention, shared with World-Conventions, formerly PRO-007) — An operator whose application would leave the state unchanged (for example filling a full jug) must not be proposed.
+**L3-034** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly PRO-007) — An operator whose application would leave the state unchanged (for example filling a full jug) must not be proposed.
 
 *Rationale:* If application changes nothing, the proposal never retracts and the operator never terminates.
 
@@ -2496,7 +2496,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 2, 2.7.3 Advanced Move Operator Proposal
 
-**L3-036** (Requirement, Should, convention, shared with World-Conventions, formerly PRO-015) — A proposal's conditions state when the operator is relevant to the situation. Relevance is a design decision and may come from the goal, so an operator can be proposed before its preconditions hold.
+**L3-036** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly PRO-015) — A proposal's conditions state when the operator is relevant to the situation. Relevance is a design decision and may come from the goal, so an operator can be proposed before its preconditions hold.
 
 *Rationale:* Soar programs are organised implicitly by problem spaces via proposal conditions.
 
@@ -2512,7 +2512,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Manual §2.1.10, p.12
 
-**L3-037** (Requirement, Should, convention, formerly PRO-016) — Always write the + for acceptable preferences in actions, even though it is implicit when no other preference is given for that operator.
+**L3-037** (Requirement, Should, convention, status: Accepted, formerly PRO-016) — Always write the + for acceptable preferences in actions, even though it is implicit when no other preference is given for that operator.
 
 *Rationale:* Makes the semantics explicit; a non-acceptable preference alone does not imply acceptable.
 
@@ -2528,7 +2528,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Manual §3.3.6.4-3.3.6.5, p.69-70
 
-**L3-038** (Requirement, Should, convention, formerly PRO-017) — Precondition style: an operator is proposed if and only if its preconditions are satisfied; whether it should be chosen is left to selection knowledge. This is not the means-ends analysis (MEA) style, in which an operator is proposed when it is relevant to the goal even if its preconditions are not satisfied, and an operator no-change impasse sets up subgoals to achieve them.
+**L3-038** (Requirement, Should, convention, status: Accepted, formerly PRO-017) — Precondition style: an operator is proposed if and only if its preconditions are satisfied; whether it should be chosen is left to selection knowledge. This is not the means-ends analysis (MEA) style, in which an operator is proposed when it is relevant to the goal even if its preconditions are not satisfied, and an operator no-change impasse sets up subgoals to achieve them.
 
 *Rationale:* Separating problem-space knowledge from search control is a design goal of Soar.
 
@@ -2556,7 +2556,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 5, 1. The Water Jug Problem; Tutorial Part 1, 1.4.7 Water Jug Operator Proposals; Tutorial Part 2, 2.4 Move-To-Food Operator
 
-**L3-040** (Requirement, Should, convention, formerly PRO-020) — Do not propose two operators in a single rule. Exception: one rule may propose a fixed set of operators that differ only in a constant parameter (for example move with direction -1 and move with direction 1).
+**L3-040** (Requirement, Should, convention, status: Accepted, formerly PRO-020) — Do not propose two operators in a single rule. Exception: one rule may propose a fixed set of operators that differ only in a constant parameter (for example move with direction -1 and move with direction 1).
 
 *Rationale:* One operator per proposal rule keeps rules separate and easy to debug.
 
@@ -2566,7 +2566,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 3, 7.2 Final Thoughts
 
-**L3-041** (Requirement, May, convention, shared with World-Conventions, formerly PRO-023) — Means-ends style: an operator is proposed when it can achieve part of the desired state, whether or not its preconditions hold. Unmet preconditions are achieved in its operator no-change substate before it applies.
+**L3-041** (Requirement, May, convention, status: Accepted, shared with World-Conventions, formerly PRO-023) — Means-ends style: an operator is proposed when it can achieve part of the desired state, whether or not its preconditions hold. Unmet preconditions are achieved in its operator no-change substate before it applies.
 
 *Rationale:* Means-ends analysis: the goal, not the current state alone, determines relevance.
 
@@ -2574,7 +2574,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
-**L3-042** (Requirement, May, convention, formerly PRO-024) — In either style, proposals may be further restricted by heuristic conditions that exclude operators that are applicable or goal-relevant but not useful in the situation.
+**L3-042** (Requirement, May, convention, status: Accepted, formerly PRO-024) — In either style, proposals may be further restricted by heuristic conditions that exclude operators that are applicable or goal-relevant but not useful in the situation.
 
 *Rationale:* Efficiency; heuristic knowledge in proposals.
 
@@ -2582,7 +2582,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Decided 6 Nov 2026 (JL)
 
-**L3-106** (Requirement, Should, convention, shared with World-Conventions) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value &gt; &lt;v1&gt;, or a numeric index); &lt;&gt; alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
+**L3-106** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A proposal rule has exactly one instantiation per operator it proposes. When it tests several values of one multi-valued attribute in the same role, it orders them by a value that differs between them (^value &gt; &lt;v1&gt;, or a numeric index); &lt;&gt; alone gives one instantiation for each ordering. If the values have nothing that tells them apart, the program supplies something.
 
 *Rationale:* Each instantiation creates a new operator: k symmetric bindings give k! duplicates, every pairwise preference rule multiplies the cost, and in look-ahead this repeats in every evaluated state.
 
@@ -2596,7 +2596,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L9-026
 
-**L3-107** (Requirement, Should, convention, shared with World-Conventions) — Two proposal rules do not propose the same operator with the same parameters in the same state: combine them into one proposal, or give such duplicates an indifferent preference.
+**L3-107** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — Two proposal rules do not propose the same operator with the same parameters in the same state: combine them into one proposal, or give such duplicates an indifferent preference.
 
 *Rationale:* Duplicates across rules inflate the operator set as duplicates within one rule do (L3-106).
 
@@ -2606,7 +2606,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L9-027
 
-**L3-111** (Requirement, Should, convention, shared with World-Conventions) — When a task is a set of slots that are each filled once and whose fills commute (every order reaches the same states, each fill is legal when made, and no state on the way loses), the fill operators are proposed only for the first unfilled slot, in one fixed order.
+**L3-111** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — When a task is a set of slots that are each filled once and whose fills commute (every order reaches the same states, each fill is legal when made, and no state on the way loses), the fill operators are proposed only for the first unfilled slot, in one fixed order.
 
 *Rationale:* Search over every order of k commuting fills repeats the same work up to k! times. A fixed order removes the duplicate orderings and loses no solution; it is not a preference among fills and changes no evaluation.
 
@@ -2634,7 +2634,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: operator evaluation/selection
 
-**L3-044** (Requirement, Should, convention, formerly EVA-016) — Use require (!) rather than best (&gt;) when an operator must be selected, because a candidate that is better than a best candidate wins over it.
+**L3-044** (Requirement, Should, convention, status: Accepted, formerly EVA-016) — Use require (!) rather than best (&gt;) when an operator must be selected, because a candidate that is better than a best candidate wins over it.
 
 *Rationale:* BetterWorseFilter runs before BestFilter.
 
@@ -2644,7 +2644,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §2.4.1, p.20
 
-**L3-045** (Requirement, May, convention, formerly EVA-017) — Use a worst (&lt;) preference as a default: a worst operator is chosen only when there are no non-worst alternatives.
+**L3-045** (Requirement, May, convention, status: Accepted, formerly EVA-017) — Use a worst (&lt;) preference as a default: a worst operator is chosen only when there are no non-worst alternatives.
 
 *Rationale:* WorstFilter removes worst candidates unless all are worst.
 
@@ -2658,7 +2658,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §2.4.1, p.20
 
-**L3-046** (Requirement, Should, convention, formerly EVA-018) — Use a reject preference when an operator must not be selected in the current situation even if nothing else is available; use a worst preference when it may be selected but only if nothing better exists.
+**L3-046** (Requirement, Should, convention, status: Accepted, formerly EVA-018) — Use a reject preference when an operator must not be selected in the current situation even if nothing else is available; use a worst preference when it may be selected but only if nothing better exists.
 
 *Rationale:* Reject removes the option entirely, while worst only orders it last.
 
@@ -2702,7 +2702,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 5, 2.1.6 Remove last-operator rules; Tutorial Part 5, 1.4.4 Evaluating the result
 
-**L3-102** (Choice, Should, convention, shared with World-Conventions) — Set the policy for choosing among indifferent operators explicitly with decide indifferent-selection and the policy's name (--epsilon-greedy, --boltzmann, --softmax, --first, --last); the default is softmax. A one-letter option with no value only reports a setting: decide indifferent-selection -e prints epsilon and leaves the policy unchanged. Use epsilon-greedy or Boltzmann with a low temperature when numeric preferences (expected values, RL values) should steer the choice.
+**L3-102** (Choice, Should, convention, status: Accepted, shared with World-Conventions) — Set the policy for choosing among indifferent operators explicitly with decide indifferent-selection and the policy's name (--epsilon-greedy, --boltzmann, --softmax, --first, --last); the default is softmax. A one-letter option with no value only reports a setting: decide indifferent-selection -e prints epsilon and leaves the policy unchanged. Use epsilon-greedy or Boltzmann with a low temperature when numeric preferences (expected values, RL values) should steer the choice.
 
 *Rationale:* Under softmax, numeric preferences that differ by small amounts give nearly equal probabilities, so learned or estimated values hardly change the choice.
 
@@ -2714,7 +2714,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 ### Rule: operator application
 
-**L3-049** (Requirement, Should, convention, formerly APP-021) — Prefer modifying the attributes of existing state objects in application rules over deleting and recreating whole objects.
+**L3-049** (Requirement, Should, convention, status: Accepted, formerly APP-021) — Prefer modifying the attributes of existing state objects in application rules over deleting and recreating whole objects.
 
 *Rationale:* Fewer working-memory changes and a more natural model (the jug is the same jug); two-level state copying supports look-ahead.
 
@@ -2726,7 +2726,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 1, 1.4.8 Operator Application; Tutorial Part 5, 1.4.1 Creating the Initial State
 
-**L3-050** (Requirement, Should, convention, formerly APP-022) — When several application rules are needed for one operator (e.g. different situations for pour), make their conditions mutually exclusive.
+**L3-050** (Requirement, Should, convention, status: Accepted, formerly APP-022) — When several application rules are needed for one operator (e.g. different situations for pour), make their conditions mutually exclusive.
 
 *Rationale:* Only the rule matching the situation should fire.
 
@@ -2740,7 +2740,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Tutorial Part 1, 1.4.8 Operator Application
 
-**L3-051** (Requirement, Should, convention, formerly APP-025) — An attribute should be maintained either by elaborations (i-support) or by operator applications (o-support), not both.
+**L3-051** (Requirement, Should, convention, status: Accepted, formerly APP-025) — An attribute should be maintained either by elaborations (i-support) or by operator applications (o-support), not both.
 
 *Rationale:* Mixed support makes values reappear or vanish unexpectedly.
 
@@ -2780,7 +2780,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §3.3.6.6, p.71
 
-**L3-054** (Requirement, Should, convention, formerly MON-003) — Avoid the (wait) RHS function.
+**L3-054** (Requirement, Should, convention, status: Accepted, formerly MON-003) — Avoid the (wait) RHS function.
 
 *Rationale:* The manual discourages it; it sleeps the Soar thread.
 
@@ -2788,7 +2788,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §3.3.6.6, p.72
 
-**L3-055** (Requirement, Should, convention, shared with World-Conventions, formerly MON-004) — write, crlf and log are for simple text output; extensive text input and output goes through SML.
+**L3-055** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly MON-004) — write, crlf and log are for simple text output; extensive text input and output goes through SML.
 
 *Rationale:* RHS text functions are minimal debugging output.
 
@@ -2802,7 +2802,7 @@ sp {elaborate*shields-on (state <s> ^operator.actions <a> ^io.input-link <il>) (
 
 *Source:* Manual §3.3.6.6, p.72
 
-**L3-056** (Requirement, Should, convention, shared with World-Conventions, formerly MON-006) — Monitoring rules are separate from problem-solving rules: they test the state or the selected operator and only print. They fire in parallel with application and do not affect it.
+**L3-056** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly MON-006) — Monitoring rules are separate from problem-solving rules: they test the state or the selected operator and only print. They fire in parallel with application and do not affect it.
 
 *Rationale:* Printing the operator and state makes problem solving easy to follow without interfering with it.
 
@@ -2820,7 +2820,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Rule: impasse/substate handling
 
-**L3-057** (Requirement, Should, convention, shared with World-Conventions, formerly IMP-013) — An operator whose substate creates local o-supported structure should be implemented so that it is re-entrant: it resumes correctly after the goal dependency set regenerates its substate (L0-054). Soar does not guarantee this; it depends on how the substate is written.
+**L3-057** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly IMP-013) — An operator whose substate creates local o-supported structure should be implemented so that it is re-entrant: it resumes correctly after the goal dependency set regenerates its substate (L0-054). Soar does not guarantee this; it depends on how the substate is written.
 
 *Rationale:* The GDS may remove and recreate the substate at any time.
 
@@ -2830,13 +2830,13 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §2.7.9.2, p.40
 
-**L3-058** (Requirement, May, convention, formerly IMP-020) — Impasses are a normal way to decompose problems and deliberate about selection, not necessarily a program error; impasses are required for chunking to learn.
+**L3-058** (Requirement, May, convention, status: Accepted, formerly IMP-020) — Impasses are a normal way to decompose problems and deliberate about selection, not necessarily a program error; impasses are required for chunking to learn.
 
 *Rationale:* Substates are Soar's mechanism for hierarchical decomposition and learning.
 
 *Source:* Manual §2.7.7, p.34
 
-**L3-059** (Requirement, May, convention, formerly IMP-021) — Use (or adapt) the default productions for handling impasses rather than writing ad-hoc impasse handling from scratch.
+**L3-059** (Requirement, May, convention, status: Accepted, formerly IMP-021) — Use (or adapt) the default productions for handling impasses rather than writing ad-hoc impasse handling from scratch.
 
 *Rationale:* The default rules provide standard ways of resolving common impasses.
 
@@ -2856,7 +2856,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Substate representation
 
-**L3-061** (Requirement, Should, convention, formerly SUB-012) — Store features locally in the substate for local non-monotonic reasoning about the context (e.g. counting, projection/planning), accepting that the substate is removed when its context changes.
+**L3-061** (Requirement, Should, convention, status: Accepted, formerly SUB-012) — Store features locally in the substate for local non-monotonic reasoning about the context (e.g. counting, projection/planning), accepting that the substate is removed when its context changes.
 
 *Rationale:* Such reasoning is only valid relative to the current context.
 
@@ -2878,7 +2878,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §2.7.4, p.32; §4.5.2.1, p.104; §4.6.10, p.112; Manual §4 (EBC: local negations)
 
-**L3-063** (Requirement, Should, convention, shared with World-Conventions, formerly RES-012) — A previous result is tested or changed through a path from the superstate, not through a path local to the substate. Otherwise explanation-based chunking repairs the chunk with grounding conditions that can over-specialize it.
+**L3-063** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RES-012) — A previous result is tested or changed through a path from the superstate, not through a path local to the substate. Otherwise explanation-based chunking repairs the chunk with grounding conditions that can over-specialize it.
 
 *Rationale:* EBC cannot know where in the superstate a result lives when it is reached via a local path.
 
@@ -2888,7 +2888,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.7, p.110-111; §4.5.3.6, p.107
 
-**L3-064** (Requirement, Should, convention, shared with World-Conventions, formerly RES-013) — When a result depends on the impasse itself, that is, on there being nothing more to come (for example a state no-change after every operator is exhausted), the rule that creates it tests ^quiescence t. The test signals that what is computed depends on the impasse having occurred; as a consequence no chunk is learned for that result (L0-094).
+**L3-064** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RES-013) — When a result depends on the impasse itself, that is, on there being nothing more to come (for example a state no-change after every operator is exhausted), the rule that creates it tests ^quiescence t. The test signals that what is computed depends on the impasse having occurred; as a consequence no chunk is learned for that result (L0-094).
 
 *Rationale:* Without the test, the chunk would leave out its dependence on the impasse and could fire where no impasse would have occurred.
 
@@ -2904,7 +2904,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.11, p.112-113; §4.6.17, p.118; Manual §3.4.1, p.85; §4.6.11, p.112
 
-**L3-065** (Requirement, Should, convention, shared with World-Conventions, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. Soar does not trace back to the cue of a semantic or episodic retrieval: conditions on knowledge recalled in the substate are local and are dropped from the chunk.
+**L3-065** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. Soar does not trace back to the cue of a semantic or episodic retrieval: conditions on knowledge recalled in the substate are local and are dropped from the chunk. Exceptions: L3-108 and L11-008 override this row. A result computed from what a retrieval in the substate returned (an action model, a stored value) is learned as usual; a result that stands for nothing having been found is not learned.
 
 *Rationale:* There is no backtracing to the cue, so recalled knowledge is treated as local and its retrieval reasons are opaque.
 
@@ -2914,7 +2914,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.13, p.113-114
 
-**L3-066** (Requirement, May, convention, formerly RES-018) — Substate structures become results indirectly when their identifier becomes linked to a superstate through another result. This gives an approach for creating all of a result at once instead of incrementally: build the structure locally in the substate, then link it to the superstate last (e.g., build an operator's structure locally, then create its acceptable preference in the superstate).
+**L3-066** (Requirement, May, convention, status: Accepted, formerly RES-018) — Substate structures become results indirectly when their identifier becomes linked to a superstate through another result. This gives an approach for creating all of a result at once instead of incrementally: build the structure locally in the substate, then link it to the superstate last (e.g., build an operator's structure locally, then create its acceptable preference in the superstate).
 
 *Rationale:* Linking makes the entire substructure results at once.
 
@@ -2932,7 +2932,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Semantic memory
 
-**L3-067** (Requirement, Should, convention, formerly SET-010) — Keep the semantic store in memory for most runs; if using a file database, leave lazy-commit on and set path and append before initialisation (changes take effect after --init).
+**L3-067** (Requirement, Should, convention, status: Accepted, formerly SET-010) — Keep the semantic store in memory for most runs; if using a file database, leave lazy-commit on and set path and append before initialisation (changes take effect after --init).
 
 *Rationale:* Disk-based stores are costly; storage parameters apply only after init.
 
@@ -2944,7 +2944,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.3.4, p.147; §6.5.2, p.153
 
-**L3-068** (Requirement, Should, convention, shared with World-Conventions, formerly SMM-011) — A rule that uses a semantic-memory retrieval tests ^result.success or ^result.failure, and the retrieved structure, before it acts on ^result.retrieved.
+**L3-068** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SMM-011) — A rule that uses a semantic-memory retrieval tests ^result.success or ^result.failure, and the retrieved structure, before it acts on ^result.retrieved.
 
 *Rationale:* Retrieval may fail and results arrive only after the command is processed.
 
@@ -2960,7 +2960,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.4.1-6.4.2, p.148-149; Tutorial Part 7, 4. Non-Cue-Based Retrieval; Tutorial Part 7, 5. Cue-Based Retrieval
 
-**L3-069** (Requirement, May, convention, formerly SMM-017) — Use ^prohibit &lt;lti&gt; modifiers (repeatable) to exclude already-retrieved LTIs and iterate over all matches; use ^neg-query and ^math-query to constrain the cue.
+**L3-069** (Requirement, May, convention, status: Accepted, formerly SMM-017) — Use ^prohibit &lt;lti&gt; modifiers (repeatable) to exclude already-retrieved LTIs and iterate over all matches; use ^neg-query and ^math-query to constrain the cue.
 
 *Rationale:* Ties among matching LTIs go to the most activated LTI.
 
@@ -2976,7 +2976,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §6.4.2, p.149-150
 
-**L3-070** (Requirement, Should, convention, formerly SMM-018) — Use ^depth &lt;n&gt; with a retrieval only when necessary, since deep retrievals can be costly.
+**L3-070** (Requirement, Should, convention, status: Accepted, formerly SMM-018) — Use ^depth &lt;n&gt; with a retrieval only when necessary, since deep retrievals can be costly.
 
 *Rationale:* Retrieves children recursively.
 
@@ -2994,7 +2994,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Episodic memory
 
-**L3-071** (Requirement, Should, convention, formerly EPM-010) — Keep episodic cues small and avoid cues that relate to every episode or include multi-valued identifiers needing graph matching, since retrieval can be linear in episodes or combinatorial in literals.
+**L3-071** (Requirement, Should, convention, status: Accepted, formerly EPM-010) — Keep episodic cues small and avoid cues that relate to every episode or include multi-valued identifiers needing graph matching, since retrieval can be linear in episodes or combinatorial in literals.
 
 *Rationale:* Cue-based search and graph match are the unbounded costs.
 
@@ -3004,7 +3004,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §7.4, p.161-162
 
-**L3-072** (Requirement, Should, convention, formerly EPM-011) — Propose an episodic query operator only when the command link is empty (-^epmem.command.&lt;cmd&gt;), and replace the previous command when issuing the next one (e.g. ^query with ^next).
+**L3-072** (Requirement, Should, convention, status: Accepted, formerly EPM-011) — Propose an episodic query operator only when the command link is empty (-^epmem.command.&lt;cmd&gt;), and replace the previous command when issuing the next one (e.g. ^query with ^next).
 
 *Rationale:* One command at a time; the agent maintains the command link.
 
@@ -3036,7 +3036,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.9, p.111
 
-**L3-074** (Requirement, Should, convention, shared with World-Conventions, formerly CHK-019) — Substate rules should test only what is needed to produce the result: a chunk's conditions are exactly what the substate rules tested.
+**L3-074** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly CHK-019) — Substate rules should test only what is needed to produce the result: a chunk's conditions are exactly what the substate rules tested.
 
 *Rationale:* Unneeded tests carry over into the learned rule.
 
@@ -3046,7 +3046,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Tutorial Part 5, 1.4.5 Chunking
 
-**L3-075** (Requirement, Should, convention, shared with World-Conventions, formerly CHK-021) — Application rules test every operator attribute that distinguishes one operator instance from another, including attributes whose value leaves the world unchanged (0, none, false). Apply a multi-part effect with one rule that tests all the parts and applies each, even when a part changes nothing (adding 0), not with one rule per part guarded by a test that the part is nonzero ({&lt;n&gt; &gt; 0}): a part that fires no rule is tested by nothing, so chunks learned from evaluations omit it.
+**L3-075** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly CHK-021) — Application rules test every operator attribute that distinguishes one operator instance from another, including attributes whose value leaves the world unchanged (0, none, false). Apply a multi-part effect with one rule that tests all the parts and applies each, even when a part changes nothing (adding 0), not with one rule per part guarded by a test that the part is nonzero ({&lt;n&gt; &gt; 0}): a part that fires no rule is tested by nothing, so chunks learned from evaluations omit it.
 
 *Rationale:* Chunking picks up only what the rules tested; untested distinguishing features yield overgeneral rejections. An effect that comes from a rule not firing is an absence, which chunking drops as it drops local negations (L3-062). gen3 missionaries-cannibals, 22 Nov 2026: the failure chunk for 'row 1 cannibal' carried no test of the missionary load and rejected 'row 1 missionary and 1 cannibal', which had never been evaluated; with one rule applying both loads the agent solves with chunk always in 418-443 decisions (11 moves).
 
@@ -3062,7 +3062,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Tutorial Part 5, 2.2 Subtle chunking problem; gen3 experiment (22 Nov 2026)
 
-**L3-076** (Requirement, Should, convention, shared with World-Conventions, formerly CHK-022) — With chunking, exact evaluations (success, failure) are preferred to heuristic numeric evaluations that are only partly correct: a chunk captures the heuristic's errors too.
+**L3-076** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly CHK-022) — With chunking, exact evaluations (success, failure) are preferred to heuristic numeric evaluations that are only partly correct: a chunk captures the heuristic's errors too.
 
 *Rationale:* Chunking is only as good as the problem solving it summarizes.
 
@@ -3072,7 +3072,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Tutorial Part 5, 2.3 Numeric Evaluations
 
-**L3-077** (Requirement, Should, convention, shared with World-Conventions, formerly CHK-026) — When several superstate structures can each produce the same local substate WME that a result depends on, put that WME on the superstate (make it a result) instead of in the substate, so that the learned rule creates one result (L0-099).
+**L3-077** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly CHK-026) — When several superstate structures can each produce the same local substate WME that a result depends on, put that WME on the superstate (make it a result) instead of in the substate, so that the learned rule creates one result (L0-099).
 
 *Rationale:* The rule learned then produces one result regardless of how many rules create the WME.
 
@@ -3082,7 +3082,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Soar manual (online, soargroup.github.io, 6 Oct 2026): 4.6.12 Disjunctive Context Conflation
 
-**L3-078** (Requirement, May, convention, formerly SET-005) — Do not declare chunking singletons by hand: Soar 9.6.5 creates them automatically for string attributes (chunk automatically-create-singletons, on by default). Declare one with chunk singleton only where the automatic ones do not apply.
+**L3-078** (Requirement, May, convention, status: Accepted, formerly SET-005) — Do not declare chunking singletons by hand: Soar 9.6.5 creates them automatically for string attributes (chunk automatically-create-singletons, on by default). Declare one with chunk singleton only where the automatic ones do not apply.
 
 *Rationale:* Removes unnecessary generality and redundant conditions in chunks.
 
@@ -3096,7 +3096,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §4.4.1, p.100; §4.7.3.2, p.120; §9.4.1, p.232; Soar online CLI reference, chunk (automatically-create-singletons); Soar 9.6.5 build 9.6.50
 
-**L3-079** (Requirement, Should, convention, formerly SET-007) — Use chunk stats and the explain mechanism (rather than backtracing traces) to diagnose repaired rules, local negations, and LTM-dependent chunks.
+**L3-079** (Requirement, Should, convention, status: Accepted, formerly SET-007) — Use chunk stats and the explain mechanism (rather than backtracing traces) to diagnose repaired rules, local negations, and LTM-dependent chunks.
 
 *Rationale:* Stats report potential generality and correctness issues directly.
 
@@ -3104,7 +3104,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §4.7.3.1, p.120; §4.7.4, p.120-122
 
-**L3-080** (Requirement, Should, convention, formerly SET-015) — If chunking hits max-chunks, stop execution and investigate rather than continuing.
+**L3-080** (Requirement, Should, convention, status: Accepted, formerly SET-015) — If chunking hits max-chunks, stop execution and investigate rather than continuing.
 
 *Rationale:* The manual warns Soar cannot then guarantee consistency of its internal structures.
 
@@ -3112,7 +3112,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Manual §9.4.1.4 chunk max-chunks, p.235
 
-**L3-099** (Requirement, Should, convention, shared with World-Conventions) — A rule whose result can reach a chunk tests with $ (^attr $ &lt;v&gt;) a value that must stay a constant in the chunk, such as an object's name or handle, so that the chunk does not transfer to other objects. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
+**L3-099** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A rule whose result can reach a chunk tests with $ (^attr $ &lt;v&gt;) a value that must stay a constant in the chunk, such as an object's name or handle, so that the chunk does not transfer to other objects. Until the Soar 9.6.50 defects are fixed: no $ inside a negated condition, and none inside a { } test that also holds a relational test.
 
 *Rationale:* Chunking turns such values into variables and adds no inequality between them, so a chunk learned for one object can fire for another. Cost: chunks transfer only to the same named objects.
 
@@ -3128,7 +3128,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Generalized from World-Conventions L11-005 (20 Nov 2026); FINDING-chunking-overgeneral.md; soar-dollar-bugs.zip
 
-**L3-100** (Requirement, Should, convention, shared with World-Conventions) — A concept defined by the absence of structure (a block is clear, a container is empty) that a rule on the path to a chunk tests is kept as a maintained attribute or relation: created and removed by the operator applications that change it, and tested with positive conditions.
+**L3-100** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A concept defined by the absence of structure (a block is clear, a container is empty) that a rule on the path to a chunk tests is kept as a maintained attribute or relation: created and removed by the operator applications that change it, and tested with positive conditions.
 
 *Rationale:* A negation over substate structure is left out of the chunk (L0-091, L3-062), so the chunk is over-general; a maintained positive structure is kept.
 
@@ -3144,7 +3144,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* Generalized from World-Conventions L11-003 (20 Nov 2026); FINDING-chunking-overgeneral.md
 
-**L3-103** (Requirement, Should, convention, shared with World-Conventions) — A state evaluation computed in look-ahead (an expected value, a numeric or symbolic value of the look-ahead state) whose result can be chunked tests structure that the evaluated operator creates or changes, not only structure the operator leaves as it was. Testing the whole relevant situation (for example where every block is) does this.
+**L3-103** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A state evaluation computed in look-ahead (an expected value, a numeric or symbolic value of the look-ahead state) whose result can be chunked tests structure that the evaluated operator creates or changes, not only structure the operator leaves as it was. Testing the whole relevant situation (for example where every block is) does this.
 
 *Rationale:* Structure the operator leaves unchanged is copied from the state where the tie arose, so a chunk built only on it tests nothing about the operator and gives the same value to every tied operator; that the operator did not change the structure is not in the chunk.
 
@@ -3156,7 +3156,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 
 *Source:* blocks-world-look-ahead-state-eval (world-lean), 21 Nov 2026; Soar – To-do row 4
 
-**L3-108** (Requirement, Should, convention, shared with World-Conventions) — When a substate result stands for an unknown outcome because a semantic or episodic retrieval found nothing (for example a default evaluation), the rule that writes it tests ^quiescence t, so no chunk is learned from it (L0-094). Results computed from what a retrieval returned are learned as usual.
+**L3-108** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — When a substate result stands for an unknown outcome because a semantic or episodic retrieval found nothing (for example a default evaluation), the rule that writes it tests ^quiescence t, so no chunk is learned from it (L0-094). Results computed from what a retrieval returned are learned as usual.
 
 *Rationale:* What such a result depends on is the absence of a matching memory, which is not in working memory and can change as memory grows; a chunk would turn a one-time guess into a permanent evaluation. Testing the cue does not make the chunk correct.
 
@@ -3172,7 +3172,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L11-008
 
-**L3-112** (Requirement, Should, convention, shared with World-Conventions) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong, each with a test case in Soar/bugs: (1) after init-soar, RL template instances bind one variable to two identifiers and never match (rl-template); (2) a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME (ebc-stale-support); (3) a rule learned through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against them before the program's rules are rewritten.
+**L3-112** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — Known Soar kernel defects (Soar 9.6.50) that make learned rules wrong, each with a test case in Soar/bugs: (1) after init-soar, RL template instances bind one variable to two identifiers and never match (rl-template); (2) a learned rule is explained by the support a WME had when a rule matched it, though that support has since retracted and another instantiation now holds the WME (ebc-stale-support); (3) a rule learned through the firing of a rule learned just before it loses the inequality tests that reached the earlier rule from substate conditions (ebc-lost-constraints). Until they are fixed, an over-general or unusable learned rule is checked against them before the program's rules are rewritten.
 
 *Rationale:* These are faults of the architecture, not of the program: rewriting the program does not remove them, and they can make correct rules look wrong.
 
@@ -3184,7 +3184,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 ### Learning: RL
 
-**L3-081** (Requirement, May, convention, formerly RL-015) — For table-based RL write one RL rule per state-operator pair; more generally RL rules act as binary features of a linear Q-function approximation (e.g. tile coding), with the update divided equally among contributing rules.
+**L3-081** (Requirement, May, convention, status: Accepted, formerly RL-015) — For table-based RL write one RL rule per state-operator pair; more generally RL rules act as binary features of a linear Q-function approximation (e.g. tile coding), with the update divided equally among contributing rules.
 
 *Rationale:* Rules matching an operator jointly define its Q-value.
 
@@ -3192,7 +3192,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Manual §5.1, p.132-133; §5.3, p.135
 
-**L3-082** (Requirement, May, fact, formerly RL-018) — RL rules can also be learned by chunking when the state is relational and cannot be enumerated; a chunk is an RL rule when it has RL rule form.
+**L3-082** (Requirement, May, fact, status: Accepted, formerly RL-018) — RL rules can also be learned by chunking when the state is relational and cannot be enumerated; a chunk is an RL rule when it has RL rule form.
 
 *Rationale:* RL rules are ordinary productions.
 
@@ -3200,7 +3200,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Manual §5.4.3, p.141
 
-**L3-083** (Requirement, Should, convention, formerly RL-019) — When converting an agent to RL, take the indifferent preference out of the proposal rules, leaving only the acceptable preference, and supply values through separate RL rules.
+**L3-083** (Requirement, Should, convention, status: Accepted, formerly RL-019) — When converting an agent to RL, take the indifferent preference out of the proposal rules, leaving only the acceptable preference, and supply values through separate RL rules.
 
 *Rationale:* Keeps proposal (legality) separate from learned value.
 
@@ -3216,7 +3216,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Tutorial Part 6, 2.1 RL Rules
 
-**L3-084** (Requirement, May, convention, formerly RL-020) — Generate RL rules for an enumerable state-action space with gp (or scripting) rather than by hand or with rule templates; use rule templates only when rules cannot be enumerated in advance, since template-instance checking can become expensive in long runs.
+**L3-084** (Requirement, May, convention, status: Accepted, formerly RL-020) — Generate RL rules for an enumerable state-action space with gp (or scripting) rather than by hand or with rule templates; use rule templates only when rules cannot be enumerated in advance, since template-instance checking can become expensive in long runs.
 
 *Rationale:* Full state-action coverage can require many rules.
 
@@ -3230,7 +3230,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Tutorial Part 6, 2.1 RL Rules; Manual §5.4.1, p.139; Manual §5.4.2, p.141
 
-**L3-085** (Requirement, Should, convention, shared with World-Conventions, formerly RL-021) — Numeric-indifferent preferences from non-RL rules (rules outside the L0-100 format, such as a proposal that also creates = 0.5, or a rule with a computed value) should not be mixed with RL rules for the same operators unless that is intended: all numeric-indifferent values for an operator are combined, and only RL rules are updated.
+**L3-085** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RL-021) — Numeric-indifferent preferences from non-RL rules (rules outside the L0-100 format, such as a proposal that also creates = 0.5, or a rule with a computed value) should not be mixed with RL rules for the same operators unless that is intended: all numeric-indifferent values for an operator are combined, and only RL rules are updated.
 
 *Rationale:* Fixed values bias or mask learned ones.
 
@@ -3240,7 +3240,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Consolidation review (gap); Manual §5.1
 
-**L3-086** (Requirement, Must, convention, shared with World-Conventions, formerly SET-002) — With RL, numeric-indifferent-mode should be left at sum (the default): an operator's Q-value is then the sum of the numeric-indifferent values of all RL rules that match it. Soar does not enforce this.
+**L3-086** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly SET-002) — With RL, numeric-indifferent-mode should be left at sum (the default): an operator's Q-value is then the sum of the numeric-indifferent values of all RL rules that match it. Soar does not enforce this.
 
 *Rationale:* RL updates assume the summed value.
 
@@ -3252,7 +3252,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Manual §5.1, p.133 (fn. 2); §2.4.1, p.21
 
-**L3-087** (Requirement, Should, convention, formerly SET-009) — With GQ(lambda) learning policies, set the rl step-size-parameter small (e.g. 0.01).
+**L3-087** (Requirement, Should, convention, status: Accepted, formerly SET-009) — With GQ(lambda) learning policies, set the rl step-size-parameter small (e.g. 0.01).
 
 *Rationale:* Secondary weights must change slowly to converge.
 
@@ -3264,7 +3264,7 @@ sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-
 
 *Source:* Manual §5.3.4, p.139
 
-**L3-088** (Requirement, Should, convention, formerly SET-017) — Enable RL with rl --set learning on and choose an exploration policy (e.g. indifferent-selection --epsilon-greedy), for instance in the project's load file.
+**L3-088** (Requirement, Should, convention, status: Accepted, formerly SET-017) — Enable RL with rl --set learning on and choose an exploration policy (e.g. indifferent-selection --epsilon-greedy), for instance in the project's load file.
 
 *Rationale:* RL is off by default.
 
@@ -3279,7 +3279,7 @@ indifferent-selection --epsilon-greedy
 
 *Source:* Tutorial Part 6, 1.2 Running the Left-Right Agent; Tutorial Part 6, 3. Further Exploration
 
-**L3-101** (Choice, May, convention, shared with World-Conventions) — Use reinforcement learning only for tasks run over repeated episodes, where values learned in one episode help the next.
+**L3-101** (Choice, May, convention, status: Accepted, shared with World-Conventions) — Use reinforcement learning only for tasks run over repeated episodes, where values learned in one episode help the next.
 
 *Rationale:* RL learns across episodes; within a single problem it only adds rules and updates.
 
@@ -3287,7 +3287,7 @@ indifferent-selection --epsilon-greedy
 
 *Source:* Generalized from World-Conventions L11-007 (20 Nov 2026)
 
-**L3-105** (Requirement, Must, convention, shared with World-Conventions) — An episodic RL task ends each episode with (halt) in an operator application, not with (interrupt), so that the last operator of the episode receives the terminal reward (L0-114). Stops for errors may still interrupt (L3-053).
+**L3-105** (Requirement, Must, convention, status: Accepted, shared with World-Conventions) — An episodic RL task ends each episode with (halt) in an operator application, not with (interrupt), so that the last operator of the episode receives the terminal reward (L0-114). Stops for errors may still interrupt (L3-053).
 
 *Rationale:* Only halt makes the final RL update.
 
@@ -3305,7 +3305,7 @@ sp {task*apply*goal-reached (state <s> ^operator.name goal-reached) --> (halt)}
 
 ### Input/output link
 
-**L3-089** (Requirement, Must, convention, shared with World-Conventions, formerly IO-009) — Copy environment reward from the input-link to the reward-link with rules; the reward-link is not part of io and is not written by the environment.
+**L3-089** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly IO-009) — Copy environment reward from the input-link to the reward-link with rules; the reward-link is not part of io and is not written by the environment.
 
 *Rationale:* The environment writes only to the input-link.
 
@@ -3321,7 +3321,7 @@ sp {task*apply*goal-reached (state <s> ^operator.name goal-reached) --> (halt)}
 
 *Source:* Manual §5.2, p.134
 
-**L3-090** (Requirement, Should, convention, shared with World-Conventions, formerly IO-012) — Output commands are created by operator application rules, so that each command is an o-supported, deliberate action. Output functions run at the end of a cycle only if structure under the output-link changed.
+**L3-090** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly IO-012) — Output commands are created by operator application rules, so that each command is an o-supported, deliberate action. Output functions run at the end of a cycle only if structure under the output-link changed.
 
 *Rationale:* Actions are deliberate commitments made by operators.
 
@@ -3355,7 +3355,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Tutorial Part 2, 2.8.3 Simplified Operators; Tutorial Part 3, 3.4 General Rule Summary
 
-**L3-092** (Requirement, Must, convention, formerly IO-019) — Interpreted input lands on the task state: elaborations that test ^io.input-link copy what the task needs onto the state (constants as they are, objects with fresh identifiers, L1-021). All other task rules test the state, never the input-link.
+**L3-092** (Requirement, Must, convention, status: Accepted, formerly IO-019) — Interpreted input lands on the task state: elaborations that test ^io.input-link copy what the task needs onto the state (constants as they are, objects with fresh identifiers, L1-021). All other task rules test the state, never the input-link.
 
 *Rationale:* One place holds the mapping; look-ahead and chunking see state structure, not the environment's.
 
@@ -3389,7 +3389,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 ### Settings/commands
 
-**L3-094** (Requirement, Should, convention, shared with World-Conventions, formerly SET-008) — With RL, the exploration policy is set explicitly (indifferent-selection: epsilon-greedy or boltzmann) and not left at the default softmax.
+**L3-094** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SET-008) — With RL, the exploration policy is set explicitly (indifferent-selection: epsilon-greedy or boltzmann) and not left at the default softmax.
 
 *Rationale:* Those policies are designed for RL; softmax is default only for backward compatibility.
 
@@ -3401,7 +3401,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §5.3.3.1, p.138-139
 
-**L3-095** (Requirement, Should, convention, shared with World-Conventions, formerly SET-011) — An attribute that usually has many values at once is declared with production optimize-attribute, sized by its usual number of values (at least 2), before the productions that test it are loaded and before any chunk is learned, to help condition ordering. The declaration orders the conditions of rules loaded after it, chunks included; it never changes what a rule matches.
+**L3-095** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SET-011) — An attribute that usually has many values at once is declared with production optimize-attribute, sized by its usual number of values (at least 2), before the productions that test it are loaded and before any chunk is learned, to help condition ordering. The declaration orders the conditions of rules loaded after it, chunks included; it never changes what a rule matches.
 
 *Rationale:* Gives the reorderer hints about multi-attributes; has no effect on rules loaded before it. Chunks learned in look-ahead often test several values of one attribute at once; without a hint the reorderer assumes one value and can join those conditions before the tests that narrow them.
 
@@ -3411,7 +3411,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §9.2.3.8, p.213; World-Conventions L11-009 (JL, 29 Nov 2026)
 
-**L3-096** (Requirement, Should, convention, shared with World-Conventions, formerly SET-012) — A max-elaborations warning is treated as a sign of a fire-and-retract loop. The limit is raised only for a program that really needs that many elaboration cycles.
+**L3-096** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SET-012) — A max-elaborations warning is treated as a sign of a fire-and-retract loop. The limit is raised only for a program that really needs that many elaboration cycles.
 
 *Rationale:* When the limit is hit, Soar moves to the next phase without quiescence.
 
@@ -3425,7 +3425,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §9.1.1 soar max-elaborations, p.188
 
-**L3-097** (Requirement, May, convention, shared with World-Conventions, formerly SET-013) — Substate depth is bounded with soar max-goal-depth. Unbounded depth usually comes from a defect that repeats state no-change impasses.
+**L3-097** (Requirement, May, convention, status: Accepted, shared with World-Conventions, formerly SET-013) — Substate depth is bounded with soar max-goal-depth. Unbounded depth usually comes from a defect that repeats state no-change impasses.
 
 *Rationale:* Prevents infinite recursive subgoaling.
 
@@ -3437,7 +3437,7 @@ sp {io*elaborate*operator*remove-command (state <s> ^operator.actions ^io.output
 
 *Source:* Manual §9.1.1 soar max-goal-depth, p.188
 
-**L3-098** (Requirement, Should, convention, formerly SET-018) — Debug with trace and inspection commands: run a full trace (watch 5) viewed collapsed, and use matches, preferences --names/--wmes, print --depth and print-stack to find why rules did or did not fire.
+**L3-098** (Requirement, Should, convention, status: Accepted, formerly SET-018) — Debug with trace and inspection commands: run a full trace (watch 5) viewed collapsed, and use matches, preferences --names/--wmes, print --depth and print-stack to find why rules did or did not fire.
 
 *Rationale:* These commands show what is about to fire, what created a preference, and why a condition failed.
 
@@ -3522,7 +3522,7 @@ Provided or assumed by Soar's general default rules (e.g. an operator no-change 
 
 ### Rule syntax/naming
 
-**L4-001** (Requirement, Should, convention, shared with World-Conventions, formerly SYN-027) — Library (default) rules carry the :default flag; task rules do not.
+**L4-001** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly SYN-027) — Library (default) rules carry the :default flag; task rules do not.
 
 *Rationale:* Distinguishes library from task knowledge (chunking treats :default rules specially, and traces can hide library rules).
 
@@ -3534,7 +3534,7 @@ sp {selection*... :default ...}
 
 *Source:* Default rules (all files); Tutorial Part 5, 1.2 Selection Initial State Creation
 
-**L4-002** (Requirement, Must, convention, shared with World-Conventions, formerly SYN-028) — Task rules do not reuse the names the default rules rely on: the operator name wait, the state attribute ^top-state, and the assignment of a substate's ^name from the superoperator.
+**L4-002** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-028) — Task rules do not reuse the names the default rules rely on: the operator name wait, the state attribute ^top-state, and the assignment of a substate's ^name from the superoperator.
 
 *Rationale:* Collisions change default behaviour.
 
@@ -3580,7 +3580,7 @@ sp {selection*... :default ...}
 
 ### Rule: impasse/substate handling
 
-**L4-006** (Library definition, May, convention, shared with World-Conventions, formerly IMP-011) — A wait operator is proposed with a worst preference in a state no-change substate (^attribute state ^choices none) when no wait is already selected, so that an idle agent waits in one substate and does not stack impasses. soar-base and agent-world (L9-025) each provide one. soar-base's proposal is not made in a state no-change directly below an evaluate-operator state (-^superstate.name evaluate-operator); agent-world's has no such exception yet (planned, L9-025).
+**L4-006** (Library definition, May, convention, shared with World-Conventions, formerly IMP-011) — A wait operator is proposed with a worst preference in a state no-change substate (^attribute state ^choices none) when no wait is already selected, so that an idle agent waits in one substate and does not stack impasses. soar-base provides it (agent-world's was removed on 4 Dec 2026). It is not made in a state no-change directly below an evaluate-operator state (-^superstate.name evaluate-operator).
 
 *Rationale:* Prevents runaway substate creation.
 
@@ -3594,7 +3594,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 
 *Source:* Default: simple.soar top-ps\*propose\*wait; Tutorial Part 3, 4.9 Wait Operator
 
-**L4-007** (Library definition, May, fact, shared with World-Conventions, formerly IMP-012) — With the default rules (simple.soar), a constraint failure directly under the top state halts the agent.
+**L4-007** (Library definition, May, fact, status: Accepted, shared with World-Conventions, formerly IMP-012) — With the default rules (simple.soar), a constraint failure directly under the top state halts the agent.
 
 *Rationale:* An unresolvable conflict at the top is fatal.
 
@@ -3604,7 +3604,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 
 ### Substate representation
 
-**L4-008** (Library definition, Should, fact, shared with World-Conventions, formerly SUB-005) — A substate created by an operator no-change impasse gets ^name equal to the ^name of the superstate's selected operator.
+**L4-008** (Library definition, Should, fact, status: Accepted, shared with World-Conventions, formerly SUB-005) — A substate created by an operator no-change impasse gets ^name equal to the ^name of the superstate's selected operator.
 
 *Rationale:* Lets the operator's implementation be written as rules testing (state &lt;s&gt; ^name &lt;operator-name&gt;).
 
@@ -3624,7 +3624,7 @@ sp {top-state*propose*wait (state <s> ^attribute state ^choices none -^operator.
 
 ### Input/output link
 
-**L4-009** (Library definition, May, convention, shared with World-Conventions, formerly IO-011) — A substate that issues input or output needs ^io. soar-base copies the superstate's ^io into no-change substates; agent-world copies it into every substate except selection states and states under evaluate-operator (L15-007).
+**L4-009** (Library definition, May, convention, status: Accepted, shared with World-Conventions, formerly IO-011) — A substate that issues input or output needs ^io. soar-base copies the superstate's ^io into no-change substates; agent-world copies it into every substate except selection states and states under evaluate-operator (L15-007).
 
 *Rationale:* Operator implementations in substates can act directly.
 
@@ -3688,7 +3688,7 @@ popd
 
 *Source:* Default selection: evaluate-operator\*elaborate\*state\*… copy rules; Tutorial Part 5, 1.4 Selection Operator Application; Tutorial Part 5, 1.4.1 Creating the Initial State; Tutorial Part 5, 2.1.2 Add problem space and state copying information
 
-**L5-004** (Library definition, Should, convention, shared with World-Conventions, formerly STA-009) — A derived (i-supported) attribute is excluded from state copying, so that the copy derives it again and does not hold a stale value. Nothing in working memory identifies an attribute as i-supported to the rules, so the copy rules cannot find derived attributes themselves: the task must list them. Under the world conventions the exclusion list is ^dont-copy-object-attribute on the problem space (L14-026). A derived i-supported structure is avoided when testing for its absence would require local negated tests in the substate (L3-031, L3-035, L3-062).
+**L5-004** (Library definition, Should, convention, status: Accepted, shared with World-Conventions, formerly STA-009) — A derived (i-supported) attribute is excluded from state copying, so that the copy derives it again and does not hold a stale value. Nothing in working memory identifies an attribute as i-supported to the rules, so the copy rules cannot find derived attributes themselves: the task must list them. Under the world conventions the exclusion list is ^dont-copy-object-attribute on the problem space (L14-026). A derived i-supported structure is avoided when testing for its absence would require local negated tests in the substate (L3-031, L3-035, L3-062).
 
 *Rationale:* Copied derived values would be o-supported-like stale facts in the copy.
 
@@ -3730,7 +3730,7 @@ popd
 
 *Source:* Tutorial Part 5, 1.4.1 Creating the Initial State; Tutorial Part 5, 2.1.2 Add problem space and state copying information; Default selection: evaluate-operator\*elaborate\*state\*add-duplicate-to-state
 
-**L5-025** (Requirement, Should, convention, shared with World-Conventions) — In look-ahead, state structure that no operator changes is shared with the original state, not copied: it is declared with ^one-level-attributes, not ^two-level-attributes (L5-006), so the look-ahead state holds the same identifier.
+**L5-025** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — In look-ahead, state structure that no operator changes is shared with the original state, not copied: it is declared with ^one-level-attributes, not ^two-level-attributes (L5-006), so the look-ahead state holds the same identifier.
 
 *Rationale:* Structure that is the same in every look-ahead state need not be copied; sharing saves the copy work in every evaluation (World-Conventions L7-028: Instant Insanity 384 to 134 s without learning, decisions unchanged).
 
@@ -3842,7 +3842,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 ### Rule: state elaboration
 
-**L5-013** (Requirement, Should, convention, shared with World-Conventions, formerly ELB-005) — Rules that evaluate a look-ahead state (success, failure, duplicate tests) test ^tried-tied-operator, so that they apply only after the evaluated operator has been applied in the evaluation state. For an operator applied by a sequence of rule firings, ^tried-tied-operator alone does not show that the application is complete; this is not a problem if a separate rule tests that the operator's preconditions are satisfied (^pre-conditions-satisfied, L9-007).
+**L5-013** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly ELB-005) — Rules that evaluate a look-ahead state (success, failure, duplicate tests) test ^tried-tied-operator, so that they apply only after the evaluated operator has been applied in the evaluation state. For an operator applied by a sequence of rule firings, ^tried-tied-operator alone does not show that the application is complete; this is not a problem if a separate rule tests that the operator's preconditions are satisfied (^pre-conditions-satisfied, L9-007).
 
 *Rationale:* Before that, the copy equals its parent and would be judged a duplicate.
 
@@ -3862,7 +3862,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 ### Rule: operator proposal
 
-**L5-014** (Requirement, Must, convention, shared with World-Conventions, formerly PRO-005) — To have look-ahead decide among task operators, their proposals create only the acceptable preference: no indifferent or other preference that settles the choice. The operators then tie, and the tie impasse creates the selection substate.
+**L5-014** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly PRO-005) — To have look-ahead decide among task operators, their proposals create only the acceptable preference: no indifferent or other preference that settles the choice. The operators then tie, and the tie impasse creates the selection substate.
 
 *Rationale:* The selection space is entered only through a tie impasse.
 
@@ -3878,7 +3878,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 *Source:* Tutorial Part 5, 1. The Water Jug Problem; Tutorial Part 5, 2.1 Conversion to Planning and Learning
 
-**L5-015** (Library definition, Must, fact, shared with World-Conventions, formerly PRO-006) — In a selection state, evaluate-operator is proposed for each tied ^item that has no evaluation with ^value true, with ^super-operator &lt;item&gt;. It stays selected until its evaluation has a value.
+**L5-015** (Library definition, Must, fact, status: Accepted, shared with World-Conventions, formerly PRO-006) — In a selection state, evaluate-operator is proposed for each tied ^item that has no evaluation with ^value true, with ^super-operator &lt;item&gt;. It stays selected until its evaluation has a value.
 
 *Rationale:* Exactly one evaluation is made per tied operator, and its order rarely matters.
 
@@ -3914,7 +3914,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 *Source:* Default selection: selection\*select\*… and selection\*compare\*…; Tutorial Part 5, 1.4.4 Evaluating the result
 
-**L5-023** (Requirement, Should, convention, shared with World-Conventions) — In a task whose ties among operators go to look-ahead in the selection space, the program gives no best preference to operators that can tie with each other. It orders them with better/worse or indifferent preferences, or leaves the ordering to the look-ahead.
+**L5-023** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — In a task whose ties among operators go to look-ahead in the selection space, the program gives no best preference to operators that can tie with each other. It orders them with better/worse or indifferent preferences, or leaves the ordering to the look-ahead. A mark that gives best to every operator serving one desired (^preferred-desired, L15-002) counts as a best preference here.
 
 *Rationale:* The selection space returns a success as a best preference, and a best preference cannot beat another best, so a best from the program hides the success the look-ahead finds.
 
@@ -3930,7 +3930,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 ### Rule: operator application
 
-**L5-017** (Requirement, Should, convention, shared with World-Conventions, formerly APP-011) — An operator whose real effect comes from an external environment also has an internal application rule that applies it in the evaluation state, so that look-ahead can predict its effect (L10-007).
+**L5-017** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly APP-011) — An operator whose real effect comes from an external environment also has an internal application rule that applies it in the evaluation state, so that look-ahead can predict its effect (L10-007).
 
 *Rationale:* In the look-ahead copy, nothing from the world changes the state.
 
@@ -3942,7 +3942,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 ### Rule: impasse/substate handling
 
-**L5-018** (Library definition, Should, convention, shared with World-Conventions, formerly IMP-014) — In look-ahead, an evaluation state in which no operator can be selected, or in which a constraint-failure impasse arises, counts as a failure of the evaluated operator (L14-037, L14-039). Tasks do not add their own handlers for these cases.
+**L5-018** (Library definition, Should, convention, status: Accepted, shared with World-Conventions, formerly IMP-014) — In look-ahead, an evaluation state in which no operator can be selected ends the evaluation of the operator (L14-037 to L14-039). A constraint-failure impasse by itself gives exhaustion-failure (L14-037): the operator becomes worst, not rejected, and nothing is learned, because the conflicting preferences may come from a mistake in the control rules. Only a state marked ^constraint-failure gives constraint-failure, which rejects the operator (L14-066). Tasks do not add their own handlers for these cases.
 
 *Rationale:* The library already turns them into failure evaluations.
 
@@ -3954,7 +3954,7 @@ sp {...elaborate*superstate-set (state <s> ^superstate <ss>) --> (<s> ^superstat
 
 ### Substate representation
 
-**L5-019** (Library definition, Must, fact, shared with World-Conventions, formerly SUB-006) — A tie or conflict substate (^choices multiple) is named selection by a default rule. Its ^item values are the candidate operators. Selection-space rules test ^name selection, not the impasse type.
+**L5-019** (Library definition, Must, fact, status: Accepted, shared with World-Conventions, formerly SUB-006) — A tie or conflict substate (^choices multiple) is named selection by a default rule. Its ^item values are the candidate operators. Selection-space rules test ^name selection, not the impasse type.
 
 *Rationale:* All selection rules test ^name selection.
 
@@ -4065,7 +4065,7 @@ This project's stricter conventions for generated agents (plan of 5 Nov 2026; Wa
 
 ### Goal/desired representation
 
-**L6P-004** (Requirement, Must, convention, formerly GOL-006) — Every task declares its goal as a ^desired structure plus one success rule, and the agent halts when the goal holds at the top state, whatever the selection method.
+**L6P-004** (Requirement, Must, convention, formerly GOL-006) — Every task declares its goal as a ^desired structure plus one success rule, and the agent halts when the goal holds at the top state, whatever the selection method. Exceptions: an environment that signals the end of the task instance (L3-093), and an ongoing agent (World-Conventions L8-031).
 
 *Rationale:* Uniform goal handling across variants; reachability can be checked.
 
@@ -4077,7 +4077,7 @@ This project's stricter conventions for generated agents (plan of 5 Nov 2026; Wa
 
 ### Rule: state elaboration
 
-**L6P-005** (Requirement, Must, convention, formerly ELB-006) — Derived attributes are computed only by elaborations, only from non-derived attributes (stratified), and never set by operator application.
+**L6P-005** (Requirement, Must, convention, formerly ELB-006) — Derived attributes are computed only by elaborations, only from non-derived attributes (stratified), and never set by operator application. Exception: a feature that can only be computed from the absence of structure is a maintained attribute or count, set by the operator applications that change it (World-Conventions L3-031, L3-100, L5-008).
 
 *Rationale:* Unique fixed point; no support conflicts.
 
