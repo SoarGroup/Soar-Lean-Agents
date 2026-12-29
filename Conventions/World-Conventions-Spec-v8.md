@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 20:20 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 21:28 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -10090,7 +10090,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 ### Rule: operator evaluation/selection
 
-**L22-003** (Requirement, library: agent-world, status: Accepted) — A model can always act and never looks ahead itself. In a substate with ^agent-model true every proposal is made indifferent (a library rule), so the model chooses at random among the actions the agent's own preferences leave best, and never ties. Nothing is learned from a result that depends on such a random choice (L3-073). The task declares the other agent's default action, which the model proposes with a worst preference; the English states it. Models that look ahead themselves are a possible later extension, not part of this row.
+**L22-003** (Requirement, library: agent-world, status: Accepted) — A model can always act and never looks ahead itself. In a substate with ^agent-model true every proposal gets a numeric-indifferent preference (a library rule), so the model chooses at random among the actions the agent's own preferences leave best, and never ties. So L3-073 applies to its choices, and the row needs no rule of its own about learning. The task declares the other agent's default action, which the model proposes with a worst preference; the English states it. Models that look ahead themselves are a possible later extension, not part of this row.
 
 *Rationale:* Without a default action a model with nothing to do falls into nested state no-changes; a tie in a model would start a look-ahead within the look-ahead.
 
@@ -10100,7 +10100,7 @@ Holds when an agent models other agents (the Multi-agent sheet). Added 9 Dec 202
 
 *Task supplies:* yes (the default action)
 
-*Library rules:* Planned: agent-world indifference in ^agent-model substates (Soar – To-do row 73)
+*Library rules:* Planned: agent-world numeric-indifferent preferences in ^agent-model substates (Soar – To-do row 73)
 
 *English form:* When nothing else applies, &lt;other agent&gt; &lt;default action&gt;.
 
