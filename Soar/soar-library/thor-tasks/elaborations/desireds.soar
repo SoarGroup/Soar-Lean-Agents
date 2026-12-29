@@ -1,4 +1,4 @@
-## desireds.soar -- thor-tasks: 93 elaborations.
+## desireds.soar -- thor-tasks: 15 elaborations.
 
 ## Elaborate desireds better-lower -> sets better, best.
 sp {thor-tasks*elaborate*desireds*better-lower
@@ -6,26 +6,6 @@ sp {thor-tasks*elaborate*desireds*better-lower
 -->
    (<desireds> ^better lower
                ^best 0)
-}
-
-## Elaborate desired reachable-potato-class -> sets desireds, desired, desired-count ....
-## Go to the potato
-## Uses world-context to define potato as class instead of potato handle
-sp {thor-tasks*elaborate*desired*reachable-potato-class
-   (state <s> ^name thor-soar
-              ^superstate nil
-              ^flags.desired-selection reachable-potato-class)
--->
-   (<s> ^desireds <desireds>)
-   (<desireds> ^desired <desired>
-               ^desired-count 1
-               ^world-context.objects.object <object-potato>)
-   (<desired> ^object <object>)
-   (<object> ^object-handle |unanchored-object-handle|
-             ^reachable true)
-   (<object-potato> ^class potato
-                    ^object-handle |unanchored-object-handle|
-                    ^anchored false)
 }
 
 ## Elaborate desired holding-potato-class -> sets desireds, desired, desired-count ....
@@ -43,50 +23,6 @@ sp {thor-tasks*elaborate*desired*holding-potato-class
    (<object-potato> ^class potato
                     ^object-handle |unanchored-object-handle|
                     ^anchored false)
-}
-
-## Elaborate desired turn-off-lightswitch-class -> sets desireds, desired, desired-count ....
-## Turn off the lightswitch
-sp {thor-tasks*elaborate*desired*turn-off-lightswitch-class
-   (state <s> ^name thor-soar
-              ^superstate nil
-              ^flags.desired-selection turn-off-lightswitch-class)
--->
-   (<s> ^desireds <desireds>)
-   (<desireds> ^desired.object <object>
-               ^desired-count 1
-               ^world-context.objects.object <object-lightswitch>)
-   (<object> ^object-handle |unanchored-lightswitch-handle|
-             ^activated false)
-   (<object-lightswitch> ^class lightswitch
-                         ^object-handle |unanchored-lightswitch-handle|
-                         ^anchored false)
-}
-
-## Elaborate desired potato-in-microwave-class -> sets desireds, desired, world-context ....
-## Put the potato in the microwave
-sp {thor-tasks*elaborate*desired*potato-in-microwave-class
-   (state <s> ^name thor-soar
-              ^superstate nil
-              ^flags.desired-selection potato-in-microwave-class)
--->
-   (<s> ^desireds <desireds>)
-   (<desireds> ^desired <desired1>
-               ^world-context <world-context>
-               ^desired-count 1)
-   (<desired1> ^in <in>)
-   (<world-context> ^objects <objects>)
-   (<objects> ^object <object1> <object2>)
-   (<object1> ^anchored false
-              ^class potato
-              ^object-handle object-1)
-   (<object2> ^anchored false
-              ^class microwave
-              ^object-handle object-2)
-   (<in> ^argument1 <object3>
-         ^argument2 <object4>)
-   (<object3> ^object-handle object-1)
-   (<object4> ^object-handle object-2)
 }
 
 ## Elaborate desired get-egg-in-fridge-class -> sets desireds, desired, desired-count ....

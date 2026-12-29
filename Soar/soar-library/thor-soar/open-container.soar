@@ -103,7 +103,7 @@ sp {thor-soar*compare*open-container*indifferent
    (<s> ^operator <op1> = <op2>)
 }
 
-## Preference for open-container better-than go-to.
+## Preference for open-container better-than go-to: open the container that holds an object before going to the object.
 sp {thor-soar*compare*open-container*better-than*go-to
    (state <s> ^problem-space.name thor-world
               ^flags.task-search-control true
@@ -111,7 +111,7 @@ sp {thor-soar*compare*open-container*better-than*go-to
               ^operator <op1> +
                         { <> <op1> <op2> }  +)
    (<in> ^argument1.object-handle <knife>
-         ^argument2.object-handle <containter>)
+         ^argument2.object-handle <container>)
    (<op1> ^name open-container
           ^argument1.object-handle <container>)
    (<op2> ^name go-to

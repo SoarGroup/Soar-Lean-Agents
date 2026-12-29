@@ -2,7 +2,11 @@
 
 ## ==== failed grounding (from selection-world, v2.50) ====
 
-## Elaborate selection super-desired explore-closed-receptacles failed-grounding -> sets desired, preferred-desired.
+## Elaborate selection super-desired explore-closed-receptacles failed-grounding -> sets desired, preferred-desired, uncounted-desired.
+## The object whose grounding failed becomes a desired of its own, so that operators that find it are proposed and preferred.
+## It is an addition to the task's desireds, and is not in ^desired-count: ^uncounted-desired names it, and it is never marked
+## achieved (elaborations/info-desireds.soar; L8-003, L14-067). If it were, finding the object would count as achieving one of
+## the task's desireds, and could end the task early (v2.65).
 sp {object-world*elaborate*selection*failed-grounding*preferred-desired
    :default
    (state <s> ^name selection
@@ -12,5 +16,6 @@ sp {object-world*elaborate*selection*failed-grounding*preferred-desired
                  ^desireds.duplicate-of <desireds>)
 -->
    (<desireds> ^desired <desired>
-               ^preferred-desired <desired>)
+               ^preferred-desired <desired>
+               ^uncounted-desired <desired>)
    (<desired> ^info <info>)}

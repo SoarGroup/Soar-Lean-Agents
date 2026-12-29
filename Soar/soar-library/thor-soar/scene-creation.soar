@@ -166,7 +166,7 @@ sp {thor-soar*elaborate*scene-creation*open-true
 }
 
 ## Elaborate scene-creation scene-attribute-value false2 -> sets contains-object-handle.
-## Needs work - 1635 no SC, no Frustum
+## The object no longer lists an object that the scene has in or on another one.
 sp {thor-soar*elaborate*scene-creation*scene-attribute-value*false2
    :o-support
    (state <s> ^problem-space.name thor-world
@@ -177,8 +177,12 @@ sp {thor-soar*elaborate*scene-creation*scene-attribute-value*false2
    (<relation> ^argument1.object-handle <object-handle-contained>
                ^argument2.object-handle <object-handle-container>)
    (<object-int> ^object-handle <> <object-handle-container>
-                -^derived-from-input.contains-object-handle <object-handled-contained>
+                -^derived-from-input.contains-object-handle <object-handle-contained>
                  ^contains-object-handle <object-handle-contained>)
+  -{(<scene> ^objects.object <contained>)          # it lists the object under its input-link name (reidentify-objects)
+    (<contained> ^object-handle <object-handle-contained>
+                 ^percept-handle <percept>)
+    (<object-int> ^derived-from-input.contains-object-handle <percept>)}
 -->
    (<object-int> ^contains-object-handle <object-handle-contained> -)
 }

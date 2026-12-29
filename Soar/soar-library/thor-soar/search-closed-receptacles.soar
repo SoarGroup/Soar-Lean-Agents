@@ -124,12 +124,13 @@ sp {thor-soar*propose*search-closed-receptacles*info*storage-location
 ## Propose search-closed-receptacles.
 sp {thor-soar*propose*search-closed-receptacles*info*object-handle
    (state <s> ^problem-space.name thor-world
-              ^desireds.desired.info.<< unanchored-object anchored-object >> <anchored-object>
+              ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
               ^flags.view-frustum true
               ^memory-exhausted <anchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
+   (<desired> ^info.<< unanchored-object anchored-object >> <anchored-object>)
    (<anchored-object> ^object-handle <object-handle>
                       -^surface true
                       -^receptacle true
@@ -169,12 +170,13 @@ sp {thor-soar*propose*search-closed-receptacles*info*object-handle
 ## Propose search-closed-receptacles.
 sp {thor-soar*propose*search-closed-receptacles*info*object-handle*storage-known
    (state <s> ^problem-space.name thor-world
-              ^desireds.desired.info.anchored-object <anchored-object>
+              ^desireds.desired <desired>
               ^quiescence t
               ^world.real true
               ^flags.view-frustum true
               ^memory-exhausted <anchored-object>   # semantic memory is not asked (flag), or it had nothing
               ^external-top-state.scene.objects.object <object>)
+   (<desired> ^info.anchored-object <anchored-object>)
    (<anchored-object> ^object-handle <object-handle>
                       ^storage-location.class-handle <storage-class>)
    (<object> ^receptacle true

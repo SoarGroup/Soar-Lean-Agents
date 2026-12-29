@@ -13,9 +13,9 @@ sp {thor-soar*elaborate*explore-receptacles*desired
 ## Propose explore-receptacles.
 sp {thor-soar*propose*explore-receptacles
    (state <s> ^problem-space.name thor-world
-              ^desireds.desired.explore-receptacles true
-            #  ^flags.explore-receptacles true
+              ^desireds.desired <desired>
               ^scene.objects <objects>)
+   (<desired> ^explore-receptacles true)
    (<objects> ^object <object>)
    (<object> ^receptacle true
              ^openable true
