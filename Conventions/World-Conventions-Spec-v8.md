@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 02:32 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 02:54 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -5171,7 +5171,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L8-038** (Choice, library: agent-world, status: Accepted) — Standing desireds. A desireds structure marked ^standing true holds conditions to keep for the whole run, not a goal to reach: achieving all of them does not end the task, and losing one makes it unachieved again (achievement is elaborated, L8-004). ^standing is always true or false on the desireds of the top state: the library gives false to desireds that are not marked true (L3-052, L6-020). agent-world\*propose\*goal-completed tests ^standing false, so it is not proposed for standing desireds; termination desireds (L8-028), a repeat count of 0 (L8-029) and ^failure (L19-001) still end the task. Standing is marked on the whole structure, not on single desireds; the agent is ongoing (L8-031).
+**L8-038** (Choice, library: agent-world, status: Accepted) — Standing desireds. A desireds structure marked ^standing true holds conditions to keep for the whole run, not a goal to reach: achieving all of them does not end the task, and losing one makes it unachieved again (achievement is elaborated, L8-004). ^standing is always true or false on a state's desireds: the library gives false to desireds that are not marked true (L3-052, L6-020). Look-ahead returns no success when they are all achieved (L14-076). agent-world\*propose\*goal-completed tests ^standing false, so it is not proposed for standing desireds; termination desireds (L8-028), a repeat count of 0 (L8-029) and ^failure (L19-001) still end the task. Standing is marked on the whole structure, not on single desireds; the agent is ongoing (L8-031).
 
 *Rationale:* An agent in a world with no end state (a TankSoar tank, which plays until the game ends) keeps conditions true, such as health and energy above thresholds; with ordinary desireds it would end its task, and with desireds from elaboration halt (L19-004), the first time all were achieved.
 
@@ -7510,7 +7510,7 @@ Holds when the selection-world selection space is in use.
 
 *Source:* JL, 4 Dec 2026 (selection-world review)
 
-**L14-076** (Requirement, library: selection-world, capacity: selection-world, status: Accepted) — Standing desireds are evaluated with numbers. A task with standing desireds (L8-038) that uses look-ahead defines the value of an outcome, stated in its English as a scoring rule. The value is elaborated as ^numeric-value on the evaluation state (L14-032) once the step's outcome is known (in a multi-agent task, after the other agents' actions, L22-004), computed from the world copy (L7-045), with ^better higher or lower on the desireds (L14-008). There is no library default value.
+**L14-076** (Requirement, library: selection-world, capacity: selection-world, status: Accepted) — Standing desireds are evaluated with numbers. A task with standing desireds (L8-038) that uses look-ahead defines the value of an outcome, stated in its English as a scoring rule. The value is elaborated as ^numeric-value on the evaluation state (L14-032) once the step's outcome is known (in a multi-agent task, after the other agents' actions, L22-004), computed from the world copy (L7-045), with ^better higher or lower on the desireds (L14-008). There is no library default value. Look-ahead does not return success for standing desireds, even when all are achieved in the look-ahead state.
 
 *Rationale:* Standing desireds never succeed or fail, so look-ahead has nothing else to compare.
 
@@ -7520,7 +7520,7 @@ Holds when the selection-world selection space is in use.
 
 *Task supplies:* yes
 
-*Library rules:* None
+*Library rules:* selection-world\*apply\*evaluate-operator\*symbolic-evaluation\*from-subgoal\*success, \*success\*state-value, \*success\*cost-cap; selection-world\*apply\*evaluate-operator\*numeric-evaluation-return\*path-cost, \*path-cost\*cost-cap, \*net-value (each tests ^standing false)
 
 *English form:* It scores a situation as &lt;scoring rule&gt;; higher is better.
 

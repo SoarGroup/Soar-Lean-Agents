@@ -3,6 +3,17 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.64 — look-ahead does not count standing desireds as a success (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026; World-Conventions L14-076, L8-038). Standing desireds are conditions to keep, not a goal to reach, so the outcomes of look-ahead are compared by the task's ^numeric-value. In v2.63, look-ahead returned success as soon as they were all achieved. When they hold already, that was before the evaluated operator's outcome was known, and every candidate got the same value.
+- **selection-world, evaluate-operator/elaborations.soar**. The six rules that return a success test ^standing false on the evaluation's desireds: selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success, *success*state-value and *success*cost-cap, and *numeric-evaluation-return*path-cost, *path-cost*cost-cap and *net-value. ^standing is copied to the evaluation's and the look-ahead state's desireds with ^better and ^best (two rules).
+- **agent-world*elaborate*state*desireds*standing*false** gives false in every state, not only on the top state, because a tie can be in the substate of an operator whose preconditions are the state's desireds.
+- **Unchanged**: a state whose standing desireds are all achieved still has ^success, which also tells stuck detection (L19-007) that nothing is wrong. So with ^flags.rl true it still gives the reward of 1.
+- **For a task with standing desireds and look-ahead**: it has to supply ^numeric-value (L14-076, no library default). Without it, look-ahead has nothing to return and searches to the maximum depth.
+- Datamaps: no change; 0 missing attributes. No rule added or renamed.
+- **Tests** (29 Dec 2026, compared with v2.63 run the same way). New case (Soar-library-dev/testset/standing-desireds/look_ahead.py), 7 agents with learning off and on, all pass; the 4 with standing desireds fail in v2.63, where the agent chooses the lower score in some rounds. case.py passes. Library test set v1.54 on soar-sml 9.6.5: the 396 tests that load the library have the same decisions, elaboration cycles, halting, operator traces and outputs. 91 Rosie, web and From-English agents, seed 1: the same outcomes, decisions and actions (two Mastermind variants give no output in the runner, in both versions). Thor internal simulator, 84 tasks: the same results and decision counts with the view frustum on (81 succeed) and off (82).
+- **Release steps not done**: baselines and test set zip, release zip, families, PDDL tasks, SoarLean builds, AI2-THOR.
+
 ## v2.63 — standing desireds (candidate, 29 December 2026)
 
 - **Why** (JL, 8 and 29 Dec 2026; World-Conventions L8-038). A desireds structure marked ^standing true holds conditions to keep for the whole run (a TankSoar tank keeps its health, energy and missiles up), not a goal to reach. The convention was accepted, but its rule was only in the separate v2.52 candidate.
