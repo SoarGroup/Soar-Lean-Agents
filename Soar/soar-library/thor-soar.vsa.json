@@ -1094,8 +1094,16 @@
       "toId": "a20be020139c5fa8bade26420ca3ac0d"
      },
      {
+      "name": "dirty-dishes-in-dishwasher",
+      "toId": "c54ec79272285e65a654c257f962e34c"
+     },
+     {
       "name": "discarded",
       "toId": "a20be020139c5fa8bade26420ca3ac0d"
+     },
+     {
+      "name": "dishes-clean",
+      "toId": "c4b2ee8188a354df9bf160fb41ce52bc"
      },
      {
       "name": "disjunction",
@@ -1274,6 +1282,14 @@
      {
       "name": "completed-task",
       "toId": "a8a639afa66b5ba5aff18c3ec8a54990"
+     },
+     {
+      "name": "dirty-dishes-in-dishwasher",
+      "toId": "c54ec79272285e65a654c257f962e34c"
+     },
+     {
+      "name": "dishes-clean",
+      "toId": "c4b2ee8188a354df9bf160fb41ce52bc"
      },
      {
       "name": "explore-receptacles",
@@ -1731,6 +1747,14 @@
      {
       "name": "completed-task",
       "toId": "a8a639afa66b5ba5aff18c3ec8a54990"
+     },
+     {
+      "name": "dirty-dishes-in-dishwasher",
+      "toId": "c54ec79272285e65a654c257f962e34c"
+     },
+     {
+      "name": "dishes-clean",
+      "toId": "c4b2ee8188a354df9bf160fb41ce52bc"
      },
      {
       "name": "explore-receptacles",
@@ -2222,6 +2246,14 @@
       "toId": "a8a639afa66b5ba5aff18c3ec8a54990"
      },
      {
+      "name": "dirty-dishes-in-dishwasher",
+      "toId": "c54ec79272285e65a654c257f962e34c"
+     },
+     {
+      "name": "dishes-clean",
+      "toId": "c4b2ee8188a354df9bf160fb41ce52bc"
+     },
+     {
       "name": "explore-receptacles",
       "toId": "c38aa98736af56f8b7e59dc1ce8390ea"
      },
@@ -2576,6 +2608,14 @@
      {
       "name": "completed-task",
       "toId": "a8a639afa66b5ba5aff18c3ec8a54990"
+     },
+     {
+      "name": "dirty-dishes-in-dishwasher",
+      "toId": "c54ec79272285e65a654c257f962e34c"
+     },
+     {
+      "name": "dishes-clean",
+      "toId": "c4b2ee8188a354df9bf160fb41ce52bc"
      },
      {
       "name": "explore-receptacles",
@@ -3641,8 +3681,16 @@
       "toId": "a20be020139c5fa8bade26420ca3ac0d"
      },
      {
+      "name": "dirty-dishes-in-dishwasher",
+      "toId": "c54ec79272285e65a654c257f962e34c"
+     },
+     {
       "name": "discarded",
       "toId": "a20be020139c5fa8bade26420ca3ac0d"
+     },
+     {
+      "name": "dishes-clean",
+      "toId": "c4b2ee8188a354df9bf160fb41ce52bc"
      },
      {
       "name": "disjunction",
@@ -4127,6 +4175,21 @@
    {
     "id": "f5fb7fb8435152188624fbd505c0aead",
     "type": "STRING"
+   },
+   {
+    "id": "c54ec79272285e65a654c257f962e34c",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
+    ]
+   },
+   {
+    "id": "c4b2ee8188a354df9bf160fb41ce52bc",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
    },
    {
     "id": "6e8b62ecb4065df7942b9d39cc84f508",
@@ -6669,6 +6732,10 @@
       "toId": "5698f4f9418f55c281ab0cd0ca2821df"
      },
      {
+      "name": "activate-machine",
+      "toId": "a3d43e740a025516b640e2cc912ed4c5"
+     },
+     {
       "name": "step-cost",
       "toId": "afba20771d3f5537b1dc8db61b8bc112"
      },
@@ -6958,6 +7025,7 @@
      "attend-object",
      "break-object",
      "clean-counters",
+     "clean-dishwasher",
      "clean-object",
      "close-container",
      "cook-microwave",
@@ -7589,6 +7657,13 @@
    },
    {
     "id": "5698f4f9418f55c281ab0cd0ca2821df",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
+    ]
+   },
+   {
+    "id": "a3d43e740a025516b640e2cc912ed4c5",
     "type": "ENUMERATION",
     "choices": [
      "true"
@@ -16774,6 +16849,283 @@
    {
     "id": "ffeb07a8f0965d98bb88ff880990d282",
     "type": "INTEGER"
+   },
+   {
+    "id": "4818c4d16385516498681a952c5b4106",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "argument1",
+      "toId": "a6c80c1259795252aadb63d0dbadbf3d"
+     },
+     {
+      "name": "choices",
+      "toId": "e6837001108b5b68b038296863539479"
+     },
+     {
+      "name": "desireds",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "dirty-location",
+      "toId": "cdbb44c7d9e855d7aa882c637bd5114b"
+     },
+     {
+      "name": "epmem",
+      "toId": "50d4265c0bf7542ebb50728ac3e6d49c"
+     },
+     {
+      "name": "impasse",
+      "toId": "039c7d5a4c195f7b8fef38a36a0a9cec"
+     },
+     {
+      "name": "name",
+      "toId": "2feb6930c6b15bdc9076a367f2c79e13"
+     },
+     {
+      "name": "operator",
+      "toId": "c6fe881f23155f35a90cc133744df06c"
+     },
+     {
+      "name": "operator",
+      "toId": "f720ffe93df35ef0af1c8701b81a2a12"
+     },
+     {
+      "name": "problem-space",
+      "toId": "759720620e04546c86356256b84e7365"
+     },
+     {
+      "name": "quiescence",
+      "toId": "88fdffa5a0e056ec84d0e60eef34465f"
+     },
+     {
+      "name": "reward-link",
+      "toId": "5466c612fafc569cb1e6539cab676c85"
+     },
+     {
+      "name": "smem",
+      "toId": "02ecc5a490e15883a4d5e51325472d21"
+     },
+     {
+      "name": "superstate",
+      "toId": "aeead0a5f3bc4045ad66c8786191635e"
+     },
+     {
+      "name": "top-state",
+      "toId": "aeead0a5f3bc4045ad66c8786191635e"
+     },
+     {
+      "name": "type",
+      "toId": "4e9448d07c8d5149b9c5b1c2352553aa"
+     },
+     {
+      "name": "world",
+      "toId": "c09feb3b702b540c925afa2ff65f9505"
+     }
+    ]
+   },
+   {
+    "id": "e6837001108b5b68b038296863539479",
+    "type": "ENUMERATION",
+    "choices": [
+     "constraint-failure",
+     "multiple",
+     "none"
+    ]
+   },
+   {
+    "id": "cdbb44c7d9e855d7aa882c637bd5114b",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
+    ]
+   },
+   {
+    "id": "50d4265c0bf7542ebb50728ac3e6d49c",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "command",
+      "toId": "f8f327963a335d2382691b3f5e789661"
+     },
+     {
+      "name": "present-id",
+      "toId": "7e917127b1f957d587c6a22d85a0b85a"
+     },
+     {
+      "name": "result",
+      "toId": "b0e7d942910a5b6db84586c2df6a737a"
+     }
+    ]
+   },
+   {
+    "id": "f8f327963a335d2382691b3f5e789661",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "7e917127b1f957d587c6a22d85a0b85a",
+    "type": "INTEGER"
+   },
+   {
+    "id": "b0e7d942910a5b6db84586c2df6a737a",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "039c7d5a4c195f7b8fef38a36a0a9cec",
+    "type": "ENUMERATION",
+    "choices": [
+     "conflict",
+     "constraint-failure",
+     "no-change",
+     "tie"
+    ]
+   },
+   {
+    "id": "2feb6930c6b15bdc9076a367f2c79e13",
+    "type": "ENUMERATION",
+    "choices": [
+     "clean-dishwasher"
+    ]
+   },
+   {
+    "id": "c6fe881f23155f35a90cc133744df06c",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "name",
+      "toId": "de7a1b8c159155378330ba3bba98e880"
+     }
+    ]
+   },
+   {
+    "id": "de7a1b8c159155378330ba3bba98e880",
+    "type": "ENUMERATION",
+    "choices": [
+     "put-dirty-object-in-dishwasher"
+    ]
+   },
+   {
+    "id": "f720ffe93df35ef0af1c8701b81a2a12",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "action-handle",
+      "toId": "9f96bf0af58e5fec8ed96d68c7f33c5a"
+     },
+     {
+      "name": "actions",
+      "toId": "d2eec3b33bb15eaf80d55dfd14221562"
+     },
+     {
+      "name": "argument-count",
+      "toId": "4676c6cd8720544baa8e2aaf051f9836"
+     },
+     {
+      "name": "argument1",
+      "toId": "a20be020139c5fa8bade26420ca3ac0d"
+     },
+     {
+      "name": "desireds",
+      "toId": "617ad6fadc334e18bed5d22196da76b0"
+     },
+     {
+      "name": "name",
+      "toId": "4a122e6f599856b3900d0802456e3641"
+     },
+     {
+      "name": "pre-conditions-satisfied",
+      "toId": "3788d5dc00885026b2ec82c21948f48c"
+     },
+     {
+      "name": "super-desired",
+      "toId": "044918e5195157afbb71ad8c7753105c"
+     }
+    ]
+   },
+   {
+    "id": "4a122e6f599856b3900d0802456e3641",
+    "type": "ENUMERATION",
+    "choices": [
+     "turn-on-dishwasher"
+    ]
+   },
+   {
+    "id": "759720620e04546c86356256b84e7365",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "name",
+      "toId": "e7985df2093a548e83fa52b9e22df7dc"
+     }
+    ]
+   },
+   {
+    "id": "e7985df2093a548e83fa52b9e22df7dc",
+    "type": "STRING"
+   },
+   {
+    "id": "88fdffa5a0e056ec84d0e60eef34465f",
+    "type": "ENUMERATION",
+    "choices": [
+     "t"
+    ]
+   },
+   {
+    "id": "5466c612fafc569cb1e6539cab676c85",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "reward",
+      "toId": "ba58255cf5bc56869f1e476975c3233c"
+     }
+    ]
+   },
+   {
+    "id": "ba58255cf5bc56869f1e476975c3233c",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "value",
+      "toId": "9d6c1fd50cb45d558c49bdcfd1a851a4"
+     }
+    ]
+   },
+   {
+    "id": "9d6c1fd50cb45d558c49bdcfd1a851a4",
+    "type": "FLOAT"
+   },
+   {
+    "id": "02ecc5a490e15883a4d5e51325472d21",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "command",
+      "toId": "2e32d9511eaa5000a286c6f11863858c"
+     },
+     {
+      "name": "result",
+      "toId": "0f806b7e267855ed81b2708f147ad4cd"
+     }
+    ]
+   },
+   {
+    "id": "2e32d9511eaa5000a286c6f11863858c",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "0f806b7e267855ed81b2708f147ad4cd",
+    "type": "SOAR_ID",
+    "outEdges": []
+   },
+   {
+    "id": "4e9448d07c8d5149b9c5b1c2352553aa",
+    "type": "ENUMERATION",
+    "choices": [
+     "state"
+    ]
    }
   ]
  },
@@ -17288,6 +17640,22 @@
     ],
     "dmId": "946f03b70088532c90cdef00511bf8f4",
     "file": "clean-counters.soar"
+   },
+   {
+    "folder": "clean-dishwasher",
+    "id": "946465c97bd25904b0d14ae581b1c7c8",
+    "name": "clean-dishwasher",
+    "type": "HIGH_LEVEL_OPERATOR",
+    "children": [
+     {
+      "file": "elaborations.soar",
+      "id": "b8d399a3e9da5530961e5706656ec2f3",
+      "name": "elaborations",
+      "type": "FILE_OPERATOR"
+     }
+    ],
+    "dmId": "4818c4d16385516498681a952c5b4106",
+    "file": "clean-dishwasher.soar"
    },
    {
     "folder": "elaborations",

@@ -137,12 +137,13 @@ these names. Run the script again for each release.
 | `^waiting-command` | agent-world |
 | `^world` | agent-world, object-world, selection-world, thor-soar |
 
-## Names the library also uses on operators (17)
+## Names the library also uses on operators (18)
 
 An operator may have these, with the meaning the library gives them.
 
 | Attribute | Projects whose rules use it on a state |
 |---|---|
+| `^argument1` | thor-soar |
 | `^attribute` | agent-world, object-world, selection-world, soar-base, thor-soar |
 | `^completed-operator` | agent-world |
 | `^cost-cap` | selection-world |

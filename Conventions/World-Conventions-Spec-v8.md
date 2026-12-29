@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 15:24 by `gen_spec.py` from `World-Conventions-v6.xlsx` (721 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 16:43 by `gen_spec.py` from `World-Conventions-v6.xlsx` (721 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9485,7 +9485,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Desireds
 
-**L20-046** (Library definition, library: thor-soar, status: Accepted) — Thor-specific desired kinds: ^stored, ^clean-counters, ^close-doors, ^explore-receptacles and ^visited-all-objects. Each is pursued by its own Thor operator or attention rules and achieved by Thor achievement rules. They are not among the forms the look-ahead copy preserves (L8-016), so a task that uses them is not planned by look-ahead for that desired.
+**L20-046** (Library definition, library: thor-soar, status: Accepted) — Thor-specific desired kinds: ^stored, ^clean-counters, ^close-doors, ^explore-receptacles and ^visited-all-objects. Each is pursued by its own Thor operator or attention rules and achieved by Thor achievement rules. They are not among the forms the look-ahead copy preserves (L8-016), so a task that uses them is not planned by look-ahead for that desired. The operator clean-dishwasher is proposed for an unachieved ^dishes-clean, which no task makes. A task that uses it makes the desired and marks it achieved and unachieved itself.
 
 *Rationale:* Thor tasks that are procedures (store, clean the counters, close the doors, explore) rather than object states.
 
@@ -9560,7 +9560,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) 'Go-to', 'Break'; agent-world/elaborations/external-operator-application.soar header comment ('Will not work for operators not in the constant-map')
 
-**L20-012** (Library definition, library: thor-soar, status: Accepted, formerly W-TOP-022) — Thor-Soar's task operators (proposed with ^task-operator true): actions: break-object, clean-object, close-container, dirty-object, empty-object, fill-object, get-object, go-to, look-at, open-container, put-in, put-on, slice-object, turn-on, turn-off; composite cooking operators (L20-013): cook-microwave, cook-stove, make-coffee, toast; complex actions (timed with ^constants.complex-action-time): discard, store; navigation and search: drive, turn, turn-90, turn-180, turn-270, turn-360, look, search-closed-receptacles, search-open-surfaces (L20-058), visit-all-objects; exploration: explore-new-class, explore-receptacles, explore-test-action-success-undo; grounding in look-ahead: assume-successful-grounding (proposed by object-world, L13-016). toggle-object, named in thor.txt, does not exist.
+**L20-012** (Library definition, library: thor-soar, status: Accepted, formerly W-TOP-022) — Thor-Soar's task operators (proposed with ^task-operator true): actions: break-object, clean-object, close-container, dirty-object, empty-object, fill-object, get-object, go-to, look-at, open-container, put-in, put-on, slice-object, turn-on, turn-off; composite cooking operators (L20-013): cook-microwave, cook-stove, make-coffee, toast; complex actions (timed with ^constants.complex-action-time): clean-dishwasher (kept, but nothing proposes it now: L20-046), discard, store; navigation and search: drive, turn, turn-90, turn-180, turn-270, turn-360, look, search-closed-receptacles, search-open-surfaces (L20-058), visit-all-objects; exploration: explore-new-class, explore-receptacles, explore-test-action-success-undo; grounding in look-ahead: assume-successful-grounding (proposed by object-world, L13-016). toggle-object, named in thor.txt, does not exist.
 
 *Rationale:* Defines the innate Thor action vocabulary.
 

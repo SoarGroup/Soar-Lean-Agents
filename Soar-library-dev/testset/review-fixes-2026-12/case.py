@@ -9,7 +9,7 @@ library's files, builds the state they test, runs one or two decisions and looks
   D4-...                     a task defines one ^desireds
   D5-...                     the proposals' ^super-desired is the desired that they serve
   D6-moved, D6-listed, D6-percept   ^contains-object-handle goes when the object is elsewhere, stays while it is listed
-  (D7, clean-dishwasher's dirty objects, went with that operator in v2.69)
+  D7-out, D7-in              a desired for each dirty object that is not in the dishwasher, compared by handle
 Usage: python case.py LIBDIR [CASE]     (needs soar-sml; without CASE runs them all; exit code 1 if one fails)"""
 import sys, subprocess, re, os
 OW, TS, AW = 'object-world/', 'thor-soar/', 'agent-world/elaborations/'
@@ -29,8 +29,10 @@ D5 = PS + '''(<s> ^quiescence t ^desireds <ds> ^external-top-state <s> ^memory-e
  (<d2> ^other true) (<so> ^object <r>) (<r> ^object-handle drawer1 ^class drawer ^receptacle true ^openable true) (<a> ^object-handle knife) '''
 D6 = PS + '''(<so> ^object <pan> <e>) (<e> ^object-handle egg %s) (<pan> ^object-handle pan ^contains-object-handle egg ^derived-from-input <di>)
  (<di> ^contains-object-handle fork %s) (<sc> ^on <on>) (<on> ^argument1 <e> ^argument2 <pl>) (<pl> ^object-handle plate)'''
+D7 = '''(<s> ^name clean-dishwasher ^problem-space <p> ^argument1 <dw> ^world <w> ^desireds <ds>) (<p> ^name clean-dishwasher) (<dw> ^object-handle dw)
+ (<ds> ^desired <d>) (<d> ^dirty-dishes-in-dishwasher true) (<w> ^anchored-world true ^objects <wo>) (<wo> ^object <pl>) (<pl> ^object-handle plate ^dirty true) %s'''
 ON, SC, SEARCH, OC = TS+'elaborations/on-location.soar', TS+'scene-creation.soar', TS+'search-closed-receptacles.soar', TS+'open-container.soar'
-LOC = 'thor-soar*elaborate*on-location'
+LOC, CD = 'thor-soar*elaborate*on-location', 'thor-soar*elaborate*clean-dishwasher*substate*desired-dirty-in-dishwasher'
 G = [(OW+'Impasse__Operator_Tie/elaborations.soar', '*'), (OW+'elaborations/info-desireds.soar', '*'), (AW+'achieved-desireds.soar', '*')]
 OPEN = [(OC, 'thor-soar*compare*open-container*better-than*go-to')]; F2 = [(SC, 'thor-soar*elaborate*scene-creation*scene-attribute-value*false2')]
 def rel(*k): return [(ON, LOC + x) for x in k]
@@ -52,7 +54,9 @@ C = {
  'D5-explore': ([(TS+'explore-receptacles.soar', 'thor-soar*propose*explore-receptacles')], D5 + '(<d> ^explore-receptacles true)', KNIFE % 'explore-receptacles', True),
  'D6-moved':   (F2, D6 % ('', ''), '(<s> ^scene.objects.object.contains-object-handle egg)', False),
  'D6-listed':  (F2, D6 % ('', '^contains-object-handle egg'), '(<s> ^scene.objects.object.contains-object-handle egg)', True),
- 'D6-percept': (F2, D6 % ('^percept-handle egg2', '^contains-object-handle egg2'), '(<s> ^scene.objects.object.contains-object-handle egg)', True)}
+ 'D6-percept': (F2, D6 % ('^percept-handle egg2', '^contains-object-handle egg2'), '(<s> ^scene.objects.object.contains-object-handle egg)', True),
+ 'D7-out':     ([(TS+'clean-dishwasher/elaborations.soar', CD)], D7 % '', '(<s> ^desireds.desired.in)', True),
+ 'D7-in':      ([(TS+'clean-dishwasher/elaborations.soar', CD)], D7 % '(<w> ^in <i>) (<i> ^argument1 <pl> ^argument2 <dw2>) (<dw2> ^object-handle dw)', '(<s> ^desireds.desired.in)', False)}
 for t in ('reachable-potato-class', 'turn-off-lightswitch-class', 'potato-in-microwave-class'):
     C['D4-' + t] = ([('thor-tasks/elaborations/desireds.soar', '*'), ('thor-tasks/elaborations/desireds-single.soar', '*')],
                     f'(<s> ^name thor-soar ^flags <f>) (<f> ^desired-selection {t})', '(<s> ^desireds <a> { <> <a> <b> })', False)

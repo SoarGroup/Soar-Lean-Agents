@@ -31,6 +31,10 @@ source clean-counters.soar
 pushd clean-counters
 source clean-counters_source.soar
 popd
+source clean-dishwasher.soar
+pushd clean-dishwasher
+source clean-dishwasher_source.soar
+popd
 source clean-object.soar
 source close-container.soar
 source cook-microwave.soar
