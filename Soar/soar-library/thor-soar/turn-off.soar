@@ -1,4 +1,4 @@
-## turn-off.soar -- thor-soar: 2 proposals, 2 applications.
+## turn-off.soar -- thor-soar: 2 proposals, 1 application.
 
 ## Propose turn-off.
 sp {thor-soar*propose*turn-off*mea
@@ -47,34 +47,6 @@ sp {thor-soar*apply*turn-off*internal
    (log 1 (crlf) |Apply Turn-off: | <object-handle> | internal.|)
    (<object> ^activated false
                         true -)
-}
-
-## Apply turn-off -> sets cook-state, future-event, time.
-sp {thor-soar*apply*turn-off*stoveknob-internal
-#   :interrupt
-   (state <s> ^problem-space.name thor-world
-              ^operator <operator>
-              ^internal-actions true
-              ^world <world>)
-   (<world> ^future-event <future-event>)
-   (<operator> ^name turn-off
-               ^argument1 <stoveknob-object>
-               ^pre-conditions-satisfied true)
-   (<future-event> ^argument1 <food-object>
-                   ^argument2 <stoveknob-object>
-                   ^argument-count 2
-                   ^completion-time <c-time>)
-   (<stoveknob-object> ^class stoveknob
-                       ^activated true)
-   (<food-object> ^object-handle <food-object-handle>
-                  ^cook-state raw)
--->
-   (log 1 (crlf) |Apply Turn-off: | <food-object-handle> | cooked internal.|)
-   (<food-object> ^cook-state raw -
-                              cooked)
-   (<world> ^future-event <future-event> -
-            ^time <time> -
-                  <c-time>)
 }
 
 ## Propose turn-off.

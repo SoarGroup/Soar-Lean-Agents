@@ -23,7 +23,7 @@
 #      3  elaborations/smem.soar: Cleans up after semantic-memory retrievals.
 #      4  elaborations/world-context.soar: World context: classes used to define objects in desireds.
 #      2  elaborations/world-from-scene.soar: Builds world objects, and the relations between them, from the scene (L12-003, L12-005).
-#      1  Impasse__Operator_Tie/elaborations.soar: ==== failed grounding (from selection-world, v2.50) ====
+#      1  Impasse__Operator_Tie/elaborations.soar: After a failed grounding, adds the desired to find the object; ^uncounted-desired: not in ^desired-count (from selection-world, v2.50; v2.65).
 #      7  Impasse__Operator_Tie/evaluate-operator/failed-grounding.soar: In look-ahead, fails an evaluation when grounding fails and marks ^failed-grounding-desired.
 #      7  find-object/assume-successful-grounding.soar: In look-ahead, assumes a find-object succeeds with a placeholder object; hook ^grounding-task-placeholder-class (L13-016).
 #

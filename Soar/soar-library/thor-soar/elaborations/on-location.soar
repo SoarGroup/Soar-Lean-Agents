@@ -43,26 +43,30 @@ sp {thor-soar*elaborate*on-location*plate
 }
 
 ## Elaborate on-location holding -> sets on, argument1, argument2.
+## What is on an object that the robot holds, while the scene has no on relation for it. The container is a non-receptacle,
+## as in thor-soar*elaborate*on-location; receptacles are in-container*picked-up's. The relation goes when the scene has it
+## (object-world puts it on the world) or the object is put down.
 sp {thor-soar*elaborate*on-location*holding
-   :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
+              ^scene <scene>
               ^world <world>)
    (<world> ^holding-object <container-object>
             ^objects.object <contained-object>)
-   (<container-object> ^object-handle <contained-object-handle>
-                       ^contains-object-handle <contained-object-handle>)
+   (<container-object> ^object-handle <container-object-handle>
+                       ^contains-object-handle <contained-object-handle>
+                      -^receptacle true)
    (<contained-object> ^object-handle <contained-object-handle>)
-  -{(<world> ^on <on>)
-    (<on> ^argument1.object-handle <contained-object-handle>
-          ^argument2.object-handle <container-object-handle>)}
+  -{(<scene> ^on <on1>)
+    (<on1> ^argument1.object-handle <contained-object-handle>
+           ^argument2.object-handle <container-object-handle>)}
 -->
    (<world> ^on <on>)
    (<on> ^argument1 <contained-object>
          ^argument2 <container-object>)
 }
 
-## Elaborate on-location-remove -> sets on.
+## Elaborate on-location-remove -> sets on. An object on the object that the robot holds stays on it.
 sp {thor-soar*elaborate*on-location-remove
    :o-support
    (state <s> ^problem-space.name thor-world
@@ -71,7 +75,7 @@ sp {thor-soar*elaborate*on-location-remove
               ^scene <scene>)
    (<scene> ^objects.object <container-object>
                             <contained-object>)
-   (<container-object> ^object-handle <object-handle>
+   (<container-object> ^object-handle <container-object-handle>
                        ^derived-from-input <dfi>)
    (<dfi> -^contains-object-handle <contained-object-handle>)
    (<contained-object> ^object-handle <contained-object-handle>)
@@ -79,32 +83,33 @@ sp {thor-soar*elaborate*on-location-remove
    (<on> ^argument1 <contained-object>
          ^argument2 <container-object>)
   -{(<s> ^world.holding-object <container-object>)
-    (<container-object> ^object-handle <contained-object-handle>
-                        ^contains-object-handle <contained-object-handle>)
-    (<contained-object> ^object-handle <contained-object-handle>)}
+    (<container-object> ^contains-object-handle <contained-object-handle>)}
 -->
    (<scene> ^on <on> -)
 }
 
 ## Elaborate on-location-remove contained-in-another-object -> sets on.
+## The environment lists the object with another container, and no longer with this one, which it also reports. (An object
+## on a plate can be listed with the plate and with the counter under it: both relations stay.)
 sp {thor-soar*elaborate*on-location-remove*contained-in-another-object
    :o-support
    (state <s> ^problem-space.name thor-world
               ^superstate nil
               ^scene <scene>)
    (<scene> ^objects.object <container-object>
-                            <contained-object>)
-   (<container-object> ^object-handle <> <container-object-handle>
-                       ^derived-from-input.contains-object-handle <contained-object-handle>)
+                            <contained-object>
+                            { <> <container-object> <other-container> })
    (<contained-object> ^object-handle <contained-object-handle>)
+   (<other-container> ^derived-from-input.contains-object-handle <contained-object-handle>)
+   (<container-object> ^derived-from-input <dfi>)
+   (<dfi> -^contains-object-handle <contained-object-handle>)
+  -{(<contained-object> ^percept-handle <percept>)     # listed under its input-link name (reidentify-objects)
+    (<dfi> ^contains-object-handle <percept>)}
    (<scene> ^on <on>)
    (<on> ^argument1 <contained-object>
          ^argument2 <container-object>)
-   (<container-object> ^object-handle <container-object-handle>)
   -{(<s> ^world.holding-object <container-object>)
-    (<container-object> ^object-handle <contained-object-handle>
-                        ^contains-object-handle <contained-object-handle>)
-    (<contained-object> ^object-handle <contained-object-handle>)}
+    (<container-object> ^contains-object-handle <contained-object-handle>)}
 -->
    (log 1 (crlf) |********Remove on | <on> | from scene because | <contained-object-handle> | is on another object. |)
    (<scene> ^on <on> -)

@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 02:54 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 02:58 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -8,7 +8,7 @@ Generated 29 December 2026, 02:54 by `gen_spec.py` from `World-Conventions-v6.xl
 |---|---|---|
 | [L0 Definitional](#l0-definitional) | 114 | Describes what Soar is or does: definitions, syntax and architectural mechanisms. A program cannot violate it. |
 | [L1 Architectural](#l1-architectural) | 25 | Tells the programmer what to do or avoid, where the architecture makes a violation fail. |
-| [L2 Universal practice](#l2-universal-practice) | 14 | Adopted in essentially every Soar program. |
+| [L2 Universal practice](#l2-universal-practice) | 15 | Adopted in essentially every Soar program. |
 | [L3 Guidance](#l3-guidance) | 112 | Guidance from the Soar manual and tutorial that the library material supports. |
 | [L4 Default rules](#l4-default-rules) | 9 | Conventions set by the default rules of soar-base (loaded with the shared library). |
 | [L5 Selection space (classic)](#l5-selection-space-classic) | 13 | Conventions of the classic selection space that selection-world keeps. |
@@ -1642,6 +1642,18 @@ Adopted in essentially every Soar program.
 *If violated:* Silent behavioural differences between agents
 
 *Source:* Corpus survey (6 Nov 2026)
+
+**L2-015** (Requirement, library: all programs, status: Accepted) — When two rows of the conventions disagree, the more specific row wins. A row is more specific when it applies to fewer cases: a row for one library, capacity, task or named structure is more specific than a row for all programs. The specific row must name the row it overrides ("overrides L8-003"), and says what it changes; everything else in the general row still holds.
+
+*Rationale:* General rows are written for the usual case, and some libraries and tasks need an exception. Without the reference a reader who finds only the general row follows the wrong one, and cannot tell an intended exception from a mistake.
+
+*If violated:* Two programs that both follow the conventions behave differently, or a correct exception is "fixed" to match the general row.
+
+*Example:* L14-067 (the desired added after a failed grounding is not in ^desired-count) overrides L8-003 (every desireds structure has ^desired-count equal to its number of ^desired).
+
+*See:* related L8-003, L14-067
+
+*Source:* JL, 28 Dec 2026 (analysis of the conventions for contradictions and gaps)
 
 ### Rule syntax/naming
 
@@ -4800,6 +4812,8 @@ How goals are represented as desireds, and the library's bookkeeping for them.
 
 *Domain rationale:* Representation convention; no domain content.
 
+*See:* related L14-067 (overrides this row for the desired added after a failed grounding)
+
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Desireds" ^desired-count; agent-world/elaborations/achieved-desireds.soar, achieved-desired-operators.soar
 
 **L8-004** (Requirement, library: agent-world, status: Accepted, formerly W-DES-004) — A desireds structure has at most 10 ^desired: the library's counting rules cover ^desired-count 0 to 10 for state desireds and for operator preconditions, every achieved/unachieved split. A desireds with ^desired-count above 10 makes the library print an ERROR line and interrupt.
@@ -7448,13 +7462,13 @@ Holds when the selection-world selection space is in use.
 
 *See:* related L14-013; L16-040; L16-031
 
-**L14-067** (Library definition, library: object-world, capacity: selection-world, status: Accepted) — Evaluation value failed-grounding: An evaluation is failed-grounding (object-world) when the look-ahead needs an object of a class that cannot be anchored to any object in the scene (for example a knife in a drawer not yet explored); the need to find it is pushed up to the real state, which can lead to exploration. Set by object-world\*apply\*failed-grounding\*selection with ^failed-grounding-info &lt;info&gt;. Preference: none. Instead the selection adds a desired carrying &lt;info&gt; to the tied state's desireds and marks it ^preferred-desired (object-world\*elaborate\*selection\*failed-grounding\*preferred-desired), so the state above works on grounding the object. Learned into chunks. Recomputed after a depth increment (L16-030). It is set directly on the evaluation, so it is not changed after a random continuation.
+**L14-067** (Library definition, library: object-world, capacity: selection-world, status: Accepted) — Evaluation value failed-grounding: An evaluation is failed-grounding (object-world) when the look-ahead needs an object of a class that cannot be anchored to any object in the scene (for example a knife in a drawer not yet explored); the need to find it is pushed up to the real state, which can lead to exploration. Set by object-world\*apply\*failed-grounding\*selection with ^failed-grounding-info &lt;info&gt;. Preference: none. Instead the selection adds a desired carrying &lt;info&gt; to the tied state's desireds and marks it ^preferred-desired (object-world\*elaborate\*selection\*failed-grounding\*preferred-desired), so the state above works on grounding the object. The added desired is not in ^desired-count (overrides L8-003): it is an addition to the desireds of the task, and which evaluations add one can change. ^uncounted-desired on the desireds names it, and it is never marked ^achieved, so finding the object does not count as achieving a desired of the task. Learned into chunks. Recomputed after a depth increment (L16-030). It is set directly on the evaluation, so it is not changed after a random continuation.
 
 *Rationale:* Defines when the value is produced and what it means for selection.
 
-*Library rules:* object-world\*propose\*failed-grounding; object-world\*apply\*failed-grounding\*selection
+*Library rules:* object-world\*propose\*failed-grounding; object-world\*apply\*failed-grounding\*selection; object-world\*elaborate\*selection\*failed-grounding\*preferred-desired; object-world\*elaborate\*state\*achieved-desired\*info
 
-*See:* related L14-013; L16-040; L16-031
+*See:* related L14-013; L16-040; L16-031; L8-003; L8-014
 
 **L14-069** (Library definition, library: selection-world, capacity: selection-world, status: Accepted) — A success or partial-success evaluation is better than an exhaustion-failure or no-evaluation evaluation of another operator of the same tie (selection-world\*compare\*selection\*success-evaluation-better-than-exhaustion-failure). The rule tests ^quiescence t, as the exhaustion-failure worst rule does, so no chunk is built over it.
 

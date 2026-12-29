@@ -2,6 +2,7 @@
 ## A desired (<d> ^info.unanchored-object.object-handle <h>) (World-Conventions L8-014) is achieved when the world's ^info
 ## has the same unanchored object and an ^anchored-object, that is, when grounding has found it. Moved from agent-world in
 ## v2.50 (grounding is object-world's); agent-world counts the marks as for any desired.
+## An ^uncounted-desired (added when a grounding fails) is never marked achieved, because it is not in ^desired-count (v2.65).
 
 ## Elaborate state achieved-desired info -> sets achieved.
 sp {object-world*elaborate*state*achieved-desired*info
@@ -13,6 +14,7 @@ sp {object-world*elaborate*state*achieved-desired*info
    (<desireds> ^desired <desired>)
    (<desired> ^info <info2>)
    (<info2> ^unanchored-object.object-handle <object-handle>)
+  -(<desireds> ^uncounted-desired <desired>)
 -->
    (<desireds> ^achieved <desired>)
 }
