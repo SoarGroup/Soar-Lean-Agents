@@ -336,11 +336,14 @@ sp {thor-soar*apply*close-container*internal*distance
 }
 
 ## Preference for close-container-reject-desired-open super-desireds-open.
+## Not for the close of a container that is in the way (v2.71, 29 Dec 2026): with a low cabinet or drawer open the agent is
+## not mobile, so an operator that wants it open and then has to go somewhere would wait for ever. It is opened again later.
 sp {thor-soar*compare*close-container-reject-desired-open*super-desireds-open
    (state <s> ^problem-space.name thor-world
               ^operator <operator> +
               ^super-desireds.desired.object <objectd>)
    (<operator> ^name close-container
+              -^special-case mobility
                ^argument1.object-handle <container-object-handle>)
    (<objectd> ^object-handle <container-object-handle>
                ^open true)
@@ -402,6 +405,7 @@ sp {thor-soar*compare*close-container-reject-desired-open*desired-object-in-cont
     (<in2> ^argument1.object-handle <argument1>
            ^argument2.object-handle  <container-object-handle>)}
    (<operator> ^name close-container
+              -^special-case mobility
                ^argument1.object-handle <container-object-handle>)
 -->
    (<s> ^operator <operator> -)

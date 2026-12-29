@@ -5,7 +5,7 @@ Soar agents created from English -> Lean -> Soar, with the shared Soar library t
 Start here:
 - `RESUME.md`: current status and next steps of the English-to-Soar and library work.
 - `Soar/docs/Soar-Lean-Agents-Manual-draft-v2.docx`: the manual, which includes how to set up Claude, Soar and a session to generate a Soar agent from English (Chapter 6), how to interface to an external environment (Chapter 7) and a worked Water Jug example (Appendices I to K).
-- `Soar/soar-library/`: the Soar library every project loads (v2.70, 29 December 2026).
+- `Soar/soar-library/`: the Soar library every project loads (v2.71, 29 December 2026).
 - `CMC/cmcsoar-release-2026-11-14.zip`: the Lean specifications of the CMC and of Soar (see `RELEASE.md` inside it); `STATUS.md` here is a copy of its status file.
 - `Slides/From-English-to-Soar-CIC.pptx`: the main deck.
 

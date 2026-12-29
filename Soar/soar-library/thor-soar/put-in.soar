@@ -1,4 +1,4 @@
-## put-in.soar -- thor-soar: 1 proposal, 3 compares, 5 applications.
+## put-in.soar -- thor-soar: 1 proposal, 5 compares, 5 applications.
 
 ## Propose put-in.
 ## MEA Proposal
@@ -116,6 +116,75 @@ sp {thor-soar*compare*put-in3*inview-reachable
 -->
 #  (log 1 (crlf) |**********thor-soar*compare*put-in2 - prefer to put object currently holding|)
    (<s> ^operator <op1> > <op2>)
+}
+
+## Preference for reject open-container not-both-in-reach (v2.71, 29 Dec 2026).
+## A low cabinet or drawer that is open keeps the agent from walking (elaborations/mobile.soar, same height limits), so when
+## the object to put in it and the container are not both within reach, get the object before opening the container.
+## Exceptions: the object was put down by the container and not seen since, so it has no position yet; and the agent is not
+## mobile, because another container is open: going to this one closes that one first, with the object put down meanwhile.
+sp {thor-soar*compare*put-in*reject*open-container*not-both-in-reach
+   (state <s> ^problem-space.name thor-world
+              ^real true
+              ^superstate.operator <so>
+              ^world <world>
+              ^operator <operator> +)
+   (<so> ^name put-in
+         ^argument1.object-handle <container-object-handle>
+         ^argument2.object-handle <object-handle>)
+   (<world> ^self.mobile true
+            ^objects.object <container-object> <object>)
+   (<container-object> ^object-handle <container-object-handle>
+                       ^class << drawer fridge cabinet >>
+                       ^z < 1.5)
+  -(<container-object> ^class << drawer fridge >>
+                       ^z >= 0.9)
+   (<object> ^object-handle <object-handle>)
+  -{(<object> ^reachable true)
+    (<container-object> ^reachable true)}
+  -{(<s> ^world.on <on>)
+    (<on> ^argument1 <object>
+          ^argument2.reachable true)
+    (<object> -^x)
+    (<container-object> ^reachable true)}
+  -(<s> ^world.holding-object.object-handle <object-handle>)
+   (<operator> ^name open-container
+               ^argument1.object-handle <container-object-handle>)
+-->
+   (<s> ^operator <operator> -)
+}
+
+## Preference for reject get-object put-down-by-container (v2.71, 29 Dec 2026).
+## The object was just put down by the closed container, to have an empty hand for opening it: open the container first. Right
+## after the put-down the object's place is not known yet, and get-object, selected then, would pick it up again and again.
+sp {thor-soar*compare*put-in*reject*get-object*put-down-by-container
+   (state <s> ^problem-space.name thor-world
+              ^real true
+              ^superstate.operator <so>
+              ^world <world>
+              ^operator <operator> +)
+   (<so> ^name put-in
+         ^argument1.object-handle <container-object-handle>
+         ^argument2.object-handle <object-handle>)
+   (<world> ^self.mobile true
+            ^objects.object <container-object> <object>
+            ^on <on>)
+   (<container-object> ^object-handle <container-object-handle>
+                       ^class << drawer fridge cabinet >>
+                       ^z < 1.5
+                       ^open false
+                       ^reachable true)
+  -(<container-object> ^class << drawer fridge >>
+                       ^z >= 0.9)
+   (<object> ^object-handle <object-handle>
+             ^reachable false
+            -^x)
+   (<on> ^argument1 <object>
+         ^argument2.reachable true)
+   (<operator> ^name get-object
+               ^argument1.object-handle <object-handle>)
+-->
+   (<s> ^operator <operator> -)
 }
 
 ## Apply put-in -> sets holding-object, in, argument1 ....

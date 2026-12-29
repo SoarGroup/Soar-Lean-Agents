@@ -1,21 +1,3 @@
 # Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
-(substate 481bd97e) ^command (STRING; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-(substate 481bd97e) ^wait-record (SOAR_ID; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-(substate 776425f7) ^command (STRING; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-(substate 776425f7) ^count (STRING; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-(substate 824cbfd5) ^waiting-command (SOAR_ID; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-.flags ^output-wait-limit (STRING; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar, agent-world/elaborations/output.soar
-.flags.run-mode enumeration value environment-end <- agent-world//goal-completed.soar
-.flags.run-mode enumeration value environment-end <- agent-world/Impasse__State_No-Change/elaborations.soar
-.operator.ending enumeration value environment <- agent-world//goal-completed.soar
-.output-map ^command-is-action-handle (ENUMERATION; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-.output-map.error-status enumeration value no-response <- agent-world/elaborations/output.soar
-.output-wait ^command (SOAR_ID; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar, agent-world/elaborations/output.soar
-.output-wait ^command (STRING; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-.output-wait ^count (INTEGER; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar, agent-world/elaborations/output.soar
-.output-wait ^count (STRING; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-.output-wait.command ^error-info (ENUMERATION; agent-world) <- agent-world/elaborations/output.soar
-.output-wait.command ^status (ENUMERATION; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-.output-wait.command ^status (ENUMERATION; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar
-<state> ^environment-ended (ENUMERATION; agent-world) <- agent-world/goal-completed.soar
-<state> ^output-wait (SOAR_ID; agent-world) <- agent-world/Impasse__State_No-Change/output-wait.soar, agent-world/elaborations/output.soar
+.flags.agent-version enumeration value 2.2.9+lib2.71 <- thor-soar//version.soar
+.operator ^by-container (ENUMERATION; thor-soar) <- thor-soar/open-container.soar

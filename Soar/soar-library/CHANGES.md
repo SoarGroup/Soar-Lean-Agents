@@ -3,6 +3,23 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.71 — putting something in a low cabinet or drawer no longer gets stuck (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026: yes to fixing the open low cabinet that makes the agent wait forever). With a low cabinet, drawer or fridge open within reach, Thor-Soar is not mobile (elaborations/mobile.soar). put-in opened the container first and then had to walk to the object. Closing the container again was rejected, because put-in wants it open. No operator was left, and the task failed as stuck. THOR-Soar's own agent has the same correction in 2.2.9.
+- **put-in**: open-container is rejected until the object and the container are both within reach (thor-soar*compare*put-in*reject*open-container*not-both-in-reach). It is not rejected when the object has just been put down by the container, or while another open container is being closed. "Low" has the limits of mobile.soar: drawer and fridge below 0.9 m, cabinet below 1.5 m.
+- **open-container**: the hand has to be empty to open a container, so a held object is carried to the container before it is put down (*reject*put-down*before-container-reached). If the object is then out of view, the agent looks at that surface before it would walk (*propose*look-at*surface-by-container and *compare*look-at*surface-by-container*reject*go-to).
+- **get-object** is rejected while the object lies by the closed container (thor-soar*compare*put-in*reject*get-object*put-down-by-container). Only what is in view counts as reachable here, so looking at the object put the container out of reach, and the agent picked the object up and put it down without end. THOR-Soar's agent does not have this rule.
+- **close-container**: a container that is in the way (^special-case mobility) may be closed although it has to be open later (two reject rules).
+- The new rules apply only in the real world, not in look-ahead. The two changed close-container rules also apply in look-ahead.
+- ^flags.agent-version of Thor-Soar is 2.2.9+lib2.71; it was still 2.2.6+lib2.62.
+- Datamaps: ^by-container on an operator; projects reassembled, 0 missing attributes.
+- **Tests** (29 Dec 2026), compared with v2.69 in the internal simulator, Soar 9.6.6a2.
+  - New tasks (Soar-library-dev/testset/low-cabinet): 42 tasks with the view frustum off and on. One object into a low container: 42 of 60 runs succeed before, 60 after. Two objects into the same container: 12 of 24 before, 24 after. A task that already succeeded takes at most 17 more decisions.
+  - With re-identification on these tasks stop in find-object, before and after, because they name objects by handle. So the rules are untested in that setting.
+  - The 84 Thor tasks in 3 settings (frustum off, on, on with re-identification): the same outcome in all 252 runs, and the same decisions in 251; clean-counters with the frustum off takes 169 instead of 157.
+  - After v2.70 was merged in: the 84 Thor tasks with the frustum on and 17 of the new tasks with it off and on give the same outcomes and decisions as before the merge.
+- **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; AI2-THOR; the other release steps.
+
 ## v2.70 — the ^dishes-clean rules are back (candidate, 29 December 2026)
 
 - **Why** (JL, 29 Dec 2026). v2.69 removed the rules that mark a ^dishes-clean desired and kept clean-dishwasher, so a task that made the desired would have had to mark it itself.
