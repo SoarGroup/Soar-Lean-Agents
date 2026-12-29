@@ -17,7 +17,17 @@ checked with the regression test set (all tests unchanged with default flags, ex
   - New tasks (Soar-library-dev/testset/low-cabinet): 42 tasks with the view frustum off and on. One object into a low container: 42 of 60 runs succeed before, 60 after. Two objects into the same container: 12 of 24 before, 24 after. A task that already succeeded takes at most 17 more decisions.
   - With re-identification on these tasks stop in find-object, before and after, because they name objects by handle. So the rules are untested in that setting.
   - The 84 Thor tasks in 3 settings (frustum off, on, on with re-identification): the same outcome in all 252 runs, and the same decisions in 251; clean-counters with the frustum off takes 169 instead of 157.
+  - After v2.70 was merged in: the 84 Thor tasks with the frustum on and 17 of the new tasks with it off and on give the same outcomes and decisions as before the merge.
 - **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; AI2-THOR; the other release steps.
+
+## v2.70 — the ^dishes-clean rules are back (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026). v2.69 removed the rules that mark a ^dishes-clean desired and kept clean-dishwasher, so a task that made the desired would have had to mark it itself.
+- **The change** (thor-soar): the five rules of v2.68 are back unchanged: the two on a state's desireds, the two on an operator's desireds, and thor-soar*elaborate*state*desired*dishwasher, which makes the agent attend to the dishwasher (clean-dishwasher is proposed only when the dishwasher is in the world). No task in the library makes ^dishes-clean, except a legacy one that is not loaded.
+- **Conventions**: L20-046 lists ^dishes-clean again. L13-033 to L13-035 (memory retrieval) are accepted; L13-033 allows a semantic and an episodic retrieval in the same decision. No rule changes for that.
+- **Tests** (29 Dec 2026). Soar 9.6.6a2.
+  - Thor internal simulator, 84 tasks, frustum on: the same outcomes and decisions as in v2.69. No task there makes ^dishes-clean.
+  - A test task that dirties a plate and then wants ^dishes-clean: clean-dishwasher is proposed and selected again, puts the plate in the dishwasher and closes it. It then never turns the dishwasher on: next-desireds is applied over and over until Soar's elaboration limit, and the run ends at the decision limit. v2.68 does the same. Cause: the substate keeps its first phase of desireds beside the current one (clean-dishwasher/elaborations.soar). Not corrected here.
 
 ## v2.69 — run mode environment-end, a limit on waiting for a command, a failure reward (candidate, 29 December 2026)
 
