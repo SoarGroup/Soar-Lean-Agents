@@ -1,4 +1,4 @@
-## elaborations.soar -- selection-world: 87 elaborations, 1 proposal, 1 compare, 23 applications.
+## elaborations.soar -- selection-world: 88 elaborations, 1 proposal, 1 compare, 24 applications.
 
 ## ==== selection space ====
 
@@ -1599,10 +1599,60 @@ sp {selection-world*elaborate*look-ahead*random-tie-candidate
    -->
    (<s1> ^random-tie-candidate <o>)}
 
-## v2.68 (JL, 29 Dec 2026; L3-073): what the agent finds after a random choice is used for the current decision, but no rule is
-## learned from it: the success may depend on later choices that a learned rule doesn't state. The mark is made by a rule that
-## tests ^quiescence t, and Soar learns nothing from a result that depends on such a rule. So each rule that returns a result from
-## a look-ahead state tests ^random-pick, whatever its value. No setting of Soar 9.6.5 does this.
+## Learning and random picks (v2.68, JL 29 Dec 2026; L3-073): what the agent finds after some random choices is used for the current
+## decision, but no rule is learned from it: the success may depend on later choices that a learned rule doesn't state. The look-ahead
+## state is marked ^random-pick true by a rule that tests ^quiescence t, and Soar learns nothing from a result that depends on such a
+## rule. So each rule that returns a result from a look-ahead state tests ^random-pick, whatever its value. No setting of Soar 9.6.5
+## does this.
+## v2.73 (JL 29 Dec 2026): a pick among operators that are indifferent without values is no longer such a choice, so the agent learns
+## from what follows it. Two are left: a random continuation, and a pick among numeric-indifferent operators.
+## v2.73: the conditions of the rule that makes the mark also become conditions of the justification that holds up a returned
+## preference, with learning off too. Through v2.72 that rule tested the picked operator and the other candidates, so a result was
+## dropped as soon as another candidate was no longer proposed. Now the rule tests the absence of ^chosen-by-knowledge true, a mark
+## that the state has except while it applies an operator picked at random. An absence test of the state itself is left out of a
+## justification, so the result lasts as long as if no pick had been marked. For the same reason ^chosen-by-knowledge is never false.
+
+## No operator is selected, so nothing was picked.
+sp {selection-world*elaborate*look-ahead*chosen-by-knowledge*no-operator
+   :default
+   (state <s1> ^impasse no-change
+               ^attribute operator
+               ^superstate.operator.name evaluate-operator
+              -^operator.name)
+   -->
+   (<s1> ^chosen-by-knowledge true)}
+
+## The selected operator was not picked in a way that prevents learning: from a tie that look-ahead could not resolve
+## (^random-tie-candidate), or among operators with numeric-indifferent preferences. A rule can't test an indifferent preference, so
+## the library's rules that give a numeric-indifferent preference also mark the operators ^numeric-indifferent-operator on the state,
+## and so does a task's rule (L3-073). :i-support, because the mark has to go away with the operator; Soar would keep it, since the
+## rule tests the selected operator.
+sp {selection-world*elaborate*look-ahead*chosen-by-knowledge*operator
+   :default
+   :i-support
+   (state <s1> ^impasse no-change
+               ^attribute operator
+               ^superstate.operator.name evaluate-operator
+               ^operator <o>
+              -^random-tie-candidate <o>)
+  -{(<s1> ^operator { <> <o> <o2> } +
+          ^numeric-indifferent-operator <o> <o2>)}
+   -->
+   (<s1> ^chosen-by-knowledge true)}
+
+## Mark a random pick for the rest of the look-ahead state. Only learning changes: unlike a random continuation, a pick among
+## numeric-indifferent operators leaves a failure a failure.
+sp {selection-world*apply*look-ahead*random-pick
+   :default
+   :o-support
+   (state <s1> ^random-pick false
+              -^chosen-by-knowledge true
+               ^quiescence t)     # no chunk from what follows
+   -->
+   (<s1> ^random-pick false -
+         ^random-pick true)}
+
+## Mark a random continuation: the look-ahead state applies an operator picked from a tie that it could not resolve.
 sp {selection-world*apply*look-ahead*random-continuation
    :default
    (state <s1> ^operator <o>
@@ -1612,25 +1662,7 @@ sp {selection-world*apply*look-ahead*random-continuation
                ^random-continuation false)
    -->
    (<s1> ^random-continuation false -
-         ^random-continuation true
-         ^random-pick false -
-         ^random-pick true)}
-
-## Mark a random pick (v2.68, JL 29 Dec 2026; L3-073): the look-ahead state applies an operator that Soar chose at random among
-## indifferent ones. A rule can't test an indifferent preference, so the library's rules that make operators indifferent also mark
-## them ^indifferent-operator on the state, and so does a task's rule (L3-073). Only learning changes: unlike a random
-## continuation, a pick among indifferent operators leaves a failure a failure. Tests ^quiescence t for the same reason as above.
-sp {selection-world*apply*look-ahead*random-pick
-   :default
-   (state <s1> ^operator <o>
-               ^operator { <> <o> <o2> } +
-               ^indifferent-operator <o> <o2>
-               ^quiescence t      # no chunk from what follows
-               ^real false
-               ^random-pick false)
-   -->
-   (<s1> ^random-pick false -
-         ^random-pick true)}
+         ^random-continuation true)}
 
 ## ^random-continuation is always true or false (L3-052, L6-020): false when the look-ahead state is created. It is o-supported,
 ## so that no rule has to test the absence of true.

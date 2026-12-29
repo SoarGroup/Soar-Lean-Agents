@@ -395,44 +395,48 @@
       "toId": "d84a6c8c3c655d7888397aacaed36f3a"
      },
      {
-      "name": "indifferent-operator",
-      "toId": "5204023e6871451088c3167277d6fd97"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "bca5d101b3734f998ef3c1501eb544ea"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "e3cbaee3fb6f4260942e7a012dd46949"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "5fab42ae48b84ca2895e16368c5bca95"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "071ce7cb634e4bc7b9b72193a7520305"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "59e69c99d32d4542a7ccd60c2b877eb6"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "31f357dedaf74b4493bb69f39c1a40b6"
-     },
-     {
-      "name": "indifferent-operator",
-      "toId": "7886f8025ea05244abde7fd89245dcbe"
-     },
-     {
       "name": "environment-ended",
       "toId": "7a898d8d2d9b56fbb7dd8cdd1e380f97"
      },
      {
       "name": "output-wait",
       "toId": "a8bbb7d909f05fab9f22873f79868110"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "bca5d101b3734f998ef3c1501eb544ea"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "59e69c99d32d4542a7ccd60c2b877eb6"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "7886f8025ea05244abde7fd89245dcbe"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "071ce7cb634e4bc7b9b72193a7520305"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "5fab42ae48b84ca2895e16368c5bca95"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "e3cbaee3fb6f4260942e7a012dd46949"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "31f357dedaf74b4493bb69f39c1a40b6"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "5204023e6871451088c3167277d6fd97"
+     },
+     {
+      "name": "numeric-indifferent-operator",
+      "toId": "8437677ae92b4f069ac0ac82c5821213"
      }
     ]
    },
@@ -6547,6 +6551,72 @@
     ]
    },
    {
+    "id": "7a898d8d2d9b56fbb7dd8cdd1e380f97",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
+    ]
+   },
+   {
+    "id": "a8bbb7d909f05fab9f22873f79868110",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "command",
+      "toId": "cf22283b141e50efb7c13a71b97dbeda"
+     },
+     {
+      "name": "command",
+      "toId": "4c68d9f8045d51069527cec82fe317a0"
+     },
+     {
+      "name": "count",
+      "toId": "2156efcaa51a55f5aa1bd88d11a78401"
+     },
+     {
+      "name": "count",
+      "toId": "6a7a789b3b525ca2ac6d7c73046afb41"
+     }
+    ]
+   },
+   {
+    "id": "cf22283b141e50efb7c13a71b97dbeda",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "status",
+      "toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61"
+     },
+     {
+      "name": "status",
+      "toId": "5ca74e074efe55489bb95168bd57869d"
+     },
+     {
+      "name": "error-info",
+      "toId": "afa1db04254c5a01ad564857bbf8a630"
+     }
+    ]
+   },
+   {
+    "id": "afa1db04254c5a01ad564857bbf8a630",
+    "type": "ENUMERATION",
+    "choices": [
+     "no response within the output wait limit"
+    ]
+   },
+   {
+    "id": "4c68d9f8045d51069527cec82fe317a0",
+    "type": "STRING"
+   },
+   {
+    "id": "2156efcaa51a55f5aa1bd88d11a78401",
+    "type": "INTEGER"
+   },
+   {
+    "id": "6a7a789b3b525ca2ac6d7c73046afb41",
+    "type": "STRING"
+   },
+   {
     "id": "7886f8025ea05244abde7fd89245dcbe",
     "type": "SOAR_ID",
     "outEdges": [
@@ -6620,72 +6690,6 @@
    },
    {
     "id": "5f8bf50eeafc596fbf206ea6fca74cf1",
-    "type": "STRING"
-   },
-   {
-    "id": "7a898d8d2d9b56fbb7dd8cdd1e380f97",
-    "type": "ENUMERATION",
-    "choices": [
-     "true"
-    ]
-   },
-   {
-    "id": "a8bbb7d909f05fab9f22873f79868110",
-    "type": "SOAR_ID",
-    "outEdges": [
-     {
-      "name": "command",
-      "toId": "cf22283b141e50efb7c13a71b97dbeda"
-     },
-     {
-      "name": "command",
-      "toId": "4c68d9f8045d51069527cec82fe317a0"
-     },
-     {
-      "name": "count",
-      "toId": "2156efcaa51a55f5aa1bd88d11a78401"
-     },
-     {
-      "name": "count",
-      "toId": "6a7a789b3b525ca2ac6d7c73046afb41"
-     }
-    ]
-   },
-   {
-    "id": "cf22283b141e50efb7c13a71b97dbeda",
-    "type": "SOAR_ID",
-    "outEdges": [
-     {
-      "name": "status",
-      "toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61"
-     },
-     {
-      "name": "status",
-      "toId": "5ca74e074efe55489bb95168bd57869d"
-     },
-     {
-      "name": "error-info",
-      "toId": "afa1db04254c5a01ad564857bbf8a630"
-     }
-    ]
-   },
-   {
-    "id": "afa1db04254c5a01ad564857bbf8a630",
-    "type": "ENUMERATION",
-    "choices": [
-     "no response within the output wait limit"
-    ]
-   },
-   {
-    "id": "4c68d9f8045d51069527cec82fe317a0",
-    "type": "STRING"
-   },
-   {
-    "id": "2156efcaa51a55f5aa1bd88d11a78401",
-    "type": "INTEGER"
-   },
-   {
-    "id": "6a7a789b3b525ca2ac6d7c73046afb41",
     "type": "STRING"
    },
    {

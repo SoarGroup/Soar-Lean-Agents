@@ -10,7 +10,7 @@
 # Requires: soar-base, agent-world.
 # Loaded by: soar-library.soar
 #
-# Contents (328 rules; rules per file)
+# Contents (330 rules; rules per file)
 #      9  _flags.soar: Defaults for the flags the selection rules read (optimize, aspiration-step, progress-threshold, failure-grounding); names its boolean flag.
 #      1  elaborations/_all.soar: ==== progress termination ====
 #      3  elaborations/top-state.soar: empty since v2.49 (the halt rules were replaced by agent-world's goal-completed messages).
@@ -26,7 +26,7 @@
 #      3  Impasse__Operator_Tie/remove-evaluation.soar: Propose remove-evaluation: the evaluated operator is no longer proposed in the superstate (v2.30).
 #      2  Impasse__Operator_Tie/Impasse__State_No-Change/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
 #      3  Impasse__Operator_Tie/evaluate-operator/cutoff-search.soar: Cuts off a look-ahead branch whose path cost exceeds the best value found (cost metric only; from agent-world, v2.50).
-#    112  Impasse__Operator_Tie/evaluate-operator/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
+#    114  Impasse__Operator_Tie/evaluate-operator/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
 #      7  Impasse__Operator_Tie/evaluate-operator/exceed-depth.soar: ==== depth ====
 #      8  Impasse__Operator_Tie/evaluate-operator/task-operator.soar: Applying the task operator being evaluated inside the evaluation substate.
 #      1  Impasse__Operator_Tie/evaluate-operator/Impasse__Operator_Constraint-Failure/elaborations.soar: Selection problem space: creating evaluation operators for tied operators, comparing evaluations (success > partial success > ...), turning evaluations into preferences.
@@ -69,8 +69,8 @@
 #   On the desireds: ^better higher or lower (L14-008; agent-world adds lower under a cost metric, L15-023).
 #   With a cost metric: ^step-cost on operators (L16-034); ^world.estimated-remaining-cost, never above the true remaining
 #     cost (L14-050, L14-054).
-#   ^indifferent-operator <op> on the state, by a rule that gives tied operators an indifferent or numeric-indifferent
-#     preference, so that nothing is learned from a result that depends on the random pick (L3-073).
+#   ^numeric-indifferent-operator <op> on the state, by a rule that gives tied operators a numeric-indifferent preference, so
+#     that nothing is learned from a result that depends on the random pick (L3-073). Plain indifferent operators need no mark.
 #   Optional: ^duplicate-look-ahead-operator when the task proposes the evaluated operator itself in look-ahead (L14-070);
 #     ^progress-score on the task state and the evaluate-operator state, with ^flags.progress-score task (L14-056).
 # Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.

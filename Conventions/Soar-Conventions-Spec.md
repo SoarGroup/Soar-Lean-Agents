@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 29 December 2026, 16:47 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 20:20 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3022,7 +3022,7 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 ### Learning: chunking
 
-**L3-073** (Requirement, Should, convention, shared with World-Conventions, formerly CHK-018) — Learning should be off in a substate whose result depends on a probabilistic choice among indifferent or numeric-indifferent operators: no chunk summarizes that reasoning correctly.
+**L3-073** (Requirement, Should, convention, shared with World-Conventions, formerly CHK-018) — Learning should be off in a substate whose result depends on a probabilistic choice among numeric-indifferent operators, or on a random choice made because the agent had no knowledge to choose: no chunk summarizes that reasoning correctly. A random choice among operators that are indifferent without a value does not prevent learning: the preference says that any of them will do (L3-039).
 
 *Rationale:* A different random choice could produce a different result.
 
