@@ -128,6 +128,9 @@ sp {thor-soar*compare*cook-stove*indifferent
 }
 
 ## Preference for cook-stove better-than-turn-off.
+## Not when the turn-off is for a required desired that is unachieved, such as the knob-off desired of a stove event that is
+## done: agent-world*compare*required-desired*ordering*relations*better then prefers the turn-off, and the two preferences
+## made an operator conflict that evaluation cannot settle, so after a failed try the agent waited (v2.61, 28 Dec 2026).
 sp {thor-soar*compare*cook-stove*better-than-turn-off
    (state <s> ^problem-space.name thor-world
               ^flags.task-search-control true
@@ -135,6 +138,10 @@ sp {thor-soar*compare*cook-stove*better-than-turn-off
                         { <> <op1> <op2> }  +)
    (<op1> ^name cook-stove)
    (<op2> ^name turn-off)
+  -{(<s> ^desireds <desireds>)
+    (<desireds> ^unachieved <r-desired>
+                ^required-desired <r-desired>)
+    (<op2> ^super-desired <r-desired>)}
 -->
 #  (log 1 (crlf) |**********thor-soar*compare*cook-stove*better-than-turn-off|)
    (<s> ^operator <op1> > <op2>)
