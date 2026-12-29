@@ -2,10 +2,11 @@
 
 ## Propose clean-dishwasher.
 ## MEA Selection
+## Its effect is a chain of three phases (L9-017, L8-026): every dirty dish is in the dishwasher, it is closed, it is on.
 sp {thor-soar*propose*clean-dishwasher*mea
    (state <s> ^problem-space.name thor-world
               ^flags.mea-operator-selection true
-             -^world.future-event.argument2.object-handle dishwasher
+             -^world.future-event.argument2.class dishwasher
               ^world <world1>
               ^desireds <desireds>)
    (<world1> ^anchored-world true
@@ -14,7 +15,8 @@ sp {thor-soar*propose*clean-dishwasher*mea
                ^unachieved <desired1>
                ^unachieved-desireds true)
    (<desired1> ^dishes-clean true)
-   (<dish-washer> ^activated false)
+   (<dish-washer> ^activated false
+                  ^object-handle <dishwasher-handle>)
 -->
    (<s> ^operator <operator> +)
    (<operator> ^name clean-dishwasher
@@ -23,5 +25,18 @@ sp {thor-soar*propose*clean-dishwasher*mea
                ^super-desired <desired1>
                ^argument1 <dish-washer>
                ^argument-count 1
-               ^activate-machine true)
+               ^activate-machine true
+               ^effect-desireds <desireds1>)
+   (<desireds1> ^desired.dirty-dishes-in-dishwasher true
+                ^desired-count 1
+                ^next-desireds <desireds2>)
+   (<desireds2> ^desired.object <dishwasher-object2>
+                ^desired-count 1
+                ^next-desireds <desireds3>)
+   (<dishwasher-object2> ^object-handle <dishwasher-handle>
+                         ^open false)
+   (<desireds3> ^desired.object <dishwasher-object3>
+                ^desired-count 1)
+   (<dishwasher-object3> ^object-handle <dishwasher-handle>
+                         ^activated true)
 }
