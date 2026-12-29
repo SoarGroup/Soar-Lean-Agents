@@ -644,7 +644,8 @@ sp {agent-world*apply*operator*external*report*action-event*success*action-handl
 }
 
 ## Apply operator external report failed-action event -> sets failed-action, action-handle.
-## If an output command reports one of the map's error statuses, report a failed-action event and interrupt.
+## If an output command reports one of the map's error statuses, report a failed-action event. Whether the run is then
+## interrupted is up to ^flags.output-error (L10-016, L10-019; failed-operators.soar). Until v2.68 this rule interrupted.
 sp {agent-world*apply*operator*external*report*failed-action*event
    :default
    (state <s> ^operator <operator>
@@ -659,7 +660,6 @@ sp {agent-world*apply*operator*external*report*failed-action*event
    (<output> ^<command> <perform>)
    (<perform> ^status <status>)
 -->
-   (interrupt)
    (<events> ^failed-action <failure>)
    (<failure> ^action-handle <action-handle>)
 }

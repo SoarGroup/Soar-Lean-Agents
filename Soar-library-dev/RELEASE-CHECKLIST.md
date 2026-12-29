@@ -39,6 +39,8 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 2. Convention workbooks updated; every library or generator change that implements a convention cites its ID, and every
    new decision is recorded as a convention (fixes go into conventions and generators, never into generated agents).
 3. `gen_spec.py` run; the spec `.md` files regenerated and committed; READMEs point to the current spec version.
+4. The list of reserved state attributes (World-Conventions L6-004) made again: `python3 tools/state_attributes.py .` in
+   `Soar/soar-library` writes `state-attributes.md`; with `--check` it only says whether the file is up to date.
 
 ## 3. Generators
 

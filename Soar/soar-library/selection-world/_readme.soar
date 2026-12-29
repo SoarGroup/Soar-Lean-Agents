@@ -69,6 +69,8 @@
 #   On the desireds: ^better higher or lower (L14-008; agent-world adds lower under a cost metric, L15-023).
 #   With a cost metric: ^step-cost on operators (L16-034); ^world.estimated-remaining-cost, never above the true remaining
 #     cost (L14-050, L14-054).
+#   ^indifferent-operator <op> on the state, by a rule that gives tied operators an indifferent or numeric-indifferent
+#     preference, so that nothing is learned from a result that depends on the random pick (L3-073).
 #   Optional: ^duplicate-look-ahead-operator when the task proposes the evaluated operator itself in look-ahead (L14-070);
 #     ^progress-score on the task state and the evaluate-operator state, with ^flags.progress-score task (L14-056).
 # Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to override them.

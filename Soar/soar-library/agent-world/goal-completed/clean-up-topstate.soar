@@ -118,7 +118,7 @@ sp {agent-world*apply*goal-completed*clean-up-topstate*remove*failure
    (<top-state> ^failure <desireds> -)
 }
 
-## Apply clean-up-topstate -> halt: the last step of goal-completed ends a single-task run (L8-031), and a run whose
+## Apply clean-up-topstate -> halt: the last step of goal-completed ends a single-task or environment-end run (L8-031), and a run whose
 ## desireds come from elaboration, which has no next task (L19-004). An ongoing agent with desireds from language goes on.
 sp {agent-world*apply*goal-completed*clean-up-topstate*halt*single-task
    :default

@@ -385,6 +385,14 @@
      {
       "name": "indifferent-operator",
       "toId": "7886f8025ea05244abde7fd89245dcbe"
+     },
+     {
+      "name": "environment-ended",
+      "toId": "7a898d8d2d9b56fbb7dd8cdd1e380f97"
+     },
+     {
+      "name": "output-wait",
+      "toId": "a8bbb7d909f05fab9f22873f79868110"
      }
     ]
    },
@@ -2558,7 +2566,6 @@
      "attend-object",
      "break-object",
      "clean-counters",
-     "clean-dishwasher",
      "clean-object",
      "close-container",
      "cook-microwave",
@@ -2578,7 +2585,6 @@
      "explore-go-to-incomplete-category",
      "explore-goto-untested-category",
      "explore-in-receptacle-finished",
-     "explore-in-receptacle-object",
      "explore-new-class",
      "explore-receptacles",
      "explore-test-action",
@@ -3060,6 +3066,7 @@
     "id": "ce0c0a913b565441ba591f789492871d",
     "type": "ENUMERATION",
     "choices": [
+     "environment",
      "repeat-count",
      "termination"
     ]
@@ -3852,6 +3859,10 @@
      {
       "name": "stuck-wait-limit",
       "toId": "08b2196bb26259d6a6cc5deb2cda8ff8"
+     },
+     {
+      "name": "output-wait-limit",
+      "toId": "5c9f67bc3d145dbdb2fd94d75cac22ec"
      }
     ]
    },
@@ -3962,6 +3973,7 @@
     "id": "d79c6e274bba5a3793609d5cb06eac70",
     "type": "ENUMERATION",
     "choices": [
+     "environment-end",
      "ongoing"
     ]
    },
@@ -3981,6 +3993,10 @@
    {
     "id": "08b2196bb26259d6a6cc5deb2cda8ff8",
     "type": "INTEGER"
+   },
+   {
+    "id": "5c9f67bc3d145dbdb2fd94d75cac22ec",
+    "type": "STRING"
    },
    {
     "id": "7544093db9bb4a8a91457efc454a09c8",
@@ -4990,7 +5006,8 @@
     "type": "ENUMERATION",
     "choices": [
      "error",
-     "failure"
+     "failure",
+     "no-response"
     ]
    },
    {
@@ -5610,6 +5627,10 @@
      {
       "name": "argument7",
       "toId": "15b4fc77c10052fa88ed1ff8cd43e572"
+     },
+     {
+      "name": "command-is-action-handle",
+      "toId": "65693699f941549a8cd75dffd73e46b0"
      }
     ]
    },
@@ -5697,6 +5718,13 @@
     "type": "ENUMERATION",
     "choices": [
      "argument7"
+    ]
+   },
+   {
+    "id": "65693699f941549a8cd75dffd73e46b0",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
     ]
    },
    {
@@ -6024,6 +6052,72 @@
    },
    {
     "id": "5f8bf50eeafc596fbf206ea6fca74cf1",
+    "type": "STRING"
+   },
+   {
+    "id": "7a898d8d2d9b56fbb7dd8cdd1e380f97",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
+    ]
+   },
+   {
+    "id": "a8bbb7d909f05fab9f22873f79868110",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "command",
+      "toId": "cf22283b141e50efb7c13a71b97dbeda"
+     },
+     {
+      "name": "command",
+      "toId": "4c68d9f8045d51069527cec82fe317a0"
+     },
+     {
+      "name": "count",
+      "toId": "2156efcaa51a55f5aa1bd88d11a78401"
+     },
+     {
+      "name": "count",
+      "toId": "6a7a789b3b525ca2ac6d7c73046afb41"
+     }
+    ]
+   },
+   {
+    "id": "cf22283b141e50efb7c13a71b97dbeda",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "status",
+      "toId": "1d8e5a48ddcf5a74b6a8a0313ea6ff61"
+     },
+     {
+      "name": "status",
+      "toId": "5ca74e074efe55489bb95168bd57869d"
+     },
+     {
+      "name": "error-info",
+      "toId": "afa1db04254c5a01ad564857bbf8a630"
+     }
+    ]
+   },
+   {
+    "id": "afa1db04254c5a01ad564857bbf8a630",
+    "type": "ENUMERATION",
+    "choices": [
+     "no response within the output wait limit"
+    ]
+   },
+   {
+    "id": "4c68d9f8045d51069527cec82fe317a0",
+    "type": "STRING"
+   },
+   {
+    "id": "2156efcaa51a55f5aa1bd88d11a78401",
+    "type": "INTEGER"
+   },
+   {
+    "id": "6a7a789b3b525ca2ac6d7c73046afb41",
     "type": "STRING"
    },
    {

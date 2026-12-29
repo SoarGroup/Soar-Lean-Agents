@@ -12,7 +12,7 @@ sp {thor-soar*elaborate*state*constants*problem-space
                 # ^decision-time 50 not used
                 ^food-cook-time <fct>
                 ^brew-time 200  # was  2000 - but doesn't work with overlapping actions (cook)
-                ^dishwasher-time 0  # how long a dishwasher runs (was ^event-time 0 in clean-dishwasher's desired)
+                ^dishwasher-time 0  # how long a dishwasher runs
                 ^desired-orderings <desired-orderings>
                 ^desired-object-states <dos>
                 ^transformations <transformations>   # sliced class -> source class
@@ -64,4 +64,4 @@ sp {thor-soar*elaborate*grounding-task-placeholder-class
               ^constants.transformations.<class>)
 -->
    (<s> ^grounding-task-placeholder-class <class>)
-}
+}

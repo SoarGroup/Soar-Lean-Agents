@@ -1,4 +1,4 @@
-## achieved-desireds.soar -- thor-soar: 20 elaborations.
+## achieved-desireds.soar -- thor-soar: 23 elaborations.
 ## v2.50 (3 Dec 2026, JL): the general forms (object property, held object, on/in relation) are agent-world rules;
 ## Thor declares its properties and relations in problem-space.soar.
 ## v2.50 (3 Dec 2026): the 18 handle*origin*<property> rules are merged into the handle*object rules, which test
@@ -49,19 +49,6 @@ sp {thor-soar*elaborate*state*achieved-desired*handle*object*looked-at
    (<desired> ^object <desired-object>)
    (<desired-object> ^looked-at true
                      ^object-handle <handle>)
--->
-   (<desireds> ^achieved <desired>)
-}
-
-## Elaborate state achieved-desired handle object dishes-clean -> sets achieved.
-sp {thor-soar*elaborate*state*achieved-desired*handle*object*dishes-clean
-   (state <s> ^problem-space.name thor-world
-              ^desireds <desireds>)
-  -{(<s> ^world.objects.object <object>)
-    (<object> ^dirty true
-             -^material food)}
-   (<desireds> ^desired <desired>)
-   (<desired> ^dishes-clean true)
 -->
    (<desireds> ^achieved <desired>)
 }
@@ -142,17 +129,6 @@ sp {thor-soar*elaborate*state*unachieved-desired*anchored
     (<object> ^anchored true
               ^object-handle  <handle>)}
   -(<desireds> ^achieved <desired>)
--->
-   (<desireds> ^unachieved <desired>)
-}
-
-## Elaborate state unachieved-desired handle object dishes-clean -> sets unachieved.
-sp {thor-soar*elaborate*state*unachieved-desired*handle*object*dishes-clean
-   (state <s> ^problem-space.name thor-world
-              ^desireds <desireds>
-              ^world.objects.object.dirty true)
-   (<desireds> ^desired <desired>)
-   (<desired> ^dishes-clean true)
 -->
    (<desireds> ^unachieved <desired>)
 }

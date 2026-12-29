@@ -1,4 +1,16 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 8 December 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 29 December 2026)
+
+## Candidate of 29 December 2026 (`SoarLean-2026-12-29-candidate.zip`, for library v2.69)
+
+The release of 8 December with one change, World-Conventions L16-051 (JL, 29 Dec 2026): a WorldSpec task whose flags set
+`max-evaluation-depth` above 20 also gets `soar max-goal-depth`, twice the depth plus 10, because the library's limit of 50
+states is enough for a depth of 20 only. Paths A (`agentgen/WorldSpec/Compile.lean`) and B (`worldgen/spec_backend.py`)
+write the same command.
+
+Checked with Lean 4.35.0: `lake build agentgen worldcheck rosiegen familygen` succeeds (146 jobs). Path B writes the same
+rules as before for the stored JSON of all 26 WorldSpec tasks (none sets a depth above 20). With a depth of 24 given to
+Tower of London, paths A and B are identical apart from the header line. Not done: the other checks of a release
+(familygen's outputs, worldcheck on the generated rules, runs).
 
 ## Release of 8 December 2026 (`SoarLean-2026-12-08-release.zip`, for library v2.51)
 

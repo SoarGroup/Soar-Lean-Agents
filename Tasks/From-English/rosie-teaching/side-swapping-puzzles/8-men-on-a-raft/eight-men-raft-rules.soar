@@ -481,3 +481,6 @@ sp {eight-men-raft*elaborate*flags*max-evaluation-depth
    (<s> ^flag-override <f>)
    (<f> ^max-evaluation-depth 24)
 }
+
+## Goal limit for a look-ahead 24 deep (World-Conventions L16-051): twice the depth plus 10. The library sets 50.
+soar max-goal-depth 58

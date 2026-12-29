@@ -39,5 +39,7 @@
 #
 # Flags read: smem-store, explore, desired-preferences (agent-world default)
 # Flags written: (none)
+# From other projects: ^desired.completed-task (find-object) is created by the language layer (instruction processing), which the
+#   library does not load. Without it the rules that test it do not fire.
 # Conventions: every rule is :default; no rule name is defined twice among the sourced files; do not excise rules to
 #   override them.
