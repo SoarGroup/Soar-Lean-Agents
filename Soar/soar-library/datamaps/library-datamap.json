@@ -8019,46 +8019,6 @@
 "layer": 4
 },
 {
-"name": "indifferent-operator",
-"toId": "5204023e6871451088c3167277d6fd97",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "bca5d101b3734f998ef3c1501eb544ea",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "e3cbaee3fb6f4260942e7a012dd46949",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "5fab42ae48b84ca2895e16368c5bca95",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "071ce7cb634e4bc7b9b72193a7520305",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "31f357dedaf74b4493bb69f39c1a40b6",
-"layer": 1
-},
-{
-"name": "indifferent-operator",
-"toId": "7886f8025ea05244abde7fd89245dcbe",
-"layer": 1
-},
-{
 "name": "environment-ended",
 "toId": "7a898d8d2d9b56fbb7dd8cdd1e380f97",
 "layer": 1
@@ -8067,6 +8027,51 @@
 "name": "output-wait",
 "toId": "a8bbb7d909f05fab9f22873f79868110",
 "layer": 1
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "bca5d101b3734f998ef3c1501eb544ea",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "59e69c99d32d4542a7ccd60c2b877eb6",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "7886f8025ea05244abde7fd89245dcbe",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "071ce7cb634e4bc7b9b72193a7520305",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "5fab42ae48b84ca2895e16368c5bca95",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "e3cbaee3fb6f4260942e7a012dd46949",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "31f357dedaf74b4493bb69f39c1a40b6",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "5204023e6871451088c3167277d6fd97",
+"layer": 2
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "8437677ae92b4f069ac0ac82c5821213",
+"layer": 2
 }
 ],
 "type": "SOAR_ID"
@@ -19630,13 +19635,23 @@
 "layer": null
 },
 {
-"name": "indifferent-operator",
-"toId": "feab99b654bb5eb390a8fcdefc5c2977",
+"name": "random-pick",
+"toId": "7a8b911c3ced5a788d05077ba90796a9",
 "layer": null
 },
 {
-"name": "random-pick",
-"toId": "7a8b911c3ced5a788d05077ba90796a9",
+"name": "chosen-by-knowledge",
+"toId": "a06c8e8c3cbf57cda4d3ed25b91d1296",
+"layer": null
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "1110ec443379511797d8faa52a1a5a4d",
+"layer": null
+},
+{
+"name": "numeric-indifferent-operator",
+"toId": "213ca7567f085c9aa92053910f918d17",
 "layer": null
 }
 ]
@@ -28434,7 +28449,8 @@
 "2.2.4+lib2.61",
 "2.2.6+lib2.62",
 "2.2.9+lib2.71",
-"2.2.9+lib2.72"
+"2.2.9+lib2.72",
+"2.2.9+lib2.73"
 ]
 },
 {
@@ -29359,6 +29375,13 @@
 },
 {
 "id": "0cf4eba48e7e5ac8bcf72ec2f56e2dc6",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "a06c8e8c3cbf57cda4d3ed25b91d1296",
 "type": "ENUMERATION",
 "choices": [
 "true"

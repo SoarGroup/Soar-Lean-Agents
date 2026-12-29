@@ -130,8 +130,7 @@ sp {agent-world*compare*preferred-indifferent*search-control
               ^desireds.preferred-indifferent <super-desired>)
    (<op1> ^super-desired <super-desired>)
 -->
-   (<s> ^operator <op1> =
-        ^indifferent-operator <op1>)
+   (<s> ^operator <op1> =)
 }
 
 ## Preference for gps-desired-ordering ordering relations same.
@@ -149,8 +148,7 @@ sp {agent-world*compare*gps-desired-ordering*ordering*relations*same
    (<sdesired3> ^selection-value <v>
                -^disjunction <sdesired2>)
 -->
-   (<s> ^operator <op1> = <op2>
-        ^indifferent-operator <op1> <op2>)
+   (<s> ^operator <op1> = <op2>)
 }
 
 ## Preference for gps-desired-ordering ordering relations better.

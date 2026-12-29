@@ -4,7 +4,7 @@ Written by `tools/state_attributes.py` from the rules of this library; do not ed
 attribute of an operator is copied onto the operator's substate, so an operator must not have an attribute with one of
 these names. Run the script again for each release.
 
-## Names an operator must not use (128)
+## Names an operator must not use (129)
 
 | State attribute | Projects whose rules use it |
 |---|---|
@@ -15,6 +15,7 @@ these names. Run the script again for each release.
 | `^boolean-flag-warned` | agent-world |
 | `^bound-check` | selection-world |
 | `^choices` | agent-world, selection-world, soar-base |
+| `^chosen-by-knowledge` | selection-world |
 | `^constants` | agent-world, thor-soar |
 | `^constraint-failure` | selection-world, thor-soar |
 | `^cost-bound` | selection-world |
@@ -59,7 +60,6 @@ these names. Run the script again for each release.
 | `^grounding-task-placeholder-class` | object-world, thor-soar |
 | `^impasse` | agent-world, object-world, selection-world, soar-base, thor-soar |
 | `^indifferent` | selection-world |
-| `^indifferent-operator` | agent-world, object-world, selection-world, thor-soar |
 | `^interaction-stack` | agent-world, thor-soar |
 | `^internal-actions` | agent-world, selection-world, thor-soar |
 | `^io` | agent-world, selection-world, soar-base, thor-soar |
@@ -77,6 +77,7 @@ these names. Run the script again for each release.
 | `^no-desireds` | agent-world |
 | `^no-evaluation` | object-world, selection-world |
 | `^not-all-operators-evaluated` | selection-world |
+| `^numeric-indifferent-operator` | selection-world, thor-soar |
 | `^numeric-value` | selection-world |
 | `^operator` | agent-world, object-world, selection-world, soar-base, thor-soar |
 | `^operator-progress` | agent-world |

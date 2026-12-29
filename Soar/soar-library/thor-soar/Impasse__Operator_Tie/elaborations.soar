@@ -19,4 +19,5 @@ sp {thor-soar*compare*selection*prefer-lower-evaluation*equal-numeric-value*use-
    (<operator2> ^expected-distance > <expected-distance1>)
 -->
    (<superstate> ^operator <operator2> = .1
-                 ^operator <operator1> = .9)}
+                 ^operator <operator1> = .9
+                 ^numeric-indifferent-operator <operator1> <operator2>)}

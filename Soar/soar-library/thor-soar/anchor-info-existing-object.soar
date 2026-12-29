@@ -1,4 +1,4 @@
-## anchor-info-existing-object.soar -- thor-soar: 1 elaboration, 14 proposals, 14 compares, 3 applications.
+## anchor-info-existing-object.soar -- thor-soar: 2 elaborations, 14 proposals, 14 compares, 3 applications.
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object
@@ -588,6 +588,20 @@ sp {thor-soar*compare*avoid*anchor-info-existing-object*higher*handle
           ^argument1.object-handle <object-handle>)
 -->
    (<s> ^operator <op2> = 1.)
+}
+
+## Mark the operators of the numeric-indifferent preference above, so that nothing is learned from a random pick between them (L3-073).
+## A rule of its own, because an RL rule has the preference as its only action.
+sp {thor-soar*elaborate*anchor-info-existing-object*higher*handle*numeric-indifferent-operator
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> } +)
+   (<op1> ^name anchor-info-existing-object
+          ^argument1.object-handle < <object-handle>)
+   (<op2> ^name anchor-info-existing-object
+          ^argument1.object-handle <object-handle>)
+-->
+   (<s> ^numeric-indifferent-operator <op1> <op2>)
 }
 
 ## Preference for anchor-info-smem.
