@@ -12,12 +12,12 @@
 
 ## ---- elaborations ----
 
-## Elaborate state desireds standing false -> sets standing: desireds that the task does not mark as standing. Top state
-## only: goal-completed is proposed nowhere else.
+## Elaborate state desireds standing false -> sets standing: desireds that the task does not mark as standing. In every state
+## since v2.64, because look-ahead tests the value (selection-world): a tie can be below an operator whose preconditions are
+## the state's desireds.
 sp {agent-world*elaborate*state*desireds*standing*false
    :default
-   (state <s> ^superstate nil
-              ^desireds <desireds>)
+   (state <s> ^desireds <desireds>)
    (<desireds> -^standing true)
 -->
    (<desireds> ^standing false)

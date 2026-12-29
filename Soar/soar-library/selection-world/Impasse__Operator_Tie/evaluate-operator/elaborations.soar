@@ -682,6 +682,9 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*fai
 -->
    (<evaluation> ^symbolic-value random-path-failure)}
 
+## v2.64 (JL, 29 Dec 2026; L8-038, L14-076): this rule and the five below that return a success test ^standing false. Standing
+## desireds are conditions to keep, not a goal to reach, so look-ahead does not end in a success when they are all achieved; the
+## task's ^numeric-value compares the outcomes. The look-ahead state still has ^success, which only says that all are achieved.
 ## Apply evaluate-operator -> sets symbolic-va.
 sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*success
    :default
@@ -696,6 +699,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*suc
    (<super-operator> ^name evaluate-operator
                      ^evaluation <evaluation>)
    (<evaluation> ^desireds <desireds>)
+   (<desireds> ^standing false)
    (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
 -->
    (<evaluation> ^symbolic-value success)}
@@ -717,6 +721,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*suc
    (<super-operator> ^name evaluate-operator
                      ^evaluation <evaluation>)
    (<evaluation> ^desireds <desireds>)
+   (<desireds> ^standing false)
    (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
 -->
    (<evaluation> ^symbolic-value success)}
@@ -735,6 +740,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*suc
    (<super-operator> ^name evaluate-operator
                      ^evaluation <evaluation>)
    (<evaluation> ^desireds <desireds>)
+   (<desireds> ^standing false)
    (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
 -->
    (<evaluation> ^symbolic-value success)}
@@ -804,7 +810,7 @@ sp {selection-world*apply*evaluate-operator*symbolic-evaluation*from-subgoal*con
    (<evaluation> ^symbolic-value constraint-failure
                  ^failure-string <failure-string>)}
 
-## Elaborate evaluate-operator state desireds better -> copies ^better (v2.40) and ^best (v2.45) to the look-ahead desireds, so nested selections
+## Elaborate evaluate-operator state desireds better -> copies ^better (v2.40), ^best (v2.45) and ^standing (v2.64) to the look-ahead desireds, so nested selections
 ## compare numeric values the way the top selection does.
 sp {selection-world*elaborate*evaluate-operator*state*desireds*better
    :default
@@ -812,7 +818,7 @@ sp {selection-world*elaborate*evaluate-operator*state*desireds*better
               ^attribute operator
               ^desireds <desireds2>)
    (<desireds2> ^duplicate-of <desireds>)
-   (<desireds> ^{ << better best >> <attr> } <value>)
+   (<desireds> ^{ << better best standing >> <attr> } <value>)
 -->
    (<desireds2> ^<attr> <value>)}
 
@@ -1231,6 +1237,7 @@ sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost
    (<super-operator> ^name evaluate-operator
                      ^evaluation <evaluation>)
    (<evaluation> ^desireds <desireds>)
+   (<desireds> ^standing false)
    (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
 -->
    (log 1 (crlf) <evaluation> | Pass back numeric-value path-cost: | <time>)
@@ -1254,6 +1261,7 @@ sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*path-cost*
    (<super-operator> ^name evaluate-operator
                      ^evaluation <evaluation>)
    (<evaluation> ^desireds <desireds>)
+   (<desireds> ^standing false)
    (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
 -->
    (log 1 (crlf) <evaluation> | Pass back numeric-value path-cost: | <time>)
@@ -1276,6 +1284,7 @@ sp {selection-world*apply*evaluate-operator*numeric-evaluation-return*net-value
    (<super-operator> ^name evaluate-operator
                      ^evaluation <evaluation>)
    (<evaluation> ^desireds <desireds>)
+   (<desireds> ^standing false)
    (<evaluation> ^lower-bound $ <lower-bound>)   # v2.30: the chunk tests this bound literally (none: no cut-off below)
 -->
    (log 1 (crlf) <evaluation> | Pass back numeric-value net value: | (- <value> (* <weight> <cost>)))
