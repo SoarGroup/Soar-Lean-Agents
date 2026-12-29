@@ -1,16 +1,2 @@
 # Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
-.flags.agent-version enumeration value 2.2.6+lib2.62 <- thor-soar//version.soar
-.operator ^unseen-food (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
-.operator.unseen-food ^checking (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-.operator.unseen-food ^container (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
-.operator.unseen-food ^container (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
-.operator.unseen-food ^looked (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-.operator.unseen-food ^looked (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^checking (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^checking (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^container (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^container (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^food (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^looked (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-.unseen-food ^looked (ENUMERATION; thor-soar) <- thor-soar/check-unseen-food.soar
-<state> ^unseen-food (SOAR_ID; thor-soar) <- thor-soar/check-unseen-food.soar
+.desireds ^standing (ENUMERATION; agent-world) <- agent-world/goal-completed.soar

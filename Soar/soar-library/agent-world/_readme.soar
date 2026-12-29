@@ -9,11 +9,11 @@
 # Requires: soar-base.
 # Loaded by: soar-library.soar
 #
-# Contents (375 rules; rules per file)
+# Contents (376 rules; rules per file)
 #     17  _flags.soar: Flags: creates ^flags, copies ^flag-override values into it, gives defaults to the flags agent-world reads (below), and warns about a boolean flag (^boolean-flag) that isn't true or false (v2.53).
 #      2  fail-task.soar: A stuck top state fails its desireds; goal-completed ends the task with ^result failure (L19-007).
 #      7  finish-future-event.soar: Completes a pending future event and advances the world clock, in any state with ^internal-actions true (look-ahead, and the real state of a task with ^environment none) (L18-016; back from selection-world, v2.50).
-#     14  goal-completed.soar: Ends every task, on success and on failure (L8-031, L19-001): RL value 0 (the last move gets its reward), end messages, test report (agent-mode testing), clean-up; object-world adds semantic-memory storage.
+#     15  goal-completed.soar: Ends every task, on success and on failure (L8-031, L19-001), but not when standing desireds are achieved (^standing true, L8-038): RL value 0 (the last move gets its reward), end messages, test report (agent-mode testing), clean-up; object-world adds semantic-memory storage.
 #      2  initialize-agent-world.soar: Operator that creates the ^world, ^failed-operators and the agent-world state; object-world adds the scene, and a task's own initialize-<task> operator follows.
 #     15  next-desireds.soar: Phases and loops of desireds: moves to the next phase (a fresh copy), counts passes, records a substate's progress on the superstate.
 #     11  elaborations/_all.soar: Every substate: pointers to the external top state, world, io and flags; ^real; the copy of an operator's desireds and their search-control markers.
@@ -45,7 +45,8 @@
 #      9  goal-completed/clean-up-topstate.soar: Last step of goal-completed: removes desireds (desireds from language), events, failed-operator records; halts a single-task run and a run whose desireds come from elaboration.
 #
 # What a task supplies (hooks)
-#   Top state: ^desireds (^desired-count, at most 10 ^desired, L8-001 to L8-004); the ^achieved and ^unachieved marks of
+#   Top state: ^desireds (^desired-count, at most 10 ^desired, L8-001 to L8-004;
+#     ^standing true for conditions to keep, false by default, L8-038); the ^achieved and ^unachieved marks of
 #     object-property and relation desireds of a state (L8-018, L8-019); ^environment none for a problem with no
 #     environment (L10-017); ^environment-output-map when the environment does not take ^perform-action (L10-018);
 #     ^flag-override.<flag> (L6-007); optionally ^termination-desireds, ^repeat-count, ^constants.desired-orderings,

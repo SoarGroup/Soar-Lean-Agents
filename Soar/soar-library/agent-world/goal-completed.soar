@@ -1,13 +1,31 @@
-## goal-completed.soar -- agent-world: 4 proposals, 2 compares (one for RL), 8 applications (the semantic-memory storage is in object-world/goal-completed.soar, v2.50).
+## goal-completed.soar -- agent-world: 1 elaboration, 4 proposals, 2 compares (one for RL), 8 applications (the semantic-memory storage is in object-world/goal-completed.soar, v2.50).
 ## v2.49 (JL, 29 Nov 2026; World-Conventions L8-031, L19-001 to L19-004): every task ends through goal-completed, on
 ## success and on failure, in both run modes. It writes the end message, reports (agent-mode testing), stores in smem
 ## (smem-store) and cleans up the top state; its last step (clean-up-topstate.soar) halts a single-task run and a run
 ## whose desireds come from elaboration. The halt rules of selection-world/elaborations/top-state.soar and the
 ## interrupt on the wait under goal-completed are removed.
 
+## v2.63 (JL, 29 Dec 2026; World-Conventions L8-038): desireds marked ^standing true are conditions to keep for the whole
+## run (a TankSoar tank keeps its health, energy and missiles up), not a goal to reach. Achieving them all does not end the
+## task; termination desireds, a repeat count of 0 and ^failure still do. From the separate v2.52 candidate (8 Dec 2026),
+## which tested that the mark is missing; now it is always true or false (L3-052, L6-020).
+
+## ---- elaborations ----
+
+## Elaborate state desireds standing false -> sets standing: desireds that the task does not mark as standing. Top state
+## only: goal-completed is proposed nowhere else.
+sp {agent-world*elaborate*state*desireds*standing*false
+   :default
+   (state <s> ^superstate nil
+              ^desireds <desireds>)
+   (<desireds> -^standing true)
+-->
+   (<desireds> ^standing false)
+}
+
 ## ---- operator proposal ----
 
-## Propose goal-completed.
+## Propose goal-completed: the desireds are achieved and are not standing (L8-038).
 ## v2.50 (4 Dec 2026, JL; L19-001): only ^failure on the real top state ends a task as failed. The proposals also tested
 ## ^prohibit-failure and ^exhaustion-failure, which are look-ahead outcomes that no rule puts on a real state.
 sp {agent-world*propose*goal-completed
@@ -17,7 +35,8 @@ sp {agent-world*propose*goal-completed
               ^<< required-success success >> <desireds>
              -^failure <desireds>
               ^world <world>)
-   (<desireds> -^next-desireds)
+   (<desireds> ^standing false
+              -^next-desireds)
    (<world> ^anchored-world true
             ^real true)
 -->
