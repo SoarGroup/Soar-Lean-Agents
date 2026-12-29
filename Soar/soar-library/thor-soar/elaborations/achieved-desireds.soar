@@ -67,6 +67,7 @@ sp {thor-soar*elaborate*state*achieved-desired*handle*object*dishes-clean
 }
 
 ## Elaborate state unachieved-desired accessible -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {thor-soar*elaborate*state*unachieved-desired*accessible
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>)
@@ -80,6 +81,32 @@ sp {thor-soar*elaborate*state*unachieved-desired*accessible
               ^anchored true)}
    -{(<desireds> ^achieved <desired2>)
      (<desired> ^disjunction <desired2>)}
+   (<s> ^world.objects.object <other-object>)
+   (<other-object> ^object-handle <handle>
+                   ^anchored true
+                   ^accessible { <> true })
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {thor-soar*elaborate*state*unachieved-desired*accessible*no-value
+   (state <s> ^problem-space.name thor-world
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^accessible true
+                     ^object-handle <handle>)
+  -{(<s> ^world.objects.object <object>)
+    (<object> ^accessible true
+              ^object-handle  <handle>
+              ^anchored true)}
+   -{(<desireds> ^achieved <desired2>)
+     (<desired> ^disjunction <desired2>)}
+  -{(<s> ^world.objects.object <other-object>)
+    (<other-object> ^object-handle <handle>
+                    ^anchored true
+                    ^accessible { <> true })}
 -->
    (<desireds> ^unachieved <desired>)
 }
@@ -131,6 +158,7 @@ sp {thor-soar*elaborate*state*unachieved-desired*handle*object*dishes-clean
 }
 
 ## Elaborate state unachieved-desired open -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {thor-soar*elaborate*state*unachieved-desired*open
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>)
@@ -142,6 +170,30 @@ sp {thor-soar*elaborate*state*unachieved-desired*open
     (<object> ^open <desired-value>
               ^object-handle  <handle>
               ^anchored true)}
+   (<s> ^world.objects.object <other-object>)
+   (<other-object> ^object-handle <handle>
+                   ^anchored true
+                   ^open { <> <desired-value> })
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {thor-soar*elaborate*state*unachieved-desired*open*no-value
+   (state <s> ^problem-space.name thor-world
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^open <desired-value>
+                     ^object-handle <handle>)
+  -{(<s> ^world.objects.object <object>)
+    (<object> ^open <desired-value>
+              ^object-handle  <handle>
+              ^anchored true)}
+  -{(<s> ^world.objects.object <other-object>)
+    (<other-object> ^object-handle <handle>
+                    ^anchored true
+                    ^open { <> <desired-value> })}
 -->
    (<desireds> ^unachieved <desired>)
 }
@@ -149,6 +201,7 @@ sp {thor-soar*elaborate*state*unachieved-desired*open
 ## Elaborate state unachieved-desired, object property (form that binds ^world.objects first) -> sets unachieved.
 ## v2.50 (3 Dec 2026, JL): one rule for the 3 properties that each had a rule of exactly this form. Kept apart from
 ## the rule above: with more than one world it can match where that form does not.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {thor-soar*elaborate*state*unachieved-desired*property*objects
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>
@@ -162,6 +215,32 @@ sp {thor-soar*elaborate*state*unachieved-desired*property*objects
               ^object-handle  <handle>
               ^anchored true)}
    -{(<desireds> ^achieved <desired>)}
+   (<objects> ^object <other-object>)
+   (<other-object> ^object-handle <handle>
+                   ^anchored true
+                   ^<property> { <> <desired-value> })
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {thor-soar*elaborate*state*unachieved-desired*property*objects*no-value
+   (state <s> ^problem-space.name thor-world
+              ^desireds <desireds>
+              ^world.objects <objects>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^object <desired-object>)
+   (<desired-object> ^{ << in-view cooked-by cleaned-by >> <property> } <desired-value>
+                     ^object-handle <handle>)
+  -{(<objects> ^object <object>)
+    (<object> ^<property> <desired-value>
+              ^object-handle  <handle>
+              ^anchored true)}
+   -{(<desireds> ^achieved <desired>)}
+  -{(<objects> ^object <other-object>)
+    (<other-object> ^object-handle <handle>
+                    ^anchored true
+                    ^<property> { <> <desired-value> })}
 -->
    (<desireds> ^unachieved <desired>)
 }
@@ -178,6 +257,7 @@ sp {thor-soar*elaborate*state*achieved-desired*self
 }
 
 ## Elaborate state unachieved-desire self -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {thor-soar*elaborate*state*unachieved-desire**self
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>
@@ -185,6 +265,20 @@ sp {thor-soar*elaborate*state*unachieved-desire**self
    (<desireds> ^desired <desired>)
    (<desired> ^self.<attribute> <value>)
   -{(<desireds> ^achieved <desired>)}
+   (<s> ^world.self.<attribute> { <> <value> })
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {thor-soar*elaborate*state*unachieved-desire**self*no-value
+   (state <s> ^problem-space.name thor-world
+              ^desireds <desireds>
+             -^world.self.<attribute> <value>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^self.<attribute> <value>)
+  -{(<desireds> ^achieved <desired>)}
+  -{(<s> ^world.self.<attribute> { <> <value> })}
 -->
    (<desireds> ^unachieved <desired>)
 }
@@ -256,6 +350,7 @@ sp {thor-soar*elaborate*state*unachieved-desired*container*stored
 }
 
 ## Elaborate state unachieved-desired controlled-by -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
 sp {thor-soar*elaborate*state*unachieved-desired*controlled-by
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>)
@@ -270,6 +365,35 @@ sp {thor-soar*elaborate*state*unachieved-desired*controlled-by
                  ^anchored true)
     (<argument2> ^object-handle <container-handle>
                  ^anchored true)}
+   (<s> ^world.controlled-by <other-relation>)
+   (<other-relation> ^argument1 <other-argument1>
+                     ^argument2.object-handle { <> <container-handle> })
+   (<other-argument1> ^object-handle <object-handle>
+                      ^anchored true)
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {thor-soar*elaborate*state*unachieved-desired*controlled-by*no-value
+   (state <s> ^problem-space.name thor-world
+              ^desireds <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^controlled-by <in-container-object>)
+   (<in-container-object> ^argument1.object-handle <object-handle>
+                          ^argument2.object-handle <container-handle>)
+  -{(<s> ^world.controlled-by <in-container-object2>)
+    (<in-container-object2> ^argument1 <argument1>
+                            ^argument2 <argument2>)
+    (<argument1> ^object-handle <object-handle>
+                 ^anchored true)
+    (<argument2> ^object-handle <container-handle>
+                 ^anchored true)}
+  -{(<s> ^world.controlled-by <other-relation>)
+    (<other-relation> ^argument1 <other-argument1>
+                      ^argument2.object-handle { <> <container-handle> })
+    (<other-argument1> ^object-handle <object-handle>
+                       ^anchored true)}
 -->
    (<desireds> ^unachieved <desired>)
 }

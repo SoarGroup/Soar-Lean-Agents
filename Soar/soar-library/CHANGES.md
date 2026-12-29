@@ -3,6 +3,28 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.67 — a desired is marked unachieved by a test of the different value (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026: mark it by a positive test). The rules that mark a desired ^unachieved tested only for the absence of the desired value. Soar leaves that test out of a learned rule, so a rule learned for one goal could apply to another. In the blocks world, 11 of 311 changed goals then failed.
+- **The change** (agent-world, thor-soar). Each rule below now also tests that the world has a different value. A second rule, with the same name and *no-value, marks the desired when the world has no value to test. Together the two match in the same situations as the old rule.
+  - agent-world*elaborate*state*unachieved-desired*: object*property, relation.
+  - thor-soar*elaborate*state*: unachieved-desired*accessible, *open, *property*objects, *controlled-by, unachieved-desire**self.
+  - thor-soar*elaborate*operator*unacheived-desired, *self, *container.
+- **Not changed: a held object** (agent-world*elaborate*state*unachieved-desired*holding-object). A test of the object that is held puts it in the goal dependency set of the substate, so each pick-up and put-down removed the substate that asked for it. With the view frustum on, make-toast-cook-potato and make-toast-cook-egg then picked up and put down the knife until the decision limit.
+- **Also not changed**: marks for learn, executed-action, info and completed-task desireds, stored, dishes-clean, clean-counters and explored receptacles, which rest on something not having happened, and marks that a task makes itself. Most generated task agents mark goals with ^goal-met, which exists only when true, so they gain nothing yet.
+- **Soar version**: learned rules keep the new test from Soar 9.6.6 on. Soar 9.6.5 builds a learned rule from the rule that made the mark first. In look-ahead that is *no-value, which fires before the relations are copied. There the change neither helps nor harms.
+- **Conventions**: L8-035 describes the two rules, and names L3-110, L3-062 and L11-003, which it overrides where there is no value to test and for a held object. L3-110 names the test of a different value.
+- Datamaps: no new attributes. 10 rules added (2 in agent-world, 8 in thor-soar).
+- **Tests** (29 Dec 2026, compared with v2.66, Soar 9.6.6a2 unless noted).
+  - Blocks world, learning on one goal and then given another: 311 of 311 solved, 300 in v2.66, with 3,727 learned rules in both.
+  - New cases (Soar-library-dev/testset/positive-marks/case.py): 16, all pass. In v2.66 the changed-goal case fails, and 3 others because it has no *no-value rules. On 9.6.5 the changed-goal case is skipped.
+  - Thor internal simulator, 84 tasks, frustum off: the same outcomes and number of actions, 6,806 decisions in total (6,732). Of the tasks, 19 take more decisions, up to 10, because a substate is removed as soon as a value it tested changes, and 4 take fewer.
+  - Thor, frustum on: 81 succeed (80); make-toast-cook-egg-make-coffee no longer reaches the decision limit of 1,000. No task gets a worse outcome; make-toast-slice-potato-class takes 442 decisions (358).
+  - Thor learned rules change little: of 50 that were explained, 29 still rest on a *no-value rule. An example is an apple that is on a counter and is wanted in the sink: it has no ^in relation, so there is no different value to test.
+  - 24 generated task agents, 2 seeds each: 45 of 48 runs have the same decisions and learned rules. The other 3 were stopped by the 40 s limit of the test.
+  - Library test set v1.54 on soar-sml 9.6.5: the 396 tests are identical, rule firings included. This run was made before the held-object rule was restored. None of the 396 programs declares a property or relation for the library to mark, so they show only that nothing else changed.
+- **Release steps not done**: baselines and test set zip, release zip, families, Rosie, web and PDDL tasks, SoarLean builds, AI2-THOR.
+
 ## v2.66 — cleanups from the review of the library, classes instead of one kitchen's objects, no forward-search proposals (candidate, 29 December 2026)
 
 - **Why** (JL, 28 Dec 2026, on the review of the library of 28 Dec: use classes, D10, and remove the forward-search rules). The cleanups are the review's smaller findings that change no intended behavior.

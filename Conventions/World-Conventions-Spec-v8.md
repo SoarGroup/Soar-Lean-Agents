@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 14:17 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 15:02 by `gen_spec.py` from `World-Conventions-v6.xlsx` (719 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2159,7 +2159,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 
 *Source:* Tutorial Part 4, 1. Missionaries and Cannibals Definition; Tutorial Part 4, 9. Search Control: Undoing the Last Operator
 
-**L3-110** (Requirement, library: all programs, status: Accepted) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one.
+**L3-110** (Requirement, library: all programs, status: Accepted) — A goal over several objects is given as one part per object, and a rule recognizes each part that is met with a positive structure (an elaborated attribute on the object, such as ^placed true). Unmet parts are also tested by a positive structure, not as the absence of a met one. Where the situation has a different value, the positive structure is a test of that value. Exceptions for marks made by a library are in L8-035.
 
 *Rationale:* Progress can then be counted part by part, which search control and evaluation can use; a single goal test is 0 or 1. Positive tests keep their reasons in learned rules, where a negated test is dropped (L3-100).
 
@@ -2171,7 +2171,7 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 (<d> ^object <o>) (<o> ^object-handle b4 ^sorted true)
 ```
 
-*See:* related L8-032; L8-020
+*See:* related L8-032; L8-020; L8-035
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L8-032, L8-020
 
@@ -5347,13 +5347,13 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L8-035** (Library definition, library: agent-world, status: Accepted) — For declared properties and relations (L8-034), agent-world marks the state's ^desireds and ^termination-desireds: an object desired is achieved when an anchored world object with the desired's handle has the declared property with the desired's value, and unachieved when there is none and it is not achieved; a holding desired is achieved when the world's held object has its handle, and unachieved otherwise; a relation desired is achieved when the world has the declared relation between anchored objects with the desired's two handles, and unachieved otherwise. The marks are i-supported (L8-019). Matching is by handle, so a placeholder handle matches only after grounding (L13-005, L13-016).
+**L8-035** (Library definition, library: agent-world, status: Accepted) — For declared properties and relations (L8-034), agent-world marks the state's ^desireds and ^termination-desireds: an object desired is achieved when an anchored world object with the desired's handle has the declared property with the desired's value, and unachieved when there is none and it is not achieved; a holding desired is achieved when the world's held object has its handle, and unachieved otherwise; a relation desired is achieved when the world has the declared relation between anchored objects with the desired's two handles, and unachieved otherwise. Where the world has a different value for a property or a relation (the object has another value of the property, or stands in the relation to another object), the unachieved mark comes from a rule that tests that value, so a learned rule keeps the reason (L3-110). Where the world has no value to test, a second rule, named \*no-value, tests for absence. The held-object mark also tests for absence. Both are exceptions that override L3-110, L3-062 and L11-003: a learned rule that rests on them loses the condition. The marks are i-supported (L8-019). Matching is by handle, so a placeholder handle matches only after grounding (L13-005, L13-016).
 
-*Rationale:* The same tests every task wrote, once.
+*Rationale:* The same tests every task wrote, once. With only a test for absence, a rule learned for one goal applied to a different goal (blocks world: 11 of 311 changed goals failed; none with the positive test). A test of the object that is held instead would put it in the goal dependency set of the substate, so that each pick-up and put-down removes the substate that asked for it (Thor-Soar repeated get-object and put-on of a knife without end).
 
-*Library rules:* agent-world\*elaborate\*state\*achieved-desired\*object\*property, \*unachieved-desired\*object\*property, \*achieved-desired\*holding-object, \*unachieved-desired\*holding-object, \*achieved-desired\*relation, \*unachieved-desired\*relation (agent-world/elaborations/achieved-desireds.soar)
+*Library rules:* agent-world\*elaborate\*state\*achieved-desired\*object\*property, \*unachieved-desired\*object\*property and \*no-value, \*achieved-desired\*holding-object, \*unachieved-desired\*holding-object, \*achieved-desired\*relation, \*unachieved-desired\*relation and \*no-value (agent-world/elaborations/achieved-desireds.soar)
 
-*See:* related L8-034; L8-019; L8-022; L7-012; L7-016
+*See:* related L8-034; L8-019; L8-022; L7-012; L7-016; L3-110; L3-062; L11-003 (this row overrides these three where there is no value to test, and for a held object)
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
@@ -6112,7 +6112,7 @@ Chunking conventions for agent-world programs.
 
 *Domain rationale:* Concepts defined by the absence of something are stated with the actions that change them.
 
-*See:* related L3-100 (general form)
+*See:* related L3-100 (general form); L8-035 (exceptions for the library marks of unachieved desireds)
 
 *Source:* FINDING-chunking-overgeneral.md; World-Conventions-Spec-v5 section 3
 
