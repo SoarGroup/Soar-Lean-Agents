@@ -31,7 +31,7 @@ worldcheck:
 Checked with Lean 4.35.0 (148 jobs) and Soar 9.6.5:
 - worldcheck, one run per agent: 0 violations in the generated task rules (103 files) and in familygen's 67 variants.
 - Paths A and B are identical apart from the header line for all 15 WorldSpec tasks; `rosiegen json` equals the stored JSON.
-- `check_goal_values.py`: in all 100 agents that changed, every goal mark had exactly one value at every decision, in the real
+- `check_goal_values.py`: in 99 of the 100 agents that changed (three-wizards has no derived goal mark), every goal mark had exactly one value at every decision, in the real
   world and in look-ahead (60 decisions without learning; up to 250 with learning, 100 for suko, kakuro and survo).
 - Before and after with library v2.73, 99 of those agents, seeds 1 and 2, learning on and off, up to 3,000 decisions or 25 s: 393 of 396
   pairs have the same outcome, decisions and actions. In the other 3 (artists, survo) the old agent ran out of time and the new
