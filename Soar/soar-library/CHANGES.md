@@ -3,6 +3,14 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.72 — clean-dishwasher turns the dishwasher on (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026: "fix clean-dishwasher"; found while testing v2.70). The agent put the dirty dishes in the dishwasher and closed it, and then repeated next-desireds until Soar's elaboration limit, in every decision; it never turned the dishwasher on. The substate got its first phase of desireds from its own rule (thor-soar*elaborate*clean-dishwasher*substate*desireds), which kept that phase beside the current one that agent-world makes after a phase change (^operator-progress, L8-026).
+- **The change** (thor-soar): the three phases (the dirty dishes are in the dishwasher, it is closed, it is on) are now clean-dishwasher's ^effect-desireds (L9-017), and the substate rule is removed, so agent-world copies only the current phase. The proposal's test for a dishwasher that is still running names its class; it compared the handle with the word dishwasher, which never matched.
+- **Tests** (29 Dec 2026). Soar 9.6.6a2, Thor internal simulator.
+  - Test tasks that dirty one dish or two and then want ^dishes-clean, with the view frustum off, on, and on with re-identification: 6 of 6 succeed. The simulator does not clean what is in a running dishwasher, so for these tasks it was changed to do that when the dishwasher is turned on. Not run in AI2-THOR: the FloorPlan1 of AI2-THOR 5.0.0 has no dishwasher.
+  - 84 Thor tasks, frustum on: the same outcomes and decisions as in v2.71. None of them uses clean-dishwasher.
+
 ## v2.71 — putting something in a low cabinet or drawer no longer gets stuck (candidate, 29 December 2026)
 
 - **Why** (JL, 29 Dec 2026: yes to fixing the open low cabinet that makes the agent wait forever). With a low cabinet, drawer or fridge open within reach, Thor-Soar is not mobile (elaborations/mobile.soar). put-in opened the container first and then had to walk to the object. Closing the container again was rejected, because put-in wants it open. No operator was left, and the task failed as stuck. THOR-Soar's own agent has the same correction in 2.2.9.
