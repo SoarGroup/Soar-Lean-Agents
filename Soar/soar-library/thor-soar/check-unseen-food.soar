@@ -1,0 +1,232 @@
+## check-unseen-food.soar -- thor-soar: 6 elaborations, 3 proposals, 3 compares, 1 application.
+## Food that cooked in a closed container (the microwave, with the view frustum on) is not perceived, so its ^cook-state is
+## only the prediction of the future event (L18-009). Before a phase or the task ends on it, the agent opens the container and
+## looks; if the food is still raw, the goal is no longer achieved and the food is cooked again (v2.62, 29 Dec 2026, JL).
+## The top state holds one ^unseen-food <u> for each such prediction: ^food, ^container, ^checking and ^looked (true or false).
+## It is removed when the food's cook-state has been perceived, also when a task takes the food out anyway.
+## On the top state only.
+
+## ---- elaborations ----
+
+## Elaborate unseen-food record -> sets unseen-food: an event has predicted the cook-state of food in a closed container.
+sp {thor-soar*elaborate*unseen-food*record
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^world <world>)
+   (<world> ^real true
+            ^anchored-world true
+            ^future-event <future-event>
+           -^time < <time>)
+   (<future-event> ^completion-time <time>
+                   ^argument2 <container>
+                   ^property-change <property-change>)
+   (<property-change> ^object <food>
+                      ^property-handle cook-state)
+   (<container> ^openable true
+                ^open false)
+   (<food> -^derived-from-input.cook-state)
+-->
+   (<s> ^unseen-food <u>)
+   (<u> ^food <food>
+        ^container <container>
+        ^checking false
+        ^looked false)
+}
+
+## Elaborate unseen-food seen -> removes it: the food's cook-state is perceived before the agent checks, for example because a
+## task took the food out.
+sp {thor-soar*elaborate*unseen-food*seen
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food <u>)
+   (<u> ^checking false
+        ^food.derived-from-input.cook-state)
+-->
+   (<s> ^unseen-food <u> -)
+}
+
+## Elaborate unseen-food seen checking -> sets looked: the check has shown the food's cook-state. finish-unseen-food removes
+## the structure in the next decision, when the desireds have been compared with the perceived value; removed here, the task
+## could still end on the predicted one.
+sp {thor-soar*elaborate*unseen-food*seen*checking
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food <u>)
+   (<u> ^checking true
+        ^looked false
+        ^food.derived-from-input.cook-state)
+-->
+   (<u> ^looked false -
+                true)
+}
+
+## Elaborate unseen-food checking -> the desireds are achieved, so the agent checks now. The mark stays when the check undoes
+## a desired, such as holding an object or a closed door.
+sp {thor-soar*elaborate*unseen-food*checking
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^desireds <desireds>
+              ^<< required-success success >> <desireds>
+              ^unseen-food <u>)
+   (<u> ^checking false)
+-->
+   (<u> ^checking false -
+                  true)
+}
+
+## Elaborate unseen-food looked -> the look at the open container has ended.
+sp {thor-soar*elaborate*unseen-food*looked
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^operator <operator>
+              ^io.output-link.perform-action <perform>)
+   (<operator> ^name look-for-unseen-food
+               ^unseen-food <u>)
+   (<u> ^looked false)
+   (<perform> ^name look-at-point
+              ^status << success complete interrupted error >>)
+-->
+   (<u> ^looked false -
+                true)
+}
+
+## Elaborate unseen-food open-error -> the container cannot be opened, so the agent does not wait for it.
+sp {thor-soar*elaborate*unseen-food*open-error
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^operator <operator>
+              ^io.output-link.perform-action <perform>)
+   (<operator> ^name open-container
+               ^unseen-food <u>)
+   (<u> ^looked false)
+   (<perform> ^name open
+              ^status error)
+-->
+   (<u> ^looked false -
+                true)
+}
+
+## ---- operator proposals ----
+
+## Propose open-container unseen-food.
+sp {thor-soar*propose*open-container*unseen-food
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food <u>)
+   (<u> ^checking true
+        ^looked false
+        ^container <container>)
+   (<container> ^object-handle <container-handle>
+                ^open false)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name open-container
+               ^unseen-food <u>
+               ^task-operator true
+               ^action-handle open
+               ^argument1 <container>
+               ^argument2 1.0
+               ^argument-count 2
+               ^desireds <desireds>)
+   (<desireds> ^desired-count 3
+               ^desired <desired1> <desired2> <desired3>
+               ^preferred-desired <desired1>
+               ^avoid-desired <desired3>)
+   (<desired1> ^holding-object.object-handle none)
+   (<desired2> ^object <object2>)
+   (<object2> ^reachable true
+              ^object-handle <container-handle>)
+   (<desired3> ^object <object3>)
+   (<object3> ^activated false
+              ^object-handle <container-handle>)
+}
+
+## Propose look-for-unseen-food: the container is open and the food is still not perceived.
+sp {thor-soar*propose*look-for-unseen-food
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food <u>)
+   (<u> ^checking true
+        ^looked false
+        ^container <container>)
+   (<container> ^open true
+                ^x <x>)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name look-for-unseen-food
+               ^unseen-food <u>
+               ^action-handle look-at
+               ^pre-conditions-satisfied true
+               ^argument-count 1
+               ^argument1 <container>)
+}
+
+## Propose finish-unseen-food: the check is done. If the agent did not see the food, the prediction stands.
+sp {thor-soar*propose*finish-unseen-food
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food <u>)
+   (<u> ^looked true)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name finish-unseen-food
+               ^unseen-food <u>)
+}
+
+## ---- evaluate / compare ----
+
+## Preference for unseen-food reject ending: neither a phase nor the task ends while a prediction has not been checked.
+sp {thor-soar*compare*unseen-food*reject*ending
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food <u>
+              ^operator <op> +)
+   (<op> ^name << goal-completed next-desireds >>)
+-->
+   (<s> ^operator <op> -)
+}
+
+## Preference for unseen-food reject task-operator: while the agent checks, no other task operator, such as closing the door
+## again for the goal.
+sp {thor-soar*compare*unseen-food*reject*task-operator
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^unseen-food.checking true
+              ^operator <op> +)
+   (<op> ^task-operator true
+        -^unseen-food)
+-->
+   (<s> ^operator <op> -)
+}
+
+## Preference for unseen-food finish-first: one container can hold several; those already checked are finished first.
+sp {thor-soar*compare*unseen-food*finish-first
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^operator <op1> +
+              ^operator { <> <op1> <op2> } +)
+   (<op1> ^name finish-unseen-food)
+   (<op2> ^name << open-container look-for-unseen-food >>
+          ^unseen-food)
+-->
+   (<s> ^operator <op1> > <op2>)
+}
+
+## ---- operator application ----
+
+## Apply finish-unseen-food -> removes unseen-food.
+sp {thor-soar*apply*finish-unseen-food
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^unseen-food <u>)
+   (<operator> ^name finish-unseen-food
+               ^unseen-food <u>)
+-->
+   (<s> ^unseen-food <u> -)
+}

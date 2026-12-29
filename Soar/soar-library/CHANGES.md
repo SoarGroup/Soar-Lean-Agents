@@ -3,6 +3,15 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.62 — food in a closed microwave is looked at before the task ends (candidate, 29 December 2026)
+
+- **Why** (JL, 29 Dec 2026). With the view frustum on, the agent cannot see into a closed microwave. When the time was up it took the prediction that the food was cooked as fact, and reported success also when the food was still raw. JL chose that the agent opens the microwave and looks before it finishes.
+- **New file thor-soar/check-unseen-food.soar** (13 rules; L18-009). When an event predicts the cook-state of food that is not perceived, in a container that is closed, the top state gets ^unseen-food. While it is there, goal-completed and next-desireds are rejected. Once the desireds are achieved, the agent opens the container (open-container), and looks into it if it still does not see the food (new operator look-for-unseen-food). finish-unseen-food then ends the check. Food that is still raw makes the desired unachieved again, so the agent cooks again. If the food cannot be seen after the look, the prediction stands.
+- The check is not made when a task takes the food out before it ends, because the agent sees the food then, or with the view frustum off.
+- Datamaps: ^unseen-food and the two operators; projects reassembled, 0 missing attributes. Conventions: L18-009.
+- **Tests** (29 Dec 2026, compared with v2.61 run the same way). AI2-THOR 5.0.0, cook-potato-microwave: with cooking turned off in the connector, 51 tries in a row without a report of success (v2.61 reports success after the first); with the first try made to fail, the food is cooked on the second; with the food hidden after the door is opened, the agent looks and finishes. cook-egg-search-for-egg takes 95 decisions instead of 84 and make-toast-cook-egg 239 instead of 227. Thor internal simulator, 84 tasks in three settings: the same outcomes; with the frustum on, the five tasks that cook in the microwave take more decisions (9 to 61), and all others the same number. The library test set was not rerun: it does not load thor-soar, the only project changed.
+- **Release steps not done**: baselines and test set zip, release zip, families, Rosie, web and PDDL tasks, SoarLean builds.
+
 ## v2.61 — a failed try on the stove is followed by another (candidate, 28 December 2026)
 
 - **Why** (JL, 28 Dec 2026). When the food was still raw after the stove had run, the agent sometimes waited to the decision limit with the stove on.

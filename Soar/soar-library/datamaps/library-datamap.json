@@ -896,6 +896,11 @@
 "name": "later-desireds",
 "toId": "557b1dcec6a25273a313b0fcca344cf7",
 "layer": 3
+},
+{
+"name": "unseen-food",
+"toId": "2215c0fad21657229fa1d7942bfaf8ba",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -7968,6 +7973,11 @@
 "name": "standing-output",
 "toId": "d84a6c8c3c655d7888397aacaed36f3a",
 "layer": 1
+},
+{
+"name": "unseen-food",
+"toId": "fd845ba0db745256a6ac209e9da95f5c",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -28317,7 +28327,8 @@
 "2.2.1+lib2.58",
 "2.2.2+lib2.59",
 "2.2.4+lib2.60",
-"2.2.4+lib2.61"
+"2.2.4+lib2.61",
+"2.2.6+lib2.62"
 ]
 },
 {
@@ -28977,6 +28988,117 @@
 {
 "id": "557b1dcec6a25273a313b0fcca344cf7",
 "type": "STRING"
+},
+{
+"id": "fd845ba0db745256a6ac209e9da95f5c",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "checking",
+"toId": "3557a9456c805adbb906cc251732c90d",
+"layer": 4
+},
+{
+"name": "checking",
+"toId": "70e3a9180ab05413be0260df39e2502a",
+"layer": 4
+},
+{
+"name": "container",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "container",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 4
+},
+{
+"name": "food",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "f9e4896238b75b2ea4883fe21a9b7db2",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "e690648f86c05280b4a2b35c74e34702",
+"layer": 4
+}
+]
+},
+{
+"id": "2215c0fad21657229fa1d7942bfaf8ba",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "checking",
+"toId": "70e3a9180ab05413be0260df39e2502a",
+"layer": 4
+},
+{
+"name": "container",
+"toId": "0cb22b4df6994f19a64b1b5cf3729daa",
+"layer": 4
+},
+{
+"name": "container",
+"toId": "a6c80c1259795252aadb63d0dbadbf3d",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "bdc05788a9fd5aeea443b8a0f2acd2d7",
+"layer": 4
+},
+{
+"name": "looked",
+"toId": "e690648f86c05280b4a2b35c74e34702",
+"layer": 4
+}
+]
+},
+{
+"id": "3557a9456c805adbb906cc251732c90d",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "70e3a9180ab05413be0260df39e2502a",
+"type": "ENUMERATION",
+"choices": [
+"true"
+]
+},
+{
+"id": "f9e4896238b75b2ea4883fe21a9b7db2",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "bdc05788a9fd5aeea443b8a0f2acd2d7",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
+},
+{
+"id": "e690648f86c05280b4a2b35c74e34702",
+"type": "ENUMERATION",
+"choices": [
+"false",
+"true"
+]
 }
 ],
 "substates": {
