@@ -1,4 +1,4 @@
-## smem-copy-retrieved-in.soar -- thor-soar: 4 elaborations, 1 proposal, 1 compare, 8 applications.
+## smem-copy-retrieved-in.soar -- thor-soar: 4 elaborations, 1 proposal, 1 compare, 9 applications.
 
 ## Propose smem-copy-retrieved-in.
 sp {thor-soar*propose*smem-copy-retrieved-in
@@ -36,8 +36,10 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-in
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
    (<in> ^argument2.object-handle <smem-container-handle>
-         ^argument1.class <class>
+         ^argument1 <argument1>
          ^argument1-class <class>)
+   (<argument1> ^class <class>
+                ^object-handle <object1-handle>)
    (<op> ^name smem-copy-retrieved-in
          ^argument1 <in>
          ^argument2 <new-in>
@@ -46,6 +48,8 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-in
   -{(<scene-objects> ^object <scene-object>)
     (<scene-object> ^object-handle <smem-container-handle>)}  # any scene object with this handle, not only one from input
   -(<op> ^existing-container)   # with re-identification: a scene object where the container should be (below)
+  -{(<scene-objects> ^object <known-object>)      # the scene doesn't have the object yet (*known-object below)
+    (<known-object> ^object-handle <object1-handle>)}
 -->
    (<scene> ^in <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -67,8 +71,10 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on
               ^retrieved-in <in>)
    (<scene> ^objects <scene-objects>)
    (<in> ^argument2.object-handle <smem-container-handle>
-         ^argument1.class <class>
+         ^argument1 <argument1>
         -^argument1-class <class>)
+   (<argument1> ^class <class>
+                ^object-handle <object1-handle>)
    (<op> ^name smem-copy-retrieved-in
          ^argument1 <in>
          ^argument2 <new-in>
@@ -77,6 +83,8 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on
   -{(<scene-objects> ^object <scene-object>)
     (<scene-object> ^object-handle <smem-container-handle>)}  # any scene object with this handle, not only one from input
   -(<op> ^existing-container)   # with re-identification: a scene object where the container should be (below)
+  -{(<scene-objects> ^object <known-object>)      # the scene doesn't have the object yet (*known-object below)
+    (<known-object> ^object-handle <object1-handle>)}
 -->
    (<scene> ^on <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -107,8 +115,12 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-in*argument2-exist
          ^argument3 <new-arg1>
          ^argument4 <new-arg2>)
    (<in> ^argument2.object-handle <smem-container-handle>
-         ^argument1.class <class>
+         ^argument1 <argument1>
          ^argument1-class <class>)
+   (<argument1> ^class <class>
+                ^object-handle <object1-handle>)
+  -{(<scene-objects> ^object <known-object>)      # the scene doesn't have the object yet (*known-object below)
+    (<known-object> ^object-handle <object1-handle>)}
 -->
    (<scene> ^in <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -135,8 +147,12 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on*argument2-exist
          ^argument3 <new-arg1>
          ^argument4 <new-arg2>)
    (<in> ^argument2.object-handle <smem-container-handle>
-         ^argument1.class <class>
+         ^argument1 <argument1>
         -^argument1-class <class>)
+   (<argument1> ^class <class>
+                ^object-handle <object1-handle>)
+  -{(<scene-objects> ^object <known-object>)      # the scene doesn't have the object yet (*known-object below)
+    (<known-object> ^object-handle <object1-handle>)}
 -->
    (<scene> ^on <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -145,6 +161,22 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on*argument2-exist
    (<scene-objects> ^object <new-arg1>)
    (<new-arg1> ^memory-retrieved true
                ^anchored true)
+}
+
+## Apply smem-copy-retrieved-in, the scene already has the object -> only removes retrieved-in (29 Dec 2026). What the
+## scene knows is at least as recent as semantic memory. Before, each retrieval added another copy: a search for a slice
+## of bread asks for its source (anchor-smem-source-retrieve) every time and fails until the bread is sliced, so the
+## scene got two or three copies of Bread5, slice-object was proposed once for each, look-ahead took them for a
+## constraint failure, and the agent walked between the bread and the toaster without end.
+sp {thor-soar*apply*smem-copy-retrieved-in*known-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op>
+              ^external-top-state.scene.objects.object.object-handle <object1-handle>)
+   (<op> ^name smem-copy-retrieved-in
+         ^argument1 <in>)
+   (<in> ^argument1.object-handle <object1-handle>)
+-->
+   (<s> ^retrieved-in <in> -)
 }
 
 ## Apply smem-copy-retrieved-in -> sets retrieved-in.
@@ -268,8 +300,12 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-in*argument2-exist*reidentify
          ^argument1 <in>
          ^argument2 <new-in>
          ^argument3 <new-arg1>)
-   (<in> ^argument1.class <class>
+   (<in> ^argument1 <argument1>
          ^argument1-class <class>)
+   (<argument1> ^class <class>
+                ^object-handle <object1-handle>)
+  -{(<scene-objects> ^object <known-object>)      # the scene doesn't have the object yet (*known-object below)
+    (<known-object> ^object-handle <object1-handle>)}
 -->
    (<scene> ^in <new-in>)
    (<new-in> ^argument1 <new-arg1>
@@ -293,8 +329,12 @@ sp {thor-soar*apply*smem-copy-retrieved-in*create-on*argument2-exist*reidentify
          ^argument1 <in>
          ^argument2 <new-in>
          ^argument3 <new-arg1>)
-   (<in> ^argument1.class <class>
+   (<in> ^argument1 <argument1>
         -^argument1-class <class>)
+   (<argument1> ^class <class>
+                ^object-handle <object1-handle>)
+  -{(<scene-objects> ^object <known-object>)      # the scene doesn't have the object yet (*known-object below)
+    (<known-object> ^object-handle <object1-handle>)}
 -->
    (<scene> ^on <new-in>)
    (<new-in> ^argument1 <new-arg1>
