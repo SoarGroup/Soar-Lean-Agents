@@ -554,6 +554,10 @@
      {
       "name": "standing-output",
       "toId": "d84a6c8c3c655d7888397aacaed36f3a"
+     },
+     {
+      "name": "unseen-food",
+      "toId": "fd845ba0db745256a6ac209e9da95f5c"
      }
     ]
    },
@@ -7058,6 +7062,10 @@
      {
       "name": "later-desireds",
       "toId": "557b1dcec6a25273a313b0fcca344cf7"
+     },
+     {
+      "name": "unseen-food",
+      "toId": "2215c0fad21657229fa1d7942bfaf8ba"
      }
     ]
    },
@@ -8693,6 +8701,55 @@
     "type": "STRING"
    },
    {
+    "id": "2215c0fad21657229fa1d7942bfaf8ba",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "checking",
+      "toId": "70e3a9180ab05413be0260df39e2502a"
+     },
+     {
+      "name": "container",
+      "toId": "0cb22b4df6994f19a64b1b5cf3729daa"
+     },
+     {
+      "name": "container",
+      "toId": "a6c80c1259795252aadb63d0dbadbf3d"
+     },
+     {
+      "name": "looked",
+      "toId": "bdc05788a9fd5aeea443b8a0f2acd2d7"
+     },
+     {
+      "name": "looked",
+      "toId": "e690648f86c05280b4a2b35c74e34702"
+     }
+    ]
+   },
+   {
+    "id": "70e3a9180ab05413be0260df39e2502a",
+    "type": "ENUMERATION",
+    "choices": [
+     "true"
+    ]
+   },
+   {
+    "id": "bdc05788a9fd5aeea443b8a0f2acd2d7",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
+    "id": "e690648f86c05280b4a2b35c74e34702",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
     "id": "7c26b3e3b75a576984ca4c82c2972d49",
     "type": "INTEGER"
    },
@@ -9659,7 +9716,8 @@
      "2.2.1+lib2.58",
      "2.2.2+lib2.59",
      "2.2.4+lib2.60",
-     "2.2.4+lib2.61"
+     "2.2.4+lib2.61",
+     "2.2.6+lib2.62"
     ]
    },
    {
@@ -13985,6 +14043,56 @@
     ]
    },
    {
+    "id": "fd845ba0db745256a6ac209e9da95f5c",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "checking",
+      "toId": "3557a9456c805adbb906cc251732c90d"
+     },
+     {
+      "name": "checking",
+      "toId": "70e3a9180ab05413be0260df39e2502a"
+     },
+     {
+      "name": "container",
+      "toId": "0cb22b4df6994f19a64b1b5cf3729daa"
+     },
+     {
+      "name": "container",
+      "toId": "a6c80c1259795252aadb63d0dbadbf3d"
+     },
+     {
+      "name": "food",
+      "toId": "0cb22b4df6994f19a64b1b5cf3729daa"
+     },
+     {
+      "name": "looked",
+      "toId": "f9e4896238b75b2ea4883fe21a9b7db2"
+     },
+     {
+      "name": "looked",
+      "toId": "e690648f86c05280b4a2b35c74e34702"
+     }
+    ]
+   },
+   {
+    "id": "3557a9456c805adbb906cc251732c90d",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
+    "id": "f9e4896238b75b2ea4883fe21a9b7db2",
+    "type": "ENUMERATION",
+    "choices": [
+     "false",
+     "true"
+    ]
+   },
+   {
     "id": "b26bebd82e735b0d99a39af953796549",
     "type": "SOAR_ID",
     "outEdges": [
@@ -16984,6 +17092,12 @@
     "file": "break-object.soar",
     "id": "19cef14921345c988bda9208720fe4c7",
     "name": "break-object",
+    "type": "OPERATOR"
+   },
+   {
+    "file": "check-unseen-food.soar",
+    "id": "bc0f2bd8160f57239ad20c94691a2fe4",
+    "name": "check-unseen-food",
     "type": "OPERATOR"
    },
    {
