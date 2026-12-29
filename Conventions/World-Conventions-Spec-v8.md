@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 16:47 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 17:00 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -6746,7 +6746,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx section 5 (THOR-Soar PR 33, 18 Dec 2026); drafted 28 Dec 2026
 
-**L13-033** (Requirement, library: object-world, thor-soar, capacity: grounding) — Who starts a retrieval. When an object to be grounded is in neither the world nor the scene, an operator that the task proposes in find-object's substate (L13-008, L13-025) asks long-term memory, before any search of the environment. It does not issue the command itself. For semantic memory it puts ^smem-query &lt;q&gt; on the state, with ^cue, ^depth, ^copy-destination and ^copy-name, and soar-base's smem-query operator issues the command. An episodic retrieval is issued by the task's operator with ^query on ^epmem.command. The cue is the class of the object, or its handle when the class is not known; it never contains the values that the desired asks for, since memory is asked where the object is, not whether the goal holds. ^flags.smem-retrieve and ^flags.epmem-retrieve switch the two on. When both give an answer the episodic one is preferred, because it is a record of where the object was last seen.
+**L13-033** (Requirement, library: object-world, thor-soar, capacity: grounding, status: Accepted) — Who starts a retrieval. When an object to be grounded is in neither the world nor the scene, an operator that the task proposes in find-object's substate (L13-008, L13-025) asks long-term memory, before any search of the environment. It does not issue the command itself. For semantic memory it puts ^smem-query &lt;q&gt; on the state, with ^cue, ^depth, ^copy-destination and ^copy-name, and soar-base's smem-query operator issues the command. An episodic retrieval is issued by the task's operator with ^query on ^epmem.command. The cue is the class of the object, or its handle when the class is not known; it never contains the values that the desired asks for, since memory is asked where the object is, not whether the goal holds. ^flags.smem-retrieve and ^flags.epmem-retrieve switch the two on. The two retrievals may be sent in parallel, in the same decision, because the limit of one retrieval at a time holds for each memory separately (L0-071). When both give an answer the episodic one is preferred, because it is a record of where the object was last seen.
 
 *Rationale:* One place decides when memory is asked, and an object in view is never replaced by a remembered one.
 
@@ -6766,7 +6766,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* Claude, 29 Dec 2026, from what Thor-Soar does (review of the conventions, gap G6)
 
-**L13-034** (Requirement, library: object-world, thor-soar, capacity: grounding) — How a retrieved object gets into the world. An operator's application copies what was retrieved to the top state's scene: onto the scene object with the same handle when there is one, otherwise as a new scene object. The object gets ^memory-retrieved true and ^anchored true. Attributes that depended on where the agent was when it stored them (such as reachable, in-view, visible and looked-at) are not copied. Its ^in or ^on relation is made on the scene, to the scene object of its container or surface, which is made as well when the scene does not have it. The object then enters the world by attention, as any scene object does (L12-002, L12-003). Nothing is copied from a retrieval into the world directly, and never into a look-ahead world.
+**L13-034** (Requirement, library: object-world, thor-soar, capacity: grounding, status: Accepted) — How a retrieved object gets into the world. An operator's application copies what was retrieved to the top state's scene: onto the scene object with the same handle when there is one, otherwise as a new scene object. The object gets ^memory-retrieved true and ^anchored true. Attributes that depended on where the agent was when it stored them (such as reachable, in-view, visible and looked-at) are not copied. Its ^in or ^on relation is made on the scene, to the scene object of its container or surface, which is made as well when the scene does not have it. The object then enters the world by attention, as any scene object does (L12-002, L12-003). Nothing is copied from a retrieval into the world directly, and never into a look-ahead world.
 
 *Rationale:* The scene is the record of what the agent knows about the environment; perception corrects it there when the agent looks (L12-010, L13-031).
 
@@ -6780,7 +6780,7 @@ Holds when grounding (object-world) is in use.
 
 *Source:* Claude, 29 Dec 2026, from what Thor-Soar does (review of the conventions, gap G6)
 
-**L13-035** (Requirement, library: object-world, thor-soar, capacity: grounding) — When a retrieval finds nothing. The operator that reads the result puts ^smem-retrieval-failed &lt;class or handle&gt; on the top state, and the same retrieval is not made again while that mark is there. The agent then goes on in this order: the source class of a transformed object (L13-028), a search of the environment, and failed-grounding (L13-019). Nothing is learned from a retrieval that found nothing (L3-108).
+**L13-035** (Requirement, library: object-world, thor-soar, capacity: grounding, status: Accepted) — When a retrieval finds nothing. The operator that reads the result puts ^smem-retrieval-failed &lt;class or handle&gt; on the top state, and the same retrieval is not made again while that mark is there. The agent then goes on in this order: the source class of a transformed object (L13-028), a search of the environment, and failed-grounding (L13-019). Nothing is learned from a retrieval that found nothing (L3-108).
 
 *Rationale:* Memory does not change by being asked again; the environment may still have the object.
 
@@ -9561,7 +9561,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Desireds
 
-**L20-046** (Library definition, library: thor-soar, status: Accepted) — Thor-specific desired kinds: ^stored, ^clean-counters, ^close-doors, ^explore-receptacles and ^visited-all-objects. Each is pursued by its own Thor operator or attention rules and achieved by Thor achievement rules. They are not among the forms the look-ahead copy preserves (L8-016), so a task that uses them is not planned by look-ahead for that desired. The operator clean-dishwasher is proposed for an unachieved ^dishes-clean, which no task makes. A task that uses it makes the desired and marks it achieved and unachieved itself.
+**L20-046** (Library definition, library: thor-soar, status: Accepted) — Thor-specific desired kinds: ^stored, ^dishes-clean, ^clean-counters, ^close-doors, ^explore-receptacles and ^visited-all-objects. Each is pursued by its own Thor operator or attention rules and achieved by Thor achievement rules. They are not among the forms the look-ahead copy preserves (L8-016), so a task that uses them is not planned by look-ahead for that desired.
 
 *Rationale:* Thor tasks that are procedures (store, clean the counters, close the doors, explore) rather than object states.
 
@@ -9569,9 +9569,9 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* yes (thor-tasks)
 
-*Library rules:* thor-soar achieved-desireds.soar (container\*stored ...); clean-counters, explore-receptacles, visit-all-objects, close-doors
+*Library rules:* thor-soar achieved-desireds.soar (container\*stored, handle\*object\*dishes-clean ...); clean-counters, clean-dishwasher, explore-receptacles, visit-all-objects, close-doors
 
-*English form:* Goals: &lt;objects&gt; are stored; the counters are clean; the doors are closed; the receptacles are explored; every object has been visited.
+*English form:* Goals: &lt;objects&gt; are stored; the dishes are clean; the counters are clean; the doors are closed; the receptacles are explored; every object has been visited.
 
 *Domain rationale:* Thor goal kinds that are procedures rather than object states.
 
@@ -9636,7 +9636,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) 'Go-to', 'Break'; agent-world/elaborations/external-operator-application.soar header comment ('Will not work for operators not in the constant-map')
 
-**L20-012** (Library definition, library: thor-soar, status: Accepted, formerly W-TOP-022) — Thor-Soar's task operators (proposed with ^task-operator true): actions: break-object, clean-object, close-container, dirty-object, empty-object, fill-object, get-object, go-to, look-at, open-container, put-in, put-on, slice-object, turn-on, turn-off; composite cooking operators (L20-013): cook-microwave, cook-stove, make-coffee, toast; complex actions (timed with ^constants.complex-action-time): clean-dishwasher (kept, but nothing proposes it now: L20-046), discard, store; navigation and search: drive, turn, turn-90, turn-180, turn-270, turn-360 (named for their angle, which overrides L2-007), look, search-closed-receptacles, search-open-surfaces (L20-058), visit-all-objects; exploration: explore-new-class, explore-receptacles, explore-test-action-success-undo; grounding in look-ahead: assume-successful-grounding (proposed by object-world, L13-016). toggle-object, named in thor.txt, does not exist.
+**L20-012** (Library definition, library: thor-soar, status: Accepted, formerly W-TOP-022) — Thor-Soar's task operators (proposed with ^task-operator true): actions: break-object, clean-object, close-container, dirty-object, empty-object, fill-object, get-object, go-to, look-at, open-container, put-in, put-on, slice-object, turn-on, turn-off; composite cooking operators (L20-013): cook-microwave, cook-stove, make-coffee, toast; complex actions (timed with ^constants.complex-action-time): clean-dishwasher, discard, store; navigation and search: drive, turn, turn-90, turn-180, turn-270, turn-360 (named for their angle, which overrides L2-007), look, search-closed-receptacles, search-open-surfaces (L20-058), visit-all-objects; exploration: explore-new-class, explore-receptacles, explore-test-action-success-undo; grounding in look-ahead: assume-successful-grounding (proposed by object-world, L13-016). toggle-object, named in thor.txt, does not exist.
 
 *Rationale:* Defines the innate Thor action vocabulary.
 
