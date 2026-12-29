@@ -89,7 +89,9 @@ sp {agent-world*elaborate*clear*future-event
 }
 
 ## Elaborate complete future-event change-property real -> replaces the property value.
-## Every object of the anchored real world (until 30 Nov 2026 only objects not in view; the test never held in Thor).
+## Only when the environment does not supply the property for the object now (v2.59, 28 Dec 2026): a prediction stands in for
+## what the agent cannot perceive. Applied to a perceived object it held for one decision, long enough for goal-completed
+## when the machine had run but the food was still raw. ^derived-from-input joins an object to its input object.
 sp {agent-world*elaborate*complete*future-event*change-property*real
    :default
    :o-support
@@ -104,13 +106,15 @@ sp {agent-world*elaborate*complete*future-event*change-property*real
                       ^property-handle <property-handle>
                       ^original-property-value { <> no-value <original-property-value> }
                       ^new-property-value <new-property-value>)
-   (<object> ^<property-handle> <original-property-value>)
+   (<object> ^<property-handle> <original-property-value>
+            -^derived-from-input.<property-handle>)
 -->
    (<object> ^<property-handle> <original-property-value> -
                                 <new-property-value>)
 }
 
-## Elaborate complete future-event change-property real property-not-exist -> adds the value when the object lacks the attribute.
+## Elaborate complete future-event change-property real property-not-exist -> adds the value when the object lacks the attribute
+## (and the environment does not supply it).
 sp {agent-world*elaborate*complete*future-event*change-property*real*property-not-exist
    :default
    :o-support
@@ -125,7 +129,8 @@ sp {agent-world*elaborate*complete*future-event*change-property*real*property-no
                       ^property-handle <property-handle>
                       ^original-property-value <x>
                       ^new-property-value <new-property-value>)
-   (<object> -^<property-handle>)
+   (<object> -^<property-handle>
+             -^derived-from-input.<property-handle>)
 -->
    (<object> ^<property-handle> <new-property-value>)
 }

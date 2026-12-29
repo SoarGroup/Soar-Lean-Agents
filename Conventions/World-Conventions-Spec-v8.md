@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 28 December 2026, 22:08 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 28 December 2026, 23:37 by `gen_spec.py` from `World-Conventions-v6.xlsx` (718 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9000,9 +9000,9 @@ Holds when time, future events or idle waiting are in use.
 
 *Source:* agent-world/elaborations/future-event.soar
 
-**L18-009** (Library definition, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-007) — In the real world (^superstate nil, anchored world), agent-world applies a completed future event's property change to the object: it replaces the original value, or adds the new value when the object lacks the attribute or the event's original value is no-value.
+**L18-009** (Library definition, library: agent-world, capacity: time and future events, status: Accepted, formerly W-TIM-007) — In the real world (^superstate nil, anchored world), agent-world applies a completed future event's property change to the object: it replaces the original value, or adds the new value when the object lacks the attribute or the event's original value is no-value. A value is replaced, or added for a missing attribute, only when the environment does not supply that property for the object now (no ^derived-from-input.&lt;attr&gt;): a perceived value stands. A no-value change, for a property that the agent itself keeps (such as ^cooked-by), is added in either case.
 
-*Rationale:* Predicts changes to objects the agent cannot see (e.g. inside a closed microwave).
+*Rationale:* Predicts changes to objects the agent cannot see (e.g. inside a closed microwave). A prediction for something the agent can perceive is redundant when right, and when wrong it can end the task: food seen to be raw was reported as cooked.
 
 *Library rules:* agent-world\*elaborate\*complete\*future-event\*change-property\*real, \*real\*property-not-exist, \*real\*no-value
 
