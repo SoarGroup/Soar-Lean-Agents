@@ -5068,6 +5068,11 @@
 "name": "time",
 "toId": "2ed10852cb355460a12a4dc1bc43d921",
 "layer": 1
+},
+{
+"name": "refused-put-down",
+"toId": "c1f68ca13a87570da732127f131fe4df",
+"layer": 4
 }
 ],
 "type": "SOAR_ID"
@@ -28458,7 +28463,8 @@
 "2.2.9+lib2.73",
 "2.2.9+lib2.74",
 "2.2.9+lib2.75",
-"2.2.9+lib2.76"
+"2.2.9+lib2.76",
+"2.2.9+lib2.77"
 ]
 },
 {
@@ -29429,6 +29435,32 @@
 {
 "id": "51585ad956935622b43405abf1ab1c8a",
 "type": "INTEGER"
+},
+{
+"id": "c1f68ca13a87570da732127f131fe4df",
+"type": "SOAR_ID",
+"outEdges": [
+{
+"name": "object-handle",
+"toId": "690a3b0be29055a6a3003e079b798090",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "6989fa46303c567581a49f5e82c38dff",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "84ac078c8a8f4e1283aa2671ea1b9848",
+"layer": 4
+},
+{
+"name": "object-handle",
+"toId": "65ad60fd0f5343a0a87fa5a8f70f7180",
+"layer": 4
+}
+]
 }
 ],
 "substates": {

@@ -1,4 +1,4 @@
-## reachable.soar -- thor-soar: 14 elaborations.
+## reachable.soar -- thor-soar: 18 elaborations.
 
 ## Elaborate extract reachable-objects -> sets extract, type, a ....
 ## reachable
@@ -270,4 +270,73 @@ sp {thor-soar*elaborate*reachable*put-down-refused*clear
 -->
    (<object> ^reach-failed true -
              ^reach-retried true)
+}
+
+## Put-down refused while the object is still in the hand (v2.77, 30 Dec 2026; THOR-Soar agent 2.2.15). put-in records the
+## object as in its container, and the hand as empty, as soon as it sends the command. When the command is refused, the
+## object is recorded as held again (which also takes the ^in off the scene), so that put-in walks up and tries again, as
+## put-on does. The operator rejected the ^holding-object that comes from the input-link, so a new instantiation has to make
+## it; it has i-support and goes when the arm lets go.
+
+## Elaborate reachable put-down-refused still-holding -> sets refused-put-down. Same conditions as put-down-refused.
+sp {thor-soar*elaborate*reachable*put-down-refused*still-holding
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io <io>
+              ^scene <scene>)
+   (<io> ^input-link.self.arm.holding-object <held-handle>
+         ^output-link.perform-action <pa>)
+   (<pa> ^name put-down
+         ^argument1 <handle>
+         ^argument2 <held-handle>
+         ^status error)
+   (<scene> ^objects.object <surface>)
+   (<surface> ^object-handle <handle>
+              ^reachable true
+             -^reach-retried true)
+-->
+   (<scene> ^refused-put-down <refused>)
+   (<refused> ^object-handle <held-handle>)
+}
+
+## Elaborate state scene holding refused-put-down -> sets holding-object.
+sp {thor-soar*elaborate*state*scene*holding*refused-put-down
+   (state <s> ^superstate nil
+              ^scene <scene>
+              ^io.input-link.self.arm.holding-object <held-handle>)
+   (<scene> ^refused-put-down.object-handle <held-handle>
+            ^objects.object <object>)
+   (<object> ^object-handle <held-handle>)
+-->
+   (<scene> ^holding-object <object>)
+}
+
+## Elaborate reachable put-down-refused still-holding remove: the arm holds nothing, or something else.
+sp {thor-soar*elaborate*reachable*put-down-refused*still-holding*remove
+   :o-support
+   (state <s> ^superstate nil
+              ^io.input-link.self.arm.holding-object <arm-handle>
+              ^scene <scene>)
+   (<scene> ^refused-put-down <refused>)
+   (<refused> ^object-handle <> <arm-handle>)
+-->
+   (<scene> ^refused-put-down <refused> -)
+}
+
+## Elaborate reachable put-down-refused retried clear: a put-down that succeeds ends the retry, so that a later refusal on
+## the same surface can be retried too.
+sp {thor-soar*elaborate*reachable*put-down-refused*retried*clear
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^io.output-link.perform-action <pa>
+              ^scene.objects.object <surface>)
+   (<pa> ^name put-down
+         ^argument1 <handle>
+         ^status success)
+   (<surface> ^object-handle <handle>
+              ^reach-retried true)
+-->
+   (<surface> ^reach-retried true -)
 }

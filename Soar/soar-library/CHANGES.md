@@ -3,6 +3,21 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.77 — Thor-Soar puts down what it holds: no operator conflict, and a refused put-down is tried again (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: cook-potato-light-off failed with vision, in THOR-Soar's own agent; then yes to checking the library). The library's Thor-Soar has both faults.
+- **Operator conflict with the pan in hand** (thor-soar, put-on). When the detector does not see the held pan, the pan counts as not reachable. *compare*put-in2 then prefers putting down the pan, and *compare*put-on*reachable-distance prefers the nearer put-in of the potato. Look-ahead cannot resolve two opposite preferences, so the agent planned ever deeper until the run's limit. *reachable-distance now does not apply against putting down the object in hand.
+- **Refused put-down** (thor-soar, elaborations/reachable). *apply*put-in*external*in records the object as in the container, and the hand as empty, when it sends the command. When the connector refused it, the agent went on with an empty hand in its mind and the pan in its hand, and failed. Four new rules (*put-down-refused*still-holding and *remove, *holding*refused-put-down, *put-down-refused*retried*clear) record the object as held again, so that put-in walks up and tries once more; a put-down that succeeds allows a later retry on the same surface.
+- **Distances** (thor-soar, elaborations/search-control). Three *compute-distances rules (put-in and put-on, holding and not holding the object; anchor-info-existing-object) gave compute-range its arguments in the wrong order, so ^expected-distance was not a distance. Corrected.
+- The same changes are in THOR-Soar's agent 2.2.14 and 2.2.15 (https://github.com/Center-for-Integrated-Cognition/THOR-Soar/pull/63 and https://github.com/Center-for-Integrated-Cognition/THOR-Soar/pull/64), where 40 runs on JL's PC with vision all worked.
+- Datamaps: ^refused-put-down on the scene and the version value; projects reassembled, 0 missing attributes.
+- **Tests** (30 Dec 2026), Soar 9.6.6a2, 1 seed, compared with v2.76. The detector was not run: its misses were imitated by hiding the pan while it is held.
+  - AI2-THOR 5.0.0, frustum and re-identification on, held pan hidden, 4 cooking tasks with other starting positions of the agent: 16 of 17 runs succeed, 3 of 17 before. A put-down was refused in 2 of the 16, and was then retried with success.
+  - AI2-THOR without the misses, 61 tasks: the same outcome in every pair (58 succeed, two of them only with a limit over 500 decisions). 60 have the same decisions and simulated time; break-mug-lightswitch-off-put-apple-in-sink takes 133 decisions instead of 117.
+  - Thor internal simulator, the 84 tasks. Frustum on, without and with re-identification: 82 of 84 succeed in each, before and after, with the same actions except in that same task (133 decisions instead of 117). Frustum off: 83 of 84, before and after; 14 tasks take other actions or decisions, 11 of them 0.4 to 1.4 s more simulated time. With the corrected distances the agent takes the nearer of two potatoes, and that one is in a closed cabinet.
+- **Not corrected**: cook-potato-light-off from one starting position (0.5, -1.5) fails, before and after, also with the pan visible. Only two stove knobs are in view, and the agent settles on one that controls another burner than the one with the pan.
+- **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; the other release steps.
+
 ## v2.76 — Thor-Soar knows what it put on an object that is out of view (candidate, 30 December 2026)
 
 - **Why** (JL, 29 Dec 2026: make-toast-then-on-plate-then-plate-on-countertop waited forever with vision, in THOR-Soar's own agent). The detector did not see the plate once it stood on the counter. The agent put the toast on it, tried to pick the toast up again, and failed. The library's Thor-Soar has the same fault; there it can also pick the toast up and put it down without end.

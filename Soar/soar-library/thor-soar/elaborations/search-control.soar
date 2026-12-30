@@ -91,7 +91,7 @@ sp {thor-soar*elaborate*compute-distances*put-in*put-on*holding-arg2
           -^open false)
    (<arg2> ^object-handle <arg2-handle>)
 -->
-   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <x1>) (* 100.0 <y>) (* 100.0 <y1>))))
+   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x1>) (* 100.0 <y1>))))
 }
 
 ## Elaborate compute-distances put-in put-on not-holding-arg2 -> sets expected-distance.
@@ -111,7 +111,7 @@ sp {thor-soar*elaborate*compute-distances*put-in*put-on*not-holding-arg2
            ^object-handle <arg2-handle>)
    (<arg1> -^open false)
 -->
-   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <x1>) (* 100.0 <y>) (* 100.0 <y1>))))
+   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x1>) (* 100.0 <y1>))))
 }
 
 ## Elaborate compute-distances single-destination-operators -> sets expected-distance.
@@ -144,7 +144,7 @@ sp {thor-soar*elaborate*compute-distances*anchor-info-existing-object
    (<arg1> ^x <x1> ^y <y1>
           -^open false)
 -->
-   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <x1>) (* 100.0 <y>) (* 100.0 <y1>))))
+   (<op1> ^expected-distance (+ (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x1>) (* 100.0 <y1>))))
 }
 
 ## Elaborate compute-distances single-destination-operators search-closed-receptacles -> sets expected-distance.
