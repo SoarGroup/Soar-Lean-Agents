@@ -1,6 +1,32 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 30 December 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 30 December 2026 (b))
 
-## Release of 30 December 2026 (`SoarLean-2026-12-30-release.zip`, for library v2.79)
+## Candidate of 30 December 2026 (b) (`SoarLean-2026-12-30b-candidate.zip`, for library v2.79 and later)
+
+The release of 30 December below, whose zip it replaces, with three changes (gaps that the Soar-Rust project found while regenerating the agents, 30 Dec 2026):
+- **Goals over a relation that goes away and comes back** (L8-032, L11-003). `worldgen/goal_pass.py` refused them ("nothing says
+  that an object has no ^on, which an operator removes"), 11 of the 19 PDDL agents among them. It adds `^no-<relation>` for the
+  objects that the goal names; an operator that adds the relation removes it, and now an operator that removes the relation
+  gives it back. So each pair of objects in the goal always has exactly one of the two. It still stops where the goal does not
+  name every argument of such a relation, since another object may then still have it.
+- **An operator that adds the same relation twice** (a swap) got two rules of one name for `^no-<relation>`, and Soar kept the second only. They are numbered.
+- **No rules file for a refused task**: `spec_backend.py` left an empty file, which loads as an agent that does nothing. It now
+  removes the file, also an older one, and exits with the error as before. `world_backend.py` builds its text before it opens the file.
+
+The library and the Lean sources are unchanged. Checked with Lean 4.35.0 (148 jobs) and Soar 9.6.5:
+- Every stored agent (Rosie with its search-control variants, English, classic-AI, WorldSpec paths A and B, the 67 family
+  variants) comes out identical. worldcheck, one run per agent: 0 violations in 576 files and in the 19 PDDL agents.
+- The 19 PDDL agents are generated, with a `pddl2ws.py` merged from the branch `pddl-tasks-2026-11-23` and the naming fix of
+  7 December (that folder is not on main). A Fast Downward plan for each replays to the goal in the WorldSpec semantics.
+- The 11 agents that were refused, and a small test domain with a move, a swap, a lift and a drop: in every world looked at, the
+  real one and those of look-ahead, each pair of the goal had exactly one of the relation and `^no-<relation>` (300 decisions
+  each, and up to 1,500 decisions with random operators in the real world).
+- Runs of the 19, seed 1, 5,000 decisions, learning off and chunk only: 4 are solved, with valid plans (Blocksworld-3ops 1 and
+  2, Ferry 1, Mystery). Up to 60,000 decisions with learning off, seeds 1 and 2, Blocksworld-4ops 1 and 3 are solved too, and
+  Blocksworld-4ops 1 to 3 and Ferry 2 and 3 take the same decisions as the agents made with the goal pass off. The rest reach the limit: the
+  search, as before (To-do row 63).
+- Not done: runs with other learning settings, and storing the PDDL agents (the Soar-Rust project regenerates them).
+
+## Release of 30 December 2026 (for library v2.79; its zip is replaced by candidate (b))
 
 Contains candidate (b) of 29 December below, whose zip it replaces, with three changes:
 - **Relation goals** (L8-034, L11-005): `worldgen/wg.py` and `familygen` (`Family/Task.lean`) declare `^desired-named-relation` in
