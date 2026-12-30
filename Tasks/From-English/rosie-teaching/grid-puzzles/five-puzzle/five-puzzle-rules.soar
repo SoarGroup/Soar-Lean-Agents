@@ -125,12 +125,12 @@ sp {five-puzzle*apply*initialize-five-puzzle
    (log 1 (crlf) |Initialize five-puzzle.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {five-puzzle*elaborate*problem-space
    (state <s> ^name five-puzzle)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name five-puzzle ^copy-relation below ^share-relation adjacent ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name five-puzzle ^copy-relation below ^share-relation adjacent ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 sp {five-puzzle*elaborate*problem-space*mea-substate
@@ -139,7 +139,7 @@ sp {five-puzzle*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name five-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name five-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -150,29 +150,6 @@ sp {five-puzzle*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {five-puzzle*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name five-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {five-puzzle*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name five-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose slide-block in problem space five-puzzle when its conditions below hold (adjacent clear).
 sp {five-puzzle*propose*slide-block*adjacent-clear
    (state <s> ^problem-space.name five-puzzle ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -259,6 +236,71 @@ sp {five-puzzle*elaborate*goal*all-matched
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*goal*all-matched*unmet*on
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-7> ^location <l-block-7>)
+   (<b-block-7> ^object-handle block-7)
+   (<l-block-7> ^color red)
+   (<w> ^on <on-block-7>)
+   (<on-block-7> ^argument1 <b-block-7> ^argument2 <> <l-block-7>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*goal*all-matched*unmet*on-2
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-8> ^location <l-block-8>)
+   (<b-block-8> ^object-handle block-8)
+   (<l-block-8> ^color orange)
+   (<w> ^on <on-block-8>)
+   (<on-block-8> ^argument1 <b-block-8> ^argument2 <> <l-block-8>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*goal*all-matched*unmet*on-3
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-9> ^location <l-block-9>)
+   (<b-block-9> ^object-handle block-9)
+   (<l-block-9> ^color yellow)
+   (<w> ^on <on-block-9>)
+   (<on-block-9> ^argument1 <b-block-9> ^argument2 <> <l-block-9>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*goal*all-matched*unmet*on-4
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-10> ^location <l-block-10>)
+   (<b-block-10> ^object-handle block-10)
+   (<l-block-10> ^color green)
+   (<w> ^on <on-block-10>)
+   (<on-block-10> ^argument1 <b-block-10> ^argument2 <> <l-block-10>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*goal*all-matched*unmet*on-5
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-11> ^location <l-block-11>)
+   (<b-block-11> ^object-handle block-11)
+   (<l-block-11> ^color blue)
+   (<w> ^on <on-block-11>)
+   (<on-block-11> ^argument1 <b-block-11> ^argument2 <> <l-block-11>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on the location with its color is matched.
 sp {five-puzzle*elaborate*block*matched*block-7
    (state <s> ^problem-space.name five-puzzle ^world <w>)
@@ -270,6 +312,19 @@ sp {five-puzzle*elaborate*block*matched*block-7
    (<b> ^object-handle block-7)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*block*matched*block-7*unmet
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <v> ^object-handle block-7)
+   (<l> ^color <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }
 
 sp {five-puzzle*elaborate*block*matched*block-8
@@ -284,6 +339,19 @@ sp {five-puzzle*elaborate*block*matched*block-8
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*block*matched*block-8*unmet
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <v> ^object-handle block-8)
+   (<l> ^color <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
+}
+
 sp {five-puzzle*elaborate*block*matched*block-9
    (state <s> ^problem-space.name five-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -294,6 +362,19 @@ sp {five-puzzle*elaborate*block*matched*block-9
    (<b> ^object-handle block-9)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*block*matched*block-9*unmet
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <v> ^object-handle block-9)
+   (<l> ^color <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }
 
 sp {five-puzzle*elaborate*block*matched*block-10
@@ -308,6 +389,19 @@ sp {five-puzzle*elaborate*block*matched*block-10
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*block*matched*block-10*unmet
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <v> ^object-handle block-10)
+   (<l> ^color <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
+}
+
 sp {five-puzzle*elaborate*block*matched*block-11
    (state <s> ^problem-space.name five-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -318,4 +412,17 @@ sp {five-puzzle*elaborate*block*matched*block-11
    (<b> ^object-handle block-11)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {five-puzzle*elaborate*block*matched*block-11*unmet
+   (state <s> ^problem-space.name five-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^color <v> ^object-handle block-11)
+   (<l> ^color <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }

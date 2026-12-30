@@ -189,6 +189,45 @@ sp {towers-of-hanoi*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {towers-of-hanoi*elaborate*goal*unmet*on
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^disk <x-small> ^peg <k-c>)
+   (<x-small> ^object-handle small)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x-small> ^argument2 <> <k-c>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {towers-of-hanoi*elaborate*goal*unmet*on-2
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^peg <k-c> ^disk <x-medium>)
+   (<k-c> ^object-handle c)
+   (<x-medium> ^object-handle medium)
+   (<w> ^on <r2>)
+   (<r2> ^argument1 <x-medium> ^argument2 <> <k-c>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {towers-of-hanoi*elaborate*goal*unmet*on-3
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^peg <k-c> ^disk <x-large>)
+   (<k-c> ^object-handle c)
+   (<x-large> ^object-handle large)
+   (<w> ^on <r3>)
+   (<r3> ^argument1 <x-large> ^argument2 <> <k-c>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Goal (statement 4), one desired per disk (World-Conventions L8-032): ^goal-part true on small when it meets its part.
 sp {towers-of-hanoi*elaborate*goal*part*small
    (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
@@ -201,6 +240,19 @@ sp {towers-of-hanoi*elaborate*goal*part*small
    (<r1> ^argument1 <x> ^argument2 <k-c>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {towers-of-hanoi*elaborate*goal*part*small*unmet
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^disk <x> ^peg <k-c>)
+   (<x> ^object-handle small)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-c>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Goal (statement 4), one desired per disk (World-Conventions L8-032): ^goal-part true on medium when it meets its part.
@@ -217,6 +269,19 @@ sp {towers-of-hanoi*elaborate*goal*part*medium
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {towers-of-hanoi*elaborate*goal*part*medium*unmet
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^disk <x> ^peg <k-c>)
+   (<x> ^object-handle medium)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-c>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 4), one desired per disk (World-Conventions L8-032): ^goal-part true on large when it meets its part.
 sp {towers-of-hanoi*elaborate*goal*part*large
    (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
@@ -229,6 +294,19 @@ sp {towers-of-hanoi*elaborate*goal*part*large
    (<r1> ^argument1 <x> ^argument2 <k-c>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {towers-of-hanoi*elaborate*goal*part*large*unmet
+   (state <s> ^problem-space.name towers-of-hanoi ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^disk <x> ^peg <k-c>)
+   (<x> ^object-handle large)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-c>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on

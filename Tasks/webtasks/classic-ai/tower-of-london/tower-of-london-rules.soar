@@ -248,3 +248,42 @@ sp {tower-of-london*elaborate*goal
 -->
    (<task> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {tower-of-london*elaborate*goal*unmet*at
+   (state <s> ^problem-space.name tower-of-london ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^ball <k-blue-ball> ^slot <k-a-low>)
+   (<k-blue-ball> ^type ball ^object-handle blue-ball)
+   (<k-a-low> ^type slot ^object-handle a-low)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <k-blue-ball> ^argument2 <> <k-a-low>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {tower-of-london*elaborate*goal*unmet*at-2
+   (state <s> ^problem-space.name tower-of-london ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^ball <k-red-ball> ^slot <k-a-mid>)
+   (<k-red-ball> ^type ball ^object-handle red-ball)
+   (<k-a-mid> ^type slot ^object-handle a-mid)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <k-red-ball> ^argument2 <> <k-a-mid>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {tower-of-london*elaborate*goal*unmet*at-3
+   (state <s> ^problem-space.name tower-of-london ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^ball <k-green-ball> ^slot <k-b-low>)
+   (<k-green-ball> ^type ball ^object-handle green-ball)
+   (<k-b-low> ^type slot ^object-handle b-low)
+   (<w> ^at <r3>)
+   (<r3> ^argument1 <k-green-ball> ^argument2 <> <k-b-low>)
+-->
+   (<task> ^goal-met false)
+}

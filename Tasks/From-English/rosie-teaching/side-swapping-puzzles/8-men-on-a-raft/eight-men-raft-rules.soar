@@ -165,12 +165,12 @@ sp {eight-men-raft*apply*initialize-eight-men-raft
    (log 1 (crlf) |Initialize eight-men-raft.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {eight-men-raft*elaborate*problem-space
    (state <s> ^name eight-men-raft)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name eight-men-raft ^copy-relation below ^share-relation left-of ^share-relation right-of ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name eight-men-raft ^copy-relation below ^share-relation left-of ^share-relation right-of ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 sp {eight-men-raft*elaborate*problem-space*mea-substate
@@ -179,7 +179,7 @@ sp {eight-men-raft*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name eight-men-raft ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name eight-men-raft ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -190,29 +190,6 @@ sp {eight-men-raft*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {eight-men-raft*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name eight-men-raft ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {eight-men-raft*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name eight-men-raft ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space eight-men-raft when its conditions below hold (blue step).
 sp {eight-men-raft*propose*move*blue-step
    (state <s> ^problem-space.name eight-men-raft ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -376,6 +353,32 @@ sp {eight-men-raft*elaborate*goal*colors-matched
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*goal*colors-matched*unmet*on
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-10 block-11 block-12 block-13 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-6 <> location-7 <> location-8 <> location-9 })
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*goal*colors-matched*unmet*on-2
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-14 block-15 block-16 block-17 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 <> location-3 <> location-4 })
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on a location of its own color is matched.
 sp {eight-men-raft*elaborate*block*matched*block-10
    (state <s> ^problem-space.name eight-men-raft ^world <w>)
@@ -387,6 +390,19 @@ sp {eight-men-raft*elaborate*block*matched*block-10
    (<b> ^object-handle block-10)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-10*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-10)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-6 <> location-7 <> location-8 <> location-9 })
+-->
+   (<b> ^matched false)
 }
 
 sp {eight-men-raft*elaborate*block*matched*block-11
@@ -401,6 +417,19 @@ sp {eight-men-raft*elaborate*block*matched*block-11
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-11*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-11)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-6 <> location-7 <> location-8 <> location-9 })
+-->
+   (<b> ^matched false)
+}
+
 sp {eight-men-raft*elaborate*block*matched*block-12
    (state <s> ^problem-space.name eight-men-raft ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -411,6 +440,19 @@ sp {eight-men-raft*elaborate*block*matched*block-12
    (<b> ^object-handle block-12)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-12*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-12)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-6 <> location-7 <> location-8 <> location-9 })
+-->
+   (<b> ^matched false)
 }
 
 sp {eight-men-raft*elaborate*block*matched*block-13
@@ -425,6 +467,19 @@ sp {eight-men-raft*elaborate*block*matched*block-13
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-13*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-13)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-6 <> location-7 <> location-8 <> location-9 })
+-->
+   (<b> ^matched false)
+}
+
 sp {eight-men-raft*elaborate*block*matched*block-14
    (state <s> ^problem-space.name eight-men-raft ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -435,6 +490,19 @@ sp {eight-men-raft*elaborate*block*matched*block-14
    (<b> ^object-handle block-14)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-14*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-14)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 <> location-3 <> location-4 })
+-->
+   (<b> ^matched false)
 }
 
 sp {eight-men-raft*elaborate*block*matched*block-15
@@ -449,6 +517,19 @@ sp {eight-men-raft*elaborate*block*matched*block-15
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-15*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-15)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 <> location-3 <> location-4 })
+-->
+   (<b> ^matched false)
+}
+
 sp {eight-men-raft*elaborate*block*matched*block-16
    (state <s> ^problem-space.name eight-men-raft ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -461,6 +542,19 @@ sp {eight-men-raft*elaborate*block*matched*block-16
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-16*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-16)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 <> location-3 <> location-4 })
+-->
+   (<b> ^matched false)
+}
+
 sp {eight-men-raft*elaborate*block*matched*block-17
    (state <s> ^problem-space.name eight-men-raft ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -471,6 +565,19 @@ sp {eight-men-raft*elaborate*block*matched*block-17
    (<b> ^object-handle block-17)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {eight-men-raft*elaborate*block*matched*block-17*unmet
+   (state <s> ^problem-space.name eight-men-raft ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-17)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 <> location-3 <> location-4 })
+-->
+   (<b> ^matched false)
 }
 
 ## Look-ahead depth limit from the stated solution length (World-Conventions L16-045): "The solution has 24 steps",

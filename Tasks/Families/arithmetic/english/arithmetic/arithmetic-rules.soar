@@ -427,6 +427,17 @@ sp {arithmetic*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^column <x>)
+   (<x> ^object-handle << sum-ones sum-tens sum-hundreds difference-ones difference-tens difference-hundreds >>)
+   (<x> ^done <> 1)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Goal (statement 5), one desired per column (World-Conventions L8-032): ^goal-part true on sum-ones when it meets its part.
 sp {arithmetic*elaborate*goal*part*sum-ones
    (state <s> ^problem-space.name arithmetic ^world <w>)
@@ -436,6 +447,17 @@ sp {arithmetic*elaborate*goal*part*sum-ones
    (<x> ^done 1)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*part*sum-ones*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^column <x>)
+   (<x> ^object-handle sum-ones)
+   (<x> ^done <> 1)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Goal (statement 5), one desired per column (World-Conventions L8-032): ^goal-part true on sum-tens when it meets its part.
@@ -449,6 +471,17 @@ sp {arithmetic*elaborate*goal*part*sum-tens
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*part*sum-tens*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^column <x>)
+   (<x> ^object-handle sum-tens)
+   (<x> ^done <> 1)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 5), one desired per column (World-Conventions L8-032): ^goal-part true on sum-hundreds when it meets its part.
 sp {arithmetic*elaborate*goal*part*sum-hundreds
    (state <s> ^problem-space.name arithmetic ^world <w>)
@@ -458,6 +491,17 @@ sp {arithmetic*elaborate*goal*part*sum-hundreds
    (<x> ^done 1)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*part*sum-hundreds*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^column <x>)
+   (<x> ^object-handle sum-hundreds)
+   (<x> ^done <> 1)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Goal (statement 5), one desired per column (World-Conventions L8-032): ^goal-part true on difference-ones when it meets its part.
@@ -471,6 +515,17 @@ sp {arithmetic*elaborate*goal*part*difference-ones
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*part*difference-ones*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^column <x>)
+   (<x> ^object-handle difference-ones)
+   (<x> ^done <> 1)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 5), one desired per column (World-Conventions L8-032): ^goal-part true on difference-tens when it meets its part.
 sp {arithmetic*elaborate*goal*part*difference-tens
    (state <s> ^problem-space.name arithmetic ^world <w>)
@@ -482,6 +537,17 @@ sp {arithmetic*elaborate*goal*part*difference-tens
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*part*difference-tens*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^column <x>)
+   (<x> ^object-handle difference-tens)
+   (<x> ^done <> 1)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 5), one desired per column (World-Conventions L8-032): ^goal-part true on difference-hundreds when it meets its part.
 sp {arithmetic*elaborate*goal*part*difference-hundreds
    (state <s> ^problem-space.name arithmetic ^world <w>)
@@ -491,6 +557,17 @@ sp {arithmetic*elaborate*goal*part*difference-hundreds
    (<x> ^done 1)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^done fails (World-Conventions L8-032).
+sp {arithmetic*elaborate*goal*part*difference-hundreds*unmet
+   (state <s> ^problem-space.name arithmetic ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^column <x>)
+   (<x> ^object-handle difference-hundreds)
+   (<x> ^done <> 1)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Many proposals (generated search control): the library's four comparisons of two acceptable operators are replaced

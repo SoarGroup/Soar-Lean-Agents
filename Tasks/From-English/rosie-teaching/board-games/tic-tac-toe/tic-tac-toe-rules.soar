@@ -178,12 +178,12 @@ sp {tic-tac-toe*apply*initialize-tic-tac-toe
    (log 1 (crlf) |Initialize tic-tac-toe.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {tic-tac-toe*elaborate*problem-space
    (state <s> ^name tic-tac-toe)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tic-tac-toe ^copy-relation below ^copy-relation available ^copy-relation clear ^share-relation member ^dont-copy-object-attribute goal-met)
+   (<p> ^name tic-tac-toe ^copy-relation below ^copy-relation available ^copy-relation clear ^share-relation member ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute unmet-way ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {tic-tac-toe*elaborate*problem-space*mea-substate
@@ -192,7 +192,7 @@ sp {tic-tac-toe*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name tic-tac-toe ^dont-copy-object-attribute goal-met)
+   (<p> ^name tic-tac-toe ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute unmet-way ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -203,29 +203,6 @@ sp {tic-tac-toe*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {tic-tac-toe*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name tic-tac-toe ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {tic-tac-toe*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name tic-tac-toe ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space tic-tac-toe when its conditions below hold.
 sp {tic-tac-toe*propose*move
    (state <s> ^problem-space.name tic-tac-toe ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -359,35 +336,49 @@ sp {tic-tac-toe*elaborate*my-turn
    (<s> ^my-turn true)
 }
 
+## Elaborate not my turn blue in problem space tic-tac-toe: adds ^my-turn.
+sp {tic-tac-toe*elaborate*not-my-turn*blue
+   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^env-turn <> red)
+-->
+   (<s> ^my-turn false)
+}
+
+sp {tic-tac-toe*elaborate*not-my-turn*blue-move-not-applied
+   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^env-turn red ^env-blue-moves <n> ^world <w>)
+   (<w> ^objects.task <t>)
+   (<t> ^blue-moves-applied <> <n>)
+-->
+   (<s> ^my-turn false)
+}
+
 ## Reject move not my turn in problem space tic-tac-toe.
 sp {tic-tac-toe*reject*move*not-my-turn
-   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^operator <op> + -^my-turn true)
+   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^operator <op> + ^my-turn false)
    (<op> ^task-operator true)
 -->
    (<s> ^operator <op> -)
 }
 
-## The environment's signal that the task instance has ended ends the run (L3-093), once every blue move reported has been applied
+## The environment's signal that the task instance has ended ends the run (L3-093; the library's run mode environment-end,
+## L8-031, in place of an operator of the task's own since 29 Dec 2026), once every blue move reported has been applied
 ## and the effect of red's own last command is in the world (a completed command without ^effect-applied waits): the
 ## environment reports the end in the same input as the completion of the winning move, and halting first left the
 ## agent without the goal (seeds 4 and 5, To-do row 8).
-sp {tic-tac-toe*propose*game-over
-   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^env-game-over <r> ^env-blue-moves <n> ^world <w> ^io.output-link <ol>)
+sp {tic-tac-toe*elaborate*flags*run-mode
+   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^flag-override <f>)
+-->
+   (<f> ^run-mode environment-end)
+}
+
+## Elaborate environment ended in problem space tic-tac-toe: adds ^environment-ended.
+sp {tic-tac-toe*elaborate*environment-ended
+   (state <s> ^problem-space.name tic-tac-toe ^superstate nil ^env-game-over <any> ^env-blue-moves <n> ^world <w> ^io.output-link <ol>)
    (<w> ^objects.task <t>)
    (<t> ^blue-moves-applied <n>)
   -{(<ol> ^perform-action <pa>)
     (<pa> ^status complete -^effect-applied true)}
 -->
-   (<s> ^operator <o> + >)
-   (<o> ^name game-over ^task-operator false ^result <r>)
-}
-
-sp {tic-tac-toe*apply*game-over
-   (state <s> ^operator <o>)
-   (<o> ^name game-over ^result <r>)
--->
-   (write |Game over: | <r> (crlf))
-   (halt)
+   (<s> ^environment-ended true)
 }
 ## Effect of blue's move (reported by the environment) on the real world, once per move number.
 sp {tic-tac-toe*apply*opponent-move*from-block
@@ -453,6 +444,45 @@ sp {tic-tac-toe*elaborate*goal*three-in-row
    (<r3> ^type block ^color red)
 -->
    (<t> ^goal-met true)
+}
+
+## ^unmet-way: a way to meet the goal whose condition on ^below fails (World-Conventions L8-032).
+sp {tic-tac-toe*elaborate*goal*three-in-row*unmet*below
+   (state <s> ^problem-space.name tic-tac-toe ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^line <line>)
+   (<line> ^object-handle <way>)
+   (<w> ^member <m1>)
+   (<m1> ^argument1 <line> ^argument2 <l1>)
+   (<w> ^clear <unmet>)
+   (<unmet> ^argument1 <l1>)
+-->
+   (<t> ^unmet-way <way>)
+}
+
+## ^unmet-way: a way to meet the goal whose condition on ^color fails (World-Conventions L8-032).
+sp {tic-tac-toe*elaborate*goal*three-in-row*unmet*color
+   (state <s> ^problem-space.name tic-tac-toe ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t> ^line <line>)
+   (<line> ^object-handle <way>)
+   (<w> ^member <m1>)
+   (<m1> ^argument1 <line> ^argument2 <l1>)
+   (<w> ^below <b1>)
+   (<b1> ^argument1 <l1> ^argument2 <r1>)
+   (<r1> ^color <> red)
+-->
+   (<t> ^unmet-way <way>)
+}
+
+## ^goal-met false: no way to meet it is left (World-Conventions L8-032).
+sp {tic-tac-toe*elaborate*goal*three-in-row*unmet*all-ways
+   (state <s> ^problem-space.name tic-tac-toe ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <t>)
+   (<t> ^unmet-way line-1 ^unmet-way line-2 ^unmet-way line-3 ^unmet-way line-4 ^unmet-way line-5 ^unmet-way line-6 ^unmet-way line-7 ^unmet-way line-8)
+-->
+   (<t> ^goal-met false)
 }
 
 ## Failure (statements 18-19): three different occupied locations (each below a blue block) are members of one line.

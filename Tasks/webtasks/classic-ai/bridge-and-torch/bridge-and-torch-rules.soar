@@ -358,6 +358,58 @@ sp {bridge-and-torch*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*unmet*at
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^person <x-ann> ^bank <k-far-side>)
+   (<x-ann> ^object-handle ann)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x-ann> ^argument2 <> <k-far-side>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*unmet*at-2
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^bank <k-far-side> ^person <x-bob>)
+   (<k-far-side> ^object-handle far-side)
+   (<x-bob> ^object-handle bob)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <x-bob> ^argument2 <> <k-far-side>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*unmet*at-3
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^bank <k-far-side> ^person <x-cy>)
+   (<k-far-side> ^object-handle far-side)
+   (<x-cy> ^object-handle cy)
+   (<w> ^at <r3>)
+   (<r3> ^argument1 <x-cy> ^argument2 <> <k-far-side>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*unmet*at-4
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^bank <k-far-side> ^person <x-di>)
+   (<k-far-side> ^object-handle far-side)
+   (<x-di> ^object-handle di)
+   (<w> ^at <r4>)
+   (<r4> ^argument1 <x-di> ^argument2 <> <k-far-side>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on ann when it meets its part.
 sp {bridge-and-torch*elaborate*goal*part*ann
    (state <s> ^problem-space.name bridge-and-torch ^world <w>)
@@ -370,6 +422,19 @@ sp {bridge-and-torch*elaborate*goal*part*ann
    (<r1> ^argument1 <x> ^argument2 <k-far-side>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*part*ann*unmet
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x> ^bank <k-far-side>)
+   (<x> ^object-handle ann)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-far-side>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on bob when it meets its part.
@@ -386,6 +451,19 @@ sp {bridge-and-torch*elaborate*goal*part*bob
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*part*bob*unmet
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x> ^bank <k-far-side>)
+   (<x> ^object-handle bob)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-far-side>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on cy when it meets its part.
 sp {bridge-and-torch*elaborate*goal*part*cy
    (state <s> ^problem-space.name bridge-and-torch ^world <w>)
@@ -400,6 +478,19 @@ sp {bridge-and-torch*elaborate*goal*part*cy
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*part*cy*unmet
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x> ^bank <k-far-side>)
+   (<x> ^object-handle cy)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-far-side>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 7), one desired per person (World-Conventions L8-032): ^goal-part true on di when it meets its part.
 sp {bridge-and-torch*elaborate*goal*part*di
    (state <s> ^problem-space.name bridge-and-torch ^world <w>)
@@ -412,6 +503,19 @@ sp {bridge-and-torch*elaborate*goal*part*di
    (<r1> ^argument1 <x> ^argument2 <k-far-side>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {bridge-and-torch*elaborate*goal*part*di*unmet
+   (state <s> ^problem-space.name bridge-and-torch ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^person <x> ^bank <k-far-side>)
+   (<x> ^object-handle di)
+   (<k-far-side> ^object-handle far-side)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <k-far-side>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on

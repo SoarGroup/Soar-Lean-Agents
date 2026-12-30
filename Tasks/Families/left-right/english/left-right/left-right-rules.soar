@@ -173,6 +173,16 @@ sp {left-right*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^moved fails (World-Conventions L8-032).
+sp {left-right*elaborate*goal*unmet
+   (state <s> ^problem-space.name left-right ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^agent <a>)
+   (<a> ^moved <> 1)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Reinforcement learning (WorldSpec rl): RL on, epsilon-greedy choice among indifferent operators.
 rl --set learning on
 indifferent-selection --epsilon-greedy

@@ -141,34 +141,46 @@ sp {tic-tac-toe*elaborate*my-turn
    (<s> ^my-turn true)
 }
 
+sp {tic-tac-toe*elaborate*not-my-turn*blue
+   (state <s> ^superstate nil ^env-turn <> red)
+-->
+   (<s> ^my-turn false)
+}
+
+sp {tic-tac-toe*elaborate*not-my-turn*blue-move-not-applied
+   (state <s> ^superstate nil ^env-turn red ^env-blue-moves <n> ^world <w>)
+   (<w> ^objects.object <t>)
+   (<t> ^type task ^blue-moves-applied <> <n>)
+-->
+   (<s> ^my-turn false)
+}
+
 sp {tic-tac-toe*reject*move*not-my-turn
-   (state <s> ^superstate nil ^operator <op> + -^my-turn true)
+   (state <s> ^superstate nil ^operator <op> + ^my-turn false)
    (<op> ^task-operator true)
 -->
    (<s> ^operator <op> -)
 }
 
-## The environment's signal that the task instance has ended ends the run (L3-093), once every blue move reported has been applied
+## The environment's signal that the task instance has ended ends the run (L3-093; the library's run mode environment-end,
+## L8-031, in place of an operator of the task's own since 29 Dec 2026), once every blue move reported has been applied
 ## and the effect of red's own last command is in the world (a completed command without ^effect-applied waits): the
 ## environment reports the end in the same input as the completion of the winning move, and halting first left the
 ## agent without the goal (seeds 4 and 5, To-do row 8).
-sp {tic-tac-toe*propose*game-over
-   (state <s> ^superstate nil ^env-game-over <r> ^env-blue-moves <n> ^world <w> ^io.output-link <ol>)
+sp {tic-tac-toe*elaborate*flags*run-mode
+   (state <s> ^superstate nil ^flag-override <f>)
+-->
+   (<f> ^run-mode environment-end)
+}
+
+sp {tic-tac-toe*elaborate*environment-ended
+   (state <s> ^superstate nil ^env-game-over <any> ^env-blue-moves <n> ^world <w> ^io.output-link <ol>)
    (<w> ^objects.object <t>)
    (<t> ^type task ^blue-moves-applied <n>)
   -{(<ol> ^perform-action <pa>)
     (<pa> ^status complete -^effect-applied true)}
 -->
-   (<s> ^operator <o> + >)
-   (<o> ^name game-over ^task-operator false ^result <r>)
-}
-
-sp {tic-tac-toe*apply*game-over
-   (state <s> ^operator <o>)
-   (<o> ^name game-over ^result <r>)
--->
-   (write |Game over: | <r> (crlf))
-   (halt)
+   (<s> ^environment-ended true)
 }
 ''')
 t.add('## Effect of blue\'s move (reported by the environment) on the real world, once per move number.' + effect_rules(

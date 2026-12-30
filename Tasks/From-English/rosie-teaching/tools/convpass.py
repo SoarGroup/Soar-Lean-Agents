@@ -16,6 +16,9 @@
 Usage (inside a generator):   text = convpass.apply(text, rl=False)
          or on files:          python3 convpass.py [--rl] FILE.soar ...   (rewrites the files in place)
          on agent folders:     python3 convpass.py --agent DIR             (all .soar files of one agent together)
+  L8-032 (29 Dec 2026)  a goal mark has a value, true or false: goal_values (goal_pass.py) adds the rules that give false, to
+          the finished text of a whole agent: the last step of each generator, and of this program without --agent.
+
 The pass is idempotent: running it twice changes nothing more.
 """
 import re
@@ -278,6 +281,13 @@ def apply(text, rl=False):
     return apply_files({'_': text}, rl)[0]['_']
 
 
+def goal_values(text):
+    """29 Dec 2026: ^goal-met and the other goal marks are true or false (L8-032, L3-110, L6-020). For the finished text of a
+    whole agent: the last step of every generator."""
+    import goal_pass
+    return goal_pass.apply(text, split_rules)
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     rl = '--rl' in args
@@ -299,6 +309,7 @@ if __name__ == '__main__':
         fs = {p: open(p).read() for p in args}
         res, notes = apply_files(fs, rl)
         for p, t in res.items():
+            t = goal_values(t)
             if t != fs[p]:
                 open(p, 'w').write(t)
         for n in notes:

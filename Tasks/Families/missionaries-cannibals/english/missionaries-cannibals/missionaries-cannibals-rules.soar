@@ -713,6 +713,38 @@ sp {missionaries-cannibals*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {missionaries-cannibals*elaborate*goal*unmet*at
+   (state <s> ^problem-space.name missionaries-cannibals ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^group <g> ^bank <k-right> ^number <n>)
+   (<g> ^role missionary)
+   (<k-right> ^object-handle right)
+   (<n> ^value 3)
+   (<w> ^side <r1>)
+   (<r1> ^argument1 <g> ^argument2 <k-right>)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <g> ^argument2 <> <n>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {missionaries-cannibals*elaborate*goal*unmet*at-2
+   (state <s> ^problem-space.name missionaries-cannibals ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^bank <k-right> ^group <h> ^number <k>)
+   (<k-right> ^object-handle right)
+   (<h> ^role cannibal)
+   (<k> ^value 3)
+   (<w> ^side <r3>)
+   (<r3> ^argument1 <h> ^argument2 <k-right>)
+   (<w> ^at <r4>)
+   (<r4> ^argument1 <h> ^argument2 <> <k>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
 ## its look-ahead path fails (L14-068). Situation: where each group / boat is (at).
 sp {missionaries-cannibals*elaborate*ancestor-world*parent

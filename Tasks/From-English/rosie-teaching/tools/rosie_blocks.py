@@ -120,22 +120,27 @@ def move_pile(t, name='move', k_max=4, clear=True, accessible=False):
    (write |Move the | <k> | block(s) on | <ch> | onto | <lh> (crlf))''', 'count-' + case)
 
 # ---------------------------------------------------------------- Search-control items (control.py; 22 Nov 2026)
+def start_none(t, attr):
+    """A record on the task object that an operator changes starts as none (World-Conventions L3-052; 29 Dec 2026)."""
+    next(p for h, p, _ in t.t.objects if p.get('type') == 'task')[attr] = 'none'
+
 def sc_no_repeat_smallest(t, name, sc_id, op='move'):
     """Search-control item (operator-preference): 'During look-ahead, do not move the smallest block twice in a row.'
     Bookkeeping: the task object records the handle of the block moved last (^sc-last-moved). It is kept in the world so
-    that look-ahead copies it; no problem rule reads it. Two application rules per case (L3-052): one replaces the record,
-    one adds it when there is none. In a look-ahead state (^real false) a move of the smallest block is rejected when that
+    that look-ahead copies it; no problem rule reads it. The record starts as none
+    (L3-052), so that one application rule per case replaces it. In a look-ahead state (^real false) a move of the smallest block is rejected when that
     block was the last one moved. Rule names carry the item ID."""
     sid = sc_id.lower()
-    def rec(case, state, op_test, extra=''):
+    start_none(t, 'sc-last-moved')
+    def rec(case, state, op_test):
         return f'''
-sp {{{name}*{sid}*apply*{op}*last-moved*{case}{'*first' if extra == 'first' else ''}
+sp {{{name}*{sid}*apply*{op}*last-moved*{case}
 {':o-support' + chr(10) if 'perform-action' in state else ''}   {state}
    {op_test}
    (<w> ^anchored-world true ^objects.object <t>)
-   (<t> ^type task {'-^sc-last-moved' if extra == 'first' else '^sc-last-moved { <old> <> <bh> }'})
+   (<t> ^type task ^sc-last-moved {{ <old> <> <bh> }})
 -->
-   (<t> ^sc-last-moved {'<bh>' if extra == 'first' else '<old> - <bh>'})
+   (<t> ^sc-last-moved <old> - <bh>)
 }}'''
     internal = ('(state <s> ^problem-space.name ' + name + ' ^operator <op> ^internal-actions true ^world <w>)',
                 '(<op> ^name ' + op + ' ^pre-conditions-satisfied true ^argument1.object-handle $ <bh>)')
@@ -145,8 +150,7 @@ sp {{{name}*{sid}*apply*{op}*last-moved*{case}{'*first' if extra == 'first' else
 ## {sc_id} [operator-preference]: during look-ahead, do not move the smallest block twice in a row.
 ## Bookkeeping: an internally applied {op} (look-ahead) or a {op} completed by the environment (the real world)
 ## records the block it moved on the task object (^sc-last-moved).'''
-          + rec('internal', *internal) + rec('internal', *internal, 'first')
-          + rec('environment', *env) + rec('environment', *env, 'first') + f'''
+          + rec('internal', *internal) + rec('environment', *env) + f'''
 
 ## Control: in look-ahead, reject moving the smallest block again right after it was moved.
 sp {{{name}*{sid}*compare*{op}*smallest-twice*reject
@@ -266,9 +270,10 @@ def sc_smallest_not_back(t, name, sc_id, op='move'):
     sid = sc_id.lower()
     smallest = '''  -{(<objs> ^object <x>)
     (<x> ^type block ^volume < <bv>)}'''
-    def record(case, state, op_test, guard_in, guard_out, first):
+    start_none(t, 'sc-smallest-from')
+    def record(case, state, op_test, guard_in, guard_out):
         return f'''
-sp {{{name}*{sid}*apply*{op}*smallest-from*{case}{'*first' if first else ''}
+sp {{{name}*{sid}*apply*{op}*smallest-from*{case}
 {':o-support' + chr(10) if case == 'environment' else ''}   {state}
    {op_test}
    (<w> ^anchored-world true ^objects <objs>)
@@ -277,9 +282,9 @@ sp {{{name}*{sid}*apply*{op}*smallest-from*{case}{'*first' if first else ''}
 {smallest}
    (<s> ^sc-on-location <ol>)
    (<ol> ^block <b> ^location <l>){guard_in}
-   (<t> ^type task {'-^sc-smallest-from' if first else '^sc-smallest-from { <old> <> <l> }'})
+   (<t> ^type task ^sc-smallest-from {{ <old> <> <l> }})
 -->
-   (<t> ^sc-smallest-from {'<l>' if first else '<old> - <l>'}){guard_out}
+   (<t> ^sc-smallest-from <old> - <l>){guard_out}
 }}'''
     internal = (f'(state <s> ^problem-space.name {name} ^operator <op> ^internal-actions true ^world <w>)',
                 f'(<op> ^name {op} ^pre-conditions-satisfied true ^argument1.object-handle $ <bh>)', '', '')
@@ -313,10 +318,7 @@ sp {{{name}*{sid}*elaborate*on-location*stacked
    (<ol> ^block <b> ^location <l>)
 }}
 ## Bookkeeping: when the smallest block moves (internally or in the environment), record the location it leaves.'''
-          + record('internal', *internal[:2], internal[2], internal[3], False)
-          + record('internal', *internal[:2], internal[2], internal[3], True)
-          + record('environment', *env[:2], env[2], env[3], False)
-          + record('environment', *env[:2], env[2], env[3], True) + f'''
+          + record('internal', *internal) + record('environment', *env) + f'''
 
 ## Control: in look-ahead, reject moving the smallest block onto the stack of the location it left last time.
 sp {{{name}*{sid}*compare*{op}*smallest-back*reject*location

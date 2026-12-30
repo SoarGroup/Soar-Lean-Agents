@@ -223,12 +223,12 @@ sp {knights-tour*apply*initialize-knights-tour
    (log 1 (crlf) |Initialize knights-tour.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {knights-tour*elaborate*problem-space
    (state <s> ^name knights-tour)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name knights-tour ^copy-relation below ^share-relation jumpable ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met)
+   (<p> ^name knights-tour ^copy-relation below ^share-relation jumpable ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {knights-tour*elaborate*problem-space*mea-substate
@@ -237,7 +237,7 @@ sp {knights-tour*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name knights-tour ^dont-copy-object-attribute goal-met)
+   (<p> ^name knights-tour ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -248,29 +248,6 @@ sp {knights-tour*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {knights-tour*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name knights-tour ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {knights-tour*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name knights-tour ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose tour-move in problem space knights-tour when its conditions below hold.
 sp {knights-tour*propose*tour-move
    (state <s> ^problem-space.name knights-tour ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -440,6 +417,18 @@ sp {knights-tour*elaborate*goal*covered
    (<bw-location-12> ^argument1 <l-location-12>)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^below fails (World-Conventions L8-032).
+sp {knights-tour*elaborate*goal*covered*unmet
+   (state <s> ^problem-space.name knights-tour ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^location <l>)
+   (<l> ^object-handle << location-1 location-2 location-3 location-4 location-5 location-6 location-7 location-8 location-9 location-10 location-11 location-12 >>)
+   (<w> ^clear <unmet>)
+   (<unmet> ^argument1 <l>)
+-->
+   (<t> ^goal-met false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

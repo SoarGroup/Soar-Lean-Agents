@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 21:28 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 29 December 2026, 22:01 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3602,7 +3602,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* agent-world/generic-operator/elaborations.soar:agent-world\*elaborate\*substate\*super-operator\*attributes
 
-**L6-005** (Reserved, library: all libraries, status: Accepted, formerly W-NAM-005) — Task rules must not use the operator names reserved by the libraries: wait, smem-query, smem-retrieve, smem-store (soar-base); skip-wait, dispatch-agent-event-idle, stuck-wait, declare-stuck, fail-task, goal-completed, clean-up-topstate, initialize-agent-world, next-desireds, finish-future-event, fail-subgoal, implementation-completed, output-wait (agent-world); evaluate-operator, cutoff-search, exceed-depth, achieved-max-depth, decrement-remaining-operators, increment-current-evaluation-depth, init-current-evaluation-depth, init-remaining-operators, remove-evaluation, all-evaluations-failed, initialize-failure-evaluation, ground-init, ground-wme, ground-finish (selection-world); find-object, find-object-direct, failed-grounding, assume-successful-grounding (object-world). worldcheck checks the list, except output-wait and the three ground- names (agentgen/World/Check.lean, reservedOps).
+**L6-005** (Reserved, library: all libraries, status: Accepted, formerly W-NAM-005) — Task rules must not use the operator names reserved by the libraries: wait, smem-query, smem-retrieve, smem-store (soar-base); skip-wait, dispatch-agent-event-idle, stuck-wait, declare-stuck, fail-task, goal-completed, clean-up-topstate, initialize-agent-world, next-desireds, finish-future-event, fail-subgoal, implementation-completed, output-wait (agent-world); evaluate-operator, cutoff-search, exceed-depth, achieved-max-depth, decrement-remaining-operators, increment-current-evaluation-depth, init-current-evaluation-depth, init-remaining-operators, remove-evaluation, all-evaluations-failed, initialize-failure-evaluation, ground-init, ground-wme, ground-finish (selection-world); find-object, find-object-direct, failed-grounding, assume-successful-grounding (object-world). worldcheck checks the list; its copy is made from the library's rules by agentgen/tools/reserved_names.py, again for each release.
 
 *Rationale:* Library rules key on these names.
 

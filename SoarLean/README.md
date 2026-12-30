@@ -1,6 +1,48 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 29 December 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 29 December 2026, b)
 
-## Candidate of 29 December 2026 (`SoarLean-2026-12-29-candidate.zip`, for library v2.69)
+## Candidate of 29 December 2026 (b) (`SoarLean-2026-12-29b-candidate.zip`, for library v2.73)
+
+Contains candidate (a) below. The generators and worldcheck follow the conventions decided on 28 and 29 December. Every
+generated agent stays runnable.
+
+Generators (paths A and B together, through the shared Python pass):
+- **Every goal mark is true or false** (L8-032, L3-110, L6-020). New last step `worldgen/goal_pass.py`: from the rule that gives
+  `^goal-met` (or a per-object mark) true, it writes the rules that give it false, each from something that is true in the
+  world. Where the unmet case is that a relation is absent, it uses the opposite relation the operators keep (`clear` for
+  `below`) or adds `^no-<relation>`, kept by the operators (L11-003). It stops with an error when it finds no such rule. Agents of
+  several files (families) are not covered: eight-puzzle has its own two new rules.
+- **The library marks desireds achieved and unachieved** (L8-018, L8-034). `wg.py` declares them on the problem space, as path A
+  and B already did. The Rosie and English agents no longer have rules of their own that test for a missing property.
+- **Values from the start** (L3-052): the records of the Hanoi search-control rules start as `none`; the zebra and wizards
+  properties start as `false`.
+- **Run mode** (L8-031, L3-093): tic-tac-toe uses `environment-end` in place of its own halting operator.
+- **Seven arguments** (L10-018): the default output form lists argument1 to argument7.
+- **Reward** (L11-006): mac-rl sets `^flags.rl true` and leaves the rewards for success and failure to the library.
+- **Goal limit** (L16-051): the artists generator sets it for more than five pairs.
+
+worldcheck:
+- accepts operators with 0 to 7 arguments (it refused more than 3; L9-010) and 10 desireds (it said 6; L8-004);
+- its reserved names (L6-004, L6-005) are made from the library by `agentgen/tools/reserved_names.py` (`World/Reserved.lean`).
+  The operator list now has output-wait, ground-init, ground-wme and ground-finish;
+- new checks: an operator has no state attribute of the libraries (L6-004); no rule tests that a flag is absent (L6-020); a
+  goal mark that a rule gives true has a rule that gives it false (L8-032);
+- reports current convention IDs. The old W- IDs could name a different row.
+
+Checked with Lean 4.35.0 (148 jobs) and Soar 9.6.5:
+- worldcheck, one run per agent: 0 violations in the generated task rules (103 files) and in familygen's 67 variants.
+- Paths A and B are identical apart from the header line for all 15 WorldSpec tasks; `rosiegen json` equals the stored JSON.
+- `check_goal_values.py`: in 99 of the 100 agents that changed (three-wizards has no derived goal mark), every goal mark had exactly one value at every decision, in the real
+  world and in look-ahead (60 decisions without learning; up to 250 with learning, 100 for suko, kakuro and survo).
+- Before and after with library v2.73, 99 of those agents, seeds 1 and 2, learning on and off, up to 3,000 decisions or 25 s: 393 of 396
+  pairs have the same outcome, decisions and actions. In the other 3 (artists, survo) the old agent ran out of time and the new
+  one reached 3,000 decisions. 18 pairs in all had a run that hit the time limit. Tic-tac-toe, seeds 1-10: the same results,
+  2 or 3 decisions more for the library's ending.
+- familygen: the variants differ from before in comments, the two new eight-puzzle rules and mac-rl's rewards. mac-rl
+  (seeds 1-3) gets the same rewards at the same decisions.
+Not done (part of the full release evaluation): the PDDL agents, whose tasks are not in the repository, the Thor tasks, and
+longer runs. The agents in the `soar-conv` folders follow the other conventions and are not regenerated.
+
+## Candidate of 29 December 2026 (a) (for library v2.69; its zip is replaced by candidate (b))
 
 The release of 8 December with one change, World-Conventions L16-051 (JL, 29 Dec 2026): a WorldSpec task whose flags set
 `max-evaluation-depth` above 20 also gets `soar max-goal-depth`, twice the depth plus 10, because the library's limit of 50

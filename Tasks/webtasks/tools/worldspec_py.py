@@ -55,7 +55,7 @@ def text(s): return {'text': s}
 def handle(x): return {'handle': x}
 def full_output(f):
     """The output form with the defaults filled in, as the Lean exporter writes it (World-Conventions L10-018)."""
-    out = dict({'command': 'perform-action', 'nameAttribute': 'name', 'arguments': ['argument1', 'argument2', 'argument3'],
+    out = dict({'command': 'perform-action', 'nameAttribute': 'name', 'arguments': ['argument1', 'argument2', 'argument3', 'argument4', 'argument5', 'argument6', 'argument7'],
                 'done': ['interrupted', 'complete', 'success'], 'success': ['success'], 'error': ['error', 'failure'],
                 'applied': 'complete'}, **f)
     if out['command'] is None: out.pop('nameAttribute', None)

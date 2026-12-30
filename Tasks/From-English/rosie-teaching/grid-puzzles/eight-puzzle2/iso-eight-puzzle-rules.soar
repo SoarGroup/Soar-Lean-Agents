@@ -175,12 +175,12 @@ sp {iso-eight-puzzle*apply*initialize-iso-eight-puzzle
    (log 1 (crlf) |Initialize iso-eight-puzzle.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {iso-eight-puzzle*elaborate*problem-space
    (state <s> ^name iso-eight-puzzle)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name iso-eight-puzzle ^copy-relation below ^share-relation adjacent ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name iso-eight-puzzle ^copy-relation below ^share-relation adjacent ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 sp {iso-eight-puzzle*elaborate*problem-space*mea-substate
@@ -189,7 +189,7 @@ sp {iso-eight-puzzle*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name iso-eight-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name iso-eight-puzzle ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -200,29 +200,6 @@ sp {iso-eight-puzzle*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {iso-eight-puzzle*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name iso-eight-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {iso-eight-puzzle*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name iso-eight-puzzle ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose slide-block in problem space iso-eight-puzzle when its conditions below hold (adjacent clear).
 sp {iso-eight-puzzle*propose*slide-block*adjacent-clear
    (state <s> ^problem-space.name iso-eight-puzzle ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -321,6 +298,110 @@ sp {iso-eight-puzzle*elaborate*goal*all-matched
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-10> ^location <l-block-10>)
+   (<b-block-10> ^object-handle block-10)
+   (<l-block-10> ^value 1)
+   (<w> ^on <on-block-10>)
+   (<on-block-10> ^argument1 <b-block-10> ^argument2 <> <l-block-10>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-2
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-11> ^location <l-block-11>)
+   (<b-block-11> ^object-handle block-11)
+   (<l-block-11> ^value 2)
+   (<w> ^on <on-block-11>)
+   (<on-block-11> ^argument1 <b-block-11> ^argument2 <> <l-block-11>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-3
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-12> ^location <l-block-12>)
+   (<b-block-12> ^object-handle block-12)
+   (<l-block-12> ^value 3)
+   (<w> ^on <on-block-12>)
+   (<on-block-12> ^argument1 <b-block-12> ^argument2 <> <l-block-12>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-4
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-13> ^location <l-block-13>)
+   (<b-block-13> ^object-handle block-13)
+   (<l-block-13> ^value 4)
+   (<w> ^on <on-block-13>)
+   (<on-block-13> ^argument1 <b-block-13> ^argument2 <> <l-block-13>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-5
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-14> ^location <l-block-14>)
+   (<b-block-14> ^object-handle block-14)
+   (<l-block-14> ^value 5)
+   (<w> ^on <on-block-14>)
+   (<on-block-14> ^argument1 <b-block-14> ^argument2 <> <l-block-14>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-6
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-15> ^location <l-block-15>)
+   (<b-block-15> ^object-handle block-15)
+   (<l-block-15> ^value 6)
+   (<w> ^on <on-block-15>)
+   (<on-block-15> ^argument1 <b-block-15> ^argument2 <> <l-block-15>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-7
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-16> ^location <l-block-16>)
+   (<b-block-16> ^object-handle block-16)
+   (<l-block-16> ^value 7)
+   (<w> ^on <on-block-16>)
+   (<on-block-16> ^argument1 <b-block-16> ^argument2 <> <l-block-16>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*goal*all-matched*unmet*on-8
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b-block-17> ^location <l-block-17>)
+   (<b-block-17> ^object-handle block-17)
+   (<l-block-17> ^value 8)
+   (<w> ^on <on-block-17>)
+   (<on-block-17> ^argument1 <b-block-17> ^argument2 <> <l-block-17>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on the location with its value is matched.
 sp {iso-eight-puzzle*elaborate*block*matched*block-10
    (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
@@ -332,6 +413,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-10
    (<b> ^object-handle block-10)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-10*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-10)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }
 
 sp {iso-eight-puzzle*elaborate*block*matched*block-11
@@ -346,6 +440,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-11
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-11*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-11)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
+}
+
 sp {iso-eight-puzzle*elaborate*block*matched*block-12
    (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -356,6 +463,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-12
    (<b> ^object-handle block-12)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-12*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-12)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }
 
 sp {iso-eight-puzzle*elaborate*block*matched*block-13
@@ -370,6 +490,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-13
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-13*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-13)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
+}
+
 sp {iso-eight-puzzle*elaborate*block*matched*block-14
    (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -380,6 +513,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-14
    (<b> ^object-handle block-14)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-14*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-14)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }
 
 sp {iso-eight-puzzle*elaborate*block*matched*block-15
@@ -394,6 +540,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-15
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-15*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-15)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
+}
+
 sp {iso-eight-puzzle*elaborate*block*matched*block-16
    (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -406,6 +565,19 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-16
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-16*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-16)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
+}
+
 sp {iso-eight-puzzle*elaborate*block*matched*block-17
    (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -416,4 +588,17 @@ sp {iso-eight-puzzle*elaborate*block*matched*block-17
    (<b> ^object-handle block-17)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {iso-eight-puzzle*elaborate*block*matched*block-17*unmet
+   (state <s> ^problem-space.name iso-eight-puzzle ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b> ^location <l>)
+   (<b> ^value <v> ^object-handle block-17)
+   (<l> ^value <v>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <> <l>)
+-->
+   (<b> ^matched false)
 }

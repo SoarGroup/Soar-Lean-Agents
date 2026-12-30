@@ -107,3 +107,13 @@ sp {hello-world*elaborate*goal
 -->
    (<task> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^written fails (World-Conventions L8-032).
+sp {hello-world*elaborate*goal*unmet
+   (state <s> ^problem-space.name hello-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^page <p>)
+   (<p> ^written <> hello-world)
+-->
+   (<task> ^goal-met false)
+}

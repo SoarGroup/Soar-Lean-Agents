@@ -166,6 +166,12 @@ sp {muddy-children*apply*initialize-muddy-children
    (<rel-48> ^argument1 <k-cal> ^argument2 <k-w-mmm> ^argument3 <k-w-mmc>)
    (<w> ^actual <rel-49>)
    (<rel-49> ^argument1 <k-w-mmc>)
+   (<w> ^no-said-yes <no-said-yes-1>)
+   (<no-said-yes-1> ^argument1 <k-amy>)
+   (<w> ^no-said-yes <no-said-yes-2>)
+   (<no-said-yes-2> ^argument1 <k-ben>)
+   (<w> ^no-said-yes <no-said-yes-3>)
+   (<no-said-yes-3> ^argument1 <k-cal>)
    (log 1 (crlf) |Initialize muddy-children.|)
 }
 
@@ -174,7 +180,7 @@ sp {muddy-children*elaborate*problem-space
    (state <s> ^name muddy-children)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name muddy-children ^copy-relation muddy ^copy-relation clean ^copy-relation view-mate ^copy-relation out-at ^copy-relation said-yes ^share-relation actual ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part ^desired-property-achieved goal-met ^desired-property-unachieved goal-met ^desired-property-achieved goal-part ^desired-property-unachieved goal-part)
+   (<p> ^name muddy-children ^copy-relation no-said-yes ^copy-relation muddy ^copy-relation clean ^copy-relation view-mate ^copy-relation out-at ^copy-relation said-yes ^share-relation actual ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute goal-part ^desired-property-achieved goal-met ^desired-property-unachieved goal-met ^desired-property-achieved goal-part ^desired-property-unachieved goal-part)
 }
 
 sp {muddy-children*elaborate*problem-space*mea-substate
@@ -328,6 +334,24 @@ sp {muddy-children*apply*ask*internal*each1
    (<new-3> ^argument1 <c> ^argument2 <r>)
 }
 
+## ... and it no longer has none: ^no-said-yes (World-Conventions L8-032, L11-003).
+sp {muddy-children*apply*ask*internal*each1*no-said-yes
+   (state <s> ^problem-space.name muddy-children ^operator <op> ^internal-actions true ^world <w>)
+   (<op> ^task-operator true ^name ask ^pre-conditions-satisfied true ^argument1.object-handle $ <r-h>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^round <r>)
+   (<r> ^object-handle $ <r-h>)
+   (<objs> ^stage <t>)
+   (<w> ^actual <r1>)
+   (<r1> ^argument1 <wa>)
+   (<w> ^knows-at <r2>)
+   (<r2> ^argument1 <c> ^argument2 <wa> ^argument3 <r>)
+   (<w> ^no-said-yes <no-said-yes>)
+   (<no-said-yes> ^argument1 <c>)
+-->
+   (<w> ^no-said-yes <no-said-yes> -)
+}
+
 ## Effect of a completed ask command on every match (real world).
 sp {muddy-children*apply*ask*environment-effect*each1
    :o-support
@@ -344,6 +368,25 @@ sp {muddy-children*apply*ask*environment-effect*each1
 -->
    (<w> ^said-yes <new-3>)
    (<new-3> ^argument1 <c> ^argument2 <r>)
+}
+
+## ... and it no longer has none: ^no-said-yes (World-Conventions L8-032, L11-003).
+sp {muddy-children*apply*ask*environment-effect*each1*no-said-yes
+   :o-support
+   (state <s> ^problem-space.name muddy-children ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
+   (<pa> ^name ask ^status complete ^argument1 <r-h> -^effect-applied true)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^round <r>)
+   (<r> ^object-handle $ <r-h>)
+   (<objs> ^stage <t>)
+   (<w> ^actual <r1>)
+   (<r1> ^argument1 <wa>)
+   (<w> ^knows-at <r2>)
+   (<r2> ^argument1 <c> ^argument2 <wa> ^argument3 <r>)
+   (<w> ^no-said-yes <no-said-yes>)
+   (<no-said-yes> ^argument1 <c>)
+-->
+   (<w> ^no-said-yes <no-said-yes> -)
 }
 
 ## Effect of ask on every match (look-ahead).
@@ -508,6 +551,18 @@ sp {muddy-children*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^said-yes fails (World-Conventions L8-032).
+sp {muddy-children*elaborate*goal*unmet
+   (state <s> ^problem-space.name muddy-children ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^child <x>)
+   (<x> ^object-handle << amy ben cal >>)
+   (<w> ^no-said-yes <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Goal (statement 6), one desired per child (World-Conventions L8-032): ^goal-part true on amy when it meets its part.
 sp {muddy-children*elaborate*goal*part*amy
    (state <s> ^problem-space.name muddy-children ^world <w>)
@@ -518,6 +573,18 @@ sp {muddy-children*elaborate*goal*part*amy
    (<r1> ^argument1 <x> ^argument2 <y>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^said-yes fails (World-Conventions L8-032).
+sp {muddy-children*elaborate*goal*part*amy*unmet
+   (state <s> ^problem-space.name muddy-children ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^child <x>)
+   (<x> ^object-handle amy)
+   (<w> ^no-said-yes <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Goal (statement 6), one desired per child (World-Conventions L8-032): ^goal-part true on ben when it meets its part.
@@ -532,6 +599,18 @@ sp {muddy-children*elaborate*goal*part*ben
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^said-yes fails (World-Conventions L8-032).
+sp {muddy-children*elaborate*goal*part*ben*unmet
+   (state <s> ^problem-space.name muddy-children ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^child <x>)
+   (<x> ^object-handle ben)
+   (<w> ^no-said-yes <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 6), one desired per child (World-Conventions L8-032): ^goal-part true on cal when it meets its part.
 sp {muddy-children*elaborate*goal*part*cal
    (state <s> ^problem-space.name muddy-children ^world <w>)
@@ -542,6 +621,18 @@ sp {muddy-children*elaborate*goal*part*cal
    (<r1> ^argument1 <x> ^argument2 <y>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^said-yes fails (World-Conventions L8-032).
+sp {muddy-children*elaborate*goal*part*cal*unmet
+   (state <s> ^problem-space.name muddy-children ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^child <x>)
+   (<x> ^object-handle cal)
+   (<w> ^no-said-yes <unmet>)
+   (<unmet> ^argument1 <x>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

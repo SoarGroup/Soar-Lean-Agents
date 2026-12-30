@@ -15,9 +15,9 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 2. **Generators and their outputs.** Confirm the table below is complete (look for new `gen*.py`, `*-spec.py`, Lean
    task files and generator zips since the last release) and update it.
 3. **Shared copies.** These files exist in several places and must be byte-identical:
-   - `wg.py`, `convpass.py`, `check_derived.py`, `world_backend.py`: `SoarLean/worldgen/`,
-     `Tasks/From-English/rosie-teaching/tools/` (`wg.py`, `convpass.py`, `check_derived.py`),
-     `SoarLean/agentgen/tools/convpass.py`, `Soar-library-dev/tools/worldgen-vNN.zip`.
+   - `wg.py`, `convpass.py`, `goal_pass.py`, `check_derived.py`, `static_pass.py`, `type_pass.py`, `world_backend.py`:
+     `SoarLean/worldgen/`, `Tasks/From-English/rosie-teaching/tools/` (all but `world_backend.py`),
+     `SoarLean/agentgen/tools/` (`convpass.py`, `goal_pass.py`), `Soar-library-dev/tools/worldgen-vNN.zip`.
    - `worldspec_py.py`: `SoarLean/worldgen/`, `Tasks/webtasks/tools/`.
 
 | Generator | Inputs | Outputs it must reproduce |
@@ -29,7 +29,8 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 | English world agents `gen.py` | artists, mc, wizards, zebra worlds | their rule files |
 | `Tasks/PDDL/tools/pddl2ws.py` → `worldspec_py.py json` → `worldgen/spec_backend.py` (path B; `run_pddl.py` does all three) | `Tasks/PDDL/<domain>/domain.pddl`, `problems/<problem>.pddl` | `Tasks/PDDL/<domain>/soar/<problem>/` (10 agents: `*-spec.py`, `*-worldspec.json`, `*-rules.soar`, the world file); runs with `run_pddl.py`, plans checked by the unified-planning validator |
 | `agentgen`, `world_backend.py` | Water Jug descriptions | Water Jug variants (33 rules for water-jug-look-ahead flat) |
-| `worldcheck` | generated rules, library | 0 violations on task rules |
+| `worldcheck` | generated rules, library | 0 violations on task rules; one run per agent, with all of the agent's files, since some checks look at the whole agent |
+| `Tasks/From-English/rosie-teaching/tools/check_goal_values.py` | the loader files of generated agents | `ok` for every agent: each goal mark is true or false at every decision (L8-032) |
 | `Conventions/gen_spec.py` | `World-Conventions-vN.xlsx`, `Soar-Conventions.xlsx` | `World-Conventions-Spec-vN.md`, `Soar-Conventions-Spec.md` |
 | `Soar-library-dev/tools/worldgen-vNN.zip` | (generator copies) | the shared copies above |
 
@@ -41,6 +42,8 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 3. `gen_spec.py` run; the spec `.md` files regenerated and committed; READMEs point to the current spec version.
 4. The list of reserved state attributes (World-Conventions L6-004) made again: `python3 tools/state_attributes.py .` in
    `Soar/soar-library` writes `state-attributes.md`; with `--check` it only says whether the file is up to date.
+   Then the names that worldcheck refuses (L6-004, L6-005): `python3 tools/reserved_names.py <repo>/Soar/soar-library` in
+   `SoarLean/agentgen` writes `World/Reserved.lean`; it also takes `--check`. A name that is new there goes into L6-005 too.
 
 ## 3. Generators
 

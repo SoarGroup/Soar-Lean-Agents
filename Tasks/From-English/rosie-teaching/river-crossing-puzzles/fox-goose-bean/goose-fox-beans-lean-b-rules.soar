@@ -319,6 +319,19 @@ sp {goose-fox-beans*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {goose-fox-beans*elaborate*goal*unmet
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^location <dest> ^block <x>)
+   (<dest> ^name destination)
+   (<x> ^object-handle << red-3 yellow-4 green-5 boat-6 >>)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <dest>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on red-3 when it meets its part.
 sp {goose-fox-beans*elaborate*goal*part*red-3
    (state <s> ^problem-space.name goose-fox-beans ^world <w>)
@@ -331,6 +344,19 @@ sp {goose-fox-beans*elaborate*goal*part*red-3
    (<r1> ^argument1 <x> ^argument2 <dest>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {goose-fox-beans*elaborate*goal*part*red-3*unmet
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest> ^block <x>)
+   (<dest> ^name destination)
+   (<x> ^object-handle red-3)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <dest>)
+-->
+   (<x> ^goal-part false)
 }
 
 ## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on yellow-4 when it meets its part.
@@ -347,6 +373,19 @@ sp {goose-fox-beans*elaborate*goal*part*yellow-4
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {goose-fox-beans*elaborate*goal*part*yellow-4*unmet
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest> ^block <x>)
+   (<dest> ^name destination)
+   (<x> ^object-handle yellow-4)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <dest>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on green-5 when it meets its part.
 sp {goose-fox-beans*elaborate*goal*part*green-5
    (state <s> ^problem-space.name goose-fox-beans ^world <w>)
@@ -361,6 +400,19 @@ sp {goose-fox-beans*elaborate*goal*part*green-5
    (<x> ^goal-part true)
 }
 
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {goose-fox-beans*elaborate*goal*part*green-5*unmet
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest> ^block <x>)
+   (<dest> ^name destination)
+   (<x> ^object-handle green-5)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <dest>)
+-->
+   (<x> ^goal-part false)
+}
+
 ## Goal (statement 18), one desired per block (World-Conventions L8-032): ^goal-part true on boat-6 when it meets its part.
 sp {goose-fox-beans*elaborate*goal*part*boat-6
    (state <s> ^problem-space.name goose-fox-beans ^world <w>)
@@ -373,4 +425,17 @@ sp {goose-fox-beans*elaborate*goal*part*boat-6
    (<r1> ^argument1 <x> ^argument2 <dest>)
 -->
    (<x> ^goal-part true)
+}
+
+## ^goal-part false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {goose-fox-beans*elaborate*goal*part*boat-6*unmet
+   (state <s> ^problem-space.name goose-fox-beans ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^location <dest> ^block <x>)
+   (<dest> ^name destination)
+   (<x> ^object-handle boat-6)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <x> ^argument2 <> <dest>)
+-->
+   (<x> ^goal-part false)
 }

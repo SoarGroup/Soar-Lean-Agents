@@ -147,6 +147,18 @@ sp {guard-tour*elaborate*phase*at-c
    (<task> ^at-c-met true)
 }
 
+## ^at-c-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {guard-tour*elaborate*phase*at-c*unmet
+   (state <s> ^problem-space.name guard-tour ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^agent <g> ^square <k-c>)
+   (<k-c> ^object-handle c)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <g> ^argument2 <> <k-c>)
+-->
+   (<task> ^at-c-met false)
+}
+
 ## Phase at-a (statement 4): ^at-a-met true on the task object.
 sp {guard-tour*elaborate*phase*at-a
    (state <s> ^problem-space.name guard-tour ^world <w>)
@@ -161,6 +173,18 @@ sp {guard-tour*elaborate*phase*at-a
    (<task> ^at-a-met true)
 }
 
+## ^at-a-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {guard-tour*elaborate*phase*at-a*unmet
+   (state <s> ^problem-space.name guard-tour ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^agent <g> ^square <k-a>)
+   (<k-a> ^object-handle a)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <g> ^argument2 <> <k-a>)
+-->
+   (<task> ^at-a-met false)
+}
+
 ## Phase at-b (statement 4): ^at-b-met true on the task object.
 sp {guard-tour*elaborate*phase*at-b
    (state <s> ^problem-space.name guard-tour ^world <w>)
@@ -173,4 +197,16 @@ sp {guard-tour*elaborate*phase*at-b
    (<r1> ^argument1 <g> ^argument2 <k-b>)
 -->
    (<task> ^at-b-met true)
+}
+
+## ^at-b-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {guard-tour*elaborate*phase*at-b*unmet
+   (state <s> ^problem-space.name guard-tour ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^agent <g> ^square <k-b>)
+   (<k-b> ^object-handle b)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <g> ^argument2 <> <k-b>)
+-->
+   (<task> ^at-b-met false)
 }

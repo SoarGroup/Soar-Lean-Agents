@@ -57,6 +57,8 @@ sp {cheryls-birthday*apply*initialize-cheryls-birthday
    (<d1> ^object <d1-o>)
    (<d1-o> ^object-handle task ^goal-met true)
 
+   (<w> ^no-answer <no-answer-1>)
+   (<no-answer-1> ^argument1 <k-task>)
    (log 1 (crlf) |Initialize cheryls-birthday.|)
 }
 
@@ -65,7 +67,7 @@ sp {cheryls-birthday*elaborate*problem-space
    (state <s> ^name cheryls-birthday)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name cheryls-birthday ^copy-relation out3 ^copy-relation out4 ^copy-relation out5 ^copy-relation answer ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
+   (<p> ^name cheryls-birthday ^copy-relation no-answer ^copy-relation out3 ^copy-relation out4 ^copy-relation out5 ^copy-relation answer ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {cheryls-birthday*elaborate*problem-space*mea-substate
@@ -381,6 +383,20 @@ sp {cheryls-birthday*apply*answer*internal
    (<t> ^step <t-step> - (+ <t-step> 1))
 }
 
+## ... and it no longer has none: ^no-answer (World-Conventions L8-032, L11-003).
+sp {cheryls-birthday*apply*answer*internal*no-answer
+   (state <s> ^problem-space.name cheryls-birthday ^operator <op> ^internal-actions true ^world <w>)
+   (<op> ^task-operator true ^name answer ^pre-conditions-satisfied true ^argument1.object-handle $ <d-h>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^date <d>)
+   (<d> ^object-handle $ <d-h>)
+   (<objs> ^stage <t>)
+   (<t> ^step <t-step>)
+   (<w> ^no-answer <no-answer>)
+-->
+   (<w> ^no-answer <no-answer> -)
+}
+
 ## Effect of a completed answer command on the real world (once per command).
 sp {cheryls-birthday*apply*answer*environment-effect
    :o-support
@@ -399,6 +415,23 @@ sp {cheryls-birthday*apply*answer*environment-effect
    (<t> ^step <t-step> - (+ <t-step> 1))
    (<pa> ^effect-applied true)
    (write |Cheryl's birthday is | <d-month> | | <d-day> (crlf))
+}
+
+## ... and it no longer has none: ^no-answer (World-Conventions L8-032, L11-003).
+sp {cheryls-birthday*apply*answer*environment-effect*no-answer
+   :o-support
+   (state <s> ^problem-space.name cheryls-birthday ^superstate nil ^world <w> ^io.output-link.perform-action <pa>)
+   (<pa> ^name answer ^status complete ^argument1 <d-h> -^effect-applied true)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^date <d>)
+   (<d> ^object-handle $ <d-h>)
+   (<objs> ^stage <t>)
+   (<t> ^step <t-step>)
+   (<d> ^month <d-month>)
+   (<d> ^day <d-day>)
+   (<w> ^no-answer <no-answer>)
+-->
+   (<w> ^no-answer <no-answer> -)
 }
 
 ## Derived relation albert-would-know (statements 2, 3): recomputed in every world, never copied into look-ahead.
@@ -537,6 +570,17 @@ sp {cheryls-birthday*elaborate*goal
    (<r1> ^argument1 <x>)
 -->
    (<task> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^answer fails (World-Conventions L8-032).
+sp {cheryls-birthday*elaborate*goal*unmet
+   (state <s> ^problem-space.name cheryls-birthday ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task>)
+   (<w> ^no-answer <unmet>)
+   (<unmet> ^argument1 <task>)
+-->
+   (<task> ^goal-met false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

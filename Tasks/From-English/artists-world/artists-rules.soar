@@ -90,7 +90,8 @@ sp {artists*elaborate*problem-space
 -->
    (<s> ^problem-space <p>)
    (<p> ^name artists ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state
-        ^dont-copy-object-attribute empty ^ground-object-attribute side)
+        ^dont-copy-object-attribute empty ^desired-property-achieved empty ^desired-property-unachieved empty
+        ^ground-object-attribute side)
 }
 
 ## Elaborate flags: adds ^flag-override, ^iterative-step, ^mea-operator-selection.
@@ -101,40 +102,37 @@ sp {artists*elaborate*flags
    (<f> ^mea-operator-selection true ^iterative-step tie-impasse)
 }
 
-## A bank with nobody on it is empty.
+## The bank that the goal is about is empty when each person is on the other bank, and not empty when somebody is on it: both
+## from what is true, not from nobody being there (World-Conventions L8-032). The library marks the desired by the value (L8-034).
 sp {artists*elaborate*world*bank*empty
    (state <s> ^problem-space.name artists ^world <w>)
    (<w> ^objects <objs>)
    (<objs> ^bank <b>)
-   (<b> ^object-handle <h>)
-  -{(<objs> ^person <p>)
-    (<p> ^side <h>)}
+   (<b> ^object-handle left)
+   (<objs> ^person <artist-1>)
+   (<artist-1> ^object-handle artist-1 ^side right)
+   (<objs> ^person <artist-2>)
+   (<artist-2> ^object-handle artist-2 ^side right)
+   (<objs> ^person <artist-3>)
+   (<artist-3> ^object-handle artist-3 ^side right)
+   (<objs> ^person <manager-1>)
+   (<manager-1> ^object-handle manager-1 ^side right)
+   (<objs> ^person <manager-2>)
+   (<manager-2> ^object-handle manager-2 ^side right)
+   (<objs> ^person <manager-3>)
+   (<manager-3> ^object-handle manager-3 ^side right)
 -->
    (<b> ^empty true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {artists*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name artists ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
+sp {artists*elaborate*world*bank*not-empty
+   (state <s> ^problem-space.name artists ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^bank <b> ^person <p>)
+   (<b> ^object-handle left)
+   (<p> ^side left)
 -->
-   (<ds> ^achieved <d>)
-}
-
-sp {artists*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name artists ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
+   (<b> ^empty false)
 }
 
 ### cross: one or two people on the boat's side row to the other bank

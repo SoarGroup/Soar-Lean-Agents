@@ -108,12 +108,12 @@ sp {mahjong*apply*initialize-mahjong
    (log 1 (crlf) |Initialize mahjong.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {mahjong*elaborate*problem-space
    (state <s> ^name mahjong)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name mahjong ^copy-relation below ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute on-garbage)
+   (<p> ^name mahjong ^copy-relation below ^copy-relation clear ^copy-relation available ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute on-garbage ^desired-property-achieved on-garbage ^desired-property-unachieved on-garbage)
 }
 
 sp {mahjong*elaborate*problem-space*mea-substate
@@ -122,7 +122,7 @@ sp {mahjong*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name mahjong ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute on-garbage)
+   (<p> ^name mahjong ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute on-garbage ^desired-property-achieved on-garbage ^desired-property-unachieved on-garbage)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -133,29 +133,6 @@ sp {mahjong*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {mahjong*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name mahjong ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {mahjong*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name mahjong ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move-pair in problem space mahjong when its conditions below hold.
 sp {mahjong*propose*move-pair
    (state <s> ^problem-space.name mahjong ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -454,6 +431,18 @@ sp {mahjong*elaborate*goal*all-on-garbage
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*goal*all-on-garbage*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-1 block-2 block-3 block-5 block-6 block-7 block-8 block-9 >>)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on a garbage.
 sp {mahjong*elaborate*block*on-garbage*block-1
    (state <s> ^problem-space.name mahjong ^world <w>)
@@ -464,6 +453,18 @@ sp {mahjong*elaborate*block*on-garbage*block-1
    (<b> ^object-handle block-1)
 -->
    (<b> ^on-garbage true)
+}
+
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-1*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-1)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
 }
 
 sp {mahjong*elaborate*block*on-garbage*block-2
@@ -477,6 +478,18 @@ sp {mahjong*elaborate*block*on-garbage*block-2
    (<b> ^on-garbage true)
 }
 
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-2*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-2)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
+}
+
 sp {mahjong*elaborate*block*on-garbage*block-3
    (state <s> ^problem-space.name mahjong ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -486,6 +499,18 @@ sp {mahjong*elaborate*block*on-garbage*block-3
    (<b> ^object-handle block-3)
 -->
    (<b> ^on-garbage true)
+}
+
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-3*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-3)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
 }
 
 sp {mahjong*elaborate*block*on-garbage*block-5
@@ -499,6 +524,18 @@ sp {mahjong*elaborate*block*on-garbage*block-5
    (<b> ^on-garbage true)
 }
 
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-5*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-5)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
+}
+
 sp {mahjong*elaborate*block*on-garbage*block-6
    (state <s> ^problem-space.name mahjong ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -508,6 +545,18 @@ sp {mahjong*elaborate*block*on-garbage*block-6
    (<b> ^object-handle block-6)
 -->
    (<b> ^on-garbage true)
+}
+
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-6*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-6)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
 }
 
 sp {mahjong*elaborate*block*on-garbage*block-7
@@ -521,6 +570,18 @@ sp {mahjong*elaborate*block*on-garbage*block-7
    (<b> ^on-garbage true)
 }
 
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-7*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-7)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
+}
+
 sp {mahjong*elaborate*block*on-garbage*block-8
    (state <s> ^problem-space.name mahjong ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -532,6 +593,18 @@ sp {mahjong*elaborate*block*on-garbage*block-8
    (<b> ^on-garbage true)
 }
 
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-8*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-8)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
+}
+
 sp {mahjong*elaborate*block*on-garbage*block-9
    (state <s> ^problem-space.name mahjong ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -541,6 +614,18 @@ sp {mahjong*elaborate*block*on-garbage*block-9
    (<b> ^object-handle block-9)
 -->
    (<b> ^on-garbage true)
+}
+
+## ^on-garbage false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {mahjong*elaborate*block*on-garbage*block-9*unmet
+   (state <s> ^problem-space.name mahjong ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^object-handle block-9)
+   (<w> ^available <unmet>)
+   (<unmet> ^argument1 <b>)
+-->
+   (<b> ^on-garbage false)
 }
 
 ## Learning is off for this agent: the English statement says "Learning: do not learn from look-ahead" (World-Conventions L5-021).

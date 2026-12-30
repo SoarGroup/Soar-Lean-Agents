@@ -3,7 +3,7 @@
 What is shared across tasks (see rosie-language.md for the reading of each statement form):
   - reading a .world file (objects, relations, relation sets) into world-convention objects and relation objects;
   - the task object that carries the goal (^goal-met true, a derived attribute) and the failure (state ^failure);
-  - the loader file, the problem space, flags and achievement rules (from wg.py, worldgen v19);
+  - the loader file, the problem space with what the library marks achieved and unachieved, and flags (from wg.py);
   - writing the same rules with any example state (init, fail, final) as the initial world, for the state checks.
 What each task's gen.py supplies: the operators (proposal + application), the maintained concepts and how
 each action changes them, and the goal and failure elaborations, each with the statement it comes from."""
@@ -88,7 +88,6 @@ class RosieTask:
         t.copy_relations = list(copy_relations) + list(static_relations or {}) + list(maintained) + (['member'] if member_sets else [])
         t.extra_flags = extra_flags
         t.desired.append(('task', {'goal-met': 'true'}))
-        t.add(t.achievement())
 
     def add(s, text): s.t.add(text)
 

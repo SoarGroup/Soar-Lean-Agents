@@ -120,3 +120,13 @@ sp {pyramid*elaborate*goal
 -->
    (<task> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^remaining fails (World-Conventions L8-032).
+sp {pyramid*elaborate*goal*unmet
+   (state <s> ^problem-space.name pyramid ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^problem <p>)
+   (<p> ^remaining >= 0)
+-->
+   (<task> ^goal-met false)
+}

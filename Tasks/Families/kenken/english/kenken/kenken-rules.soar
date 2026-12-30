@@ -549,6 +549,17 @@ sp {kenken*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^value fails (World-Conventions L8-032).
+sp {kenken*elaborate*goal*unmet
+   (state <s> ^problem-space.name kenken ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^cell <x>)
+   (<x> ^object-handle << cell-1-1 cell-1-2 cell-1-3 cell-1-4 cell-2-1 cell-2-2 cell-2-3 cell-2-4 cell-3-1 cell-3-2 cell-3-3 cell-3-4 cell-4-1 cell-4-2 cell-4-3 cell-4-4 >>)
+   (<x> ^value <= 0)
+-->
+   (<task> ^goal-met false)
+}
+
 ## Many proposals (generated search control): the library's four comparisons of two acceptable operators are replaced
 ## by versions that first mark the operator compared, so their matching grows with the number of proposals, not its square.
 ## Mark a proposed smem-query operator.

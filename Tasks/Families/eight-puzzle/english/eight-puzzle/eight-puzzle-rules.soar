@@ -279,6 +279,123 @@ sp {eight-puzzle*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-one> ^square <k-top-left>)
+   (<k-one> ^object-handle one)
+   (<k-top-left> ^object-handle top-left)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <k-one> ^argument2 <> <k-top-left>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-2
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-eight> ^square <k-top-middle>)
+   (<k-eight> ^object-handle eight)
+   (<k-top-middle> ^object-handle top-middle)
+   (<w> ^at <r2>)
+   (<r2> ^argument1 <k-eight> ^argument2 <> <k-top-middle>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-3
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-seven> ^square <k-top-right>)
+   (<k-seven> ^object-handle seven)
+   (<k-top-right> ^object-handle top-right)
+   (<w> ^at <r3>)
+   (<r3> ^argument1 <k-seven> ^argument2 <> <k-top-right>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-4
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-two> ^square <k-middle-left>)
+   (<k-two> ^object-handle two)
+   (<k-middle-left> ^object-handle middle-left)
+   (<w> ^at <r4>)
+   (<r4> ^argument1 <k-two> ^argument2 <> <k-middle-left>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-5
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^blank <k-blank> ^square <k-center>)
+   (<k-blank> ^object-handle blank)
+   (<k-center> ^object-handle center)
+   (<w> ^at <r5>)
+   (<r5> ^argument1 <k-blank> ^argument2 <> <k-center>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-6
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-six> ^square <k-middle-right>)
+   (<k-six> ^object-handle six)
+   (<k-middle-right> ^object-handle middle-right)
+   (<w> ^at <r6>)
+   (<r6> ^argument1 <k-six> ^argument2 <> <k-middle-right>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-7
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-three> ^square <k-bottom-left>)
+   (<k-three> ^object-handle three)
+   (<k-bottom-left> ^object-handle bottom-left)
+   (<w> ^at <r7>)
+   (<r7> ^argument1 <k-three> ^argument2 <> <k-bottom-left>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-8
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-four> ^square <k-bottom-middle>)
+   (<k-four> ^object-handle four)
+   (<k-bottom-middle> ^object-handle bottom-middle)
+   (<w> ^at <r8>)
+   (<r8> ^argument1 <k-four> ^argument2 <> <k-bottom-middle>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {eight-puzzle*elaborate*goal*unmet*at-9
+   (state <s> ^problem-space.name eight-puzzle ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^tile <k-five> ^square <k-bottom-right>)
+   (<k-five> ^object-handle five)
+   (<k-bottom-right> ^object-handle bottom-right)
+   (<w> ^at <r9>)
+   (<r9> ^argument1 <k-five> ^argument2 <> <k-bottom-right>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
 ## its look-ahead path fails (L14-068). Situation: where each tile / blank is (at).
 sp {eight-puzzle*elaborate*ancestor-world*parent

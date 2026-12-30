@@ -212,6 +212,45 @@ sp {blocks-world*elaborate*goal
    (<task> ^goal-met true)
 }
 
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {blocks-world*elaborate*goal*unmet*on
+   (state <s> ^problem-space.name blocks-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^block <k-a> ^block <k-b>)
+   (<k-a> ^object-handle a)
+   (<k-b> ^object-handle b)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <k-a> ^argument2 <> <k-b>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {blocks-world*elaborate*goal*unmet*on-2
+   (state <s> ^problem-space.name blocks-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^block <k-b> ^block <k-c>)
+   (<k-b> ^object-handle b)
+   (<k-c> ^object-handle c)
+   (<w> ^on <r2>)
+   (<r2> ^argument1 <k-b> ^argument2 <> <k-c>)
+-->
+   (<task> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {blocks-world*elaborate*goal*unmet*on-3
+   (state <s> ^problem-space.name blocks-world ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^block <k-c> ^table <k-table>)
+   (<k-c> ^object-handle c)
+   (<k-table> ^object-handle table)
+   (<w> ^on <r3>)
+   (<r3> ^argument1 <k-c> ^argument2 <> <k-table>)
+-->
+   (<task> ^goal-met false)
+}
+
 ## ---- Search control (stated in the description, not taught): a look-ahead state that returns to a situation on
 ## its look-ahead path fails (L14-068). Situation: where each block is (on).
 sp {blocks-world*elaborate*ancestor-world*parent

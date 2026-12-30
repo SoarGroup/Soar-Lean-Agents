@@ -108,12 +108,12 @@ sp {frogs-and-toads*apply*initialize-frogs-and-toads
    (log 1 (crlf) |Initialize frogs-and-toads.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {frogs-and-toads*elaborate*problem-space
    (state <s> ^name frogs-and-toads)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name frogs-and-toads ^copy-relation below ^share-relation left-of ^share-relation right-of ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name frogs-and-toads ^copy-relation below ^share-relation left-of ^share-relation right-of ^copy-relation clear ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 sp {frogs-and-toads*elaborate*problem-space*mea-substate
@@ -122,7 +122,7 @@ sp {frogs-and-toads*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name frogs-and-toads ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched)
+   (<p> ^name frogs-and-toads ^dont-copy-object-attribute goal-met ^dont-copy-object-attribute matched ^desired-property-achieved matched ^desired-property-unachieved matched)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -133,29 +133,6 @@ sp {frogs-and-toads*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {frogs-and-toads*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name frogs-and-toads ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {frogs-and-toads*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name frogs-and-toads ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space frogs-and-toads when its conditions below hold (toad step).
 sp {frogs-and-toads*propose*move*toad-step
    (state <s> ^problem-space.name frogs-and-toads ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -305,6 +282,32 @@ sp {frogs-and-toads*elaborate*goal*colors-matched
 -->
    (<t> ^goal-met true)
 }
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {frogs-and-toads*elaborate*goal*colors-matched*unmet*on
+   (state <s> ^problem-space.name frogs-and-toads ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-6 block-7 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-4 <> location-5 })
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {frogs-and-toads*elaborate*goal*colors-matched*unmet*on-2
+   (state <s> ^problem-space.name frogs-and-toads ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <b>)
+   (<b> ^object-handle << block-8 block-9 >>)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 })
+-->
+   (<t> ^goal-met false)
+}
 ## Goal, one desired per block (L8-032): a block on a location of its own color is matched.
 sp {frogs-and-toads*elaborate*block*matched*block-6
    (state <s> ^problem-space.name frogs-and-toads ^world <w>)
@@ -316,6 +319,19 @@ sp {frogs-and-toads*elaborate*block*matched*block-6
    (<b> ^object-handle block-6)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {frogs-and-toads*elaborate*block*matched*block-6*unmet
+   (state <s> ^problem-space.name frogs-and-toads ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-6)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-4 <> location-5 })
+-->
+   (<b> ^matched false)
 }
 
 sp {frogs-and-toads*elaborate*block*matched*block-7
@@ -330,6 +346,19 @@ sp {frogs-and-toads*elaborate*block*matched*block-7
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {frogs-and-toads*elaborate*block*matched*block-7*unmet
+   (state <s> ^problem-space.name frogs-and-toads ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-7)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-4 <> location-5 })
+-->
+   (<b> ^matched false)
+}
+
 sp {frogs-and-toads*elaborate*block*matched*block-8
    (state <s> ^problem-space.name frogs-and-toads ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -342,6 +371,19 @@ sp {frogs-and-toads*elaborate*block*matched*block-8
    (<b> ^matched true)
 }
 
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {frogs-and-toads*elaborate*block*matched*block-8*unmet
+   (state <s> ^problem-space.name frogs-and-toads ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-8)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 })
+-->
+   (<b> ^matched false)
+}
+
 sp {frogs-and-toads*elaborate*block*matched*block-9
    (state <s> ^problem-space.name frogs-and-toads ^world <w>)
    (<w> ^objects <objs> ^on <on>)
@@ -352,4 +394,17 @@ sp {frogs-and-toads*elaborate*block*matched*block-9
    (<b> ^object-handle block-9)
 -->
    (<b> ^matched true)
+}
+
+## ^matched false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {frogs-and-toads*elaborate*block*matched*block-9*unmet
+   (state <s> ^problem-space.name frogs-and-toads ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^block <b>)
+   (<b> ^color <c> ^object-handle block-9)
+   (<w> ^on <on>)
+   (<on> ^argument1 <b> ^argument2 <l>)
+   (<l> ^object-handle { <> location-1 <> location-2 })
+-->
+   (<b> ^matched false)
 }

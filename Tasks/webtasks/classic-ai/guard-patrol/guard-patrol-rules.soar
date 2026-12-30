@@ -146,6 +146,18 @@ sp {guard-patrol*elaborate*phase*at-c
    (<task> ^at-c-met true)
 }
 
+## ^at-c-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {guard-patrol*elaborate*phase*at-c*unmet
+   (state <s> ^problem-space.name guard-patrol ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^agent <g> ^square <k-c>)
+   (<k-c> ^object-handle c)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <g> ^argument2 <> <k-c>)
+-->
+   (<task> ^at-c-met false)
+}
+
 ## Phase at-a (statement 4): ^at-a-met true on the task object.
 sp {guard-patrol*elaborate*phase*at-a
    (state <s> ^problem-space.name guard-patrol ^world <w>)
@@ -158,4 +170,16 @@ sp {guard-patrol*elaborate*phase*at-a
    (<r1> ^argument1 <g> ^argument2 <k-a>)
 -->
    (<task> ^at-a-met true)
+}
+
+## ^at-a-met false: the goal's condition on ^at fails (World-Conventions L8-032).
+sp {guard-patrol*elaborate*phase*at-a*unmet
+   (state <s> ^problem-space.name guard-patrol ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^task <task> ^agent <g> ^square <k-a>)
+   (<k-a> ^object-handle a)
+   (<w> ^at <r1>)
+   (<r1> ^argument1 <g> ^argument2 <> <k-a>)
+-->
+   (<task> ^at-a-met false)
 }

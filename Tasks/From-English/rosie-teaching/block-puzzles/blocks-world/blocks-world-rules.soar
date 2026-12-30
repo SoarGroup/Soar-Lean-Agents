@@ -66,12 +66,12 @@ sp {blocks-world*apply*initialize-blocks-world
    (log 1 (crlf) |Initialize blocks-world.|)
 }
 
-## Elaborate problem space: adds ^copy-relation, ^dont-copy-object-attribute, ^problem-space.
+## Elaborate problem space: adds ^copy-relation, ^desired-property-achieved, ^desired-property-unachieved, ^dont-copy-object-attribute.
 sp {blocks-world*elaborate*problem-space
    (state <s> ^name blocks-world)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name blocks-world ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met)
+   (<p> ^name blocks-world ^copy-relation below ^copy-relation clear ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 sp {blocks-world*elaborate*problem-space*mea-substate
@@ -80,7 +80,7 @@ sp {blocks-world*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name blocks-world ^dont-copy-object-attribute goal-met)
+   (<p> ^name blocks-world ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
 ## Elaborate flags: adds ^flag-override, ^mea-operator-selection.
@@ -91,29 +91,6 @@ sp {blocks-world*elaborate*flags
    (<f> ^mea-operator-selection true)
 }
 
-## Achievement of object-property desireds (supplied by the task).
-sp {blocks-world*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name blocks-world ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle $ <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {blocks-world*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name blocks-world ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle $ <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
 ## Propose move in problem space blocks-world when its conditions below hold.
 sp {blocks-world*propose*move
    (state <s> ^problem-space.name blocks-world ^flags.mea-operator-selection true ^world <w> ^desireds <ds>)
@@ -181,4 +158,30 @@ sp {blocks-world*elaborate*goal*stack
    (<r2> ^argument1 <a> ^argument2 <c>)
 -->
    (<t> ^goal-met true)
+}
+
+## ^goal-met false: the goal's condition on ^on fails (World-Conventions L8-032).
+sp {blocks-world*elaborate*goal*stack*unmet*on
+   (state <s> ^problem-space.name blocks-world ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <a> ^block <b>)
+   (<a> ^type block ^color red)
+   (<b> ^type block ^color green)
+   (<w> ^on <r1>)
+   (<r1> ^argument1 <a> ^argument2 <> <b>)
+-->
+   (<t> ^goal-met false)
+}
+
+## ^goal-met false: the goal's condition on ^below fails (World-Conventions L8-032).
+sp {blocks-world*elaborate*goal*stack*unmet*below
+   (state <s> ^problem-space.name blocks-world ^world <w>)
+   (<w> ^objects <objs>)
+   (<objs> ^task <t> ^block <a> ^block <c>)
+   (<a> ^type block ^color red)
+   (<c> ^type block ^color orange)
+   (<w> ^below <r2>)
+   (<r2> ^argument1 <> <a> ^argument2 <c>)
+-->
+   (<t> ^goal-met false)
 }

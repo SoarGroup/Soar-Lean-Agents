@@ -63,7 +63,7 @@ VALUES = [(v, c) for c, vs in CATS for v in vs]
 
 R = [DESC]
 # ---------------------------------------------------------------- initialization
-objs, init = ['<puzzle>'], ["   (<puzzle> ^object-handle puzzle ^anchored true ^type puzzle)"]
+objs, init = ['<puzzle>'], ["   (<puzzle> ^object-handle puzzle ^anchored true ^type puzzle ^reported false)"]
 for k in range(1, 6):
     nb = (f" ^left house-{k-1}" if k > 1 else "") + (f" ^right house-{k+1}" if k < 5 else "")
     cands = ' '.join(f'|{v}|' for v, _ in VALUES)
@@ -102,7 +102,7 @@ sp {{zebra*apply*initialize-zebra
    (state <s> ^operator.name initialize-zebra ^world <w>)
    (<w> ^objects <objs>)
 -->
-   (<s> ^name zebra ^desireds <ds>)
+   (<s> ^name zebra ^desireds <ds> ^matrix-printed false)
    (<objs> ^object {' '.join(objs)})
 """ + "\n".join(init) + """
    (<ds> ^desired-count 1 ^desired <d1>)
@@ -121,7 +121,8 @@ sp {zebra*elaborate*problem-space
    (state <s> ^name zebra)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name zebra ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state)
+   (<p> ^name zebra ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state
+        ^dont-copy-object-attribute solved ^desired-property-achieved solved ^desired-property-unachieved solved)
 }
 
 sp {zebra*elaborate*flags
@@ -129,30 +130,6 @@ sp {zebra*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true ^iterative-step tie-impasse)
-}
-
-## Achievement of object-property desireds (supplied by the task).
-sp {zebra*elaborate*state*achieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {zebra*elaborate*state*unachieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ########################################################################
@@ -212,6 +189,40 @@ sp {zebra*elaborate*puzzle*solved
    (<pz> ^solved true)
 }
 
+## It is not solved while a clue still eliminates something, a cell holds two values of one category, or there is a
+## contradiction, which is a failure (World-Conventions L8-032: ^solved is true or false). The library marks the desired by
+## the value (L8-034).
+sp {zebra*elaborate*puzzle*not-solved*eliminate
+   (state <s> ^name zebra ^world <w> ^operator <x> +)
+   (<x> ^name eliminate)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^object <pz>)
+   (<pz> ^type puzzle)
+-->
+   (<pz> ^solved false)
+}
+
+sp {zebra*elaborate*puzzle*not-solved*two-values
+   (state <s> ^name zebra ^world <w>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^object <pz> <h> <a> <b>)
+   (<pz> ^type puzzle)
+   (<h> ^type house ^candidate <v1> { <v2> <> <v1> })
+   (<a> ^type value ^name <v1> ^group <c>)
+   (<b> ^type value ^name <v2> ^group <c>)
+-->
+   (<pz> ^solved false)
+}
+
+sp {zebra*elaborate*puzzle*not-solved*contradiction
+   (state <s> ^name zebra ^world <w> ^desireds <ds> ^failure <ds>)
+   (<w> ^anchored-world true ^objects <objs>)
+   (<objs> ^object <pz>)
+   (<pz> ^type puzzle)
+-->
+   (<pz> ^solved false)
+}
+
 ## Failure (a contradiction): a cell with no value left, or a value with no house left.
 sp {zebra*elaborate*failure*empty-cell
    (state <s> ^name zebra ^desireds <ds> ^world <w>)
@@ -244,7 +255,7 @@ sp {zebra*elaborate*failure*value-without-house
 """)
 
 # The proposals test ^unachieved-desireds true and record no ^super-desired: a deduction or a guess serves no single
-# desired (World-Conventions L9-029, worldcheck W-TOP-022; 7 Dec 2026; one desired, so behaviour is unchanged).
+# desired (World-Conventions L9-029, checked by worldcheck; 7 Dec 2026; one desired, so behaviour is unchanged).
 def elim(name, conds, reason):
     return f"""
 sp {{zebra*propose*eliminate*{name}
@@ -314,7 +325,7 @@ R.append(elim('hidden-single', """   (<objs> ^object <h> <vo> <vo2>)
 
 R.append("""
 ## Deductions are best and indifferent: taken before any branching, in any order. A search-control rule, so the
-## proposals make only the acceptable preference (worldcheck W-TOP-021; until 7 Dec 2026 each proposal made all three).
+## proposals make only the acceptable preference (worldcheck L9-014; until 7 Dec 2026 each proposal made all three).
 sp {zebra*prefer*eliminate
    (state <s> ^problem-space.name zebra ^operator <op> +)
    (<op> ^name eliminate ^task-operator true)
@@ -444,7 +455,7 @@ sp {zebra*elaborate*has-open
 ## Printed once, when no deduction is left. (agent-world makes non-task operators better than
 ## task operators, so the proposal itself waits until no eliminate is proposed.)
 sp {zebra*propose*print-matrix
-   (state <s> ^superstate nil ^name zebra ^matrix-text <m> -^matrix-printed true ^has-open true)
+   (state <s> ^superstate nil ^name zebra ^matrix-text <m> ^matrix-printed false ^has-open true)
   -{(<s> ^operator <x> +)
     (<x> ^name eliminate)}
 -->
@@ -464,7 +475,7 @@ sp {zebra*apply*print-matrix
    (state <s> ^name zebra ^operator.name print-matrix ^matrix-text <m>)
 -->
    (write (crlf) |No clue or single eliminates anything more. Elimination matrix (remaining candidates):| (crlf) <m> (crlf))
-   (<s> ^matrix-printed true)
+   (<s> ^matrix-printed false - true)
 }
 
 ########################################################################
@@ -477,7 +488,7 @@ sp {zebra*apply*print-matrix
 sp {zebra*propose*report-solution
    (state <s> ^superstate nil ^name zebra ^world <w>)
    (<w> ^anchored-world true ^objects.object <pz>)
-   (<pz> ^type puzzle ^solved true -^reported true)
+   (<pz> ^type puzzle ^solved true ^reported false)
 -->
    (<s> ^operator <op> + >)
    (<op> ^name report-solution ^task-operator false)
@@ -505,7 +516,7 @@ sp {zebra*apply*report-solution
           |2. Who owns the zebra? The | <lz> | (house | <pzz> |).| (crlf) (crlf)
           |Final answer: the | <lw> | drinks water; the | <lz> | owns the zebra.| (crlf)
           |TASK-RESULT: success| (crlf))
-   (<pz> ^reported true)
+   (<pz> ^reported false - true)
 }
 """)
 # Learning setting from the English statement (World-Conventions L5-021): a line

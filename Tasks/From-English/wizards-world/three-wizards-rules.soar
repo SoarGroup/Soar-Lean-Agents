@@ -57,16 +57,16 @@ sp {three-wizards*apply*initialize-three-wizards
    (<wizard-1> ^object-handle wizard-1 ^anchored true ^type wizard ^spot white)
    (<wizard-2> ^object-handle wizard-2 ^anchored true ^type wizard ^spot white)
    (<wizard-3> ^object-handle wizard-3 ^anchored true ^type wizard ^spot white)
-   (<king> ^object-handle king ^anchored true ^type king)
+   (<king> ^object-handle king ^anchored true ^type king ^at-least-one-white false ^answered false)
    (<clock> ^object-handle clock ^anchored true ^type clock ^round 0)
-   (<pw-white-white-white> ^object-handle pw-white-white-white ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 white ^wizard-3 white)
-   (<pw-white-white-black> ^object-handle pw-white-white-black ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 white ^wizard-3 black)
-   (<pw-white-black-white> ^object-handle pw-white-black-white ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 black ^wizard-3 white)
-   (<pw-white-black-black> ^object-handle pw-white-black-black ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 black ^wizard-3 black)
-   (<pw-black-white-white> ^object-handle pw-black-white-white ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 white ^wizard-3 white)
-   (<pw-black-white-black> ^object-handle pw-black-white-black ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 white ^wizard-3 black)
-   (<pw-black-black-white> ^object-handle pw-black-black-white ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 black ^wizard-3 white)
-   (<pw-black-black-black> ^object-handle pw-black-black-black ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 black ^wizard-3 black)
+   (<pw-white-white-white> ^object-handle pw-white-white-white ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 white ^wizard-3 white ^eliminated false)
+   (<pw-white-white-black> ^object-handle pw-white-white-black ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 white ^wizard-3 black ^eliminated false)
+   (<pw-white-black-white> ^object-handle pw-white-black-white ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 black ^wizard-3 white ^eliminated false)
+   (<pw-white-black-black> ^object-handle pw-white-black-black ^anchored true ^type possible-world ^wizard-1 white ^wizard-2 black ^wizard-3 black ^eliminated false)
+   (<pw-black-white-white> ^object-handle pw-black-white-white ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 white ^wizard-3 white ^eliminated false)
+   (<pw-black-white-black> ^object-handle pw-black-white-black ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 white ^wizard-3 black ^eliminated false)
+   (<pw-black-black-white> ^object-handle pw-black-black-white ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 black ^wizard-3 white ^eliminated false)
+   (<pw-black-black-black> ^object-handle pw-black-black-black ^anchored true ^type possible-world ^wizard-1 black ^wizard-2 black ^wizard-3 black ^eliminated false)
    (<ds> ^desired-count 1 ^desired <d1>)
    (<d1> ^object <d1-o>)
    (<d1-o> ^object-handle king ^answered true)
@@ -78,7 +78,8 @@ sp {three-wizards*elaborate*problem-space
    (state <s> ^name three-wizards)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name three-wizards ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state)
+   (<p> ^name three-wizards ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state
+        ^desired-property-achieved answered ^desired-property-unachieved answered)
 }
 
 sp {three-wizards*elaborate*problem-space*mea-substate
@@ -87,7 +88,7 @@ sp {three-wizards*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name three-wizards ^agent-world true)
+   (<p> ^name three-wizards ^agent-world true ^desired-property-achieved answered ^desired-property-unachieved answered)
 }
 
 ## Elaborate flags: adds ^flag-override, ^iterative-step, ^mea-operator-selection.
@@ -98,32 +99,9 @@ sp {three-wizards*elaborate*flags
    (<f> ^mea-operator-selection true ^iterative-step tie-impasse)
 }
 
-## Achievement of object-property desireds on states (supplied by the task).
-sp {three-wizards*elaborate*state*achieved*object-property
-   (state <s> ^problem-space.name three-wizards ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {three-wizards*elaborate*state*unachieved*object-property
-   (state <s> ^problem-space.name three-wizards ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
-}
-
 ### Knowledge, derived on each state from its world
 
+## Elaborate state uncertain in problem space three-wizards: adds ^possible-world, ^uncertain, ^wizard.
 sp {three-wizards*elaborate*state*uncertain
    (state <s> ^problem-space.name three-wizards ^world <w>)
    (<w> ^anchored-world true ^objects <objs>)
@@ -131,8 +109,8 @@ sp {three-wizards*elaborate*state*uncertain
    (<wi> ^object-handle <i>)
    (<wj> ^object-handle { <j> <> <i> })
    (<wk> ^object-handle { <k> <> <i> <> <j> })
-   (<pw> -^eliminated true ^<i> <ci> ^<j> <cj> ^<k> <ck>)
-   (<pw2> ^type possible-world -^eliminated true ^<i> <> <ci> ^<j> <cj> ^<k> <ck>)
+   (<pw> ^eliminated false ^<i> <ci> ^<j> <cj> ^<k> <ck>)
+   (<pw2> ^type possible-world ^eliminated false ^<i> <> <ci> ^<j> <cj> ^<k> <ck>)
 -->
    (<s> ^uncertain <u>)
    (<u> ^possible-world <pw> ^wizard <i>)
@@ -143,7 +121,7 @@ sp {three-wizards*elaborate*state*knows
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^wizard <wi> ^possible-world <pw>)
    (<wi> ^object-handle <i>)
-   (<pw> -^eliminated true)
+   (<pw> ^eliminated false)
   -{(<s> ^uncertain <u>)
     (<u> ^possible-world <pw> ^wizard <i>)}
 -->
@@ -194,7 +172,7 @@ sp {three-wizards*elaborate*state*silence-informative
 sp {three-wizards*propose*king-announces
    (state <s> ^problem-space.name three-wizards ^superstate nil ^world <w>)
    (<w> ^anchored-world true ^objects.king <king>)
-   (<king> -^at-least-one-white true)
+   (<king> ^at-least-one-white false)
 -->
    (<s> ^operator <o> + >)
    (<o> ^name king-announces ^task-operator false)
@@ -204,17 +182,17 @@ sp {three-wizards*apply*king-announces
    (state <s> ^problem-space.name three-wizards ^operator.name king-announces ^world <w>)
    (<w> ^anchored-world true ^objects.king <king>)
 -->
-   (<king> ^at-least-one-white true)
+   (<king> ^at-least-one-white false - true)
    (write |King: at least one of your spots is white.| (crlf))
 }
 
 sp {three-wizards*apply*king-announces*rule-out
    (state <s> ^problem-space.name three-wizards ^operator.name king-announces ^world <w>)
    (<w> ^anchored-world true ^objects.possible-world <pw>)
-   (<pw> -^eliminated true)
+   (<pw> ^eliminated false)
   -(<pw> ^<< wizard-1 wizard-2 wizard-3 >> white)
 -->
-   (<pw> ^eliminated true)
+   (<pw> ^eliminated false - true)
 }
 
 ### announce(wizard)
@@ -241,7 +219,7 @@ sp {three-wizards*apply*announce*internal
    (<objs> ^king <king>)
 -->
    (log 1 (crlf) |Apply announce internal: | <h>)
-   (<king> ^answered true)
+   (<king> ^answered false - true)
 }
 
 sp {three-wizards*apply*announce*environment-effect
@@ -254,7 +232,7 @@ sp {three-wizards*apply*announce*environment-effect
    (<pw> ^<h> <c>)
 -->
    (<pa> ^effect-applied true)
-   (<king> ^answered true)
+   (<king> ^answered false - true)
    (write |After | <r> | rounds of silence, | <h> |: my spot is | <c> |.| (crlf))
 }
 
@@ -292,7 +270,7 @@ sp {three-wizards*apply*remain-silent*internal*rule-out
    (<w> ^anchored-world true ^objects.clock <clock>)
    (<clock> ^round <r>)
 -->
-   (<pw> ^eliminated true)
+   (<pw> ^eliminated false - true)
 }
 
 sp {three-wizards*apply*remain-silent*environment-effect
@@ -316,6 +294,6 @@ sp {three-wizards*apply*remain-silent*environment-effect*rule-out
    (<w> ^objects.clock <clock>)
    (<clock> ^round <r>)
 -->
-   (<pw> ^eliminated true)
+   (<pw> ^eliminated false - true)
    (write |  round | (+ <r> 1) |: ruled out | <ph> |, where | <i> | would have known his spot| (crlf))
 }

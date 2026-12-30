@@ -45,12 +45,12 @@ R=[DESC]
 objs=[]; lines=[]
 for w in W:
     lines.append(f"   (<{w}> ^object-handle {w} ^anchored true ^type wizard ^spot white)")
-lines.append("   (<king> ^object-handle king ^anchored true ^type king)")
+lines.append("   (<king> ^object-handle king ^anchored true ^type king ^at-least-one-white false ^answered false)")
 lines.append("   (<clock> ^object-handle clock ^anchored true ^type clock ^round 0)")
 pws=[]
 for cs in itertools.product(["white","black"],repeat=3):
     h="pw-"+"-".join(cs); v="<"+h+">"; pws.append(v)
-    lines.append(f"   ({v} ^object-handle {h} ^anchored true ^type possible-world "+" ".join(f"^{w} {c}" for w,c in zip(W,cs))+")")
+    lines.append(f"   ({v} ^object-handle {h} ^anchored true ^type possible-world "+" ".join(f"^{w} {c}" for w,c in zip(W,cs))+" ^eliminated false)")
 R.append(f"""
 sp {{three-wizards*propose*initialize-three-wizards
    (state <s> ^superstate nil ^world <w> -^name)
@@ -76,7 +76,8 @@ sp {three-wizards*elaborate*problem-space
    (state <s> ^name three-wizards)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name three-wizards ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state)
+   (<p> ^name three-wizards ^agent-world true ^default-state-copy no ^default-operator-copy no ^default-desired-copy no ^dont-copy top-state
+        ^desired-property-achieved answered ^desired-property-unachieved answered)
 }
 
 sp {three-wizards*elaborate*problem-space*mea-substate
@@ -85,7 +86,7 @@ sp {three-wizards*elaborate*problem-space*mea-substate
    (<so> ^task-operator true -^pre-conditions-satisfied true)
 -->
    (<s> ^problem-space <p>)
-   (<p> ^name three-wizards ^agent-world true)
+   (<p> ^name three-wizards ^agent-world true ^desired-property-achieved answered ^desired-property-unachieved answered)
 }
 
 sp {three-wizards*elaborate*flags
@@ -93,30 +94,6 @@ sp {three-wizards*elaborate*flags
 -->
    (<s> ^flag-override <f>)
    (<f> ^mea-operator-selection true ^iterative-step tie-impasse)
-}
-
-## Achievement of object-property desireds on states (supplied by the task).
-sp {three-wizards*elaborate*state*achieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true ^objects.object <ob>)
-   (<ob> ^object-handle <h> ^<a> <v>)
--->
-   (<ds> ^achieved <d>)
-}
-
-sp {three-wizards*elaborate*state*unachieved*object-property
-   (state <s> ^desireds <ds> ^world <w>)
-   (<ds> ^desired <d>)
-   (<d> ^object <do>)
-   (<do> ^object-handle <h> ^{ <> object-handle <a> } <v>)
-   (<w> ^anchored-world true)
-  -{(<w> ^objects.object <ob>)
-    (<ob> ^object-handle <h> ^<a> <v>)}
--->
-   (<ds> ^unachieved <d>)
 }
 
 ### Knowledge, derived on each state from its world
@@ -128,8 +105,8 @@ sp {three-wizards*elaborate*state*uncertain
    (<wi> ^type wizard ^object-handle <i>)
    (<wj> ^type wizard ^object-handle { <j> <> <i> })
    (<wk> ^type wizard ^object-handle { <k> <> <i> <> <j> })
-   (<pw> ^type possible-world -^eliminated true ^<i> <ci> ^<j> <cj> ^<k> <ck>)
-   (<pw2> ^type possible-world -^eliminated true ^<i> <> <ci> ^<j> <cj> ^<k> <ck>)
+   (<pw> ^type possible-world ^eliminated false ^<i> <ci> ^<j> <cj> ^<k> <ck>)
+   (<pw2> ^type possible-world ^eliminated false ^<i> <> <ci> ^<j> <cj> ^<k> <ck>)
 -->
    (<s> ^uncertain <u>)
    (<u> ^possible-world <pw> ^wizard <i>)
@@ -140,7 +117,7 @@ sp {three-wizards*elaborate*state*knows
    (<w> ^anchored-world true ^objects <objs>)
    (<objs> ^object <wi> <pw>)
    (<wi> ^type wizard ^object-handle <i>)
-   (<pw> ^type possible-world -^eliminated true)
+   (<pw> ^type possible-world ^eliminated false)
   -{(<s> ^uncertain <u>)
     (<u> ^possible-world <pw> ^wizard <i>)}
 -->
@@ -191,7 +168,7 @@ sp {three-wizards*elaborate*state*silence-informative
 sp {three-wizards*propose*king-announces
    (state <s> ^problem-space.name three-wizards ^superstate nil ^world <w>)
    (<w> ^anchored-world true ^objects.object <king>)
-   (<king> ^type king -^at-least-one-white true)
+   (<king> ^type king ^at-least-one-white false)
 -->
    (<s> ^operator <o> + >)
    (<o> ^name king-announces ^task-operator false)
@@ -202,17 +179,17 @@ sp {three-wizards*apply*king-announces
    (<w> ^anchored-world true ^objects.object <king>)
    (<king> ^type king)
 -->
-   (<king> ^at-least-one-white true)
+   (<king> ^at-least-one-white false - true)
    (write |King: at least one of your spots is white.| (crlf))
 }
 
 sp {three-wizards*apply*king-announces*rule-out
    (state <s> ^operator.name king-announces ^world <w>)
    (<w> ^anchored-world true ^objects.object <pw>)
-   (<pw> ^type possible-world -^eliminated true)
+   (<pw> ^type possible-world ^eliminated false)
   -(<pw> ^<< wizard-1 wizard-2 wizard-3 >> white)
 -->
-   (<pw> ^eliminated true)
+   (<pw> ^eliminated false - true)
 }
 
 ### announce(wizard)
@@ -241,7 +218,7 @@ sp {three-wizards*apply*announce*internal
    (<king> ^type king)
 -->
    (log 1 (crlf) |Apply announce internal: | <h>)
-   (<king> ^answered true)
+   (<king> ^answered false - true)
 }
 
 sp {three-wizards*apply*announce*environment-effect
@@ -255,7 +232,7 @@ sp {three-wizards*apply*announce*environment-effect
    (<pw> ^<h> <c>)
 -->
    (<pa> ^effect-applied true)
-   (<king> ^answered true)
+   (<king> ^answered false - true)
    (write |After | <r> | rounds of silence, | <h> |: my spot is | <c> |.| (crlf))
 }
 
@@ -293,7 +270,7 @@ sp {three-wizards*apply*remain-silent*internal*rule-out
    (<w> ^anchored-world true ^objects.object <clock>)
    (<clock> ^type clock ^round <r>)
 -->
-   (<pw> ^eliminated true)
+   (<pw> ^eliminated false - true)
 }
 
 sp {three-wizards*apply*remain-silent*environment-effect
@@ -317,7 +294,7 @@ sp {three-wizards*apply*remain-silent*environment-effect*rule-out
    (<w> ^objects.object <clock>)
    (<clock> ^type clock ^round <r>)
 -->
-   (<pw> ^eliminated true)
+   (<pw> ^eliminated false - true)
    (write |  round | (+ <r> 1) |: ruled out | <ph> |, where | <i> | would have known his spot| (crlf))
 }
 """)
