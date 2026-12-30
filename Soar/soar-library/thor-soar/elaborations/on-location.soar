@@ -1,4 +1,4 @@
-## on-location.soar -- thor-soar: 6 elaborations.
+## on-location.soar -- thor-soar: 7 elaborations.
 
 ## Elaborate on-location -> sets on, argument1, argument2.
 sp {thor-soar*elaborate*on-location
@@ -21,6 +21,44 @@ sp {thor-soar*elaborate*on-location
     (<on1> ^argument1 <contained-object>
            ^argument2 <container-object>)}
 -->
+   (<scene> ^on <on>)
+   (<on> ^argument1 <contained-object>
+         ^argument2 <container-object>)
+}
+
+## Elaborate on-location put-down not-in-view -> sets on, argument1, argument2. What the agent just put on an object that is
+## out of view (v2.76, 30 Dec 2026). The rule above needs to see that object: with vision, the detector missed the plate on
+## the counter, so the agent never knew that the toast was on it, tried to pick the toast up again, and waited forever.
+## The put-down succeeded, so the object is there. While the plate or surface is in view, what perception lists on it decides.
+sp {thor-soar*elaborate*on-location*put-down*not-in-view
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.view-frustum true
+              ^io <io>
+              ^scene <scene>)
+   (<io> ^output-link.perform-action <pa>)
+   (<pa> ^name put-down
+         ^status success
+         ^argument1 <container-object-handle>
+         ^argument2 <contained-object-handle>)
+  -(<io> ^input-link.self.arm.holding-object <contained-object-handle>)
+  -(<s> ^world.holding-object.object-handle <contained-object-handle>)
+   (<scene> ^objects.object <container-object>
+                            <contained-object>)
+   (<container-object> ^object-handle <container-object-handle>
+                      -^derived-from-input.in-view true
+                      -^receptacle true          # put-in keeps track of what is in those
+                      -^openable true
+                      -^open)
+   (<contained-object> ^object-handle <contained-object-handle>)
+  -{(<container-object> ^class <background-class>)
+    (<s> ^constants.background-class <background-class>)}
+  -{(<scene> ^on <on1>)
+    (<on1> ^argument1 <contained-object>
+           ^argument2 <container-object>)}
+-->
+   (log 1 (crlf) |Put | <contained-object-handle> | on | <container-object-handle> |, which is out of view.|)
    (<scene> ^on <on>)
    (<on> ^argument1 <contained-object>
          ^argument2 <container-object>)

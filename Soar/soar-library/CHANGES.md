@@ -3,6 +3,18 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.76 — Thor-Soar knows what it put on an object that is out of view (candidate, 30 December 2026)
+
+- **Why** (JL, 29 Dec 2026: make-toast-then-on-plate-then-plate-on-countertop waited forever with vision, in THOR-Soar's own agent). The detector did not see the plate once it stood on the counter. The agent put the toast on it, tried to pick the toast up again, and failed. The library's Thor-Soar has the same fault; there it can also pick the toast up and put it down without end.
+- **Cause** (thor-soar, elaborations/on-location.soar). The ^on relation comes only from what perception lists on an object that is in view, so the desired was never achieved.
+- **Change**: a new rule, thor-soar*elaborate*on-location*put-down*not-in-view. After a put-down that succeeded, it adds ^on to the scene when the object that was put on is out of view. While that object is in view, perception decides, as before. Only with the view frustum on, and not for receptacles and openable objects, which put-in covers. The same rule is in THOR-Soar's agent 2.2.13 (https://github.com/Center-for-Integrated-Cognition/THOR-Soar/pull/62), where the task works on JL's PC with vision.
+- Datamaps: the version value; projects reassembled, 0 missing attributes.
+- **Tests** (30 Dec 2026), compared with v2.75. The detector was not run: its misses were imitated by hiding the plate after it is put down, and the toast in the toaster.
+  - AI2-THOR 5.0.0, frustum and re-identification on, with those misses: make-toast-then-on-plate-then-plate-on-countertop (3 seeds) and make-toast-on-plate-plate-on-countertop (1 seed) succeed in all 4 runs, 0 of 4 before (one ends in failure; in three the agent picks up the toast and puts it on the plate over and over, until the 250 s limit). Three other plate tasks: the same decisions as before.
+  - AI2-THOR without the misses, 8 tasks: all succeed, with the same decisions as before. The new rule does not fire.
+  - Thor internal simulator, the 84 tasks, frustum on, without and with re-identification: the same outcome and decisions in all 168 pairs of runs (81 of 84 succeed in each setting).
+- **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; the other release steps.
+
 ## v2.75 — Thor-Soar looks at the counter beside it when it cannot walk (candidate, 29 December 2026)
 
 - **Why**: the fault named under v2.74, "Not corrected". The agent has taken the knife out of a low drawer and no counter is in view. go-to the bread wants the drawer closed, close-container wants an empty hand, put-on wants the counter reachable, which needs go-to, and so on, one substate deeper each time until the run's limit.
