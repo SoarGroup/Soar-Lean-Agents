@@ -3,8 +3,14 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
-## v2.79 — Learned rules keep the objects that a relation goal names (candidate, 30 December 2026)
+## v2.79 — Learned rules keep the objects that a relation goal names (30 December 2026)
 
+- **Release**. v2.79 is the release after v2.51. It contains the candidates v2.53 to v2.78 below, and v2.52 (standing desireds) as v2.63.
+- **Release checks** (30 Dec 2026, soar-sml 9.6.5, old library with its agents against new library with newly generated agents). The full sweep ran on v2.78; on v2.79 the library test set, the generated agents that changed and Thor-Soar in the internal simulator were run again. Results: `Tasks/Results on library v2.79 (2026-12-30).xlsx`.
+  - Library test set: all 396 library tests end as with v2.51; 395 take the same decisions. fam/water-jug-look-ahead-rl seed 1 takes 212 decisions instead of 720 (v2.68: nothing is learned from random picks). Re-baselined as test set v1.55.
+  - Every task that v2.51 solves is solved: Rosie, WorldSpec, worldgen, the families and the English agents. Tic-tac-toe without an opponent now succeeds instead of failing.
+  - Thor-Soar, internal simulator, seed 1: the 66 tasks of the v2.51 evaluation succeed in each of the four settings (frustum on and off with v2.79; close-doors off and smem-retrieve off with v2.78).
+- **Known problems**. clean-counters with the frustum on succeeds on only 3 of 12 seeds (75 s limit), in v2.78 and v2.79 alike; to be fixed after this release. slice-carrot-know-in-fridge and visited-all-objects-short fail in the internal simulator. In AI2-THOR 5.0.0 (v2.78) turn-on-dishwasher-class, carrot-on-counter-class and get-carrot-in-fridge-class fail.
 - **Why** (JL, 30 Dec 2026: "Separate library rules for these tasks"). The release evaluation of v2.78 found that worldgen's eight puzzle runs out of memory and crashes with chunk only, on seeds 1 to 3. It solved with v2.51.
 - **Cause**. Since 29 December the generated agents leave the marks of a relation goal (tile 8 is at cell 3-2) to the library (L8-034). The rules *achieved-desired*relation and *unachieved-desired*relation test the goal's object handles without $, so learned rules turn the handles into variables and match every combination of tiles and cells. The agents' own rules had tested them with $ (L11-005).
 - **Change** (agent-world, elaborations/achieved-desireds.soar). Three new rules, *achieved-desired*named-relation, *unachieved-desired*named-relation and *unachieved-desired*named-relation*no-value, are the same as the *relation rules but test the goal's handles with $. A task asks for them with ^desired-named-relation <r> on its problem space, in place of ^desired-relation <r>. The *relation rules are unchanged: with $ in them, Thor-Soar's discard-cup-class fails.
@@ -15,8 +21,7 @@ checked with the regression test set (all tests unchanged with default flags, ex
   - Generated blocks world, eight puzzle, Hanoi (worldgen) and all variants of those three families, seeds 1 to 3, every learning setting, soar-sml 9.6.5: all 85 runs have the outcome, decisions and actions of v2.51 with its agents. The eight puzzle solves in 36 to 94 decisions with chunk only.
   - Library test set, soar-sml 9.6.5: all 396 library tests identical to v2.78 in every field.
   - Thor internal simulator, the 84 tasks, frustum on and off, 1 seed, against v2.78: the same outcome in 167 of 168 pairs, and the same actions and decisions in 163. Thor-Soar does not declare the new relation, so the new rules cannot fire there. The one lost run is clean-counters with the frustum on. That task depends on the seed: over seeds 1 to 12 with a limit of 75 s, 3 succeed with v2.78 (1, 2, 9) and 3 with v2.79 (2, 3, 12).
-- **Not corrected**: clean-counters with the frustum on fails on most seeds, before and after.
-- **Not done**: AI2-THOR runs, and the other release steps.
+- **Not done**: AI2-THOR runs with v2.79, and the PDDL agents (the Soar-Rust project regenerates them).
 
 ## v2.78 — Thor-Soar takes the stove knob of the burner with the pan (candidate, 30 December 2026)
 

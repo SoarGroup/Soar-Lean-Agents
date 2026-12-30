@@ -71,12 +71,7 @@ For every row of the inventory table: regenerate, then diff against the stored o
 
 1. Test set: `python3 run_tests.py --libs <library>`; rebaseline with `--update` only for explained changes; second
    identical pass; new test set zip.
-   - Reference Soar build (decided 9 Dec 2026, To-do row 10): the PyPI `soar-sml` 9.6.5 package. Until the first
-     release after that date, the 125 control tests carry baselines from SoarSuite 9.6.6-bigbugfixrelease (v1.28) and
-     the 396 library tests from `soar-sml` 9.6.5, and each build reproduces only its own set (9.6.5: 36 controls
-     differ; 9.6.6: 15 library tests differ). At that release, re-baseline the 36 controls on `soar-sml` 9.6.5 (an
-     explained change: the Soar build, not the library), say so in the test set README, and shorten this item to its
-     first sentence. Record the build (`version` command, build date) with every baseline run.
+   - Reference Soar build (decided 9 Dec 2026, To-do row 10): the PyPI `soar-sml` 9.6.5 package. Record the build (`version` command, build date) with every baseline run.
 2. Families: own settings and chunk-only, all variants.
 3. Rosie tasks, seeds 1-3; English world agents; webtasks (classic AI, seeds 1-3), with the semantic checks
    (`rosiegen check` on every example state, `rosiegen replay` on every run).
