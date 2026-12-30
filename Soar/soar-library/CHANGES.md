@@ -3,6 +3,19 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.75 — Thor-Soar looks at the counter beside it when it cannot walk (candidate, 29 December 2026)
+
+- **Why**: the fault named under v2.74, "Not corrected". The agent has taken the knife out of a low drawer and no counter is in view. go-to the bread wants the drawer closed, close-container wants an empty hand, put-on wants the counter reachable, which needs go-to, and so on, one substate deeper each time until the run's limit.
+- **Cause** (thor-soar, look-at). *propose*look-at*mea*within-reach is meant for this situation: look at the counter beside the agent instead of walking to it. It needs the counter in the SVS result, and SVS has no record of an object that is out of view.
+- **Change**: a new proposal, *propose*look-at*mea*counter-out-of-view, takes the distance from the counter's remembered position and size on the scene. It applies only to a counter that has to be reachable, is out of view and has not been looked at, while the agent is not mobile and holds something. The existing rules then do the rest: go-to for that counter is rejected, and look-ahead models the look. The distance is a new top-state mark, ^remembered-counter-range (elaborations/reachable.soar), to the nearest edge of the counter. The limit is 200 cm, the same as for remembered objects there.
+- Datamaps: the new mark and the version value; projects reassembled, 0 missing attributes.
+- **Tests** (29 Dec 2026), Soar 9.6.6a2, compared with v2.74.
+  - make-toast-cook-egg-make-coffee in the internal simulator, frustum on: 40 of 40 seeds succeed, 36 of 40 before. The 36 are the same as before to the decision. When a test rule makes the agent slice the bread before it goes to the toaster, 12 of 12 seeds succeed, 9 of 12 before.
+  - Thor internal simulator, the 84 tasks, more seeds for some. Frustum on, 222 runs: the 4 above are gained, none lost. Frustum off, 131 runs: 125 succeed, as before; slice-apple-potato-in-microwave-mug-in-sink still runs out of memory in 4 of 30 seeds, partly other ones (the new proposal needs the frustum). With re-identification, 84 runs: the same outcomes. clean-counters takes 36 decisions more in two of these sets; its number changes with the order in which objects arrive, also between two runs of v2.74.
+  - AI2-THOR 5.0.0, frustum on, 95 runs of 12 tasks: 87 succeed, every run identical to v2.74. The situation did not come up there, so the new proposal is tested only in the internal simulator.
+- **Not covered**: a counter that is farther away than 200 cm, or that is not reachable after the look. The agent then plans as before. Not seen in the tests.
+- **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; the other release steps.
+
 ## v2.74 — the toast tasks no longer walk back and forth (candidate, 29 December 2026)
 
 - **Why** (JL, 29 Dec 2026: yes to finding out why the toast tasks walk back and forth). In AI2-THOR with the view frustum on, five tasks that make toast and do something else finished 29 of 60 runs in v2.73, as in v2.67. In the others the agent walked between the bread and the toaster, or planned without moving, until the decision limit.

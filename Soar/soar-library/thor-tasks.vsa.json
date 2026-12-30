@@ -602,6 +602,10 @@
      {
       "name": "numeric-indifferent-operator",
       "toId": "8437677ae92b4f069ac0ac82c5821213"
+     },
+     {
+      "name": "remembered-counter-range",
+      "toId": "4bb5fa77697953dfb391673546e7a3d4"
      }
     ]
    },
@@ -9677,7 +9681,8 @@
      "2.2.9+lib2.71",
      "2.2.9+lib2.72",
      "2.2.9+lib2.73",
-     "2.2.9+lib2.74"
+     "2.2.9+lib2.74",
+     "2.2.9+lib2.75"
     ]
    },
    {
@@ -14214,6 +14219,36 @@
    {
     "id": "5f8bf50eeafc596fbf206ea6fca74cf1",
     "type": "STRING"
+   },
+   {
+    "id": "4bb5fa77697953dfb391673546e7a3d4",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "cm",
+      "toId": "51585ad956935622b43405abf1ab1c8a"
+     },
+     {
+      "name": "object-handle",
+      "toId": "afc4e7afffe25c508cb6b120028f9da0"
+     },
+     {
+      "name": "object-handle",
+      "toId": "84ac078c8a8f4e1283aa2671ea1b9848"
+     },
+     {
+      "name": "object-handle",
+      "toId": "41604c7f97a257f08bf81ce561d086c9"
+     },
+     {
+      "name": "object-handle",
+      "toId": "65ad60fd0f5343a0a87fa5a8f70f7180"
+     }
+    ]
+   },
+   {
+    "id": "51585ad956935622b43405abf1ab1c8a",
+    "type": "INTEGER"
    }
   ]
  },

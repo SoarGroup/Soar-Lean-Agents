@@ -1,2 +1,8 @@
 # Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
-.flags.agent-version enumeration value 2.2.9+lib2.74 <- thor-soar//version.soar
+.flags.agent-version enumeration value 2.2.9+lib2.75 <- thor-soar//version.soar
+.remembered-counter-range ^cm (INTEGER; thor-soar) <- thor-soar/elaborations/reachable.soar, thor-soar/look-at.soar
+.remembered-counter-range ^object-handle (ENUMERATION; thor-soar) <- thor-soar/elaborations/reachable.soar, thor-soar/look-at.soar
+.remembered-counter-range ^object-handle (STRING; thor-soar) <- thor-soar/elaborations/reachable.soar, thor-soar/look-at.soar
+.remembered-counter-range ^object-handle (STRING; thor-soar) <- thor-soar/elaborations/reachable.soar, thor-soar/look-at.soar
+.remembered-counter-range ^object-handle (STRING; thor-soar) <- thor-soar/elaborations/reachable.soar, thor-soar/look-at.soar
+<state> ^remembered-counter-range (SOAR_ID; thor-soar) <- thor-soar/elaborations/reachable.soar, thor-soar/look-at.soar
