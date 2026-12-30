@@ -35,6 +35,8 @@ sp {thor-soar*propose*explore*explore-new-class
 }
 
 ## Preference for explore-new-class.
+## Not over add-close-doors-desired, which comes before any task operator (add-close-doors-desired.soar): both preferences
+## together were an operator conflict when explore-receptacles followed another desired.
 sp {thor-soar*compare*explore-new-class
    (state <s> ^name
               ^operator <op1> +
@@ -42,7 +44,7 @@ sp {thor-soar*compare*explore-new-class
    (<op1> ^explore-operator true)
    (<op2> -^explore-operator true
           -^task-operator false
-          -^name smem-query)
+          -^name << smem-query add-close-doors-desired >>)
 -->
    (<s> ^operator <op1> > <op2>)
 }

@@ -3,6 +3,22 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.81 — Two Thor tasks that failed, and three that cannot succeed in AI2-THOR (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: yes to working on the five Thor tasks that still failed; known problems of v2.79).
+- **slice-carrot-know-in-fridge**. Its desireds had no ^desired-count, so the agent sliced the carrot and the task never counted as achieved. The task now has ^desired-count 1 (thor-tasks/elaborations/desireds.soar).
+- **visited-all-objects-short, view frustum off**. Two causes, one after the other:
+  - ^visited, which visit-all-objects puts on an object in the scene, was removed at once because the input-link does not have it, so the agent approached the first object without end. It is now one of the attributes that *update-scene-object-visible*remove-changed-feature leaves alone, like ^explored.
+  - When the task went on to explore-receptacles, *compare*explore-new-class preferred that operator to add-close-doors-desired, and *compare*add-close-doors-desired*first preferred the opposite: an operator conflict, after which the task failed. *compare*explore-new-class now leaves add-close-doors-desired out.
+- **visited-all-objects-short, view frustum on**: still fails, as its rules are written: visit-all-objects is proposed only with ^flags.view-frustum false. Without that test the agent visits the one object it sees at the start and counts the goal as achieved. What the goal means when the agent cannot see everything is an open question for JL.
+- **turn-on-dishwasher-class, carrot-on-counter-class, get-carrot-in-fridge-class in AI2-THOR 5.0.0**: no fault in the rules. FloorPlan1 has no carrot and no dishwasher (checked in its object list). The agent has both in semantic memory, from the internal simulator's kitchen, looks for them and fails, which is the right outcome. They succeed in the internal simulator. Comments at the tasks say so.
+- **Found, not changed**: open-cabinet-class, open-drawer-class, open-dishwasher-class and open-microwave-class ask for ^open false, so they succeed without opening anything; open-dishwasher-class even in AI2-THOR, from memory. THOR-Soar's own agent has the same text.
+- **Tests** (30 Dec 2026), compared with v2.80.
+  - Internal simulator, the 84 tasks, frustum on and off, seed 1: 83 succeed with the frustum on (82 before), all 84 with it off (82 before). The other 165 of the 168 runs have the same outcome, actions and decisions.
+  - slice-carrot-know-in-fridge: seeds 1 to 3 succeed with the frustum on, off, and on with re-identification. visited-all-objects-short: seeds 1 to 3 succeed with the frustum off.
+  - AI2-THOR 5.0.0, 12 of the 61 tasks: the same outcome, decisions and simulated time as with v2.78.
+- **Not done**: the other AI2-THOR tasks. The library test set was not run, because it does not load Thor-Soar and nothing else changed.
+
 ## v2.80 — clean-counters puts the last object away (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: fix it after release v2.79). With the view frustum on, clean-counters ended on 3 of 12 seeds; the others went round without end.
