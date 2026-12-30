@@ -16,7 +16,8 @@ those handles):
   a relation     <x> may have none             fails when <x> has the opposite, a relation the operators keep: one that is there
                                                (clear for below) or, where there is none, no-<relation>, which this pass adds to the
                                                initial world and to the operator applications that add and remove the relation
-                                               (L11-003)
+                                               (L11-003). Where one removes it, the goal has to name every argument, and only
+                                               the goal's own objects get it back
   alternatives   the goal can be met in        fails when every way has failed: ^unmet-way <h> on the task object for each way
                  several ways (three lines)    that has, and false when all of them have
 
@@ -287,13 +288,65 @@ class World:
         return None
 
     def keep(s, rel, keys, tuples, task):
-        """Name no-<rel>, a relation of the objects that do not have <rel> yet (L11-003); write() adds it to the agent."""
+        """Name no-<rel>, a relation of the objects that do not have <rel> (L11-003); write() adds it to the agent. An operator
+        that adds <rel> removes it; one that removes <rel> gives it back, for the objects that the goal names, so the goal has
+        to name every argument (an object can have another <rel> left)."""
         for r, ch in s.changes.get(rel, []):
-            if ch['add'] is None or ch['del'] is not None: raise Gap(f'nothing says that an object has no ^{rel}, which an operator removes')
+            if ch['del'] is None: continue
+            if not keys or any(set(t) != set(keys) for t in s.rel.get(rel, [])) or any(set(c) != set(keys) for c in (ch['del'], ch['add']) if c is not None):
+                raise Gap(f'nothing says that an object has no ^{rel}, which an operator removes')
+            if any(c['add'] is not None for q, c in s.changes[rel] if q is not r and s.operator(q) == s.operator(r)):
+                raise Gap(f'an operator removes ^{rel} and adds it in another rule')
         if rel in s.derived_rel: raise Gap(f'^{rel} is derived')
         have = {tuple(t.get(k) for k in keys) for t in s.rel.get(rel, [])}
-        s.kept.setdefault(rel, (keys, set(), task))[1].update(t for t in tuples if t not in have)
+        k = s.kept.setdefault(rel, (keys, set(), task, set()))
+        if k[0] != keys: raise Gap(f'two goals ask for ^{rel} of different arguments')
+        k[1].update(t for t in tuples if t not in have)
+        k[3].update(tuples)
         return f'no-{rel}'
+
+    @staticmethod
+    def operator(r):
+        """(operator, internal or environment-effect) of an application rule."""
+        m = re.match(r'[^*]+\*apply\*([^*]+)\*(internal|environment-effect)?', r.name)
+        return (m.group(1), m.group(2)) if m else (r.name, '')
+
+    def can_act_on(s, r, v):
+        """could_be, less the objects for which the operator is never proposed: a proposal tests relations that nothing changes
+        (only a truck is driven), and the application rule does not repeat them."""
+        ok = s.could_be(r, v)
+        hv = next((bound(t) for x, a, t, _ in r.pos if x == v and a == 'object-handle'), None)
+        n = next((m.group(1) for x, a, t, _ in r.pos for m in [re.fullmatch(r'argument(\d+)(\.object-handle)?', a)] if m and hv and bound(t) == hv), None)
+        ps = [q for q in s.rules if any(a == 'name' and w == s.operator(r)[0] for _, a, w, _ in q.acts) and any(a == 'operator' for _, a, _, _ in q.acts)]
+        if n is None or not ps: return ok
+        may = set()
+        for q in ps:
+            y = next((w for _, a, w, _ in q.acts if a == f'argument{n}'), None)
+            if y not in q.objs: return ok
+            may |= {h for h in s.could_be(q, y) if all(any(t.get(i) == h for t in s.rel.get(rel, []))
+                    for rel, args in q.rels.values() if not s.dynamic(rel) for i, u in args.items() if bound(u) == y)}
+        return ok & may
+
+    def gives_back(s, r, ch, rel, keys, tuples):
+        """The conditions under which rule r, which removes a <rel>, leaves objects of the goal without it: [lines], one for
+        each rule. The objects are the goal's, by handle (L8-032), and the rule does not add the same <rel> again."""
+        d = [ch['del'][k] for k in keys]
+        can = [s.can_act_on(r, v) if isvar(v) else {v} for v in d]
+        rest = {}
+        for t in sorted(tuples):
+            if all(h in c for h, c in zip(t, can)): rest.setdefault(t[1:], []).append(t[0])
+        groups = {}
+        for t, hs in rest.items(): groups.setdefault(tuple(hs), []).append(t)
+        groups = [[hs] + [list(q) for q in zip(*ts)] if len(d) < 3 else None for hs, ts in groups.items()]
+        if None in groups: groups = [[[h] for h in t] for t in sorted(tuples) if all(h in c for h, c in zip(t, can))]
+        one = lambda hs: hs[0] if len(hs) == 1 else '<< ' + ' '.join(hs) + ' >>'
+        named = [[f'   ({v} ^object-handle {one(hs)})' for v, hs in zip(d, g) if isvar(v)] for g in groups]
+        other = [[]]        # not what the same rule adds: another object in the first argument that differs
+        for a in [c['add'] for rl, c in s.effects(r) if rl == rel and c['add'] is not None]:
+            diff = [k for k in keys if a[k] != ch['del'][k]]
+            other = [o + [f"   ({ch['var']} ^argument{k} {a[k]})" for k in diff[:i]] + [f"   ({ch['var']} ^argument{diff[i]} <> {a[diff[i]]})"]
+                     for o in other for i in range(len(diff))]
+        return [n + o for n in named for o in other]
 
     def ends(s, rel, n):
         """The initial objects that can be argument n of a relation: of the types that are there at the start or that an
@@ -334,8 +387,7 @@ class World:
         rel is an attribute of the object. Rules are compared by operator, since one effect can be in several rules."""
         ops, dom = {}, set(dom)
         for r in s.apply:
-            m = re.match(r'[^*]+\*apply\*([^*]+)\*(internal|environment-effect)?', r.name)
-            e = ops.setdefault((m.group(1), m.group(2)) if m else (r.name, ''), {'r+': set(), 'r-': set(), 'c+': set(), 'c-': set()})
+            e = ops.setdefault(s.operator(r), {'r+': set(), 'r-': set(), 'c+': set(), 'c-': set()})
             hv = {}
             for x, a, t, _ in r.pos:     # variables are compared across rules by the operator argument they stand for
                 if a == 'object-handle' and x in r.objs and bound(t): hv[x] = bound(t)
@@ -815,7 +867,7 @@ def show(rules, name, mark):
 
 def write(text, W, split):
     """Add the relations no-<rel> (World.keep) and the marks of ways (Goal.each_way) to the agent."""
-    for rel, (keys, tuples, task) in sorted(W.kept.items()):
+    for rel, (keys, tuples, task, asked) in sorted(W.kept.items()):
         no, lines = f'no-{rel}', []
         for i, t in enumerate(sorted(tuples) or [], 1):
             args = ' '.join(f'^argument{k} {W.var[h]}' for k, h in enumerate(t, 1)) if t else f'^argument1 {W.var[task]}'
@@ -834,8 +886,18 @@ def write(text, W, split):
             for rule, ch in W.changes.get(rel, []):
                 if rule.name != name: continue
                 w = next(bound(t) for x, a, t, _ in rule.pos if a == 'world')
+                if ch['del'] is not None:
+                    lhs = r.partition('-->')[0].rstrip()
+                    args = ' '.join(f"^argument{i} {ch['del'][k]}" for i, k in enumerate(keys, 1))
+                    for lines in W.gives_back(rule, ch, rel, keys, asked):
+                        n = sum(q.count(f'sp {{{name}*{no}-again') for q in out)
+                        out.append(f'\n\n## ... and objects of the goal are again without ^{rel}: ^{no} (World-Conventions L8-032, L11-003).\n' +
+                                   lhs.replace(name, f'{name}*{no}-again' + (f'-{n + 1}' if n else ''), 1) + '\n' + '\n'.join(lines) +
+                                   f'\n-->\n   ({w} ^{no} <{no}>)\n   (<{no}> {args})\n}}')
+                if ch['add'] is None: continue
                 args = ' '.join(f"^argument{i} {ch['add'][k]}" for i, k in enumerate(keys, 1))
-                lhs = r.partition('-->')[0].rstrip().replace(name, f'{name}*{no}', 1)
+                n = sum(len(re.findall(rf'sp {{{re.escape(name)}\*{no}(?:-\d+)?\n', q)) for q in out)      # an operator can add two (a swap)
+                lhs = r.partition('-->')[0].rstrip().replace(name, f'{name}*{no}' + (f'-{n + 1}' if n else ''), 1)
                 out.append(f'\n\n## ... and it no longer has none: ^{no} (World-Conventions L8-032, L11-003).\n' + lhs +
                            f'\n   ({w} ^{no} <{no}>)' + (f'\n   (<{no}> {args})' if args else '') + f'\n-->\n   ({w} ^{no} <{no}> -)\n}}')
         text = ''.join(out)
