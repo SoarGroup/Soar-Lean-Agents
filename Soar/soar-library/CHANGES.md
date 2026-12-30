@@ -3,6 +3,21 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.79 — Learned rules keep the objects that a relation goal names (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: "Separate library rules for these tasks"). The release evaluation of v2.78 found that worldgen's eight puzzle runs out of memory and crashes with chunk only, on seeds 1 to 3. It solved with v2.51.
+- **Cause**. Since 29 December the generated agents leave the marks of a relation goal (tile 8 is at cell 3-2) to the library (L8-034). The rules *achieved-desired*relation and *unachieved-desired*relation test the goal's object handles without $, so learned rules turn the handles into variables and match every combination of tiles and cells. The agents' own rules had tested them with $ (L11-005).
+- **Change** (agent-world, elaborations/achieved-desireds.soar). Three new rules, *achieved-desired*named-relation, *unachieved-desired*named-relation and *unachieved-desired*named-relation*no-value, are the same as the *relation rules but test the goal's handles with $. A task asks for them with ^desired-named-relation <r> on its problem space, in place of ^desired-relation <r>. The *relation rules are unchanged: with $ in them, Thor-Soar's discard-cup-class fails.
+- **Generators** (SoarLean candidate of 30 Dec 2026, worldgen v29): wg.py and familygen declare ^desired-named-relation. **Newly generated agents need this version of the library**; agents that declare ^desired-relation work as before.
+- Conventions: L8-034 and L8-035; L6-012, L6-013 and L7-032 name the new declaration.
+- Datamaps: the new declaration and the version value; projects reassembled, 0 missing attributes.
+- **Tests** (30 Dec 2026).
+  - Generated blocks world, eight puzzle, Hanoi (worldgen) and all variants of those three families, seeds 1 to 3, every learning setting, soar-sml 9.6.5: all 85 runs have the outcome, decisions and actions of v2.51 with its agents. The eight puzzle solves in 36 to 94 decisions with chunk only.
+  - Library test set, soar-sml 9.6.5: all 396 library tests identical to v2.78 in every field.
+  - Thor internal simulator, the 84 tasks, frustum on and off, 1 seed, against v2.78: the same outcome in 167 of 168 pairs, and the same actions and decisions in 163. Thor-Soar does not declare the new relation, so the new rules cannot fire there. The one lost run is clean-counters with the frustum on. That task depends on the seed: over seeds 1 to 12 with a limit of 75 s, 3 succeed with v2.78 (1, 2, 9) and 3 with v2.79 (2, 3, 12).
+- **Not corrected**: clean-counters with the frustum on fails on most seeds, before and after.
+- **Not done**: AI2-THOR runs, and the other release steps.
+
 ## v2.78 — Thor-Soar takes the stove knob of the burner with the pan (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: yes to fixing the stove knob problem named under v2.77, "Not corrected"). The agent has put the pan on a burner and has not seen that burner's knob yet; the only knobs that it knows control other burners. It settled on one of those and got stuck in cook-stove.

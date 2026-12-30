@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 29 December 2026, 22:01 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 30 December 2026, 20:37 by `gen_spec.py` from `World-Conventions-v6.xlsx` (724 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -3624,7 +3624,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* all files of this assignment
 
-**L6-012** (Requirement, library: all libraries, status: Accepted) — A declaration on a problem space (^desired-property-achieved, ^desired-relation, ^grounding-relation, ^copy-relation, ^share-relation, ^dont-copy-object-attribute ...) is made in the same action that creates the problem space or gives it its name, not by a separate rule.
+**L6-012** (Requirement, library: all libraries, status: Accepted) — A declaration on a problem space (^desired-property-achieved, ^desired-relation, ^desired-named-relation, ^grounding-relation, ^copy-relation, ^share-relation, ^dont-copy-object-attribute ...) is made in the same action that creates the problem space or gives it its name, not by a separate rule.
 
 *Rationale:* A separate rule adds the declaration one elaboration cycle after the problem space appears, so every rule that depends on it fires one cycle late in each new substate.
 
@@ -3652,7 +3652,7 @@ Library conventions for naming, files, flags and constants.
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L6-013** (Requirement, library: all libraries, status: Accepted) — What a task declares to the library goes on its problem space (L6-012): ^grounding-relation, ^desired-relation, ^desired-property-achieved, ^copy-relation and the like. Every state in which task operators are proposed has a problem space (L7-008), so the declaration is there in the real state, in operator substates and in look-ahead. New declarations are not put on the top state.
+**L6-013** (Requirement, library: all libraries, status: Accepted) — What a task declares to the library goes on its problem space (L6-012): ^grounding-relation, ^desired-relation, ^desired-named-relation, ^desired-property-achieved, ^copy-relation and the like. Every state in which task operators are proposed has a problem space (L7-008), so the declaration is there in the real state, in operator substates and in look-ahead. New declarations are not put on the top state.
 
 *Rationale:* A top-state attribute is not visible in look-ahead through ^top-state (L6-014).
 
@@ -4444,7 +4444,7 @@ sp {thor-soar*propose*initialize-thor-soar (state <s> ^superstate nil ^world <wo
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Scene", "World"; moved from the Thor-specific sheet (L20-008) on 4 Dec 2026 because the library depends on it
 
-**L7-032** (Requirement, library: object-world, status: Accepted) — Library rules name only the standard relations (in, on, above). Any other relation reaches the library through a declaration on the task's problem space: ^copy-relation (L14-007), ^desired-relation (L8-034), and ^grounding-relation &lt;r&gt; for the relations whose arguments object-world grounds. object-world's grounding rules (find-object, find-object-direct, failed-grounding, assume-successful-grounding) test one set, the declared ^grounding-relation values; a task that declares none gets no relation grounding.
+**L7-032** (Requirement, library: object-world, status: Accepted) — Library rules name only the standard relations (in, on, above). Any other relation reaches the library through a declaration on the task's problem space: ^copy-relation (L14-007), ^desired-relation or ^desired-named-relation (L8-034), and ^grounding-relation &lt;r&gt; for the relations whose arguments object-world grounds. object-world's grounding rules (find-object, find-object-direct, failed-grounding, assume-successful-grounding) test one set, the declared ^grounding-relation values; a task that declares none gets no relation grounding.
 
 *Rationale:* Keeps the library free of task vocabulary; a new relation then needs its input rules and a declaration (claude/extending-thor-soar-2026-12-03.md).
 
@@ -5343,9 +5343,9 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Source:* agent-world/elaborations/achieved-desireds.soar:...\*desired-count&lt;N&gt;\*achieved-&lt;N&gt;; Thor-Soar Agent Documentation (thor.txt) 'Desireds'
 
-**L8-034** (Requirement, library: agent-world, status: Accepted) — A task that wants the library to mark its state desireds achieved and unachieved declares on its problem space (L6-012): ^desired-property-achieved &lt;p&gt; and ^desired-property-unachieved &lt;p&gt; for each object property, ^desired-relation &lt;r&gt; for each two-argument relation, and ^desired-holding-object true. A property is in only one list when the task supplies its own rule for the other direction. Without a declaration the library marks nothing (L8-018). The declarations go on each space whose states have desireds the library should mark, operator-implementation substate spaces included (L7-008, L9-022).
+**L8-034** (Requirement, library: agent-world, status: Accepted) — A task that wants the library to mark its state desireds achieved and unachieved declares on its problem space (L6-012): ^desired-property-achieved &lt;p&gt; and ^desired-property-unachieved &lt;p&gt; for each object property, ^desired-relation &lt;r&gt; or ^desired-named-relation &lt;r&gt; for each two-argument relation, and ^desired-holding-object true. ^desired-named-relation is for a task whose goals name fixed objects by handle (tile 8 is at cell 3-2; generated agents): learned rules keep the goal's handles as constants (L11-005). ^desired-relation is for a task whose learned rules must also apply to other objects (Thor-Soar). A relation is declared in only one of the two. A property is in only one list when the task supplies its own rule for the other direction. Without a declaration the library marks nothing (L8-018). The declarations go on each space whose states have desireds the library should mark, operator-implementation substate spaces included (L7-008, L9-022).
 
-*Rationale:* The marking rules are general; which properties and relations a task's goals use is task knowledge. The two lists let a task keep its own rule for one direction.
+*Rationale:* The marking rules are general; which properties and relations a task's goals use is task knowledge. With ^desired-relation, learned rules turn the goal's handles into variables; with many like objects (eight puzzle) they match every combination and the agent runs out of memory. The two lists let a task keep its own rule for one direction.
 
 *If violated:* The goal is never achieved, or a desired is marked twice by different rules.
 
@@ -5353,6 +5353,7 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 ```
 (<ps> ^name thor-world ^desired-property-achieved cook-state sliced ^desired-property-unachieved cook-state sliced ^desired-relation on in ^desired-holding-object true)
+(<ps> ^name eight-puzzle ^desired-named-relation at)
 ```
 
 *Task supplies:* yes
@@ -5363,15 +5364,15 @@ One elaboration per object (30 Nov 2026): with one rule over a variable object, 
 
 *Domain rationale:* Tells which goal kinds can be checked directly from the objects and relations.
 
-*See:* related L8-018; L8-035; L6-012; L8-005; L8-009
+*See:* related L8-018; L8-035; L6-012; L8-005; L8-009; L11-005
 
 *Source:* JL, 4 Dec 2026 (Thor-Soar conventions analysis; project doc claude/thor-soar-conventions-analysis-2026-12-04.md)
 
-**L8-035** (Library definition, library: agent-world, status: Accepted) — For declared properties and relations (L8-034), agent-world marks the state's ^desireds and ^termination-desireds: an object desired is achieved when an anchored world object with the desired's handle has the declared property with the desired's value, and unachieved when there is none and it is not achieved; a holding desired is achieved when the world's held object has its handle, and unachieved otherwise; a relation desired is achieved when the world has the declared relation between anchored objects with the desired's two handles, and unachieved otherwise. Where the world has a different value for a property or a relation (the object has another value of the property, or stands in the relation to another object), the unachieved mark comes from a rule that tests that value, so a learned rule keeps the reason (L3-110). Where the world has no value to test, a second rule, named \*no-value, tests for absence. The held-object mark also tests for absence. Both are exceptions that override L3-110, L3-062 and L11-003: a learned rule that rests on them loses the condition. The marks are i-supported (L8-019). Matching is by handle, so a placeholder handle matches only after grounding (L13-005, L13-016).
+**L8-035** (Library definition, library: agent-world, status: Accepted) — For declared properties and relations (L8-034), agent-world marks the state's ^desireds and ^termination-desireds: an object desired is achieved when an anchored world object with the desired's handle has the declared property with the desired's value, and unachieved when there is none and it is not achieved; a holding desired is achieved when the world's held object has its handle, and unachieved otherwise; a relation desired is achieved when the world has the declared relation between anchored objects with the desired's two handles, and unachieved otherwise. Where the world has a different value for a property or a relation (the object has another value of the property, or stands in the relation to another object), the unachieved mark comes from a rule that tests that value, so a learned rule keeps the reason (L3-110). Where the world has no value to test, a second rule, named \*no-value, tests for absence. The held-object mark also tests for absence. Both are exceptions that override L3-110, L3-062 and L11-003: a learned rule that rests on them loses the condition. For ^desired-named-relation three more rules make the same marks, with the desired's handles tested with $ (L11-005). The marks are i-supported (L8-019). Matching is by handle, so a placeholder handle matches only after grounding (L13-005, L13-016).
 
 *Rationale:* The same tests every task wrote, once. With only a test for absence, a rule learned for one goal applied to a different goal (blocks world: 11 of 311 changed goals failed; none with the positive test). A test of the object that is held instead would put it in the goal dependency set of the substate, so that each pick-up and put-down removes the substate that asked for it (Thor-Soar repeated get-object and put-on of a knife without end).
 
-*Library rules:* agent-world\*elaborate\*state\*achieved-desired\*object\*property, \*unachieved-desired\*object\*property and \*no-value, \*achieved-desired\*holding-object, \*unachieved-desired\*holding-object, \*achieved-desired\*relation, \*unachieved-desired\*relation and \*no-value (agent-world/elaborations/achieved-desireds.soar)
+*Library rules:* agent-world\*elaborate\*state\*achieved-desired\*object\*property, \*unachieved-desired\*object\*property and \*no-value, \*achieved-desired\*holding-object, \*unachieved-desired\*holding-object, \*achieved-desired\*relation, \*unachieved-desired\*relation and \*no-value; the same three with \*named-relation (agent-world/elaborations/achieved-desireds.soar)
 
 *See:* related L8-034; L8-019; L8-022; L7-012; L7-016; L3-110; L3-062; L11-003 (this row overrides these three where there is no value to test, and for a held object)
 

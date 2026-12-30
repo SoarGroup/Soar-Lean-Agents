@@ -341,9 +341,11 @@ sp {{{n}*elaborate*problem-space*mea-substate
     def declarations(s):
         """The library marks the task's desireds achieved and unachieved (World-Conventions L8-018, L8-034, L8-035; 29 Dec 2026):
         the problem space names the properties and relations they use. Until then the generated agents had their own two
-        rules, and the one for unachieved tested that the property was absent, which a learned rule loses (L3-110)."""
+        rules, and the one for unachieved tested that the property was absent, which a learned rule loses (L3-110).
+        Relations are declared as ^desired-named-relation (library v2.79): a generated goal names its objects by handle, and
+        with ^desired-relation learned rules turned the handles into variables (eight-puzzle ran out of memory)."""
         return ''.join(f' ^desired-property-achieved {a} ^desired-property-unachieved {a}' for a in s.desired_attrs()) + \
-               ''.join(f' ^desired-relation {r}' for r in s.desired_relations())
+               ''.join(f' ^desired-named-relation {r}' for r in s.desired_relations())
     def copy_relation(s, rel):
         """Look-ahead substates copy only the relations the library names (on, above, in, ...); any other canonical relation
         needs its own copy rule, generated here (same shape as the library's relation-copy rules)."""
