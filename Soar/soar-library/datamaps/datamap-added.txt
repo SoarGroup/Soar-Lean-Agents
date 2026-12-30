@@ -1,2 +1,7 @@
 # Datamap entries added by tools/dmcheck.py from the rules (attribute, type, owning project, first rules that use it).
-.flags.agent-version enumeration value 2.2.9+lib2.76 <- thor-soar//version.soar
+.flags.agent-version enumeration value 2.2.9+lib2.77 <- thor-soar//version.soar
+.scene ^refused-put-down (SOAR_ID; thor-soar) <- thor-soar/elaborations/reachable.soar
+.scene.refused-put-down ^object-handle (ENUMERATION; thor-soar) <- thor-soar/elaborations/reachable.soar
+.scene.refused-put-down ^object-handle (ENUMERATION; thor-soar) <- thor-soar/elaborations/reachable.soar
+.scene.refused-put-down ^object-handle (STRING; thor-soar) <- thor-soar/elaborations/reachable.soar
+.scene.refused-put-down ^object-handle (STRING; thor-soar) <- thor-soar/elaborations/reachable.soar

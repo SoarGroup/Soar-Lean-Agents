@@ -9683,7 +9683,8 @@
      "2.2.9+lib2.73",
      "2.2.9+lib2.74",
      "2.2.9+lib2.75",
-     "2.2.9+lib2.76"
+     "2.2.9+lib2.76",
+     "2.2.9+lib2.77"
     ]
    },
    {
@@ -10718,6 +10719,10 @@
      {
       "name": "time",
       "toId": "2ed10852cb355460a12a4dc1bc43d921"
+     },
+     {
+      "name": "refused-put-down",
+      "toId": "c1f68ca13a87570da732127f131fe4df"
      }
     ]
    },
@@ -10743,6 +10748,28 @@
    {
     "id": "552233e45a70538fa1b5fe3b5c2991f5",
     "type": "STRING"
+   },
+   {
+    "id": "c1f68ca13a87570da732127f131fe4df",
+    "type": "SOAR_ID",
+    "outEdges": [
+     {
+      "name": "object-handle",
+      "toId": "690a3b0be29055a6a3003e079b798090"
+     },
+     {
+      "name": "object-handle",
+      "toId": "6989fa46303c567581a49f5e82c38dff"
+     },
+     {
+      "name": "object-handle",
+      "toId": "84ac078c8a8f4e1283aa2671ea1b9848"
+     },
+     {
+      "name": "object-handle",
+      "toId": "65ad60fd0f5343a0a87fa5a8f70f7180"
+     }
+    ]
    },
    {
     "id": "1b35f8af0b234c3fb806d6c6c29b49db",
