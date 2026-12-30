@@ -3,6 +3,16 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.82 — The open-...-class Thor tasks ask for an open container (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: "change the open tests to true"). open-cabinet-class, open-drawer-class, open-dishwasher-class and open-microwave-class asked for ^open false, so they succeeded without opening anything.
+- **Change** (thor-tasks/elaborations/desireds-single.soar). The four tasks ask for ^open true. No rule of the library changes. THOR-Soar's own agent gets the same change in 2.2.17.
+- **visited-all-objects-short** (JL, 30 Dec 2026: "objects-short is a frustum off task"). The question left open under v2.81 is answered: its rules stay as they are, and failing with the frustum on is expected.
+- **Tests** (30 Dec 2026).
+  - Internal simulator, seeds 1 and 2, frustum on, on with re-identification, and off: all 24 runs succeed, and each opens the container.
+  - AI2-THOR 5.0.0: cabinet, drawer and microwave succeed. open-dishwasher-class now fails there, which is right: FloorPlan1 has no dishwasher. Before, it succeeded from memory.
+- **Not done**: the other tasks were not run again, because only these four task definitions changed.
+
 ## v2.81 — Two Thor tasks that failed, and three that cannot succeed in AI2-THOR (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: yes to working on the five Thor tasks that still failed; known problems of v2.79).
