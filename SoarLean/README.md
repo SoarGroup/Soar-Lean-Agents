@@ -1,6 +1,23 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 29 December 2026, b)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 30 December 2026)
 
-## Candidate of 29 December 2026 (b) (`SoarLean-2026-12-29b-candidate.zip`, for library v2.73)
+## Candidate of 30 December 2026 (`SoarLean-2026-12-30-candidate.zip`, for library v2.79)
+
+Contains candidate (b) of 29 December below, whose zip it replaces, with three changes:
+- **Relation goals** (L8-034, L11-005): `worldgen/wg.py` and `familygen` (`Family/Task.lean`) declare `^desired-named-relation` in
+  place of `^desired-relation`, so learned rules keep the goal's object handles as constants. With `^desired-relation`,
+  worldgen's eight puzzle ran out of memory with chunk only. **The generated agents need library v2.79.**
+- **Fifteen puzzle** (`Family/Families/EightPuzzle.lean`): the start that can reach the goal, as in the stored agents since
+  28 December.
+- `World/Reserved.lean` made again (adds `remembered-counter-range`, library v2.75).
+
+Which agents change: worldgen's blocks world, eight puzzle and Hanoi, and 17 files of familygen's variants (blocks world, Towers of
+Hanoi, fifteen puzzle). No stored Rosie, English or WorldSpec agent declares a relation, so none of them changes.
+
+Checked with Lean 4.35.0 (148 jobs) and Soar 9.6.5: worldcheck finds no violation in the changed agents. All 85 runs of the
+agents of those three families and generators (seeds 1 to 3, every learning setting) have the same outcome, decisions and
+actions as with library v2.51 and its agents.
+
+## Candidate of 29 December 2026 (b) (for library v2.73; its zip is replaced by the candidate of 30 December)
 
 Contains candidate (a) below. The generators and worldcheck follow the conventions decided on 28 and 29 December. Every
 generated agent stays runnable.

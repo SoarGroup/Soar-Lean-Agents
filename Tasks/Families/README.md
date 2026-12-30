@@ -198,3 +198,11 @@ from the goal, each of which moves a tile home, which suits the agents' one-move
 Changed in original, world, world-lean (zip of 7 December), soar-conv (zip) and gen/eight.py (families-v6-tools.zip); caps.json no longer
 skips it. All four solve it on seeds 1-3 with chunk never, only and always, in 23 to 118 decisions (Soar-Rust). Not changed: older
 archives, and `EightPuzzle.lean` in the SoarLean release zip, from which world-lean is generated.
+
+## 30 December 2026: goals that name fixed objects (families-world-lean-2026-12-30.zip)
+
+Regenerated with the SoarLean candidate of 30 December 2026, for library v2.79 (not for an older library). Differences from
+families-world-lean-2026-12-07.zip: the blocks-world and Towers of Hanoi variants declare `^desired-named-relation on` in place of
+`^desired-relation on` (World-Conventions L8-034); eight-puzzle and its expected-value variant have the rules for goal marks of
+29 December (L8-032); mac-rl leaves the rewards to the library (L11-006). `EightPuzzle.lean` now has the fifteen puzzle's
+new start, so the generator and the stored agent agree.

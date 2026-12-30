@@ -193,6 +193,86 @@ sp {agent-world*elaborate*state*unachieved-desired*relation*no-value
    (<desireds> ^unachieved <desired>)
 }
 
+## Elaborate state achieved-desired, relation between two objects that the goal names -> sets achieved.
+## For a task whose goals name fixed objects (tile 8 at cell 3-2) and that declares ^desired-named-relation in place of
+## ^desired-relation (L8-034). The desired's handles are tested with $, so a learned rule keeps them as constants; as
+## variables they match every combination of objects and the agent runs out of memory (eight puzzle, chunk only). Not for
+## Thor-Soar, whose learned rules have to apply to other objects.
+sp {agent-world*elaborate*state*achieved-desired*named-relation
+   :default
+   (state <s> ^problem-space.desired-named-relation <relation>
+              ^<< desireds termination-desireds >> <desireds>
+              ^world <world>)
+   (<world> ^<relation> <world-relation>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<world-relation> ^argument1 <argument1>
+                     ^argument2 <argument2>)
+   (<desired-relation> ^argument1.object-handle $ <handle1>
+                       ^argument2.object-handle $ <handle2>)
+   (<argument1> ^object-handle <handle1>
+                ^anchored true)
+   (<argument2> ^object-handle <handle2>
+                ^anchored true)
+-->
+   (<desireds> ^achieved <desired>)
+}
+
+## Elaborate state unachieved-desired, relation between two objects that the goal names -> sets unachieved.
+## Tests a different value, which a learned rule keeps (L8-035, L3-110).
+sp {agent-world*elaborate*state*unachieved-desired*named-relation
+   :default
+   (state <s> ^problem-space.desired-named-relation <relation>
+              ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument1.object-handle $ <handle1>
+                       ^argument2.object-handle $ <handle2>)
+  -{(<s> ^world <world>)
+    (<world> ^<relation> <world-relation>)
+    (<world-relation> ^argument1 <argument1>
+                      ^argument2 <argument2>)
+    (<argument1> ^object-handle <handle1>
+                 ^anchored true)
+    (<argument2> ^object-handle <handle2>
+                 ^anchored true)}
+  -{(<desireds> ^achieved <desired>)}
+   (<s> ^world.<relation> <other-relation>)
+   (<other-relation> ^argument1 <other-argument1>
+                     ^argument2.object-handle { <> <handle2> })
+   (<other-argument1> ^object-handle <handle1>
+                      ^anchored true)
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
+## As the rule above, when there is no other value to test: a learned rule loses this condition (L3-062).
+sp {agent-world*elaborate*state*unachieved-desired*named-relation*no-value
+   :default
+   (state <s> ^problem-space.desired-named-relation <relation>
+              ^<< desireds termination-desireds >> <desireds>)
+   (<desireds> ^desired <desired>)
+   (<desired> ^<relation> <desired-relation>)
+   (<desired-relation> ^argument1.object-handle $ <handle1>
+                       ^argument2.object-handle $ <handle2>)
+  -{(<s> ^world <world>)
+    (<world> ^<relation> <world-relation>)
+    (<world-relation> ^argument1 <argument1>
+                      ^argument2 <argument2>)
+    (<argument1> ^object-handle <handle1>
+                 ^anchored true)
+    (<argument2> ^object-handle <handle2>
+                 ^anchored true)}
+  -{(<desireds> ^achieved <desired>)}
+  -{(<s> ^world.<relation> <other-relation>)
+    (<other-relation> ^argument1 <other-argument1>
+                      ^argument2.object-handle { <> <handle2> })
+    (<other-argument1> ^object-handle <handle1>
+                       ^anchored true)}
+-->
+   (<desireds> ^unachieved <desired>)
+}
+
 ## Elaborate state unachieved-desired learn task-goal achieved -> sets achieved.
 ## Achieved when there is a learning-event matching the type and task
 sp {agent-world*elaborate*state*unachieved-desired*learn*task-goal*achieved
