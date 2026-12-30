@@ -429,6 +429,8 @@ sp {thor-tasks*elaborate*desired*turn-on-faucet-class
 
 ## Elaborate desired turn-on-dishwashere-class -> sets desireds, desired, desired-count ....
 ## Turn on the dishwasher
+## Needs a scene with a dishwasher, such as the internal simulator's kitchen2.json. FloorPlan1 of AI2-THOR 5.0.0 has none: the
+## agent knows one from semantic memory only, so the task fails there.
 sp {thor-tasks*elaborate*desired*turn-on-dishwashere-class
    (state <s> ^name thor-soar
               ^superstate nil
@@ -670,6 +672,8 @@ sp {thor-tasks*elaborate*desired*apple-on-plate-class
 ## Elaborate desired carrot-on-counter-class -> sets desireds, desired, desired-count ....
 ## Put the carrot on the counter
 ## must find carrot and open counter
+## Needs a scene with a carrot, such as the internal simulator's kitchen2.json. FloorPlan1 of AI2-THOR 5.0.0 has none: the
+## agent knows one from semantic memory only, so the task fails there.
 sp {thor-tasks*elaborate*desired*carrot-on-counter-class
    (state <s> ^name thor-soar
               ^superstate nil

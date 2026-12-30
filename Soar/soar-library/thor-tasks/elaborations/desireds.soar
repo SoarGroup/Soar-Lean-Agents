@@ -81,6 +81,8 @@ sp {thor-tasks*elaborate*desired*get-egg-in-fridge-class*door-closed
 ## Elaborate desired get-carrot-in-fridge-class -> sets desireds, desired, desired-count ....
 ## Get a carrot from the refrigerator
 ## multistep single desired - two carrots - chooses randomly
+## Needs a scene with a carrot, such as the internal simulator's kitchen2.json. FloorPlan1 of AI2-THOR 5.0.0 has none: the
+## agent knows one from semantic memory only, so the task fails there.
 sp {thor-tasks*elaborate*desired*get-carrot-in-fridge-class
    (state <s> ^name thor-soar
               ^superstate nil
@@ -181,6 +183,7 @@ sp {thor-tasks*elaborate*desired*slice-carrot*know-in-fridge
 -->
    (<s> ^desireds <desireds>)
    (<desireds> ^desired <desired1>
+               ^desired-count 1
                ^world-context <world>)
    (<world> ^objects.object <object-carrot>
                             <object-fridge>
@@ -271,6 +274,7 @@ sp {thor-tasks*elaborate*desired*close-doors
 }
 
 ## Elaborate desired visited-all-objects-short -> sets desireds, desired, desired-count ....
+## Needs the view frustum off: visit-all-objects is proposed only with ^flags.view-frustum false.
 sp {thor-tasks*elaborate*desired*visited-all-objects-short
    (state <s> ^name thor-soar
               ^superstate nil
