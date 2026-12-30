@@ -3,6 +3,17 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.80 — clean-counters puts the last object away (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: fix it after release v2.79). With the view frustum on, clean-counters ended on 3 of 12 seeds; the others went round without end.
+- **Cause**. The desired counted as achieved when no object was left on the counters, also while the last one was in the hand. The agent then turned to its next desired, closing the open cabinet or fridge. For that it put the object back on the counter, so the counters were not clean, and it opened the cabinet again.
+- **Change** (thor-soar/clean-counters.soar). *clean-counters*achieved does not hold while an object that clean-surface puts away is in the hand, and the new *clean-counters*unachieved*holding marks the desired unachieved then. The classes are those of the clean-surface proposals; broken and sliced objects are left out, as there.
+- **Tests** (30 Dec 2026), THOR's internal simulator, compared with v2.79.
+  - clean-counters: 24 of 24 seeds succeed with the frustum on (3 of 12 before, seeds 1 to 12), in 132 to 170 decisions; 12 of 12 with the frustum off and 12 of 12 with the frustum and re-identification on.
+  - The 84 tasks, frustum on and off, seed 1: the other 83 tasks have the same outcome, actions and decisions in both settings. clean-counters with the frustum off takes 127 decisions instead of 129. slice-carrot-know-in-fridge and visited-all-objects-short still fail.
+  - THOR-Soar's own agent (2.2.15) has the same two rules, but clean-counters succeeds in the 8 runs made there (seeds 1 to 4, smem-retrieve on and off, frustum on).
+- **Not done**: AI2-THOR runs. The library test set was not run, because it does not load Thor-Soar and nothing else changed.
+
 ## v2.79 — Learned rules keep the objects that a relation goal names (30 December 2026)
 
 - **Release**. v2.79 is the release after v2.51. It contains the candidates v2.53 to v2.78 below, and v2.52 (standing desireds) as v2.63.

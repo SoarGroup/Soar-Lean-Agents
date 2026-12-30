@@ -1,4 +1,4 @@
-## clean-counters.soar -- thor-soar: 4 elaborations, 1 proposal.
+## clean-counters.soar -- thor-soar: 5 elaborations, 1 proposal.
 ## Every countertop but one is cleared. ^storage-counter on the desired is the handle of the one that keeps the dishes and
 ## books; choose-storage-counter sets it (v2.66; before, the rules named CounterTop21, the counter of one kitchen).
 
@@ -16,6 +16,7 @@ sp {thor-soar*propose*clean-counters
 }
 
 ## Elaborate clean-counters achieved -> sets achieved.
+## An object in the hand that clean-surface puts away is not put away yet (v2.80). The classes are those of clean-surface.
 sp {thor-soar*elaborate*clean-counters*achieved
    (state <s> ^problem-space.name thor-world
               ^superstate nil
@@ -31,6 +32,10 @@ sp {thor-soar*elaborate*clean-counters*achieved
     (<argument2> ^class countertop
                  ^anchored true
                 -^object-handle <storage-counter>)}
+  -{(<world> ^holding-object <held>)
+    (<held> ^class << papertowelroll peppershaker saltshaker dishsponge bread apple lettuce tomato carrot book creditcard kettle mug pot bowl >>
+           -^broken true
+           -^sliced true)}
 -->
    (<desireds> ^achieved <clean-desired>)
 }
@@ -63,6 +68,25 @@ sp {thor-soar*elaborate*clean-counters*unachieved
    (<argument2> ^class countertop
                 ^anchored true
                -^object-handle <storage-counter>)
+-->
+   (<desireds> ^unachieved <clean-desired>)
+}
+
+## Elaborate clean-counters unachieved holding -> sets unachieved.
+## The last object from the counters is in the hand: it still has to be put away.
+sp {thor-soar*elaborate*clean-counters*unachieved*holding
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^world <world>
+              ^desireds <desireds>)
+   (<desireds> ^desired <clean-desired>)
+   (<clean-desired> ^clean-counters true
+                    ^storage-counter)
+   (<world> ^anchored-world true
+            ^holding-object <held>)
+   (<held> ^class << papertowelroll peppershaker saltshaker dishsponge bread apple lettuce tomato carrot book creditcard kettle mug pot bowl >>
+          -^broken true
+          -^sliced true)
 -->
    (<desireds> ^unachieved <clean-desired>)
 }
