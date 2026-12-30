@@ -19,10 +19,10 @@ The library and the Lean sources are unchanged. Checked with Lean 4.35.0 (148 jo
   7 December (that folder is not on main). A Fast Downward plan for each replays to the goal in the WorldSpec semantics.
 - The 11 agents that were refused, and a small test domain with a move, a swap, a lift and a drop: in every world looked at, the
   real one and those of look-ahead, each pair of the goal had exactly one of the relation and `^no-<relation>` (300 decisions
-  each, and up to 1,500 with random operators in the real world).
+  each, and up to 1,500 decisions with random operators in the real world).
 - Runs of the 19, seed 1, 5,000 decisions, learning off and chunk only: 4 are solved, with valid plans (Blocksworld-3ops 1 and
   2, Ferry 1, Mystery). Up to 60,000 decisions with learning off, seeds 1 and 2, Blocksworld-4ops 1 and 3 are solved too, and
-  Blocksworld-4ops and Ferry take the same decisions as the agents made with the goal pass off. The rest reach the limit: the
+  Blocksworld-4ops 1 to 3 and Ferry 2 and 3 take the same decisions as the agents made with the goal pass off. The rest reach the limit: the
   search, as before (To-do row 63).
 - Not done: runs with other learning settings, and storing the PDDL agents (the Soar-Rust project regenerates them).
 
