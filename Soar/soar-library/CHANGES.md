@@ -3,6 +3,23 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.78 — Thor-Soar takes the stove knob of the burner with the pan (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: yes to fixing the stove knob problem named under v2.77, "Not corrected"). The agent has put the pan on a burner and has not seen that burner's knob yet; the only knobs that it knows control other burners. It settled on one of those and got stuck in cook-stove.
+- **Cause** (thor-soar). The burner was known from semantic memory, before its knob was seen, so the two were not grounded as a pair. find-object then took any stove knob, by class; nothing tested which burner it controls.
+- **Change**, two parts:
+  - anchor-info-existing-object: a new preference, *reject*anchor-info-existing-object*controls-another-object, rejects an object that controls something else than the known object it is wanted for.
+  - look-at: a new proposal, *propose*look-at*controlled-object, and its preference. While find-object searches for the knob and knows only knobs of other burners, the agent looks at the burner, once. A controller is near what it controls, and looking at the burner tilts the camera down to the knobs. Only with the view frustum on. When no knob is known at all, the agent scans the room, as before.
+- THOR-Soar's own agent (2.2.15) does not have the fault: it chooses burner and knob as a pair before it puts the pan down. 42 runs from other starting positions, 19 of them with a knob hidden, all succeed. It is not changed.
+- Datamaps: ^controlled-object on the operator and the version value; projects reassembled, 0 missing attributes.
+- **Tests** (30 Dec 2026), Soar 9.6.6a2, 1 seed, compared with v2.77.
+  - AI2-THOR 5.0.0, frustum and re-identification on, cook-potato-light-off and cook-potato-stove-class from 17 other starting positions, 16 of the 39 runs with one knob hidden for the first moves: 39 of 39 succeed, 33 before. The other 33 have the same decisions as before.
+  - The 17 runs of v2.77 with the held pan hidden: 17 of 17 succeed, 16 before.
+  - AI2-THOR, 61 tasks: the same outcome, decisions and simulated time in all 61.
+  - Thor internal simulator, the 84 tasks, frustum on, off, and on with re-identification: the same outcome in all 252 pairs, and the same actions and decisions in 247. The other 5 are clean-counters (3) and, with the frustum off, put-apple-in-fridge-or-on-microwave and break-mug-lightswitch-off-put-apple-in-sink; the new rules do not fire in them.
+- **Not covered**: a knob that is still not seen after the look at the burner. The agent then gets stuck, as before.
+- **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; the other release steps.
+
 ## v2.77 — Thor-Soar puts down what it holds: no operator conflict, and a refused put-down is tried again (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: cook-potato-light-off failed with vision, in THOR-Soar's own agent; then yes to checking the library). The library's Thor-Soar has both faults.
@@ -14,8 +31,8 @@ checked with the regression test set (all tests unchanged with default flags, ex
 - **Tests** (30 Dec 2026), Soar 9.6.6a2, 1 seed, compared with v2.76. The detector was not run: its misses were imitated by hiding the pan while it is held.
   - AI2-THOR 5.0.0, frustum and re-identification on, held pan hidden, 4 cooking tasks with other starting positions of the agent: 16 of 17 runs succeed, 3 of 17 before. A put-down was refused in 2 of the 16, and was then retried with success.
   - AI2-THOR without the misses, 61 tasks: the same outcome in every pair (58 succeed, two of them only with a limit over 500 decisions). 60 have the same decisions and simulated time; break-mug-lightswitch-off-put-apple-in-sink takes 133 decisions instead of 117.
-  - Thor internal simulator, the 84 tasks. Frustum on, without and with re-identification: 82 of 84 succeed in each, before and after, with the same actions except in that same task (133 decisions instead of 117). Frustum off: 83 of 84, before and after; 14 tasks take other actions or decisions, 11 of them 0.4 to 1.4 s more simulated time. With the corrected distances the agent takes the nearer of two potatoes, and that one is in a closed cabinet.
-- **Not corrected**: cook-potato-light-off from one starting position (0.5, -1.5) fails, before and after, also with the pan visible. Only two stove knobs are in view, and the agent settles on one that controls another burner than the one with the pan.
+  - Thor internal simulator, the 84 tasks. Frustum on, without and with re-identification: 82 of 84 succeed in each, before and after, with the same actions except in that same task (133 decisions instead of 117). Frustum off: 82 of 84, before and after; 14 tasks take other actions or decisions, 11 of them 0.4 to 1.4 s more simulated time. With the corrected distances the agent takes the nearer of two potatoes, and that one is in a closed cabinet.
+- **Not corrected** (corrected in v2.78): cook-potato-light-off from one starting position (0.5, -1.5) fails, before and after, also with the pan visible. Only two stove knobs are in view, and the agent settles on one that controls another burner than the one with the pan.
 - **Not done**: the library test set was not run, because it does not load Thor-Soar and nothing else changed; the other release steps.
 
 ## v2.76 — Thor-Soar knows what it put on an object that is out of view (candidate, 30 December 2026)

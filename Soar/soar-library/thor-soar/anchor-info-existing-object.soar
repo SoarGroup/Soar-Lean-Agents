@@ -1,4 +1,4 @@
-## anchor-info-existing-object.soar -- thor-soar: 2 elaborations, 14 proposals, 14 compares, 3 applications.
+## anchor-info-existing-object.soar -- thor-soar: 2 elaborations, 14 proposals, 15 compares, 3 applications.
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object
@@ -538,6 +538,27 @@ sp {thor-soar*compare*prefer*anchor-info-controlled-by-to-desired*controls-objec
           ^argument1.object-handle <stoveknob-object-handle>)
 -->
    (<s> ^operator <op1> >)
+}
+
+## Preference for reject anchor-info-existing-object controls-another-object (v2.78, 30 Dec 2026).
+## The object that the desired is to control (the burner with the pan) is known, and this object (a stove knob) controls
+## another one. Without this, the agent took any knob in view when the right one had not been seen yet, and got stuck in
+## cook-stove. With the wrong ones rejected, find-object searches for the right one.
+sp {thor-soar*compare*reject*anchor-info-existing-object*controls-another-object
+   (state <s> ^problem-space.name thor-world
+              ^superstate.desireds.desired.controlled-by <controlled-by>
+              ^operator <op> +)
+   (<op> ^name anchor-info-existing-object
+         ^argument1 <object>
+         ^argument2.object-handle <unanchored-object-handle>)
+   (<controlled-by> ^argument1 <controlled-object>
+                    ^argument2.object-handle <unanchored-object-handle>)
+   (<controlled-object> ^anchored true
+                        ^object-handle <controlled-object-handle>)
+   (<object> ^controls-object-handle <any-handle>
+            -^controls-object-handle <controlled-object-handle>)
+-->
+   (<s> ^operator <op> -)
 }
 
 ## Preference for avoid anchor-info-existing-object not reachable.
