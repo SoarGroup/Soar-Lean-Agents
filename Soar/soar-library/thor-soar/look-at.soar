@@ -1,4 +1,4 @@
-## look-at.soar -- thor-soar: 3 elaborations, 5 proposals, 2 compares, 3 applications.
+## look-at.soar -- thor-soar: 3 elaborations, 6 proposals, 3 compares, 3 applications.
 ## ^looked-at and ^moved-in-look-ahead always have a value, true or false, and the proposals test for false (v2.57,
 ## 28 Dec 2026, JL; L3-052, L6-020). They are proposed in look-ahead, where Soar drops a test for a missing mark from the
 ## rule it learns: the learned rule then also applied to an object that the agent had already looked at.
@@ -203,6 +203,53 @@ sp {thor-soar*propose*look-at*mea*in-open-container
                ^super-desired <desired>
                ^argument1 <object>
                ^argument-count 1)
+}
+
+## Propose look-at for the controlled object while its controller is searched for (v2.78, 30 Dec 2026): the agent knows the
+## burner with the pan, and the only stove knobs that it knows control other burners (cook-potato-light-off: the agent stood
+## so near the stove that the other knobs were below its view). A controller is near what it controls, so find-object looks
+## there. Once for each object (^looked-at). When no controller of the class is known, scan-room is proposed as before.
+sp {thor-soar*propose*look-at*controlled-object
+   (state <s> ^problem-space.name thor-world
+              ^world.real true
+              ^flags.view-frustum true
+              ^desireds.desired.info.unanchored-object <unanchored-object>
+              ^superstate.desireds.desired.controlled-by <controlled-by>
+              ^external-top-state.scene <scene>)
+   (<unanchored-object> ^object-handle <unanchored-object-handle>
+                        ^class <class>)
+   (<controlled-by> ^argument1 <controlled-object>
+                    ^argument2.object-handle <unanchored-object-handle>)
+   (<controlled-object> ^anchored true
+                        ^object-handle <controlled-object-handle>)
+   (<scene> ^objects.object <object> <other-controller>)
+   (<object> ^object-handle <controlled-object-handle>
+             ^looked-at false)
+   (<other-controller> ^class <class>
+                       ^anchored true
+                       ^controls-object-handle <> <controlled-object-handle>)
+  -(<scene> ^controlled-by.argument1.object-handle <controlled-object-handle>)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name look-at
+               ^controlled-object true
+               ^pre-conditions-satisfied true
+               ^task-operator false
+               ^action-handle look-at
+               ^argument1 <object>
+               ^argument-count 1)
+}
+
+## Preference: look-at for the controlled object before the other ways to search.
+sp {thor-soar*compare*look-at*controlled-object
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> }  +)
+   (<op1> ^name look-at
+          ^controlled-object true)
+   (<op2> -^controlled-object true)
+-->
+   (<s> ^operator <op1> > <op2>)
 }
 
 ## Apply look-at within reach in look-ahead (3 Dec 2026, JL): the object comes into view and is reachable. Without an
