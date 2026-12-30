@@ -1,6 +1,6 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 30 December 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 30 December 2026)
 
-## Candidate of 30 December 2026 (`SoarLean-2026-12-30-candidate.zip`, for library v2.79)
+## Release of 30 December 2026 (`SoarLean-2026-12-30-release.zip`, for library v2.79)
 
 Contains candidate (b) of 29 December below, whose zip it replaces, with three changes:
 - **Relation goals** (L8-034, L11-005): `worldgen/wg.py` and `familygen` (`Family/Task.lean`) declare `^desired-named-relation` in
@@ -16,6 +16,16 @@ Hanoi, fifteen puzzle). No stored Rosie, English or WorldSpec agent declares a r
 Checked with Lean 4.35.0 (148 jobs) and Soar 9.6.5: worldcheck finds no violation in the changed agents. All 85 runs of the
 agents of those three families and generators (seeds 1 to 3, every learning setting) have the same outcome, decisions and
 actions as with library v2.51 and its agents.
+
+Regenerated and compared with the stored outputs:
+- Rosie, English and classic-AI `gen.py` (search-control variants included): every rule file identical.
+- WorldSpec, 15 tasks: `rosiegen json` equals the stored JSON; paths A and B identical apart from the header line. `rosiegen
+  check` on all 34 example states: no maintained-relation error. `rosiegen replay` accepts all 68 successful plans.
+- familygen: 67 variants, stored as `Tasks/Families/families-world-lean-2026-12-30.zip`.
+- `check_goal_values.py`: ok for every agent. Both convention specifications equal `gen_spec.py`'s output except the date.
+- Not done: the PDDL agents (not on this branch; the Soar-Rust project regenerates them).
+
+Results with library v2.79: `Tasks/Results on library v2.79 (2026-12-30).xlsx`.
 
 ## Candidate of 29 December 2026 (b) (for library v2.73; its zip is replaced by the candidate of 30 December)
 

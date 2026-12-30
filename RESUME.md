@@ -1,5 +1,7 @@
 # Resume: Soar-Lean-Agents (updated 18 Nov 2026)
 
+**Later state:** library v2.79 was packaged on 30 December 2026; see `Soar-library-dev/README.md` and `Soar/soar-library/CHANGES.md`. The text below is the state of 18 November.
+
 ## Status (18 Nov 2026): conventions and generators
 
 - **Conventions reorganized.** Soar-Conventions.xlsx and World-Conventions-v6.xlsx were reviewed (the L3 rows: shared, moved to the world conventions, or Soar-only as L3S), checked against the manual for L0-L2 (rows added), sorted by level and then by topic in development order, and renumbered with level-based IDs numbered jointly across both workbooks (L0-001 ...; L3S Soar-only guidance; L5 Selection space (classic); L6P project conventions; L20 Thor). Old IDs map through `Conventions/id-renumbering-map-2026-11-18.csv` (and, for IDs from before 17 Nov, `id-renumbering-map.csv` first). The reference specifications are now generated from the workbooks (`gen_spec.py`: `World-Conventions-Spec-v7.md`, `Soar-Conventions-Spec.md`). Loose documents in the repository cite the new IDs; references inside zips were not updated (decided).

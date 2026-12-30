@@ -47,7 +47,7 @@ Development of the shared library (formerly `Default-conversion`, the conversion
 - `tools/`: `worldgen-v29.zip` (generators for the generated test tasks, the shared copies of the SoarLean releases), `restructure-tools-v2.22.zip`, `option-selection/` (option-selection tools, unpacked, including `probe_settings.py`), `soar-lint/` (the linter with its step-0 report and baseline), `staticize/`.
 
 ### `SoarLean/`
-- `SoarLean-2026-12-07-release.zip`: one Lean package with agentgen (task-design language and generator), the World library and worldcheck, WorldSpec and rosiegen, familygen, plus the Python world-rule back end; release of 7 December 2026, for library v2.50. `README.md` says how to build and use it and records every release.
+- `SoarLean-2026-12-30-release.zip`: one Lean package with agentgen (task-design language and generator), the World library and worldcheck, WorldSpec and rosiegen, familygen, plus the Python world-rule back end; release of 30 December 2026, for library v2.79. `README.md` says how to build and use it and records every release.
 - `install-lean-sandbox.sh`: installs Lean 4.35.0 in a Claude cloud workspace (where elan cannot download toolchains).
 
 ### `Conventions/`
@@ -67,7 +67,7 @@ Task agents that load `Soar/soar-library`.
 - `hps-tasks.zip`: PDDL task sets derived for replicating Langley, Barley and Meadows (2018): blocks world, five puzzle, kinship and logistics, 52 problems.
 - `io-reference-and-conventions.zip`: an input/output reference agent (`io-guess`) and `IO-Conventions-Proposed.md`.
 - `Issues-Priority-2026-11-15.xlsx`: open issues by priority (15 Nov; the live list is now the Soar – To-do sheet).
-- `Results on library v2.NN (date).xlsx`: the release evaluation of each library release; current `Results on library v2.50 (2026-12-07).xlsx`.
+- `Results on library v2.NN (date).xlsx`: the release evaluation of each library release; current `Results on library v2.79 (2026-12-30).xlsx`.
 - `soar-agents-default-libraries.zip`, `soar-agents-working.zip`, `soar-agents-other-issues.zip`: agent library test results (early November).
 
 ### `CMC/`
