@@ -19,6 +19,9 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea
                ^unachieved <desired>)
   -{(<s> ^operator <selected>)                  # not a world context that the selected operator adds to the state:
     (<selected> ^desireds.world-context <world1>)}   # slice-object's own context matched and the proposal fired again
+  -{(<s> ^world <known-world>)                  # not when the state's world has the object: look-ahead's assumed grounding
+    (<known-world> ^anchored-world true         # keeps the handle, and the proposal for an anchored object covers it
+                   ^objects.object.object-handle <slice-object-handle>)}
    (<desired> ^object <desired-object>)
    (<desired-object> ^sliced true
                      ^object-handle <slice-object-handle>)
@@ -51,6 +54,9 @@ sp {thor-soar*propose*slice-object*no-knife-yet*mea*sliced-class
                ^unachieved <desired>)
   -{(<s> ^operator <selected>)                  # not a world context that the selected operator adds to the state
     (<selected> ^desireds.world-context <world1>)}
+  -{(<s> ^world <known-world>)                  # not when the state's world has the object: look-ahead's assumed grounding
+    (<known-world> ^anchored-world true         # keeps the handle, and the proposal for an anchored object covers it
+                   ^objects.object.object-handle <slice-object-handle>)}
    (<desired> ^object <desired-object>)
    (<desired-object> ^sliced true
                      ^object-handle <slice-object-handle>
