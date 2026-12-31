@@ -1,0 +1,625 @@
+{
+  "datamap": {
+    "rootId": "8d4be848bb864053aea3636ca941de50",
+    "vertices": [
+      {
+        "choices": [
+          "true"
+        ],
+        "id": "03b74d56a1204f839c3d1a262148ed19",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "070a629edbd64f95adb483281fa1d6bc",
+        "type": "STRING"
+      },
+      {
+        "id": "073b2d16b42b4110b6dc4e88be263ae8",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "affordance-matrix",
+          "affordance-matrix1",
+          "affordance-matrix2"
+        ],
+        "id": "1067bf010cbf425289d948fe6a390d6c",
+        "type": "ENUMERATION"
+      },
+      {
+        "choices": [
+          "all",
+          "false",
+          "true"
+        ],
+        "id": "23dc46d754794410ad6349b0eb1b7063",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "26ac2c4868e7401b8c6bb572ce0e2b45",
+        "type": "FLOAT"
+      },
+      {
+        "choices": [
+          "full",
+          "matrix1",
+          "matrix2"
+        ],
+        "id": "2925ec8058eb46da91e347e54c122542",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "2a2b8666516c449288abd434cac3dc36",
+        "outEdges": [
+          {
+            "name": "affordance-name",
+            "toId": "79cca93723c545bb93b553cf72fadbb9"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "false",
+          "true",
+          "unknown"
+        ],
+        "id": "32d3d152f10a4acf95cc9784368d761d",
+        "type": "ENUMERATION"
+      },
+      {
+        "choices": [
+          "affordance-tests"
+        ],
+        "id": "33224728a207404981d3e314e6dd3d2d",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "3378adc2e42c471994a227ae5518a3a3",
+        "type": "STRING"
+      },
+      {
+        "choices": [
+          "initialize-affordance-tests"
+        ],
+        "id": "33aed3d8343f47a594926dbb07ac5aae",
+        "type": "ENUMERATION"
+      },
+      {
+        "choices": [
+          "find-in-matrices",
+          "find-in-matrix"
+        ],
+        "id": "3453d494b751490e9dca0ea83ff9bf13",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "366bc6e085c4432aab10fc1a1938b21d",
+        "outEdges": [
+          {
+            "name": "done",
+            "toId": "03b74d56a1204f839c3d1a262148ed19"
+          },
+          {
+            "name": "instance-of",
+            "toId": "1067bf010cbf425289d948fe6a390d6c"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "41ac78800d904d559f8c24c8be6a625f",
+        "outEdges": [
+          {
+            "name": "name",
+            "toId": "33aed3d8343f47a594926dbb07ac5aae"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "false",
+          "true"
+        ],
+        "id": "4ebc8c0da7a340ce8aa11f4064fe9a12",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "5125f408de874710bc7114d1c8fd7ce1",
+        "outEdges": [
+          {
+            "name": "affordance",
+            "toId": "070a629edbd64f95adb483281fa1d6bc"
+          },
+          {
+            "name": "class",
+            "toId": "796105758d664c5188a78ad86a6fd5f7"
+          },
+          {
+            "name": "value",
+            "toId": "6cc49b6d6b564c138a3b1e6355c8fbaa"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "true"
+        ],
+        "id": "5329854a8fa94d0683a9056b2a60831e",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "59814c088b6a4df18bc77ed9a4590d44",
+        "outEdges": [
+          {
+            "name": "value",
+            "toId": "26ac2c4868e7401b8c6bb572ce0e2b45"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "5c9fa1cec73643ec88d88ace5268ae1a",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "5f9f668a6d5c45bea9a6f898fc67571f",
+        "type": "STRING"
+      },
+      {
+        "choices": [
+          "affordances",
+          "classes"
+        ],
+        "id": "608303669cc9453f87f182b808a14bf7",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "6c2b9a9b2bbf4df59f886b5ce2f1c8fb",
+        "outEdges": [
+          {
+            "name": "matrix",
+            "toId": "f52730a5d7084ff68fc0123776ba3846"
+          },
+          {
+            "name": "matrix1",
+            "toId": "b792810abb144228a5491ead60bd57a1"
+          },
+          {
+            "name": "matrix2",
+            "toId": "f52730a5d7084ff68fc0123776ba3846"
+          },
+          {
+            "name": "name",
+            "toId": "3453d494b751490e9dca0ea83ff9bf13"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "false",
+          "true",
+          "unknown"
+        ],
+        "id": "6cc49b6d6b564c138a3b1e6355c8fbaa",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "742e1a4e31d24c80ab6ad2de65014bbf",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "7740b1b13bfd4e0cb0783e71bfbe2fc0",
+        "outEdges": [
+          {
+            "name": "reward",
+            "toId": "59814c088b6a4df18bc77ed9a4590d44"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "790d59f0b53547ccb5688444d47bab2f",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "796105758d664c5188a78ad86a6fd5f7",
+        "type": "STRING"
+      },
+      {
+        "id": "79cca93723c545bb93b553cf72fadbb9",
+        "outEdges": [
+          {
+            "name": "class-name",
+            "toId": "32d3d152f10a4acf95cc9784368d761d"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "7b4e73bd2aea4b299b34534c168e4697",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "844ef0141d0346a4a23e39da79ed6ae7",
+        "type": "STRING"
+      },
+      {
+        "choices": [
+          "affordance-matrix"
+        ],
+        "id": "881f358f706f4019ad29078f8207b4a0",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "888031397d5141ee9f20cc07ddf3275a",
+        "outEdges": [
+          {
+            "name": "done",
+            "toId": "5329854a8fa94d0683a9056b2a60831e"
+          },
+          {
+            "name": "instance-of",
+            "toId": "881f358f706f4019ad29078f8207b4a0"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "nil"
+        ],
+        "id": "8cfa6a98febe4539b19e947ea40acd6e",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "8d4be848bb864053aea3636ca941de50",
+        "outEdges": [
+          {
+            "name": "affordance-matrix",
+            "toId": "888031397d5141ee9f20cc07ddf3275a"
+          },
+          {
+            "name": "epmem",
+            "toId": "cf95fdcd89d0401480e78e125c541b35"
+          },
+          {
+            "name": "find-by",
+            "toId": "608303669cc9453f87f182b808a14bf7"
+          },
+          {
+            "comment": "Deprecated, this was the old way",
+            "name": "instance-of",
+            "toId": "366bc6e085c4432aab10fc1a1938b21d"
+          },
+          {
+            "name": "io",
+            "toId": "bb6f7ef515064f0e9e79be1a33ede7da"
+          },
+          {
+            "name": "matrix-to-use",
+            "toId": "2925ec8058eb46da91e347e54c122542"
+          },
+          {
+            "name": "name",
+            "toId": "33224728a207404981d3e314e6dd3d2d"
+          },
+          {
+            "name": "operator",
+            "toId": "41ac78800d904d559f8c24c8be6a625f"
+          },
+          {
+            "comment": "find-in-matrices is deprecated",
+            "name": "operator",
+            "toId": "6c2b9a9b2bbf4df59f886b5ce2f1c8fb"
+          },
+          {
+            "name": "reward-link",
+            "toId": "7740b1b13bfd4e0cb0783e71bfbe2fc0"
+          },
+          {
+            "name": "show-cells",
+            "toId": "23dc46d754794410ad6349b0eb1b7063"
+          },
+          {
+            "name": "smem",
+            "toId": "f9cb4570225c42dbbac5a02464f18ae7"
+          },
+          {
+            "name": "smem-query",
+            "toId": "eda9ac178e4b47a1a10c955b339f6c8e"
+          },
+          {
+            "name": "specific-case",
+            "toId": "844ef0141d0346a4a23e39da79ed6ae7"
+          },
+          {
+            "name": "specific-case",
+            "toId": "d8cc48c1eb3543179a6a5c9478d354c1"
+          },
+          {
+            "name": "superstate",
+            "toId": "8cfa6a98febe4539b19e947ea40acd6e"
+          },
+          {
+            "name": "top-state",
+            "toId": "8d4be848bb864053aea3636ca941de50"
+          },
+          {
+            "name": "type",
+            "toId": "ad0563ad5a0741a78b261092dd504ec0"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "8f774323876a4fd5bebbf1d425c1ddf6",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "98f2af7e10534c73998549d8000d7a59",
+        "outEdges": [
+          {
+            "name": "affordance-name",
+            "toId": "32d3d152f10a4acf95cc9784368d761d"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "affordance-matrix",
+          "affordance-matrix1",
+          "affordance-matrix2"
+        ],
+        "id": "9d89fb57ab1d4c148cefeb394e51bc02",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "a9d22b7eeba24dada2ef50c652476dac",
+        "type": "STRING"
+      },
+      {
+        "id": "aa17b0b735ef4e3b949180fbe3858f78",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "state"
+        ],
+        "id": "ad0563ad5a0741a78b261092dd504ec0",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "b792810abb144228a5491ead60bd57a1",
+        "outEdges": [
+          {
+            "name": "class-affordance",
+            "toId": "5125f408de874710bc7114d1c8fd7ce1"
+          },
+          {
+            "name": "done",
+            "toId": "03b74d56a1204f839c3d1a262148ed19"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "bb6f7ef515064f0e9e79be1a33ede7da",
+        "outEdges": [
+          {
+            "name": "input-link",
+            "toId": "c83a601a76fb49d499638e215e12e587"
+          },
+          {
+            "name": "output-link",
+            "toId": "aa17b0b735ef4e3b949180fbe3858f78"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "bce25fec7d54481fb06d1ed5c3919be4",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "c83a601a76fb49d499638e215e12e587",
+        "outEdges": [ ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "cb838b07c3704bec8620967dc298ca02",
+        "outEdges": [
+          {
+            "name": "class-name",
+            "toId": "98f2af7e10534c73998549d8000d7a59"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "cf95fdcd89d0401480e78e125c541b35",
+        "outEdges": [
+          {
+            "name": "command",
+            "toId": "073b2d16b42b4110b6dc4e88be263ae8"
+          },
+          {
+            "name": "present-id",
+            "toId": "da23d3180801406aab561f8ca9cfc8ab"
+          },
+          {
+            "name": "result",
+            "toId": "bce25fec7d54481fb06d1ed5c3919be4"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "choices": [
+          "NONE"
+        ],
+        "id": "d8cc48c1eb3543179a6a5c9478d354c1",
+        "type": "ENUMERATION"
+      },
+      {
+        "id": "da23d3180801406aab561f8ca9cfc8ab",
+        "type": "INTEGER"
+      },
+      {
+        "id": "de4cd579807b4d86bd2dbb1793753f03",
+        "outEdges": [
+          {
+            "name": "instance-of",
+            "toId": "790d59f0b53547ccb5688444d47bab2f"
+          },
+          {
+            "name": "instance-of",
+            "toId": "9d89fb57ab1d4c148cefeb394e51bc02"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "e5ce35b1ebac41ada3b1a1a1946487f5",
+        "max": 10,
+        "min": 2,
+        "type": "INTEGER"
+      },
+      {
+        "id": "eda9ac178e4b47a1a10c955b339f6c8e",
+        "outEdges": [
+          {
+            "name": "copy-destination",
+            "toId": "5c9fa1cec73643ec88d88ace5268ae1a"
+          },
+          {
+            "name": "copy-name",
+            "toId": "a9d22b7eeba24dada2ef50c652476dac"
+          },
+          {
+            "name": "cue",
+            "toId": "de4cd579807b4d86bd2dbb1793753f03"
+          },
+          {
+            "name": "depth",
+            "toId": "e5ce35b1ebac41ada3b1a1a1946487f5"
+          },
+          {
+            "name": "retrieve-all-matches",
+            "toId": "4ebc8c0da7a340ce8aa11f4064fe9a12"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "f52730a5d7084ff68fc0123776ba3846",
+        "outEdges": [
+          {
+            "name": "affordance-classes",
+            "toId": "2a2b8666516c449288abd434cac3dc36"
+          },
+          {
+            "name": "class-affordances",
+            "toId": "cb838b07c3704bec8620967dc298ca02"
+          },
+          {
+            "name": "done",
+            "toId": "03b74d56a1204f839c3d1a262148ed19"
+          }
+        ],
+        "type": "SOAR_ID"
+      },
+      {
+        "id": "f9cb4570225c42dbbac5a02464f18ae7",
+        "outEdges": [
+          {
+            "name": "command",
+            "toId": "742e1a4e31d24c80ab6ad2de65014bbf"
+          },
+          {
+            "name": "result",
+            "toId": "8f774323876a4fd5bebbf1d425c1ddf6"
+          }
+        ],
+        "type": "SOAR_ID"
+      }
+    ]
+  },
+  "layout": {
+    "folder": "affordance-tests",
+    "id": "5e62a6a6dcd046a7ae822faee8068f70",
+    "name": "affordance-tests",
+    "type": "OPERATOR_ROOT",
+    "children": [
+      {
+        "file": "_firstload.soar",
+        "id": "bc24f658bcc2418f9d693dc7441bfa98",
+        "name": "_firstload",
+        "type": "FILE_OPERATOR"
+      },
+      {
+        "folder": "all",
+        "id": "6dad4edd7e7f49b197b596ebfe16e412",
+        "name": "all",
+        "type": "FOLDER"
+      },
+      {
+        "folder": "elaborations",
+        "id": "566780df2ce743b9a3487e22f2e26579",
+        "name": "elaborations",
+        "type": "FOLDER",
+        "children": [
+          {
+            "file": "_all.soar",
+            "id": "f976f49a46b04036929669023b4a47f0",
+            "name": "_all",
+            "type": "FILE_OPERATOR"
+          },
+          {
+            "file": "top-state.soar",
+            "id": "3041d55f4d56497390f89723ebc2a484",
+            "name": "top-state",
+            "type": "FILE_OPERATOR"
+          }
+        ]
+      },
+      {
+        "file": "full-matrix.soar",
+        "id": "0c21958a21094db1a82b68c7db4ce1a6",
+        "name": "full-matrix",
+        "type": "FILE_OPERATOR"
+      },
+      {
+        "file": "smem-adds.soar",
+        "id": "bfb195d86eda410aa8c882f7b16e83b5",
+        "name": "smem-adds",
+        "type": "FILE_OPERATOR"
+      },
+      {
+        "file": "find-in-matrix.soar",
+        "id": "f754d6af808e433aaf0d5445c9603fe6",
+        "name": "find-in-matrix",
+        "type": "OPERATOR"
+      },
+      {
+        "file": "initialize-affordance-tests.soar",
+        "id": "93f5c837eb014f1e85ecb9fb5b9a5981",
+        "name": "initialize-affordance-tests",
+        "type": "OPERATOR"
+      }
+    ]
+  },
+  "version": "6"
+}

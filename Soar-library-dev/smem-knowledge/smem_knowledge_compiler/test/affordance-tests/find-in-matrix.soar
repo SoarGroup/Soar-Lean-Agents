@@ -1,0 +1,208 @@
+# This will propose an operator for the matrices,
+# and various apply rules will print out class/affordance
+# pairs from them according to a given matrix structure.
+#
+# There are three versions of matrices retrieved from smem:
+#  1. matrix1 is a truncated matrix in the matrix1 form.
+#  2. matrix1 is a truncated matrix in the matrix2 form.
+#  3. matrix is the full matrix in the matrix2 form.
+# Matrix1 and matrix2 are test versions which can go away.
+# The full matrix is waht is expected to persist.
+#
+# The operator with name find-in-matrix looks only
+# at the full matrix.
+# The operator with name find-in-matrices looks at
+# both matrix1 and matrix2.
+#
+# There are variation based on flags set in the
+# apply*initialize-affordance-tests*options rule.
+
+######  RULES FOR THE SINGLE FULL MATRIX  ######
+sp {affordance-tests*propose*find-in-matrix
+   (state <s> ^name affordance-tests
+              ^affordance-matrix <matrix>
+              ^matrix-to-use full)
+   (<matrix> ^instance-of affordance-matrix
+             -^done true)
+-->
+   (<s> ^operator <op> + =)
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+}
+
+# Apply rules for data in full matrix
+# Find the true cells using class-affordances.
+sp {apply*find-in-matrix*item*true
+   (state <s> ^operator <op>
+         ^show-cells << true all >>
+         ^find-by classes
+         ^specific-case NONE)
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+   (<matrix> ^class-affordances <class-affordances>)
+   (<class-affordances> ^<class> <affordances>)
+   (<affordances> ^<affordance> true)
+-->
+   (write (crlf) |Class | <class> | has affordance | <affordance> |.|)
+}
+
+# Find the false cells using affordance-classes.
+sp {apply*find-in-matrix*item*false*affordance-classes
+   (state <s> ^operator <op>
+         ^show-cells << false all >>
+         ^find-by affordances
+         ^specific-case NONE)
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+   (<matrix> ^affordance-classes <affordance-classes>)
+   (<affordance-classes> ^<affordance> <classes>)
+   (<classes> ^<class> false)
+-->
+   (write (crlf) |Class | <class> | does NOT have affordance | <affordance> |.|)
+}
+
+# Apply rules for to find specific items
+# Find all affordance states for a given class
+sp {apply*find-in-matrix*item*all*specific*class
+   (state <s> ^operator <op>
+         ^show-cells all
+         ^find-by classes
+         ^specific-case { <target> <> NONE })
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+   (<matrix> ^class-affordances <class-affordances>)
+   (<class-affordances> ^<target> <affordances>)
+   (<affordances> ^<affordance> <value>)
+-->
+   (write (crlf) |Class | <target> | has value | <value> | for affordance | <affordance> |.|)
+}
+
+# Find all affordance states for a given affordance
+sp {apply*find-in-matrix*item*all*specific*affordance
+   (state <s> ^operator <op>
+         ^show-cells all
+         ^find-by affordances
+         ^specific-case { <target> <> NONE })
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+   (<matrix> ^affordance-classes <affordance-classes>)
+   (<affordance-classes> ^<target> <classes>)
+   (<classes> ^<class> <value>)
+-->
+   (write (crlf) |Affordance | <target> | has value | <value> | for class | <class> |.|)
+}
+
+# Find the true cells using class-affordances.
+sp {apply*find-in-matrix*item*true*specific*class
+   (state <s> ^operator <op>
+         ^show-cells true
+         ^find-by classes
+         ^specific-case { <target> <> NONE })
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+   (<matrix> ^class-affordances <class-affordances>)
+   (<class-affordances> ^<target> <affordances>)
+   (<affordances> ^<affordance> true)
+-->
+   (write (crlf) |Class | <target> | has affordance | <affordance> |.|)
+}
+
+# Find the false cells using affordance-classes.
+sp {apply*find-in-matrix*item*false*specific*affordances
+   (state <s> ^operator <op>
+         ^show-cells false
+         ^find-by affordances
+         ^specific-case { <target> <> NONE })
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+   (<matrix> ^affordance-classes <affordance-classes>)
+   (<affordance-classes> ^<target> <classes>)
+   (<classes> ^<class> false)
+-->
+   (write (crlf) |Class | <class> | does NOT have affordance | <target> |.|)
+}
+
+# A rule to complete this operator
+sp {apply*find-in-matrix*done
+   (state <s> ^operator <op>)
+   (<op> ^name find-in-matrix
+         ^matrix <matrix>)
+-->
+#   (write (crlf) |Found matrix|)
+   (<matrix> ^done true)
+   (interrupt)
+}
+
+######  RULES FOR THE TWO-FORM MATRICES  ######
+# A proposal for both matrices
+#sp {affordance-tests*propose*find-in-matrices
+#   (state <s> ^name affordance-tests
+#              ^instance-of <matrix1>
+#              ^instance-of <matrix2> <> <matrix1>)
+#   (<matrix1> ^instance-of affordance-matrix1
+#             -^done true)
+#   (<matrix2> ^instance-of affordance-matrix2
+#             -^done true)
+#-->
+#   (<s> ^operator <op> + =)
+#   (<op> ^name find-in-matrices
+#         ^matrix1 <matrix1>
+#         ^matrix2 <matrix2>)
+#}
+
+# Rules for data in matrix1
+sp {apply*find-in-matrices*1*item*true
+   (state <s> ^operator <op>)
+   (<op> ^name find-in-matrices
+         ^matrix1 <matrix1>)
+   (<matrix1> ^class-affordance <class-affordance>)
+   (<class-affordance> ^class <class> ^affordance <affordance> ^value true)
+-->
+   (write (crlf) |1: Class | <class> | has affordance | <affordance> |.|)
+}
+
+sp {apply*find-in-matrices*1*item*false
+   (state <s> ^operator <op>)
+   (<op> ^name find-in-matrices
+         ^matrix1 <matrix1>)
+   (<matrix1> ^class-affordance <class-affordance>)
+   (<class-affordance> ^class <class> ^affordance <affordance> ^value false)
+-->
+   (write (crlf) |1: Class | <class> | does NOT have affordance | <affordance> |.|)
+}
+
+# Rules for data in matrix2
+sp {apply*find-in-matrices*2*item*true
+   (state <s> ^operator <op>)
+   (<op> ^name find-in-matrices
+         ^matrix2 <matrix2>)
+   (<matrix2> ^class-affordances <class-affordances>)
+   (<class-affordances> ^<class> <affordances>)
+   (<affordances> ^<affordance> true)
+-->
+   (write (crlf) |2: Class | <class> | has affordance | <affordance> |.|)
+}
+
+sp {apply*find-in-matrices*2*item*false
+   (state <s> ^operator <op>)
+   (<op> ^name find-in-matrices
+         ^matrix2 <matrix2>)
+   (<matrix2> ^class-affordances <class-affordances>)
+   (<class-affordances> ^<class> <affordances>)
+   (<affordances> ^<affordance> false)
+-->
+   (write (crlf) |2: Class | <class> | does NOT have affordance | <affordance> |.|)
+}
+
+# A rule to complete this operator
+sp {apply*find-in-matrices
+   (state <s> ^operator <op>)
+   (<op> ^name find-in-matrices
+         ^matrix1 <matrix1>
+         ^matrix2 <matrix2>)
+-->
+#   (write (crlf) |Found matrix 1|)
+   (<matrix1> ^done true)
+   (<matrix2> ^done true)
+   (interrupt)
+}

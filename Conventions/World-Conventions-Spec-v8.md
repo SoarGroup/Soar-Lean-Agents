@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 31 December 2026, 14:09 by `gen_spec.py` from `World-Conventions-v6.xlsx` (728 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 31 December 2026, 14:42 by `gen_spec.py` from `World-Conventions-v6.xlsx` (728 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9718,7 +9718,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) 'Innate Task-Action Operators'; thor-soar/\*.soar (operators proposed with ^task-operator true, library v2.45 candidate)
 
-**L20-048** (Library definition, library: thor-soar, status: Accepted) — How long a machine runs after turn-on is not part of any desired or operator argument. Elaborations on a proposed turn-on give it ^duration from what the machine holds and the top state's ^constants: a microwave or toaster, the food-cook-time of the cookable object in it; a stove knob, the food-cook-time of the food on its burner or in a pan on it; a coffee machine, the brew-time; a dishwasher, the dishwasher-time. The future-event applications read ^duration. A composite operator's effect desired is (&lt;o&gt; ^object-handle &lt;machine&gt; ^activated true) alone. Every turn-on is sent as (&lt;p&gt; ^name turn-on ^argument1 &lt;handle&gt;), with ^argument2 &lt;duration&gt; when the operator has a ^duration (L20-043).
+**L20-048** (Library definition, library: thor-soar, status: Accepted) — How long a machine runs after turn-on is not part of any desired or operator argument. Elaborations on a proposed turn-on give it ^duration from what the machine holds and the top state's ^constants: a microwave or toaster, the food-cook-time of the cookable object in it; a stove knob, the food-cook-time of the food on its burner or in a pan on it; a coffee machine, the brew-time; a dishwasher, the dishwasher-time. The future-event applications read ^duration. A composite operator's effect desired is (&lt;o&gt; ^object-handle &lt;machine&gt; ^activated true) alone. Every turn-on is sent as (&lt;p&gt; ^name turn-on ^argument1 &lt;handle&gt;), with ^argument2 &lt;duration&gt; when the operator has a ^duration (L20-043). Exception (overrides L8-005 for this case): a time that an instruction states ("turn on the microwave for 40 seconds") is obeyed. The desired of the taught or commanded action then has ^event-time &lt;duration&gt; beside ^activated true, and the turn-on gets its ^duration from there instead of from the elaborations above. Without a stated time, no desired has ^event-time.
 
 *Rationale:* One property per desired (L8-005); the run time is knowledge about the machine and its contents, found where it is needed rather than passed from the composite operator through its effect desired and the turn-on proposal. The environment ignores a time on the turn-on command (the connector toggles the object on; cooking time is simulated by the connector).
 
@@ -9726,7 +9726,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 *Task supplies:* no
 
-*Library rules:* thor-soar\*elaborate\*operator\*turn-on\*duration\*cook, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher; propose\*turn-on\*mea; thor-soar\*apply\*turn-on\*future-event\*microwave\*toaster, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher
+*Library rules:* thor-soar\*elaborate\*operator\*turn-on\*duration\*cook, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher; propose\*turn-on\*mea; thor-soar\*apply\*turn-on\*future-event\*microwave\*toaster, \*stove\*direct, \*stove\*indirect, \*coffee, \*dishwasher; thor-soar\*elaborate\*operator\*turn-on\*duration\*requested
 
 *See:* related L20-013; L8-005; L20-032; L20-043
 
@@ -9976,7 +9976,7 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 
 ### Time and future events
 
-**L20-032** (Requirement, library: thor-soar, capacity: time and future events, status: Accepted, formerly W-TIM-011) — A temporally extended action creates a ^future-event on the world only in the implementation of the operator that starts it (in Thor, turn-on). A composite operator learned by instruction needs to know only that the machine must be activated.
+**L20-032** (Requirement, library: thor-soar, capacity: time and future events, status: Accepted, formerly W-TIM-011) — A temporally extended action creates a ^future-event on the world only in the implementation of the operator that starts it (in Thor, turn-on). A composite operator learned by instruction needs to know only that the machine must be activated. Exception: when the instruction states how long the machine is to run, the composite operator also passes on that time (L20-048); the future event is still created only by turn-on.
 
 *Rationale:* Keeps timing knowledge out of learned operators.
 
@@ -9987,6 +9987,8 @@ Applies only to Thor-Soar (the Thor-specific sheet).
 *English form:* Turning on &lt;machine&gt; starts a process that takes &lt;time&gt;.
 
 *Domain rationale:* Timed effects start with the action that starts them.
+
+*See:* related L20-048
 
 *Source:* Thor-Soar Agent Documentation (thor.txt) "Complex Composite...", "Turn-on"
 

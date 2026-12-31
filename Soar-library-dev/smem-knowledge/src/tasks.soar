@@ -1,0 +1,282 @@
+
+# Task network for a task with 1 object argument and 1 property desired
+# Arguments:
+#   task_handle -> the handle of the task network
+#   property_handle -> the property handle (attribute) in the task's goal
+#   property_value -> the property value in the task's goal
+insert-template tasks/task-arg1-obj-des1-prop(task_handle, property_handle, property_value) {
+   open, open, true
+   close, open, false
+   turn-on, activated, true
+   turn-off, activated, false
+   go-to, reachable, true
+   slice, sliced, true
+   empty, liquid-contents, none
+   break, broken, true
+   cook, cook-state, cooked
+   clean, dirty, false
+   dirty, dirty, true
+   approach, reachable, true
+}
+
+insert-template tasks/task-arg1-obj-arg2-rel-des1-rel(task_handle) {
+   put
+}
+
+# Special Case for: Pick up the <obj1>
+smem --add {
+   (@operator-task-pick-up1 ^instance-of composite-operator 
+          ^operator-handle task-pick-up1
+          ^argument-count 1 
+          ^argument1 <argument1>
+          ^applicability <applicability>
+          ^preconditions <preconditions>
+          ^effect-desireds <effects>
+          ^achieves-desireds <achieves>)
+
+     (<argument1> ^type object-argument
+                  ^object-slot <object-slot1>)
+       (<object-slot1> ^type object-slot)
+
+     (<applicability> ^type predicate-set ^predicate-count 0)
+     (<preconditions> ^type predicate-set ^predicate-count 1
+                      ^predicate <precond-pred1>)
+       (<precond-pred1> ^type property-predicate
+                        ^object-slot <object-slot1>
+                        ^property @property-anchored
+                        ^value true)
+     (<effects> ^type predicate-set ^predicate-count 1
+                ^predicate <effect-pred1>)
+       (<effect-pred1> ^type robot-predicate
+                       ^subtype holding-object
+                       ^object-slot <object-slot1>)
+     (<achieves> ^type predicate-set ^predicate-count 1
+                 ^predicate <achieve1>)
+     (<achieve1> ^type task-predicate
+                 ^usage achieves-desired
+                 ^reference-task-handle pick-up
+                 ^argument-count 1
+                 ^argument1 <task-arg1>)
+       (<task-arg1> ^type object-argument
+                    ^object-slot <object-slot1>)
+}
+
+# Special Case for: Drop the <obj1>
+#    the robot puts the object down (on a surface)
+smem --add {
+   (@operator-task-drop1 ^instance-of composite-operator 
+          ^operator-handle task-drop1
+          ^argument-count 1 
+          ^argument1 <argument1>
+          ^applicability <applicability>
+          ^preconditions <preconditions>
+          ^effect-desireds <effects>
+          ^achieves-desireds <achieves>)
+
+     (<argument1> ^type object-argument
+                  ^object-slot <object-slot1>)
+       (<object-slot1> ^type object-slot)
+
+     (<applicability> ^type predicate-set ^predicate-count 0)
+
+     (<preconditions> ^type predicate-set ^predicate-count 1
+                      ^predicate <precond-pred1>)
+       (<precond-pred1> ^type property-predicate
+                        ^object-slot <object-slot1>
+                        ^property @property-anchored
+                        ^value true)
+
+     (<effects> ^type predicate-set ^predicate-count 1
+                ^predicate <effect-pred1>)
+       (<effect-pred1> ^type robot-predicate
+                       ^subtype holding-object
+                       ^object-slot nil)
+
+     (<achieves> ^type predicate-set ^predicate-count 1
+                 ^predicate <achieve1>)
+     (<achieve1> ^type task-predicate
+                 ^usage achieves-desired
+                 ^reference-task-handle drop
+                 ^argument-count 1
+                 ^argument1 <task-arg1>)
+       (<task-arg1> ^type object-argument
+                    ^object-slot <object-slot1>)
+}
+
+# Special case for: Turn on the <obj> for <t> seconds
+smem --add {
+    (@operator-task-turn-on2 ^instance-of composite-operator 
+           ^operator-handle task-turn-on2
+           ^argument-count 2 
+           ^argument1 <argument1>
+           ^argument2 <argument2>
+           ^applicability <applicability>
+           ^preconditions <preconditions>
+           ^effect-desireds <effects>
+           ^achieves-desireds <achieves>)
+    
+      (<argument1> ^type object-argument
+                   ^object-slot <object-slot1>)
+        (<object-slot1> ^type object-slot)
+      (<argument2> ^type measure-argument
+                   ^units @concept-milliseconds
+                   ^value-slot <value-slot1>)
+        (<value-slot1> ^type value-slot
+                       ^value-type integer)
+    
+      (<applicability> ^type predicate-set ^predicate-count 0)
+
+      (<preconditions> ^type predicate-set ^predicate-count 1
+                       ^predicate <precond-pred1>)
+         (<precond-pred1> ^type property-predicate
+                          ^object-slot <object-slot1>
+                          ^property @property-anchored
+                          ^value true)
+
+      (<effects> ^type predicate-set ^predicate-count 1
+                 ^predicate <effect-pred1>)
+        (<effect-pred1> ^type property-predicate
+                         ^object-slot <object-slot1>
+                         ^property @property-activated
+                         ^value true
+                         ^modifier <pred1-mod>)
+          (<pred1-mod> ^type event-time
+                       ^value-slot <value-slot1>)
+
+      (<achieves> ^type predicate-set ^predicate-count 1
+                  ^predicate <achieve1>)
+      (<achieve1> ^type task-predicate
+                  ^usage achieves-desired
+                  ^reference-task-handle turn-on
+                  ^argument-count 2
+                  ^argument1 <task-arg1>
+                  ^argument2 <task-arg2>)
+        (<task-arg1> ^type object-argument
+                     ^object-slot <object-slot1>)
+        (<task-arg2> ^type measure-argument
+                     ^units @concept-milliseconds
+                     ^value-slot <value-slot1>)
+}
+
+# Special case for: Fill the <obj1> with <liquid>
+smem --add {
+    (@operator-task-fill1 ^instance-of composite-operator 
+                          ^operator-handle task-fill1
+                          ^argument-count 2 
+                          ^argument1 <argument1>
+                          ^argument2 <argument2>
+                          ^applicability <applicability>
+                          ^preconditions <preconditions>
+                          ^effect-desireds <effects>
+                          ^achieves-desireds <achieves>)
+    
+      (<argument1> ^type object-argument
+                   ^object-slot <object-slot1>)
+        (<object-slot1> ^type object-slot)
+
+      (<argument2> ^type concept-argument
+                   ^concept-slot <concept-slot1>)
+        (<concept-slot1> ^type concept-slot)
+    
+      (<applicability> ^type predicate-set ^predicate-count 0)
+
+      (<preconditions> ^type predicate-set ^predicate-count 1
+                       ^predicate <precond-pred1>)
+         (<precond-pred1> ^type property-predicate
+                          ^object-slot <object-slot1>
+                          ^property @property-anchored
+                          ^value true)
+
+      (<effects> ^type predicate-set ^predicate-count 1
+                 ^predicate <effect-pred1>)
+        (<effect-pred1> ^type property-predicate
+                         ^object-slot <object-slot1>
+                         ^property @property-liquid-contents
+                         ^concept-slot <concept-slot1>) # The value (type of liquid) comes from the arg2 concept
+
+      (<achieves> ^type predicate-set ^predicate-count 1
+                  ^predicate <achieve1>)
+      (<achieve1> ^type task-predicate
+                  ^usage achieves-desired
+                  ^reference-task-handle fill
+                  ^argument-count 2
+                  ^argument1 <task-arg1>
+                  ^argument2 <task-arg2>)
+        (<task-arg1> ^type object-argument
+                     ^object-slot <object-slot1>)
+        (<task-arg2> ^type concept-argument
+                     ^concept-slot <concept-slot1>)
+}
+
+#### Pour the <obj> into the <obj>
+
+#smem --add {
+#   # Task network for a task with 1 object argument, 1 relation argument
+#   (@task-pour ^task-handle pour ^type task ^instance-of task
+#                  ^argument-count 2
+#                  ^argument1 <argument1> ^argument2 <argument2>
+#                  ^desireds-mappings <mappings>)
+#
+#     (<argument1> ^type object-argument
+#                  ^object <object-slot1>)
+#     (<argument2> ^type location-argument
+#                  ^relation <relation-slot1>
+#                  ^object <object-slot2>)
+#
+#     (<relation-slot1> ^type relation-slot)
+#     (<object-slot1> ^type object-slot)
+#     (<object-slot2> ^type object-slot)
+#
+#   (<mappings> ^desireds-mapping <mapping-A>)
+#    (<mapping-A> ^type desireds-mapping
+#                 ^conditions nil 
+#                 ^desireds <desireds-A>)
+#      (<desireds-A> ^type predicate-set 
+#                    ^size 1
+#                    ^predicate <desired-A1>)
+#         (<desired-A1> ^type command-predicate
+#                       ^action-handle pour
+#                       ^argument-count 2
+#                       ^argument1 <desired-A1-arg1>
+#                       ^argument2 <desired-A1-arg2>)
+#           (<desired-A1-arg1> ^type object-argument
+#                              ^object <object-slot1>)
+#           (<desired-A1-arg2> ^type object-argument
+#                              ^object <object-slot2>)
+#}
+
+
+# Stop 
+#   Arguments: none
+#   Preconditions: none
+#   Achieves: executed-action stop
+#smem --add {
+#   (<task> ^task-handle stop ^type task ^instance-of task 
+#             ^structure <structure> ^goal <goal>)
+#      (<structure> ^argument-count 0)
+#
+#   (<goal> ^size 1 ^predicate <des1>)
+#   (<des1> ^type executed-action ^action <desired-action>)
+#   (<desired-action> ^action-handle stop 
+#                     ^argument-count 0)
+#}
+
+# TODO
+## Look-At (object)
+##   Arguments: 1 object
+##   Preconditions: none
+##   Achieves: executed-action look-at
+#smem --add {
+#   (<task> ^task-handle look-at ^type task ^instance-of task 
+#             ^structure <structure> ^goal <goal>)
+#      (<structure> ^argument-count 1 ^argument1 <arg1>)
+#      (<arg1> ^argument-type object ^object <obj1>)
+#
+#   (<goal> ^size 1 ^predicate <des1>)
+#   (<des1> ^type executed-action ^action <desired-action>)
+#   (<desired-action> ^action-handle look 
+#                     ^argument-count 1
+#                     ^argument1 <des1-arg1>)
+#   (<des1-arg1> ^argument-type object
+#                ^object <obj1>)
+#}

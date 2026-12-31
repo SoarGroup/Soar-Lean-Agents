@@ -1,4 +1,4 @@
-## anchor-info-existing-object.soar -- thor-soar: 2 elaborations, 14 proposals, 15 compares, 3 applications.
+## anchor-info-existing-object.soar -- thor-soar: 2 elaborations, 14 proposals, 16 compares, 3 applications.
 
 ## Propose anchor-info-existing-object.
 sp {thor-soar*propose*anchor-info-existing-object
@@ -379,6 +379,26 @@ sp {thor-soar*propose*anchor-info-existing-object*material*object
          ^task-operator false
          ^argument1 <anchored-object>  # world object that meets constraint
          ^argument2 <unanchored-object>)        # used to create maches
+}
+
+## Preference for anchor-info-existing-object material object graspable.
+## "Put metal things in the recycling bin" names an object only by its material. An object that can't be picked up (the
+## toaster) is rejected if one that can (the can) is a candidate; otherwise the nearest one was taken, whatever it was.
+sp {thor-soar*compare*anchor-info-existing-object*material*object*graspable
+   (state <s> ^problem-space.name thor-world
+              ^operator <op1> +
+                        { <> <op1> <op2> } +)
+   (<op1> ^name anchor-info-existing-object
+          ^argument1.graspable true
+          ^argument2 <unanchored-object>)
+   (<unanchored-object> ^material <material>
+                        ^class object)
+   (<op2> ^name anchor-info-existing-object
+          ^argument1 <other-object>
+          ^argument2 <unanchored-object>)
+   (<other-object> -^graspable true)   # objects that can't be picked up have no ^graspable
+-->
+   (<s> ^operator <op2> -)
 }
 
 ## Elaborate anchor-info-existing-object distance-surface -> sets expected-distance.

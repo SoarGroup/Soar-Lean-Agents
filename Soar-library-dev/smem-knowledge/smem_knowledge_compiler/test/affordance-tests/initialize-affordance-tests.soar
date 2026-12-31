@@ -1,0 +1,55 @@
+sp {propose*initialize-affordance-tests
+   (state <s> ^superstate nil
+             -^name)
+-->
+   (<s> ^operator <o> +)
+   (<o> ^name initialize-affordance-tests)
+}
+
+sp {apply*initialize-affordance-tests
+   (state <s> ^operator <op>)
+   (<op> ^name initialize-affordance-tests)
+-->
+   (<s> ^name affordance-tests)
+}
+
+# This query gets two structures from the smem-adds file
+#sp {apply*initialize-affordance-tests*queries*old
+#   (state <s> ^operator <op>)
+#   (<op> ^name initialize-affordance-tests)
+#-->
+#   (<s> ^smem-query <q1>)
+#   (<q1> ^cue <cue1>
+#         ^copy-destination <s>
+#         ^copy-name instance-of
+#         ^retrieve-all-matches true
+#         ^depth 3)
+#   (<cue1> ^instance-of <x>)
+#}
+
+# This query gets the full-matrix
+sp {apply*initialize-affordance-tests*queries*new
+   (state <s> ^operator <op>)
+   (<op> ^name initialize-affordance-tests)
+-->
+   (<s> ^smem-query <q1>)
+   (<q1> ^cue <cue1>
+         ^copy-destination <s>
+         ^copy-name affordance-matrix
+         ^retrieve-all-matches false
+         ^depth 3)
+   (<cue1> ^instance-of affordance-matrix)
+}
+
+
+# Set parameters for reporting logic
+sp {apply*initialize-affordance-tests*options
+   (state <s> ^operator <op>)
+   (<op> ^name initialize-affordance-tests)
+-->
+   (<s> ^matrix-to-use full # 1, 2, or full
+        ^show-cells all # true, false, or all
+        ^find-by classes # classes or affordances
+        ^specific-case microwave) # The name of a class or affordance
+}
+

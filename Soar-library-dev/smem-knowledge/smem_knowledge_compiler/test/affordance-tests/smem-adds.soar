@@ -1,0 +1,271 @@
+# This file is for testing with truncated versions
+# of both matrix1 and matrix12.
+
+#smem --add {
+#    (@affordance-matrix1 ^instance-of affordance-matrix1
+#                        ^class-affordance @microwave-cooks
+#                        ^class-affordance @microwave-graspable
+#                        ^class-affordance @apple-cooks
+#                        ^class-affordance @apple-graspable)
+#    (@microwave-cooks ^class microwave ^affordance cooks ^value true)
+#    (@microwave-graspable ^class microwave ^affordance graspable ^value false)
+#    (@apple-cooks ^class apple ^affordance cooks ^value false)
+#    (@apple-graspable ^class apple ^affordance graspable ^value true)
+#}
+
+# Matrix1 entries for testing purposes
+smem --add {
+    (@affordance-matrix1 ^instance-of affordance-matrix1
+        ^class-affordance @apple-activatable
+        ^class-affordance @apple-breakable
+        ^class-affordance @apple-cookable
+        ^class-affordance @apple-cooks
+        ^class-affordance @apple-dirtyable
+        ^class-affordance @apple-fillable
+        ^class-affordance @apple-graspable
+        ^class-affordance @apple-moveable
+        ^class-affordance @apple-openable
+        ^class-affordance @apple-receptacle
+        ^class-affordance @apple-recyclable
+        ^class-affordance @apple-sliceable
+        ^class-affordance @apple-surface
+        ^class-affordance @apple-toasts
+        ^class-affordance @drawer-activatable
+        ^class-affordance @drawer-breakable
+        ^class-affordance @drawer-cookable
+        ^class-affordance @drawer-cooks
+        ^class-affordance @drawer-dirtyable
+        ^class-affordance @drawer-fillable
+        ^class-affordance @drawer-graspable
+        ^class-affordance @drawer-moveable
+        ^class-affordance @drawer-openable
+        ^class-affordance @drawer-receptacle
+        ^class-affordance @drawer-recyclable
+        ^class-affordance @drawer-sliceable
+        ^class-affordance @drawer-surface
+        ^class-affordance @drawer-toasts
+        ^class-affordance @microwave-activatable
+        ^class-affordance @microwave-breakable
+        ^class-affordance @microwave-cookable
+        ^class-affordance @microwave-cooks
+        ^class-affordance @microwave-dirtyable
+        ^class-affordance @microwave-fillable
+        ^class-affordance @microwave-graspable
+        ^class-affordance @microwave-moveable
+        ^class-affordance @microwave-openable
+        ^class-affordance @microwave-receptacle
+        ^class-affordance @microwave-recyclable
+        ^class-affordance @microwave-sliceable
+        ^class-affordance @microwave-surface
+        ^class-affordance @microwave-toasts
+    )
+    (@apple-activatable ^class apple ^affordance activatable ^value false)
+    (@apple-breakable ^class apple ^affordance breakable ^value false)
+    (@apple-cookable ^class apple ^affordance cookable ^value false)
+    (@apple-cooks ^class apple ^affordance cooks ^value false)
+    (@apple-dirtyable ^class apple ^affordance dirtyable ^value false)
+    (@apple-fillable ^class apple ^affordance fillable ^value false)
+    (@apple-graspable ^class apple ^affordance graspable ^value true)
+    (@apple-moveable ^class apple ^affordance moveable ^value false)
+    (@apple-openable ^class apple ^affordance openable ^value false)
+    (@apple-receptacle ^class apple ^affordance receptacle ^value false)
+    (@apple-recyclable ^class apple ^affordance recyclable ^value false)
+    (@apple-sliceable ^class apple ^affordance sliceable ^value true)
+    (@apple-surface ^class apple ^affordance surface ^value false)
+    (@apple-toasts ^class apple ^affordance toasts ^value false)
+    (@drawer-activatable ^class drawer ^affordance activatable ^value false)
+    (@drawer-breakable ^class drawer ^affordance breakable ^value false)
+    (@drawer-cookable ^class drawer ^affordance cookable ^value false)
+    (@drawer-cooks ^class drawer ^affordance cooks ^value false)
+    (@drawer-dirtyable ^class drawer ^affordance dirtyable ^value false)
+    (@drawer-fillable ^class drawer ^affordance fillable ^value false)
+    (@drawer-graspable ^class drawer ^affordance graspable ^value false)
+    (@drawer-moveable ^class drawer ^affordance moveable ^value false)
+    (@drawer-openable ^class drawer ^affordance openable ^value true)
+    (@drawer-receptacle ^class drawer ^affordance receptacle ^value true)
+    (@drawer-recyclable ^class drawer ^affordance recyclable ^value false)
+    (@drawer-sliceable ^class drawer ^affordance sliceable ^value false)
+    (@drawer-surface ^class drawer ^affordance surface ^value false)
+    (@drawer-toasts ^class drawer ^affordance toasts ^value false)
+    (@microwave-activatable ^class microwave ^affordance activatable ^value true)
+    (@microwave-breakable ^class microwave ^affordance breakable ^value false)
+    (@microwave-cookable ^class microwave ^affordance cookable ^value false)
+    (@microwave-cooks ^class microwave ^affordance cooks ^value true)
+    (@microwave-dirtyable ^class microwave ^affordance dirtyable ^value false)
+    (@microwave-fillable ^class microwave ^affordance fillable ^value false)
+    (@microwave-graspable ^class microwave ^affordance graspable ^value false)
+    (@microwave-moveable ^class microwave ^affordance moveable ^value true)
+    (@microwave-openable ^class microwave ^affordance openable ^value true)
+    (@microwave-receptacle ^class microwave ^affordance receptacle ^value true)
+    (@microwave-recyclable ^class microwave ^affordance recyclable ^value false)
+    (@microwave-sliceable ^class microwave ^affordance sliceable ^value false)
+    (@microwave-surface ^class microwave ^affordance surface ^value false)
+    (@microwave-toasts ^class microwave ^affordance toasts ^value false)
+}
+
+
+#smem --add {
+#    (@affordance-matrix2 ^instance-of affordance-matrix2
+#                        ^class-affordances @class-affordances
+#                        ^affordance-classes @affordance-classes)
+#    (@class-affordances ^microwave @microwave-affordances
+#                        ^apple @apple-affordances)
+#    (@microwave-affordances ^cooks true
+#                            ^graspable false)
+#    (@apple-affordances ^cooks false
+#                        ^graspable true)
+#    (@affordance-classes ^cooks @cooks-classes
+#                         ^graspable @graspable-classes)
+#    (@cooks-classes ^microwave true
+#                    ^apple false)
+#    (@graspable-classes ^microwave false
+#                        ^apple true)
+#}
+
+# Matrix2 entries for testing purposes
+smem --add {
+    (@affordance-matrix2 ^instance-of affordance-matrix2
+        ^class-affordances @class-affordances
+        ^affordance-classes @affordance-classes
+    )
+    (@class-affordances
+        ^apple @apple-affordances
+        ^microwave @microwave-affordances
+        ^drawer @drawer-affordances
+    )
+    (@apple-affordances
+        ^activatable false
+        ^breakable false
+        ^cookable false
+        ^cooks false
+        ^dirtyable false
+        ^fillable false
+        ^graspable true
+        ^moveable false
+        ^openable false
+        ^receptacle false
+        ^recyclable false
+        ^sliceable true
+        ^surface false
+        ^toasts false
+    )
+    (@microwave-affordances
+        ^activatable true
+        ^breakable false
+        ^cookable false
+        ^cooks true
+        ^dirtyable false
+        ^fillable false
+        ^graspable false
+        ^moveable true
+        ^openable true
+        ^receptacle true
+        ^recyclable false
+        ^sliceable false
+        ^surface false
+        ^toasts false
+    )
+    (@drawer-affordances
+        ^activatable false
+        ^breakable false
+        ^cookable false
+        ^cooks false
+        ^dirtyable false
+        ^fillable false
+        ^graspable false
+        ^moveable false
+        ^openable true
+        ^receptacle true
+        ^recyclable false
+        ^sliceable false
+        ^surface false
+        ^toasts false
+    )
+    (@affordance-classes
+        ^activatable @activatable-classes
+        ^breakable @breakable-classes
+        ^cookable @cookable-classes
+        ^cooks @cooks-classes
+        ^dirtyable @dirtyable-classes
+        ^fillable @fillable-classes
+        ^graspable @graspable-classes
+        ^moveable @moveable-classes
+        ^openable @openable-classes
+        ^receptacle @receptacle-classes
+        ^recyclable @recyclable-classes
+        ^sliceable @sliceable-classes
+        ^surface @surface-classes
+        ^toasts @toasts-classes
+    )
+    (@activatable-classes
+        ^apple false
+        ^microwave true
+        ^drawer false
+    )
+    (@breakable-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+    (@cookable-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+    (@cooks-classes
+        ^apple false
+        ^microwave true
+        ^drawer false
+    )
+    (@dirtyable-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+    (@fillable-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+    (@graspable-classes
+        ^apple true
+        ^microwave false
+        ^drawer false
+    )
+    (@moveable-classes
+        ^apple false
+        ^microwave true
+        ^drawer false
+    )
+    (@openable-classes
+        ^apple false
+        ^microwave true
+        ^drawer true
+    )
+    (@receptacle-classes
+        ^apple false
+        ^microwave true
+        ^drawer true
+    )
+    (@recyclable-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+    (@sliceable-classes
+        ^apple true
+        ^microwave false
+        ^drawer false
+    )
+    (@surface-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+    (@toasts-classes
+        ^apple false
+        ^microwave false
+        ^drawer false
+    )
+}
+

@@ -1,0 +1,19 @@
+###############################################################
+# Relations
+# 
+# A relation is a predicate establishing some relationship between two objects
+# For example: a spatial-relationship such as in or right-of
+###############################################################
+
+insert-template binary-relation(handle, instance_of=binary-relation) {
+   part-of
+   component-part
+   cookable-by
+   cooks
+}
+
+insert-template binary-relation(handle, instance_of=spatial-relation) {
+   on
+   in
+}
+

@@ -1,4 +1,4 @@
-## turn-on.soar -- thor-soar: 2 proposals, 6 applications.
+## turn-on.soar -- thor-soar: 5 elaborations, 2 proposals, 6 applications.
 
 ## Propose turn-on.
 ## MEA Selection. How long a machine runs is not part of the desired: it is found by the duration elaborations below
@@ -292,6 +292,7 @@ sp {thor-soar*elaborate*operator*turn-on*duration*cook
               ^world <world>
               ^top-state.constants.food-cook-time <fct>)
    (<op> ^name turn-on
+         -^super-desired.object.event-time
          ^argument1 <machine-object>)
    (<machine-object> ^class << microwave toaster >>)
    (<world> ^in <in>)
@@ -311,6 +312,7 @@ sp {thor-soar*elaborate*operator*turn-on*duration*stove*direct
               ^world <world>
               ^top-state.constants.food-cook-time <fct>)
    (<op> ^name turn-on
+         -^super-desired.object.event-time
          ^argument1 <stoveknob-object>)
    (<stoveknob-object> ^class stoveknob
                        ^controls-object-handle <stoveburner-object-handle>)
@@ -332,6 +334,7 @@ sp {thor-soar*elaborate*operator*turn-on*duration*stove*indirect
               ^world <world>
               ^top-state.constants.food-cook-time <fct>)
    (<op> ^name turn-on
+         -^super-desired.object.event-time
          ^argument1 <stoveknob-object>)
    (<stoveknob-object> ^class stoveknob
                        ^controls-object-handle <stoveburner-object-handle>)
@@ -354,6 +357,7 @@ sp {thor-soar*elaborate*operator*turn-on*duration*coffee
               ^operator <op> +
               ^top-state.constants.brew-time <duration>)
    (<op> ^name turn-on
+         -^super-desired.object.event-time
          ^argument1.class coffeemachine)
 -->
    (<op> ^duration <duration>)
@@ -365,7 +369,20 @@ sp {thor-soar*elaborate*operator*turn-on*duration*dishwasher
               ^operator <op> +
               ^top-state.constants.dishwasher-time <duration>)
    (<op> ^name turn-on
+         -^super-desired.object.event-time
          ^argument1.class dishwasher)
+-->
+   (<op> ^duration <duration>)
+}
+
+## Elaborate turn-on duration requested: a time that an instruction states ("turn on the microwave for 40 seconds") takes the
+## place of the times above. Task learning (THOR-Soar's agent/itl) puts it on the desired object as ^event-time; no task
+## in the library has it (L20-048).
+sp {thor-soar*elaborate*operator*turn-on*duration*requested
+   (state <s> ^problem-space.name thor-world
+              ^operator <op> +)
+   (<op> ^name turn-on
+         ^super-desired.object.event-time <duration>)
 -->
    (<op> ^duration <duration>)
 }

@@ -1,12 +1,14 @@
 ## report-task-complete.soar -- thor-soar: 1 proposal, 1 application.
 
 ## Propose report-task-complete.
+## The substate's desireds are a copy of the operator's effect-desireds (agent-world generic-operator).
 sp {thor-soar*propose*report-task-complete
    (state <s> ^problem-space.name thor-world
               ^desireds <desireds>
               ^success <desireds>
               ^superstate.operator <ss-operator>)
-   (<ss-operator> ^effect-desireds <desireds>
+   (<desireds> ^copied-from <effect-desireds>)
+   (<ss-operator> ^effect-desireds <effect-desireds>
                   ^super-desired.completed-task <task>)
 -->
    (<s> ^operator <operator> + !)
