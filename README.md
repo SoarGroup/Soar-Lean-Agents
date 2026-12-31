@@ -64,6 +64,7 @@ Task agents that load `Soar/soar-library`.
 - `webtasks/`: tasks from the web with WorldSpec agents: `classic-ai/` (bridge-and-torch, Cheryl's birthday, guard patrol and tour, instant insanity, monkey and bananas, muddy children, tower of London, vacuum world, with English inputs for others), `csplib/`, `simon-tatham/` (including the mastermind agents); `WORLDSPEC-EXTENSIONS.md`.
 - `Families/`: the step 6 task agents in 14 families, each as the original program, the world-convention version and the version generated from English (`english/`), with the harness (`run.py`, `list.txt`, `caps.json`, `english-tools/`); see `Families/README.md`. `families-world-lean-2026-12-05.zip` holds the current familygen output; `families-soar-conv.zip` the originals brought into line with Soar-Conventions.
 - `STEP6/`: the blind round trip of 68 tasks (`Blind-Round-Trip-68.xlsx`, `blind-round-trip-68.zip`) and the step 6 package (`step6-consolidated-2026-11-08.zip`); these use the libraries of early November.
+- `PDDL/`: 14 classic planning domains with 308 problems, and the tools that turn PDDL into WorldSpec and Soar agents (`tools/run_pddl.py`). The generated agents are not stored.
 - `hps-tasks.zip`: PDDL task sets derived for replicating Langley, Barley and Meadows (2018): blocks world, five puzzle, kinship and logistics, 52 problems.
 - `io-reference-and-conventions.zip`: an input/output reference agent (`io-guess`) and `IO-Conventions-Proposed.md`.
 - `Issues-Priority-2026-11-15.xlsx`: open issues by priority (15 Nov; the live list is now the Soar – To-do sheet).
