@@ -1,6 +1,6 @@
 # World conventions for Soar programs, version 6
 
-Generated 31 December 2026, 14:42 by `gen_spec.py` from `World-Conventions-v6.xlsx` (728 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 31 December 2026, 14:43 by `gen_spec.py` from `World-Conventions-v6.xlsx` (728 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2755,13 +2755,13 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.11, p.112-113; §4.6.17, p.118; Manual §3.4.1, p.85; §4.6.11, p.112
 
-**L3-065** (Requirement, library: all programs, status: Accepted, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. When a rule is learned over a retrieval made in the substate, Soar traces back through the retrieval to its cue, for semantic and for episodic memory, so the learned rule tests the superstate knowledge that the cue was built from. It does not test what was recalled: the recalled structure is local to the substate, and a recalled value appears in the learned rule as a constant. Exceptions: L3-108 and L11-008 override this row. A result computed from what a retrieval in the substate returned (an action model, a stored value) is learned as usual; a result that stands for nothing having been found is not learned.
+**L3-065** (Requirement, library: all programs, status: Accepted, formerly RES-015) — A semantic or episodic retrieval may be made in the substate where learning occurs. Soar traces back through the retrieval to its cue, for semantic and for episodic memory, so the learned rule tests the superstate knowledge that the cue was built from. It does not test what was recalled: the recalled structure is local to the substate, and a recalled value appears in the learned rule as a constant. Where the answer to the same cue can change while the learned rule is in use (the location of an object, for example, but not the effects of an action), retrieve the knowledge in a higher state; the learned rule then tests the recalled structure itself.
 
-*Rationale:* The learned rule has no condition for the content of memory. It stays correct only as long as the same cue would recall the same answer. Semantic knowledge can be changed, new episodes can match the cue better, and activation can change which item is recalled. When the knowledge is retrieved in a higher state, the learned rule tests the recalled structure itself.
+*Rationale:* The learned rule has no condition for the content of memory. It stays correct only as long as the same cue would recall the same answer. Semantic knowledge can be changed, new episodes can match the cue better, and activation can change which item is recalled.
 
 *If violated:* A learned rule keeps giving an answer after memory has changed.
 
-*See:* related L3-108; L11-008 (these rows override this one)
+*See:* related L3-108; L11-008
 
 *Source:* Manual §4.6.13, p.113-114; Soar kernel, instantiation.cpp (make_architectural_instantiation_for_memory_system)
 
@@ -2999,7 +2999,7 @@ sp {missionaries-cannibals*apply*move-boat*people (state <s> ^operator <o> ^worl
 sp {task*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^name model-unknown) ... --> (<ev> ^symbolic-value partial-success)}
 ```
 
-*See:* related L3-064; L11-008; L3-065 (this row overrides it)
+*See:* related L3-064; L11-008; L3-065
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of L11-008
 
@@ -6282,7 +6282,7 @@ sp {blocks-world*model*unknown (state <s> ^operator <m> ^quiescence t) (<m> ^nam
 
 *Domain rationale:* Learning correctness; no domain content.
 
-*See:* related L3-064; L3-065 (this row overrides it); L0-094; L11-003; L14-068; L3-108 (general form)
+*See:* related L3-064; L3-065; L0-094; L11-003; L14-068; L3-108 (general form)
 
 *Source:* JL decision, 25 Nov 2026; analysis of blocks-world-epmem with chunk always (families run on library v2.47)
 
