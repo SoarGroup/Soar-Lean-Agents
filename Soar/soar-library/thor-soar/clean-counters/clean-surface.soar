@@ -1,9 +1,11 @@
-## clean-surface.soar -- thor-soar: 4 proposals.
+## clean-surface.soar -- thor-soar: 5 proposals.
 ## Shakers, sponge and paper towels go into a cabinet, food into the fridge, dishes and books onto the storage counter. The
 ## cabinet and the fridge are given by class and found by find-object (v2.66; before, by the handles of one kitchen).
+## The cabinet is an upper one if one is known (v2.84; as in THOR-Soar): with a low one open the agent is not mobile. "Upper"
+## has the limit of elaborations/mobile.soar, 1.5 m.
 
-## Propose clean-surface cabinet: any cabinet, for the first of these things.
-sp {thor-soar*propose*clean-counters*cabinet
+## Propose clean-surface cabinet upper: any upper cabinet, for the first of these things.
+sp {thor-soar*propose*clean-counters*cabinet*upper
    (state <s> ^name clean-counters
               ^superstate.operator.name clean-counters
               ^superstate.desireds.desired.storage-counter <storage-counter>
@@ -20,7 +22,42 @@ sp {thor-soar*propose*clean-counters*cabinet
     (<in2> ^argument1.class << papertowelroll peppershaker saltshaker dishsponge >>
            ^argument2 <cabinet>)
     (<cabinet> ^class cabinet
-               ^anchored true)}
+               ^anchored true
+               ^z >= 1.5)}
+   (<world> ^objects.object <cabinet2>)
+   (<cabinet2> ^class cabinet
+               ^anchored true
+               ^z >= 1.5
+               ^object-handle <cabinet-handle>)
+-->
+   (<s> ^operator <operator> + =)
+   (<operator> ^name clean-surface
+               ^desireds <desireds>)
+   (<desireds> ^desired-count 1
+                ^desired <desired>)
+   (<desired> ^in <desired-in-container>)
+   (<desired-in-container> ^argument1.object-handle <object-handle>
+                           ^argument2.object-handle <cabinet-handle>)
+}
+
+## Propose clean-surface cabinet: a cabinet by class, when no upper one is known.
+sp {thor-soar*propose*clean-counters*cabinet
+   (state <s> ^name clean-counters
+              ^superstate.operator.name clean-counters
+              ^superstate.desireds.desired.storage-counter <storage-counter>
+              ^world <world>)
+   (<world> ^objects.object <object>)
+   (<object> ^graspable true
+             ^class << papertowelroll peppershaker saltshaker dishsponge >> # soapbottle
+            -^broken true
+            -^sliced true
+             ^object-handle <object-handle>)
+  -{(<world> ^in <in>)
+    (<in> ^argument1.object-handle <object-handle>)}
+  -{(<world> ^objects.object <cabinet>)
+    (<cabinet> ^class cabinet
+               ^anchored true
+               ^z >= 1.5)}
 -->
    (<s> ^operator <operator> + =)
    (<operator> ^name clean-surface
@@ -36,7 +73,7 @@ sp {thor-soar*propose*clean-counters*cabinet
                 ^anchored false)
 }
 
-## Propose clean-surface cabinet used: the cabinet that already holds one of these things.
+## Propose clean-surface cabinet used: the upper cabinet that already holds one of these things.
 sp {thor-soar*propose*clean-counters*cabinet*used
    (state <s> ^name clean-counters
               ^superstate.operator.name clean-counters
@@ -55,6 +92,7 @@ sp {thor-soar*propose*clean-counters*cabinet*used
           ^argument2 <cabinet>)
    (<cabinet> ^class cabinet
               ^anchored true
+              ^z >= 1.5
               ^object-handle <cabinet-handle>)
 -->
    (<s> ^operator <operator> + =)

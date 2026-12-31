@@ -426,7 +426,7 @@ smem --add {
 (@220 ^type property ^property-handle relative-position ^instance-of multivalued-property ^value-class relative-position)
 (@219 ^type property ^property-handle cook-state ^instance-of multivalued-property ^value-class cook-state)
 (@403 ^type object-argument ^object @405)
-(@744 ^in @696 @697 @702 @705 @708 @713 @903 @904 @905)
+(@744 ^in @696 @697 @702 @705 @708 @713 @903 @904 @905 @910 @911)
 (@743 ^initial-in-relations @744)
 (@722 ^argument2 @662 ^argument1 @558)
 (@724 ^argument2 @662 ^argument1 @600)
@@ -454,7 +454,7 @@ smem --add {
 (@729 ^argument2 @614 ^argument1 @664)
 (@737 ^argument2 @570 ^argument1 @580)
 (@731 ^argument2 @614 ^argument1 @634)
-(@742 ^object @554 @556 @558 @560 @562 @564 @566 @568 @570 @572 @574 @576 @578 @580 @582 @584 @586 @588 @590 @592 @594 @596 @598 @600 @602 @604 @606 @608 @610 @612 @614 @616 @618 @620 @622 @624 @626 @628 @630 @632 @634 @636 @638 @640 @642 @644 @646 @648 @650 @652 @654 @656 @658 @660 @662 @664 @666 @668 @670 @672 @674 @676 @678 @680 @682 @684 @686 @688 @690 @692 @694 @698 @700 @703 @706 @709 @711 @900 @901 @902)
+(@742 ^object @554 @556 @558 @560 @562 @564 @566 @568 @570 @572 @574 @576 @578 @580 @582 @584 @586 @588 @590 @592 @594 @596 @598 @600 @602 @604 @606 @608 @610 @612 @614 @616 @618 @620 @622 @624 @626 @628 @630 @632 @634 @636 @638 @640 @642 @644 @646 @648 @650 @652 @654 @656 @658 @660 @662 @664 @666 @668 @670 @672 @674 @676 @678 @680 @682 @684 @686 @688 @690 @692 @694 @698 @700 @703 @706 @709 @711 @900 @901 @902 @906 @907 @908 @909)
 (@741 ^object-handle none)
 (@572 ^recyclable true ^category can ^object-handle Can16 ^mass 1.000000 ^anchored true ^z 1.151821 ^x -0.431791 ^y 0.175114 ^graspable true ^visible true ^derived-from-input @573 ^smem-stored true ^class can ^reachable true ^material metal ^in-view true ^liquid-contents none ^fill-amount empty ^confirmed true ^size-y 0.102514 ^grabbed false ^size-z 0.103636 ^size-x 0.125588 ^temperature room-temp ^fillable true)
 (@574 ^moveable true ^category shelvingunit ^object-handle ShelvingUnit61 ^mass 22.000000 ^anchored true ^z 0.742258 ^x 1.751010 ^y -2.560003 ^visible true ^derived-from-input @575 ^smem-stored true ^class shelvingunit ^reachable false ^material wood ^in-view true ^confirmed true ^size-y 0.466141 ^size-z 1.484479 ^size-x 0.939392 ^temperature room-temp)
@@ -469,6 +469,13 @@ smem --add {
 (@592 ^category cabinet ^object-handle Cabinet10 ^anchored true ^z 0.495000 ^x -1.103912 ^y -2.388200 ^visible true ^derived-from-input @593 ^smem-stored true ^class cabinet ^reachable false ^in-view true ^openable true ^open false ^confirmed true ^receptacle true ^size-y 0.430600 ^size-z 0.750000 ^size-x 0.777824 ^temperature room-temp)
 (@594 ^category stoveknob ^object-handle StoveKnob75 ^anchored true ^z 0.889319 ^x -0.457000 ^y -2.179681 ^controls-object-handle StoveBurner72 ^visible true ^derived-from-input @595 ^smem-stored true ^class stoveknob ^reachable false ^in-view true ^activatable true ^activated false ^confirmed true ^size-y 0.082137 ^size-z 0.082137 ^size-x 0.075117 ^temperature room-temp)
 (@596 ^category papertowelroll ^object-handle PaperTowelRoll50 ^mass 0.220000 ^anchored true ^z 1.007484 ^x -2.070709 ^y -0.816400 ^visible true ^derived-from-input @597 ^smem-stored true ^class papertowelroll ^reachable true ^material paper ^in-view true ^confirmed true ^size-y 0.065047 ^grabbed false ^size-z 0.214944 ^size-x 0.077642 ^temperature room-temp)
+(@907 ^accessible true ^anchored true ^category potato ^class potato
+         ^confirmed true ^cook-state raw ^cookable true ^cooks-on-stove true
+         ^dirty true ^grabbed false ^graspable true ^in-view true
+         ^mass 0.180000 ^material food ^object-handle Potato54 ^reachable true
+         ^size-x 0.090776 ^size-y 0.090776 ^size-z 0.065899 ^sliceable true
+         ^sliced false ^smem-stored true ^temperature room-temp ^visible true
+         ^x -1.983122 ^y 0.154975 ^z 1.677947)
 (@600 ^category potato ^object-handle Potato55 ^mass 0.180000 ^anchored true ^sliceable true ^z 0.932945 ^x -1.657832 ^y -2.150615 ^cookable true ^graspable true ^visible true ^derived-from-input @601 ^smem-stored true ^class potato ^reachable false ^material food ^in-view true ^sliced false ^dirty false ^confirmed true ^cook-state raw ^size-y 0.090776 ^grabbed false ^size-z 0.065890 ^size-x 0.090776 ^temperature room-temp ^cooks-on-stove true)
 (@598 ^category drawer ^object-handle Drawer32 ^anchored true ^z 0.603908 ^x -1.732636 ^y -0.197000 ^visible true ^derived-from-input @599 ^smem-stored true ^class drawer ^reachable true ^in-view true ^openable true ^open false ^confirmed true ^receptacle true ^size-y 0.409787 ^size-z 0.315745 ^size-x 0.390051 ^temperature room-temp)
 (@604 ^category spatula ^object-handle Spatula65 ^mass 0.065000 ^anchored true ^z 0.907889 ^x 0.411599 ^y -2.405639 ^graspable true ^visible true ^derived-from-input @605 ^smem-stored true ^class spatula ^reachable false ^material metal plastic ^in-view true ^confirmed true ^size-y 0.297630 ^grabbed false ^size-z 0.018295 ^size-x 0.115484 ^temperature room-temp)
@@ -527,6 +534,12 @@ smem --add {
 (@708 ^argument2 @654 ^argument1 @706 ^argument1-class cup ^smem-stored true ^type relation ^relation in)
 (@705 ^argument2 @622 ^argument1 @703 ^argument1-class plate ^smem-stored true ^type relation ^relation in)
 (@706 ^category cup ^object-handle Cup24 ^accessible true ^mass 0.400000 ^anchored true ^z 1.715889 ^x 0.371361 ^y -2.579554 ^graspable true ^visible true ^derived-from-input @707 ^dirtyable true ^smem-stored true ^class cup ^reachable true ^material glass ^in-view true ^liquid-contents none ^fill-amount empty ^open true ^dirty false ^confirmed true ^receptacle true ^broken false ^breakable true ^size-y 0.084822 ^grabbed false ^size-z 0.141786 ^size-x 0.085176 ^temperature room-temp ^fillable true)
+(@909 ^anchored true ^category stool ^class stool ^confirmed true
+         ^in-view true ^mass 3.180000 ^material wood ^moveable true
+         ^object-handle Stool68 ^reachable true ^size-x 0.522305
+         ^size-y 0.665235 ^size-z 0.756553 ^smem-stored true
+         ^temperature room-temp ^visible true ^x 0.739583 ^y 0.564933
+         ^z 0.378284)
 (@709 ^moveable true ^category stool ^object-handle Stool69 ^mass 3.180000 ^anchored true ^z 0.378265 ^x 0.698646 ^y -0.511916 ^visible true ^derived-from-input @710 ^smem-stored true ^class stool ^reachable true ^material wood ^in-view true ^confirmed true ^size-y 0.683505 ^size-z 0.756514 ^size-x 0.586359 ^temperature room-temp)
 (@711 ^recyclable true ^category winebottle ^object-handle WineBottle84 ^accessible true ^mass 1.200000 ^anchored true ^z 1.807901 ^x -1.000998 ^y -2.583828 ^graspable true ^visible true ^derived-from-input @712 ^smem-stored true ^class winebottle ^reachable true ^material glass ^in-view true ^liquid-contents wine ^fill-amount full ^confirmed true ^broken false ^breakable true ^size-y 0.088200 ^grabbed false ^size-z 0.325805 ^size-x 0.088207 ^temperature room-temp ^fillable true)
 (@900 ^accessible true ^activatable false ^activated false ^anchored true
@@ -548,11 +561,24 @@ smem --add {
          ^object-handle Egg36 ^reachable true ^size-x 0.059045
          ^size-y 0.073024 ^size-z 0.056226 ^sliceable true ^temperature cold
          ^visible true ^x -2.039734 ^y 1.244375 ^z 0.812322)
+(@906 ^accessible true ^anchored true ^category dishsponge ^class dishsponge
+         ^confirmed true ^grabbed false ^graspable true ^in-view true
+         ^mass 0.030000 ^material sponge ^object-handle DishSponge25
+         ^reachable true ^size-x 0.127752 ^size-y 0.154587 ^size-z 0.116622
+         ^smem-stored true ^temperature room-temp ^visible true ^x -1.924621
+         ^y -1.712229 ^z 0.630587)
+(@908 ^anchored true ^category sink ^class sink ^confirmed true ^in-view true
+         ^object-handle Sink62 ^reachable false ^size-x 0.510201
+         ^size-y 0.806001 ^size-z 0.894000 ^smem-stored true
+         ^temperature room-temp ^visible true ^x -1.906100 ^y -1.487000
+         ^z 0.447000)
+(@910 ^argument2 @650 ^argument1 @906 ^argument1-class dishsponge ^smem-stored true ^type relation ^relation in)
+(@911 ^argument2 @556 ^argument1 @907 ^argument1-class potato ^smem-stored true ^type relation ^relation in)
 (@903 ^argument2 @554 ^argument1 @900 ^argument1-class carrot ^smem-stored true ^type relation ^relation in)
 (@904 ^argument2 @554 ^argument1 @901 ^argument1-class carrot ^smem-stored true ^type relation ^relation in)
 (@905 ^argument2 @554 ^argument1 @902 ^argument1-class egg ^smem-stored true ^type relation ^relation in)
 (@713 ^argument2 @636 ^argument1 @711 ^argument1-class winebottle ^smem-stored true ^type relation ^relation in)
-(@714 ^objects @742 ^room-name kitchen ^holding-object @741 ^in @696 @697 @702 @705 @708 @713 @903 @904 @905 ^on @715 @716 @717 @718 @719 @720 @721 @722 @723 @724 @725 @726 @727 @728 @729 @730 @731 @732 @733 @734 @735 @736 @737 @738 @739 @740 ^scene-name FloorPlan1_physics)
+(@714 ^objects @742 ^room-name kitchen ^holding-object @741 ^in @696 @697 @702 @705 @708 @713 @903 @904 @905 @910 @911 ^on @715 @716 @717 @718 @719 @720 @721 @722 @723 @724 @725 @726 @727 @728 @729 @730 @731 @732 @733 @734 @735 @736 @737 @738 @739 @740 ^scene-name FloorPlan1_physics)
 (@305 ^type action ^argument-count 1 ^instance-of action-command ^argument1 @306 ^action-handle pick-up ^operator-name pick-up-command)
 (@306 ^name object ^type object-argument ^object @307)
 (@308 ^type action ^argument-count 1 ^instance-of action-command ^argument1 @309 ^action-handle put-down ^operator-name put-down-command)
@@ -571,7 +597,7 @@ smem --add {
 (@51 ^super-class @2 ^class-handle appliance-part ^type class)
 (@50 ^super-class @42 ^class-handle dishwasher ^type class ^affordance @184 @185 @186)
 (@46 ^super-class @42 ^class-handle toaster ^type class ^cooks @36 ^affordance @184 @186 @190 @192)
-(@178 ^id thor-soar-classes ^class @26 @27 @28 @29 @31 @32 @33 @34 @35 @36 @38 @39 @41 @43 @44 @45 @46 @47 @48 @49 @50 @52 @53 @55 @56 @57 @58 @61 @62 @63 @64 @65 @66 @67 @68 @69 @70 @71 @72 @74 @75 @76 @77 @78 @79 @80 @81 @82 @83 @85 @86 @87 @88 @89 @90 @91 @92 @94 @96 @98 @99 @101 @102 @103 @105 @106 @107 @108 @109 @111 @112 @113 @114 @115 @116 @117 @118 @119 @120 @121 @122 @123 @124 @125 @126 @127 @128 @130 @131 @132 @133 @134 @135 @136 @137 @138 @139 @144 @146 @148 @149 @150 @151 @152 @153 @154 @155 @157 @158 @159 @160 @163 @165 @166 @167 @168 @169 @170 @171 @172 @173 @174 @175 @177 @193)
+(@178 ^id thor-soar-classes ^class @26 @27 @28 @29 @31 @32 @33 @34 @35 @36 @38 @39 @41 @43 @44 @45 @46 @47 @48 @49 @50 @52 @53 @55 @56 @57 @58 @60 @61 @62 @63 @64 @65 @66 @67 @68 @69 @70 @71 @72 @74 @75 @76 @77 @78 @79 @80 @81 @82 @83 @85 @86 @87 @88 @89 @90 @91 @92 @94 @96 @98 @99 @101 @102 @103 @105 @106 @107 @108 @109 @111 @112 @113 @114 @115 @116 @117 @118 @119 @120 @121 @122 @123 @124 @125 @126 @127 @128 @130 @131 @132 @133 @134 @135 @136 @137 @138 @139 @144 @146 @148 @149 @150 @151 @152 @153 @154 @155 @157 @158 @159 @160 @163 @165 @166 @167 @168 @169 @170 @171 @172 @173 @174 @175 @177 @193)
 (@177 ^super-class @2 ^class-handle pillow ^type class ^affordance @179)
 (@298 ^type concept-slot ^default @227)
 (@296 ^name direction ^type concept-argument ^concept @298)
@@ -588,7 +614,7 @@ smem --add {
 (@57 ^super-class @54 ^class-handle pot ^type class ^affordance @179 @182 @184 @188)
 (@53 ^super-class @51 ^part-of @47 ^class-handle stoveknob ^type class ^affordance @186)
 (@55 ^super-class @54 ^class-handle spatula ^type class ^affordance @179)
-(@60 ^super-class @59 ^class-handle papertowlroll ^type class)
+(@60 ^super-class @59 ^class-handle papertowelroll ^type class ^affordance @179)
 (@59 ^super-class @2 ^class-handle cleaning-product ^type class)
 (@87 ^super-class @86 ^class-handle winebottle ^type class ^affordance @179 @187 @188 @191)
 (@88 ^super-class @84 ^class-handle kettle ^type class ^affordance @179 @185 @188)

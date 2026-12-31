@@ -377,6 +377,7 @@ sp {thor-soar*apply*operator*external*perform-action*argument2*no-handle2
                ^argument1 <gated>)
     (<gated> ^well-positioned false
             -^approached-for-action true)}
+  -(<operator> ^content-range > 200)                # the same file: a low container whose content is out of reach
 -->
    (log 1 (crlf) |Apply | <operator-name> |: | <argument1-handle> |, | <argument2> |, action: | <action-handle> | external.|)
    (<output> ^perform-action <perform>)
