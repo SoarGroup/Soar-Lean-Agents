@@ -1,4 +1,4 @@
-## reidentify-objects.soar -- thor-soar: 30 elaborations.
+## reidentify-objects.soar -- thor-soar: 31 elaborations.
 ## Port from THOR-Soar (agent 2.1.0 and 2.1.5), 28 Dec 2026. Off unless the connector asks for it.
 ## Re-identifying objects when perception gives them a new handle.
 ## With the connector setting reidentify_objects = true (only with frustum culling),
@@ -538,6 +538,10 @@ sp {thor-soar*elaborate*reidentify*output-link*handle-map*entry
 ## percept there can be it: its location becomes unknown.
 ## Only for objects it has seen before (^percept-handle): a location from smem alone
 ## is not a reliable enough expectation (e.g. a wall microwave above the camera's view).
+## Not for an object in a receptacle that has no door, such as a toaster (v2.86, 31 Dec 2026). It is there because the agent
+## put it there or saw it there, and what is in such a receptacle is easily missed: with vision, the detector lost the bread
+## slice when it was toasted, and the agent forgot where its toast was. The agent picks it up from memory
+## (elaborations/reachable.soar); only when that is refused twice is the location unknown (the rule after this one).
 sp {thor-soar*elaborate*reidentify*look-at*not-seen-where-expected
    :o-support
    (state <s> ^problem-space.name thor-world
@@ -556,6 +560,11 @@ sp {thor-soar*elaborate*reidentify*look-at*not-seen-where-expected
   -{(<s> ^scene.in <in>)                 # can't be seen inside a closed container
     (<in> ^argument1 <object>
           ^argument2.open false)}
+  -{(<s> ^scene.in <in2>)                # in a toaster, a pan, a sink: see above (v2.86)
+    (<in2> ^argument1 <object>
+           ^argument2 <receptacle>)
+    (<receptacle> ^receptacle true
+                 -^openable true)}
   -{(<s> ^reid.percept.candidate <c>)
     (<c> ^object <object>
          ^within true)}
@@ -569,7 +578,39 @@ sp {thor-soar*elaborate*reidentify*look-at*not-seen-where-expected
              ^anchored false)
 }
 
-## It is no longer in or on what it was in or on
+## Elaborate reidentify pick-up not-where-expected: the connector refused to pick up an object from memory, also after the
+## agent walked up to it (^memory-reach-retried): it is not where the agent last knew it (v2.86).
+sp {thor-soar*elaborate*reidentify*pick-up*not-where-expected
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^flags.reidentify-objects true
+              ^io.output-link.perform-action <pa>
+              ^scene.objects.object <object>)
+   (<pa> ^name pick-up
+         ^argument1 <handle>
+         ^status error)
+   (<object> ^object-handle <handle>
+             ^percept-handle
+             ^memory-reach-retried true
+            -^derived-from-input
+             ^x <x> ^y <y> ^z <z>
+            -^location-unknown true)
+-->
+   (log 1 (crlf) |Not where expected: | <handle> | - pick-up refused twice, location now unknown|)
+   (<object> ^location-unknown true
+             ^not-seen-where-expected true
+             ^last-x <x> ^last-y <y> ^last-z <z>
+             ^x <x> - ^y <y> - ^z <z> -
+             ^anchored true -
+             ^anchored false)
+}
+
+## It is no longer in or on what it was in or on. The rules that make these relations and ^contains-object-handle from the
+## input-link leave such an object alone, and the last rule here waits until the input-link no longer lists the object (v2.86).
+## When an object goes out of view, its container still lists it until the next command. The rules then made and removed the
+## same relations in every elaboration cycle, the look-ahead copies of the world changed with them, and Soar threw each
+## evaluation away and started it again without end.
 sp {thor-soar*elaborate*reidentify*location-unknown*remove-relation
    :o-support
    (state <s> ^problem-space.name thor-world
@@ -592,7 +633,8 @@ sp {thor-soar*elaborate*reidentify*location-unknown*remove-contains
               ^scene.objects.object <container> <object>)
    (<object> ^location-unknown true
              ^object-handle <handle>)
-   (<container> ^contains-object-handle <handle>)
+   (<container> ^contains-object-handle <handle>
+               -^derived-from-input.contains-object-handle <handle>)
 -->
    (<container> ^contains-object-handle <handle> -)
 }

@@ -3,6 +3,26 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.86 — A toasted slice that vision misses in the toaster is not lost; no endless look-ahead after an object is lost (candidate, 31 December 2026)
+
+- **Why** (JL, 31 Dec 2026: "looks like a problem in make-toast-on-plate-plate-on-counter-..."). After the toaster stopped, the agent looked at the slice, printed "Not where expected: BreadSliced_p262 - location now unknown", and then evaluated toast, find-object and assume-successful-grounding again and again without end. Thor-Soar, view frustum, vision and re-identification on.
+- **Cause 1, the slice is lost.** With vision, the detector can miss the toasted slice in the toaster. The agent then took its location as unknown, although it had put the slice there itself.
+- **Cause 2, the endless look-ahead.** It is not ever deeper recursion, so the limit on the evaluation depth does not stop it: one evaluation is thrown away and started again. When an object goes out of view, the input-link still lists it in its container until the next command. The rules that make ^on, ^in and ^contains-object-handle from the input-link and the rules that remove them from an object whose location is unknown undid each other in every elaboration cycle (up to max-elaborations). The copy of the world in the look-ahead changed with them, and Soar removed the evaluation's substate each time.
+- **Change** (thor-soar):
+  - *reidentify*look-at*not-seen-where-expected leaves an object alone that is in a receptacle without a door (toaster, pan, sink). The agent picks it up from memory.
+  - New rule *reidentify*pick-up*not-where-expected: if that pick-up is refused, also after walking up to it, the location is unknown. An object that is really gone is still found out this way.
+  - *elaborate*on-location and *in-container*frustum*true do not make a relation for an object whose location is unknown, and *location-unknown*remove-contains waits until the input-link no longer lists the object in the container.
+- **Not a loss from the switch to this library (v2.85)**: THOR-Soar's fixes 2.2.13 to 2.2.15 are all here (v2.76, v2.77), and THOR-Soar's own last agent also loses the slice and then gets stuck.
+- **Tests** (31 Dec 2026).
+  - The task of the trace in AI2-THOR 5.0.0 with JL's flags and the toasted slice hidden in the toaster, in place of a detector that misses it. v2.85 repeats the endless look-ahead of the trace with seed 3, and finishes none of seeds 1 to 9 when only one slice is detected and it is hidden as soon as it is toasted. v2.86 succeeds in all 9 runs: seeds 1, 3, 5, 7 and 9 with one slice detected (seed 3 twice), seeds 2 and 11 with all slices, and seed 3 on Soar-Rust.
+  - make-toast-on-plate, make-toast-then-toast-on-plate and make-toast-then-on-plate-then-plate-on-countertop, set up the same way, seed 3: v2.85 finishes none within 600 decisions, v2.86 all three.
+  - The slice really taken out of the toaster, seed 3: the agent finds out when the pick-up is refused twice, looks around the room for that slice and reports that the task failed. It does not take another slice instead. v2.85 goes on to the limit of 600 decisions.
+  - The 84 tasks in THOR's internal simulator, seed 1, frustum off, on, and on with re-identification, against v2.85: the same outcome, actions and decisions in all 252 pairs.
+  - cook-potato-class-stove and cook-potato-microwave in AI2-THOR with nothing hidden: both succeed as before.
+- **Known limit**: when a slice is really gone and the other seven are in view, the look-ahead in anchor-info-existing-object can run out of memory (seed 2 with the slice taken away; v2.85 does it too, seeds 2 and 11, when it loses the slice). The cause was not looked into.
+- **Not done**: runs with the YOLO weights. The library test set was not run, because it does not load Thor-Soar and nothing else changed.
+- **Found, not changed**: *assume-successful-grounding*sliced gives a slice that is known from memory a second value of ^cook-state, ^looked-at and ^reachable instead of replacing the old one.
+
 ## v2.85 — THOR-Soar loads this library; language and task learning run on it (candidate, 31 December 2026)
 
 - **Why** (JL, 31 Dec 2026: "I want only one copy of the libraries and I want thor-soar to reference that and ensure that everything that was in the thor-soar libraries that was new was migrated"). THOR-Soar's own default-world, thor-soar, smem and smem-knowledge are deleted in the pull request that goes with this one; every THOR-Soar agent loads soar-library.soar and thor.soar from here.
