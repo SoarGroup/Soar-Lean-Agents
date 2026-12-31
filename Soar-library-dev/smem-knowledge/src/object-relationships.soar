@@ -1,0 +1,39 @@
+
+##### PART RELATIONSHIP
+
+# Adds links to/from part to parent entity
+#   (@part ^part-of @parent)
+#   (@parent ^component-part @part)
+insert-template symmetric-object-relation(class1_handle, class2_handle, forward_edge=part-of, back_edge=component-part) {
+   shelf, shelvingunit
+
+   sinkbasin, sink
+   faucet, sink
+
+   stoveburner, stove
+   stoveknob, stove
+
+   bathtubbasin, bathtub
+
+   desktop, desk
+
+   floor, room
+   wall, room
+   ceiling, room
+   window, room
+   door, room
+   lightswitch, room
+}
+
+##### COOKS RELATIONSHIP
+
+# Adds links to/from cookable object to thing that cooks it
+#   (@food ^cookable-by @device)
+#   (@device ^cooks @food)
+insert-template symmetric-object-relation(class1_handle, class2_handle, forward_edge=cookable-by, back_edge=cooks) {
+   breadsliced, toaster
+   eggcracked, stove
+   potato, microwave
+   potatosliced, stove
+}
+

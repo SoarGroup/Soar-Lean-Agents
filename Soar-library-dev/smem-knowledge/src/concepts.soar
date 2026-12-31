@@ -1,0 +1,108 @@
+############################## SPATIAL DIRECTIONS ###############################
+
+# 4 Cardinal Directions NSEW
+smem --add {
+   (@concept-north ^concept-handle north ^instance-of cardinal-direction ^dx  0.0 ^dy  1.0)
+   (@concept-south ^concept-handle south ^instance-of cardinal-direction ^dx  0.0 ^dy -1.0)
+   (@concept-east  ^concept-handle east  ^instance-of cardinal-direction ^dx  1.0 ^dy  0.0)
+   (@concept-west  ^concept-handle west  ^instance-of cardinal-direction ^dx -1.0 ^dy  0.0)
+}
+
+# Relative Directions (forward, right, left, behind, backward, up, down)
+smem --add {
+   (@concept-forward  ^concept-handle forward  ^instance-of relative-direction ^yaw-degrees   0.0)
+   (@concept-right    ^concept-handle right    ^instance-of relative-direction ^yaw-degrees  90.0)
+   (@concept-left     ^concept-handle left     ^instance-of relative-direction ^yaw-degrees -90.0)
+   (@concept-behind   ^concept-handle behind   ^instance-of relative-direction ^yaw-degrees 180.0)
+   (@concept-backward ^concept-handle backward ^instance-of relative-direction ^yaw-degrees 180.0)
+   (@concept-up       ^concept-handle up       ^instance-of relative-direction ^pitch-degrees 90.0)
+   (@concept-down     ^concept-handle down     ^instance-of relative-direction ^pitch-degrees -90.0)
+}
+
+# Relative Positions (used for stove)
+insert-template object-feature(handle, instance_of=relative-position, property=relative-position) {
+   front-left
+   front-right
+   back-left
+   back-right
+}
+
+
+############################### UNITS OF MEASURE ####################
+insert-template concept(handle, instance_of=unit-of-measure) {
+   meters
+   feet
+   inches
+   centimeters
+   seconds
+   milliseconds
+}
+
+############################## OBJECT FEATURES ###############################
+
+######## Size (small, medium, large)
+insert-template object-feature(handle, instance_of=object-feature, property=size) {
+   small
+   medium
+   large
+}
+
+######## Colors (red, green, blue, etc)
+insert-template object-feature(handle, instance_of=object-feature, property=color) {
+   red
+   orange
+   yellow
+   green
+   blue
+   purple
+   brown
+   white
+   gray
+   black
+}
+
+####### Materials (metal, wood, plastic)
+insert-template object-feature(handle, instance_of=object-feature, property=material) {
+   metal
+   wood
+   plastic
+   glass
+   ceramic
+   stone
+   fabric
+   rubber
+   food
+   paper
+   wax
+   soap
+   sponge
+   organic
+}
+
+####### Temperature
+insert-template object-feature(handle, instance_of=object-feature, property=temperature) {
+   hot
+   cold
+   room-temp
+}
+
+####### Cook State
+insert-template object-feature(handle, instance_of=object-feature, property=cook-state) {
+   raw
+   cooked
+   burnt
+}
+
+###### Fill Amount
+insert-template object-feature(handle, instance_of=object-feature, property=fill-amount) {
+   full
+   empty
+}
+
+############################### LIQUIDS ###############################
+insert-template object-feature(handle, instance_of=liquid, property=liquid-contents) {
+   water
+   coffee
+   wine
+}
+

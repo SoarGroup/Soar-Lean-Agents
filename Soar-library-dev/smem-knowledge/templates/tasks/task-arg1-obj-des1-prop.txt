@@ -1,0 +1,39 @@
+# Task network for a task with 1 object argument and 1 property desired
+(@operator-task-${task_handle} ^instance-of composite-operator 
+       ^operator-handle task-${task_handle} 
+       ^argument-count 1 
+       ^argument1 <argument1>
+       ^applicability <applicability>
+       ^preconditions <preconditions>
+       ^effect-desireds <effects>
+       ^achieves-desireds <achieves>)
+
+  (<argument1> ^type object-argument
+               ^object-slot <object-slot1>)
+    (<object-slot1> ^type object-slot)
+
+  (<applicability> ^type predicate-set ^predicate-count 0)
+
+  (<preconditions> ^type predicate-set ^predicate-count 1
+                   ^predicate <precond-pred1>)
+   (<precond-pred1> ^type property-predicate
+                    ^object-slot <object-slot1>
+                    ^property @property-anchored
+                    ^value true)
+
+  (<effects> ^type predicate-set ^predicate-count 1
+             ^predicate <effect-pred1>)
+    (<effect-pred1> ^type property-predicate
+                    ^object-slot <object-slot1>
+                    ^property @property-${property_handle}
+                    ^value ${property_value})
+
+  (<achieves> ^type predicate-set ^predicate-count 1
+              ^predicate <achieve1>)
+  (<achieve1> ^type task-predicate
+              ^usage achieves-desired
+              ^reference-task-handle ${task_handle}
+              ^argument-count 1
+              ^argument1 <task-arg1>)
+    (<task-arg1> ^type object-argument
+                 ^object-slot <object-slot1>)

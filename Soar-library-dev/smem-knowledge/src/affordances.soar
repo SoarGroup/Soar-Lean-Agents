@@ -1,0 +1,291 @@
+
+# Adding set of all object classes used in thor soar (for efficient retrieval of affordances)
+smem --add {
+   (@thor-soar-classes ^id thor-soar-classes)
+}
+
+insert-template property(handle, instance_of=affordance, value_type=boolean) {
+   graspable
+   cookable
+   cooks
+   toasts
+   dirtyable
+   surface
+   receptacle
+   openable
+   activatable
+   breakable
+   fillable
+   sliceable
+   moveable
+   recyclable
+}
+
+# Affordances
+#   Adds an affordance relationship onto the class
+#   (@class ^affordance graspable)
+#
+# Note: it is assumed all subclasses will inherit this affordance
+#    without being explicitly specified
+
+# Affordance cooks - Objects that can cook another object
+insert-template affordance-relationship(class, affordance=cooks) {
+   microwave
+   stove
+   oven
+}
+
+insert-template affordance-relationship(class, affordance=toasts) {
+   toaster
+}
+
+insert-template affordance-relationship(class, affordance=graspable) {
+  alarmclock
+  aluminumfoil
+  apple
+  applesliced
+  baseballbat
+  basketball
+  book
+  boots
+  bottle
+  bowl
+  box
+  bread
+  breadsliced
+  butterknife
+  can
+  candle
+  cd
+  cellphone
+  cloth
+  creditcard
+  cup
+  dishsponge
+  dumbbell
+  egg
+  eggcracked
+  fork
+  handtowel
+  kettle
+  keychain
+  knife
+  ladle
+  laptop
+  lettuce
+  lettucesliced
+  mug
+  newspaper
+  pan
+  papertowelroll
+  pen
+  pencil
+  peppershaker
+  pillow
+  plate
+  plunger
+  pot
+  potato
+  potatosliced
+  remotecontrol
+  saltshaker
+  scrubbrush
+  soapbar
+  soapbottle
+  spatula
+  spoon
+  spraybottle
+  statue
+  tabletopdecor
+  teddybear
+  tennisracket
+  tissuebox
+  toiletpaper
+  tomato
+  tomatosliced
+  towel
+  vase
+  watch
+  wateringcan
+  winebottle
+}
+
+insert-template affordance-relationship(class, affordance=sliceable) {
+  apple
+  bread
+  egg
+  lettuce
+  potato
+  tomato
+}
+
+insert-template affordance-relationship(class, affordance=surface) {
+  coffeetable
+  countertop
+  desk
+  diningtable
+  plate
+  shelf
+  sidetable
+}
+
+insert-template affordance-relationship(class, affordance=receptacle) {
+  armchair
+  bathtub
+  bathtubbasin
+  bed
+  bowl
+  box
+  cabinet
+  coffeemachine
+  cup
+  dishwasher
+  drawer
+  dresser
+  fridge
+  garbagecan
+  handtowelholder
+  laundryhamper
+  microwave
+  mug
+  ottoman
+  pan
+  pot
+  recyclingbin
+  safe
+  sink
+  sinkbasin
+  sofa
+  stoveburner
+  toaster
+  toilet
+  toiletpaperhanger
+  towelholder
+  tvstand
+}
+
+insert-template affordance-relationship(class, affordance=moveable) {
+  armchair
+  chair
+  coffeemachine
+  coffeetable
+  desk
+  desklamp
+  desktop
+  diningtable
+  dogbed
+  dresser
+  floorlamp
+  footstool
+  garbagebag
+  garbagecan
+  houseplant
+  laundryhamper
+  microwave
+  ottoman
+  recyclingbin
+  roomdecor
+  safe
+  shelvingunit
+  sidetable
+  sofa
+  stool
+  television
+  toaster
+  tvstand
+  vacuumcleaner
+}
+
+insert-template affordance-relationship(class, affordance=dirtyable) {
+  bed
+  bowl
+  cloth
+  cup
+  mirror
+  mug
+  pan
+  plate
+  pot
+}
+
+insert-template affordance-relationship(class, affordance=openable) {
+  blinds
+  book
+  box
+  cabinet
+  dishwasher
+  drawer
+  fridge
+  kettle
+  laptop
+  microwave
+  safe
+  showercurtain
+  showerdoor
+  toilet
+}
+
+insert-template affordance-relationship(class, affordance=fillable) {
+  bottle
+  bowl
+  can
+  cup
+  houseplant
+  kettle
+  mug
+  pot
+  wateringcan
+  winebottle
+}
+
+insert-template affordance-relationship(class, affordance=breakable) {
+  bottle
+  bowl
+  cellphone
+  cup
+  egg
+  laptop
+  mirror
+  mug
+  plate
+  showerdoor
+  showerglass
+  statue
+  television
+  vase
+  window
+  winebottle
+}
+
+insert-template affordance-relationship(class, affordance=cookable) {
+  breadsliced
+  eggcracked
+  potato
+  potatosliced
+}
+
+insert-template affordance-relationship(class, affordance=activatable) {
+  candle
+  cellphone
+  coffeemachine
+  dishwasher
+  desklamp
+  faucet
+  floorlamp
+  laptop
+  lightswitch
+  microwave
+  showerhead
+  stoveburner
+  stoveknob
+  television
+  toaster
+}
+
+insert-template affordance-relationship(class, affordance=recyclable) {
+  aluminumfoil
+  bottle
+  can
+  newspaper
+  winebottle
+}

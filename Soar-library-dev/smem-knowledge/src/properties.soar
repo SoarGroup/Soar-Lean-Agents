@@ -1,0 +1,58 @@
+####### Boolean Properties
+# These are assertions about an object (true or false)
+# These have a mapping to a state property and value, 
+#   which are the expected representations in working memory
+# (Example: off is mapped to ^activated false on the state)
+insert-template boolean-property(property, state_property, state_value) {
+   on, activated, true 
+   activated, activated, true 
+   running, activated, true 
+   off, activated, false 
+   deactivated, activated, false 
+
+   broken, broken, true 
+
+   dirty, dirty, true 
+   clean, dirty, false 
+
+   held, is-grabbed, true 
+   grabbed, is-grabbed, true 
+
+   open, open, true 
+   closed, open, false 
+   shut, open, false 
+
+   reachable, reachable, true 
+   anchored, anchored, true
+   unknown, anchored, false
+
+   used-up, used-up, true 
+
+   sliced, sliced, true 
+
+   moving, moving, true 
+   stopped, moving, false 
+
+   clear, clear, true
+}
+
+###### Float Properties
+
+# Mass
+insert-template property(handle, instance_of=float-property) {
+      mass
+}
+
+###### Multi-Valued Properties
+# (The property has many different possible values, such as color)
+insert-template property(handle, instance_of=multivalued-property) {
+   class
+   size
+   color
+   material
+   liquid-contents
+   temperature
+   cook-state
+   relative-position
+}
+

@@ -1,4 +1,4 @@
-## external-operator-application.soar -- thor-soar: 4 elaborations, 16 applications.
+## external-operator-application.soar -- thor-soar: 5 elaborations, 16 applications.
 
 
 ## Apply look-at-point -> sets perform-action, object, x ....
@@ -126,6 +126,32 @@ sp {thor-soar*apply*operator*task*create*completed-task*world*action
                ^super-desired.completed-task <task>)
    (<output> ^perform-action <perform>)
    (<perform> ^name <action-handle>
+              ^status success)
+-->
+   (<world> ^completed-task <task>)
+}
+
+## Elaborate task slice success -> sets completed-task.
+## A task whose effect is that an object is sliced is complete when the slice command succeeds. The object is then gone, so
+## neither the task's preconditions nor its effect, which name it by handle, can be satisfied any more. The task operator
+## only has to be proposed: remove-destroyed-object can already have replaced it when the command's status arrives.
+sp {thor-soar*elaborate*task*slice*success*completed-task
+   :o-support
+   (state <s> ^problem-space.name thor-world
+              ^superstate nil
+              ^operator <operator> +
+              ^io.output-link.perform-action <perform>
+              ^world <world>)
+   (<world> ^anchored-world true)
+   (<operator> ^task-handle <task-handle>
+               ^effect-desireds <effect-desireds>
+               ^super-desired.completed-task <task>)
+   (<effect-desireds> ^desired-count 1
+                      ^desired.object <desired-object>)
+   (<desired-object> ^object-handle <handle>
+                     ^sliced true)
+   (<perform> ^name slice
+              ^argument1 <handle>
               ^status success)
 -->
    (<world> ^completed-task <task>)

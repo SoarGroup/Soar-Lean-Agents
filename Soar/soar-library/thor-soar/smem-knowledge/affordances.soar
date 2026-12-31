@@ -17,6 +17,10 @@ smem --add {
 }
 
 smem --add {
+    (@property-toasts ^property-handle toasts ^type property ^instance-of affordance)
+}
+
+smem --add {
     (@property-dirtyable ^property-handle dirtyable ^type property ^instance-of affordance)
 }
 
@@ -60,7 +64,7 @@ smem --add {
 # Affordances
 #   Adds an affordance relationship onto the class
 #   (@class ^affordance graspable)
-#  
+#
 # Note: it is assumed all subclasses will inherit this affordance
 #    without being explicitly specified
 

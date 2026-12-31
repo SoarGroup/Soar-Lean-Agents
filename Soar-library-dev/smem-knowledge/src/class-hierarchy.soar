@@ -1,0 +1,49 @@
+# class template
+#    handle - uniquely identifies the class (using ^class-handle <handle>)
+#    super_class - either an LTI (@class-xyz) or none
+#
+# Note: This will name the LTI @class-[handle]
+
+# The base class of everything is thing
+smem --add {
+   (@class-thing ^class-handle thing ^instance-of class ^super-class nil)
+}
+
+# Major Classes
+insert-template class(handle, super_class) {
+
+   object, thing
+   person, thing
+   location, thing
+      room, location
+   liquid, thing
+
+   object-feature, thing
+   spatial-direction, thing
+      cardinal-direction, spatial-direction
+      relative-direction, spatial-direction
+      relative-position, spatial-direction
+   unit-of-measure, thing
+
+   property, thing
+      boolean-property, property
+         affordance, boolean-property
+      int-property, property
+      float-property, property
+      string-property, property
+      multivalued-property, property
+
+   binary-relation, thing
+      spatial-relation, binary-relation
+
+   action, thing
+      action-command, action
+      task, action
+   
+   value-type, thing
+      integer, value-type
+      float, value-type
+      string, value-type
+}
+
+

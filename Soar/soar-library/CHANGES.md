@@ -3,6 +3,28 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.85 — THOR-Soar loads this library; language and task learning run on it (candidate, 31 December 2026)
+
+- **Why** (JL, 31 Dec 2026: "I want only one copy of the libraries and I want thor-soar to reference that and ensure that everything that was in the thor-soar libraries that was new was migrated"). THOR-Soar's own default-world, thor-soar, smem and smem-knowledge are deleted in the pull request that goes with this one; every THOR-Soar agent loads soar-library.soar and thor.soar from here.
+- **What only THOR-Soar's copy had** (242 rules, gone through one by one). 182 had been taken out of the library on purpose, and nearly all the rest are covered by a rule with another name or form. Moved here:
+  - the task dirty-then-dishwash-class (thor-tasks/elaborations/desireds-sequence.soar);
+  - the source, templates and compiler of the semantic memory (Soar-library-dev/smem-knowledge); compiling them gives the library's files (affordances.soar is recompiled: it gets the record of ^property-toasts, which no rule reads);
+  - times that an instruction states, see below.
+- **Not moved, on purpose**: look-ahead that predicts two slices (the library changed this on 3 Dec 2026: the object becomes its slice in place); the depth limit of 5 (12 here); the FloorPlan1 tasks that name objects by handle (thor-tasks/legacy).
+- **Language and task learning** (THOR-Soar's agent/language, interpreter and itl) had never been run with the library. Changes for them, none of which any of the 84 Thor tasks uses:
+  - report-task-complete tests the copy of the effect desireds that agent-world makes (^copied-from). Without this no learned composite task ever finished.
+  - A task whose effect is a sliced object is complete when the slice command succeeds (*task*slice*success*completed-task); the object it names is then gone.
+  - "Metal things": of the objects of a material, one that can be picked up is taken (*anchor-info-existing-object*material*object*graspable).
+  - A time that an instruction states is obeyed ("turn on the microwave for 40 seconds"; JL, 31 Dec 2026): *turn-on*duration*requested, exception in World-Conventions L20-048 and L20-032. Without a stated time the food, the coffee or the dishes decide, as before.
+  - THOR-Soar sets ^stuck-wait-limit none, ^smem-retrieve false and ^close-doors-desired false for these agents (its agent/language-flags.soar): an agent that is being taught waits for the instructor and is not stuck.
+- **Tests** (31 Dec 2026), THOR's internal simulator, seed 1.
+  - The 84 tasks against v2.84, frustum off, on, and on with re-identification: all 252 runs have the same outcome, actions and decisions.
+  - The 13 instruction scripts of THOR-Soar (itl-agent, aaron-dev), compared with THOR-Soar's own agent 2.2.19, frustum off, canned messages instead of a language model: 11 run to the end, 10 before. The two others stop at the sentence where they stopped before ("Turn right.", "Pick up the orange."). In the five itl-agent scripts that teach a task and then test it on another object (potato, coffee, storing, discarding twice), the learned task works in both agents.
+  - Making toast: learning-toast.txt teaches nothing in either agent, because its second sentence, "Cook a slice of bread.", has no canned message. With "Toast an uncooked slice of bread." in its place the agent learns the task and toasts the next slice; THOR-Soar's own agent is stuck at the first step, slicing the bread.
+  - dirty-then-dishwash-class with a simulated dishwasher that cleans: succeeds with the frustum on, seeds 1 to 3, with and without re-identification.
+- **Known limit**: dirty-then-dishwash-class with the frustum off and learning on runs out of memory: a rule learned over five like objects is too expensive to match. With chunk never it succeeds; with one to four dishes it succeeds.
+- **Not done**: AI2-THOR runs; a language model; Lucia. The library test set was not run, because it does not load Thor-Soar and nothing else changed.
+
 ## v2.84 — Four gaps against THOR-Soar's own agent: paper towel roll, upper cabinets, four objects, a sponge out of reach (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: "yes," to fixing the four gaps found when the 449 edited rules of THOR-Soar's agent were compared with the library).

@@ -1,15 +1,15 @@
 ## version.soar -- thor-soar: 4 elaborations.
 ## The version of the Thor-Soar agent (port from THOR-Soar, agent 2.1.9, 28 Dec 2026). MAJOR.MINOR.PATCH: the connector
 ## (thor_soar/connectors/AgentVersionConnector.py) warns when MAJOR is not the one it expects. Major 2 is the interface
-## with ^well-positioned on input objects. After the +: the library version, so that a run recorded with the library's agent
-## is not taken for one of THOR-Soar's own agent, whose version it follows.
+## with ^well-positioned on input objects. After the +: the library version, so that a recorded run
+## shows which library it used. THOR-Soar has had no copy of the agent since 31 Dec 2026 (its last one was 2.2.19).
 
 ## Elaborate flags agent-version: the one place to change it.
 sp {thor-soar*elaborate*init-thor-soar*flags*agent-version
    (state <s> ^superstate nil
               ^flags <flags>)
 -->
-   (<flags> ^agent-version |2.2.9+lib2.84|)
+   (<flags> ^agent-version |2.3.0+lib2.85|)
 }
 
 ## Print the version when the agent starts, so that every trace records it.
