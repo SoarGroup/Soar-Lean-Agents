@@ -1,4 +1,4 @@
-## desireds-floorplan1.soar -- thor-tasks legacy: 75 task rules, not loaded.
+## desireds-floorplan1.soar -- thor-tasks legacy: 74 task rules, not loaded.
 ## Tasks whose desireds name specific objects of AI2-THOR's FloorPlan1 (Potato55, Plate52, CounterTop22 ...) instead of a
 ## placeholder handle with a world-context (World-Conventions L8-010). Moved out of elaborations/desireds.soar on 30 Nov 2026
 ## (JL): none is in an experiment file, and they are not converted to the conventions. thor-tasks_source.soar does not source
@@ -1766,47 +1766,6 @@ sp {elaborate*thor-soar*desired*filled-mug48-sliced-cooked-potato55-apple1*on-co
    (<desired4> ^on <on>)
    (<on> ^argument1.object-handle Apple1
          ^argument2.object-handle CounterTop22)
-}
-
-## Elaborate desired filled-mug48-sliced-cooked-potato55-apple1 on-countertop22-class -> sets desireds, desired, desired-count ....
-sp {elaborate*thor-soar*desired*filled-mug48-sliced-cooked-potato55-apple1*on-countertop22-class
-   (state <s> ^name thor-soar
-              ^superstate nil
-              ^flags.desired-selection filled-mug48-sliced-cooked-potato55-apple1-on-countertop22-class)
--->
-   (<s> ^desireds <desireds>)
-   (<desireds> ^desired <desired1>
-                        <desired2>
-                        <desired3>
-                      #  <desired4>
-               ^desired-count 3
-               ^world-context <world>)
-   (<world> ^objects.object # <object-apple>
-                            <object-potato> <object-mug>)
-#   (<object-apple> ^class apple
-#                   ^object-handle unanchored-object-apple
-#                   ^anchored false)
-   (<object-potato> ^class potato
-                   ^object-handle unanchored-object-potato
-                   ^anchored false)
-   (<object-mug> ^class mug
-                   ^object-handle unanchored-object-mug
-                   ^anchored false)
-#   (<desired1> ^object <object1>)
-#   (<object1> ^sliced true
-#              ^object-handle unanchored-object-apple)
-      (<desired1> ^object <object1>)
-   (<object1> ^fill-amount full
-              ^object-handle unanchored-object-mug)
-   (<desired2> ^object <object2>)
-   (<object2> ^cook-state cooked
-              ^object-handle unanchored-object-potato)
-   (<desired3> ^object <object3>)
-   (<object3> ^object-handle unanchored-object-mug
-              ^liquid-contents coffee)
-#   (<desired4> ^on <on>)
-#   (<on> ^argument1.object-handle unanchored-object-apple
-#         ^argument2.object-handle CounterTop22)
 }
 
 ## Elaborate desired epmem-test1 -> sets desireds, desired, desired-count ....

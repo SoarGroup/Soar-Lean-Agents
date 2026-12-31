@@ -1,4 +1,4 @@
-## desireds-double-temporal.soar -- thor-tasks: 9 elaborations.
+## desireds-double-temporal.soar -- thor-tasks: 10 elaborations.
 
 ## Elaborate desired cook-potato light-off -> sets desireds, desired, desired-count ....
 sp {thor-tasks*elaborate*desired*cook-potato*light-off
@@ -235,4 +235,32 @@ sp {thor-tasks*elaborate*desired*make-toast-cook-egg*make-coffee
    (<object-mug> ^class mug
                  ^object-handle |unanchored-mug-handle1|
                  ^anchored false)
+}
+
+## Elaborate desired filled-mug48-sliced-cooked-potato55-apple1-on-countertop22-class -> sets desireds, desired, desired-count ....
+## A mug full of coffee and a cooked potato, by class (from THOR-Soar, 31 Dec 2026). The name is the one it had there; the
+## sliced apple on the counter was taken out of the task in THOR-Soar.
+sp {thor-tasks*elaborate*desired*filled-mug48-sliced-cooked-potato55-apple1*on-countertop22-class
+   (state <s> ^name thor-soar
+              ^superstate nil
+              ^flags.desired-selection filled-mug48-sliced-cooked-potato55-apple1-on-countertop22-class)
+-->
+   (<s> ^desireds <desireds>)
+   (<desireds> ^desired.object <object1>
+               ^desired.object <object2>
+               ^desired.object <object3>
+               ^desired-count 3
+               ^world-context.objects.object <object-mug> <object-potato>)
+   (<object1> ^fill-amount full
+              ^object-handle |unanchored-mug-handle|)
+   (<object2> ^cook-state cooked
+              ^object-handle |unanchored-potato-handle|)
+   (<object3> ^liquid-contents coffee
+              ^object-handle |unanchored-mug-handle|)
+   (<object-mug> ^class mug
+                 ^object-handle |unanchored-mug-handle|
+                 ^anchored false)
+   (<object-potato> ^class potato
+                    ^object-handle |unanchored-potato-handle|
+                    ^anchored false)
 }
