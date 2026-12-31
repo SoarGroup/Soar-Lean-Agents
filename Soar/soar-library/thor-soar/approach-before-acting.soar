@@ -1,4 +1,4 @@
-## approach-before-acting.soar -- thor-soar: 4 elaborations, 1 application.
+## approach-before-acting.soar -- thor-soar: 5 elaborations, 2 applications.
 ## Port from THOR-Soar (agent 2.0.0; L20-063), 28 Dec 2026.
 ## Before open or close, walk up to the object unless the input-link says that the agent is well positioned for it
 ## (^well-positioned true: in front of its usable side, object in view). Being within reach is not enough: from the side of
@@ -23,6 +23,63 @@ sp {thor-soar*apply*approach-before-acting*approach
               -^status)}
 -->
    (log 1 (crlf) |Approach | <handle> | before acting on it.|)
+   (<output> ^perform-action <perform>)
+   (<perform> ^name approach
+              ^object <handle>
+              ^for-object <handle>)
+}
+
+## ---- A low container whose content is out of reach (v2.84, 30 Dec 2026) ----
+## A low cabinet, drawer or fridge that is open keeps the agent from walking (elaborations/mobile.soar, same height limits).
+## The container can be within reach while the object in it is not (a cabinet is up to 0.9 m wide); opened from there, the
+## agent could neither take the object nor walk to it, and the task failed as stuck (DishSponge25 in Cabinet7, internal
+## simulator, frustum off). So walk up to the container before opening it, when the object is more than 2 m away, the limit
+## that elaborations/reachable.soar uses for remembered objects. SVS gives no distance for what is in a closed container, so
+## it comes from the object's position. AI2-THOR's connector sends ^well-positioned, and then the rules above decide.
+
+## Elaborate open-container content-range: how far the agent is from the object it opens the container for (cm).
+sp {thor-soar*elaborate*approach-before-acting*content-range
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^internal-actions false
+              ^io.input-link.self.pose <pose>
+              ^world.in <in>)
+   (<operator> ^action-handle open
+               ^argument1 <container>
+               ^super-desired.object.object-handle <object-handle>)
+   (<pose> ^x <x>
+           ^y <y>)
+   (<in> ^argument1 <object>
+         ^argument2.object-handle <container-handle>)
+   (<object> ^object-handle <object-handle>
+             ^x <x1>
+             ^y <y1>)
+   (<container> ^object-handle <container-handle>
+                ^class << cabinet drawer fridge >>
+                ^z < 1.5
+                ^open false
+               -^well-positioned
+               -^approached-for-action true)
+  -(<container> ^class << drawer fridge >>
+                ^z >= 0.9)
+-->
+   (<operator> ^content-range (compute-range (* 100.0 <x>) (* 100.0 <y>) (* 100.0 <x1>) (* 100.0 <y1>)))
+}
+
+## Apply open, content more than 2 m away -> an approach command.
+sp {thor-soar*apply*approach-before-acting*content-out-of-reach
+   (state <s> ^problem-space.name thor-world
+              ^operator <operator>
+              ^internal-actions false
+              ^io.output-link <output>)
+   (<operator> ^content-range > 200
+               ^pre-conditions-satisfied true
+               ^argument1.object-handle <handle>)
+  -{(<output> ^perform-action <pending>)            # an approach already under way
+    (<pending> ^for-object <handle>
+              -^status)}
+-->
+   (log 1 (crlf) |Approach | <handle> | before opening it: its content is out of reach.|)
    (<output> ^perform-action <perform>)
    (<perform> ^name approach
               ^object <handle>

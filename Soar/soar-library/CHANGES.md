@@ -3,6 +3,24 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.84 — Four gaps against THOR-Soar's own agent: paper towel roll, upper cabinets, four objects, a sponge out of reach (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: "yes," to fixing the four gaps found when the 449 edited rules of THOR-Soar's agent were compared with the library).
+- **Paper towel roll**. clean-counters left it on the counter and reported success. Two causes:
+  - Its class was spelled papertowlroll where the class handle is given (thor-soar/smem-knowledge/object-classes.soar and _thor-soar-semantic-memory.soar), so the affordance record had no ^class-handle and no roll was ever ^graspable. THOR-Soar's agent takes affordances from a matrix, which has the right spelling.
+  - *clean-counters*achieved and *unachieved counted a counter with the roll on it as clean, so the task could end before the roll was put away. The class is taken off that list. THOR-Soar's agent still has it.
+- **Upper cabinet**. clean-surface puts shakers, sponge and roll into an upper cabinet when one is known (new proposal *clean-counters*cabinet*upper; *cabinet is for when none is known; *cabinet*used takes only an upper one). As in THOR-Soar, with the height limit of elaborations/mobile.soar (1.5 m).
+- **Four objects** in the start-up semantic memory: DishSponge25 (in Cabinet7), Potato54 (in Cabinet14), Sink62 and Stool68, with the values that the internal simulator reports for kitchen2.json. The order in the file matters: of two objects that match a query equally well, the later one is retrieved. Potato54 is therefore before Potato55; the other way round, the agent went for the potato in the closed cabinet, and 23 of the 84 tasks changed, most of them for the worse.
+- **Dish sponge in a low cabinet**. With the frustum off the agent opened Cabinet7 from 2 m away, was then not mobile, and could not reach the sponge at its far end: stuck. Before it opens a low container it now walks up to it when the object it wants is more than 2 m away (approach-before-acting.soar: *content-range, *content-out-of-reach; the external rule for open waits). The rules do nothing where the connector sends ^well-positioned, as AI2-THOR's does.
+- **Tests** (30 Dec 2026), THOR's internal simulator, compared with v2.83.
+  - The 84 tasks, frustum off, on, and on with re-identification, seed 1: the same outcome in all 252 runs, and the same actions and decisions in all but the three of clean-counters.
+  - clean-counters, seeds 1 to 8 in the three settings: 24 of 24 succeed with the roll and both shakers in an upper cabinet.
+  - Hold the dish sponge, put it on a counter, put it in the sink, seeds 1 to 3 in the three settings: 27 of 27 succeed (in v2.83 the five runs tried with the frustum off all failed). With the frustum on, holding it takes 49 decisions instead of 186, because the agent remembers where the sponge is.
+  - The 42 tasks of testset/low-cabinet, frustum off and on: the same outcomes and decisions as before.
+- **The source of object-classes.soar is in THOR-Soar** (agent/smem-knowledge/src, compiled by tools/smem_knowledge_compiler), so the spelling has to be corrected there too, or the next compile brings it back. _thor-soar-semantic-memory.soar is an export, not compiled; a new export would lose the four objects and the v2.83 change.
+- **Found, not changed**: with re-identification on, the goal "a potato is reachable" loops when the potato the agent goes for is in the closed upper cabinet (opens and closes it to the decision limit).
+- **Not done**: AI2-THOR runs. The library test set was not run, because it does not load Thor-Soar and nothing else changed.
+
 ## v2.83 — search-smem finds the container of a class of object, and the agent can use it (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: "yes fix it"). Found when comparing the library with THOR-Soar's own agent: search-smem asks semantic memory which container holds a class of object, such as a knife, and never got an answer.
