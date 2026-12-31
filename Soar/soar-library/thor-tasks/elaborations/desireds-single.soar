@@ -331,7 +331,7 @@ sp {thor-tasks*elaborate*desired*open-cabinet-class
                ^desired-count 1
                ^world-context.objects.object <object-cabinet>)
    (<object> ^object-handle |unanchored-object-handle|
-             ^open false)
+             ^open true)
    (<object-cabinet> ^class cabinet
                      ^object-handle |unanchored-object-handle|
                      ^anchored false)
@@ -349,7 +349,7 @@ sp {thor-tasks*elaborate*desired*open-drawer-class
                ^desired-count 1
                ^world-context.objects.object <object-drawer>)
    (<object> ^object-handle |unanchored-object-handle|
-             ^open false)
+             ^open true)
    (<object-drawer> ^class drawer
                     ^object-handle |unanchored-object-handle|
                     ^anchored false)
@@ -357,6 +357,7 @@ sp {thor-tasks*elaborate*desired*open-drawer-class
 
 ## Elaborate desired open-dishwasher-class -> sets desireds, desired, desired-count ....
 ## Open dishwasher
+## Needs a scene with a dishwasher, such as the internal simulator's kitchen2.json; FloorPlan1 of AI2-THOR 5.0.0 has none.
 sp {thor-tasks*elaborate*desired*open-dishwasher-class
    (state <s> ^name thor-soar
               ^superstate nil
@@ -367,7 +368,7 @@ sp {thor-tasks*elaborate*desired*open-dishwasher-class
                ^desired-count 1
                ^world-context.objects.object <object-dishwasher>)
    (<object> ^object-handle |unanchored-object-handle|
-             ^open false)
+             ^open true)
    (<object-dishwasher> ^class dishwasher
                         ^object-handle |unanchored-object-handle|
                         ^anchored false)
@@ -385,7 +386,7 @@ sp {thor-tasks*elaborate*desired*open-microwave-class
                ^desired-count 1
                ^world-context.objects.object <object-microwave>)
    (<object> ^object-handle |unanchored-object-handle|
-             ^open false)
+             ^open true)
    (<object-microwave> ^class microwave
                        ^object-handle |unanchored-object-handle|
                        ^anchored false)
