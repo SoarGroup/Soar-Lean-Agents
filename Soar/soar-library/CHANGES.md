@@ -3,6 +3,21 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.83 — search-smem finds the container of a class of object, and the agent can use it (candidate, 30 December 2026)
+
+- **Why** (JL, 30 Dec 2026: "yes fix it"). Found when comparing the library with THOR-Soar's own agent: search-smem asks semantic memory which container holds a class of object, such as a knife, and never got an answer.
+- **Cause**. Two faults, one behind the other:
+  - The query asks for ^type relation and ^relation in, which the nine "in" records of the start-up semantic memory did not have. THOR-Soar's own agent has both.
+  - What search-smem retrieved went directly into ^world. The object had no place there, so the agent took it for reachable and tried to pick it up; its container was not used.
+- **Change**.
+  - thor-soar/smem-knowledge/_thor-soar-semantic-memory.soar: the nine records (spoon, fork, knife, cup, plate, two carrots, egg, winebottle) have ^type relation ^relation in.
+  - thor-soar/search-smem.soar: the three applications put their results on the state, as ^retrieved-object and ^retrieved-in. anchor-smem-in-retrieve and smem-copy-retrieved-in take them from there, as they do after anchor-smem-object-retrieve.
+- **Effect today: none in the 84 Thor tasks**. anchor-smem-object-retrieve, which works, is preferred to search-smem. search-smem is proposed in 160 of the 252 runs below and selected in none.
+- **Tests** (30 Dec 2026), THOR's internal simulator, compared with v2.82.
+  - The 84 tasks, frustum on, on with re-identification, and off, seed 1: all 252 runs have the same outcome, actions and decisions.
+  - The same tasks, frustum on, with a test rule that rejects anchor-smem-object-retrieve, so that the agent has to use search-smem: 82 of 84 succeed (29 of 84 before). visited-all-objects-short fails as it does without the test rule; slice-apple-potato-in-microwave-mug-in-sink reaches the limit of 1,500 decisions, as before.
+- **Not done**: AI2-THOR runs. The library test set was not run, because it does not load Thor-Soar and nothing else changed. The "on" records have no ^type or ^relation; no rule asks for them by these.
+
 ## v2.82 — The open-...-class Thor tasks ask for an open container (candidate, 30 December 2026)
 
 - **Why** (JL, 30 Dec 2026: "change the open tests to true"). open-cabinet-class, open-drawer-class, open-dishwasher-class and open-microwave-class asked for ^open false, so they succeeded without opening anything.

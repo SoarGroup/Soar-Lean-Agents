@@ -1,5 +1,10 @@
 ## search-smem.soar -- thor-soar: 1 proposal, 3 applications.
 
+## v2.83 (30 Dec 2026): the results go to the state as ^retrieved-object and ^retrieved-in, where anchor-smem-in-retrieve and
+## smem-copy-retrieved-in put them in the scene, as they do for anchor-smem-object-retrieve. Before, they went directly
+## into ^world: an object without a place looked reachable, and its container was not used. anchor-smem-object-retrieve is
+## preferred, so search-smem is seldom selected.
+
 ## Propose search-smem.
 sp {thor-soar*propose*search-smem*object*class
    (state <s> ^problem-space.name thor-world
@@ -20,23 +25,22 @@ sp {thor-soar*propose*search-smem*object*class
 }
 
 ## Apply search-smem -> sets smem-query, cue, copy-destination ....
-## retrieves the object and its in relation
-## should it retrieve just the object (but that is insufficient to know where it is)
+## Retrieves the object; anchor-smem-in-retrieve then asks where it is (in or on). *in-object below asks for the
+## in relation by the object's class.
 sp {thor-soar*apply*search-smem*only-object
    (state <s> ^problem-space.name thor-world
               ^operator <op>
               ^world <world>)
-   (<world> ^objects <objects>
-            ^anchored-world true)
+   (<world> ^anchored-world true)
    (<op> ^name search-smem
          ^argument1.unanchored-object <object>) # unanchored object
   (<object> ^class <class>)
 -->
    (<s> ^smem-query <query>)
    (<query> ^cue.class <class>
-            ^copy-destination <objects>
-            ^depth 3
-            ^copy-name object)
+            ^copy-destination <s>
+            ^depth 2
+            ^copy-name retrieved-object)
 }
 
 ## Apply search-smem -> sets smem-query, cue, copy-destination ....
@@ -51,9 +55,9 @@ sp {thor-soar*apply*search-smem*in-object
 -->
    (<s> ^smem-query <query>)
    (<query> ^cue <cue>
-            ^copy-destination <world>
+            ^copy-destination <s>
             ^depth 5
-            ^copy-name in)
+            ^copy-name retrieved-in)
    (<cue> ^type relation
           ^argument1-class <class>
           ^relation in)
@@ -71,9 +75,9 @@ sp {thor-soar*apply*search-smem*in-object2
 -->
    (<s> ^smem-query <query>)
    (<query> ^cue <cue>
-            ^copy-destination <world>
+            ^copy-destination <s>
             ^depth 5
-            ^copy-name in)
+            ^copy-name retrieved-in)
    (<cue> ^type relation
           ^argument1-class <class>
           ^relation in)
