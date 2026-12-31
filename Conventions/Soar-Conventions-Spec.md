@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 29 December 2026, 20:20 by `gen_spec.py` from `Soar-Conventions.xlsx` (315 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 31 December 2026, 13:50 by `gen_spec.py` from `Soar-Conventions.xlsx` (319 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -9,7 +9,7 @@ Generated 29 December 2026, 20:20 by `gen_spec.py` from `Soar-Conventions.xlsx` 
 | [L0 Definitional](#l0-definitional) | 114 | Describes what Soar is or does: definitions, syntax and architectural mechanisms. A program cannot violate it. |
 | [L1 Architectural](#l1-architectural) | 24 | Tells the programmer what to do or avoid, where the architecture makes a violation fail. |
 | [L2 Universal practice](#l2-universal-practice) | 14 | Adopted in essentially every Soar program. |
-| [L3 Guidance](#l3-guidance) | 111 | Guidance from the Soar manual and tutorial that the library material supports. |
+| [L3 Guidance](#l3-guidance) | 115 | Guidance from the Soar manual and tutorial that the library material supports. |
 | [L3S Guidance (Soar only)](#l3s-guidance-soar-only) | 4 | L3 guidance for Soar programs in general that World-Conventions-v6 does not include, because a more specific world convention replaces it. The World-Conventions column gives the reason. |
 | [L4 Default rules](#l4-default-rules) | 9 | Provided or assumed by Soar's general default rules (e.g. an operator no-change substate gets ^name of the operator; ^top-state). |
 | [L5 Selection space (classic)](#l5-selection-space-classic) | 25 | Conventions of the default selection / look-ahead library (^desired, ^success, ^problem-space copy controls, evaluation values). |
@@ -1980,6 +1980,18 @@ Guidance from the Soar manual and tutorial that the library material supports.
 
 *Source:* Tutorial Part 1, 1.4.13 Summary of Problem Formulation in Soar; Tutorial Part 4, 1. Missionaries and Cannibals Definition; Tutorial Part 5, 1. The Water Jug Problem
 
+**L3-114** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — In a VisualSoar datamap, attributes with the same name link to one shared structure. A copy is rare, and is used only to initialize an attribute that is later renamed. Attributes with different names may also link to one shared structure; the name of that structure is then the last part of the attribute, after the last "-" (closest-object and furthest-object link to the structure of object).
+
+*Rationale:* One structure is maintained in one place, so a rule is checked against the same attributes whichever path it uses to reach the object.
+
+*If violated:* The copies drift apart: an attribute added to one copy is reported as an error, or a wrong one is missed, in rules that reach the object by another path.
+
+*Example:* ^object, ^closest-object and ^furthest-object all link to the one object structure.
+
+*See:* parent L3-001
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx (Laird & Jones), section on Visual Soar datamap organization; JL, 31 Dec 2026
+
 ### Rule syntax/naming
 
 **L3-003** (Requirement, Must, convention, status: Accepted, shared with World-Conventions, formerly SYN-001) — Every production plays exactly one role, fixed by what it tests and what it creates: state elaboration, operator proposal, operator evaluation, operator elaboration, operator application, or monitoring. One combination is allowed: a proposal rule may also create unary preferences (best, worst, indifferent) for the operator it proposes. Soar warns about one mix of roles: when a rule that tests the selected operator both elaborates the operator and changes the state, it prints "Operator elaborations mixed with operator applications" when the rule fires and gives all its actions i-support (L0-042, L1-011).
@@ -2136,6 +2148,43 @@ sp {wander*propose*move ...}
 *See:* parent L0-008
 
 *Source:* Tutorial Part 4, 4. Operator Proposal
+
+**L3-115** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A rule does not test independent states. When a rule tests more than one state, its conditions link them by an attribute from one to the other, such as ^superstate or ^top-state.
+
+*Rationale:* Matching states that are not linked is very expensive, because every combination of states is tried, and it leads to unpredictable chunks. Soar gives a warning but loads the rule.
+
+*If violated:* Slow matching; unpredictable learned rules.
+
+*Example:*
+
+```
+(state <ss> ^superstate <s>)
+(<s> ^operator <o>)
+# not: (state <s1> ^name a) (state <s2> ^name b)
+```
+
+*See:* parent L0-002
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx (Laird & Jones), section 4.9; JL, 31 Dec 2026
+
+**L3-116** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A negation is placed as far along the attribute path as possible: bind the part of the path that is known to exist, and negate only the rest. The scope of the negation matters. -^io.input-link.self.carry.id is true when any part of the path is missing; with ^io.input-link.self &lt;self&gt; bound first, (&lt;self&gt; -^carry.id) requires that self exists and that it has no carry.id. Choose the scope that is meant.
+
+*Rationale:* A shorter negation gives some increase in match efficiency, and the rule states which part is expected to exist.
+
+*If violated:* The rule can also match when an earlier part of the path is missing, where that is not meant; matching is somewhat less efficient.
+
+*Example:*
+
+```
+(<s> ^io.input-link.self <self>)
+(<self> -^carry.id)
+# different scope, also true when there is no self:
+(<s> -^io.input-link.self.carry.id)
+```
+
+*See:* parent L1-002
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx (Laird & Jones), section 4.5; JL, 31 Dec 2026
 
 ### State representation
 
@@ -2301,6 +2350,24 @@ sp {chase*elaborate*state*sound-direction (state <s> ^name chase ^io.input-link.
 ```
 
 *Source:* JL, 29 Nov 2026 (World-Conventions review, Part 2): general form of World-Conventions L7-027
+
+**L3-113** (Requirement, Should, convention, status: Accepted, shared with World-Conventions) — A set that augments another structure has a plural name, and its elements have the singular of that name: (&lt;s&gt; ^agents.agent &lt;a&gt;). When one element of the set is special, a separate attribute of the set points to it (^agents.self); it is not marked by a flag on the element.
+
+*Rationale:* The names show what is a set and what is an element. A pointer to the special element is more efficient to match than a flag, which has to be tested on the elements of the set.
+
+*If violated:* Readers and generators cannot tell a set from an element; rules that need the special element match every element of the set.
+
+*Exceptions:* World-Conventions L7-030: the held object is ^holding-object on the world, not an attribute of the set of objects.
+
+*Example:*
+
+```
+(<s> ^agents <as>)
+(<as> ^agent <a1> <a2> ^self <a1>)
+# not: (<a1> ^is-self true)
+```
+
+*Source:* THOR-Soar docs/Soar Conventions-1-20-2024.docx (Laird & Jones), section 2.3 (Sets); JL, 31 Dec 2026
 
 ### Goal/desired representation
 
