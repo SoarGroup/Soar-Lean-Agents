@@ -977,6 +977,8 @@ sp {agent-world*elaborate*operator*acheived-desired*handle*anchored-only
 }
 
 ## Elaborate operator acheived-desired handle -> sets achieved, unachieved.
+## ^<< object >> is the attribute ^object, written so that production optimize-attribute object does not apply: a desired has one
+## ^object, and it is matched before the objects of the world (v2.87, 31 Dec 2026).
 sp {agent-world*elaborate*operator*acheived-desired*handle
    :i-support
    :default
@@ -987,7 +989,7 @@ sp {agent-world*elaborate*operator*acheived-desired*handle
              ^anchored true
              ^object-handle <handle>)
    (<desireds> ^desired <desired>)
-   (<desired> ^object <desired-object>)
+   (<desired> ^<< object >> <desired-object>)
    (<desired-object> ^{ <> object-handle  <> duplicate-of <desired-attribute>} <desired-value>
                      ^object-handle <handle>)
 -->
