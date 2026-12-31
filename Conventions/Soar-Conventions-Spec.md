@@ -1,6 +1,6 @@
 # Soar program conventions — initial list (draft for review)
 
-Generated 31 December 2026, 13:50 by `gen_spec.py` from `Soar-Conventions.xlsx` (319 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
+Generated 31 December 2026, 14:09 by `gen_spec.py` from `Soar-Conventions.xlsx` (319 rows). Do not edit by hand: change the workbook and rebuild. Rows are ordered by level, then by topic in development order, then by ID.
 
 ## Levels
 
@@ -2971,15 +2971,15 @@ sp {water-jug*monitor*operator-application*fill (state <s> ^name water-jug ^oper
 
 *Source:* Manual §4.6.11, p.112-113; §4.6.17, p.118; Manual §3.4.1, p.85; §4.6.11, p.112
 
-**L3-065** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. Soar does not trace back to the cue of a semantic or episodic retrieval: conditions on knowledge recalled in the substate are local and are dropped from the chunk. Exceptions: L3-108 and L11-008 override this row. A result computed from what a retrieval in the substate returned (an action model, a stored value) is learned as usual; a result that stands for nothing having been found is not learned.
+**L3-065** (Requirement, Should, convention, status: Accepted, shared with World-Conventions, formerly RES-015) — Semantic or episodic knowledge needed for a result should be retrieved in a higher state, not in the substate where learning occurs. When a rule is learned over a retrieval made in the substate, Soar traces back through the retrieval to its cue, for semantic and for episodic memory, so the learned rule tests the superstate knowledge that the cue was built from. It does not test what was recalled: the recalled structure is local to the substate, and a recalled value appears in the learned rule as a constant. Exceptions: L3-108 and L11-008 override this row. A result computed from what a retrieval in the substate returned (an action model, a stored value) is learned as usual; a result that stands for nothing having been found is not learned.
 
-*Rationale:* There is no backtracing to the cue, so recalled knowledge is treated as local and its retrieval reasons are opaque.
+*Rationale:* The learned rule has no condition for the content of memory. It stays correct only as long as the same cue would recall the same answer. Semantic knowledge can be changed, new episodes can match the cue better, and activation can change which item is recalled. When the knowledge is retrieved in a higher state, the learned rule tests the recalled structure itself.
 
-*If violated:* Over-general chunks.
+*If violated:* A learned rule keeps giving an answer after memory has changed.
 
 *Exceptions:* Learning-from-instruction designs that intentionally exclude recalled instructions.
 
-*Source:* Manual §4.6.13, p.113-114
+*Source:* Manual §4.6.13, p.113-114; Soar kernel, instantiation.cpp (make_architectural_instantiation_for_memory_system)
 
 **L3-066** (Requirement, May, convention, status: Accepted, formerly RES-018) — Substate structures become results indirectly when their identifier becomes linked to a superstate through another result. This gives an approach for creating all of a result at once instead of incrementally: build the structure locally in the substate, then link it to the superstate last (e.g., build an operator's structure locally, then create its acceptable preference in the superstate).
 
