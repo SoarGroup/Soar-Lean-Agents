@@ -77,7 +77,8 @@ sp {thor-soar*elaborate*in-container*frustum*true
                        ^derived-from-input.contains-object-handle <contained-object-handle>
                        ^receptacle true)
    (<contained-object> ^object-handle <contained-object-handle>
-                       ^class <class>)
+                       ^class <class>
+                      -^location-unknown true)   # reidentify*location-unknown*remove-relation takes it off (v2.86)
   -{(<scene> ^in <inx>)
     (<inx> ^argument1.object-handle <contained-object-handle>
            ^argument2.object-handle <container-object-handle>)}

@@ -14,7 +14,8 @@ sp {thor-soar*elaborate*on-location
                       -^openable true
                       -^not-contain <contained-object>
                       -^open)
-   (<contained-object> ^object-handle <contained-object-handle>)
+   (<contained-object> ^object-handle <contained-object-handle>
+                      -^location-unknown true)   # reidentify*location-unknown*remove-relation takes it off (v2.86)
   -{(<container-object> ^class <background-class>)
     (<s> ^constants.background-class <background-class>)}
   -{(<scene> ^on <on1>)
