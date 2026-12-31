@@ -3,6 +3,19 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
+## v2.87 — Thor-Soar's desired marks no longer pair every proposed operator with every known object (candidate, 31 December 2026)
+
+- **Why** (JL, 31 Dec 2026: "it seems to be running very slow"). slice-apple-lightswitch-on-carrot-on-plate with smem-retrieve false took 266 s of Soar time for 364 decisions on JL's PC (Soar-Rust, vision on); with smem-retrieve true it took 9.5 s for 389.
+- **Cause**: thor-soar*elaborate*operator*unacheived-desired, in this form since v2.67. Soar orders conditions by estimated cost, and `production optimize-attribute object 70` made `<desired> ^object` look expensive, although a desired has one ^object. So each desired of each proposed operator was first paired with every object of the world and its attributes. With smem-retrieve false there is a proposed search for every surface and container, and this grew to hundreds of thousands of partial matches. Soar-Rust is hit hardest, through its value joins and a slow lookup in negated conjunctions (reported separately).
+- **Change**: the condition is written `<desired> ^<< object >> <desired-object>` in *operator*unacheived-desired, *operator*unacheived-desired*no-value and agent-world*elaborate*operator*acheived-desired*handle. It tests the same attribute, but the declaration does not apply to it, so the desired's object is matched first.
+- **Tests** (31 Dec 2026).
+  - Partial matches of the first rule before decision 115 of that task in AI2-THOR 5.0.0 (frustum and re-identification on, no vision): 430,545 on Soar-Rust and 48,674 on Soar 9.6.6 before, 10,543 on Soar-Rust after.
+  - The same task's first 104 decisions on Soar-Rust: 93 s before, 9 s after, about 8 s of it the simulator.
+  - The 84 tasks in THOR's internal simulator with JL's flags, seed 1, frustum and re-identification on, smem-retrieve false and true, Soar development build, against v2.86: the same outcome, actions and decisions in all 168 pairs (164 succeed; 2 tasks fail or reach a limit in both versions).
+  - 15 of those tasks on Soar-Rust with smem-retrieve false: on v2.86 8 did not finish in 60 s; on v2.87 all 15 succeed.
+  - The library test set (v1.55), the 396 tests that load the library, against v2.86 on the same Soar build: the same decisions, firings, working-memory changes and outputs in 393; world/artists-3 (3 seeds) reaches the 120 s limit with both. 15 others differ from the stored baseline, the same in both versions.
+- **Not done**: runs with the YOLO weights.
+
 ## v2.86 — A toasted slice that vision misses in the toaster is not lost; no endless look-ahead after an object is lost (candidate, 31 December 2026)
 
 - **Why** (JL, 31 Dec 2026: "looks like a problem in make-toast-on-plate-plate-on-counter-..."). After the toaster stopped, the agent looked at the slice, printed "Not where expected: BreadSliced_p262 - location now unknown", and then evaluated toast, find-object and assume-successful-grounding again and again without end. Thor-Soar, view frustum, vision and re-identification on.
