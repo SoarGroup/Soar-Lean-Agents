@@ -57,6 +57,7 @@ Both workbooks were reorganized on 18 Nov 2026: rows sorted by level and then by
 - `World-Conventions-Spec-v8.md`, `Soar-Conventions-Spec.md`: reference specifications generated from the workbooks by `gen_spec.py` (rebuild after every workbook change).
 - `id-renumbering-map-2026-11-18.csv` (old ID to new ID, 18 Nov) and `id-renumbering-map.csv` (17 Nov): IDs in older documents and in zips go through these maps.
 - `VisualSoar-Project-Conventions.docx`: conventions for laying out an agent as a VisualSoar project.
+- `Conventions-Guide.md`: short summary of each level of the conventions, with what is new and what may be missing.
 
 ### `Tasks/`
 Task agents that load `Soar/soar-library`.
