@@ -1,6 +1,6 @@
 # Resume: Soar-Lean-Agents (updated 18 Nov 2026)
 
-**Later state:** library v2.79 was packaged on 30 December 2026; see `Soar-library-dev/README.md` and `Soar/soar-library/CHANGES.md`. The text below is the state of 18 November.
+**Later state:** library v2.87 was packaged on 31 December 2026; see `Soar-library-dev/README.md` and `Soar/soar-library/CHANGES.md`. The text below is the state of 18 November.
 
 ## Status (18 Nov 2026): conventions and generators
 
