@@ -3,8 +3,15 @@
 From v2.14 the library tree is edited directly; build.py and patches.py remain as the record of the restructure. Each change below was
 checked with the regression test set (all tests unchanged with default flags, except as noted in the v2.23 and v2.24 entries) and, where new behavior was added, with new tests.
 
-## v2.87 — Thor-Soar's desired marks no longer pair every proposed operator with every known object (candidate, 31 December 2026)
+## v2.87 — Thor-Soar's desired marks no longer pair every proposed operator with every known object (31 December 2026)
 
+- **Release**. v2.87 is the release after v2.79. It contains the candidates v2.80 to v2.86 below. Its rules are those of the v2.87 candidate; only this entry and VERSION.txt differ.
+- **Release checks** (31 Dec 2026, soar-sml 9.6.5). Results: `Tasks/Results on library v2.87 (2026-12-31).xlsx`.
+  - Library test set v1.55: all 521 tests match the stored baselines in every field. The test set stays as it is.
+  - Generated agents (Rosie, WorldSpec, worldgen, families, English), 779 runs, against v2.79: the same outcome, decisions and actions in every run.
+  - Thor-Soar, internal simulator, the 84 tasks, seed 1: all 84 succeed with the frustum off. With the frustum on, with re-identification, with close-doors off and with smem-retrieve off, 83 succeed. visited-all-objects-short fails there, which is expected: it is a frustum-off task. Nothing that succeeded in the release evaluation of v2.79 fails.
+- **Known problems**: an object that is really gone can make look-ahead run out of memory (v2.86); dirty-then-dishwash-class with the frustum off and learning on runs out of memory (v2.85); with re-identification, the goal "a potato is reachable" loops when the potato is in the closed upper cabinet (v2.84).
+- **Not done**: runs of v2.87 with the YOLO weights, and the AI2-THOR task set. The generators were not built or run again, because neither they nor their inputs have changed since they were checked on 30 December.
 - **Why** (JL, 31 Dec 2026: "it seems to be running very slow"). slice-apple-lightswitch-on-carrot-on-plate with smem-retrieve false took 266 s of Soar time for 364 decisions on JL's PC (Soar-Rust, vision on); with smem-retrieve true it took 9.5 s for 389.
 - **Cause**: thor-soar*elaborate*operator*unacheived-desired, in this form since v2.67. Soar orders conditions by estimated cost, and `production optimize-attribute object 70` made `<desired> ^object` look expensive, although a desired has one ^object. So each desired of each proposed operator was first paired with every object of the world and its attributes. With smem-retrieve false there is a proposed search for every surface and container, and this grew to hundreds of thousands of partial matches. Soar-Rust is hit hardest, through its value joins and a slow lookup in negated conjunctions (reported separately).
 - **Change**: the condition is written `<desired> ^<< object >> <desired-object>` in *operator*unacheived-desired, *operator*unacheived-desired*no-value and agent-world*elaborate*operator*acheived-desired*handle. It tests the same attribute, but the declaration does not apply to it, so the desired's object is matched first.
@@ -14,7 +21,6 @@ checked with the regression test set (all tests unchanged with default flags, ex
   - The 84 tasks in THOR's internal simulator with JL's flags, seed 1, frustum and re-identification on, smem-retrieve false and true, Soar development build, against v2.86: the same outcome, actions and decisions in all 168 pairs (164 succeed; 2 tasks fail or reach a limit in both versions).
   - 15 of those tasks on Soar-Rust with smem-retrieve false: on v2.86 8 did not finish in 60 s; on v2.87 all 15 succeed.
   - The library test set (v1.55), the 396 tests that load the library, against v2.86 on the same Soar build: the same decisions, firings, working-memory changes and outputs in 393; world/artists-3 (3 seeds) reaches the 120 s limit with both. 15 others differ from the stored baseline, the same in both versions.
-- **Not done**: runs with the YOLO weights.
 
 ## v2.86 — A toasted slice that vision misses in the toaster is not lost; no endless look-ahead after an object is lost (candidate, 31 December 2026)
 

@@ -5,7 +5,7 @@ Soar agents created from English -> Lean -> Soar, with the shared Soar library t
 Start here:
 - `RESUME.md`: current status and next steps of the English-to-Soar and library work.
 - `Soar/docs/Soar-Lean-Agents-Manual-draft-v2.docx`: the manual, which includes how to set up Claude, Soar and a session to generate a Soar agent from English (Chapter 6), how to interface to an external environment (Chapter 7) and a worked Water Jug example (Appendices I to K).
-- `Soar/soar-library/`: the Soar library every project loads (v2.87 candidate, 31 December 2026; the last release is v2.79).
+- `Soar/soar-library/`: the Soar library every project loads (v2.87, 31 December 2026).
 - `CMC/cmcsoar-release-2026-11-14.zip`: the Lean specifications of the CMC and of Soar (see `RELEASE.md` inside it); `STATUS.md` here is a copy of its status file.
 - `Slides/From-English-to-Soar-CIC.pptx`: the main deck.
 
@@ -41,13 +41,13 @@ Using Soar and the shared library. `Soar/README.md` lists the contents.
 ### `Soar-library-dev/`
 Development of the shared library (formerly `Default-conversion`, the conversion of the Soar default libraries). `Soar-library-dev/README.md` lists the contents and the release policy.
 - `releases/`: numbered library releases; current `soar-library-restructured-v2.50.zip` (same content as `Soar/soar-library`; v2.50: output errors and stuck states end in rejection or task failure, the task gives an operator-implementation substate its problem space, Thor-Soar grounding fallbacks and release defaults). `RELEASE-CHECKLIST.md` is the release procedure; `candidates/` holds release candidates.
-- `testset/`: numbered regression test sets; current `soar-library-testset-v1.53.zip` (521 tests, for v2.50). Each zip's `README.md` records the baseline changes of every version.
+- `testset/`: numbered regression test sets; current `soar-library-testset-v1.55.zip` (521 tests, for v2.79 to v2.87). Each zip's `README.md` records the baseline changes of every version.
 - `docs/`: `Soar-Library-Refactoring-Proposal-v3.docx`, `Restructure-Build-Report-v1.md`, `Cost-Aware-Evaluation-Plan-v2.docx`, `Option-Selection-Guide-v1.md`, `Search-Settings-Intake-Checklist-v1.md` (choosing a task's search settings), `History-verify-guardrails-force-conflict.md` (removed in v2.38, kept for reintroduction).
 - The former `findings/` folder is in `OLD/findings/` (7 Dec 2026); library defects and limitations are now rows of the Soar – To-do list.
 - `tools/`: `worldgen-v30.zip` (generators for the generated test tasks, the shared copies of the SoarLean releases), `restructure-tools-v2.22.zip`, `option-selection/` (option-selection tools, unpacked, including `probe_settings.py`), `soar-lint/` (the linter with its step-0 report and baseline), `staticize/`.
 
 ### `SoarLean/`
-- `SoarLean-2026-12-30b-candidate.zip`: one Lean package with agentgen (task-design language and generator), the World library and worldcheck, WorldSpec and rosiegen, familygen, plus the Python world-rule back end; candidate of 30 December 2026 (b), for library v2.79 and later. `README.md` says how to build and use it and records every release.
+- `SoarLean-2026-12-31-release.zip`: one Lean package with agentgen (task-design language and generator), the World library and worldcheck, WorldSpec and rosiegen, familygen, plus the Python world-rule back end; release of 31 December 2026, for library v2.79 and later. `README.md` says how to build and use it and records every release.
 - `install-lean-sandbox.sh`: installs Lean 4.35.0 in a Claude cloud workspace (where elan cannot download toolchains).
 
 ### `Conventions/`
@@ -68,7 +68,7 @@ Task agents that load `Soar/soar-library`.
 - `hps-tasks.zip`: PDDL task sets derived for replicating Langley, Barley and Meadows (2018): blocks world, five puzzle, kinship and logistics, 52 problems.
 - `io-reference-and-conventions.zip`: an input/output reference agent (`io-guess`) and `IO-Conventions-Proposed.md`.
 - `Issues-Priority-2026-11-15.xlsx`: open issues by priority (15 Nov; the live list is now the Soar – To-do sheet).
-- `Results on library v2.NN (date).xlsx`: the release evaluation of each library release; current `Results on library v2.79 (2026-12-30).xlsx`.
+- `Results on library v2.NN (date).xlsx`: the release evaluation of each library release; current `Results on library v2.87 (2026-12-31).xlsx`.
 - `soar-agents-default-libraries.zip`, `soar-agents-working.zip`, `soar-agents-other-issues.zip`: agent library test results (early November).
 
 ### `CMC/`

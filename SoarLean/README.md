@@ -1,6 +1,12 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 30 December 2026 (b))
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 31 December 2026)
 
-## Candidate of 30 December 2026 (b) (`SoarLean-2026-12-30b-candidate.zip`, for library v2.79 and later)
+## Release of 31 December 2026 (`SoarLean-2026-12-31-release.zip`, for library v2.79 and later)
+
+Candidate (b) of 30 December below, packaged with library v2.87. Its sources are unchanged; only this README differs. Library
+v2.87 adds no reserved name (`reserved_names.py --check`), and the shared copies of the generator files are identical. The Lean
+programs were not built again and the agents not generated again: nothing they are made from has changed since the candidate's checks.
+
+## Candidate of 30 December 2026 (b) (for library v2.79 and later; its zip is replaced by the release of 31 December)
 
 The release of 30 December below, whose zip it replaces, with three changes (gaps that the Soar-Rust project found while regenerating the agents, 30 Dec 2026):
 - **Goals over a relation that goes away and comes back** (L8-032, L11-003). `worldgen/goal_pass.py` refused them ("nothing says
