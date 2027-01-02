@@ -32,16 +32,16 @@ Each library release is a numbered zip in `Soar-library-dev/releases` (`soar-lib
 
 ### `Soar/`
 Using Soar and the shared library. `Soar/README.md` lists the contents.
-- `soar-library/`: the shared library (v2.50). Projects: soar-base, selection-world (with iterative deepening), agent-world, object-world, thor-soar and thor-tasks, each a VisualSoar project with its datamap; `tools/` holds the build scripts (parser, datamaps, chunker).
-- `docs/`: `Soar-Lean-Agents-Manual-draft-v2.docx` (draft manual; it supersedes the former setup guide `English-to-Soar-Setup.docx`), `Visual Soar User's Manual.html`.
+- `soar-library/`: the shared library (v2.87). Projects: soar-base, selection-world (with iterative deepening), agent-world, object-world, thor-soar and thor-tasks, each a VisualSoar project with its datamap; `tools/` holds the build scripts (parser, datamaps, chunker).
+- `docs/`: `Soar-Lean-Agents-Manual-draft-v2.docx` (draft manual; it supersedes the former setup guide `English-to-Soar-Setup.docx`), `Soar-Library-Guide.md` (when to use each library, its flags and weaknesses), `Visual Soar User's Manual.html`.
 - `bugs/`: `Soar-9.6.5-Kernel-Defects.docx` (defects found in the Soar 9.6.5 kernel, with their status in 9.6.6), `soar-dollar-bugs/` (two defects with `$`: repro programs, code locations, proposed fixes), `ebc-lost-constraints/`, `ebc-stale-support/`, `rl-template/` (chunking and RL-template defects, each with a repro) and `row5-kernel-crash-repro.zip` (segmentation fault with look-ahead and means-ends operator substates, worked around in the library).
 - `Proposals/`: proposals for new library competences and architecture changes, one Word document each.
 - `lean-spec/`: `Soar-on-CMC-Lean.docx` (and `.pdf`), `Soar-Lean-map.xlsx` (copies of those in the Lean release's `doc/`), `SOAR-LEAN-CONTEXT.md` (the release's `CLAUDE.md`; rename to `CLAUDE.md` to have it loaded), `Value of Lean Soar.docx`.
 
 ### `Soar-library-dev/`
 Development of the shared library (formerly `Default-conversion`, the conversion of the Soar default libraries). `Soar-library-dev/README.md` lists the contents and the release policy.
-- `releases/`: numbered library releases; current `soar-library-restructured-v2.50.zip` (same content as `Soar/soar-library`; v2.50: output errors and stuck states end in rejection or task failure, the task gives an operator-implementation substate its problem space, Thor-Soar grounding fallbacks and release defaults). `RELEASE-CHECKLIST.md` is the release procedure; `candidates/` holds release candidates.
-- `testset/`: numbered regression test sets; current `soar-library-testset-v1.55.zip` (521 tests, for v2.79 to v2.87). Each zip's `README.md` records the baseline changes of every version.
+- `releases/`: numbered library releases; current `soar-library-restructured-v2.87.zip` (same content as `Soar/soar-library`). `RELEASE-CHECKLIST.md` (in `Soar-library-dev/`) is the release procedure.
+- `testset/`: numbered regression test sets; current `soar-library-testset-v1.56.zip` (521 tests, for v2.79 to v2.87). Each zip's `README.md` records the baseline changes of every version.
 - `docs/`: `Soar-Library-Refactoring-Proposal-v3.docx`, `Restructure-Build-Report-v1.md`, `Cost-Aware-Evaluation-Plan-v2.docx`, `Option-Selection-Guide-v1.md`, `Search-Settings-Intake-Checklist-v1.md` (choosing a task's search settings), `History-verify-guardrails-force-conflict.md` (removed in v2.38, kept for reintroduction).
 - The former `findings/` folder is in `OLD/findings/` (7 Dec 2026); library defects and limitations are now rows of the Soar – To-do list.
 - `tools/`: `worldgen-v31.zip` (generators for the generated test tasks, the shared copies of the SoarLean releases), `restructure-tools-v2.22.zip`, `option-selection/` (option-selection tools, unpacked, including `probe_settings.py`), `soar-lint/` (the linter with its step-0 report and baseline), `staticize/`.
@@ -54,6 +54,7 @@ Development of the shared library (formerly `Default-conversion`, the conversion
 Both workbooks were reorganized on 18 Nov 2026: rows sorted by level and then by topic (in the order a Soar system is developed), and renumbered with level-based IDs (L0-001 ..., L3S for Soar-only guidance, L6P for project conventions, L20 for Thor), numbered jointly across the two workbooks.
 - `World-Conventions-v6.xlsx`: the world conventions workbook.
 - `Soar-Conventions.xlsx`: conventions for Soar programs in general; its World-Conventions column marks rows shared with, or moved to, the world conventions.
+- `Conventions-Guide.md`: short summary of each level of the conventions, with what is new and what may be missing.
 - `World-Conventions-Spec-v8.md`, `Soar-Conventions-Spec.md`: reference specifications generated from the workbooks by `gen_spec.py` (rebuild after every workbook change).
 - `id-renumbering-map-2026-11-18.csv` (old ID to new ID, 18 Nov) and `id-renumbering-map.csv` (17 Nov): IDs in older documents and in zips go through these maps.
 - `VisualSoar-Project-Conventions.docx`: conventions for laying out an agent as a VisualSoar project.
@@ -62,7 +63,7 @@ Both workbooks were reorganized on 18 Nov 2026: rows sorted by level and then by
 Task agents that load `Soar/soar-library`.
 - `From-English/`: agents written directly from English under the world conventions: `artists-world/`, `zebra-world/`, `mc-world/`, `wizards-world/`, `Three-mens-morris/`, `UWM/`, `gen3-experiment/`, and `rosie-teaching/` (games and puzzles from English, with their generated rules). `From-English/README.md` lists them.
 - `webtasks/`: tasks from the web with WorldSpec agents: `classic-ai/` (bridge-and-torch, Cheryl's birthday, guard patrol and tour, instant insanity, monkey and bananas, muddy children, tower of London, vacuum world, with English inputs for others), `csplib/`, `simon-tatham/` (including the mastermind agents); `WORLDSPEC-EXTENSIONS.md`.
-- `Families/`: the step 6 task agents in 14 families, each as the original program, the world-convention version and the version generated from English (`english/`), with the harness (`run.py`, `list.txt`, `caps.json`, `english-tools/`); see `Families/README.md`. `families-world-lean-2026-12-05.zip` holds the current familygen output; `families-soar-conv.zip` the originals brought into line with Soar-Conventions.
+- `Families/`: the step 6 task agents in 14 families, each as the original program, the world-convention version and the version generated from English (`english/`), with the harness (`run.py`, `list.txt`, `caps.json`, `english-tools/`); see `Families/README.md`. `families-world-lean-2026-12-30.zip` holds the current familygen output; `families-soar-conv.zip` the originals brought into line with Soar-Conventions.
 - `STEP6/`: the blind round trip of 68 tasks (`Blind-Round-Trip-68.xlsx`, `blind-round-trip-68.zip`) and the step 6 package (`step6-consolidated-2026-11-08.zip`); these use the libraries of early November.
 - `PDDL/`: 14 classic planning domains with 308 problems, and the tools that turn PDDL into WorldSpec and Soar agents (`tools/run_pddl.py`). The generated agents are not stored.
 - `hps-tasks.zip`: PDDL task sets derived for replicating Langley, Barley and Meadows (2018): blocks world, five puzzle, kinship and logistics, 52 problems.

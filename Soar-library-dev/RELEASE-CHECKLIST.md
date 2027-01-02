@@ -29,6 +29,7 @@ Written after the release of 21 November 2026, which missed the classic-AI World
 | English world agents `gen.py` | artists, mc, wizards, zebra worlds | their rule files |
 | `Tasks/PDDL/tools/pddl2ws.py` → `worldspec_py.py json` → `worldgen/spec_backend.py` (path B; `run_pddl.py` does all three) | `Tasks/PDDL/<domain>/domain.pddl`, `problems/<problem>.pddl` | `Tasks/PDDL/<domain>/soar/<problem>/` (19 agents, not stored: `*-spec.py`, `*-worldspec.json`, `*-rules.soar`, the world file); runs with `run_pddl.py`, plans checked by the unified-planning validator |
 | `agentgen`, `world_backend.py` | Water Jug descriptions | Water Jug variants (33 rules for water-jug-look-ahead flat) |
+| `worldgen/gen_*.py` (flat and static; `gen_costgraph.py` takes the settings in the file's name as arguments and environment variables), English world `gen.py` | the option variants are the plain file with other flags | the generated programs inside the test set zip: `programs/gen__*`, `programs/world__*` (103 of them stayed at an older form until test set v1.56) |
 | `worldcheck` | generated rules, library | 0 violations on task rules; one run per agent, with all of the agent's files, since some checks look at the whole agent |
 | `Tasks/From-English/rosie-teaching/tools/check_goal_values.py` | the loader files of generated agents | `ok` for every agent: each goal mark is true or false at every decision (L8-032) |
 | `Conventions/gen_spec.py` | `World-Conventions-vN.xlsx`, `Soar-Conventions.xlsx` | `World-Conventions-Spec-vN.md`, `Soar-Conventions-Spec.md` |
