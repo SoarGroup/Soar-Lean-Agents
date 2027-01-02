@@ -34,3 +34,5 @@ Not finished. Seed 1, chunk always and chunk never, ran 80 minutes of CPU each (
 ## Regression testing (28 Nov 2026, JL)
 
 Resolved as the nature of this task without search control beyond the English: each unsafe crossing is evaluated in look-ahead before it is rejected (learning then rejects it at once: 7 learned reject rules fired about 31,000 times by decision 44,000, seed 1, chunk only), but the safe part of the search is depth-limited, not learned, and repeated at every depth of iterative deepening. Not run in routine regression runs (`english-tools/caps-english.json` skip_settings); `batch_settings3.py --all` runs it in a comprehensive regression.
+
+**2 January 2027:** solved since the repeated-situation rule tests `^tried-tied-operator` (L5-013; `SoarLean/README.md`): 11 crossings in 960, 925 and 956 decisions (seeds 1 to 3, chunk only, library v2.87, Soar 9.6.6). The cause was the rule's test of `^local-version`, which kept most learned rules from applying, and not the nature of the task. Without learning it is still not solved (10,000 decisions).
