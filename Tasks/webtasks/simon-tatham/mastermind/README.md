@@ -2,7 +2,7 @@
 
 *Written by Claude, supervised by John E. Laird.*
 
-**Runnable.** All four agents run on library v2.49 with `mmenv.py` and solve every game they were given (results below).
+**Runnable.** All four agents run on library v2.49 (on v2.87 the two consistent agents and the world split agent were run again on 2 or 3 seeds: all solved) with `mmenv.py` and solve every game they were given (results below).
 
 The agent is the guesser. The environment holds the hidden code. There are 4 pegs and 6 colours, repeats are allowed, and the game is lost after 10 guesses. Each guess is scored with black (right colour, right place) and white (right colour, wrong place) counts.
 
@@ -64,7 +64,7 @@ Python reference over all 1,296 secrets (`strategies.py`):
 ## Gaps and departures from the conventions (named, not assumed)
 
 - **WorldSpec cannot state this task.** It has no hidden state or percepts, and no counts in conditions. The agents are hand-written.
-- **Output is limited to 3 arguments** (World-Conventions L9-005, L9-010; library output rules for 0-3 arguments; to-do row 29). The world agents send the 4-peg code as one non-object argument, the colour handles joined by `-` (`red-red-orange-orange`, L10-004). The environment reads that form.
+- **The guess is one argument.** Written when the library sent at most 3 arguments (up to 7 since v2.51; World-Conventions L9-005, L9-010). The world agents send the 4-peg code as one non-object argument, the colour handles joined by `-` (`red-red-orange-orange`, L10-004). The environment reads that form.
 - **No internal application for `guess`** (L9-012). Its effect is the feedback, which depends on the hidden code. No look-ahead is used. The effect is applied by environment-effect rules (`environment.soar`, `:o-support`), as the opponent's moves are in `Families/tictactoe/english`.
 - **The draft and the candidates are on the state, not the world.** They are the agent's hypotheses, not the task situation (L7-005). Derived counts for each record go on a `^check` copy on the state, never on the world's record objects (L7-015).
 - **Standard agents write the guess command in the operator's own application rule**, not through a generic copy of `^actions` (Soar-Conventions L3-028, L3-091). The guess proposal retracts in the cycle it is applied (`^guesses-sent` changes), and the command's parameters, made by the proposal, went with it (observed: an empty `^guess` command).
@@ -73,7 +73,7 @@ Python reference over all 1,296 secrets (`strategies.py`):
 
 ## Optional library overrides
 
-`many-proposals-compare.soar` replaces four default-world comparison rules. Their partial matches grow with the square of the number of proposed operators, which doubled the world split agent's time. Load it after the library only in tasks that propose many operators at once. With few proposals it gives no benefit.
+`many-proposals-compare.soar` replaces four default-world comparison rules. Their partial matches grow with the square of the number of proposed operators, which doubled the world split agent's time. Load it after the library only in tasks that propose many operators at once. With few proposals it gives no benefit. It uses the rule names of library v2.50 and later (corrected 2 January 2027: two rules had their v2.49 names, so the library's cutoff-search rule was not replaced). Library v2.87, Soar 9.6.5, seeds 1 and 2: the same guesses and decisions, 20 s against 42 s.
 
 ## Running
 

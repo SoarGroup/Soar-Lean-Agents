@@ -1,4 +1,4 @@
-## many-proposals-compare.soar: optional replacements for four default-world library comparison rules (v2.49),
+## many-proposals-compare.soar: optional replacements for four default-world library comparison rules (names of v2.50 and later),
 ## for tasks that propose many operators at once (tens to hundreds), such as the Mastermind split agents' guesses or
 ## large PDDL groundings. Not a library change: source this file after the library, in place of nothing else; each
 ## sp below replaces the library rule of the same name (four rules), and four mark rules are added.
@@ -39,14 +39,14 @@ sp {agent-world*compare*task-operator-non-task-operator
 -->
    (<s> ^operator <op1> > <op2>)
 }
-sp {agent-world*elaborate*cutoff-search-candidate
+sp {selection-world*elaborate*cutoff-search-candidate
    :default
    (state <s> ^operator <op1> +)
    (<op1> ^name cutoff-search)
 -->
    (<s> ^cutoff-search-candidate <op1>)
 }
-sp {agent-world*compare*evaluate-operator*cutoff-search
+sp {selection-world*compare*evaluate-operator*cutoff-search
    :default
    (state <s> ^cutoff-search-candidate <op1>
               ^operator { <> <op1> <op2> } +)
