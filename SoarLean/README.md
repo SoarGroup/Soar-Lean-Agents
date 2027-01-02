@@ -1,4 +1,35 @@
-# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (release of 31 December 2026)
+# SoarLean: agentgen, the World library, worldcheck, rosiegen and familygen (candidate of 2 January 2027)
+
+## Candidate of 2 January 2027 (`SoarLean-2027-01-02-candidate.zip`, for library v2.79 and later)
+
+The release of 31 December below, whose zip it replaces, with one change: the repeated-situation rule (L14-068) follows L5-013.
+It tests `^tried-tied-operator` on the evaluate-operator state, in place of `^look-ahead-operator` there and `^local-version` on
+the look-ahead world. Changed in `spec_backend.py` (`repeat_rules`) and `Compile.lean` (`repeatRules`).
+
+Why: the library makes `^local-version` from its own bookkeeping (`^stamp`, `^look-ahead-steps`), and a learned rule keeps what
+its result rests on. So rules learned from a repeated situation tested `(<w> ^look-ahead-steps <n> ^stamp <v>)`, and applied in
+fewer places (missionaries and cannibals, seed 1, 300 decisions: 26 of 46 learned rules; now none). With learning off the old
+rule did no harm. Without either test the rule fires before the operator is applied, and learns to reject every operator.
+
+Six stored agents have the rule, and are generated again. Decisions, seeds 1, 2, 3, `chunk only`, limit 5,000:
+
+| Agent | Before | After |
+|---|---|---|
+| missionaries-cannibals | not solved | 960, 925, 956 |
+| towers-of-hanoi | not solved | 3632, 3146, 3597 |
+| blocks-world | 269, 224, 183 | 159, 222, 153 |
+| water-jug | 565, 444, 345 | 413, 413, 280 |
+| eight-puzzle | 1622, 1597, 921 | 1037, 1204, 590 |
+| bridge-and-torch | 1981, 2260, 2202 | 1356, 1372, 1531 |
+
+- "After" is the same on Soar 9.6.6 (built from source, e6d0e90) and Soar-Rust 0.1.0 in all 18 runs; "before" was run on Soar-Rust.
+  Every action was replayed on the task description: all are legal, and the goal holds at the end.
+- With `chunk never`, seed 1, decisions change by 0 to 10 percent (blocks-world 345 and 345, water-jug 654 and 717, eight-puzzle
+  2367 and 2437, bridge-and-torch 4548 and 4618); missionaries and hanoi still reach the limit.
+- On Soar 9.6.5, which the library does not support, missionaries-cannibals is still not solved within 5,000 decisions.
+- Checked with Lean 4.35.0: all agents generated again, nothing else changes; worldcheck: 595 files, no violation. worldcheck does
+  not check L5-013. No stored agent of path A has the rule, so the Lean form was built but not run.
+- Not done: the full regression runs, and the 2-episode and `chunk always` runs.
 
 ## Release of 31 December 2026 (`SoarLean-2026-12-31-release.zip`, for library v2.79 and later)
 

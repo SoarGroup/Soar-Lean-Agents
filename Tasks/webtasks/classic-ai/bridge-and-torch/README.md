@@ -12,7 +12,7 @@ Runs on library v2.45 (Soar 9.6.6, defaults; outcome, decisions / actions):
 
 The earlier sections below describe the generation of 16 November.
 
-**Status, 29 November 2026 (library v2.49 candidate): runnable with and without learning.** Default search (no cost search since 28 Nov, A-BT6) with repeat control. The repeat control did not fire from library v2.47 until 28 Nov (the rule tested ^versioned-operator, which v2.47 replaced); it now tests ^local-version. A repeated situation fails, compared object by object by positive conditions (JL, 29 Nov 2026, World-Conventions L14-068; from 28 to 29 Nov it ended as depth-exceeded). Seeds 1-3: chunk never 5,405-5,512 decisions; chunk only, first run, 3/3 solved in 2,589-2,794 decisions (with depth-exceeded, 28 Nov: 0/3), 5 crossings (17 minutes).
+**Status, 29 November 2026 (library v2.49 candidate): runnable with and without learning.** Default search (no cost search since 28 Nov, A-BT6) with repeat control. The repeat control did not fire from library v2.47 until 28 Nov (the rule tested ^versioned-operator, which v2.47 replaced); it then tested ^local-version, and since 2 Jan 2027 ^tried-tied-operator (L5-013): chunk only, seeds 1-3, 1,981-2,260 decisions before, 1,356-1,531 after. A repeated situation fails, compared object by object by positive conditions (JL, 29 Nov 2026, World-Conventions L14-068; from 28 to 29 Nov it ended as depth-exceeded). Seeds 1-3: chunk never 5,405-5,512 decisions; chunk only, first run, 3/3 solved in 2,589-2,794 decisions (with depth-exceeded, 28 Nov: 0/3), 5 crossings (17 minutes).
 
 The sections below are the record of 21 November 2026.
 
